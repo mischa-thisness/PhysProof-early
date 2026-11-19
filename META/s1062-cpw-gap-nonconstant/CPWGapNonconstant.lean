@@ -756,6 +756,30 @@ theorem penaltyDesc_gap_one_not_ge_two : ¬ (2 ≤ penaltyDesc.finiteVolumeGap 1
 theorem zeroDesc_gap_not_ge_one (L : ℕ) : ¬ (1 ≤ (zeroDesc 2 le_rfl).finiteVolumeGap L) := by
   rw [zeroDesc_finiteVolumeGap]; norm_num
 
+/-- The hypothesis `1 ≤ L` of `penaltyDesc_finiteVolumeGap_ge_one` does work: at `L = 0`
+the Hilbert space is one-dimensional and the in-tree gap is the fallback value 0. -/
+theorem penaltyDesc_finiteVolumeGap_zero : penaltyDesc.finiteVolumeGap 0 = 0 := by
+  unfold LatticeHamiltonianDesc.finiteVolumeGap
+  dsimp only
+  rw [dite_eq_left (by decide)]
+
+/-- The uniqueness hypothesis of the counting lemma does work. Without it the conclusion
+fails: for `N = 2`, `g ≡ 0` and `A = 0`, both eigenvalues are 0, so the second smallest is
+not `≥ 1`. -/
+theorem counting_without_uniqueness_false :
+    ¬ ∀ (g : Fin 2 → ℕ) (A : Matrix (Fin 2) (Fin 2) ℂ) (hA : A.IsHermitian),
+        g 0 = 0 → A = Matrix.diagonal (fun s => (g s : ℂ)) →
+        ∀ i1 : Fin (Fintype.card (Fin 2)), i1.val = 0 → 1 ≤ hA.eigenvalues₀ i1 := by
+  intro h
+  have hA0 : (0 : Matrix (Fin 2) (Fin 2) ℂ) =
+      Matrix.diagonal (fun s => (((fun _ => (0 : ℝ)) s : ℝ) : ℂ)) := by simp
+  have key := h (fun _ => 0) 0 Matrix.isHermitian_zero rfl (by simp)
+    ⟨0, by simp⟩ rfl
+  obtain ⟨s, hs⟩ := eigenvalues₀_exists_eq_of_diagonal _ Matrix.isHermitian_zero hA0
+    ⟨0, by simp⟩
+  rw [hs] at key
+  norm_num at key
+
 #check @hasSpectralGap_takes_both_values
 #check @spectral_gap_undecidable_published_orientation
 #check @tree_orientation_forces_both_values
@@ -818,6 +842,8 @@ assert_pure_kernel not_all_hermitian_gapped
 assert_pure_kernel not_all_hermitian_gapless
 assert_pure_kernel penaltyDesc_gap_one_not_ge_two
 assert_pure_kernel zeroDesc_gap_not_ge_one
+assert_pure_kernel penaltyDesc_finiteVolumeGap_zero
+assert_pure_kernel counting_without_uniqueness_false
 
 end PhysProof.S1062CPWGap
 
@@ -873,3 +899,5 @@ end PhysProof.S1062CPWGap
 #print axioms PhysProof.S1062CPWGap.not_all_hermitian_gapless
 #print axioms PhysProof.S1062CPWGap.penaltyDesc_gap_one_not_ge_two
 #print axioms PhysProof.S1062CPWGap.zeroDesc_gap_not_ge_one
+#print axioms PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_zero
+#print axioms PhysProof.S1062CPWGap.counting_without_uniqueness_false
