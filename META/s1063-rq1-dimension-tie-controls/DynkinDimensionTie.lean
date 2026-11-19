@@ -33,14 +33,16 @@ instances a real Lie algebra is available, and the tie adds one conjunct, its re
   trace-zero matrices. It is linked to the group `SpecialUnitaryGroup n` through `toLieAlg`
   (identity carrier into `SpecialUnitaryGroup.LieAlg n`) and the in-tree matrix exponential,
   which maps it onto the group (`su_exp_surjective`, from `SpecialUnitaryGroup.expMap_surjective`).
-  It is **not** obtained from `CompactSimpleLieGroup`, and SU(n) carries no manifold structure
-  in tree, so it is not a Mathlib `GroupLieAlgebra`.
+  It is **not** obtained from `CompactSimpleLieGroup`. No charted-space or Lie-group structure
+  on `SpecialUnitaryGroup n` was found in tree (grep at base `1b787c6a0`), so `suLie n` is not
+  a Mathlib `GroupLieAlgebra`.
 * `TiedE8 τ := HasDynkinType E8GeckCompactSimple.Carrier τ ∧ finrank ℝ Compact = τ.dim`, where
   `Compact = E8GeckCompactDual.Compact` is the constructed compact real E₈ algebra. Here the
   link to the group is stronger: `E8GeckCompactTangent.Tangent` is Mathlib's
-  `GroupLieAlgebra` of `Carrier` under the in-tree analytic Lie-group structure, and
-  `compactEquiv : Tangent ≃ₗ⁅ℝ⁆ Compact` is a Lie isomorphism. `tiedE8_iff_tangent` shows the
-  tie reads the same with `Tangent` in place of `Compact`.
+  `GroupLieAlgebra 𝓘(ℝ, Model) Carrier`, the tangent space at `1` with the bracket of
+  left-invariant vector fields, for the Lie-group structure built in `E8GeckCompactManifold`,
+  and `compactEquiv : Tangent ≃ₗ⁅ℝ⁆ Compact` is a Lie isomorphism. `tiedE8_iff_tangent` shows
+  the tie reads the same with `Tangent` in place of `Compact`.
 
 ## Proved here (sorry-free; closure `[propext, Classical.choice, Quot.sound]`)
 
@@ -68,10 +70,11 @@ instances a real Lie algebra is available, and the tie adds one conjunct, its re
   cannot single out A₂; the dimension tie can (`eq_A2_of_dim_eight`).
 * `dim_120_not_unique` with `finrank_suLie_eleven`, and `dim_528_not_unique` with
   `finrank_suLie_twentythree`: at SU(11) the dimension 120 is also `dim D₈`, at SU(23) the
-  dimension 528 is also `dim B₁₆ = dim C₁₆`. `tiedSU_eleven_D8_of_hasDynkinType` shows that the
-  tie at SU(11) admits `D 8` as soon as a D₈ root system exists in the project format (true
-  classically, not constructed here). So "dimension determines the type" is a fact about
-  `n = 2, 3` and E₈, not about SU(n) in general.
+  dimension 528 is also `dim B₁₆ = dim C₁₆`. `tiedSU_eleven_dim_accepts_A10_D8` and
+  `tiedSU_eleven_D8_iff` show that at SU(11) the tied form at `D 8` reduces to the untied
+  conjunct, which a D₈ root system in the project format would satisfy (classically true, not
+  constructed here). So "dimension determines the type" is a fact about `n = 2, 3` and E₈, not
+  about SU(n) in general.
 * Mutants that must fail, with twins that compile, are in `controls/` (see the README).
 
 ## What is not claimed
@@ -94,8 +97,10 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-! ## 1. The s919 A₁ witness
 
-A verbatim copy of `META/s919-scope/axiom-sweep/lie-gut/ClassificationRecheck.lean` lines 13-100
-(namespace renamed), so that this file imports nothing from another META package. -/
+A copy of `META/s919-scope/axiom-sweep/lie-gut/ClassificationRecheck.lean` lines 12-99 (the
+proofs unchanged; namespace renamed, `lemma` written `theorem`, `noncomputable def` written
+`def` inside the `noncomputable section`, docstrings added, three long lines wrapped), so that
+this file imports nothing from another META package. -/
 
 namespace A1Roots
 
@@ -513,14 +518,23 @@ theorem dim_528_not_unique :
       DynkinType.A 22 (by norm_num) ≠ DynkinType.C 16 (by norm_num) :=
   ⟨rfl, rfl, rfl, fun h => DynkinType.noConfusion h, fun h => DynkinType.noConfusion h⟩
 
-/-- At SU(11) the tie admits `D₈` as soon as a D₈ root system exists in the project format
-(classically true; not constructed here). So the dimension tie does not determine the type at
-SU(11). -/
-theorem tiedSU_eleven_D8_of_hasDynkinType
-    (hD : @HasDynkinType (SpecialUnitaryGroup 11) _ _
-      (instCompactSimpleLieGroupSU 11 (by norm_num)) (.D 8 (by norm_num))) :
-    TiedSU 11 (by norm_num) (.D 8 (by norm_num)) :=
-  ⟨hD, by rw [finrank_suLie_eleven]; rfl⟩
+/-- **At SU(11) the dimension conjunct cannot choose between `A₁₀` and `D₈`:** both have
+dimension `120 = dim su(11)`. -/
+theorem tiedSU_eleven_dim_accepts_A10_D8 :
+    Module.finrank ℝ (SpecialUnitaryRealKilling.suLie 11) = (DynkinType.A 10 (by norm_num)).dim ∧
+      Module.finrank ℝ (SpecialUnitaryRealKilling.suLie 11) =
+        (DynkinType.D 8 (by norm_num)).dim := by
+  rw [finrank_suLie_eleven]
+  exact ⟨rfl, rfl⟩
+
+/-- Consequently, at SU(11) the tied form at `D₈` is exactly the untied conjunct at `D₈`. A D₈
+root system in the project format would make both true (classically true; not constructed
+here), so the dimension tie does not determine the type at SU(11). -/
+theorem tiedSU_eleven_D8_iff :
+    TiedSU 11 (by norm_num) (.D 8 (by norm_num)) ↔
+      @HasDynkinType (SpecialUnitaryGroup 11) _ _ (instCompactSimpleLieGroupSU 11 (by norm_num))
+        (.D 8 (by norm_num)) :=
+  ⟨fun h => h.1, fun h => ⟨h, tiedSU_eleven_dim_accepts_A10_D8.2⟩⟩
 
 /-! ### Instantiations -/
 
@@ -593,7 +607,8 @@ assert_pure_kernel rank_two_not_unique
 assert_pure_kernel rank_two_B2
 assert_pure_kernel dim_120_not_unique
 assert_pure_kernel dim_528_not_unique
-assert_pure_kernel tiedSU_eleven_D8_of_hasDynkinType
+assert_pure_kernel tiedSU_eleven_dim_accepts_A10_D8
+assert_pure_kernel tiedSU_eleven_D8_iff
 
 #print axioms s919_A1_hasDynkinType
 #print axioms tiedE8_iff_tangent
@@ -621,6 +636,7 @@ assert_pure_kernel tiedSU_eleven_D8_of_hasDynkinType
 #print axioms rank_two_B2
 #print axioms dim_120_not_unique
 #print axioms dim_528_not_unique
-#print axioms tiedSU_eleven_D8_of_hasDynkinType
+#print axioms tiedSU_eleven_dim_accepts_A10_D8
+#print axioms tiedSU_eleven_D8_iff
 
 end PhysProof.S1063RQ1

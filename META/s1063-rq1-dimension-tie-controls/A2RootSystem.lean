@@ -14,8 +14,8 @@ and relabels nothing. It supplies the satisfiability half of the SU(3) control i
 from `PhysProof/Algebra/LieGroup/CompactSimple.lean` (not Mathlib's `RootPairing`), with the
 six roots `±a, ±b, ±(a + b)` for `a = (2, 0)` and `b = (-1, √3)` in the standard inner
 product. Every root has `⟪α, α⟫ = 4`; the mixed products are `⟪a, b⟫ = -2`,
-`⟪a, a + b⟫ = ⟪b, a + b⟫ = 2`. The coordinates need `√3`: an equilateral configuration has no
-rational coordinates in the standard plane.
+`⟪a, a + b⟫ = ⟪b, a + b⟫ = 2`. The coordinates use `√3` (an equal-length 120° pair in the
+standard plane has no rational coordinates; classical, not proved here).
 
 * `A2_irreducible`: `A2.IsIrreducible` in the project's sense (no split of the roots into two
   nonempty, mutually orthogonal parts). It holds because no two roots are orthogonal
