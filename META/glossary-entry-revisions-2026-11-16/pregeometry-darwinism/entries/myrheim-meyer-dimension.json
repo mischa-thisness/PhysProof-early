@@ -1,0 +1,79 @@
+{
+ "id": "myrheim-meyer-dimension",
+ "title": "Myrheim-Meyer dimension",
+ "category": {
+  "id": "sec-extended",
+  "title": "Physics & information theory (extended)"
+ },
+ "aliases": [],
+ "html": "<p class=\"entry-definition\">The Myrheim–Meyer estimator infers dimension from the fraction of distinct comparable pairs in a causal set sampled from a suitable Minkowski interval. If R is the number of related pairs among N points, the ordering fraction is 2R/[N(N−1)].</p>\n<p class=\"entry-scope\">The expected-pair ratio E[R]/E[N]² uses a different normalization: Γ(d+1)Γ(d/2)/[4Γ(3d/2)], half the large-N ordering fraction. It is 1/4 in two dimensions, versus ordering fraction 1/2. PhysProof’s generic-dimension statement <code>MyrheimMeyerDimensionHolds</code> remains an opaque placeholder asserted by axiom. The 1+1-dimensional <code>myrheimMeyer_2d</code> is instead a proved concrete statement for every nondegenerate causal diamond: comparable-pair probability 1/2, mean ordering fraction 1/2 for N ≥ 2 iid uniform points, mean related-pair count r²/4 for a Poisson sample of mean size r, and mean fraction 1/2 given at least two points but below 1/2 unconditionally.</p>\n<p class=\"entry-scope\">The implemented <code>estimate</code> clips a positive observed R/N² at 1/4 before inverting the Gamma formula, so it never reports d &lt; 2; a nonpositive ratio returns no estimate. Along an iid uniform stream of points in a 2D diamond, its estimates converge almost surely to 2 (<code>ae_dimension_consistency</code>). No sampling law for the ordering fraction, and no estimator consistency, is proved for d &gt; 2. Fluctuations and manifold assumptions remain essential.</p>\n<!--P:myrheim-meyer-dimension--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A narrow queue has more comparable pairs than a broad crowd. That comparison is only a guide; dimension inference needs a specified statistical model and consistent counting convention.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>, <code>PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean</code>, <code>PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean</code>, <a href=\"https://arxiv.org/html/1903.11544\" target=\"_blank\" rel=\"noopener\">1903.11544</a>.</p>\n",
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+  "sources": [
+   "PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean",
+   "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+   "PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+   "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+   "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+   "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+   "https://arxiv.org/html/1903.11544"
+  ],
+  "scope": "Direct inspection, at the recorded Git revision, of the cited local definitions, theorem statements, docstrings and module headers for every PhysProof-scope sentence of the entry, changed or unchanged, plus a scratch #print axioms census of each declaration the entry calls proved or placeholder, elaborated against the main checkout's build of that revision. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay of the sources, an axiom census of the whole project or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "4598f4e3cdaff80686376b7ca3dc9c833fbe90aba2536c3d45660613f269e040",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/myrheim-meyer-dimension.json",
+   "sha256": "fb6632043ad18ca68eecb730d04aca73579a62e842c62e9ec5ef0964d8963e2c"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+    "sha256": "dd1bc94233c1be7e8ae72735c377355a48ed1318f157106f46af37eac52af4e3"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean",
+    "sha256": "d3495a351f4190157e2199a9abaad0fc3658d84660abf0992b8ca808abb41e41"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+    "sha256": "8ec6e332683d9991c8d90d2461cacc68e541782e0de80ff492e35b7a47934668"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+    "sha256": "3a8f7a1ef031ede31cd581ef488c398ee6f73bf104f6fd39505eff6d642cc4ee"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+    "sha256": "3b95074804e35a6af6fb86cd9f3231b2aee8f1ec0479bab27f37f95b93ba4f4d"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+    "sha256": "2b59593ab290266a8a930be116e2f57d6a0153684f9990d0ff7848a540c377e4"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+    "sha256": "eb5fd01aecb61bc5fe92367be7add7e9dbe19c5bb307eff7b7d2d2f23ec765b5"
+   }
+  ]
+ },
+ "match_terms": [
+  "Myrheim-Meyer dimension",
+  "Myrheim-Meyer estimator"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Revision of an existing entry: sentences that the source at the recorded revision contradicts were replaced, and statements of separately proved finite constructions were added beside the unchanged placeholder admissions; every change is listed with old and new text in the receipt. Definition, scope, analogy and matching phrases were re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+ },
+ "source_references": [
+  "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+  "PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean",
+  "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+  "PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+  "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+  "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+  "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+  "https://arxiv.org/html/1903.11544"
+ ]
+}

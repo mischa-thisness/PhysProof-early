@@ -1,0 +1,98 @@
+{
+ "id": "tensor-network",
+ "entry": {
+  "id": "tensor-network",
+  "title": "tensor network (MERA / HaPPY)",
+  "category": {
+   "id": "sec-extended",
+   "title": "Physics & information theory (extended)"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">A tensor network represents a tensor or quantum state by contracting shared indices among smaller tensors. Bond dimensions specify the ranges of the contracted indices.</p>\n<p class=\"entry-scope\">PhysProof’s TensorNetwork record supplies a graph and symmetric bond dimensions, but no vertex tensors or contraction. Its HaPPYCode carries an opaque perfection premise, and holographicEntropy is defined from a supplied cut size. These structures alone do not derive a physical spacetime geometry or an entanglement-area law.</p>\n<p class=\"entry-scope\">Explicit finite tensors are built separately. <code>FourQutritPerfectTensor</code> is the four-qutrit state with amplitude 1/3 on the nine words (i, j, i+j, i+2j) over ℤ/3: every two-site marginal is maximally mixed and each balanced flattening, rescaled by 3, is unitary. <code>TwoPerfectTensorContraction</code> contracts two copies along one qutrit bond into a normalized six-qutrit boundary state; for two specified boundary regions its entropy, computed from actual partial traces, equals the graph min-cut times log 3. Neither builds a <code>HaPPYCode</code> or discharges <code>IsPerfectHaPPY</code>, and they prove no tiling or general network theorem.</p>\n<!--P:tensor-network--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Small tables are joined by summing over matching labels. A wiring diagram records the connections, but calculating the result also requires the tables themselves.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/TensorNetwork.lean</code>, <code>PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean</code>, <code>PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean</code>, <a href=\"https://arxiv.org/abs/1306.2164\" target=\"_blank\" rel=\"noopener\">1306.2164</a>.</p>\n",
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+   "sources": [
+    "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+    "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+    "https://arxiv.org/abs/1306.2164"
+   ],
+   "scope": "Direct inspection, at the recorded Git revision, of the cited local definitions, theorem statements, docstrings and module headers for every PhysProof-scope sentence of the entry, changed or unchanged, plus a scratch #print axioms census of each declaration the entry calls proved or placeholder, elaborated against the main checkout's build of that revision. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay of the sources, an axiom census of the whole project or independent confirmation of imported dependencies."
+  },
+  "match_terms": [
+   "tensor network",
+   "tensor networks",
+   "MERA",
+   "HaPPY code"
+  ],
+  "source_references": [
+   "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+   "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+   "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+   "https://arxiv.org/abs/1306.2164"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Revision of an existing entry: sentences that the source at the recorded revision contradicts were replaced, and statements of separately proved finite constructions were added beside the unchanged placeholder admissions; every change is listed with old and new text in the receipt. Definition, scope, analogy and matching phrases were re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+    "sha256_if_local": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; TensorNetwork (line 123); HaPPYCode (line 220); IsPerfectHaPPY (line 204); IsPerfectHaPPY.placeholder (line 208); HaPPYCode.holographicEntropy (line 242)",
+    "supports": "Unchanged sentences re-checked: TensorNetwork holds a SimpleGraph and symmetric bond dimensions only; HaPPYCode's isPerfect field is the opaque IsPerfectHaPPY, supplied by axiom (census: trivialHaPPYCode depends on IsPerfectHaPPY.placeholder); holographicEntropy uses a supplied cut size. A BASE grep finds HaPPYCode and IsPerfectHaPPY only here and in PhysProof/Axioms/MathLibDebt.lean."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+    "sha256_if_local": "6afc150fb0a5c79aad14d9ac6421dbdaff544483559ed3f02cdc1697e27be225",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; state (line 69); state_amplitude (line 71); all_balanced_marginals (line 122); scaledFlattening_unitary (line 185)",
+    "supports": "state is the pure four-qutrit state with amplitude 1/3 exactly when c = a+b and d = a+2b over ZMod 3; for each of the cuts AB|CD, AC|BD, AD|BC both two-site marginals are uniform (all six pairs); each balanced flattening times 3 is unitary. Header: no network contraction, HaPPY tiling or opaque tensor-network proposition is asserted; the file does not import TensorNetwork.lean."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+    "sha256_if_local": "fafe7d322bf6490fd613af0a9f8f8381ee88d99c9a34c01a67358da1c1a1b6fc",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; raw (line 23); boundaryKet (line 56); minCut (line 243); two_cut_entropy_identity (line 272)",
+    "supports": "raw sums over one shared qutrit index of two copies; boundaryKet rescales by √3 to a normalized six-qutrit ket; two_cut_entropy_identity equates the von Neumann entropies of two specified regions with minCut × log 3 on the explicit 8-vertex graph. Header: only these two regions; no arbitrary network statement."
+   },
+   {
+    "path_or_url": "https://arxiv.org/abs/1306.2164",
+    "revision_or_access_date": "Accessed 2026-10-11 (carried forward from the 2026-10-11 receipt; not re-fetched in this revision)",
+    "lines_or_sections": "Abstract and tensor-network introduction",
+    "supports": "Tensor-network representation by contracting shared indices (general-concept sentences, unchanged)."
+   }
+  ],
+  "findings": "Revision (scope drift). The BASE review was still bound at BASE (TensorNetwork.lean is unchanged since 1b243a5), so this replaces a fresh review rather than a stale one; the motive is the scope drift recorded in META/glossary-module-review-2026-11-15/foundations.json (entry_scope_drift). The BASE paragraph is kept verbatim because it is still true of the TensorNetwork and HaPPYCode records; the new paragraph names the explicit finite tensors and states that they neither build a HaPPYCode nor discharge IsPerfectHaPPY. Purity of the cited results is from the census (propext, Classical.choice, Quot.sound).",
+  "disposition": "corrected-and-source-reviewed",
+  "changes": [
+   {
+    "kind": "added-source",
+    "old": "These structures alone do not derive a physical spacetime geometry or an entanglement-area law.</p>",
+    "new": "These structures alone do not derive a physical spacetime geometry or an entanglement-area law.</p>\n<p class=\"entry-scope\">Explicit finite tensors are built separately. <code>FourQutritPerfectTensor</code> is the four-qutrit state with amplitude 1/3 on the nine words (i, j, i+j, i+2j) over ℤ/3: every two-site marginal is maximally mixed and each balanced flattening, rescaled by 3, is unitary. <code>TwoPerfectTensorContraction</code> contracts two copies along one qutrit bond into a normalized six-qutrit boundary state; for two specified boundary regions its entropy, computed from actual partial traces, equals the graph min-cut times log 3. Neither builds a <code>HaPPYCode</code> or discharges <code>IsPerfectHaPPY</code>, and they prove no tiling or general network theorem.</p>",
+    "reason": "The unchanged paragraph is true of the TensorNetwork and HaPPYCode records, but the entry read as if PhysProof had no explicit tensor or contraction; FourQutritPerfectTensor and TwoPerfectTensorContraction construct both."
+   },
+   {
+    "kind": "reference-line",
+    "old": "Source review: <code>PhysProof/Foundations/Pregeometry/TensorNetwork.lean</code>",
+    "new": "Source review: <code>PhysProof/Foundations/Pregeometry/TensorNetwork.lean</code>, <code>PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean</code>, <code>PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean</code>",
+    "reason": "Names the two sources of the new paragraph in the visible source line."
+   }
+  ],
+  "replaces": {
+   "base_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "base_content_sha256": "6c503398429cce25424aca531abaa5223cab616cc3ce20ee048bce2297ba0ce6",
+   "base_review_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/tensor-network.json",
+    "sha256": "b2fbc63c8e209fde514b459c16ad4d104c76ee2649585c571a7e05a8975098b1"
+   },
+   "base_review_date": "2026-10-11",
+   "base_review_source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  },
+  "verification_limit": "Source inspection at the recorded Git revision and a scratch axiom census of the cited declarations; not a fresh kernel replay of the sources, a whole-project axiom census, an experimental replication or a proof of empirical premises."
+ }
+}

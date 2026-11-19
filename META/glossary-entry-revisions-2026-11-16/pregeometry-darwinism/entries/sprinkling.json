@@ -1,0 +1,109 @@
+{
+ "id": "sprinkling",
+ "title": "causal set sprinkling",
+ "category": {
+  "id": "sec-extended",
+  "title": "Physics & information theory (extended)"
+ },
+ "aliases": [],
+ "html": "<p class=\"entry-definition\">A Poisson sprinkling samples spacetime points according to volume, with mean count ρV in a region of volume V, and inherits the spacetime causal order.</p>\n<p class=\"entry-scope\">PhysProof’s Sprinkling is a finite injectively embedded point set with a positive density label. It carries no probability measure or Poisson count law. Its order properties follow from the embedding and its finiteness is built in; the expected-count claim remains an opaque placeholder.</p>\n<p class=\"entry-scope\">Actual Poisson constructions are separate. The finite-volume sample of the PoissonSpatial modules draws a Poisson number of iid positions from a probability law: each measurable region’s count is Poisson, counts in finitely many disjoint regions are independent, and positions are almost surely distinct for an atomless law. On four-dimensional Minkowski coordinates, the PoissonMinkowski modules build a locally finite Poisson random measure with mean count density times four-volume on every measurable region and a law invariant under the restricted Poincaré group; its points are almost surely distinct, and for every sample the retained points form a countable locally finite causal set. Neither instantiates the finite Sprinkling record; curved manifolds and a probability law on abstract causal sets are not covered.</p>\n<!--P:sprinkling--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Random dots can sample a region without a preferred regular grid. A fixed finite collection of dots does not by itself establish the claimed sampling distribution.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>, <code>PhysProof/Foundations/Pregeometry/PoissonSpatial.lean</code>, <code>PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean</code>, <code>PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean</code>, <a href=\"https://arxiv.org/html/1903.11544\" target=\"_blank\" rel=\"noopener\">1903.11544</a>.</p>\n",
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+  "sources": [
+   "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+   "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
+   "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean",
+   "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean",
+   "https://arxiv.org/html/1903.11544"
+  ],
+  "scope": "Direct inspection, at the recorded Git revision, of the cited local definitions, theorem statements, docstrings and module headers for every PhysProof-scope sentence of the entry, changed or unchanged, plus a scratch #print axioms census of each declaration the entry calls proved or placeholder, elaborated against the main checkout's build of that revision. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay of the sources, an axiom census of the whole project or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "79eda8d42a48c9216ffe18c223ee16b95b2b9b7f48d566c710372f536c8a1986",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/sprinkling.json",
+   "sha256": "563cb2cef646d6881f745564a8bfb3d50ab5382ffb0e0d8658bb2305e9df3f66"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+    "sha256": "dd1bc94233c1be7e8ae72735c377355a48ed1318f157106f46af37eac52af4e3"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+    "sha256": "eb5fd01aecb61bc5fe92367be7add7e9dbe19c5bb307eff7b7d2d2f23ec765b5"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
+    "sha256": "0317e79a234fb43ca4c26a70d31c748bcee8dd9640c91a990e0998b41e1d5f3c"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean",
+    "sha256": "2326a39598685c0cdefe0a8cfbd599c10c102f4d9c0d7b70244d24140123c962"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+    "sha256": "6895df93e857bb5a446f466512160d58d9aea3ecc9f4bc0679354bbb7210e484"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+    "sha256": "f45271f5cd215e2771c175f7553a69521bab5af132176a4244e09a61df39e785"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+    "sha256": "6baeecf282a869964fdd7efc613d5c85bc01b0ab2535fca195a7731713626195"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+    "sha256": "1598692a9ab903e33d581f10d70e1d95978d50980ff0927d9d27ccad9cdc97eb"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+    "sha256": "d58c4cb5285d6a6b544775040a43025b487562078ae906bdaf6d377bdc10f353"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+    "sha256": "4e56091fb9fca4fd460031e726246740c2a0f85d89e8ffa861fb0ca42f751947"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+    "sha256": "7908d3871ea6cb61d29281551412e53465cc64c8be4604da240b04b3234912e6"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean",
+    "sha256": "ecc26e4bd3cc080d6a487a2fb906058764254fd20d6e51be20452705d1d636f3"
+   }
+  ]
+ },
+ "match_terms": [
+  "causal set sprinkling",
+  "Poisson sprinkling"
+ ],
+ "source_references": [
+  "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+  "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+  "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
+  "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean",
+  "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+  "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+  "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+  "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+  "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+  "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+  "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+  "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean",
+  "https://arxiv.org/html/1903.11544"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Revision of an existing entry: sentences that the source at the recorded revision contradicts were replaced, and statements of separately proved finite constructions were added beside the unchanged placeholder admissions; every change is listed with old and new text in the receipt. Definition, scope, analogy and matching phrases were re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+ }
+}

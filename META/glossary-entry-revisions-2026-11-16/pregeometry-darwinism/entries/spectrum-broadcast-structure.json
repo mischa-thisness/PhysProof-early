@@ -1,0 +1,79 @@
+{
+ "id": "spectrum-broadcast-structure",
+ "title": "Spectrum broadcast structure (SBS)",
+ "category": {
+  "id": "sec-physics",
+  "title": "Physics"
+ },
+ "aliases": [],
+ "html": "<p class=\"entry-definition\">A spectrum broadcast structure is a state of the form ∑ᵢpᵢ|i⟩⟨i|⊗ρᵢ¹⊗…⊗ρᵢᴺ with mutually orthogonal conditional supports within each environment fragment.</p>\n<p class=\"entry-scope\">It models locally distinguishable redundant classical records under its factorization conditions. Claims relating approximate SBS and quantum Darwinism need their own hypotheses; no universal ranking of all objectivity formalisms is asserted.</p>\n<p class=\"entry-scope\">PhysProof’s <code>SpectrumBroadcastStructure</code> record stores pointer states, weights and orthogonal fragment records but no joint state, and <code>sbs_characterization</code> only returns its orthogonality field. Separate finite modules treat three fragments in a fixed pointer basis: a state has this form there (<code>FixedPointerSBS3</code>) exactly when it has no pointer coherence, each fragment’s records carry the full pointer information, and the pointer-conditioned fragments have zero total correlation (<code>arbitrary_state_sbs_iff</code>). Under saturated local records, a trace-distance bound to an explicit SBS state and a criterion for SBS in some basis (<code>exists_basis_sbs_iff</code>) follow; a GHZ-type state has perfect local records but no SBS in any basis. The Le–Olaya-Castro approximate converse remains the opaque placeholder <code>StrongQDImpliesApproxSBS</code>, asserted by axiom.</p>\n\n<p>Source: <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean</code>, <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean</code>, <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean</code></p>\n",
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+  "sources": [
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+   "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+   "https://arxiv.org/html/1312.6588v2"
+  ],
+  "scope": "Direct inspection, at the recorded Git revision, of the cited local definitions, theorem statements, docstrings and module headers for every PhysProof-scope sentence of the entry, changed or unchanged, plus a scratch #print axioms census of each declaration the entry calls proved or placeholder, elaborated against the main checkout's build of that revision. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay of the sources, an axiom census of the whole project or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "c6ba95fb779ce0a56a0c60e41c9d3a37954d2aa553372dc3deb9f7abb1f2a5db",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/spectrum-broadcast-structure.json",
+   "sha256": "0e8556bbd18cfb57c97ca1ba8cf61d6b4382c1f27d736b7067fd727a282c474d"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+    "sha256": "cdde44b1b06817e99c8a2f2504d7c1f1d081e1b8de7be57803c4cc8a91cb9e70"
+   },
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+    "sha256": "67d5ca31cd2698ec288baecb378597afa24043a1f7cad7fed09346aebb520057"
+   },
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+    "sha256": "de6d6102fb28974c1a351250f9006747bde0e1a5ee3a4e07bace5c451156d191"
+   },
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+    "sha256": "91bbc8bf2b7187c2c3b367af4ff536fe9a4512996d21a9eb3804546e0ce4c5d3"
+   },
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+    "sha256": "75cbd0a0ba3f68abcd30702d889211f59f56016ab73e525a0ec2aae1e08a601d"
+   },
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+    "sha256": "dceb5fbcbe59621b050b5c7d24e7cc4cd286a1cc54e1432244d7bd06c492a1a1"
+   },
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+    "sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6"
+   }
+  ]
+ },
+ "match_terms": [
+  "spectrum broadcast structure",
+  "SBS"
+ ],
+ "source_references": [
+  "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+  "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+  "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+  "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+  "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+  "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+  "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+  "https://arxiv.org/html/1312.6588v2"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Revision of an existing entry: sentences that the source at the recorded revision contradicts were replaced, and statements of separately proved finite constructions were added beside the unchanged placeholder admissions; every change is listed with old and new text in the receipt. Definition, scope, analogy and matching phrases were re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+ }
+}

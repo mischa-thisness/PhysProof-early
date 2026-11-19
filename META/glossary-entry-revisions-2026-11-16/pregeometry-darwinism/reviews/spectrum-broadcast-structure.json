@@ -1,0 +1,132 @@
+{
+ "id": "spectrum-broadcast-structure",
+ "entry": {
+  "id": "spectrum-broadcast-structure",
+  "title": "Spectrum broadcast structure (SBS)",
+  "category": {
+   "id": "sec-physics",
+   "title": "Physics"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">A spectrum broadcast structure is a state of the form ∑ᵢpᵢ|i⟩⟨i|⊗ρᵢ¹⊗…⊗ρᵢᴺ with mutually orthogonal conditional supports within each environment fragment.</p>\n<p class=\"entry-scope\">It models locally distinguishable redundant classical records under its factorization conditions. Claims relating approximate SBS and quantum Darwinism need their own hypotheses; no universal ranking of all objectivity formalisms is asserted.</p>\n<p class=\"entry-scope\">PhysProof’s <code>SpectrumBroadcastStructure</code> record stores pointer states, weights and orthogonal fragment records but no joint state, and <code>sbs_characterization</code> only returns its orthogonality field. Separate finite modules treat three fragments in a fixed pointer basis: a state has this form there (<code>FixedPointerSBS3</code>) exactly when it has no pointer coherence, each fragment’s records carry the full pointer information, and the pointer-conditioned fragments have zero total correlation (<code>arbitrary_state_sbs_iff</code>). Under saturated local records, a trace-distance bound to an explicit SBS state and a criterion for SBS in some basis (<code>exists_basis_sbs_iff</code>) follow; a GHZ-type state has perfect local records but no SBS in any basis. The Le–Olaya-Castro approximate converse remains the opaque placeholder <code>StrongQDImpliesApproxSBS</code>, asserted by axiom.</p>\n\n<p>Source: <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean</code>, <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean</code>, <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean</code></p>\n",
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+   "sources": [
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+    "https://arxiv.org/html/1312.6588v2"
+   ],
+   "scope": "Direct inspection, at the recorded Git revision, of the cited local definitions, theorem statements, docstrings and module headers for every PhysProof-scope sentence of the entry, changed or unchanged, plus a scratch #print axioms census of each declaration the entry calls proved or placeholder, elaborated against the main checkout's build of that revision. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay of the sources, an axiom census of the whole project or independent confirmation of imported dependencies."
+  },
+  "match_terms": [
+   "spectrum broadcast structure",
+   "SBS"
+  ],
+  "source_references": [
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+   "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+   "https://arxiv.org/html/1312.6588v2"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Revision of an existing entry: sentences that the source at the recorded revision contradicts were replaced, and statements of separately proved finite constructions were added beside the unchanged placeholder admissions; every change is listed with old and new text in the receipt. Definition, scope, analogy and matching phrases were re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+    "sha256_if_local": "cdde44b1b06817e99c8a2f2504d7c1f1d081e1b8de7be57803c4cc8a91cb9e70",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; SpectrumBroadcastStructure (line 184); sbs_characterization (line 444); StrongQDImpliesApproxSBS (line 480); strong_qd_implies_approx_sbs (line 504)",
+    "supports": "The record has pointer_states, weights, env_states and orthogonal_supports, no joint density operator; sbs_characterization returns orthogonal_supports (its docstring: accessor-level). StrongQDImpliesApproxSBS is opaque and strong_qd_implies_approx_sbs is an axiom of that type (census)."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+    "sha256_if_local": "67d5ca31cd2698ec288baecb378597afa24043a1f7cad7fed09346aebb520057",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; ActiveOrthogonal (line 306); FixedPointerSBS3 (line 320); totalCorrelation (line 212)",
+    "supports": "FixedPointerSBS3 p ρ: three-fragment matrix reconstruction in the fixed pointer basis with normalized factor states and orthogonal records on active branches; totalCorrelation of a three-fragment state."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+    "sha256_if_local": "de6d6102fb28974c1a351250f9006747bde0e1a5ee3a4e07bace5c451156d191",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; LocalInformationSaturation (line 464)",
+    "supports": "Each fragment's cq record ensemble has mutual information equal to the pointer Shannon entropy."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+    "sha256_if_local": "91bbc8bf2b7187c2c3b367af4ff536fe9a4512996d21a9eb3804546e0ce4c5d3",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; quantumConditionalCorrelation (line 433); quantum_sbs_iff (line 511)",
+    "supports": "quantumConditionalCorrelation = weighted total correlation of the pointer-conditioned fragment states."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+    "sha256_if_local": "75cbd0a0ba3f68abcd30702d889211f59f56016ab73e525a0ec2aae1e08a601d",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; pointerPrior (line 90); pointerConditional (line 132); dephasingGap (line 263); arbitrary_state_sbs_iff (line 322); arbitrary_state_sbs_approximation (line 338)",
+    "supports": "For an arbitrary finite state: FixedPointerSBS3 (pointerPrior ρ) ρ iff dephasingGap ρ = 0 (no pointer coherence), LocalInformationSaturation and zero conditional correlation; under saturation an explicit SBS reference within trace distance √gap + √C. Header: the pointer basis is fixed."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+    "sha256_if_local": "dceb5fbcbe59621b050b5c7d24e7cc4cd286a1cc54e1432244d7bd06c492a1a1",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; OriginalLocalSaturation (line 177)",
+    "supports": "Saturation of the original single-fragment reductions, the hypothesis of exists_basis_sbs_iff."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+    "sha256_if_local": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; exists_basis_sbs_iff (line 262); ghz_every_basis_obstruction (line 280)",
+    "supports": "Under OriginalLocalSaturation, SBS in some basis iff zero attained common pointer loss and zero conditional total correlation; the GHZ-type coherentDensity has perfect local records and no SBS in any basis."
+   },
+   {
+    "path_or_url": "https://arxiv.org/html/1312.6588v2",
+    "revision_or_access_date": "Accessed 2026-10-11 (carried forward from the 2026-10-11 receipt; not re-fetched in this revision)",
+    "lines_or_sections": "Section II.1, equations 1–2; Section II.2",
+    "supports": "Product conditional records and strong-independence assumptions (general-concept sentences, unchanged)."
+   }
+  ],
+  "findings": "Revision (scope drift). The BASE review was stale at BASE (its SpectrumBroadcast.lean snapshot 1643bf6d differs; between the two revisions only one import line and the REFERENCES block changed). Definition and existing scope sentences are kept verbatim. The new paragraph separates the accessor-level record from the finite, three-fragment, fixed-pointer criteria and states the Le–Olaya-Castro converse exactly as the source does: an opaque placeholder Prop asserted by the axiom strong_qd_implies_approx_sbs; no axiom count is given. 'Under saturated local records' covers two distinct hypotheses, LocalInformationSaturation for the trace-distance bound and OriginalLocalSaturation for exists_basis_sbs_iff; both are recorded above. The source line keeps the entry's existing 'Source:' style.",
+  "disposition": "corrected-and-source-reviewed",
+  "changes": [
+   {
+    "kind": "added-source",
+    "old": "no universal ranking of all objectivity formalisms is asserted.</p>",
+    "new": "no universal ranking of all objectivity formalisms is asserted.</p>\n<p class=\"entry-scope\">PhysProof’s <code>SpectrumBroadcastStructure</code> record stores pointer states, weights and orthogonal fragment records but no joint state, and <code>sbs_characterization</code> only returns its orthogonality field. Separate finite modules treat three fragments in a fixed pointer basis: a state has this form there (<code>FixedPointerSBS3</code>) exactly when it has no pointer coherence, each fragment’s records carry the full pointer information, and the pointer-conditioned fragments have zero total correlation (<code>arbitrary_state_sbs_iff</code>). Under saturated local records, a trace-distance bound to an explicit SBS state and a criterion for SBS in some basis (<code>exists_basis_sbs_iff</code>) follow; a GHZ-type state has perfect local records but no SBS in any basis. The Le–Olaya-Castro approximate converse remains the opaque placeholder <code>StrongQDImpliesApproxSBS</code>, asserted by axiom.</p>",
+    "reason": "The entry said nothing about what PhysProof formalizes; the record is accessor-level, finite three-fragment criteria are proved separately, and the approximate converse is an opaque placeholder with an axiom."
+   },
+   {
+    "kind": "reference-line",
+    "old": "<p>Source: <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean</code></p>",
+    "new": "<p>Source: <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean</code>, <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean</code>, <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean</code></p>",
+    "reason": "Names the sources of the new criteria in the visible source line."
+   }
+  ],
+  "replaces": {
+   "base_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "base_content_sha256": "813ffd09e50fe5b21f8933d57192042a12a4b3c600885babcf767962e03ae7e8",
+   "base_review_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/spectrum-broadcast-structure.json",
+    "sha256": "622cf08c78875bb0e49132f228709b9283ea212abbca2c4ddcd35457d07edc5a"
+   },
+   "base_review_date": "2026-10-11",
+   "base_review_source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  },
+  "verification_limit": "Source inspection at the recorded Git revision and a scratch axiom census of the cited declarations; not a fresh kernel replay of the sources, a whole-project axiom census, an experimental replication or a proof of empirical premises."
+ }
+}

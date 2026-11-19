@@ -1,0 +1,57 @@
+{
+ "id": "tensor-network",
+ "title": "tensor network (MERA / HaPPY)",
+ "category": {
+  "id": "sec-extended",
+  "title": "Physics & information theory (extended)"
+ },
+ "aliases": [],
+ "html": "<p class=\"entry-definition\">A tensor network represents a tensor or quantum state by contracting shared indices among smaller tensors. Bond dimensions specify the ranges of the contracted indices.</p>\n<p class=\"entry-scope\">PhysProof’s TensorNetwork record supplies a graph and symmetric bond dimensions, but no vertex tensors or contraction. Its HaPPYCode carries an opaque perfection premise, and holographicEntropy is defined from a supplied cut size. These structures alone do not derive a physical spacetime geometry or an entanglement-area law.</p>\n<p class=\"entry-scope\">Explicit finite tensors are built separately. <code>FourQutritPerfectTensor</code> is the four-qutrit state with amplitude 1/3 on the nine words (i, j, i+j, i+2j) over ℤ/3: every two-site marginal is maximally mixed and each balanced flattening, rescaled by 3, is unitary. <code>TwoPerfectTensorContraction</code> contracts two copies along one qutrit bond into a normalized six-qutrit boundary state; for two specified boundary regions its entropy, computed from actual partial traces, equals the graph min-cut times log 3. Neither builds a <code>HaPPYCode</code> or discharges <code>IsPerfectHaPPY</code>, and they prove no tiling or general network theorem.</p>\n<!--P:tensor-network--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Small tables are joined by summing over matching labels. A wiring diagram records the connections, but calculating the result also requires the tables themselves.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/TensorNetwork.lean</code>, <code>PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean</code>, <code>PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean</code>, <a href=\"https://arxiv.org/abs/1306.2164\" target=\"_blank\" rel=\"noopener\">1306.2164</a>.</p>\n",
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+  "sources": [
+   "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+   "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+   "https://arxiv.org/abs/1306.2164"
+  ],
+  "scope": "Direct inspection, at the recorded Git revision, of the cited local definitions, theorem statements, docstrings and module headers for every PhysProof-scope sentence of the entry, changed or unchanged, plus a scratch #print axioms census of each declaration the entry calls proved or placeholder, elaborated against the main checkout's build of that revision. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay of the sources, an axiom census of the whole project or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "dbbfc747dc34daa3d26442ce14543e084c2f17e0b50f901a0e8b41ff6ddfbc2a",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/tensor-network.json",
+   "sha256": "45c344d0597375fdd4aaaa23fdfef7bbbcd5d2484755dfb0b777ff8f5784c133"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+    "sha256": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+    "sha256": "6afc150fb0a5c79aad14d9ac6421dbdaff544483559ed3f02cdc1697e27be225"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+    "sha256": "fafe7d322bf6490fd613af0a9f8f8381ee88d99c9a34c01a67358da1c1a1b6fc"
+   }
+  ]
+ },
+ "match_terms": [
+  "tensor network",
+  "tensor networks",
+  "MERA",
+  "HaPPY code"
+ ],
+ "source_references": [
+  "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+  "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+  "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+  "https://arxiv.org/abs/1306.2164"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Revision of an existing entry: sentences that the source at the recorded revision contradicts were replaced, and statements of separately proved finite constructions were added beside the unchanged placeholder admissions; every change is listed with old and new text in the receipt. Definition, scope, analogy and matching phrases were re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+ }
+}

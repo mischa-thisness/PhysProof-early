@@ -1,0 +1,177 @@
+{
+ "id": "sprinkling",
+ "entry": {
+  "id": "sprinkling",
+  "title": "causal set sprinkling",
+  "category": {
+   "id": "sec-extended",
+   "title": "Physics & information theory (extended)"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">A Poisson sprinkling samples spacetime points according to volume, with mean count ρV in a region of volume V, and inherits the spacetime causal order.</p>\n<p class=\"entry-scope\">PhysProof’s Sprinkling is a finite injectively embedded point set with a positive density label. It carries no probability measure or Poisson count law. Its order properties follow from the embedding and its finiteness is built in; the expected-count claim remains an opaque placeholder.</p>\n<p class=\"entry-scope\">Actual Poisson constructions are separate. The finite-volume sample of the PoissonSpatial modules draws a Poisson number of iid positions from a probability law: each measurable region’s count is Poisson, counts in finitely many disjoint regions are independent, and positions are almost surely distinct for an atomless law. On four-dimensional Minkowski coordinates, the PoissonMinkowski modules build a locally finite Poisson random measure with mean count density times four-volume on every measurable region and a law invariant under the restricted Poincaré group; its points are almost surely distinct, and for every sample the retained points form a countable locally finite causal set. Neither instantiates the finite Sprinkling record; curved manifolds and a probability law on abstract causal sets are not covered.</p>\n<!--P:sprinkling--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Random dots can sample a region without a preferred regular grid. A fixed finite collection of dots does not by itself establish the claimed sampling distribution.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>, <code>PhysProof/Foundations/Pregeometry/PoissonSpatial.lean</code>, <code>PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean</code>, <code>PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean</code>, <a href=\"https://arxiv.org/html/1903.11544\" target=\"_blank\" rel=\"noopener\">1903.11544</a>.</p>\n",
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+   "sources": [
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean",
+    "https://arxiv.org/html/1903.11544"
+   ],
+   "scope": "Direct inspection, at the recorded Git revision, of the cited local definitions, theorem statements, docstrings and module headers for every PhysProof-scope sentence of the entry, changed or unchanged, plus a scratch #print axioms census of each declaration the entry calls proved or placeholder, elaborated against the main checkout's build of that revision. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay of the sources, an axiom census of the whole project or independent confirmation of imported dependencies."
+  },
+  "match_terms": [
+   "causal set sprinkling",
+   "Poisson sprinkling"
+  ],
+  "source_references": [
+   "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+   "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+   "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
+   "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean",
+   "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+   "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean",
+   "https://arxiv.org/html/1903.11544"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Revision of an existing entry: sentences that the source at the recorded revision contradicts were replaced, and statements of separately proved finite constructions were added beside the unchanged placeholder admissions; every change is listed with old and new text in the receipt. Definition, scope, analogy and matching phrases were re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+    "sha256_if_local": "dd1bc94233c1be7e8ae72735c377355a48ed1318f157106f46af37eac52af4e3",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; Sprinkling (line 130); SprinklingExpectedCountHolds (line 248); SprinklingExpectedCountHolds.placeholder (line 249); sprinklingExpectedCount (line 255); sprinklingLocallyFinite (line 274)",
+    "supports": "Unchanged sentences re-checked: Sprinkling is a finite (Fintype) point type with an injective embedding and density_pos, no probability measure; order properties come from the embedding; SprinklingExpectedCountHolds is opaque and asserted by axiom (census: sprinklingExpectedCount depends on SprinklingExpectedCountHolds.placeholder)."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+    "sha256_if_local": "eb5fd01aecb61bc5fe92367be7add7e9dbe19c5bb307eff7b7d2d2f23ec765b5",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; placementLaw (line 58); spatialLaw (line 66); countIn (line 92); expected_count (line 167)",
+    "supports": "spatialLaw r μ: Poisson(r) sample size independent of an iid position sequence with probability law μ, retaining the first N positions with multiplicity; regional mean r·μ(A). Header: no infinite-spacetime process or Lorentz covariance in this file."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
+    "sha256_if_local": "0317e79a234fb43ca4c26a70d31c748bcee8dd9640c91a990e0998b41e1d5f3c",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; countIn_law (line 180)",
+    "supports": "The count in every measurable region has the Poisson law of intensity r·μ(A)."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean",
+    "sha256_if_local": "2326a39598685c0cdefe0a8cfbd599c10c102f4d9c0d7b70244d24140123c962",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; countIn_iIndepFun_of_pairwise_disjoint (line 167)",
+    "supports": "Counts in any finite family of pairwise-disjoint measurable regions are mutually independent."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+    "sha256_if_local": "6895df93e857bb5a446f466512160d58d9aea3ecc9f4bc0679354bbb7210e484",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; spatialLaw_ae_noCollisions (line 85)",
+    "supports": "With null singletons (atomless law) and a measurable diagonal, retained positions are almost surely distinct."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+    "sha256_if_local": "f45271f5cd215e2771c175f7553a69521bab5af132176a4244e09a61df39e785",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; Spacetime (line 50); samplingLaw (line 124); sampleMeasure_isLocallyFinite (line 205); countingMeasureLaw (line 225)",
+    "supports": "Spacetime is four-dimensional coordinate space; independent finite-volume Poisson samples on radial shells are summed into a random counting measure on all of it, locally finite for every sample."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+    "sha256_if_local": "6baeecf282a869964fdd7efc613d5c85bc01b0ab2535fca195a7731713626195",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; expected_mass (line 89)",
+    "supports": "Expected mass equals density times four-volume on every measurable region, infinite volumes included (extended nonnegative values)."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+    "sha256_if_local": "1598692a9ab903e33d581f10d70e1d95978d50980ff0927d9d27ccad9cdc97eb",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; finiteVolume_count_law (line 226); finiteVolume_counts_iIndepFun (line 182)",
+    "supports": "Every measurable finite-volume region has a Poisson count of mean density times volume; finitely many disjoint such regions have independent counts (the Poisson random-measure property)."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+    "sha256_if_local": "d58c4cb5285d6a6b544775040a43025b487562078ae906bdaf6d377bdc10f353",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; countingMeasureLaw_lorentz (line 145)",
+    "supports": "The whole-spacetime law of the random measure is invariant under the restricted Lorentz group."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+    "sha256_if_local": "4e56091fb9fca4fd460031e726246740c2a0f85d89e8ffa861fb0ca42f751947",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; countingMeasureLaw_poincare (line 212)",
+    "supports": "The law is invariant under every element of PoincareGroup, defined in Physics/QFT/Axioms/PoincareGroup.lean as MinkowskiSpace × RestrictedLorentzGroup."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+    "sha256_if_local": "7908d3871ea6cb61d29281551412e53465cc64c8be4604da240b04b3234912e6",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; samplingLaw_ae_simple (line 161)",
+    "supports": "Almost surely every singleton has mass at most one (distinct points), simultaneously for all points."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean",
+    "sha256_if_local": "ecc26e4bd3cc080d6a487a2fb906058764254fd20d6e51be20452705d1d636f3",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; retainedCausalSet (line 165); retained_Icc_finite (line 158)",
+    "supports": "For every sample the retained locations carry a Pregeometry.CausalSet instance (countable, locally finite causal order). Header: no measurable space or probability law on abstract causal sets is constructed."
+   },
+   {
+    "path_or_url": "https://arxiv.org/html/1903.11544",
+    "revision_or_access_date": "Accessed 2026-10-11 (carried forward from the 2026-10-11 receipt; not re-fetched in this revision)",
+    "lines_or_sections": "Sections 3 and 4.1, equations 14–18",
+    "supports": "Poisson embedding at density ρ with mean count ρV (general-concept sentence, unchanged)."
+   }
+  ],
+  "findings": "Revision (scope drift). The BASE scope paragraph is kept verbatim: it is true of the finite Sprinkling record, and the expected-count placeholder is unchanged. A paragraph is added for the two actual Poisson constructions. The scouts' proposed wording said the finite-volume construction still lacks infinite volume and Lorentz covariance; a BASE grep for 'Poisson' found the PhysProof/Physics/QFT/FreeField/PoissonMinkowski* family, which constructs a locally finite Poisson random measure on all of four-dimensional Minkowski coordinates with restricted-Poincaré-invariant law, almost-sure simplicity and a causal-set instance for every sample, so that wording would have been false and is not used. Neither family builds a Sprinkling value (grep: no 'Sprinkling' term in their declarations; the Minkowski sample is infinite while the record is finite). Curved manifolds and a law on abstract causal sets are stated as not covered by these constructions, per the module headers, without a project-wide negative claim.",
+  "disposition": "corrected-and-source-reviewed",
+  "changes": [
+   {
+    "kind": "added-source",
+    "old": "the expected-count claim remains an opaque placeholder.</p>",
+    "new": "the expected-count claim remains an opaque placeholder.</p>\n<p class=\"entry-scope\">Actual Poisson constructions are separate. The finite-volume sample of the PoissonSpatial modules draws a Poisson number of iid positions from a probability law: each measurable region’s count is Poisson, counts in finitely many disjoint regions are independent, and positions are almost surely distinct for an atomless law. On four-dimensional Minkowski coordinates, the PoissonMinkowski modules build a locally finite Poisson random measure with mean count density times four-volume on every measurable region and a law invariant under the restricted Poincaré group; its points are almost surely distinct, and for every sample the retained points form a countable locally finite causal set. Neither instantiates the finite Sprinkling record; curved manifolds and a probability law on abstract causal sets are not covered.</p>",
+    "reason": "The unchanged scope paragraph correctly describes the finite Sprinkling record, but read as a whole the entry implied that PhysProof has no Poisson law at all; two separate actual Poisson constructions exist at BASE."
+   },
+   {
+    "kind": "reference-line",
+    "old": "Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>",
+    "new": "Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>, <code>PhysProof/Foundations/Pregeometry/PoissonSpatial.lean</code>, <code>PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean</code>, <code>PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean</code>",
+    "reason": "Names representative sources of the new paragraph in the visible source line."
+   }
+  ],
+  "replaces": {
+   "base_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "base_content_sha256": "128c5c00cb3c9b8e9d240852641a283adba4f783618dd3e81652be6c9cf0f32f",
+   "base_review_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/sprinkling.json",
+    "sha256": "20b1ca26ce8d5ae6a10b5ad3708fc6ffdb552fcca50a70324698d3c8d426a03a"
+   },
+   "base_review_date": "2026-10-11",
+   "base_review_source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  },
+  "verification_limit": "Source inspection at the recorded Git revision and a scratch axiom census of the cited declarations; not a fresh kernel replay of the sources, a whole-project axiom census, an experimental replication or a proof of empirical premises."
+ }
+}
