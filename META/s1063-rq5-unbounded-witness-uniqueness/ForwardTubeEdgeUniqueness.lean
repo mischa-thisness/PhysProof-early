@@ -25,8 +25,9 @@ and equal at every real point `x` to the connected smeared two-point function
 shown to agree inside the tube only under a norm bound (`TieWitness.eqOn_of_bounded`, by
 Phragmén–Lindelöf), so the zero-field theory's witnesses were shown to vanish only on `ℝ⁴`.
 That limitation was not a gap in the tree. `FreeScalarLocalityDomainExtension.
-eqOn_closedFutureTube_of_real` (in the build since 2026-10-26) already proves closed-tube
-uniqueness from real boundary values with no bound. On each complex line through a tube point
+eqOn_closedFutureTube_of_real` (in the tree since `d0b9d7d88`, 2026-10-26, and root-imported
+since `873f94ee9`, 2026-11-01) already proves closed-tube uniqueness from real boundary values
+with no bound. On each complex line through a tube point
 it glues the difference of the two functions to `0` across the real axis
 (`RealCenteredBallGluing.upper_boundary_unique`, which rests on the Morera-type gluing
 `RealAxisGluing.analyticOnNhd_glue`) and applies the identity theorem. This file transports
@@ -60,19 +61,22 @@ that theorem to the candidate's tube.
 ## Controls
 
 * `negative_energy_wave_unique`, `negative_energy_no_bounded_continuation`: the
-  negative-energy wave `exp(-i z₀)` is nonzero everywhere, and it is the only function that is
-  analytic on the tube, continuous on the closure and equal to `exp(-i x₀)` at real points. It
-  is unbounded on the tube, so the datum `exp(-i x₀)` has no bounded continuation at all.
-  Uniqueness pins `F`; it does not make `F` bounded and does not encode the sign of the energy.
-  Only the bound of `ForwardTubeTieBounded` does: `positive_energy_wave_bounded` shows that
-  `exp(i z₀)` continues `exp(i x₀)` with `‖·‖ ≤ 1` on the closed tube.
+  negative-energy wave `exp(-i z₀)` is nonzero everywhere, and every function that is analytic
+  on the tube, continuous on the closure and equal to `exp(-i x₀)` at real points equals it on
+  the closed tube. It is unbounded on the tube, so no function analytic on the tube and
+  continuous and bounded on the closure has boundary values `exp(-i x₀)`. Uniqueness pins `F`;
+  it does not make `F` bounded and does not encode the sign of the energy. The bound of
+  `ForwardTubeTieBounded` separates the two signs on this example:
+  `positive_energy_wave_bounded` shows that `exp(i z₀)` continues `exp(i x₀)` with `‖·‖ ≤ 1` on
+  the closed tube.
 * `unbounded_uniqueness_needs_closure_continuity`: if continuity is asked only on the open
   tube, uniqueness is false (the constant `1` and the function that is `1` on `ℝ⁴`, `0` on the
   tube). This is the uniqueness form of session 1062's `tie_without_closure_degenerate`.
   `controls/MutantDropClosure.lean` (must fail) leaves exactly the dropped clause unsolved.
-* `one_point_defect_control`: changing a continuous witness's value at one real point keeps
-  analyticity on the tube but destroys continuity on the closure, and the changed function is
-  not equal to the original on the closed tube. `controls/MutantOnePointDefect.lean` (must
+* `one_point_defect_control`: for a function analytic on the tube and continuous on the
+  closure, changing its value at one real point keeps analyticity on the tube but destroys
+  continuity on the closure, and the changed function is not equal to the original on the
+  closed tube. `controls/MutantOnePointDefect.lean` (must
   fail) claims the changed zero-field function is `0` on the closed tube and leaves the false
   goals `ContinuousOn … (closure cptTube)` and `0 = 1` unsolved.
 
