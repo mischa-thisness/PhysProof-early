@@ -1,0 +1,77 @@
+{
+ "id": "chiral-spinor",
+ "title": "Chiral (half-spin) spinor and Dirac spinor",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "Weyl representation",
+  "chiral representation",
+  "16 of Spin(10)"
+ ],
+ "match_terms": [
+  "chiral spinor",
+  "chiral spinors",
+  "half-spin representation",
+  "half-spin representations",
+  "half-spinor",
+  "half-spinors",
+  "Weyl spinor",
+  "Weyl spinors",
+  "Dirac spinor",
+  "Dirac spinors"
+ ],
+ "code_terms": [
+  "chiralRep",
+  "diracRep"
+ ],
+ "html": "<p class=\"entry-definition\">For even $n=2m$ the complexified <a href=\"#clifford-algebra\">Clifford algebra</a> of $\\mathbb R^n$ has one irreducible module $S$, of dimension $2^m$: the <strong>Dirac spinor</strong> space. Under the spin group it splits as $S^+\\oplus S^-$, two inequivalent irreducible <strong>half-spin</strong> (chiral, Weyl) representations of dimension $2^{m-1}$. They are the eigenspaces of the volume element $\\omega=e_1\\cdots e_n$, which anticommutes with vectors, so a single vector swaps them. A Lorentzian Dirac spinor has four components and two Weyl halves.</p>\n<p class=\"entry-scope\">PhysProof’s EuclideanSpin10 modules build them for $n=10$, Euclidean: <code>DiracSpace</code> is $\\mathbb C^{32}$ on five bits (<code>dirac_dimension</code>) with <code>diracRep</code>, and <code>chiral b</code> is the 16-dimensional span of basis spinors of one bit parity (<code>chiral_dimension</code>), which each gamma flips (<code>parity_flip</code>). The volume element acts by $i$ on <code>chiral false</code> and $-i$ on <code>chiral true</code> (<code>chiral_volume</code>), so every intertwiner from the first to the second is zero (<code>chiral_intertwiner_zero</code>) and they are not isomorphic; both are irreducible (<code>chiralRep_isIrreducible</code>) and unitary (<code>chiralUnitary</code>).</p>\n<p class=\"entry-scope\">The $\\mathfrak{so}(10)$ action $\\tfrac14\\sum A_{ij}\\gamma_i\\gamma_j$ is faithful on $S$ (<code>diracLieHom_injective</code>) and its symmetric cubic trace vanishes on each half (<code>chiralMatrixAction_cubic</code>). Reading a 16 as a fermion generation is physics: see <a href=\"#spin10-gut\">Spin(10) GUT</a>.</p>\n<!--P:chiral-spinor--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The 32 Dirac components split into two 16-component halves that rotations never mix, like light split by a polarizer; the volume element plays the polarizer, and a single gamma matrix (a reflection) swaps the halves. The picture omits that calling one half left-handed is a convention, and that in dimensions divisible by four each half is self-dual. Fidelity: 70/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> Five bits give $2^5=32$ basis spinors: 16 with an even number of ones (<code>chiral false</code>) and 16 with an odd number (<code>chiral true</code>).</p>\n<p class=\"entry-references\">Source review: <code>EuclideanSpin10Spinor.lean</code>, <code>EuclideanSpin10SpinorIrreducible.lean</code>, <code>EuclideanSpin10SpinorUnitary.lean</code>, <code>EuclideanSpin10LieAction.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Spin_representation\" target=\"_blank\" rel=\"noopener\">Spin representation</a>, <a href=\"https://en.wikipedia.org/wiki/Dirac_spinor\" target=\"_blank\" rel=\"noopener\">Dirac spinor</a>.</p><p>Related: <a href=\"#spin-group-spinor\">spinor representation</a> · <a href=\"#spin-spinor\">spinor</a> · <a href=\"#representation-theory\">irreducible representation</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+  "sources": [
+   "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+   "https://en.wikipedia.org/wiki/Spin_representation",
+   "https://en.wikipedia.org/wiki/Dirac_spinor"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "08c3accff8075f45b3e376646569059331692f3b3f8af8f76f0ceffb0d7a88b1",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/reviews/chiral-spinor.json",
+   "sha256": "3aea7abbfa627735aff3c31495062bbec4e52d869941aa7bb4a6c223281fa46e"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "sha256": "6cb91ae3476818d3908998a72954e814a2759406e4d8fc57a8dfa7a12818a58e"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+    "sha256": "016ad16e79720b8ae34725b8150576dcbaada8884e352605acf1d722855c17b7"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+    "sha256": "f0374cd304924785c339f4ee9eeb01ca644fe403920aaaf4a59fc22a6bc94446"
+   }
+  ]
+ }
+}

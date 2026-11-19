@@ -1,0 +1,134 @@
+{
+ "id": "special-orthogonal-group",
+ "entry": {
+  "id": "special-orthogonal-group",
+  "title": "Special orthogonal group SO(n) and its Lie algebra so(n)",
+  "category": {
+   "id": "sec-math",
+   "title": "Mathematical foundations"
+  },
+  "aliases": [
+   "so(n)",
+   "rotation matrix",
+   "Cartan-Dieudonne"
+  ],
+  "match_terms": [
+   "SO(n)",
+   "SO(3)",
+   "special orthogonal group",
+   "special orthogonal groups",
+   "rotation group",
+   "rotation groups",
+   "Cartan–Dieudonné theorem",
+   "orthogonal reflection",
+   "orthogonal reflections",
+   "Givens rotation",
+   "Givens rotations"
+  ],
+  "code_terms": [
+   "SpecialOrthogonalGroup"
+  ],
+  "html": "<p class=\"entry-definition\">The <strong>special orthogonal group</strong> $SO(n)$, or rotation group, consists of the real $n\\times n$ matrices with $AA^{\\mathsf T}=1$ and $\\det A=1$. It is the identity component of $O(n)$, a compact Lie group of dimension $n(n-1)/2$ whose Lie algebra $\\mathfrak{so}(n)$ is the skew-symmetric matrices. By the <strong>Cartan–Dieudonné theorem</strong> each element of $O(n)$ is a product of at most $n$ orthogonal reflections, each of determinant $-1$, so a rotation uses an even number. For $n&gt;2$ the fundamental group has order 2 and Spin(n) is the universal cover.</p>\n<p class=\"entry-scope\"><code>SpecialOrthogonalGroup</code> is this matrix subtype, proved compact; <code>liealgebra_dim'</code> gives the skew matrices dimension $n(n-1)/2$, and <code>SU2_double_covers_SO3</code> a two-to-one surjection $SU(2)\\to SO(3)$. <code>exists_even_reflection_factorization</code> transports Mathlib’s Cartan–Dieudonné theorem: each element is a product of an even number, at most $n$, of nonzero-normal <code>reflectionMatrix</code> factors. Givens rotations, each turning one coordinate plane, generate the group (<code>eq_top_of_givens_mem</code>).</p>\n<p class=\"entry-scope\">The Clifford <a href=\"#spin-group-spinor\">Spin(n)</a> maps onto it (<code>toSpecialOrthogonal_surjective</code>) with kernel $\\{1,-1\\}$ for $n&gt;0$ (<code>toSpecialOrthogonal_kernel_set</code>), as a covering map (<code>toSpecialOrthogonal_isCoveringMap</code>). These modules do not prove Spin(n) simply connected.</p>\n<!--P:special-orthogonal-group--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Rotations are the rigid motions that fix the origin and keep handedness; each can be built from an even number of mirror flips, at most one per dimension. The picture omits the Lie algebra of infinitesimal rotations and the topology: in SO(3) one full turn is a loop that cannot be shrunk to a point, though two full turns can. Fidelity: 78/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> $-I\\in SO(2)$ is a product of two reflections (<code>two_dimensional_nontrivial_factorization</code>).</p>\n<p class=\"entry-references\">Source review: <code>SpecialOrthogonalGroup.lean</code>, <code>SpecialOrthogonalReflections.lean</code>, <code>SpecialOrthogonalGivensGeneration.lean</code>, <code>CompactSimple.lean</code>, <code>EuclideanSpinActionKernel.lean</code>, <code>EuclideanSpinCovering.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean\" target=\"_blank\" rel=\"noopener\">Mathlib reflections_generate_dim</a>; <a href=\"https://en.wikipedia.org/wiki/Orthogonal_group\" target=\"_blank\" rel=\"noopener\">Orthogonal group</a>, <a href=\"https://en.wikipedia.org/wiki/Cartan%E2%80%93Dieudonn%C3%A9_theorem\" target=\"_blank\" rel=\"noopener\">Cartan–Dieudonné theorem</a>, <a href=\"https://en.wikipedia.org/wiki/Givens_rotation\" target=\"_blank\" rel=\"noopener\">Givens rotation</a>.</p><p>Related: <a href=\"#su-n\">SU(N)</a> · <a href=\"#clifford-algebra\">Clifford algebra</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+   "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean",
+   "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+   "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+  },
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+   "sources": [
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean",
+    "https://en.wikipedia.org/wiki/Orthogonal_group",
+    "https://en.wikipedia.org/wiki/Cartan%E2%80%93Dieudonn%C3%A9_theorem",
+    "https://en.wikipedia.org/wiki/Givens_rotation"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+    "sha256_if_local": "b5334413f0df00cef57330f0482dd844660e890e284080a5b2e93a1a2eb5224f",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; SpecialOrthogonalGroup (line 92); 'instance (n : ℕ) : CompactSpace (SpecialOrthogonalGroup n)' (line 149); LieAlg (line 189); liealgebra_dim' (line 197); SU2_double_covers_SO3 (line 2151)",
+    "supports": "SO(n) as the subtype {A | A * A^T = 1 and det A = 1} with the subspace topology and a CompactSpace instance; LieAlg is the skew-symmetric subtype and liealgebra_dim' gives the real dimension n(n-1)/2 of skew matrices; SU2_double_covers_SO3: a surjective homomorphism SU(2) -> SO(3) whose kernel has ncard 2 (assert_no_sorry guards in the file)."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean",
+    "sha256_if_local": "9b0e18beb103e606a7704fbf7b2fd4f9802abe7ef67eef94187efa6108ac9869",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; reflectionMatrix (line 119); reflectionMatrix_det (line 134); exists_even_reflection_factorization (line 168); reflectionMatrix_not_specialOrthogonal (line 241); two_dimensional_nontrivial_factorization (line 249)",
+    "supports": "Header: transports Mathlib's Cartan-Dieudonne factorization; every element is a product of an even number, at most n, of reflections with nonzero normals; a single nonzero reflection has determinant -1 and is not in SO(n); -1 in SO(2) is a product of exactly two."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+    "sha256_if_local": "e80eae15e086f336cedc75f775f3bb94bd5fb9c4ad972e77dadd52b39a9a09ce",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; eq_top_of_givens_mem (line 387)",
+    "supports": "A subgroup containing every coordinate Givens rotation givensRotationSO p q hpq theta is all of SO(n)."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "sha256_if_local": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "givensRotation (line 1137); givensRotationSO (line 1267)",
+    "supports": "givensRotation p q theta has cos theta at (p,p) and (q,q), -sin theta at (p,q), sin theta at (q,p) and the identity elsewhere: a rotation of one coordinate plane; givensRotationSO bundles it into SO(n) for p != q."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+    "sha256_if_local": "bcefc80112d1850d550d6bc4f9d42c8368a33d93e320344bf1bb7e4ac6070d10",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; toSpecialOrthogonal (line 134); toSpecialOrthogonal_surjective (line 144); toSpecialOrthogonal_kernel_set (line 175)",
+    "supports": "The Clifford vector action gives a homomorphism Spin n -> SO(n) that is surjective, with kernel {1, minusOne i} for any i : Fin n (so n > 0)."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+    "sha256_if_local": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; toSpecialOrthogonal_isCoveringMap (line 44); toSpecialOrthogonal_fiber_ncard (line 84)",
+    "supports": "It is a covering map for every n, with two-point fibers in positive dimension; header: no global section or universal-cover theorem asserted."
+   },
+   {
+    "path_or_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "LinearIsometryEquiv.reflections_generate_dim (docstring and signature); reflections_generate",
+    "supports": "Every linear isometry of a finite-dimensional real inner product space is a product of at most finrank reflections (special case of Cartan-Dieudonne); zero vectors are allowed in the list."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Orthogonal_group",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "lead; SO(n) as determinant-one orthogonal matrices, also called the rotation group; compact Lie groups of dimension n(n-1)/2, SO(n) the identity component; Lie algebra of skew-symmetric matrices; reflections; fundamental group of order 2 for n > 2 and Spin(n) as universal cover",
+    "supports": "General definition, name 'rotation group', dimension, Lie algebra, reflections, covering."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Cartan%E2%80%93Dieudonn%C3%A9_theorem",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "statement (non-degenerate symmetric bilinear space, characteristic not 2, at most n reflections); low-dimensional examples",
+    "supports": "Cartan-Dieudonne theorem and the two-reflection description of plane rotations."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Givens_rotation",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "definition (rotation in the plane of two coordinate axes; cos/sin entries); use for zeroing entries",
+    "supports": "Definition of a Givens rotation."
+   }
+  ],
+  "findings": "New entry. The scope separates what is proved for the in-house matrix subtype (compactness, dimension of the skew matrices, SU(2) -> SO(3), even Cartan-Dieudonne factorization, Givens generation, the surjective covering map from the Clifford Spin with kernel {1,-1}) from textbook facts (identity component, manifold dimension, fundamental group, universal cover). A grep of PhysProof/ at the base revision finds SimplyConnectedSpace instances only for SU(n) and spheres, none for Spin or SO(n), and no fundamental-group computation for SO(n); the popup scopes this to 'these modules'. SOConnectivity.lean's connectedness proof (private so_connected) is not cited. 'Double cover', 'universal cover' and 'simply connected' are not match terms (the covering-map entry proposed in wave 2 owns them); bare 'reflection' is avoided (reflection-positivity, e8-root-system). 'SO(3)' is added as a match term because SO(3) always names this group; the matcher is case-insensitive for it, so lower-case so(3) and so(n), the Lie algebra, also open this entry, which defines both. Scratch replay: every cited theorem depends only on propext, Classical.choice and Quot.sound.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}
