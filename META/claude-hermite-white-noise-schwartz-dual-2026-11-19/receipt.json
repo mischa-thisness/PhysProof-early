@@ -1,0 +1,386 @@
+{
+ "task": "claude-hermite-white-noise-schwartz-dual-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/hermite-white-noise-schwartz-dual-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/Quantum/HermiteWhiteNoise.lean",
+   "sha256": "2ef60281f598e6aaa254f92cde9fd4844e92cd58df80d252791d91caf6a31c2e",
+   "lines": 598
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-white-noise-schwartz-dual-2026-11-19 PhysProof/Physics/Quantum/HermiteWhiteNoise.lean --olean",
+   "exit_code": 0,
+   "output_tail": "@schwartzDiagonalGaussian_unique : ∀ {c : ℕ → ℝ} (hc : Tempered c) (hnn : ∀ (n : ℕ), 0 ≤ c n),\n  ∃! ν, IsProbabilityMeasure ν ∧ Extends ν (schwartzDiagGaussian hc hnn)\nschwartzWhiteNoise_exists_unique : ∃! ν, IsProbabilityMeasure ν ∧ Extends ν schwartzWhiteNoiseCyl\nschwartzWhiteNoise_exists : ∃ ν,\n  IsProbabilityMeasure ν ∧\n    Extends ν schwartzWhiteNoiseCyl ∧\n      (∀ (f : 𝓢(ℝ, ℝ)), charFunctional ν f = Complex.exp (-↑(∫ (x : ℝ), f x ^ 2) / 2)) ∧\n        (∀ (f g : 𝓢(ℝ, ℝ)), ∫ (ω : WeakDual ℝ 𝓢(ℝ, ℝ)), ω f * ω g ∂ν = ∫ (x : ℝ), f x * g x) ∧ ν ≠ Measure.dirac 0\n(no errors, no warnings; all 48 assert_pure_kernel guards passed)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-white-noise-schwartz-dual-2026-11-19 .scratch-work/HWNAxioms.lean  (#print axioms for all 48 declarations, importing the module via the --olean overlay)",
+   "exit_code": 0,
+   "output_tail": " Quot.sound]\n'PhysProof.HermiteWhiteNoise.schwartzWhiteNoise_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.HermiteWhiteNoise.not_integral_eval_mul_eval_half' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.HermiteWhiteNoise.not_hasSum_hermiteSeq_sq_succ' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-white-noise-schwartz-dual-2026-11-19 .scratch-work/HWNMutants.lean  (three mutants that must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/HWNMutants.lean:12:2: error: linarith failed to find a contradiction\ncase h1\nν : Measure (WeakDual ℝ 𝓢(ℝ, ℝ))\nhν : Extends ν schwartzWhiteNoiseCyl\nf g : 𝓢(ℝ, ℝ)\na✝ : ∫ (x : ℝ), f x * g x < (∫ (x : ℝ), f x * g x) / 2\n⊢ False\nfailed\n.scratch-work/HWNMutants.lean:18:2: error: Type mismatch: After simplification, term\n  h\n has type\n  HasSum (fun n ↦ (hermiteSeq f).seq (n + 1) ^ 2) ((∫ (x : ℝ), f x ^ 2) - (hermiteSeq f).seq 0 ^ 2)\nbut is expected to have type\n  HasSum (fun n ↦ (hermiteSeq f).seq (n + 1) ^ 2) (∫ (x : ℝ), f x ^ 2)\n.scratch-work/HWNMutants.lean:23:79: error: unsolved goals\nν : Measure (WeakDual ℝ 𝓢(ℝ, ℝ))\ninst✝ : IsProbabilityMeasure ν\nhν : Extends ν schwartzWhiteNoiseCyl\n⊢ False"
+  }
+ ],
+ "axioms": {
+  "PhysProof.HermiteWhiteNoise.hermiteL2_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.hermiteLp_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.ofReal_hermiteSeq_seq_eq_inner": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.inner_toLp_complexify": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.hasSum_hermiteSeq_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.hasSum_hermiteSeq_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.ell2Cov_hermiteSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.hermiteSeq_injective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.weakDualComap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.weakDualComap_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.measurable_weakDualComap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.Extends.map_weakDualComap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.gaussian_comapLinear": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.dualPullback": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.dualPullback_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.measurable_dualPullback": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.Extends.map_dualPullback": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.l2Form": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.l2Form_eq_inner": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.l2Form_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.l2Form_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.l2Form_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.l2Form_eq_compl₁₂": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.l2Form_self_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.schwartzWhiteNoiseCyl": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.comapLinear_gaussian_ell2Cov": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.schwartzDiagCov": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.schwartzDiagCov_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.schwartzDiagCov_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.schwartzDiagCov_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.schwartzDiagGaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.schwartzDiagCov_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.schwartzDiagonalGaussian_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.schwartzDiagonalGaussian_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.Extends.map_dualPullback_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.schwartzWhiteNoise_exists_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.eq_map_dualPullback_of_extends": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.charFunctional_of_extends_schwartzWhiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.map_eval_of_extends_schwartzWhiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.integral_eval_mul_eval_of_extends_schwartzWhiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.isGaussian_of_extends_schwartzWhiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.norm_wienerMap_schwartzWhiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.injective_wienerMap_schwartzWhiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.l2Form_bump_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.ne_dirac_of_extends_schwartzWhiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.schwartzWhiteNoise_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.not_integral_eval_mul_eval_half": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteWhiteNoise.not_hasSum_hermiteSeq_sq_succ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "l2Form_bump_pos",
+   "kind": "positive (theorem)",
+   "expected": "0 < ∫ bump² from (hermiteSeq bump)₀² ≤ ∫ bump² (Parseval, le_hasSum) and hermiteSeq_bumpSchwartz_seq_zero_pos",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "ne_dirac_of_extends_schwartzWhiteNoise",
+   "kind": "positive non-degeneracy (theorem)",
+   "expected": "every extension of schwartzWhiteNoiseCyl is not δ₀ (variance at the bump is nonzero)",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "not_integral_eval_mul_eval_half",
+   "kind": "negative (theorem proving ¬ mutant)",
+   "expected": "for every ν extending schwartzWhiteNoiseCyl, ¬ ∀ f g, ∫ ω f ω g dν = (∫ f g)/2; refuted at the bump; an extension exists (schwartzWhiteNoise_exists_unique) so not vacuous",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "not_hasSum_hermiteSeq_sq_succ",
+   "kind": "negative (theorem proving ¬ mutant)",
+   "expected": "Parseval with index 0 dropped is false; at the bump it forces (hermiteSeq bump)₀² = 0",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "mutant M1 (halved covariance, positive form)",
+   "kind": "mutant must fail",
+   "expected": "after rewriting the two-point function, goal ∫ f g = (∫ f g)/2 is not provable",
+   "observed": "error: linarith failed to find a contradiction (goal ∫ f g < (∫ f g)/2 ⊢ False)"
+  },
+  {
+   "name": "mutant M2 (Parseval without φ₀, positive form)",
+   "kind": "mutant must fail",
+   "expected": "hasSum_nat_add_iff' leaves the residual term (hermiteSeq f)₀²",
+   "observed": "error: type mismatch, h : HasSum (fun n ↦ (hermiteSeq f).seq (n + 1) ^ 2) ((∫ f²) - (hermiteSeq f).seq 0 ^ 2) vs expected sum ∫ f²"
+  },
+  {
+   "name": "mutant M3 (non-degeneracy witnessed by f = 0)",
+   "kind": "mutant must fail",
+   "expected": "ne_dirac_of_extends_gaussian needs B f f ≠ 0; l2Form 0 0 = 0",
+   "observed": "error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "example cₙ = (n+1)²",
+   "kind": "positive instance",
+   "expected": "schwartzDiagonalGaussian_unique instantiated at tempered_weight_sq 1",
+   "observed": "elaborates"
+  }
+ ],
+ "declarations": [
+  "hermiteL2_eq",
+  "hermiteLp_eq",
+  "ofReal_hermiteSeq_seq_eq_inner",
+  "inner_toLp_complexify",
+  "hasSum_hermiteSeq_mul",
+  "hasSum_hermiteSeq_sq",
+  "ell2Cov_hermiteSeq",
+  "hermiteSeq_injective",
+  "weakDualComap",
+  "weakDualComap_apply",
+  "measurable_weakDualComap",
+  "Extends.map_weakDualComap",
+  "gaussian_comapLinear",
+  "dualPullback",
+  "dualPullback_apply",
+  "measurable_dualPullback",
+  "Extends.map_dualPullback",
+  "l2Form",
+  "l2Form_eq_inner",
+  "l2Form_apply",
+  "l2Form_symm",
+  "l2Form_nonneg",
+  "l2Form_eq_compl₁₂",
+  "l2Form_self_pos",
+  "schwartzWhiteNoiseCyl",
+  "comapLinear_gaussian_ell2Cov",
+  "schwartzDiagCov",
+  "schwartzDiagCov_apply",
+  "schwartzDiagCov_symm",
+  "schwartzDiagCov_nonneg",
+  "schwartzDiagGaussian",
+  "schwartzDiagCov_one",
+  "schwartzDiagonalGaussian_exists",
+  "schwartzDiagonalGaussian_unique",
+  "Extends.map_dualPullback_whiteNoise",
+  "schwartzWhiteNoise_exists_unique",
+  "eq_map_dualPullback_of_extends",
+  "charFunctional_of_extends_schwartzWhiteNoise",
+  "map_eval_of_extends_schwartzWhiteNoise",
+  "integral_eval_mul_eval_of_extends_schwartzWhiteNoise",
+  "isGaussian_of_extends_schwartzWhiteNoise",
+  "norm_wienerMap_schwartzWhiteNoise",
+  "injective_wienerMap_schwartzWhiteNoise",
+  "l2Form_bump_pos",
+  "ne_dirac_of_extends_schwartzWhiteNoise",
+  "schwartzWhiteNoise_exists",
+  "not_integral_eval_mul_eval_half",
+  "not_hasSum_hermiteSeq_sq_succ"
+ ],
+ "root_import": "PhysProof.Physics.Quantum.HermiteWhiteNoise",
+ "limitations": [
+  "Cylinder σ-algebra on WeakDual ℝ 𝓢(ℝ, ℝ) only; no Borel σ-algebra statement.",
+  "One dimension, real-valued test functions, identity covariance (∫ f g) plus the Hermite-diagonal family schwartzDiagCov c for tempered c ≥ 0; which continuum operator a general c represents is not computed (only c ≡ 1 = l2Form).",
+  "Uniqueness is among probability measures extending the centred Gaussian cylindrical measure (scope of eq_of_extends), not among all laws with second moment ∫ f g.",
+  "Not proved: surjectivity of hermiteSeq, an inverse, 𝓢(ℝ) ≅ s, nuclearity of 𝓢(ℝ), Minlos on 𝓢(ℝ). Existence uses Minlos on s (in tree, pure kernel) transported along the measurable transpose; none of the unproved items is needed.",
+  "Not touched: free field, higher dimensions, Yang–Mills; DIRECTIVES 2026-10-17 files (SchwartzTestFunctions, OSPreHilbert) not touched.",
+  "Integrator prose follow-up (not owned, not edited): scope sentences saying white noise on 𝓢′(ℝ) is absent in RapidDecreaseWhiteNoise, GaussianCylindricalMoments, RapidDecreaseWhiteNoiseCoordinates and HermiteRapidDecrease (whose 'Not proved: injectivity ... or Parseval' line) are now stale.",
+  "Declaration count is 48 (scout estimate 30-35): the excess is small API lemmas (apply/symm/nonneg) and three bridge/helper lemmas; controls are 3 theorems + 3 inline examples."
+ ],
+ "uncertainty": "Low. All 48 declarations are kernel-checked with axioms propext, Classical.choice, Quot.sound only. gaussian_comapLinear and dualPullback_apply hold by rfl (definitional unfolding of comapLinear, bilinGram and compl₁₂), kernel-checked. The check ran against main's build at base 1b787c6a0 via lean-check.sh, not a full lake build; root import is the integrator's step. 'No measure on WeakDual ℝ 𝓢 in the tree' is a grep result at base 1b787c6a0.",
+ "events_emitted": 9
+}
