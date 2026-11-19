@@ -76,6 +76,10 @@ The instances (`ι = RealComplexL2.ofRealL2`):
   `sqrtTransferL2_needs_isPositive` states it for `transferL2`: without positivity
   `sqrtTransferL2 = 0` (`TransferMatrixL2.sqrtTransferL2_of_not_isPositive`), its norm is not
   `√‖transferL2‖`, and no `√δ` lies below its norm.
+* **Non-degeneracy** (`SU(2)`, `ds ≠ 0`, every `L ≠ 0`, `0 ≤ β`):
+  `sqrtTemporalTransfer_gap_nonvacuous` gives a nonzero complex `w ⊥ ι v₀` with
+  `‖A w‖ < ‖A‖ ‖w‖`, so the square-root gap clause is not vacuous there. Examples instantiate the
+  slice, Gram and temporal-gauge results at `SU(2)` and `β = 1`.
 
 ## Where it breaks (what is not proved)
 
