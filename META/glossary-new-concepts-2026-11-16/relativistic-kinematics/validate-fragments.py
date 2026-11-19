@@ -382,6 +382,48 @@ def main() -> int:
         absence.append({"entry": entry_id, "claim": what, "files_scanned": len(texts), "hits": hits})
     check("absence-claims-hold", all(not a["hits"] for a in absence), absence)
 
+    # 8e. The worked examples on the page, recomputed. Exact rationals for the boost; for the spinor lift the
+    #     repository's own Hermitian encoding (toHermitian2 / fromHermitian2 of PoincareGroup.lean) in floats.
+    from fractions import Fraction as Q
+    import cmath
+    import math
+    boost = [[Q(5, 3), Q(4, 3)], [Q(4, 3), Q(5, 3)]]
+    moved = [boost[0][0] * 3 + boost[0][1] * 0, boost[1][0] * 3 + boost[1][1] * 0]
+    shell_ok = moved == [5, 4] and moved[0] ** 2 - moved[1] ** 2 == 9 and boost[0][0] ** 2 - boost[0][1] ** 2 == 1
+
+    def to_h(x):
+        return [[complex(x[0] + x[3]), complex(x[1], -x[2])], [complex(x[1], x[2]), complex(x[0] - x[3])]]
+
+    def from_h(X):
+        return [X[0][0].real / 2 + X[1][1].real / 2, X[0][1].real / 2 + X[1][0].real / 2, X[1][0].imag,
+                X[0][0].real / 2 - X[1][1].real / 2]
+
+    def lorentz_of(A):
+        def mul(P, R):
+            return [[sum(P[i][k] * R[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+        dag = [[A[j][i].conjugate() for j in range(2)] for i in range(2)]
+        cols = [from_h(mul(mul(A, to_h([1.0 if j == nu else 0.0 for j in range(4)])), dag)) for nu in range(4)]
+        return [[cols[nu][mu] for nu in range(4)] for mu in range(4)]
+
+    def lift(theta):
+        return [[cmath.exp(-1j * theta / 2), 0j], [0j, cmath.exp(1j * theta / 2)]]
+
+    def close(P, R):
+        return all(abs(P[i][j] - R[i][j]) < 1e-12 for i in range(len(P)) for j in range(len(P)))
+
+    quarter = [[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]
+    ident = [[1 if i == j else 0 for j in range(4)] for i in range(4)]
+    full = lift(2 * math.pi)
+    neg = [[-a for a in row] for row in lift(0.7)]
+    spinor_ok = (close(lorentz_of(lift(math.pi / 2)), quarter) and close(full, [[-1, 0], [0, -1]])
+                 and close(lorentz_of(full), ident) and close(lorentz_of(neg), lorentz_of(lift(0.7))))
+    check("examples-recomputed", shell_ok and spinor_ok,
+          {"mass_shell_boost_rest_to": [str(v) for v in moved], "mass_shell_ok": shell_ok,
+           "rotation_quarter_turn_is_x1_to_x2": close(lorentz_of(lift(math.pi / 2)), quarter),
+           "lift_at_2pi_is_minus_identity": close(full, [[-1, 0], [0, -1]]),
+           "minus_identity_acts_trivially": close(lorentz_of(full), ident),
+           "Lambda(-A)=Lambda(A) at theta=0.7": close(lorentz_of(neg), lorentz_of(lift(0.7)))})
+
     # 9. Mutation controls: each mutant must be rejected by the same instruments.
     controls = []
 
@@ -468,6 +510,18 @@ def main() -> int:
         body_hit = re.search(claim_pattern("the chart domain"), changed) is None
         control("mass-shell-body-mutant: massShell no longer Set.univ; review must go stale and the body claim fail",
                 bool(r["stale"]) and body_hit, {"stale": r["stale"], "body_claim_fails": body_hit})
+
+    wrong = [Q(5), Q(3)]
+    control("example-mutant: claim the boost sends (3,0,0,0) to (5,3,0,0); recomputation must reject it",
+            wrong != moved and wrong[0] ** 2 - wrong[1] ** 2 != 9,
+            {"claimed": [str(v) for v in wrong], "recomputed": [str(v) for v in moved],
+             "claimed_mass_squared": str(wrong[0] ** 2 - wrong[1] ** 2)})
+    whole_angle = [[cmath.exp(-1j * 2 * math.pi), 0j], [0j, cmath.exp(1j * 2 * math.pi)]]
+    control("spinor-mutant: lift with the whole angle diag(e^{-i theta}, e^{i theta}); at 2 pi it is +I, not -I, "
+            "and at pi/2 it is not the quarter turn",
+            not close(whole_angle, [[-1, 0], [0, -1]])
+            and not close(lorentz_of([[cmath.exp(-1j * math.pi / 2), 0j], [0j, cmath.exp(1j * math.pi / 2)]]), quarter),
+            {"at_2pi": [[round(z.real, 9) for z in row] for row in whole_angle]})
 
     kg_planted = {"Planted.lean": "theorem segalFieldFn_kleinGordon : segalFieldFn m hm (kleinGordon m f) = 0 := by\n"}
     hits = scan_absence(kg_planted, ABSENCE_CLAIMS[1][1], ABSENCE_CLAIMS[1][2])

@@ -302,6 +302,20 @@
     }
    ]
   },
+  "examples-recomputed": {
+   "ok": true,
+   "detail": {
+    "mass_shell_boost_rest_to": [
+     "5",
+     "4"
+    ],
+    "mass_shell_ok": true,
+    "rotation_quarter_turn_is_x1_to_x2": true,
+    "lift_at_2pi_is_minus_identity": true,
+    "minus_identity_acts_trivially": true,
+    "Lambda(-A)=Lambda(A) at theta=0.7": true
+   }
+  },
   "mutation-controls-all-rejected": {
    "ok": true,
    "detail": []
@@ -413,6 +427,39 @@
      "source changed: PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean"
     ],
     "body_claim_fails": true
+   },
+   "rejected": true
+  },
+  {
+   "name": "example-mutant: claim the boost sends (3,0,0,0) to (5,3,0,0); recomputation must reject it",
+   "expected": "rejected",
+   "observed": {
+    "claimed": [
+     "5",
+     "3"
+    ],
+    "recomputed": [
+     "5",
+     "4"
+    ],
+    "claimed_mass_squared": "16"
+   },
+   "rejected": true
+  },
+  {
+   "name": "spinor-mutant: lift with the whole angle diag(e^{-i theta}, e^{i theta}); at 2 pi it is +I, not -I, and at pi/2 it is not the quarter turn",
+   "expected": "rejected",
+   "observed": {
+    "at_2pi": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ]
    },
    "rejected": true
   },
