@@ -29,11 +29,12 @@ at most polynomially:
   `|cₙ fₙ gₙ| ≤ (C/2) (((n+1)^k fₙ)² + ((n+1)^k gₙ)²)` and the `ℓ²` membership
   `memℓp_weight` of the weighted sequences. So `diagCov c hc` is a bilinear form
   (`LinearMap.mk₂` over a `tsum`). Signs of `c` are allowed here.
-* `sqrtWeightLp c hc : s →ₗ[ℝ] ℓ²(ℕ)` is `f ↦ (√cₙ fₙ)ₙ` (with `√x = 0` for `x ≤ 0`). It is
-  continuous because `‖sqrtWeightLp c hc f‖ ≤ √C · pₖ(f)` (`continuous_sqrtWeightLp`).
+* `sqrtWeightLp hc : s →ₗ[ℝ] ℓ²(ℕ)` is `f ↦ (√cₙ fₙ)ₙ` (with `√x = 0` for `x ≤ 0`). It is
+  continuous because `‖sqrtWeightLp hc f‖ ≤ √C · pₖ(f)` (`continuous_sqrtWeightLp`).
 * `diagCov_self_eq_norm_sq_sub`: `diagCov c hc f f = ‖S₊ f‖² - ‖S₋ f‖²` with
-  `S₊ = sqrtWeightLp c` and `S₋ = sqrtWeightLp (-c)` (positive and negative parts). Hence
-  `continuous_diagCov_self` holds for every tempered `c`, signed or not.
+  `S₊ = sqrtWeightLp hc` and `S₋ = sqrtWeightLp hc.neg` (square roots of the positive and
+  negative parts of `c`). Hence `continuous_diagCov_self` holds for every tempered `c`, signed
+  or not.
 
 ## Main results
 
@@ -41,9 +42,9 @@ at most polynomially:
   hypotheses of `CylindricalMeasure.minlos_gaussian`;
 * `diagonalGaussian_exists`: for tempered `c ≥ 0` there is a probability measure `ν` on
   `WeakDual ℝ RapidDecrease` (cylinder σ-algebra) extending the Gaussian cylindrical measure
-  `diagGaussian c hc hnn = gaussian (diagCov c hc) …`, with characteristic functional
+  `diagGaussian hc hnn = gaussian (diagCov c hc) …`, with characteristic functional
   `∫ exp (i ω(f)) dν(ω) = exp (-(∑ₙ cₙ fₙ²) / 2)`;
-* `diagonalGaussian_unique`: exactly one such `ν` extends `diagGaussian c hc hnn`;
+* `diagonalGaussian_unique`: exactly one such `ν` extends `diagGaussian hc hnn`;
 * `diagGaussian_twoPoint`: the cylindrical two-point function is `∑ₙ cₙ fₙ gₙ`
   (from `gaussian_twoPoint`); on unit sequences it is `cₙ` on the diagonal and `0` off it
   (`diagGaussian_twoPoint_unitSeq`);
@@ -52,19 +53,25 @@ at most polynomially:
 
 ## Controls
 
-* `diagGaussian_eq_diracZero_iff`, `eq_dirac_iff_of_extends_diagGaussian`: the cylindrical
-  measure is `diracZero`, and its extension is the Dirac mass at the zero functional, exactly
-  when `c = 0`; for `c ≠ 0` the extension is not `δ₀`;
+* `diagGaussian_eq_diracZero_iff`, `eq_dirac_iff_of_extends_diagGaussian`,
+  `eq_dirac_of_extends_diagGaussian_zero`: the cylindrical measure is `diracZero`, and its
+  extension is the Dirac mass at the zero functional, exactly when `c = 0`; for `c ≠ 0` the
+  extension is not `δ₀`;
 * `diagGaussian_injective`, `eq_of_extends_diagGaussian`, `ne_of_extends_of_ne`: distinct
   coefficient sequences give distinct cylindrical measures and distinct measures on the dual,
   because the two-point function at `(δₙ, δₙ)` recovers `cₙ`;
 * `exists_charFn_iff_nonneg_coeff` (necessity of `0 ≤ cₙ`): for tempered `c`, SOME cylindrical
   measure on `s` has characteristic functional `exp (-(diagCov c f f)/2)` iff every `cₙ ≥ 0`;
-* `not_summable_geometric` (necessity of the growth bound for this formula): for
-  `cₙ = 4ⁿ` and `fₙ = 2⁻ⁿ`, `f` lies in `s` but `∑ₙ cₙ fₙ²` diverges, so `c` is not tempered
-  and `∑ₙ cₙ fₙ gₙ` is not a covariance on all of `s`;
+* `not_summable_geometric`, `not_tempered_four_pow` (the growth bound is not decorative):
+  for `cₙ = 4ⁿ` and `fₙ = 2⁻ⁿ`, `f` lies in `s` but `∑ₙ cₙ fₙ²` diverges, so
+  `∑ₙ cₙ fₙ gₙ` is not a covariance on all of `s`, and `Tempered` excludes this `c`;
 * `diagGaussian_one`: `c ≡ 1` gives exactly the in-tree white-noise cylindrical measure
-  `gaussian ell2Cov …` of `RapidDecreaseWhiteNoise.lean`.
+  `gaussian ell2Cov …` of `RapidDecreaseWhiteNoise.lean`;
+* `diagonalGaussian_weight_sq_one` (positive instance beyond white noise): `cₙ = (n+1)²`,
+  variances growing without bound, gives a measure on `s′` that is not `δ₀`.
+* Mutants recorded in the receipt (`META/claude-rapid-decrease-diagonal-gaussian-2026-11-16`):
+  claiming off-diagonal correlation, positivity with `cₙ ≡ -1`, or `ν = δ₀` for `c ≡ 1` each
+  fails with the goal reduced to `False`.
 
 ## Scope and what is not proved
 
@@ -74,7 +81,7 @@ at most polynomially:
 * The measures are centred. The σ-algebra on `WeakDual ℝ RapidDecrease` is the cylinder
   σ-algebra of `CylindricalBasic.lean`, not a Borel σ-algebra, and the dual is not identified
   with the slowly increasing sequences. Uniqueness is among probability measures extending the
-  centred Gaussian cylindrical measure `diagGaussian c hc hnn` (see
+  centred Gaussian cylindrical measure `diagGaussian hc hnn` (see
   `CylindricalMeasure.minlos_gaussian_unique` for the exact scope); it is not uniqueness among
   all laws with second moment `diagCov c`.
 * The two-point statement is about the cylindrical measure (the marginal at `![f, g]`); the
@@ -86,7 +93,7 @@ at most polynomially:
   non-tempered `c` that fails.
 * An older in-tree diagonal Gaussian, `EllTwoGaussian.ell2Gaussian`
   (`Analysis/FunctionalIntegral/EllTwoGaussian.lean`), lives on `ℓ²` itself with SUMMABLE
-  variances (trace class) and the Borel σ-algebra. The present one lives on the dual `s′` and
+  variances (trace class) and the Borel σ-algebra of `ℓ²`. The present one lives on the dual `s′` and
   allows polynomially GROWING variances; neither module is used by the other.
 -/
 
@@ -274,8 +281,8 @@ theorem sqrt_sq_sub_sqrt_neg_sq (x : ℝ) : Real.sqrt x ^ 2 - Real.sqrt (-x) ^ 2
   · rw [Real.sqrt_eq_zero'.2 hx, Real.sq_sqrt (show (0 : ℝ) ≤ -x by linarith)]; ring
 
 /-- **The quadratic form through the square-root maps:**
-`diagCov c hc f f = ‖sqrtWeightLp c f‖² - ‖sqrtWeightLp (-c) f‖²`. For `c ≥ 0` the second
-term vanishes. -/
+`diagCov c hc f f = ‖sqrtWeightLp hc f‖² - ‖sqrtWeightLp hc.neg f‖²`, where `hc.neg` is the
+tempered bound for `-c`. For `c ≥ 0` the second term vanishes. -/
 theorem diagCov_self_eq_norm_sq_sub (f : RapidDecrease) :
     diagCov c hc f f = ‖sqrtWeightLp hc f‖ ^ 2 - ‖sqrtWeightLp hc.neg f‖ ^ 2 := by
   rw [norm_sq_sqrtWeightLp, norm_sq_sqrtWeightLp,

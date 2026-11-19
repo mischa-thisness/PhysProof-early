@@ -1,0 +1,407 @@
+{
+ "task": "claude-rapid-decrease-diagonal-gaussian-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/rapid-decrease-diagonal-gaussian-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean",
+   "sha256": "9dcca769c1eca7a7136fb976a702699a212af298d5c53c71cff9fb010f7d2035",
+   "lines": 622
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-diagonal-gaussian-2026-11-16 PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean",
+   "exit_code": 0,
+   "output_tail": "0 warnings, 0 errors; #print axioms lines only. 'PhysProof.RapidDecreaseDiagonalGaussian.diagonalGaussian_weight_sq_one' depends on axioms: [propext,  Classical.choice,  Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-diagonal-gaussian-2026-11-16 PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean --olean",
+   "exit_code": 0,
+   "output_tail": "olean written to the worker overlay for the mutant and axiom files"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-diagonal-gaussian-2026-11-16 .scratch-work/AxiomsAll.lean  (#print axioms for all 47 declarations)",
+   "exit_code": 0,
+   "output_tail": "all 47 declarations: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-diagonal-gaussian-2026-11-16 .scratch-work/MutantOffDiag.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantOffDiag.lean:4:75: error: unsolved goals\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-diagonal-gaussian-2026-11-16 .scratch-work/MutantNegCoeff.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantNegCoeff.lean:4:80: error: unsolved goals\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-diagonal-gaussian-2026-11-16 .scratch-work/MutantDiracNonzero.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantDiracNonzero.lean:6:27: error: unsolved goals\nν : Measure (WeakDual ℝ RapidDecrease)\ninst✝ : IsProbabilityMeasure ν\nhν : CylindricalMeasure.Extends ν (diagGaussian tempered_one ⋯)\nn : ℕ\n⊢ False"
+  }
+ ],
+ "axioms": {
+  "Tempered": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Tempered.exists_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Tempered.neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tempered_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tempered_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tempered_weight_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "summable_mul_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagCov": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagCov_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagCov_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagCov_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagCov_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagCov_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagCov_unitSeq_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrt_le_sqrt_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "memℓp_sqrtWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrtWeightLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrtWeightLp_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "summable_sqrtWeight_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_sq_sqrtWeightLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_sqrtWeightLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrt_sq_sub_sqrt_neg_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagCov_self_eq_norm_sq_sub": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_diagCov_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagGaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagonalGaussian_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagonalGaussian_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagGaussian_twoPoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagGaussian_twoPoint_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bilinGram_diagCov_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagGaussian_marginal_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagGaussian_eq_diracZero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "eq_dirac_iff_of_extends_diagGaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "eq_dirac_of_extends_diagGaussian_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagGaussian_injective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "eq_of_extends_diagGaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ne_of_extends_of_ne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_charFn_iff_nonneg_coeff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaussian_congr": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagCov_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagGaussian_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "memℓp_weight_halfPow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "halfPow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_summable_geometric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_tempered_four_pow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "weight_sq_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diagonalGaussian_weight_sq_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "mutant: off-diagonal correlation",
+   "kind": "mutant (false claim)",
+   "expected": "fail: diagCov 1 (δ₀) (δ₁) = 1 is false (true value 0)",
+   "observed": "exit 1, error: unsolved goals ⊢ False (after rw [diagCov_unitSeq]; norm_num)",
+   "source": "import PhysProof.Analysis.Measure.RapidDecreaseDiagonalGaussian\nopen PhysProof PhysProof.RapidDecrease PhysProof.RapidDecreaseDiagonalGaussian\n-- Mutant: drop the `if m = n` in diagCov_unitSeq (claim every pair is correlated).\nexample : diagCov (fun _ => 1) tempered_one (unitSeq 0) (unitSeq 1) = 1 := by\n  rw [diagCov_unitSeq]; norm_num\n"
+  },
+  {
+   "name": "mutant: drop 0 ≤ cₙ and claim positivity",
+   "kind": "mutant (dropped hypothesis)",
+   "expected": "fail: 0 ≤ diagCov (-1) (δ₀) (δ₀) is false (value -1)",
+   "observed": "exit 1, error: unsolved goals ⊢ False",
+   "source": "import PhysProof.Analysis.Measure.RapidDecreaseDiagonalGaussian\nopen PhysProof PhysProof.RapidDecrease PhysProof.RapidDecreaseDiagonalGaussian\n-- Mutant: drop `0 ≤ c n` and still claim positivity of the quadratic form (c ≡ -1).\nexample : 0 ≤ diagCov (fun _ => -1) tempered_one.neg (unitSeq 0) (unitSeq 0) := by\n  rw [diagCov_unitSeq_self]; norm_num\n"
+  },
+  {
+   "name": "mutant: white noise extension equals δ₀",
+   "kind": "mutant (false claim)",
+   "expected": "fail: eq_dirac_iff reduces it to ∀ n, (1:ℝ) = 0",
+   "observed": "exit 1, error: unsolved goals ... ⊢ False",
+   "source": "import PhysProof.Analysis.Measure.RapidDecreaseDiagonalGaussian\nopen MeasureTheory PhysProof PhysProof.RapidDecrease PhysProof.RapidDecreaseDiagonalGaussian\n-- Mutant: claim the white-noise extension (c ≡ 1) is the Dirac mass at 0.\nexample (ν : Measure (WeakDual ℝ RapidDecrease)) [IsProbabilityMeasure ν]\n    (hν : CylindricalMeasure.Extends ν (diagGaussian tempered_one (fun _ => zero_le_one))) :\n    ν = Measure.dirac 0 := by\n  rw [eq_dirac_iff_of_extends_diagGaussian _ _ ν hν]\n  intro n\n  norm_num\n"
+  },
+  {
+   "name": "exists_charFn_iff_nonneg_coeff + example with cₙ ≡ -1",
+   "kind": "kernel negative control",
+   "expected": "no cylindrical measure has char. functional exp(-diagCov c f f/2) when some cₙ < 0",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "not_summable_geometric / not_tempered_four_pow",
+   "kind": "kernel negative control (growth bound)",
+   "expected": "cₙ = 4ⁿ, fₙ = 2⁻ⁿ ∈ s: Σ cₙ fₙ² diverges; 4ⁿ not tempered",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "eq_dirac_iff_of_extends_diagGaussian / eq_dirac_of_extends_diagGaussian_zero",
+   "kind": "degenerate control",
+   "expected": "extension is δ₀ iff c = 0",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "diagGaussian_injective / ne_of_extends_of_ne",
+   "kind": "separation control",
+   "expected": "distinct c give distinct cylindrical measures and distinct measures on s′",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "diagGaussian_one",
+   "kind": "agreement control",
+   "expected": "c ≡ 1 gives the in-tree white-noise cylindrical measure gaussian ell2Cov",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "diagonalGaussian_weight_sq_one + examples",
+   "kind": "positive instance",
+   "expected": "cₙ = (n+1)² (unbounded variances) gives ν ≠ δ₀; twoPoint(δ₂,δ₂) = 9; diagCov(δ₁+δ₃,δ₁+δ₃) = 20",
+   "observed": "proved / examples elaborate"
+  }
+ ],
+ "declarations": [
+  "PhysProof.RapidDecreaseDiagonalGaussian.Tempered",
+  "PhysProof.RapidDecreaseDiagonalGaussian.Tempered.exists_nonneg",
+  "PhysProof.RapidDecreaseDiagonalGaussian.Tempered.neg",
+  "PhysProof.RapidDecreaseDiagonalGaussian.tempered_zero",
+  "PhysProof.RapidDecreaseDiagonalGaussian.tempered_one",
+  "PhysProof.RapidDecreaseDiagonalGaussian.tempered_weight_sq",
+  "PhysProof.RapidDecreaseDiagonalGaussian.summable_mul_mul",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagCov",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagCov_apply",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagCov_self",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagCov_symm",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagCov_nonneg",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagCov_unitSeq",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagCov_unitSeq_self",
+  "PhysProof.RapidDecreaseDiagonalGaussian.sqrt_le_sqrt_mul",
+  "PhysProof.RapidDecreaseDiagonalGaussian.memℓp_sqrtWeight",
+  "PhysProof.RapidDecreaseDiagonalGaussian.sqrtWeightLp",
+  "PhysProof.RapidDecreaseDiagonalGaussian.sqrtWeightLp_apply",
+  "PhysProof.RapidDecreaseDiagonalGaussian.summable_sqrtWeight_sq",
+  "PhysProof.RapidDecreaseDiagonalGaussian.norm_sq_sqrtWeightLp",
+  "PhysProof.RapidDecreaseDiagonalGaussian.continuous_sqrtWeightLp",
+  "PhysProof.RapidDecreaseDiagonalGaussian.sqrt_sq_sub_sqrt_neg_sq",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagCov_self_eq_norm_sq_sub",
+  "PhysProof.RapidDecreaseDiagonalGaussian.continuous_diagCov_self",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagGaussian",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagonalGaussian_exists",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagonalGaussian_unique",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagGaussian_twoPoint",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagGaussian_twoPoint_unitSeq",
+  "PhysProof.RapidDecreaseDiagonalGaussian.bilinGram_diagCov_unitSeq",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagGaussian_marginal_unitSeq",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagGaussian_eq_diracZero_iff",
+  "PhysProof.RapidDecreaseDiagonalGaussian.eq_dirac_iff_of_extends_diagGaussian",
+  "PhysProof.RapidDecreaseDiagonalGaussian.eq_dirac_of_extends_diagGaussian_zero",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagGaussian_injective",
+  "PhysProof.RapidDecreaseDiagonalGaussian.eq_of_extends_diagGaussian",
+  "PhysProof.RapidDecreaseDiagonalGaussian.ne_of_extends_of_ne",
+  "PhysProof.RapidDecreaseDiagonalGaussian.exists_charFn_iff_nonneg_coeff",
+  "PhysProof.RapidDecreaseDiagonalGaussian.gaussian_congr",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagCov_one",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagGaussian_one",
+  "PhysProof.RapidDecreaseDiagonalGaussian.memℓp_weight_halfPow",
+  "PhysProof.RapidDecreaseDiagonalGaussian.halfPow",
+  "PhysProof.RapidDecreaseDiagonalGaussian.not_summable_geometric",
+  "PhysProof.RapidDecreaseDiagonalGaussian.not_tempered_four_pow",
+  "PhysProof.RapidDecreaseDiagonalGaussian.weight_sq_nonneg",
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagonalGaussian_weight_sq_one"
+ ],
+ "root_import": "PhysProof.Analysis.Measure.RapidDecreaseDiagonalGaussian",
+ "premise_verification": [
+  "minlos_gaussian / minlos_gaussian_unique / gaussian_twoPoint exist in GaussianCylindrical.lean with the cited signatures; memℓp_weight, ell2Cov template in RapidDecreaseNuclear.lean: confirmed by reading.",
+  "No in-tree diagonal covariance on RapidDecrease existed (grep diagCov/diagonalGaussian/RapidDecrease). The older EllTwoGaussian.ell2Gaussian is a diagonal Gaussian on ℓ² with summable variances and the Borel σ-algebra: a different object, disclosed in the header; no 'first' claim is made.",
+  "Instantiations checked in Lean: c = 0 (Dirac), c ≡ 1 (white noise), cₙ = (n+1)² (unbounded variances); counterexample to dropping the growth bound: cₙ = 4ⁿ at fₙ = 2⁻ⁿ."
+ ],
+ "limitations": [
+  "Discrete only: no Schwartz space, Hermite isomorphism, free field or Yang–Mills statement.",
+  "Cylinder σ-algebra on WeakDual ℝ RapidDecrease; no Borel statement; dual not identified with slowly increasing sequences.",
+  "Uniqueness is among probability measures extending the centred Gaussian cylindrical measure diagGaussian hc hnn (scope of minlos_gaussian_unique), not among all laws with second moment diagCov c.",
+  "Two-point function is stated for the cylindrical measure (marginal at ![f, g]); the ν-level ∫ ω(f) ω(g) dν is left to the moments item. No Wick/Isserlis statement. Independence of the coordinates ω(δₙ) is not stated; the N-mode marginal is stated to be multivariateGaussian 0 (diagonal c).",
+  "Tempered is proved sufficient; its converse (Σ cₙ fₙ² < ∞ for all f ∈ s forces polynomial growth) is not proved; one non-tempered counterexample (4ⁿ) is."
+ ],
+ "uncertainty": "Low. All 47 declarations elaborate against main d1e7780fc's build with 0 warnings and only the three standard axioms. The check is a single-file lean-check against main's oleans, not a full lake build; integration must still add the root import and run the build.",
+ "events_emitted": 11
+}
