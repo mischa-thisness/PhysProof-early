@@ -1,0 +1,520 @@
+{
+ "task": "claude-minlos-gaussian-moments-wiener-isometry-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/minlos-gaussian-moments-wiener-isometry-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean",
+   "sha256": "28489a5d61d70e40923f75f572080032bb3880da1bd2e328ca204b41a9f66a93",
+   "lines": 879
+  },
+  {
+   "path": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantTop.lean",
+   "sha256": "1570f548e3cb3026234c7b7c87690d0d5f96edfc7c84e1c57da9163112a42856",
+   "lines": 15
+  },
+  {
+   "path": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantTop.out",
+   "sha256": "c03d2b8536fd528f4bb0197ee0c6141e0b7c3180c67cd408845028bb90487233",
+   "lines": 12
+  },
+  {
+   "path": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantNorm.lean",
+   "sha256": "60b444ccc2d924a270afcb916b7c004807398616c68a52d5c828f0ea289e0154",
+   "lines": 14
+  },
+  {
+   "path": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantNorm.out",
+   "sha256": "0ccf8643541ae612299255bd84ca68ded82cee225bd64357a83bcf24be9f9fa0",
+   "lines": 15
+  },
+  {
+   "path": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantNoExtends.lean",
+   "sha256": "271208832c3f8c5531230e399e3081fbda8d17dfeced9c253947143846a1b53a",
+   "lines": 11
+  },
+  {
+   "path": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantNoExtends.out",
+   "sha256": "b2f0ceb8b4a5d45be7a4355187f5131f45cfbe1c1c8ae6e88408058d0007f3a3",
+   "lines": 13
+  },
+  {
+   "path": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantP1.lean",
+   "sha256": "a7419af6b9b4d4bec5c962319972291ac4dac471a6ddfbccaeb9fb0da95a9546",
+   "lines": 11
+  },
+  {
+   "path": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantP1.out",
+   "sha256": "62e56aeff7dfcbb5e0d2da2517fcde1c3e50366ff4b5af679b972e2482933ff1",
+   "lines": 5
+  },
+  {
+   "path": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantIsGaussianAny.lean",
+   "sha256": "5b0b1d4ab10078fea2b32f1b5246b421691ba8db6bbdf506ff5efdf3e56e9051",
+   "lines": 14
+  },
+  {
+   "path": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantIsGaussianAny.out",
+   "sha256": "b10ac6b016771c20272f5d5a8a1a56f6d8fbb6af31a71cec9d0fe277d36210fd",
+   "lines": 12
+  },
+  {
+   "path": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantRefutations.lean",
+   "sha256": "4cf70fd3d53b4753b29efc2eddd5af2ccab897138ae635a1e0e21266e46de054",
+   "lines": 42
+  },
+  {
+   "path": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantRefutations.out",
+   "sha256": "59ff70f3d4f31db3abcb5531b3cfef65f2119eafd543c18f45b7c09c91aff37c",
+   "lines": 4
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings, no sorry; 49 '#print axioms' lines, every one [propext, Classical.choice, Quot.sound]; 49 assert_pure_kernel guards and 4 assert_no_sorry guards pass. Last lines:\n'PhysProof.CylindricalMeasure.not_forall_memLp_eval_top_whiteNoise' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.CylindricalMeasure.not_forall_norm_wienerMap_whiteNoise_eq_weightLp_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean --olean",
+   "exit_code": 0,
+   "output_tail": "same as above; olean written to the worker overlay so the control files below can import the module (they must be run after this step until the module is on main)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantTop.lean",
+   "exit_code": 1,
+   "output_tail": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantTop.lean:11:71: error: unsolved goals\n...\nhν : Extends ν (gaussian B hsymm hpos)\nf : E\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantNorm.lean",
+   "exit_code": 1,
+   "output_tail": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantNorm.lean:13:5: error: linarith failed to find a contradiction\n...\na✝ : √((B f) f) < (B f) f\n⊢ False\nfailed"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantNoExtends.lean",
+   "exit_code": 1,
+   "output_tail": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantNoExtends.lean:9:33: error: unsolved goals\n...\ninst✝ : IsProbabilityMeasure ν\nf g : E\n⊢ Extends ν (gaussian B hsymm hpos)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantP1.lean",
+   "exit_code": 1,
+   "output_tail": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantP1.lean:9:77: error: unsolved goals\n...\nhν : Extends ν (gaussian ell2Cov ell2Cov_symm ell2Cov_nonneg)\nf : RapidDecrease\n⊢ ‖(weightLp 0) f‖ = ‖(weightLp 1) f‖"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantIsGaussianAny.lean",
+   "exit_code": 1,
+   "output_tail": "META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantIsGaussianAny.lean:9:76: error: unsolved goals\n...\nhf : ∀ (ω : WeakDual ℝ E), L ω = ω f\nhL : ⇑L = fun ω ↦ ω f\n⊢ Measure.map (fun ω ↦ ω f) ν = gaussianReal (∫ (x : WeakDual ℝ E), (fun ω ↦ ω f) x ∂ν) Var[fun ω ↦ ω f; ν].toNNReal"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantRefutations.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.CylindricalMeasure.refute_M1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.refute_M2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.refute_M3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.refute_M4' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "axioms": {
+  "GaussianCylindricalMoments.not_memLp_id_top_gaussianReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.Extends.isProbabilityMeasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.Extends.map_eval": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.Extends.integral_eval": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.Extends.integral_eval_mul_eval": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.Extends.memLp_eval_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.map_eval_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.memLp_eval_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.integral_eval_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.integral_eval_mul_eval_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.integral_eval_sq_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.not_memLp_eval_top_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.evalToLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.evalToLp_ae_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.inner_evalToLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.wienerMap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.wienerMap_ae_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.inner_wienerMap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.norm_wienerMap_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.norm_wienerMap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.norm_wienerMap_sub_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.continuous_wienerMap_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.norm_wienerMap_real": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.exists_wienerMap_real": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.norm_wienerMap_real_four": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.integral_eval_mul_eval_dirac_ne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.ell2Cov_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.norm_wienerMap_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.norm_wienerMap_whiteNoise_sq_eq_tsum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.dist_wienerMap_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.wienerMap_whiteNoise_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.injective_wienerMap_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.continuous_wienerMap_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.orthonormal_wienerMap_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.map_eval_unitSeq_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.not_finiteDimensional_L2_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.norm_wienerMap_unitSeq_ne_rapidSeminorm_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.whiteNoise_wienerIsometry": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalMoments.gaussianReal_singleton_ne_half": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "WeakDual.exists_eq_eval_of_strongDual": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.isGaussian_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.wienerMap_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.injective_wienerMap_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.not_forall_norm_wienerMap_eq_variance": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.not_forall_integral_eval_mul_eval_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.not_isGaussian_two_point": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.isGaussian_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.not_forall_memLp_eval_top_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "CylindricalMeasure.not_forall_norm_wienerMap_whiteNoise_eq_weightLp_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "M1 drop hp : p != top (claim L-infinity)",
+   "kind": "mutant (dropped hypothesis), original proof script",
+   "expected": "fails at the false content: the side goal top != top",
+   "observed": "rc 1, residual goal 'False' from the discharged side condition top != top (controls/MutantTop.lean:11). Refuted on a real model: refute_M1 (controls/MutantRefutations.lean) and, in the module, not_forall_memLp_eval_top_whiteNoise (white noise, f = delta_0)."
+  },
+  {
+   "name": "M2 naive norm = variance ||W f|| = B f f",
+   "kind": "mutant (dropped square)",
+   "expected": "fails at sqrt(B f f) = B f f",
+   "observed": "rc 1, nlinarith fails with hypothesis sqrt(B f f) < B f f (controls/MutantNorm.lean:13). Refuted: refute_M2 and, in the module unconditionally, not_forall_norm_wienerMap_eq_variance via norm_wienerMap_real_four (variance 4: ||W 1|| = 2 != 4)."
+  },
+  {
+   "name": "M3 drop Extends from the second-moment identity",
+   "kind": "mutant (dropped hypothesis)",
+   "expected": "fails with the dropped hypothesis as residual goal, and is false",
+   "observed": "rc 1, residual goal 'Extends nu (gaussian B hsymm hpos)'. Refuted: refute_M3 and, in the module, not_forall_integral_eval_mul_eval_eq via integral_eval_mul_eval_dirac_ne (dirac 0 on WeakDual R R: integral 0 != 1)."
+  },
+  {
+   "name": "M4 white-noise isometry for p1 instead of p0",
+   "kind": "mutant (stronger norm), original proof script",
+   "expected": "fails at ||weightLp 0 f|| = ||weightLp 1 f||",
+   "observed": "rc 1, residual goal ||weightLp 0 f|| = ||weightLp 1 f|| (controls/MutantP1.lean:9). Refuted: refute_M4 and, in the module unconditionally, not_forall_norm_wienerMap_whiteNoise_eq_weightLp_one via norm_wienerMap_unitSeq_ne_rapidSeminorm_one (delta_1: 1 != 2)."
+  },
+  {
+   "name": "M5 drop Extends from isGaussian_of_extends_gaussian (every probability measure on a weak dual is Gaussian)",
+   "kind": "mutant (dropped hypothesis); proof script keeps the representation step",
+   "expected": "fails at the false content: the law of omega -> omega f being the real Gaussian with its mean and variance",
+   "observed": "rc 1, residual goal 'Measure.map (fun omega => omega f) nu = gaussianReal (integral ...) Var[...].toNNReal' (controls/MutantIsGaussianAny.lean:9). Refuted in the module: not_isGaussian_two_point (1/2 (delta_0 + delta_id) on WeakDual R R is a probability measure and is not IsGaussian; evaluation at 1 gives {0} mass 1/2, which no gaussianReal does)."
+  },
+  {
+   "name": "IsGaussian on the weak dual is not vacuous",
+   "kind": "in-module negative theorem",
+   "expected": "some probability measure on WeakDual R R is not IsGaussian (so the StrongDual of the weak dual is not trivial and the predicate has content)",
+   "observed": "not_isGaussian_two_point proved, pure kernel."
+  },
+  {
+   "name": "embedding only for positive definite B",
+   "kind": "in-module iff",
+   "expected": "W injective iff B f f = 0 -> f = 0; kernel of W is the null space of B",
+   "observed": "injective_wienerMap_iff and wienerMap_eq_zero_iff proved, pure kernel. White noise satisfies the right side (injective_wienerMap_whiteNoise)."
+  },
+  {
+   "name": "sharpness of every finite p",
+   "kind": "in-module negative theorem",
+   "expected": "omega(f) not in L-infinity when B f f != 0",
+   "observed": "not_memLp_eval_top_of_extends_gaussian proved, pure kernel; instantiated at white noise delta_0 in an example."
+  },
+  {
+   "name": "non-degeneracy of the white-noise model",
+   "kind": "in-module positive control",
+   "expected": "L2(nu) infinite-dimensional, so nu = dirac 0, W = 0 does not satisfy the white-noise statements",
+   "observed": "not_finiteDimensional_L2_whiteNoise proved, pure kernel."
+  },
+  {
+   "name": "concrete instances",
+   "kind": "examples",
+   "expected": "compile",
+   "observed": "white noise <W d3, W d5> = 0 and ||W d3|| = 1; R with variance 2: E[omega 1 omega 3] = 6; white noise omega(delta_0) not in L-infinity. Minlos Gaussian of variance 3 on WeakDual R R is IsGaussian and omega(2) ~ N(0,12). All compile."
+  }
+ ],
+ "declarations": [
+  "GaussianCylindricalMoments.not_memLp_id_top_gaussianReal",
+  "CylindricalMeasure.Extends.isProbabilityMeasure",
+  "CylindricalMeasure.Extends.map_eval",
+  "CylindricalMeasure.Extends.integral_eval",
+  "CylindricalMeasure.Extends.integral_eval_mul_eval",
+  "CylindricalMeasure.Extends.memLp_eval_iff",
+  "CylindricalMeasure.map_eval_of_extends_gaussian",
+  "CylindricalMeasure.memLp_eval_of_extends_gaussian",
+  "CylindricalMeasure.integral_eval_of_extends_gaussian",
+  "CylindricalMeasure.integral_eval_mul_eval_of_extends_gaussian",
+  "CylindricalMeasure.integral_eval_sq_of_extends_gaussian",
+  "CylindricalMeasure.not_memLp_eval_top_of_extends_gaussian",
+  "CylindricalMeasure.evalToLp",
+  "CylindricalMeasure.evalToLp_ae_eq",
+  "CylindricalMeasure.inner_evalToLp",
+  "CylindricalMeasure.wienerMap",
+  "CylindricalMeasure.wienerMap_ae_eq",
+  "CylindricalMeasure.inner_wienerMap",
+  "CylindricalMeasure.norm_wienerMap_sq",
+  "CylindricalMeasure.norm_wienerMap",
+  "CylindricalMeasure.norm_wienerMap_sub_sq",
+  "CylindricalMeasure.continuous_wienerMap_iff",
+  "CylindricalMeasure.norm_wienerMap_real",
+  "CylindricalMeasure.exists_wienerMap_real",
+  "CylindricalMeasure.norm_wienerMap_real_four",
+  "CylindricalMeasure.integral_eval_mul_eval_dirac_ne",
+  "CylindricalMeasure.ell2Cov_unitSeq",
+  "CylindricalMeasure.norm_wienerMap_whiteNoise",
+  "CylindricalMeasure.norm_wienerMap_whiteNoise_sq_eq_tsum",
+  "CylindricalMeasure.dist_wienerMap_whiteNoise",
+  "CylindricalMeasure.wienerMap_whiteNoise_eq_zero_iff",
+  "CylindricalMeasure.injective_wienerMap_whiteNoise",
+  "CylindricalMeasure.continuous_wienerMap_whiteNoise",
+  "CylindricalMeasure.orthonormal_wienerMap_unitSeq",
+  "CylindricalMeasure.map_eval_unitSeq_whiteNoise",
+  "CylindricalMeasure.not_finiteDimensional_L2_whiteNoise",
+  "CylindricalMeasure.norm_wienerMap_unitSeq_ne_rapidSeminorm_one",
+  "CylindricalMeasure.whiteNoise_wienerIsometry",
+  "GaussianCylindricalMoments.gaussianReal_singleton_ne_half",
+  "WeakDual.exists_eq_eval_of_strongDual",
+  "CylindricalMeasure.isGaussian_of_extends_gaussian",
+  "CylindricalMeasure.wienerMap_eq_zero_iff",
+  "CylindricalMeasure.injective_wienerMap_iff",
+  "CylindricalMeasure.not_forall_norm_wienerMap_eq_variance",
+  "CylindricalMeasure.not_forall_integral_eval_mul_eval_eq",
+  "CylindricalMeasure.not_isGaussian_two_point",
+  "CylindricalMeasure.isGaussian_whiteNoise",
+  "CylindricalMeasure.not_forall_memLp_eval_top_whiteNoise",
+  "CylindricalMeasure.not_forall_norm_wienerMap_whiteNoise_eq_weightLp_one"
+ ],
+ "root_import": "PhysProof.Analysis.Measure.GaussianCylindricalMoments",
+ "imports": [
+  "Mathlib.Analysis.LocallyConvex.WeakDual",
+  "Mathlib.MeasureTheory.Function.L2Space",
+  "Mathlib.Probability.Distributions.Gaussian.Basic",
+  "Mathlib.Probability.Distributions.Gaussian.Real",
+  "Mathlib.Util.AssertNoSorry",
+  "PhysProof.Analysis.Measure.GaussianCylindrical",
+  "PhysProof.Analysis.Measure.RapidDecreaseWhiteNoise",
+  "PhysProof.Util.AssertPureKernel"
+ ],
+ "targets": {
+  "map_eval_of_extends_gaussian": "proved as stated",
+  "memLp_eval (every finite p)": "proved as memLp_eval_of_extends_gaussian (p != top); sharpness at top proved",
+  "integral_eval (= 0)": "proved as integral_eval_of_extends_gaussian",
+  "Extends.integral_eval_mul_eval (generic)": "proved for every cylindrical measure mu; gaussian specialisation integral_eval_mul_eval_of_extends_gaussian",
+  "wienerMap, inner_wienerMap, norm_wienerMap_sq": "proved; plus evalToLp (generic), norm_wienerMap, norm_wienerMap_sub_sq, continuous_wienerMap_iff",
+  "whiteNoise instance": "proved: norm/dist isometry from (s, l2), injective, continuous, orthonormal unit sequences, each coordinate N(0,1), packaged whiteNoise_wienerIsometry",
+  "control at E = R": "proved: norm_wienerMap_real, exists_wienerMap_real, norm_wienerMap_real_four",
+  "IsGaussian (added in repair round)": "proved: isGaussian_of_extends_gaussian (any nu extending gaussian B is ProbabilityTheory.IsGaussian), via WeakDual.exists_eq_eval_of_strongDual; instance isGaussian_whiteNoise; control not_isGaussian_two_point"
+ },
+ "limitations": [
+  "isGaussian_of_extends_gaussian proves IsGaussian nu; no other part of Mathlib's Gaussian library is applied to nu here.",
+  "The Wiener map is defined on E only: no extension to the completion of E for sqrt(B f f), no identification of the closure of its range (first Wiener chaos), no surjectivity statement. W is an isometry for the seminorm sqrt(B f f) and an embedding exactly when B is positive definite (injective_wienerMap_iff), e.g. white noise.",
+  "For white noise: orthonormality in L2(nu) of the coordinates omega(delta_n), the N(0,1) law of each single coordinate, and IsGaussian nu are proved; joint independence is not proved in this module (the parallel branch claude/white-noise-coords-iid-2026-11-16 claims whiteNoise_coords_iIndepFun; not on main at d1e7780fc).",
+  "Nothing concerns Schwartz space or a free field: S(R) = s (Hermite) is not in the tree; this is discrete white noise on s'.",
+  "The sigma-algebra on WeakDual R E is the cylinder sigma-algebra, not Borel.",
+  "wienerMap takes the extension proof hnu as an argument; the Lp element does not depend on which proof (proof irrelevance), but the map is not packaged as a function of nu alone."
+ ],
+ "uncertainty": "Checked only with lean-check.sh against main's build at base d1e7780fc (sound while main's oleans match origin/main); the module is not yet in the root import and no full lake build was run. The control files import the module and so compile only after the module's olean is written (lean-check.sh --olean) or the module is on main. At the first-round commit the pre-commit sorry-db guard printed a drift WARN (not a block); .sorry-db is not an owned path and was not touched.",
+ "events_emitted": 13,
+ "repair_round": {
+  "review_findings_fixed": [
+   "MAJOR (claims): the module's scope note, the receipt and live-feed event 21:57:15 said IsGaussian cannot be stated on WeakDual because it is not normed. False: ProbabilityTheory.IsGaussian needs only [TopologicalSpace] [AddCommMonoid] [Module R] and a MeasurableSpace. Fixed by proving it: WeakDual.exists_eq_eval_of_strongDual (Mathlib's LinearMap.dualEmbedding_surjective for topDualPairing) and isGaussian_of_extends_gaussian (proof adapted from the reviewer's .scratch-verify/IsGaussianStatable.lean), plus isGaussian_whiteNoise, an example at variance 3, the control not_isGaussian_two_point and mutant M5. The false scope bullet is replaced; a correction event was emitted.",
+   "MINOR (claims): the mutant files and refute_M1..M4 were uncommitted. Fixed: all mutant files with outputs are committed under controls/, re-run from that path; the four refutations are also in the module as unconditional theorems with guards (not_forall_memLp_eval_top_whiteNoise, not_forall_norm_wienerMap_eq_variance, not_forall_integral_eval_mul_eval_eq, not_forall_norm_wienerMap_whiteNoise_eq_weightLp_one).",
+   "MINOR (claims): 'embeds E isometrically' in the 1a98f3c9e title. The pushed commit cannot be rewritten (no force-push). Fixed in the module: wienerMap_eq_zero_iff and injective_wienerMap_iff, and the header now says W is an isometry for the seminorm sqrt(B f f) and an embedding exactly for positive definite B."
+  ],
+  "integration_notes": [
+   "PhysProof/Analysis/Measure/GaussianCylindrical.lean:84-85 (on main, outside this claim) still says IsGaussian needs a normed space; that note is false and isGaussian_of_extends_gaussian supersedes it. The integrator should correct it.",
+   "Duplicates with the parallel branch claude/white-noise-coords-iid-2026-11-16 (RapidDecreaseWhiteNoiseCoordinates.lean, checked at its FETCH_HEAD): ell2Cov_unitSeq (same statement), isProbabilityMeasure_of_extends (= Extends.isProbabilityMeasure here), whiteNoise_coord_map (= map_eval_unitSeq_whiteNoise here). Different namespaces, so no name clash; keep one copy of each when both land. ell2Cov_unitSeq was left in the CylindricalMeasure namespace on purpose: moving it to RapidDecreaseWhiteNoise would clash with that branch.",
+   "Wording for records: 'isometric for the seminorm sqrt(B(f,f)), an embedding when B is positive definite (e.g. white noise)', and the white-noise statement concerns the image of E, not its completion (live-feed event 21:57:06 overstated this)."
+  ]
+ }
+}
