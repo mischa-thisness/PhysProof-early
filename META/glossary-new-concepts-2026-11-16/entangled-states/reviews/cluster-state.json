@@ -1,0 +1,108 @@
+{
+ "id": "cluster-state",
+ "entry": {
+  "id": "cluster-state",
+  "title": "Cluster state (graph state)",
+  "category": {
+   "id": "sec-physics",
+   "title": "Physics"
+  },
+  "aliases": [
+   "linear cluster state",
+   "four-qubit cluster state"
+  ],
+  "match_terms": [
+   "cluster state",
+   "cluster states",
+   "graph state",
+   "graph states"
+  ],
+  "code_terms": [
+   "threeBoxClusterState"
+  ],
+  "html": "<p class=\"entry-definition\">A <strong>graph state</strong> puts a qubit at each vertex of a graph, prepares every qubit in $|+\\rangle=(|0\\rangle+|1\\rangle)/\\sqrt2$ and applies a controlled-Z gate along every edge; equivalently it is the joint $+1$ eigenvector of the operators $X_v\\prod_{w\\sim v}Z_w$, one per vertex. A <strong>cluster state</strong> is a graph state on a connected piece of a lattice, such as a chain or a square grid, and serves as the resource of one-way quantum computation. The four-qubit chain state is locally equivalent to $\\tfrac12(|0000\\rangle+|0011\\rangle+|1100\\rangle-|1111\\rangle)$ and not to the <a href=\"#ghz\">GHZ state</a>. The name is unrelated to the <a href=\"#clustering-of-correlations\">cluster property</a> and the <a href=\"#cluster-expansion\">cluster expansion</a>.</p>\n<p class=\"entry-scope\">PhysProof has one such vector, not the general construction. On a $3\\times3$ qubit grid, <code>threeBoxClusterState</code> is $\\tfrac12(|0000\\rangle+|0011\\rangle+|1100\\rangle-|1111\\rangle)$ on one active site in each region F, G, H, K of a partition, with the other five sites in $|0\\rangle$. Two Bell blocks and one CZ prepare it (<code>threeBoxClusterCircuit_prepares</code>), and $I_3(F{:}G{:}H)=-\\log 2$, where the GHZ control is positive (<code>threeBoxCluster_tripartiteInformation_neg</code>). Reading it as the chain state, up to Hadamards on the F and K sites, is this review’s check, not a Lean theorem. Further <code>GridThreeBoxCluster</code> modules build on this fixed vector; the library has no general graph-state or stabilizer formalism.</p>\n<!--P:cluster-state--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Draw a graph, put a coin balanced between heads and tails on every dot, and add one phase kick across every drawn line: the drawing is the recipe. Measuring dots one at a time then steers what remains, which is how one-way computation spends the state. The picture hides that different drawings can give equivalent states. Fidelity: 68/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>GridThreeBoxClusterControls.lean</code>, <code>GridThreeBoxClusterCircuit.lean</code>, <code>GridThreeBoxBellControls.lean</code>, <code>GridThreeBoxGHZControls.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Cluster_state\" target=\"_blank\" rel=\"noopener\">Cluster state</a>, <a href=\"https://en.wikipedia.org/wiki/Graph_state\" target=\"_blank\" rel=\"noopener\">Graph state</a>, <a href=\"https://arxiv.org/abs/quant-ph/0405119\" target=\"_blank\" rel=\"noopener\">Scarani et al. 2004</a>.</p><p>Related: <a href=\"#entanglement\">entanglement</a> · <a href=\"#quantum-error-correcting-code\">quantum error-correcting code</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+   "PhysProof/Targets/GridThreeBoxClusterCircuit.lean",
+   "PhysProof/Targets/GridThreeBoxBellControls.lean",
+   "PhysProof/Targets/GridThreeBoxGHZControls.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Definition, visible scope paragraphs, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from the open area-law target."
+  },
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+   "sources": [
+    "PhysProof/Targets/GridThreeBoxClusterCircuit.lean",
+    "PhysProof/Targets/GridThreeBoxBellControls.lean",
+    "PhysProof/Targets/GridThreeBoxGHZControls.lean",
+    "https://en.wikipedia.org/wiki/Cluster_state",
+    "https://en.wikipedia.org/wiki/Graph_state",
+    "https://arxiv.org/abs/quant-ph/0405119",
+    "https://ar5iv.labs.arxiv.org/html/quant-ph/0405119"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+    "sha256_if_local": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; threeBoxClusterConfiguration (line 26); threeBoxClusterState (line 56); threeBoxClusterState_norm (line 68); threeBoxCluster_entropies (line 337); threeBoxCluster_tripartiteInformation (line 354); threeBoxCluster_tripartiteInformation_neg (line 361)",
+    "supports": "Header: in party order F,G,H,K the vector is (0000 + 0011 + 1100 - 1111)/2 with active sites (1,2),(1,1),(0,1),(0,0) and spectator bits zero; I3(F:G:H) = -log 2; complements the positive GHZ and zero two-Bell controls; no circuit, Hamiltonian, gap, general bound or sharpness claim in this file. Configuration: sites (1,2),(1,1) carry bit a, (0,1),(0,0) carry bit b, amplitude -1/2 only for a = b = 1."
+   },
+   {
+    "path_or_url": "PhysProof/Targets/GridThreeBoxClusterCircuit.lean",
+    "sha256_if_local": "de7e2988dee081b4ec3ee8e79658857620d9f370e03c82e73c6a6259a1ed9350",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; threeBoxClusterCZ (line 190); threeBoxClusterCircuit (line 206); threeBoxClusterCircuit_prepares (line 306); threeBoxClusterCircuit_resources (line 317); threeBoxClusterCircuit_information (line 328)",
+    "supports": "Two disjoint Bell blocks on G-F and K-H, then controlled-Z on H-G, prepare exactly the cluster vector from the zero state; two layers, three distinct edges; header: not a Hamiltonian/gap construction."
+   },
+   {
+    "path_or_url": "PhysProof/Targets/GridThreeBoxBellControls.lean",
+    "sha256_if_local": "4d5a648f3c84ca76bb3f9db382b51066e2064d0c9df5944c5d0d71f36c53464b",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; threeBoxBellF (line 40); threeBoxBellG (line 42); threeBoxBellH (line 44); threeBoxBellK (line 47); threeBoxBell_partition (line 81)",
+    "supports": "The regions F (complement of the upper-left 2x2 box), G = {(1,1)}, H = {(0,1)} and K = {(0,0),(1,0)} form a partition of the 3x3 grid; these are the regions of I3(F:G:H)."
+   },
+   {
+    "path_or_url": "PhysProof/Targets/GridThreeBoxGHZControls.lean",
+    "sha256_if_local": "f8da8fcdbad263ec1d372d751e33285022911fe425efe3b4674495f3ec2f379d",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; threeBoxGHZState (line 35); threeBoxGHZ_tripartiteInformation_pos (line 185)",
+    "supports": "GHZ control on the same four active sites and regions has I3 = log 2 > 0."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Cluster_state",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "lead; Examples with qubits",
+    "supports": "Cluster states as graph states on connected lattice subsets; correlation operators K(a) = sigma_x(a) times sigma_z on the neighbourhood; preparation by Hadamards on |0...0> then controlled-Z between adjacent qubits; usefulness for the one-way quantum computer; the four-qubit example is not a GHZ state."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Graph_state",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "lead; Formal definition (quantum circuit; stabilizer formalism)",
+    "supports": "Graph state from |+> qubits and controlled-Z on each edge; equivalently the +1 eigenstate of X_v times Z on the neighbours N(v)."
+   },
+   {
+    "path_or_url": "https://arxiv.org/abs/quant-ph/0405119",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "title, authors, abstract",
+    "supports": "Scarani, Acin, Schenck, Aspelmeyer, 'Nonlocality of cluster states of qubits'."
+   },
+   {
+    "path_or_url": "https://ar5iv.labs.arxiv.org/html/quant-ph/0405119",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "Section I (Introduction), after Eq. 3",
+    "supports": "The four-qubit cluster state |phi4> is not locally equivalent to the 4-qubit GHZ state but to 1/2(|0000>+|0011>+|1100>-|1111>)."
+   }
+  ],
+  "findings": "New entry. The computational-basis form and the non-equivalence to GHZ come from the fetched Scarani-Acin-Schenck-Aspelmeyer text. The statement that the in-tree vector is the linear chain graph state F-G-H-K after Hadamards on F and K is this review's own check: the validator builds CZ(F,G) CZ(G,H) CZ(H,K) |++++> exactly, applies H on F and K, and compares with the in-tree amplitudes (equal), with two negative controls (Hadamards on G and H instead; the four-qubit GHZ vector). No in-tree theorem states this identification, and the page says so. The page keeps the cluster state apart from clustering-of-correlations and cluster-expansion by explicit links, and from GHZ by the I3 sign, which is in-tree. The GridThreeBoxCluster family has 32 modules at base; the page says only that further modules build on this vector (existential), and the parent and code results are described in the parent-hamiltonian and quantum-error-correcting-code entries. 'No general graph-state or stabilizer formalism' rests on a case-insensitive grep of PhysProof/ at base for 'graph state', 'cluster state', 'stabilizer' and 'linear cluster': the only 'stabilizer' hits are group-theoretic stabilizer subgroups in Algebra/LieGroup (SpecialUnitaryBlock, OctonionQuaternionStabilizer, SpecialOrthogonalStabilizer/Subspace); that negative claim is not bound to a snapshot and could go stale if such a formalism is added.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "id": "parent-hamiltonian",
+ "title": "Parent Hamiltonian",
+ "category": {
+  "id": "sec-physics",
+  "title": "Physics"
+ },
+ "aliases": [
+  "local parent",
+  "frustration-free parent",
+  "projector parent"
+ ],
+ "match_terms": [
+  "parent Hamiltonian",
+  "parent Hamiltonians"
+ ],
+ "code_terms": [
+  "parentHamiltonian"
+ ],
+ "html": "<p class=\"entry-definition\">A <strong>parent Hamiltonian</strong> of a given state is a <a href=\"#hamiltonian\">Hamiltonian</a>, usually a sum of local terms, that has the state as a <a href=\"#ground-state-vacuum\">ground state</a>. It is frustration-free when the state minimizes every term separately; uniqueness of the ground state and a <a href=\"#spectral-gap\">spectral gap</a> are further properties. Injective matrix product states have local, frustration-free, gapped parents with the state as unique ground state. Without locality the question is empty: $I-|\\Omega\\rangle\\langle\\Omega|$ has any unit vector $\\Omega$ as unique ground state with gap one.</p>\n<p class=\"entry-scope\"><code>GridParentHamiltonian</code> builds that projector for every normalized grid vector (<code>parentHamiltonian_uniqueGround</code>); <code>GridGapOnlyAreaObstruction</code> uses it to show that a unit gap and bounded norm alone give no linear entropy-boundary bound. Local parents with unique ground state and gap at least one exist for disjoint Bell pairs (<code>bellLayerState_local_ground</code>, onsite/edge terms) and for the cluster vector (<code>threeBoxClusterGround_ground_gap</code>, nine commuting projectors on at most three sites).</p>\n<p class=\"entry-scope\">No onsite/nearest-neighbour model with positive gap has an opposite-corner Bell pair on a $2\\times2$ grid as unique ground state (<code>oppositeCornerBell_no_positive_gap_local_ground</code>), and no Hermitian sum of terms on at most two sites has the cluster vector as unique ground state (<code>threeBoxCluster_twoBody_not_uniqueGround</code>). These finite exact results neither prove nor refute the <a href=\"#entanglement-area-law\">entanglement area law</a> target <code>uniform_area_law_unconditional</code>.</p>\n<!--P:parent-hamiltonian--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Every lock has some key cut exactly for it, so owning a key proves nothing. The real question is whether a key made from a small standard blank, a few local terms, opens this lock and no other. The picture omits the gap, which measures how firmly the wrong keys are refused. Fidelity: 75/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>GridParentHamiltonian.lean</code>, <code>GridGapOnlyAreaObstruction.lean</code>, <code>GridBellLayer.lean</code>, <code>GridThreeBoxClusterGround.lean</code>, <code>GridBellGapObstruction.lean</code>, <code>GridThreeBoxClusterTwoBody.lean</code>, <code>GridState.lean</code>, <code>GridAreaLaw.lean</code>; <a href=\"https://arxiv.org/abs/1210.6613\" target=\"_blank\" rel=\"noopener\">Fernández-González et al. 2012</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Physics/Quantum/GridParentHamiltonian.lean",
+  "PhysProof/Targets/GridGapOnlyAreaObstruction.lean",
+  "PhysProof/Targets/GridBellLayer.lean",
+  "PhysProof/Targets/GridThreeBoxClusterGround.lean",
+  "PhysProof/Physics/Quantum/GridBellGapObstruction.lean",
+  "PhysProof/Targets/GridThreeBoxClusterTwoBody.lean",
+  "PhysProof/Physics/Quantum/GridState.lean",
+  "PhysProof/Targets/GridAreaLaw.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from the open area-law target."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Physics/Quantum/GridParentHamiltonian.lean",
+  "sources": [
+   "PhysProof/Targets/GridGapOnlyAreaObstruction.lean",
+   "PhysProof/Targets/GridBellLayer.lean",
+   "PhysProof/Targets/GridThreeBoxClusterGround.lean",
+   "PhysProof/Physics/Quantum/GridBellGapObstruction.lean",
+   "PhysProof/Targets/GridThreeBoxClusterTwoBody.lean",
+   "PhysProof/Physics/Quantum/GridState.lean",
+   "PhysProof/Targets/GridAreaLaw.lean",
+   "https://arxiv.org/abs/1210.6613",
+   "https://ar5iv.labs.arxiv.org/html/1210.6613"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "7b08edc6b87438278690e5472a99cd917309cfc2501eda44c2ea4b3eec95885e",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/entangled-states/reviews/parent-hamiltonian.json",
+   "sha256": "d6e543a4930068e524e670792a26601b88309716b36d4985e020a6fe7ebe5ddf"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/Quantum/GridParentHamiltonian.lean",
+    "sha256": "5f91617fdb08809c7abf8db264460606581fa672c95d10c97dd3425c27085413"
+   },
+   {
+    "path": "PhysProof/Targets/GridGapOnlyAreaObstruction.lean",
+    "sha256": "05dc339c2c8f968139707b2355b35efceeecf8472aaf9bb7f37ed322a6083a98"
+   },
+   {
+    "path": "PhysProof/Targets/GridBellLayer.lean",
+    "sha256": "cd2f3bdae0ad313b8032a5bd0840599bb8630a02d7baf7d44f8ded1c4244c521"
+   },
+   {
+    "path": "PhysProof/Targets/GridThreeBoxClusterGround.lean",
+    "sha256": "308851e9f75ef9b0fd7e6653e2c22d840ff2bd05a8a030228e0c3fc49045b689"
+   },
+   {
+    "path": "PhysProof/Physics/Quantum/GridBellGapObstruction.lean",
+    "sha256": "ffadcd4bb3a5f03132f4ff4422a3c2a4e176142d8829e01a523b2b0f7769da96"
+   },
+   {
+    "path": "PhysProof/Targets/GridThreeBoxClusterTwoBody.lean",
+    "sha256": "6178b964fcf3b5cac2076b93b167658fc95ab07c447475836e9d10357186dcdc"
+   },
+   {
+    "path": "PhysProof/Physics/Quantum/GridState.lean",
+    "sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3"
+   },
+   {
+    "path": "PhysProof/Targets/GridAreaLaw.lean",
+    "sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f"
+   }
+  ]
+ }
+}

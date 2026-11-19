@@ -1,0 +1,129 @@
+{
+ "id": "parent-hamiltonian",
+ "entry": {
+  "id": "parent-hamiltonian",
+  "title": "Parent Hamiltonian",
+  "category": {
+   "id": "sec-physics",
+   "title": "Physics"
+  },
+  "aliases": [
+   "local parent",
+   "frustration-free parent",
+   "projector parent"
+  ],
+  "match_terms": [
+   "parent Hamiltonian",
+   "parent Hamiltonians"
+  ],
+  "code_terms": [
+   "parentHamiltonian"
+  ],
+  "html": "<p class=\"entry-definition\">A <strong>parent Hamiltonian</strong> of a given state is a <a href=\"#hamiltonian\">Hamiltonian</a>, usually a sum of local terms, that has the state as a <a href=\"#ground-state-vacuum\">ground state</a>. It is frustration-free when the state minimizes every term separately; uniqueness of the ground state and a <a href=\"#spectral-gap\">spectral gap</a> are further properties. Injective matrix product states have local, frustration-free, gapped parents with the state as unique ground state. Without locality the question is empty: $I-|\\Omega\\rangle\\langle\\Omega|$ has any unit vector $\\Omega$ as unique ground state with gap one.</p>\n<p class=\"entry-scope\"><code>GridParentHamiltonian</code> builds that projector for every normalized grid vector (<code>parentHamiltonian_uniqueGround</code>); <code>GridGapOnlyAreaObstruction</code> uses it to show that a unit gap and bounded norm alone give no linear entropy-boundary bound. Local parents with unique ground state and gap at least one exist for disjoint Bell pairs (<code>bellLayerState_local_ground</code>, onsite/edge terms) and for the cluster vector (<code>threeBoxClusterGround_ground_gap</code>, nine commuting projectors on at most three sites).</p>\n<p class=\"entry-scope\">No onsite/nearest-neighbour model with positive gap has an opposite-corner Bell pair on a $2\\times2$ grid as unique ground state (<code>oppositeCornerBell_no_positive_gap_local_ground</code>), and no Hermitian sum of terms on at most two sites has the cluster vector as unique ground state (<code>threeBoxCluster_twoBody_not_uniqueGround</code>). These finite exact results neither prove nor refute the <a href=\"#entanglement-area-law\">entanglement area law</a> target <code>uniform_area_law_unconditional</code>.</p>\n<!--P:parent-hamiltonian--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Every lock has some key cut exactly for it, so owning a key proves nothing. The real question is whether a key made from a small standard blank, a few local terms, opens this lock and no other. The picture omits the gap, which measures how firmly the wrong keys are refused. Fidelity: 75/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>GridParentHamiltonian.lean</code>, <code>GridGapOnlyAreaObstruction.lean</code>, <code>GridBellLayer.lean</code>, <code>GridThreeBoxClusterGround.lean</code>, <code>GridBellGapObstruction.lean</code>, <code>GridThreeBoxClusterTwoBody.lean</code>, <code>GridState.lean</code>, <code>GridAreaLaw.lean</code>; <a href=\"https://arxiv.org/abs/1210.6613\" target=\"_blank\" rel=\"noopener\">Fernández-González et al. 2012</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Physics/Quantum/GridParentHamiltonian.lean",
+   "PhysProof/Targets/GridGapOnlyAreaObstruction.lean",
+   "PhysProof/Targets/GridBellLayer.lean",
+   "PhysProof/Targets/GridThreeBoxClusterGround.lean",
+   "PhysProof/Physics/Quantum/GridBellGapObstruction.lean",
+   "PhysProof/Targets/GridThreeBoxClusterTwoBody.lean",
+   "PhysProof/Physics/Quantum/GridState.lean",
+   "PhysProof/Targets/GridAreaLaw.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Definition, visible scope paragraphs, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from the open area-law target."
+  },
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Physics/Quantum/GridParentHamiltonian.lean",
+   "sources": [
+    "PhysProof/Targets/GridGapOnlyAreaObstruction.lean",
+    "PhysProof/Targets/GridBellLayer.lean",
+    "PhysProof/Targets/GridThreeBoxClusterGround.lean",
+    "PhysProof/Physics/Quantum/GridBellGapObstruction.lean",
+    "PhysProof/Targets/GridThreeBoxClusterTwoBody.lean",
+    "PhysProof/Physics/Quantum/GridState.lean",
+    "PhysProof/Targets/GridAreaLaw.lean",
+    "https://arxiv.org/abs/1210.6613",
+    "https://ar5iv.labs.arxiv.org/html/1210.6613"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Physics/Quantum/GridParentHamiltonian.lean",
+    "sha256_if_local": "5f91617fdb08809c7abf8db264460606581fa672c95d10c97dd3425c27085413",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; parentHamiltonian (line 23); parentHamiltonian_isHermitian (line 46); parentHamiltonian_uniqueGround (line 76); parentHamiltonian_gap (line 97); parentHamiltonian_opNorm_le (line 104)",
+    "supports": "parentHamiltonian Omega = 1 - |Omega><Omega| for every grid vector; unique zero-energy ground ray, full-system gap lower bound one, operator norm at most one; header: global matrix, no onsite or nearest-neighbour decomposition asserted."
+   },
+   {
+    "path_or_url": "PhysProof/Targets/GridGapOnlyAreaObstruction.lean",
+    "sha256_if_local": "05dc339c2c8f968139707b2355b35efceeecf8472aaf9bb7f37ed322a6083a98",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; exists_unitGap_entropy_mutualInfo_gt_linear_boundaries (line 25); not_uniform_unitGap_linear_entropy_bound (line 43)",
+    "supports": "Uses parentHamiltonian on volume-law states: Hermiticity, unique ground state, unit gap and norm at most one imply no lattice-uniform linear entropy-boundary coefficient; header: unrestricted global operators, does not refute UniformAreaLaw."
+   },
+   {
+    "path_or_url": "PhysProof/Targets/GridBellLayer.lean",
+    "sha256_if_local": "cd2f3bdae0ad313b8032a5bd0840599bb8630a02d7baf7d44f8ded1c4244c521",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; bellLayerState_local_ground (line 115)",
+    "supports": "Onsite/edge (IsGridHamiltonian 2) model whose unique ground state at energy 0 is the Bell-layer output, with full-system gap lower bound one."
+   },
+   {
+    "path_or_url": "PhysProof/Targets/GridThreeBoxClusterGround.lean",
+    "sha256_if_local": "308851e9f75ef9b0fd7e6653e2c22d840ff2bd05a8a030228e0c3fc49045b689",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; threeBoxClusterGroundTerm (line 35); threeBoxClusterGroundHamiltonian (line 39); threeBoxClusterGroundTerm_properties (line 96); threeBoxClusterGroundTerm_commute (line 110); threeBoxClusterGroundTerm_supported (line 146); threeBoxClusterGround_ground_gap (line 185)",
+    "supports": "Nine conjugated onsite projectors: positive, idempotent, norm at most one, annihilate the cluster vector, pairwise commuting, each supported on at most three sites (upper bounds); the sum has the cluster vector as unique ground ray with gap lower bound one; header: one finite frustration-free model, no area-law result."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/Quantum/GridBellGapObstruction.lean",
+    "sha256_if_local": "ffadcd4bb3a5f03132f4ff4422a3c2a4e176142d8829e01a523b2b0f7769da96",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; oppositeCornerBell_gap_nonpos (line 109); oppositeCornerBell_no_positive_gap_local_ground (line 125)",
+    "supports": "No onsite/nearest-neighbour model with positive full-system gap has the opposite-corner Bell state on the 2x2 grid as unique ground state; header: not an area-law counterexample or asymptotic statement."
+   },
+   {
+    "path_or_url": "PhysProof/Targets/GridThreeBoxClusterTwoBody.lean",
+    "sha256_if_local": "6178b964fcf3b5cac2076b93b167658fc95ab07c447475836e9d10357186dcdc",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; threeBoxCluster_twoBody_gap_nonpos (line 37); threeBoxCluster_twoBody_not_uniqueGround (line 54); threeBoxClusterGround_no_twoBody_decomposition (line 64)",
+    "supports": "Any finite sum of operators supported on at most two sites gives the cluster vector and its orthogonal partner equal energy; with a Hermitian total it cannot have the cluster vector as unique ground ray; the three-site parent has no such decomposition."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/Quantum/GridState.lean",
+    "sha256_if_local": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; IsGridHamiltonian (line 69); UniqueGround (line 77); FullSystemGap (line 86)",
+    "supports": "Definitions of the onsite/edge locality class with term norm bound, the unique ground ray predicate (normalization, eigenvector, energy lower bound, phase uniqueness) and the full-system gap inequality."
+   },
+   {
+    "path_or_url": "PhysProof/Targets/GridAreaLaw.lean",
+    "sha256_if_local": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; UniformAreaLaw (line 48); uniform_area_law_unconditional (line 60)",
+    "supports": "UniformAreaLaw is the open gapped grid-local area-law target; uniform_area_law_unconditional is closed by sorry at this revision. Cited only to say that the entry's constructions leave it open."
+   },
+   {
+    "path_or_url": "https://arxiv.org/abs/1210.6613",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "title, authors, abstract",
+    "supports": "Fernandez-Gonzalez, Schuch, Wolf, Cirac, Perez-Garcia, 'Frustration free gapless Hamiltonians for Matrix Product States': for every MPS one can construct a parent Hamiltonian."
+   },
+   {
+    "path_or_url": "https://ar5iv.labs.arxiv.org/html/1210.6613",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "Abstract; Section 1; Section 2.2 Definition 2; Section 2.3 Definition 3 and Theorem 2.2; Section 4.2",
+    "supports": "Parent Hamiltonian H = sum of local projectors onto the orthogonal complement of the local support; local, frustration free, has the MPS as ground state, gapped; unique ground state in the injective case; frustration free means ground states minimize each local term."
+   }
+  ],
+  "findings": "New entry. 'Hamiltonian' stays with the hamiltonian entry: the new match terms are the two-word forms only, and the validator's port of the browser matcher confirms that 'parent Hamiltonian' resolves to this entry while a bare 'Hamiltonian' still resolves to hamiltonian. The definition names the trivial global projector up front because PhysProof's parentHamiltonian is exactly that operator; locality is where the content lies. Every UniqueGround/FullSystemGap statement cited is read against GridState.lean's definitions (gap is a lower bound, not attained). The two-body obstruction is stated with its Hermitian-total hypothesis. The validator recomputes, for the four-qubit active part, that the cluster vector and its partner have equal one- and two-site reduced states (consistent with the in-tree obstruction) and, as a negative control, different three-site reduced states (consistent with the three-site parent separating them). None of these statements bears on UniformAreaLaw, which the page says remains open.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}

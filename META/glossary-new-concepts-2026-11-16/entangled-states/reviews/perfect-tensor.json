@@ -1,0 +1,95 @@
+{
+ "id": "perfect-tensor",
+ "entry": {
+  "id": "perfect-tensor",
+  "title": "Perfect tensor (absolutely maximally entangled state)",
+  "category": {
+   "id": "sec-infocs",
+   "title": "Information & computation"
+  },
+  "aliases": [
+   "AME state",
+   "AME states",
+   "perfect state"
+  ],
+  "match_terms": [
+   "perfect tensor",
+   "perfect tensors",
+   "absolutely maximally entangled state",
+   "absolutely maximally entangled states"
+  ],
+  "code_terms": [
+   "FourQutritPerfectTensor"
+  ],
+  "html": "<p class=\"entry-definition\">A tensor with $2n$ legs of equal dimension is <strong>perfect</strong> when, for every split of its legs into a set $A$ and its complement with $|A|\\le|A^c|$, it is proportional to an isometry from $A$ to $A^c$. Read as a pure state of $2n$ parties, any $n$ of them are then maximally entangled with the other $n$, and every set of at most $n$ parties has a maximally mixed reduced state; such states are called absolutely maximally entangled. Perfect tensors are the building blocks of the HaPPY holographic codes.</p>\n<p class=\"entry-scope\"><code>FourQutritPerfectTensor</code> builds one case, four qutrit legs with amplitude $1/3$ on the nine words $(i,j,i+j,i+2j)$ over $\\mathbb Z/3$: both sides of all three balanced cuts are maximally mixed (<code>all_balanced_marginals</code>), so are the four one-site marginals (<code>all_single_marginals</code>), and each balanced flattening rescaled by 3 is unitary. <code>ThreeQutritErasureCode</code> uses it as a one-to-three encoder. <code>TwoPerfectTensorContraction</code> joins two copies along one bond and matches two boundary entropies to min-cut times $\\log 3$ (<code>two_cut_entropy_identity</code>); a product-state control shows the graph alone does not fix them.</p>\n<p class=\"entry-scope\">No general perfect-tensor predicate, tiling or network theorem is proved, and the <a href=\"#tensor-network\">HaPPY code</a> record’s perfection premise is still the opaque <code>IsPerfectHaPPY</code>, supplied by the axiom <code>IsPerfectHaPPY.placeholder</code>; these constructions do not discharge it.</p>\n<!--P:perfect-tensor--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Four keepers share a secret so evenly that any two keepers’ notes look like pure noise, yet any two together fix the other two exactly. That picture is classical; the tensor also keeps every phase coherent, which is why reading one leg as input gives a quantum code rather than a classical one. Fidelity: 72/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>FourQutritPerfectTensor.lean</code>, <code>TwoPerfectTensorContraction.lean</code>, <code>ThreeQutritErasureCode.lean</code>, <code>TensorNetwork.lean</code>; <a href=\"https://arxiv.org/abs/1503.06237\" target=\"_blank\" rel=\"noopener\">Pastawski–Yoshida–Harlow–Preskill 2015</a>.</p><p>Related: <a href=\"#quantum-error-correcting-code\">quantum error-correcting code</a> · <a href=\"#holographic-entropy\">Ryu-Takayanagi</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+   "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+   "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+   "PhysProof/Foundations/Pregeometry/TensorNetwork.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Definition, visible scope paragraphs, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from the open area-law target."
+  },
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+   "sources": [
+    "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+    "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+    "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+    "https://arxiv.org/abs/1503.06237",
+    "https://ar5iv.labs.arxiv.org/html/1503.06237"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+    "sha256_if_local": "6afc150fb0a5c79aad14d9ac6421dbdaff544483559ed3f02cdc1697e27be225",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; permutationKet (line 59); state (line 69); state_amplitude (line 71); cut (line 48); all_balanced_marginals (line 122); all_single_marginals (line 141); balanced_entropies (line 156); scaledFlattening_unitary (line 185); product_not_uniform (line 204)",
+    "supports": "Explicit four-qutrit pure state with amplitude 1/3 on (a,b,a+b,a+2b) over ZMod 3; uniform marginals on both sides of the three balanced cuts and on all four single sites; entropies 2 log 3 and log 3; balanced flattenings scaled by 3 are unitary; product-state control is not uniform; header: no contraction, HaPPY tiling or opaque proposition asserted."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+    "sha256_if_local": "fafe7d322bf6490fd613af0a9f8f8381ee88d99c9a34c01a67358da1c1a1b6fc",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; raw (line 23); boundaryKet (line 56); left_entropy (line 208); mixed_entropies (line 147); minCuts_control (line 269); two_cut_entropy_identity (line 272); product_boundary_not_cut_entropy (line 287)",
+    "supports": "Two copies contracted along one qutrit bond, normalized by sqrt 3; entropies log 3 and 3 log 3 for two specified boundary regions equal min-cut times log 3; product boundary control shows geometry and bond dimension alone do not give the equality; header: only those two regions compared."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+    "sha256_if_local": "2faa838b1b77bbe592487b694096de5c748c5aa1df951a2a0e267309a52dc2f5",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; encoder (line 65); encoder_formula (line 68); no_single_share_decoder (line 225); recoverReference_erasure (line 287)",
+    "supports": "Header: the proved four-qutrit perfect tensor becomes an encoder after its one-to-three flattening is scaled by sqrt 3; encoder defined from permutationKet abCD."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+    "sha256_if_local": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "IsPerfectHaPPY (line 204); IsPerfectHaPPY.placeholder (line 208); HaPPYCode (line 220); isPerfect (line 232)",
+    "supports": "HaPPYCode's isPerfect field has type IsPerfectHaPPY numBulk numBoundary bondDim, an opaque Prop whose default value is the declared axiom IsPerfectHaPPY.placeholder; no perfect tensor is constructed in this file."
+   },
+   {
+    "path_or_url": "https://arxiv.org/abs/1503.06237",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "title, authors, abstract",
+    "supports": "Pastawski, Yoshida, Harlow, Preskill, 'Holographic quantum error-correcting codes: Toy models for the bulk/boundary correspondence'; the building block is a tensor with maximal entanglement along any bipartition."
+   },
+   {
+    "path_or_url": "https://ar5iv.labs.arxiv.org/html/1503.06237",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "Section 2, Definition 2 and the following text; Section 5.6; Appendix A.2",
+    "supports": "Definition 2: a 2n-index tensor is perfect if for any bipartition into A and A^c with |A| <= |A^c| it is proportional to an isometry from A to A^c; any n of the 2n spins are maximally entangled with the other n; such states have been called absolutely maximally entangled (AME) states, and any AME state defines a perfect tensor; Appendix A.2 gives a four-qutrit perfect state from the three-qutrit code."
+   }
+  ],
+  "findings": "New entry. The definition follows the fetched Definition 2 (even number of legs, |A| <= |A^c|, proportional to an isometry). 'Every set of at most n parties is maximally mixed' is the standard consequence: for the state read from T, the reduced state on A has matrix V^dagger V where V is T viewed as a map A -> A^c, which is a multiple of the identity exactly when V is proportional to an isometry. The validator recomputes all six two-site and four one-site marginals of the in-tree tensor with exact rational arithmetic and runs two negative controls (the qutrit GHZ state, whose single-site marginals are uniform but whose 2|2 marginal is not; a mutant (a,b,a+b,a+b) failing on the CD pair). The in-tree tensor is not claimed to be the same tensor as the paper's Appendix A.2 example: both are four-qutrit perfect states, but no identification is made. TensorNetwork.lean is bound so that a change to the HaPPY placeholder makes this review stale. The sibling wave-2 package gloss-rev-pregeometry-darwinism revises tensor-network to name the same two modules; this entry does not depend on that revision.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}

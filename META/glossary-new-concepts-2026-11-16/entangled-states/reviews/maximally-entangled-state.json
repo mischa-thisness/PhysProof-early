@@ -1,0 +1,110 @@
+{
+ "id": "maximally-entangled-state",
+ "entry": {
+  "id": "maximally-entangled-state",
+  "title": "Maximally entangled state / Bell pair",
+  "category": {
+   "id": "sec-physics",
+   "title": "Physics"
+  },
+  "aliases": [
+   "EPR state",
+   "maximally entangled ket",
+   "maximal entanglement"
+  ],
+  "match_terms": [
+   "maximally entangled state",
+   "maximally entangled states",
+   "Bell state",
+   "Bell states",
+   "Bell pair",
+   "Bell pairs",
+   "Bell basis",
+   "EPR pair",
+   "EPR pairs"
+  ],
+  "code_terms": [
+   "edgeBellState",
+   "maximalCutState"
+  ],
+  "html": "<p class=\"entry-definition\">A pure state of two systems of dimensions $d\\le d'$ is <strong>maximally entangled</strong> when the reduced <a href=\"#density-operator\">density operator</a> of the smaller system is maximally mixed, $I/d$: its $d$ Schmidt coefficients all equal $d^{-1/2}$ and its <a href=\"#vn-entropy\">von Neumann entropy</a> is the maximum, $\\log d$. A standard example is $d^{-1/2}\\sum_i|i\\rangle|i\\rangle$. The four two-qubit <strong>Bell states</strong> $(|00\\rangle\\pm|11\\rangle)/\\sqrt2$ and $(|01\\rangle\\pm|10\\rangle)/\\sqrt2$ are maximally entangled and form an orthonormal basis, the Bell basis; two qubits in one of them are a Bell pair (EPR pair).</p>\n<p class=\"entry-scope\"><code>GridEdgeBell</code> prepares a Bell pair on any grid edge by Hadamard then CNOT (<code>edgeBellGate_prepares</code>); each endpoint has entropy $\\log 2$. <code>GridBellLayer</code> places Bell pairs on any list of disjoint edges, and that output is the unique gapped ground state of an explicit onsite/edge model. <code>GridMaximalCut</code> gives, for every cut with equally many sites on each side, a state of entropy $|A|\\log q$ (<code>exists_maximalCut_state</code>) from an arbitrary pairing of configurations, not a product of Bell pairs.</p>\n<p class=\"entry-scope\">Half-grid maximal-cut states defeat any linear boundary bound valid for all states (<code>GridAllStateAreaObstruction</code>); no Hamiltonian or gap is asserted for them, and the gapped <a href=\"#entanglement-area-law\">entanglement area law</a> target <code>uniform_area_law_unconditional</code> remains open.</p>\n<!--P:maximally-entangled-state--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Like two sealed envelopes holding matching random cards: either one alone is a fair coin, yet opened together they always agree. The picture breaks exactly where entanglement matters: a Bell pair keeps its perfect correlation when both halves are measured in the same rotated basis, which pre-printed cards cannot do. Fidelity: 65/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>GridEdgeBell.lean</code>, <code>GridBellLayer.lean</code>, <code>GridMaximalCut.lean</code>, <code>GridAllStateAreaObstruction.lean</code>, <code>GridAreaLaw.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Bell_state\" target=\"_blank\" rel=\"noopener\">Bell state</a>, <a href=\"https://en.wikipedia.org/wiki/Quantum_entanglement\" target=\"_blank\" rel=\"noopener\">Quantum entanglement</a>.</p><p>Related: <a href=\"#entanglement\">entanglement</a> · <a href=\"#schmidt-decomposition\">Schmidt decomposition</a> · <a href=\"#bell-theorem\">Bell’s theorem</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Physics/Quantum/GridEdgeBell.lean",
+   "PhysProof/Targets/GridBellLayer.lean",
+   "PhysProof/Physics/Quantum/GridMaximalCut.lean",
+   "PhysProof/Targets/GridAllStateAreaObstruction.lean",
+   "PhysProof/Targets/GridAreaLaw.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Definition, visible scope paragraphs, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from the open area-law target."
+  },
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Physics/Quantum/GridEdgeBell.lean",
+   "sources": [
+    "PhysProof/Targets/GridBellLayer.lean",
+    "PhysProof/Physics/Quantum/GridMaximalCut.lean",
+    "PhysProof/Targets/GridAllStateAreaObstruction.lean",
+    "PhysProof/Targets/GridAreaLaw.lean",
+    "https://en.wikipedia.org/wiki/Bell_state",
+    "https://en.wikipedia.org/wiki/Quantum_entanglement"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Physics/Quantum/GridEdgeBell.lean",
+    "sha256_if_local": "0c27e70b44d23d8b05ff67ba1c608d526d6f39fc4db2ef457da803ed7e542a98",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; edgeBellKet (line 41); edgeBellGate (line 45); edgeBellState (line 49); edgeBellGate_prepares (line 56); edgeBellState_reduction (line 67); edgeBellState_entropy_right (line 103); edgeBellState_entropy_left (line 110)",
+    "supports": "Bell ket on the two endpoints of any forward grid edge (Ket.MES (Fin 2) reindexed), prepared from the zero product state by the Hadamard/CNOT gate; whole-edge marginal pure, each endpoint entropy log 2; header: no many-edge cut sum asserted."
+   },
+   {
+    "path_or_url": "PhysProof/Targets/GridBellLayer.lean",
+    "sha256_if_local": "cd2f3bdae0ad313b8032a5bd0840599bb8630a02d7baf7d44f8ded1c4244c521",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; bellLayerState (line 30); bellLayerState_reduction (line 81); bellLayerState_endpoint_entropies (line 102); bellLayerState_local_ground (line 115)",
+    "supports": "Bell pairs on a list of pairwise-disjoint edges; each selected edge marginal is the pure Bell reduction; the output is the unique ground state (energy 0, full-system gap lower bound 1) of an explicit onsite/edge model with terms bounded by two; header: no additive multi-pair entropy formula."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/Quantum/GridMaximalCut.lean",
+    "sha256_if_local": "a456452d398853b79f9c9d2243a3820c2a16827c297cb5df8698ff2e4cda3f31",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; maximalCutState (line 46); reducedMState_maximalCutState (line 76); vonNeumannEntropy_maximalCutState (line 85); exists_maximalCut_state (line 96)",
+    "supports": "Balanced cut: grid vector from Ket.MES on region configurations via an arbitrary basis pairing; reduced state uniform; entropy |A| log q; header: kinematic, no locality, Hamiltonian, ground-state or gap property, does not refute the gapped area-law target; the example disclaims sitewise Bell factorization."
+   },
+   {
+    "path_or_url": "PhysProof/Targets/GridAllStateAreaObstruction.lean",
+    "sha256_if_local": "2c55bdd719d3076665c27212e52399acfb2215e0bef9ade02e7beee85a8cb8a5",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; exists_halfGrid_entropy_eq_half_log_boundary_sq (line 25); not_uniform_all_state_linear_entropy_bound (line 58)",
+    "supports": "Uses exists_maximalCut_state on the half-grid to defeat every linear entropy-boundary coefficient for all normalized states; header: no Hamiltonian, ground-state or gap claim; UniformAreaLaw unchanged."
+   },
+   {
+    "path_or_url": "PhysProof/Targets/GridAreaLaw.lean",
+    "sha256_if_local": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; UniformAreaLaw (line 48); uniform_area_law_unconditional (line 60)",
+    "supports": "UniformAreaLaw is the open gapped grid-local area-law target; uniform_area_law_unconditional is closed by sorry at this revision. Cited only to say that the entry's constructions leave it open."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Bell_state",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "lead; Bell basis; Properties of Bell states",
+    "supports": "Bell states (EPR pairs) are four maximally entangled two-qubit states forming the Bell basis; their reduced density operators are maximally mixed; the four formulas."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Quantum_entanglement",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "Mathematical details: Pure states; Entropy (as a measure of entanglement); Applications: Entangled states",
+    "supports": "A bipartite pure state is maximally entangled when each subsystem's reduced state is maximally mixed; the four Bell states are maximally entangled and form an orthonormal basis."
+   }
+  ],
+  "findings": "New entry. The general definition is stated for unequal dimensions through the smaller factor; the Schmidt and entropy forms are the standard equivalents (reduced state diag(lambda_i^2) in the Schmidt basis equals I/d exactly when all d coefficients are d^(-1/2), and S <= log d with equality only for I/d). The validator recomputes the four Bell marginals and a product-state negative control. The in-tree Bell ket is the dependency definition Ket.MES (Fin 2), read from the pinned Lean-QuantumInfo file .lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean (lake-manifest revision 9eed7dc0387f29f24f6f746163d4d9613de0c680, sha256 5c78d97fb141812183c36ddd53791ba392a14d199d59fad27f4486cc137853f6) in the main checkout: vec (i,j) = if i = j then 1/sqrt(card d) else 0. That dependency file is not a repository file, so it is not a bound snapshot; the page therefore does not name Ket.MES or quote its formula, and every visible PhysProof claim rests on the five bound files. The maximal-cut states are kept apart from Bell-pair products (GridMaximalCut's own example says so) and from any Hamiltonian claim; the area-law sentence says the gapped target stays open.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}
