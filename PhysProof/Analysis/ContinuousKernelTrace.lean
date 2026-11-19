@@ -22,6 +22,7 @@ Hausdorff or countability hypothesis):
   iterated integral). Proof: polarization of the Hilbert–Schmidt sum, applied to the four
   kernels `K ± L`, `K ∓ i L`, and pointwise polarization of `conj K · L` under the iterated
   integral, which is linear in the kernel (`iteratedIntegral`). No Fubini is used.
+  `tsum_inner_kernelOperator_kernelOperator_eq`: the sum does not depend on the basis.
 * `convKernel μ K L : C(X × X, 𝕜)`, the composed kernel, with
   `convKernel_apply : (K ⋆ L)(x, z) = ∫ K(x, y) L(y, z) dμ(y)` at every point. It is defined as
   the `L²` pairing `⟪row x, col z⟫` of the two kernel sections, so its continuity is that of the
@@ -34,7 +35,8 @@ product σ-algebra and Fubini applies on `X × X`:
 * `kernelOperator_comp`: `T_K ∘ T_L = T_{K ⋆ L}`.
 * `hasSum_trace_kernelOperator_comp`: for **every** Hilbert basis `b`,
   `∑ᵢ ⟪bᵢ, T_K T_L bᵢ⟫ = ∫ (∫ K(x, y) L(y, x) dμ(y)) dμ(x)`, and
-  `hasSum_trace_kernelOperator_comp_convKernel`: the same sum is `∫ (K ⋆ L)(x, x) dμ(x)`.
+  `hasSum_trace_kernelOperator_comp_convKernel`: the same sum is `∫ (K ⋆ L)(x, x) dμ(x)`
+  (`hasSum_trace_kernelOperator_convKernel` states it for the operator `T_{K ⋆ L}`).
   `tsum_trace_kernelOperator_comp_eq`: the sum does not depend on the basis.
 * `integral_convKernel_diag_comm`, `hasSum_trace_kernelOperator_comp_comm`: cyclicity,
   `∑ᵢ ⟪bᵢ, T_L T_K bᵢ⟫ = ∫ (K ⋆ L)(x, x)` as well.
@@ -45,18 +47,21 @@ product σ-algebra and Fubini applies on `X × X`:
 ## Controls (end of file)
 
 * Positive instances: on the circle with normalized Haar measure the constant kernel gives
-  `T₁ ∘ T₁ = T₁` (a rank-one projection) and `∑ᵢ ⟪bᵢ, T₁ T₁ bᵢ⟫ = 1` in every Hilbert basis. On
-  two points with counting measure (`L²` is `𝕜²` and `T_K` is the matrix `K`), the swap kernel
-  `S` gives `∑ᵢ ⟪bᵢ, T_S T_S bᵢ⟫ = 2`, the trace of the `2 × 2` identity `S²`.
+  `T₁ ∘ T₁ = T₁` (an idempotent, of rank one by `kernelOperator_prodKernel`) and
+  `∑ᵢ ⟪bᵢ, T₁ T₁ bᵢ⟫ = 1` in every Hilbert basis. On two points with counting measure the swap
+  kernel `S` gives `∑ᵢ ⟪bᵢ, T_S T_S bᵢ⟫ = 2` in every Hilbert basis, which matches the trace of
+  the `2 × 2` identity matrix `S²` (informally `L²` is `ℂ²` and `T_S` acts as the matrix `S`;
+  that identification is not formalized here).
 * `not_hasSum_inner_kernelOperator_noConj`: dropping the conjugate in the Hilbert–Schmidt
   inner product formula is false. On a one-point probability space the constant kernel `i`
   gives the sum `1`, while `∫∫ K · L = -1`. It fails in every Hilbert basis.
 * `not_hasSum_trace_kernelOperator_noTranspose`: dropping the transpose in the trace formula is
-  false. On two points with counting measure the matrix unit `E₀₁` has `T_E T_E = 0`, trace `0`,
-  while `∫∫ E(x, y) E(x, y) = 1`. It fails in every Hilbert basis.
+  false. On two points with counting measure the matrix unit `E = E₀₁` has `T_E T_E = 0`
+  (`kernelOperator_unit01_comp_self`) and diagonal sum `0`, while `∫∫ E(x, y) E(x, y) = 1`. It
+  fails in every Hilbert basis.
 * `convKernel_ne_comm` and `kernelOperator_comp_ne_comm`: composition does not commute, already
   for the two matrix units `E₀₁`, `E₁₀` on two points; the operator statement is derived from
-  the Hilbert–Schmidt inner product formula.
+  `kernelOperator_comp` and the Hilbert–Schmidt inner product formula.
 
 ## Scope: what is not proved here
 
@@ -79,12 +84,14 @@ product σ-algebra and Fubini applies on `X × X`:
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I*, §VI.6 (trace class
-  operators; the trace is independent of the basis; a product of two Hilbert–Schmidt operators is
-  trace class) and Thm VI.23 (integral operators with square-integrable kernels).
-* B. Simon, *Trace Ideals and Their Applications*, 2nd ed., Ch. 3 (integral operators and the
-  trace of a product of two Hilbert–Schmidt integral operators). Cited for the classical
-  statement; the proofs here are self-contained.
+* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I*, §VI.6 (trace class and
+  Hilbert–Schmidt operators; a product of two Hilbert–Schmidt operators is trace class) and
+  Thm VI.23 (integral operators with square-integrable kernels), as cited by
+  `PhysProof.ContinuousKernelHilbertSchmidt`.
+* B. Simon, *Trace Ideals and Their Applications*, 2nd ed. (AMS, 2005), for the classical trace
+  formula for products of Hilbert–Schmidt integral operators. Cited as background only; it was
+  not consulted in this run, and no value or step here is taken from it. The proofs in this
+  module are self-contained.
 -/
 
 noncomputable section
@@ -452,5 +459,258 @@ theorem hasSum_trace_kernelOperator_pow' (K : C(X × X, 𝕜)) {m : ℕ} (hm : 2
   exact hasSum_trace_kernelOperator_pow μ b K n
 
 end Powers
+
+end PhysProof.ContinuousKernelTrace
+
+/-! ## Checks, concrete instances and controls -/
+
+namespace PhysProof.ContinuousKernelTrace
+
+open MeasureTheory PhysProof.ContinuousKernelCompact PhysProof.ContinuousKernelHilbertSchmidt
+  AddCircle
+open scoped InnerProductSpace
+
+#check @hasSum_inner_kernelOperator_kernelOperator
+#check @convKernel_apply
+#check @kernelOperator_adjoint
+#check @kernelOperator_comp
+#check @hasSum_trace_kernelOperator_comp
+#check @hasSum_trace_kernelOperator_comp_convKernel
+#check @tsum_trace_kernelOperator_comp_eq
+#check @hasSum_trace_kernelOperator_comp_comm
+#check @kernelOperator_iterKernel
+#check @hasSum_trace_kernelOperator_pow'
+
+-- Instance on the unit interval with Lebesgue measure (compact, second countable): the trace
+-- formula for any two continuous complex kernels, in any Hilbert basis.
+example (K L : C(unitInterval × unitInterval, ℂ)) {ι : Type*}
+    (b : HilbertBasis ι ℂ (Lp ℂ 2 (volume : Measure unitInterval))) :
+    HasSum (fun i => ⟪b i, kernelOperator volume K (kernelOperator volume L (b i))⟫_ℂ)
+      (∫ x, ∫ y, K (x, y) * L (y, x)) :=
+  hasSum_trace_kernelOperator_comp _ b K L
+
+-- Real scalars on the unit interval: the third power.
+example (K : C(unitInterval × unitInterval, ℝ)) {ι : Type*}
+    (b : HilbertBasis ι ℝ (Lp ℝ 2 (volume : Measure unitInterval))) :
+    HasSum (fun i => ⟪b i, (kernelOperator volume K ^ 3) (b i)⟫_ℝ)
+      (∫ x, iterKernel volume K 2 (x, x)) :=
+  hasSum_trace_kernelOperator_pow' _ b K (by norm_num)
+
+-- The Hilbert–Schmidt inner product formula carries no Hausdorff or second-countability
+-- hypothesis. Here it is instantiated on the non-Hausdorff two-point indiscrete space of
+-- `ContinuousKernelHilbertSchmidt`. That space is finite (so it is in fact second countable)
+-- and its `L²` space for a Dirac measure is one-dimensional: the instance only shows the
+-- hypotheses are met there; it is not a hard case.
+example (K L : C(Indiscrete2 × Indiscrete2, ℂ)) {ι : Type*}
+    (b : HilbertBasis ι ℂ (Lp ℂ 2 (Measure.dirac (⟨true⟩ : Indiscrete2)))) :
+    HasSum (fun i => ⟪kernelOperator (Measure.dirac (⟨true⟩ : Indiscrete2)) K (b i),
+        kernelOperator (Measure.dirac (⟨true⟩ : Indiscrete2)) L (b i)⟫_ℂ)
+      (∫ x, ∫ y, starRingEnd ℂ (K (x, y)) * L (x, y) ∂Measure.dirac ⟨true⟩
+        ∂Measure.dirac ⟨true⟩) :=
+  hasSum_inner_kernelOperator_kernelOperator _ b K L
+
+/-! ### Positive instances -/
+
+/-- On a probability space the constant kernel composes to itself: `1 ⋆ 1 = 1`. -/
+theorem convKernel_one_one_of_prob {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] :
+    convKernel μ (1 : C(X × X, ℂ)) 1 = 1 := by
+  ext ⟨x, z⟩
+  rw [convKernel_apply]
+  simp [probReal_univ]
+
+/-- **Positive control on the circle.** With normalized Haar measure, `T₁ ∘ T₁ = T₁`: the
+constant kernel gives an idempotent operator. -/
+theorem kernelOperator_one_comp_one_circle {T : ℝ} [Fact (0 < T)] :
+    (kernelOperator haarAddCircle (1 : C(AddCircle T × AddCircle T, ℂ))).comp
+      (kernelOperator haarAddCircle 1) = kernelOperator haarAddCircle 1 := by
+  rw [kernelOperator_comp, convKernel_one_one_of_prob]
+
+/-- **Positive control on the circle.** `∑ᵢ ⟪bᵢ, T₁ T₁ bᵢ⟫ = 1` in every Hilbert basis,
+consistent with `T₁` being an idempotent of rank one (`kernelOperator_prodKernel`). -/
+theorem hasSum_trace_kernelOperator_one_one_circle {T : ℝ} [Fact (0 < T)] {ι : Type*}
+    (b : HilbertBasis ι ℂ (Lp ℂ 2 (haarAddCircle (T := T)))) :
+    HasSum (fun i => ⟪b i, kernelOperator haarAddCircle (1 : C(AddCircle T × AddCircle T, ℂ))
+      (kernelOperator haarAddCircle 1 (b i))⟫_ℂ) 1 := by
+  have h := hasSum_trace_kernelOperator_comp haarAddCircle b
+    (1 : C(AddCircle T × AddCircle T, ℂ)) 1
+  simpa [probReal_univ] using h
+
+/-- The swap kernel on two points, `S(x, y) = 1` if `x ≠ y` and `0` otherwise. -/
+def swapKernel : C(Fin 2 × Fin 2, ℂ) :=
+  ⟨fun p => if p.1 = p.2 then 0 else 1, continuous_of_discreteTopology⟩
+
+/-- **Positive control on two points.** With counting measure, `∑ᵢ ⟪bᵢ, T_S T_S bᵢ⟫ = 2` in
+every Hilbert basis. This matches the trace of the identity matrix `S²` (informally `L²` is
+`ℂ²` and `T_S` acts as the swap matrix; that identification is not formalized here). -/
+theorem hasSum_trace_swapKernel {ι : Type*}
+    (b : HilbertBasis ι ℂ (Lp ℂ 2 (Measure.count : Measure (Fin 2)))) :
+    HasSum (fun i => ⟪b i, kernelOperator Measure.count swapKernel
+      (kernelOperator Measure.count swapKernel (b i))⟫_ℂ) 2 := by
+  have h := hasSum_trace_kernelOperator_comp (Measure.count : Measure (Fin 2)) b
+    swapKernel swapKernel
+  convert h using 1
+  simp [swapKernel, integral_count, Fin.sum_univ_two]
+  norm_num
+
+/-! ### Negative controls -/
+
+/-- **Negative control: the conjugate is load-bearing.** On a one-point probability space,
+with the constant kernel `i`, the true sum `∑ᵢ ⟪T_K bᵢ, T_K bᵢ⟫` is `∫∫ conj i · i = 1`, so it
+does not converge to `∫∫ i · i = -1`. This holds in every Hilbert basis. -/
+theorem not_hasSum_inner_kernelOperator_noConj {ι : Type*}
+    (b : HilbertBasis ι ℂ (Lp ℂ 2 (Measure.dirac ()))) :
+    ¬ HasSum (fun i =>
+        ⟪kernelOperator (Measure.dirac ()) (ContinuousMap.const (Unit × Unit) Complex.I) (b i),
+          kernelOperator (Measure.dirac ()) (ContinuousMap.const (Unit × Unit) Complex.I)
+            (b i)⟫_ℂ)
+      (∫ x, ∫ y, ContinuousMap.const (Unit × Unit) Complex.I (x, y) *
+        ContinuousMap.const (Unit × Unit) Complex.I (x, y)
+          ∂Measure.dirac () ∂Measure.dirac ()) := by
+  intro h
+  have h' := hasSum_inner_kernelOperator_kernelOperator (Measure.dirac ()) b
+    (ContinuousMap.const (Unit × Unit) Complex.I) (ContinuousMap.const (Unit × Unit) Complex.I)
+  have := h.unique h'
+  simp at this
+  norm_num at this
+
+/-- The matrix unit `E₀₁` on two points. -/
+def unit01 : C(Fin 2 × Fin 2, ℂ) :=
+  ⟨fun p => if p = (0, 1) then 1 else 0, continuous_of_discreteTopology⟩
+
+/-- The matrix unit `E₁₀` on two points. -/
+def unit10 : C(Fin 2 × Fin 2, ℂ) :=
+  ⟨fun p => if p = (1, 0) then 1 else 0, continuous_of_discreteTopology⟩
+
+/-- The matrix unit squares to zero as a kernel: `E₀₁ ⋆ E₀₁ = 0`. -/
+theorem convKernel_unit01_self :
+    convKernel (Measure.count : Measure (Fin 2)) unit01 unit01 = 0 := by
+  ext ⟨x, z⟩
+  rw [convKernel_apply]
+  fin_cases x <;> fin_cases z <;> simp [unit01, integral_count]
+
+/-- `T_E T_E = 0` for the matrix unit `E = E₀₁` on two points with counting measure. -/
+theorem kernelOperator_unit01_comp_self :
+    (kernelOperator (Measure.count : Measure (Fin 2)) unit01).comp
+      (kernelOperator Measure.count unit01) = 0 := by
+  rw [kernelOperator_comp, convKernel_unit01_self, kernelOperator_zero]
+
+/-- **Negative control: the transpose is load-bearing.** With counting measure on two points,
+the matrix unit `E = E₀₁` has `T_E T_E = 0` (`kernelOperator_unit01_comp_self`), and the trace
+formula gives `∑ᵢ ⟪bᵢ, T_E T_E bᵢ⟫ = ∫∫ E(x, y) E(y, x) = 0`, so
+the sum does not converge to `∫∫ E(x, y) E(x, y) = 1`. This holds in every Hilbert basis. -/
+theorem not_hasSum_trace_kernelOperator_noTranspose {ι : Type*}
+    (b : HilbertBasis ι ℂ (Lp ℂ 2 (Measure.count : Measure (Fin 2)))) :
+    ¬ HasSum (fun i => ⟪b i, kernelOperator Measure.count unit01
+        (kernelOperator Measure.count unit01 (b i))⟫_ℂ)
+      (∫ x, ∫ y, unit01 (x, y) * unit01 (x, y) ∂Measure.count ∂Measure.count) := by
+  intro h
+  have h' := hasSum_trace_kernelOperator_comp (Measure.count : Measure (Fin 2)) b unit01 unit01
+  have := h.unique h'
+  simp [unit01, integral_count, Fin.sum_univ_two] at this
+
+/-- **Composition does not commute, at the kernel level**: `E₀₁ ⋆ E₁₀ ≠ E₁₀ ⋆ E₀₁`, with
+counting measure on two points (their values at `(0, 0)` are `1` and `0`). -/
+theorem convKernel_ne_comm :
+    convKernel (Measure.count : Measure (Fin 2)) unit01 unit10 ≠
+      convKernel Measure.count unit10 unit01 := by
+  intro h
+  have h1 := congrArg (fun M : C(Fin 2 × Fin 2, ℂ) => M (0, 0)) h
+  simp only [convKernel_apply] at h1
+  simp [unit01, unit10, integral_count] at h1
+
+/-- **Composition does not commute, at the operator level**: `T_{E₀₁} T_{E₁₀} ≠ T_{E₁₀} T_{E₀₁}`
+on `L²` of two points with counting measure. Derived from `kernelOperator_comp` and the
+Hilbert–Schmidt inner product formula: equal operators would make the pairing of
+`T_{E₀₁ ⋆ E₁₀}` with itself equal to its pairing with `T_{E₁₀ ⋆ E₀₁}`, and the formula
+evaluates these to `1` and `0`. -/
+theorem kernelOperator_comp_ne_comm :
+    (kernelOperator (Measure.count : Measure (Fin 2)) unit01).comp
+        (kernelOperator Measure.count unit10) ≠
+      (kernelOperator Measure.count unit10).comp (kernelOperator Measure.count unit01) := by
+  intro h
+  rw [kernelOperator_comp, kernelOperator_comp] at h
+  obtain ⟨w, b, -⟩ := exists_hilbertBasis ℂ (Lp ℂ 2 (Measure.count : Measure (Fin 2)))
+  have h1 := hasSum_inner_kernelOperator_kernelOperator (Measure.count : Measure (Fin 2)) b
+    (convKernel Measure.count unit01 unit10) (convKernel Measure.count unit01 unit10)
+  have h2 := hasSum_inner_kernelOperator_kernelOperator (Measure.count : Measure (Fin 2)) b
+    (convKernel Measure.count unit01 unit10) (convKernel Measure.count unit10 unit01)
+  rw [← h] at h2
+  have := h1.unique h2
+  simp only [convKernel_apply] at this
+  simp [unit01, unit10, integral_count, Fin.sum_univ_two] at this
+
+end PhysProof.ContinuousKernelTrace
+
+namespace PhysProof.ContinuousKernelTrace
+
+assert_pure_kernel integral_kernel_eq_applyFn
+assert_pure_kernel iteratedIntegral_apply
+assert_pure_kernel normSqKernel
+assert_pure_kernel kernelAdjoint
+assert_pure_kernel kernelAdjoint_apply
+assert_pure_kernel col
+assert_pure_kernel iterKernel_zero
+assert_pure_kernel iterKernel_succ
+assert_pure_kernel swapKernel
+assert_pure_kernel unit01
+assert_pure_kernel unit10
+assert_pure_kernel continuous_integral_kernel
+assert_pure_kernel integrable_kernel_section
+assert_pure_kernel integrable_integral_kernel
+assert_pure_kernel iteratedIntegral
+assert_pure_kernel iteratedIntegral_normSqKernel
+assert_pure_kernel hasSum_inner_of_hasSum_norm_sq
+assert_pure_kernel kernelOperator_sub
+assert_pure_kernel star_mul_eq_polarization
+assert_pure_kernel hasSum_inner_kernelOperator_kernelOperator
+assert_pure_kernel tsum_inner_kernelOperator_kernelOperator_eq
+assert_pure_kernel row_kernelAdjoint
+assert_pure_kernel continuous_col
+assert_pure_kernel convKernel
+assert_pure_kernel convKernel_apply
+assert_pure_kernel row_convKernel
+assert_pure_kernel kernelOperator_adjoint
+assert_pure_kernel kernelOperator_comp
+assert_pure_kernel integrable_kernel_prod
+assert_pure_kernel integral_integral_swap_kernel
+assert_pure_kernel hasSum_trace_kernelOperator_comp
+assert_pure_kernel hasSum_trace_kernelOperator_comp_convKernel
+assert_pure_kernel hasSum_trace_kernelOperator_convKernel
+assert_pure_kernel tsum_trace_kernelOperator_comp_eq
+assert_pure_kernel integral_convKernel_diag_comm
+assert_pure_kernel hasSum_trace_kernelOperator_comp_comm
+assert_pure_kernel iterKernel
+assert_pure_kernel kernelOperator_iterKernel
+assert_pure_kernel hasSum_trace_kernelOperator_pow
+assert_pure_kernel hasSum_trace_kernelOperator_pow'
+assert_pure_kernel convKernel_one_one_of_prob
+assert_pure_kernel kernelOperator_one_comp_one_circle
+assert_pure_kernel hasSum_trace_kernelOperator_one_one_circle
+assert_pure_kernel hasSum_trace_swapKernel
+assert_pure_kernel not_hasSum_inner_kernelOperator_noConj
+assert_pure_kernel not_hasSum_trace_kernelOperator_noTranspose
+assert_pure_kernel convKernel_ne_comm
+assert_pure_kernel convKernel_unit01_self
+assert_pure_kernel kernelOperator_unit01_comp_self
+assert_pure_kernel kernelOperator_comp_ne_comm
+
+#print axioms hasSum_inner_kernelOperator_kernelOperator
+#print axioms convKernel_apply
+#print axioms kernelOperator_adjoint
+#print axioms kernelOperator_comp
+#print axioms hasSum_trace_kernelOperator_comp
+#print axioms hasSum_trace_kernelOperator_comp_convKernel
+#print axioms tsum_trace_kernelOperator_comp_eq
+#print axioms hasSum_trace_kernelOperator_comp_comm
+#print axioms kernelOperator_iterKernel
+#print axioms hasSum_trace_kernelOperator_pow'
+#print axioms hasSum_trace_kernelOperator_one_one_circle
+#print axioms hasSum_trace_swapKernel
+#print axioms not_hasSum_inner_kernelOperator_noConj
+#print axioms not_hasSum_trace_kernelOperator_noTranspose
+#print axioms convKernel_ne_comm
+#print axioms kernelOperator_unit01_comp_self
+#print axioms kernelOperator_comp_ne_comm
 
 end PhysProof.ContinuousKernelTrace
