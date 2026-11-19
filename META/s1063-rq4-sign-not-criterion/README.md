@@ -18,13 +18,15 @@ necessity kernel-checked on a two-configuration slice (`G = ℤ/2`). On that sli
 criterion it found, `exp(-β s1) ≤ exp(-β s0)`, is for `β > 0` the same as "`S` is minimised
 on the diagonal". Its README then argued, numerically and not in Lean, that on `ℤ/5` a
 symmetric, nonnegative, diagonal-minimised action gives a transfer matrix with a negative
-mode. This directory checks that argument in Lean, and adds a finite-group theorem saying
-what the right criterion is.
+mode. This directory checks that argument in Lean, carries it to the in-tree L² operator
+`TransferMatrixL2.transferL2`, and adds a finite-group theorem saying what the right
+criterion is on raw functions.
 
 ## What is proved (all sorry-free; `#print axioms` within propext, Classical.choice, Quot.sound)
 
-Two files, namespace `PhysProof.S1063RQ4`. Each declaration carries `#print axioms` and an
-`assert_pure_kernel` guard (75 in the first file, instances included; 20 in the second).
+Three files, namespace `PhysProof.S1063RQ4`. Each declaration carries `#print axioms` and an
+`assert_pure_kernel` guard (75 in the first file, instances included; 20 in the second; 15
+in the third, added in the repair round).
 Both import `PhysProof.Util.AssertPureKernel`, not `AxiomCarriers` or `AssertNativeCount`.
 No `native_decide`; the `decide` steps are kernel reductions on `Fin 5`.
 
@@ -49,6 +51,24 @@ on the 5-cycle (values `0, 1, 2`) and `s(0) = 0`, `s(1) = -log(9/10) ≈ 0.105`,
 | `naive_diagonal_minimised_restatement_false` | "Every symmetric, nonnegative, strictly diagonal-minimised action on this slice gives a transfer matrix with a pairing-symmetric root" is false. |
 | `T5_eigen`, `eigState_ne_zero`, `eigLam_neg` | A nonzero exact eigenvector `(1, a, b, b, a)`, `a = -(1+√5)/4`, `b = (√5-1)/4` (the `j = 2` Fourier mode), with eigenvalue `(109 - 89√5)/1000 < 0`; an `example` checks it is below `-9/100`. |
 | `T5_const`, `form_const` (positive control) | The constant state is an eigenvector with eigenvalue `141/250 = 0.564`, and the form there is `141/250 > 0`. The form is not negative everywhere; its sign depends on the state. |
+
+### `TransferL2NotPositive.lean` (the same model on genuine L²; added in the repair round)
+
+It imports the in-tree `PhysProof.Physics.QFT.Constructive.TransferMatrixL2` (on main at the
+base) and instantiates its operator `transferL2` at the `ℤ/5` model. It adds no generic L²
+theory.
+
+| Declaration | Statement (informal) |
+|---|---|
+| `continuous_S5`, `T5L2`, `memLp_slice`, `toL2` | `S5` is jointly continuous (discrete space), so `T5L2 := transferL2 μ5 1 S5 _` is the bounded operator on `Lp ℂ 2`; every raw state is in `L²` and has a class `toL2 ψ`. |
+| `inner_toL2` | For every raw `ψ`: `⟪toL2 ψ, T5L2 (toL2 ψ)⟫ = slicePairing μ5 ψ (T5 ψ)`, through the in-tree tie `transferL2_coeFn_ae_eq_transferMatrix`. |
+| `zmod5_transferL2_form`, `zmod5_transferL2_form_const` | The L² form is `-2767/62500` at the test state and `141/250` at the constant state (positive control). |
+| `zmod5_transferL2_isSelfAdjoint` | `T5L2` is self-adjoint (in-tree `transferL2_isSelfAdjoint`, symmetric action). |
+| **`zmod5_transferL2_not_isPositive`** | `T5L2` is not positive in Mathlib's sense. |
+| **`zmod5_transferL2_no_selfAdjoint_sqrt`**, `zmod5_transferL2_no_positive_sqrt` | No bounded self-adjoint `A` on this `Lp` space has `A * A = T5L2`; in particular no positive one. |
+| `zmod5_sqrtTransferL2_eq_zero` | The in-tree `CFC.sqrt` root `sqrtTransferL2` of `T5L2` is Mathlib's junk value `0`. An `example` checks `T5L2 ≠ 0` (in-tree `transferL2_ne_zero`). |
+| `naive_L2_restatement_false` | "Every jointly continuous, symmetric, nonnegative, strictly diagonal-minimised action on this slice gives a positive `transferL2`" is false. |
+| `zmod5_transferL2_sign_not_criterion` | The bundle on L². |
 
 ### `FiniteGroupSqrtCriterion.lean` (the finite-group criterion; the stretch target)
 
@@ -78,24 +98,45 @@ Setting: any finite group `G` (any topology making it a topological group, so co
    neighbours and gains only `1` from the diagonal, so its eigenvalue is about `-0.45/5 = -0.090`.
 2. **On finite groups the right criterion is exactly positivity of the form.** For a
    symmetric action with the uniform measure, a pairing-symmetric root exists iff
-   `Re ⟪ψ, Tψ⟫ ≥ 0` for every `ψ`, and then it can be taken positive and linear. This is the
-   finite-dimensional shadow of the hypothesis RQ-4 must carry. For the Wilson action that
-   positivity is reflection positivity, which Osterwalder–Seiler derive from the
-   positive-type character expansion of `exp(-β S)`. That is cited here, as the s1061 README
-   and FOLLOWUPS.md record it (the primary source was not re-read in this run), not proved.
+   `Re ⟪ψ, Tψ⟫ ≥ 0` for every `ψ`, and then it can be taken positive and linear. This is a
+   raw-function, finite-group special case of the in-tree L² criterion
+   (`TransferMatrixL2.transferL2_isPositive_iff_scalarPositive` with
+   `transferL2_isPositive_iff_exists_sqrt`), and the shape of the hypothesis RQ-4 must
+   carry. The iff is about square roots: writing `T = e^{-H}` with a finite `H` needs strict
+   positivity, which a positive semidefinite `T` with a zero eigenvalue lacks. For the
+   Wilson action the positivity is reflection positivity, which Osterwalder–Seiler derive
+   from the positive-type character expansion of `exp(-β S)`; that derivation is cited as
+   the s1061 README and FOLLOWUPS.md record it (the primary source was not re-read in this
+   run). In-tree, `TransferMatrixL2.wilsonTemporalGauge_transferL2_isPositive` already
+   proves L² positivity for the temporal-gauge SU(N) kinetic term with any continuous
+   potential (no Gauss-law projection). Nothing in this directory proves a Wilson
+   positivity statement.
 3. **The symmetry (or positivity) clause is what carries the content.** On `ℤ/5` a ℂ-linear
    square root exists anyway (`zmod5_has_linear_nonsymmetric_sqrt`), and s1062 showed a
    bare-function root exists for every action. A restatement that asks only for linearity
    holds here with no positivity hypothesis. RQ-4 must ask for `IsSelfAdjoint A` or `0 ≤ A`
    (as FOLLOWUPS.md proposes) and carry a positivity hypothesis on the kernel's quadratic
-   form, not a sign condition on `S`.
+   form, not a sign condition on `S`. On L² this is now kernel-checked for the `ℤ/5`
+   action: `zmod5_transferL2_no_selfAdjoint_sqrt` (no bounded self-adjoint root of the
+   in-tree `transferL2`) and `naive_L2_restatement_false`; and
+   `zmod5_sqrtTransferL2_eq_zero` shows that a `CFC.sqrt`-based statement without the
+   positivity hypothesis would silently be about the zero operator there.
 4. **Positivity improving is not positivity.** The `ℤ/5` kernel is pointwise strictly
    positive, so `T` is positivity improving. Numerically its largest eigenvalue `0.564`
    belongs to the positive constant mode, as Perron–Frobenius and Jentzsch predict, and that
    eigen-equation is kernel-checked (`T5_const`). The negative mode lives in the rest of the
    spectrum. In-tree, `KernelTransferJentzsch.kernelOperator_isPositivityImproving_of_pos`
-   gives positivity improving from a positive kernel. This example shows that conclusion
-   cannot be strengthened to a positive operator.
+   gives positivity improving from a positive kernel. That this conclusion cannot be
+   strengthened to a positive operator was already kernel-checked in-tree, on `Bool` with
+   the strictly positive symmetric kernel `exp(-σx σy)`:
+   `TransferMatrixL2.kernelOp_boolAntiKernel_not_isPositive`,
+   `kernelOp_boolAntiKernel_no_positive_sqrt`, `not_forall_symmetric_kernelOp_isPositive`
+   and `KernelTransferJentzsch.boolAnti_not_nonneg`. The `ℤ/5` example is not the first
+   such counterexample. It strengthens those: the `Bool` action `σx σy` is `1` on the
+   diagonal and `-1` off it, so it is maximised on the diagonal and negative, while the
+   `ℤ/5` action is nonnegative, strictly minimised on the diagonal and strictly increasing
+   with distance, and the example sits on `Constructive.transferMatrix` and on its L²
+   operator `transferL2` themselves.
 
 ## In-tree prose this witness bears on (reported, not edited)
 
@@ -104,31 +145,47 @@ Setting: any finite group `G` (any topology making it a topological group, so co
   reconstruction:** the kernel positivity ensures reflection positivity", where "kernel
   positivity" is the docstring's subject, pointwise strict positivity of `exp(-β S)`. The
   `ℤ/5` kernel is pointwise strictly positive (`kernel_eq`), yet its quadratic form is
-  negative (`form_testState`). So pointwise positivity does not give positive-definiteness,
-  which is the form of reflection positivity the same file's lines 439-441 ask for. This is
-  a kernel-checked counterexample to that sentence read literally. It is prose, so no
+  negative (`form_testState`, and on L² `zmod5_transferL2_not_isPositive`). So pointwise
+  positivity does not give positive-definiteness, which is the form of reflection
+  positivity the same file's lines 439-441 ask for. The in-tree `Bool` control
+  (`TransferMatrixL2.kernelOp_boolAntiKernel_not_isPositive`, see item 4 above) already
+  refutes that sentence read literally; the `ℤ/5` witness strengthens the refutation to an
+  action that is nonnegative and strictly minimised on the diagonal. It is prose, so no
   theorem is contradicted.
 * Lines 424-429 of the same file (the docstring of `transferMatrix_spectral_square_root_exists`:
   "`T` acts as a bounded self-adjoint compact positive integral operator", with no
   hypothesis on the action) were already reported by s1061. `zmod5_sign_not_criterion` is a
   second counterexample, now with an action that is also minimised on the diagonal.
+* The PLAIN block of the same file (line 68 at base `1b787c6a0`) says the file proves
+  "that on a finite grid pressing it never leaves a negative shadow". The `ℤ/5` model is a
+  finite grid whose transfer form is negative (`form_testState`). Read literally, that
+  sentence holds only under the PSD hypothesis on the OS decomposition of
+  `transferMatrix_kernel_quadratic_nonneg`. Reported, not edited.
 
 ## What is NOT proved
 
-* **Nothing beyond finite groups.** The iff is for finite groups with the uniform measure
-  only. The honest RQ-4 statement on `L²(G^N, Haar)` for a compact Lie group (bounded
-  operator, self-adjointness, positivity from reflection positivity, CFC) is the RQ-4 build
-  item and is untouched.
-* **Raw functions, not L² classes.** `SpatialLatticeHilbert` is the raw function type and
-  the pairing is a Bochner integral. On a finite set with the uniform measure every function
-  is integrable and the measure has full support, so raw functions and L² classes agree.
-  `PairingSymmetric` asks for less than `IsSelfAdjoint A ∧ 0 ≤ A` on `Lp`, so non-existence
-  transfers to the `Lp` statement. That transfer is argued here, not kernel-checked.
+* **Nothing beyond finite groups, and the L² groundwork is not ours.** The L² groundwork
+  for compact second-countable groups already exists in-tree in `TransferMatrixL2.lean`:
+  the bounded operator `transferL2` tied to `transferMatrix`
+  (`transferL2_coeFn_ae_eq_transferMatrix`), self-adjointness (`transferL2_isSelfAdjoint`),
+  the positivity criterion (`transferL2_isPositive_iff_scalarPositive`) and the CFC root
+  (`transferL2_isPositive_iff_exists_sqrt`), with a genuine positive instance
+  (`wilsonTemporalGauge_transferL2_isPositive`). Only the restatement of the degenerate
+  axiom, the RQ-4 build item, is untouched. The finite-group iff here is for finite groups
+  with the uniform measure only.
+* **The finite-group iff is on raw functions.** `SpatialLatticeHilbert` is the raw function
+  type and the pairing is a Bochner integral. The `ℤ/5` non-existence result is now also
+  kernel-checked on `Lp` (`TransferL2NotPositive.lean`: not positive, no self-adjoint
+  root), so the earlier "argued, not kernel-checked" transfer is closed for this model.
+  `finite_symmetric_sqrt_iff` itself is not restated on `Lp`; its `Lp` counterpart combines
+  the in-tree `transferL2_isPositive_iff_scalarPositive` and
+  `transferL2_isPositive_iff_exists_sqrt`.
 * **The symmetry of `S` is used** in the finite-group iff, to make `kmat` Hermitian.
   Whether non-symmetric actions give a `T` that is not pairing-symmetric but has a
   nonnegative form is not explored.
 * **Toy model.** One link, an abelian group, an action chosen by hand. Nothing here is about
-  the Wilson action. Its reflection positivity is cited (Osterwalder–Seiler), not proved.
+  the Wilson action. Its reflection positivity (Osterwalder–Seiler) is cited, not proved
+  here; the in-tree temporal-gauge instance is noted in item 2 of "What it means".
 * The uniform measure is the normalised Haar measure of a finite group. This is standard
   and not restated in Lean.
 * That `0.564` is the LARGEST eigenvalue, and that the spectrum is
@@ -138,7 +195,8 @@ Setting: any finite group `G` (any topology making it a topological group, so co
 
 ## Negative controls (each mutant has a passing twin)
 
-In `controls/`. They import `TransferSignNotCriterion` (compiled with `--olean` first).
+In `controls/`. M1 to M3 import `TransferSignNotCriterion`, M4 imports
+`TransferL2NotPositive` (both compiled with `--olean` first).
 
 | File | Change from the twin | Expected | Observed |
 |---|---|---|---|
@@ -149,6 +207,8 @@ In `controls/`. They import `TransferSignNotCriterion` (compiled with `--olean` 
 | `M2PerronTestState.lean` | one line: test state `(1,1,1,1,1)` | fail on arithmetic | exit 1: `unsolved goals ⊢ False` (the form there is `141/250`, `form_const`) |
 | `M3DropSymmetryTwin.lean` | none (claim keeps `PairingSymmetric μ5 A`) | pass | exit 0 |
 | `M3DropSymmetry.lean` | drop the symmetry clause (plus the three edits it forces: the `rintro` pattern, `hA` → `?_`, a closing `· done`) | fail at the symmetry goal | exit 1: `unsolved goals … ⊢ PairingSymmetric μ5 A`; its claim is false by `zmod5_has_linear_nonsymmetric_sqrt` |
+| `M4L2FormSignTwin.lean` | none (L² form at the test state `< 0`, script `rw [inner_toL2, form_testState]; norm_num`) | pass | exit 0 |
+| `M4L2FormSign.lean` | one line: the claim's inequality flipped to `0 ≤` (what positivity of `T5L2` would give there) | fail on arithmetic | exit 1: `unsolved goals ⊢ False` |
 
 For context, numpy gives the spectra of `T`. With weight `9/10` (the model) they are
 `{-0.0900 (×2), 0.3080 (×2), 0.564}`. With weight `1/2` (mutant M1) they are
@@ -162,13 +222,14 @@ From the worktree root (main's build must match `origin/main`):
 
 ```
 lean-check.sh <worktree> META/s1063-rq4-sign-not-criterion/TransferSignNotCriterion.lean --olean
+lean-check.sh <worktree> META/s1063-rq4-sign-not-criterion/TransferL2NotPositive.lean --olean
 lean-check.sh <worktree> META/s1063-rq4-sign-not-criterion/FiniteGroupSqrtCriterion.lean
 lean-check.sh <worktree> META/s1063-rq4-sign-not-criterion/controls/<file>.lean
 ```
 
 `lean-check.sh` is `/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh`. It
 applies the lakefile options. `--olean` writes the first module into the worker overlay, so
-the second file and the controls can import
+the later files and the controls can import
 `«META».«s1063-rq4-sign-not-criterion».TransferSignNotCriterion`. `receipt.json` records
 commands, exit codes, output tails, axioms and hashes.
 
@@ -178,8 +239,40 @@ commands, exit codes, output tails, axioms and hashes.
   `ℤ/5` argument this directory checks in Lean. Its Part A is copied here verbatim.
 * `META/s1062-transfer-sqrt-reverify`: the degenerate bare-function property holds for every
   action, so it cannot tell a negative kernel from a positive one.
+* In-tree `TransferMatrixL2.lean` (rooted, on main at the base) is the L² groundwork for
+  RQ-4. On `Lp ℂ 2` of product measure, for any compact second-countable Borel `G`, a
+  probability measure and a jointly continuous action (so also finite groups with the
+  uniform measure), it proves `transferL2_coeFn_ae_eq_transferMatrix` (the tie to
+  `Constructive.transferMatrix`), `transferL2_isSelfAdjoint`,
+  `transferL2_isPositive_iff_scalarPositive`, `transferL2_isPositive_iff_exists_sqrt`
+  (positive iff exactly one positive square root, via `CFC.sqrt`) and
+  `wilsonTemporalGauge_transferL2_isPositive`. Its `Bool` control
+  (`kernelOp_boolAntiKernel_not_isPositive`) already shows a strictly positive symmetric
+  kernel can give a non-positive operator. What this package adds beyond it: (a) it works
+  on the raw-function `Constructive.transferMatrix` itself, where the degenerate axiom
+  lives; (b) its necessity direction (from s1061 Part A) rules out non-linear
+  `PairingSymmetric` roots, not only bounded self-adjoint ones; (c) the `ℤ/5` action is
+  nonnegative, strictly diagonal-minimised and increasing with distance, so it defeats
+  every sign condition, not only symmetry; (d) `TransferL2NotPositive.lean` instantiates
+  `transferL2` at that action. `finite_symmetric_sqrt_iff` is a raw-function,
+  finite-group special case of the in-tree L² criterion.
 * In-tree `WilsonTransferL2SquareRoot.lean` builds a positive self-adjoint root by CFC on
-  genuine L², for the glued Wilson reflection kernel operator, not for
-  `Constructive.transferMatrix`. `TransferMatrix.lean:1117`
+  genuine L², for the glued Wilson reflection kernel operator; `TransferMatrixL2` shows it
+  is an instance of `kernelOp` (`wilsonTransferL2_transfer_eq_kernelOp`). `TransferMatrix.lean:1117`
   (`transferMatrix_kernel_quadratic_nonneg`) proves a finite-sum quadratic form nonnegative
   from a PSD hypothesis on an OS decomposition, a candidate shape for RQ-4's hypothesis.
+
+## Corrections to the first round's live-feed events (events are append-only)
+
+* The `explain` event (`633a56e2`, 2026-11-19T04:45:09Z) said that on finite groups the kernel check proves the
+  criterion "exactly right" for what licenses `T = e^{-H}`. What is proved is narrower: for a
+  symmetric action, a pairing-symmetric square root exists iff the form is nonnegative
+  (`finite_symmetric_sqrt_iff`). Writing `T = e^{-H}` with a finite `H` needs more, strict
+  positivity: a positive semidefinite `T` with a zero eigenvalue has a symmetric square root
+  but no logarithm.
+* The `struggle` event (`d1317855`, 2026-11-19T04:46:58Z) called the `Lp` transfer on a Lie group "exactly the RQ-4
+  build item" and did not mention the in-tree L² groundwork. The operator-level L²
+  criterion already exists in `TransferMatrixL2.lean` (see "Relation to neighbouring
+  evidence"); only the restatement of the axiom is the RQ-4 build item. The first round's
+  README and commit `dd3ea5387` ("Boundary" paragraph) made the same omission; this README
+  and the repair-round commit replace them.

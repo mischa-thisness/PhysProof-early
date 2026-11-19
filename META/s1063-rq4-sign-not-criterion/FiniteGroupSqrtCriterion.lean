@@ -48,8 +48,18 @@ a temporal action `S` that is **symmetric**, `S U V = S V U`.
 
 ## What is NOT proved
 
-* Only finite groups and only the uniform measure. Nothing here is about a compact Lie
-  group, `L²(G^N, Haar)` or the RQ-4 statement on `Lp`; that remains the RQ-4 build item.
+* Only finite groups and only the uniform measure, on raw functions. The L² groundwork
+  for compact second-countable groups is already in-tree in `TransferMatrixL2.lean`: the
+  bounded operator `transferL2`, tied to `transferMatrix` by
+  `transferL2_coeFn_ae_eq_transferMatrix`, self-adjoint for symmetric actions
+  (`transferL2_isSelfAdjoint`), the positivity criterion
+  `transferL2_isPositive_iff_scalarPositive`, and the CFC root
+  (`transferL2_isPositive_iff_exists_sqrt`: positive iff exactly one positive square root).
+  `finite_symmetric_sqrt_iff` is a raw-function, finite-group special case of that
+  criterion (with the discrete topology every action is continuous); its necessity
+  direction is more general only in allowing non-linear pairing-symmetric roots (the
+  s1061 Part A argument). Only the restatement of the axiom, the RQ-4 build item, is
+  untouched.
 * The symmetry hypothesis on `S` is used (it makes `M` Hermitian). Without it the iff is
   not claimed. `pairingSymmetric_comp_self` shows `A ∘ A` is pairing-symmetric whenever
   `A` is, so a `T` that is not pairing-symmetric has no pairing-symmetric root whatever

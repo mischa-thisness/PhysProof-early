@@ -69,10 +69,11 @@ diagonal". Its README argued, numerically and not in Lean, that the coincidence 
 
 * Nothing about sufficiency here; see `FiniteGroupSqrtCriterion.lean` in this directory
   for the finite-group iff, and the README for its scope.
-* The pairing acts on raw functions (`SpatialLatticeHilbert` is not the L² completion).
-  On this finite model every function is integrable and the uniform measure has full
-  support, so raw functions and L² classes agree; transferring the non-existence to an
-  `Lp`-typed `IsSelfAdjoint A ∧ 0 ≤ A` statement is argued in the README, not kernel-checked.
+* The pairing here acts on raw functions (`SpatialLatticeHilbert` is not the L²
+  completion). The `Lp` version is a separate file: `TransferL2NotPositive.lean` (this
+  directory) proves, on the in-tree L² operator `TransferMatrixL2.transferL2` of this
+  model, that it is self-adjoint, not positive, and has no bounded self-adjoint (hence no
+  positive) square root.
 * That the uniform measure is the normalised Haar measure of `ℤ/5` is standard and not
   restated in Lean.
 * This is a toy model (one link, an abelian group, an action chosen by hand); it says
