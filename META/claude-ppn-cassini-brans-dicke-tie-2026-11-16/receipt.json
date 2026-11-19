@@ -1,0 +1,361 @@
+{
+  "task": "claude-ppn-cassini-brans-dicke-tie-2026-11-16",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1062",
+  "branch": "claude/ppn-cassini-brans-dicke-tie-2026-11-16",
+  "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "files": [
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+      "sha256": "23f03945f28a3757708416bfa4a6c7bfb6f315e75cf70ee6c1a4c72731c8b4cd",
+      "lines": 589
+    }
+  ],
+  "checks": [
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ppn-cassini-brans-dicke-tie-2026-11-16 PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+      "exit_code": 0,
+      "output_tail": "0 errors, 0 warnings; output is only the 9 #check lines. Last lines:\nbransDickeGamma_mem_cassini_iff_all : ∀ (ω : ℝ), bransDickeGamma ω ∈ ppn_gamma.interval ↔ 499998 ≤ ω ∨ ω ≤ -250022 / 11\nbransDickeGamma_mem_cassiniTwoSigma_iff_all : ∀ (ω : ℝ),\n  bransDickeGamma ω ∈ cassiniTwoSigma ↔ 39998 ≤ ω ∨ ω ≤ -1000134 / 67"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ppn-cassini-brans-dicke-tie-2026-11-16 PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean --olean  (overlay olean for the scratch axiom and mutant files)",
+      "exit_code": 0,
+      "output_tail": "(same output as above)"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ppn-cassini-brans-dicke-tie-2026-11-16 .scratch-work/Axioms.lean  (#print axioms for all 30 declarations; scratch, not committed)",
+      "exit_code": 0,
+      "output_tail": "every declaration: [propext, Classical.choice, Quot.sound]; see axioms below"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ppn-cassini-brans-dicke-tie-2026-11-16 .scratch-work/Mutants.lean  (5 mutants + 5 kernel-checked negations; scratch, not committed)",
+      "exit_code": 1,
+      "output_tail": "6 errors, all 'linarith failed' inside the 5 mutant proofs (M1 at the 0 < 2 + w step; M2, M3, M4 at the false threshold inequality; M5 at gamma = 1 from interval membership); the 5 negation examples elaborate without error"
+    },
+    {
+      "command": "python3 scripts/check-module-header.py --dir <copy of the module>",
+      "exit_code": 0,
+      "output_tail": "classification CONFORMING, all six template sections present, provenance present"
+    },
+    {
+      "command": "git commit (pre-commit hooks)",
+      "exit_code": 0,
+      "output_tail": "Pre-commit checks passed - proceeding with commit"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ppn-cassini-brans-dicke-tie-2026-11-16 PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean --olean  (repair round, after the docstring-only edits)",
+      "exit_code": 0,
+      "output_tail": "0 errors, 0 warnings; same #check output as before. Last lines:\nbransDickeGamma_mem_cassini_iff_all : ∀ (ω : ℝ), bransDickeGamma ω ∈ ppn_gamma.interval ↔ 499998 ≤ ω ∨ ω ≤ -250022 / 11\nbransDickeGamma_mem_cassiniTwoSigma_iff_all : ∀ (ω : ℝ),\n  bransDickeGamma ω ∈ cassiniTwoSigma ↔ 39998 ≤ ω ∨ ω ≤ -1000134 / 67\nexit 0"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ppn-cassini-brans-dicke-tie-2026-11-16 .scratch-work/Axioms.lean  (repair round, against the fresh overlay olean)",
+      "exit_code": 0,
+      "output_tail": "30 of 30 declarations depend on [propext, Classical.choice, Quot.sound]; output identical (whitespace-normalised) to the first round"
+    },
+    {
+      "command": "python3 scripts/check-module-header.py --dir <copy of the edited module> --gate --verbose  (repair round)",
+      "exit_code": 0,
+      "output_tail": "--gate: 0 non-conforming file(s)"
+    }
+  ],
+  "axioms": {
+    "PhysProof.PPNSchwarzschildCassiniTie.cassini_interval_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.llr_interval_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.cassiniTwoSigma_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_gamma_mem_cassini": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_beta_mem_llr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.isotropic_grr_gamma_mem_cassini": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.isotropic_lapse_beta_mem_llr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_admitted_gamma_eq_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_admitted_beta_eq_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_gamma_mem_ppnGammaTest_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_beta_mem_ppnBetaTest_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_ppn_cassini_llr_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.without_lapse_gamma_not_mem_cassini": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.isotropic_beta_massless_admits_any": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.isotropic_beta_tie_needs_positive_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_mem_cassini_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_mem_cassiniTwoSigma_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_mem_cassini_iff_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_mem_cassiniTwoSigma_iff_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_ne_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDicke_not_admitted_by_schwarzschild": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_tendsto_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDicke_cassini_iff_needs_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDicke_omega_threshold_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDicke_forty_thousand_two_sigma_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.cassini_does_not_force_schwarzschild": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PPNSchwarzschildCassiniTie.cassiniTwoSigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "controls": [
+    {
+      "name": "bransDicke_cassini_iff_needs_domain (in module)",
+      "kind": "kernel-checked negation of the brief's iff with -2 < w dropped",
+      "expected": "the unconditional iff 'gamma(w) in Cassini 1-sigma <-> w >= 499998' is false",
+      "observed": "proved: at w = -10^6, gamma = 999999/999998 lies in [0.999998, 1.000044] although w < 499998"
+    },
+    {
+      "name": "bransDicke_omega_threshold_sharp (in module)",
+      "kind": "boundary instances",
+      "expected": "499998 in, 499997 out at 1-sigma; 39998 in, 39997 out at 2-sigma",
+      "observed": "proved"
+    },
+    {
+      "name": "bransDicke_forty_thousand_two_sigma_only (in module)",
+      "kind": "wrong-threshold refutation",
+      "expected": "w = 40000 passes 2-sigma and fails 1-sigma",
+      "observed": "proved"
+    },
+    {
+      "name": "without_lapse_gamma_not_mem_cassini (in module)",
+      "kind": "drop Schwarzschild's 1/f from g_rho_rho",
+      "expected": "the mutant metric forces gamma = 0, outside Cassini",
+      "observed": "proved for every M > 0 and every gamma admitted by the mutant expansion"
+    },
+    {
+      "name": "isotropic_beta_tie_needs_positive_mass (in module)",
+      "kind": "drop 0 < M",
+      "expected": "at M = 0 the gauge (M/rho)^2 is identically 0, every beta is admitted, beta = 0 is outside LLR",
+      "observed": "proved (isotropic_beta_massless_admits_any + 0 not in [0.999963, 1.000119])"
+    },
+    {
+      "name": "cassini_does_not_force_schwarzschild (in module)",
+      "kind": "converse of the tie",
+      "expected": "some gamma in Cassini is not admitted by the Schwarzschild expansion",
+      "observed": "proved with gamma(499998) = 0.999998"
+    },
+    {
+      "name": "M1_no_domain (scratch mutant)",
+      "kind": "same proof script, hypothesis -2 < w removed",
+      "expected": "fails",
+      "observed": "error: linarith failed to find a contradiction (goal 2 + w <= 0 |- False); negation proved by bransDicke_cassini_iff_needs_domain"
+    },
+    {
+      "name": "M2_off_by_one (scratch mutant)",
+      "kind": "threshold 499999 instead of 499998",
+      "expected": "fails at the threshold inequality",
+      "observed": "error: linarith failed, hypotheses 499999/500000 * (2 + w) <= 1 + w and w < 499999; negation proved from bransDicke_omega_threshold_sharp"
+    },
+    {
+      "name": "M3_forty_thousand_one_sigma (scratch mutant)",
+      "kind": "threshold 40000 at 1-sigma",
+      "expected": "fails",
+      "observed": "error: linarith failed, 40000 <= w does not give 499999/500000 * (2 + w) <= 1 + w; negation proved from bransDicke_forty_thousand_two_sigma_only"
+    },
+    {
+      "name": "M4_flipped (scratch mutant)",
+      "kind": "inequality flipped to w <= 499998",
+      "expected": "fails",
+      "observed": "error: linarith failed in both directions; negation proved at w = 0 (gamma(0) = 1/2 outside)"
+    },
+    {
+      "name": "M5_converse (scratch mutant)",
+      "kind": "interval membership implies Schwarzschild admission",
+      "expected": "fails",
+      "observed": "error: linarith failed, gamma in [499999/500000, 250011/250000] does not give gamma = 1; negation proved from cassini_does_not_force_schwarzschild"
+    }
+  ],
+  "declarations": [
+    "PhysProof.PPNSchwarzschildCassiniTie.cassini_interval_eq",
+    "PhysProof.PPNSchwarzschildCassiniTie.llr_interval_eq",
+    "PhysProof.PPNSchwarzschildCassiniTie.cassiniTwoSigma",
+    "PhysProof.PPNSchwarzschildCassiniTie.cassiniTwoSigma_eq",
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_gamma_mem_cassini",
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_beta_mem_llr",
+    "PhysProof.PPNSchwarzschildCassiniTie.isotropic_grr_gamma_mem_cassini",
+    "PhysProof.PPNSchwarzschildCassiniTie.isotropic_lapse_beta_mem_llr",
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_admitted_gamma_eq_singleton",
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_admitted_beta_eq_singleton",
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_gamma_mem_ppnGammaTest_bound",
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_beta_mem_ppnBetaTest_bound",
+    "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_ppn_cassini_llr_tie",
+    "PhysProof.PPNSchwarzschildCassiniTie.without_lapse_gamma_not_mem_cassini",
+    "PhysProof.PPNSchwarzschildCassiniTie.isotropic_beta_massless_admits_any",
+    "PhysProof.PPNSchwarzschildCassiniTie.isotropic_beta_tie_needs_positive_mass",
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma",
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_eq",
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_lt_one",
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_mem_cassini_iff",
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_mem_cassiniTwoSigma_iff",
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_mem_cassini_iff_all",
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_mem_cassiniTwoSigma_iff_all",
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_ne_one",
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDicke_not_admitted_by_schwarzschild",
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDickeGamma_tendsto_one",
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDicke_cassini_iff_needs_domain",
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDicke_omega_threshold_sharp",
+    "PhysProof.PPNSchwarzschildCassiniTie.bransDicke_forty_thousand_two_sigma_only",
+    "PhysProof.PPNSchwarzschildCassiniTie.cassini_does_not_force_schwarzschild"
+  ],
+  "root_import": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
+  "targets": {
+    "every gamma admitted by the isotropic Schwarzschild expansion lies in ppn_gamma's interval; likewise beta in ppn_beta's": "proved: schwarzschild_gamma_mem_cassini, schwarzschild_beta_mem_llr (u -> 0+), isotropic_grr_gamma_mem_cassini, isotropic_lapse_beta_mem_llr (rho -> infinity, M > 0), admitted sets = {1}, package schwarzschild_ppn_cassini_llr_tie",
+    "Brans-Dicke gamma(w) = (1+w)/(2+w) in Cassini 1-sigma iff w >= 499998 (2-sigma iff w >= 39998)": "proved under -2 < w (bransDickeGamma_mem_cassini_iff, bransDickeGamma_mem_cassiniTwoSigma_iff); the brief's iff without a domain is FALSE (bransDicke_cassini_iff_needs_domain); exact all-w sets proved: w >= 499998 or w <= -250022/11 (1-sigma), w >= 39998 or w <= -1000134/67 (2-sigma)"
+  },
+  "limitations": [
+    "Cited, not derived (restated from SchwarzschildPPN): the Schwarzschild line element; the PPN-gauge identification -g_tt = 1 - 2U + 2 beta U^2, g_ij = (1 + 2 gamma U) delta_ij with U = M/rho.",
+    "Cited, not derived: the Brans-Dicke formula gamma = (1 + w)/(2 + w) and beta = 1; the w > -3/2 positivity range; the PPN factor (1 + gamma)/2 for deflection and Shapiro delay (only mentioned in a docstring).",
+    "The u -> 0+ gamma tie is about B(u) = (1 + u/2)^4, whose g_theta_theta reading is chart-only; the Schwarzschild input enters through g_rho_rho, stated separately as isotropic_grr_gamma_mem_cassini.",
+    "The intervals are PrecisionGRTest's encoded rationals. ppn_beta carries the s921 citation defect (the cited paper does not print the value; source unidentified), so the beta tie is about the encoded interval only.",
+    "The 2-sigma interval is value +- 2 * uncertainty of the same record; no confidence level, likelihood or posterior is formalised.",
+    "The tie is one-way; Cassini does not single out the Schwarzschild values (cassini_does_not_force_schwarzschild).",
+    "No TestablePrediction instance is added: isConsistent compares a measurement interval to a theory band, while these results place a predicted point inside the measurement interval. The omnibus registry is therefore unchanged by this module.",
+    "Reference DOIs were not re-fetched in this session; Brans-Dicke 1961 DOI is from memory and marked as not re-fetched in the REFERENCES block.",
+    "Integrator notes (outside the owned paths): the pushed commit 8b6f59361's subject omits w > -2 and the sigma level; docs/AXIOM-LEDGER.md:437's example 'every w <= 400' needs a domain qualifier. Neither is changed here.",
+    "The original live-feed explain event (fc81b91f) remains in the journal; a correction event (dd235f77) follows it."
+  ],
+  "uncertainty": "Low for the kernel content (all 30 declarations pure-kernel, checked against main's build at base d1e7780fc). Moderate for the physics framing: the w-bounds are exact for the encoded numbers, not a statistical analysis of the Cassini data.",
+  "events_emitted": 12,
+  "repair_round": {
+    "prior_commit": "8b6f593617095f74d926fc8beca3f62a2550bc77",
+    "statements_changed": false,
+    "summary": "Docstring and header text only; no theorem statement, proof or declaration changed. Axiom report re-run and identical.",
+    "findings": [
+      {
+        "finding": "Live-feed explain event (fc81b91f) said Cassini admits Brans-Dicke only if w >= 499998, with no domain and no sigma level.",
+        "action": "Correction emitted as a discovery event (dd235f77) with the proved, qualified form: for w > -2, 1-sigma iff w >= 499998, 2-sigma iff w >= 39998; false without w > -2 (w = -10^6). A depth-1 explain event says why the 1-sigma figure exceeds the quoted 4e4 bound. The original event is not editable from a worker."
+      },
+      {
+        "finding": "Commit 8b6f59361 subject states the threshold without w > -2 or a sigma level.",
+        "action": "Pushed history not rewritten. Integrator: please carry the qualified form into the merge or squash message, e.g. 'admits Brans-Dicke (w > -2) at 1 sigma only from w = 499998, at 2 sigma from 39998'. The repair commit's subject carries the qualified form."
+      },
+      {
+        "finding": "Module header said the PPNGammaTest and PPNBetaTest bands share the label 'GR: gamma = 1'.",
+        "action": "Fixed: 'whose labels \"GR: gamma = 1\" and \"GR: beta = 1\" this derivation now backs' (PrecisionGRTest lines 29 and 42)."
+      },
+      {
+        "finding": "docs/AXIOM-LEDGER.md:437 example 'excludes Brans-Dicke for every w <= 400' is false over all real w (w = -10^6 is in the 1-sigma window by bransDickeGamma_mem_cassini_iff_all).",
+        "action": "Outside the owned paths, not changed. Integrator: qualify it with the domain ('for every -2 < w <= 400', or w > -3/2) or cite bransDicke_cassini_iff_needs_domain beside it."
+      }
+    ],
+    "extra_edits": [
+      "One-line answer in the module header now states that the iff fails without w > -2, that the commonly quoted Cassini bound w > 4e4 (Will 2014, cited) matches the 2-sigma threshold here, and why the 1-sigma threshold is an order of magnitude larger (encoded centre 1.000021 sits 2.1e-5 above 1, so the 1-sigma lower edge is only 2e-6 below 1).",
+      "'Where it breaks' bullet now reads: consistent, for w > -2, with Brans-Dicke exactly when w >= 499998 (1-sigma) or w >= 39998 (2-sigma).",
+      "PLAIN block adds the same 2-sigma / 4e4 explanation for lay readers."
+    ]
+  }
+}
