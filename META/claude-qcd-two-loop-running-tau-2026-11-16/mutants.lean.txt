@@ -1,0 +1,63 @@
+import PhysProof.Validation.ParticlePhysics.QCDTwoLoopRunning
+
+namespace PhysProof.QCDTwoLoopRunning
+
+/-- M1 (false claim): the one-loop central chain lands in the tau window. -/
+theorem mutant_oneLoop_in_window {ab aτ : ℝ}
+    (h : OneLoopTauChain ((alpha_s_mz.value : ℝ) / (4 * Real.pi)) ab aτ) :
+    4 * Real.pi * aτ ∈ alpha_s_tau.interval := by
+  obtain ⟨-, h1, h2⟩ := oneLoop_tau_central h
+  rw [alpha_s_tau_interval_eq, Set.mem_Icc]
+  constructor <;> linarith
+
+/-- M2 (false claim, true value 0.31332): the two-loop central value is below 0.3133. -/
+theorem mutant_twoLoop_below_03133 {ab aτ : ℝ}
+    (h : TwoLoopTauChain ((alpha_s_mz.value : ℝ) / (4 * Real.pi)) ab aτ) :
+    4 * Real.pi * aτ < 3133 / 10000 := by
+  rw [twoLoopTauChain_iff] at h
+  obtain ⟨⟨hab, h1⟩, ⟨haτ, h2⟩⟩ := h
+  obtain ⟨hA1, hA2⟩ := aZ_central_bounds
+  obtain ⟨-, ⟨ht1, ht2⟩⟩ := chain_bracket (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    hA1 hA2 tlc_n1 tlc_n2 tlc_n3 tlc_n4 hab h1 haτ h2
+  have hπ1 := Real.pi_gt_d6
+  have hπ2 := Real.pi_lt_d6
+  nlinarith
+
+/-- M3 (false claim for b1 ≠ 0): the G-relation for the flow with the sign of b1 flipped. -/
+theorem mutant_wrong_sign_flow {b0 b1 : ℝ} (hb0 : b0 ≠ 0) {a : ℝ → ℝ} {s t : ℝ}
+    (hst : s ≤ t)
+    (hode : ∀ τ ∈ Set.Icc s t, HasDerivAt a (-(b0 * a τ ^ 2 - b1 * a τ ^ 3)) τ)
+    (hne : ∀ τ ∈ Set.Icc s t, a τ ≠ 0 ∧ b0 + b1 * a τ ≠ 0) :
+    twoLoopG b0 b1 (a t) = twoLoopG b0 b1 (a s) + (t - s) := by
+  have hf : ∀ τ ∈ Set.Icc s t,
+      HasDerivAt (fun x => twoLoopG b0 b1 (a x) - x) 0 τ := by
+    intro τ hτ
+    obtain ⟨ha, hd⟩ := hne τ hτ
+    have h1 := (twoLoopG_hasDerivAt hb0 ha hd).comp τ (hode τ hτ)
+    have h2 := h1.sub (hasDerivAt_id τ)
+    convert h2 using 1
+    · rfl
+    · have hd' : b0 + a τ * b1 ≠ 0 := by rwa [mul_comm (a τ) b1]
+      field_simp
+      ring
+  have hcont : ContinuousOn (fun x => twoLoopG b0 b1 (a x) - x) (Set.Icc s t) :=
+    fun τ hτ => (hf τ hτ).continuousAt.continuousWithinAt
+  have key := constant_of_has_deriv_right_zero hcont
+    (fun τ hτ => (hf τ (Set.Ico_subset_Icc_self hτ)).hasDerivWithinAt) t ⟨hst, le_rfl⟩
+  linarith
+
+/-- M4 (false claim): one-loop strictly increasing G. -/
+theorem mutant_G_increasing : StrictMonoOn (twoLoopG (23 / 3) (116 / 3)) (Set.Ioi 0) := by
+  intro x hx y hy hxy
+  have := twoLoopG_strictAntiOn (b0 := 23 / 3) (b1 := 116 / 3) (by norm_num) (by norm_num) hx hy hxy
+  linarith
+
+/-- M5 (false claim): the three-flavour one-loop central value reaches the window. -/
+theorem mutant_oneLoop3_in_window {ab ac aτ : ℝ}
+    (h : OneLoopTauChain3 ((alpha_s_mz.value : ℝ) / (4 * Real.pi)) ab ac aτ) :
+    3 / 10 ≤ 4 * Real.pi * aτ := by
+  have := oneLoop_tau3_central h
+  linarith [this.1, this.2]
+
+end PhysProof.QCDTwoLoopRunning

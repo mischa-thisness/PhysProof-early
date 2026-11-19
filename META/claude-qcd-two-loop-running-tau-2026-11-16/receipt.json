@@ -1,0 +1,1022 @@
+{
+ "task": "claude-qcd-two-loop-running-tau-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/qcd-two-loop-running-tau-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/ParticlePhysics/QCDTwoLoopRunning.lean",
+   "sha256": "e1d2ba1362dfb912302059fc0e3f8792ebcee35cc7d5af5f40f8208edd03c5ad",
+   "lines": 1784
+  },
+  {
+   "path": "META/claude-qcd-two-loop-running-tau-2026-11-16/mutants.lean.txt",
+   "sha256": "403c4b38f6f4e2074883294d18f0de7e7fc599c946deec172b8a2a4b1ef6810e",
+   "lines": 63
+  },
+  {
+   "path": "META/claude-qcd-two-loop-running-tau-2026-11-16/mutants.out.txt",
+   "sha256": "997728c9fda7b35c066a00b7776f9e359892ece11a194d6eb6c6aa41ad075452",
+   "lines": 66
+  },
+  {
+   "path": "META/claude-qcd-two-loop-running-tau-2026-11-16/axioms-print.lean.txt",
+   "sha256": "48d077e288125c3a6def201fab9c319fdac26746f3e1f31550d6ed82f82b0a14",
+   "lines": 145
+  },
+  {
+   "path": "META/claude-qcd-two-loop-running-tau-2026-11-16/axioms.out.txt",
+   "sha256": "2a28fd5393f67d19e434c6934081ccef0e3429d88a07c63445148f58bca9baa3",
+   "lines": 148
+  },
+  {
+   "path": "META/claude-qcd-two-loop-running-tau-2026-11-16/atom-mutant.lean.txt",
+   "sha256": "0a645257487d102dedcfd604a558200dc6c0716caf109a8e45152420ef840691",
+   "lines": 10
+  },
+  {
+   "path": "META/claude-qcd-two-loop-running-tau-2026-11-16/atom-mutant.out.txt",
+   "sha256": "d64a0084ae6ee171e7755d07f7d43347b00336ca9e6e9866d1bde96f76225cff",
+   "lines": 4
+  },
+  {
+   "path": "META/claude-qcd-two-loop-running-tau-2026-11-16/float_crosscheck.py",
+   "sha256": "7f5210975dc59595675b9e8a06aa07cb74c9e0b4b70a146a5672508f803b63b1",
+   "lines": 33
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcd-two-loop-running-tau-2026-11-16 PhysProof/Validation/ParticlePhysics/QCDTwoLoopRunning.lean",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings; tail of #check output: lo < a0 → a0 < hi → twoLoopG b0 b1 hi < twoLoopG b0 b1 a0 + (s - t) → ∃ a, a t = a0 ∧ ∀ τ ∈ Set.Icc s t, 0 < a τ ∧ HasDerivAt a (-(b0 * a τ ^ 2 + b1 * a τ ^ 3)) τ"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcd-two-loop-running-tau-2026-11-16 PhysProof/Validation/ParticlePhysics/QCDTwoLoopRunning.lean --olean",
+   "exit_code": 0,
+   "output_tail": "olean written to the worker overlay (needed by the two import checks below)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcd-two-loop-running-tau-2026-11-16 .scratch-work/Axioms.lean   (copy: META/claude-qcd-two-loop-running-tau-2026-11-16/axioms-print.lean.txt)",
+   "exit_code": 0,
+   "output_tail": "#print axioms for all 144 declarations (132 theorems, 12 defs): every one depends on [propext, Classical.choice, Quot.sound]; full output in META/claude-qcd-two-loop-running-tau-2026-11-16/axioms.out.txt"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcd-two-loop-running-tau-2026-11-16 .scratch-work/Mutants.lean   (copy: META/claude-qcd-two-loop-running-tau-2026-11-16/mutants.lean.txt)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants.lean:11:18: error: linarith failed to find a contradiction | .scratch-work/Mutants.lean:25:2: error: linarith failed to find a contradiction | .scratch-work/Mutants.lean:41:4: error: unsolved goals | .scratch-work/Mutants.lean:54:2: error: linarith failed to find a contradiction | .scratch-work/Mutants.lean:61:2: error: linarith failed to find a contradiction"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcd-two-loop-running-tau-2026-11-16 .scratch-work/TestC.lean   (atom mutant; copy: META/claude-qcd-two-loop-running-tau-2026-11-16/atom-mutant.lean.txt)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/TestC.lean:304:5: error: unsolved goals ⊢ False"
+  },
+  {
+   "command": "python3 -I META/claude-qcd-two-loop-running-tau-2026-11-16/float_crosscheck.py",
+   "exit_code": 0,
+   "output_tail": "two-loop alpha_s(MZ)=0.1180: alpha4(mtau)=0.31332 alpha3(mtau)=0.30821; one-loop: 0.27944 / 0.27670; band 0.1171..0.1189 -> two-loop 4f 0.30656..0.32029, 3f 0.30170..0.31492; one-loop 4f 0.27444..0.28454, 3f 0.27180..0.28170 (floating point, not kernel evidence)"
+  }
+ ],
+ "axioms": {
+  "twoLoopG_zero_b1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoopG_eval": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoopG_hasDerivAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoopG_continuousOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoopG_strictAntiOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoopG_comp_eq_of_hasDerivAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "RunsTo.unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "runsTo_of_ode": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_twoLoopG_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_flow_solution": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "step_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "step_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "chain_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "chain_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_bounds_of_series": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_L1_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_L2h_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlc_A1_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlc_B1f_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlc_A2_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlc_B2f_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlc_B1r_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlc_T1_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlc_B2r_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlc_T2_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlb_A1_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlb_B1f_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlb_A2_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlb_B2f_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlb_B1r_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlb_T1_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlb_B2r_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_tlb_T2_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_L3h_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_L4h_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tc_s2_B1_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tc_s2_B2_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tc_s3_A1_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tc_s3_B1_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tc_s3_B2_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tc_s3_A2_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tb_s1_B1_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tb_s1_B2_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tb_s2_A1_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tb_s2_B1_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tb_s2_B2_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tb_s2_A2_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tb_s3_A1_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tb_s3_B1_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tb_s3_B2_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_f3tb_s3_A2_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tlc_n1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tlc_n2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tlc_n3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tlc_n4": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tlb_n1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tlb_n2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tlb_n3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tlb_n4": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "olc_n1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "olc_n2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "olc_n3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "olc_n4": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "olb_n1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "olb_n2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "olb_n3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "olb_n4": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3tc_s2_n1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3tc_s2_n2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3tc_s3_n1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3tc_s3_n2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3tb_s1_n1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3tb_s1_n2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3tb_s2_n1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3tb_s2_n2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3tb_s3_n1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3tb_s3_n2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3oc_s2_n1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3oc_s2_n2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3oc_s3_n1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3oc_s3_n2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3ob_s2_n1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3ob_s2_n2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3ob_s3_n1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "f3ob_s3_n2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mZ_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mB_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mTau_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mB_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mTau_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mB_le_mZ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mTau_le_mB": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "beta0_five": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "beta0_four": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "beta1_five": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "beta1_four": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "logL1_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "logL2_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "alpha_s_mz_value_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "alpha_s_mz_interval_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "alpha_s_tau_interval_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "aZ_central_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "a0_band_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoopTauChain_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneLoopTauChain_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoopTauChain_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoop_tau_central": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneLoop_tau_central": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoop_tau_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneLoop_tau_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoop_tau_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneLoop_tau_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoop_tau_band_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneLoop_tau_band_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tau_two_loop_inside_one_loop_outside": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mC_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "beta0_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "beta1_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "logL3_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "logL4_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoopTauChain3_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneLoopTauChain3_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoop_tau3_central": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneLoop_tau3_central": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoop_tau3_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneLoop_tau3_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoop_tau3_band_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneLoop_tau3_band_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tau3_two_loop_inside_one_loop_outside": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoop_ode_tau_in_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoop_ode_tau_central": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoop_ode_solution_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLoopG": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "RunsTo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mZ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mB": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mTau": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "TauChain": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "TwoLoopTauChain": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "OneLoopTauChain": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mC": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "TauChain3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "TwoLoopTauChain3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "OneLoopTauChain3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "mutant_oneLoop_in_window (M1)",
+   "kind": "false claim: one-loop central alpha_s(m_tau) in the tau 1-sigma window",
+   "expected": "fails",
+   "observed": "linarith failed: hypotheses 279/1000 < 4*pi*a_tau < 280/1000 cannot reach 3/10 (Mutants.lean:11)"
+  },
+  {
+   "name": "mutant_twoLoop_below_03133 (M2)",
+   "kind": "false claim: two-loop central value < 0.3133 (float value 0.313318)",
+   "expected": "fails",
+   "observed": "linarith failed with the kernel bracket 6227/250000 < a_tau < 24987/1000000; the proved bracket (0.313, 0.314) does not exclude values >= 0.3133 (Mutants.lean:25)"
+  },
+  {
+   "name": "mutant_wrong_sign_flow (M3)",
+   "kind": "flip the sign of b1 in the flow: da/dt = -(b0 a^2 - b1 a^3)",
+   "expected": "constancy of G(a(t)) - t fails",
+   "observed": "unsolved goal 0 = -(a tau * b1 * 2) after field_simp; ring (Mutants.lean:41): the residual is exactly -2 b1 a, zero only when b1 a = 0"
+  },
+  {
+   "name": "mutant_G_increasing (M4)",
+   "kind": "claim G strictly increasing on a > 0",
+   "expected": "fails",
+   "observed": "linarith failed against the proved strict decrease (Mutants.lean:54)"
+  },
+  {
+   "name": "mutant_oneLoop3_in_window (M5)",
+   "kind": "false claim: three-flavour one-loop central value >= 0.300",
+   "expected": "fails",
+   "observed": "linarith failed: 2762/10000 < 4*pi*a_tau < 2772/10000 (Mutants.lean:61)"
+  },
+  {
+   "name": "mutant_atom",
+   "kind": "log bracket with lower bound -6.7512520 above the true log(281703/240892516) = -6.7512528",
+   "expected": "fails",
+   "observed": "unsolved goals: False (the series-bound side condition is a false rational inequality)"
+  },
+  {
+   "name": "oneLoop_tau_band / oneLoop_tau3_band (in module)",
+   "kind": "proved negative control: the naive one-loop truncation misses the window for every input in the 1-sigma band",
+   "expected": "proved",
+   "observed": "proved, pure kernel (assert_pure_kernel)"
+  },
+  {
+   "name": "examples in module",
+   "kind": "instantiations",
+   "expected": "compile",
+   "observed": "one-loop collapse G(23/3,0,1)=3/23; derivative at n_f=3, a=1/10; strict decrease at n_f=5 between 1/100 and 1/50; central two-loop in window; central one-loop not in window; two-loop minus one-loop > 0.03; ODE non-vacuity at the central input"
+  }
+ ],
+ "declarations": [
+  "twoLoopG_zero_b1",
+  "twoLoopG_eval",
+  "twoLoopG_hasDerivAt",
+  "twoLoopG_continuousOn",
+  "twoLoopG_strictAntiOn",
+  "twoLoopG_comp_eq_of_hasDerivAt",
+  "RunsTo.unique",
+  "runsTo_of_ode",
+  "exists_twoLoopG_eq",
+  "exists_flow_solution",
+  "step_bracket",
+  "step_exists",
+  "chain_bracket",
+  "chain_exists",
+  "log_bounds_of_series",
+  "log_L1_bounds",
+  "log_L2h_bounds",
+  "log_tlc_A1_bounds",
+  "log_tlc_B1f_bounds",
+  "log_tlc_A2_bounds",
+  "log_tlc_B2f_bounds",
+  "log_tlc_B1r_bounds",
+  "log_tlc_T1_bounds",
+  "log_tlc_B2r_bounds",
+  "log_tlc_T2_bounds",
+  "log_tlb_A1_bounds",
+  "log_tlb_B1f_bounds",
+  "log_tlb_A2_bounds",
+  "log_tlb_B2f_bounds",
+  "log_tlb_B1r_bounds",
+  "log_tlb_T1_bounds",
+  "log_tlb_B2r_bounds",
+  "log_tlb_T2_bounds",
+  "log_L3h_bounds",
+  "log_L4h_bounds",
+  "log_f3tc_s2_B1_bounds",
+  "log_f3tc_s2_B2_bounds",
+  "log_f3tc_s3_A1_bounds",
+  "log_f3tc_s3_B1_bounds",
+  "log_f3tc_s3_B2_bounds",
+  "log_f3tc_s3_A2_bounds",
+  "log_f3tb_s1_B1_bounds",
+  "log_f3tb_s1_B2_bounds",
+  "log_f3tb_s2_A1_bounds",
+  "log_f3tb_s2_B1_bounds",
+  "log_f3tb_s2_B2_bounds",
+  "log_f3tb_s2_A2_bounds",
+  "log_f3tb_s3_A1_bounds",
+  "log_f3tb_s3_B1_bounds",
+  "log_f3tb_s3_B2_bounds",
+  "log_f3tb_s3_A2_bounds",
+  "tlc_n1",
+  "tlc_n2",
+  "tlc_n3",
+  "tlc_n4",
+  "tlb_n1",
+  "tlb_n2",
+  "tlb_n3",
+  "tlb_n4",
+  "olc_n1",
+  "olc_n2",
+  "olc_n3",
+  "olc_n4",
+  "olb_n1",
+  "olb_n2",
+  "olb_n3",
+  "olb_n4",
+  "f3tc_s2_n1",
+  "f3tc_s2_n2",
+  "f3tc_s3_n1",
+  "f3tc_s3_n2",
+  "f3tb_s1_n1",
+  "f3tb_s1_n2",
+  "f3tb_s2_n1",
+  "f3tb_s2_n2",
+  "f3tb_s3_n1",
+  "f3tb_s3_n2",
+  "f3oc_s2_n1",
+  "f3oc_s2_n2",
+  "f3oc_s3_n1",
+  "f3oc_s3_n2",
+  "f3ob_s2_n1",
+  "f3ob_s2_n2",
+  "f3ob_s3_n1",
+  "f3ob_s3_n2",
+  "mZ_eq",
+  "mB_eq",
+  "mTau_eq",
+  "mB_pos",
+  "mTau_pos",
+  "mB_le_mZ",
+  "mTau_le_mB",
+  "beta0_five",
+  "beta0_four",
+  "beta1_five",
+  "beta1_four",
+  "logL1_eq",
+  "logL2_eq",
+  "alpha_s_mz_value_eq",
+  "alpha_s_mz_interval_eq",
+  "alpha_s_tau_interval_eq",
+  "aZ_central_bounds",
+  "a0_band_bounds",
+  "twoLoopTauChain_iff",
+  "oneLoopTauChain_iff",
+  "twoLoopTauChain_unique",
+  "twoLoop_tau_central",
+  "oneLoop_tau_central",
+  "twoLoop_tau_band",
+  "oneLoop_tau_band",
+  "twoLoop_tau_exists",
+  "oneLoop_tau_exists",
+  "twoLoop_tau_band_exists",
+  "oneLoop_tau_band_exists",
+  "tau_two_loop_inside_one_loop_outside",
+  "mC_eq",
+  "beta0_three",
+  "beta1_three",
+  "logL3_eq",
+  "logL4_eq",
+  "twoLoopTauChain3_iff",
+  "oneLoopTauChain3_iff",
+  "twoLoop_tau3_central",
+  "oneLoop_tau3_central",
+  "twoLoop_tau3_band",
+  "oneLoop_tau3_band",
+  "twoLoop_tau3_band_exists",
+  "oneLoop_tau3_band_exists",
+  "tau3_two_loop_inside_one_loop_outside",
+  "twoLoop_ode_tau_in_window",
+  "twoLoop_ode_tau_central",
+  "twoLoop_ode_solution_exists",
+  "twoLoopG",
+  "RunsTo",
+  "mZ",
+  "mB",
+  "mTau",
+  "TauChain",
+  "TwoLoopTauChain",
+  "OneLoopTauChain",
+  "mC",
+  "TauChain3",
+  "TwoLoopTauChain3",
+  "OneLoopTauChain3"
+ ],
+ "root_import": "PhysProof.Validation.ParticlePhysics.QCDTwoLoopRunning",
+ "targets": {
+  "G and G' (exact two-loop integral)": "proved: twoLoopG, twoLoopG_hasDerivAt, twoLoopG_strictAntiOn, twoLoopG_comp_eq_of_hasDerivAt, runsTo_of_ode",
+  "bracket via monotone G at rationals with n_f 5->4 matching at m_b": "proved: step_bracket, chain_bracket, step_exists, chain_exists, 36 log brackets, 34 sign checks",
+  "two-loop inside tau 1-sigma, one-loop outside": "proved: twoLoop_tau_central (0.313,0.314), oneLoop_tau_central (0.279,0.280), twoLoop_tau_band, oneLoop_tau_band, tau_two_loop_inside_one_loop_outside",
+  "beyond the item": "exists_flow_solution and twoLoop_ode_solution_exists (ODE solutions exist, so the ODE-form theorems are not vacuous); three-flavour chain with charm threshold (twoLoop_tau3_central (0.3079,0.3085), oneLoop_tau3_central (0.2762,0.2772), twoLoop_tau3_band, oneLoop_tau3_band, tau3_two_loop_inside_one_loop_outside)"
+ },
+ "limitations": [
+  "Two-loop truncation only: three- and four-loop running terms are not formalized; per the work item's risk note they are about the size of the remaining margin, so nothing is claimed about the full perturbative series.",
+  "Matching: coupling continuous at mu = m_b(m_b) = 4.183 GeV (and at m_c(m_c) = 1.273 GeV in the three-flavour chain); the O(alpha_s^2) decoupling constants (three-loop order) are not included. Matching-scale variation is not studied in the kernel.",
+  "Circularity: the PDG alpha_s(M_Z) world average includes tau data, so agreement is a consistency check, not an independent prediction.",
+  "The three-flavour chain passes through alpha_s(m_c) ~ 0.37, where a two-loop truncation is less trustworthy; its smallest band value (~0.3017, floating point) is close to the window edge 0.300.",
+  "The differential-equation form (runsTo_of_ode, twoLoop_ode_tau_in_window, twoLoop_ode_tau_central, twoLoop_ode_solution_exists) is stated for the four-flavour chain only; uniqueness of ODE solutions (Picard-Lindelof) is not used, uniqueness is of the G-form end point (RunsTo.unique).",
+  "The MS-bar two-loop coefficient 102 - 38 n_f/3 is cited physics (Caswell 1974, Jones 1974) as encoded in QCDTest.qcd_w23_twoLoopBeta1; the kernel checks arithmetic, not the Feynman-diagram computation.",
+  "Scales use t = ln(mu^2 / 1 GeV^2); m_tau is tau_lepton_mass converted from MeV."
+ ],
+ "uncertainty": [
+  "That the PDG tau value 0.314 +- 0.014 is a three-flavour quantity was not re-verified against the PDG 2024 text in this session (one web search was inconclusive); both the four-flavour and the three-flavour comparisons are proved, so the conclusion does not depend on it.",
+  "Floating-point values quoted in docstrings and this receipt (0.31332, 0.30821, 0.27944, 0.27670, band minima/maxima, 0.3017) come from META/.../float_crosscheck.py; the kernel statements are the rational brackets.",
+  "The new module imports four Validation modules (AsymptoticFreedomTest, QCDTest, QuarkMassTest, ParticleZooTest) already on main; the integrator's full build was not run here (lean-check.sh elaborates against main's current build)."
+ ],
+ "events_emitted": 10
+}

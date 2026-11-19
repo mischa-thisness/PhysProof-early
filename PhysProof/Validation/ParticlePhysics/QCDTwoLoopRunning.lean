@@ -6,7 +6,7 @@ difficulty: medium
 blocks:
 blockedBy: asymptotic_freedom_test, qcd_test, quark_mass_test
 desc: Runs the measured strong coupling α_s(M_Z) = 0.1180 down to the τ mass with the two-loop renormalization-group equation da/d ln μ² = −β₀a² − β₁a³ (a = α_s/4π, MS-bar coefficients β₀ = 11 − 2n_f/3, β₁ = 102 − 38n_f/3), five flavours down to m_b and four below, with the coupling continuous at μ = m_b. The equation is integrated exactly: G(a) = 1/(β₀a) + (β₁/β₀²) ln(a/(β₀ + β₁a)) has G′ = −1/(a²(β₀ + β₁a)), every positive solution satisfies G(a(μ)) = G(a(μ₀)) + ln(μ²/μ₀²), and G is strictly decreasing, so brackets come from signs of G at rational points. The kernel shows the two-loop value lies in (0.313, 0.314), inside the PDG τ value 0.314 ± 0.014, for the central input, and inside that 1σ window for every input in α_s(M_Z)'s own 1σ interval; the one-loop truncation (β₁ = 0) gives (0.279, 0.280) and stays below 0.300 on the whole input interval. With a charm threshold and three active flavours at m_τ, the convention of τ-decay determinations, the same split holds: two loops (0.3079, 0.3085) at the central input and inside the window on the whole input interval, one loop (0.2762, 0.2772) and below 0.300.
-relevance: Asymptotic freedom is checked elsewhere in the tree as an ordering of measured couplings and as a one-loop slope. This module makes the running itself quantitative between two independent scales: the two-loop beta function, whose coefficients QCDTest derives from the SU(3) Casimirs, carries the Z-pole coupling to the τ-pole value within its quoted error, and the one-loop truncation does not.
+relevance: The tree already checks the ordering of measured couplings and a one-loop slope between M_Z and 1 TeV (AsymptoticFreedomTest). This module carries the Z-pole coupling to the τ pole with the exact solution of the two-loop equation, whose coefficients QCDTest encodes from the SU(3) Casimirs, and shows the result lands within the τ measurement's quoted error while the one-loop truncation does not.
 ref: Caswell, Phys. Rev. Lett. 33, 244 (1974); Jones, Nucl. Phys. B 75, 531 (1974); Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024), QCD review Sec. 9.4.1
 -/
 
@@ -34,7 +34,7 @@ strength changes, kept to its second term, carries the first measurement to
 first term gives 0.279, outside. The computer checks every step, including the
 logarithms, with exact fractions.
 confidence: 80
-breaks: The check is for the equation cut off after its second term. The third and fourth terms move the answer by about as much as the room left inside the measured range, and the world average used as input already contains τ data, so agreement is a consistency check, not an independent prediction.
+breaks: The check is for the equation cut off after its second term. The omitted third and fourth terms are expected to move the answer by about as much as the room left inside the measured range, and the world average used as input already contains τ data, so agreement is a consistency check, not an independent prediction.
 -/
 
 import PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest
@@ -240,8 +240,9 @@ theorem twoLoopG_comp_eq_of_hasDerivAt {b0 b1 : ℝ} (hb0 : b0 ≠ 0) {a : ℝ �
 /-! ## One RG step in `G`-form -/
 
 /-- **One exact RG step.** `RunsTo b0 b1 μ₀ a₀ μ a`: `a > 0` and
-`G(a) = G(a₀) + ln(μ²/μ₀²)`, i.e. `a` is the coupling at scale `μ` on the exact solution of
-`da/d ln μ² = −b0 a² − b1 a³` through `a₀` at `μ₀` (`runsTo_of_ode`). -/
+`G(a) = G(a₀) + ln(μ²/μ₀²)`. Every solution of `da/d ln μ² = −b0 a² − b1 a³` through `a₀`
+at `μ₀` that stays positive in between takes such a value at `μ` (`runsTo_of_ode`), and for
+`b0 > 0`, `b1 ≥ 0` the value is unique (`RunsTo.unique`). -/
 def RunsTo (b0 b1 μ0 a0 μ a : ℝ) : Prop :=
   0 < a ∧ twoLoopG b0 b1 a = twoLoopG b0 b1 a0 + Real.log (μ ^ 2 / μ0 ^ 2)
 

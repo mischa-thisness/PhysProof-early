@@ -1,0 +1,66 @@
+.scratch-work/Mutants.lean:11:18: error: linarith failed to find a contradiction
+case left
+ab aτ : ℝ
+h : OneLoopTauChain (↑alpha_s_mz.value / (4 * Real.pi)) ab aτ
+h1 : 279 / 1000 < 4 * Real.pi * aτ
+h2 : 4 * Real.pi * aτ < 280 / 1000
+a✝ : 4 * Real.pi * aτ < 3 / 10
+⊢ False
+failed
+.scratch-work/Mutants.lean:25:2: error: linarith failed to find a contradiction
+ab aτ : ℝ
+hab : 0 < ab
+h1 :
+  twoLoopG (23 / 3) (116 / 3) ab =
+    twoLoopG (23 / 3) (116 / 3) (↑alpha_s_mz.value / (4 * Real.pi)) + Real.log (17497489 / 8315251344)
+haτ : 0 < aτ
+h2 : twoLoopG (25 / 3) (154 / 3) aτ = twoLoopG (25 / 3) (154 / 3) ab + 2 * Real.log (177693 / 418300)
+hA1 : 93901 / 10000000 ≤ ↑alpha_s_mz.value / (4 * Real.pi)
+hA2 : ↑alpha_s_mz.value / (4 * Real.pi) ≤ 46951 / 5000000
+ht1 : 6227 / 250000 < aτ
+ht2 : aτ < 24987 / 1000000
+hπ1 : 3.141592 < Real.pi
+hπ2 : Real.pi < 3.141593
+a✝ : 3133 / 10000 ≤ 4 * Real.pi * aτ
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+.scratch-work/Mutants.lean:41:4: error: unsolved goals
+case e'_9
+b0 b1 : ℝ
+hb0 : b0 ≠ 0
+a : ℝ → ℝ
+s t : ℝ
+hst : s ≤ t
+hode : ∀ τ ∈ Set.Icc s t, HasDerivAt a (-(b0 * a τ ^ 2 - b1 * a τ ^ 3)) τ
+hne : ∀ τ ∈ Set.Icc s t, a τ ≠ 0 ∧ b0 + b1 * a τ ≠ 0
+τ : ℝ
+hτ : τ ∈ Set.Icc s t
+ha : a τ ≠ 0
+hd : b0 + b1 * a τ ≠ 0
+h1 : HasDerivAt (twoLoopG b0 b1 ∘ a) (-1 / (a τ ^ 2 * (b0 + b1 * a τ)) * -(b0 * a τ ^ 2 - b1 * a τ ^ 3)) τ
+h2 : HasDerivAt (twoLoopG b0 b1 ∘ a - id) (-1 / (a τ ^ 2 * (b0 + b1 * a τ)) * -(b0 * a τ ^ 2 - b1 * a τ ^ 3) - 1) τ
+hd' : b0 + a τ * b1 ≠ 0
+⊢ 0 = -(a τ * b1 * 2)
+.scratch-work/Mutants.lean:54:2: error: linarith failed to find a contradiction
+x : ℝ
+hx : x ∈ Set.Ioi 0
+y : ℝ
+hy : y ∈ Set.Ioi 0
+hxy : x < y
+this : twoLoopG (23 / 3) (116 / 3) y < twoLoopG (23 / 3) (116 / 3) x
+a✝ : twoLoopG (23 / 3) (116 / 3) y ≤ twoLoopG (23 / 3) (116 / 3) x
+⊢ False
+failed
+.scratch-work/Mutants.lean:61:2: error: linarith failed to find a contradiction
+ab ac aτ : ℝ
+h : OneLoopTauChain3 (↑alpha_s_mz.value / (4 * Real.pi)) ab ac aτ
+this : 2762 / 10000 < 4 * Real.pi * aτ ∧ 4 * Real.pi * aτ < 2772 / 10000
+a✝ : 4 * Real.pi * aτ < 3 / 10
+⊢ False
+failed
