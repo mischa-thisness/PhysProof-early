@@ -1,0 +1,23 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic2/S2EnvScan.lean:3:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+axioms scanned: 136
+axioms whose statement reaches the velocity choice: []
+PhysProof theorems with a DIRECT sorryAx whose statement reaches it: [PhysProof.horizontalLift_exists_unconditional, PhysProof.horizontalLift_unique]
+control (expect true) horizontalLift_unique reaches: true
+control (expect false) LieAlgValued1FormIsSmooth.placeholder reaches: false
+control (expect true, via parallelTransport def) parallelTransport_const_loop reaches: true
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic2/S2EnvScan.lean:72:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic2/S2EnvScan.lean:79:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+
+exit=0

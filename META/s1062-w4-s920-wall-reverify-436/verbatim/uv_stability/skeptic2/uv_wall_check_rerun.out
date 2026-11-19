@@ -1,0 +1,57 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic2/uv_wall_check_rerun.lean:4:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic2/uv_wall_check_rerun.lean:67:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic2/uv_wall_check_rerun.lean:68:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic2/uv_wall_check_rerun.lean:75:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic2/uv_wall_check_rerun.lean:77:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic2/uv_wall_check_rerun.lean:88:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic2/uv_wall_check_rerun.lean:91:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic2/uv_wall_check_rerun.lean:95:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+opaque PhysProof.Constructive.BalabanPolymerRepresentation : ℕ → ℕ → Prop
+opaque PhysProof.Constructive.BalabanOscillationBound : ℕ → ℕ → Prop
+opaque PhysProof.Constructive.BalabanLargeFieldSuppression : ℕ → ℕ → Prop
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic2/uv_wall_check_rerun.lean:166:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+'S920UV.live_type_transcribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UV.inner_iff_seqForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UV.seqForm_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UV.inner_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UV.uv_concl_iff_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UV.uv_live_iff_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UV.uv_stability_provable_as_stated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UV.uv_stability_provable_via_audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UV.pinned_id_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UV.halving_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UV.pinned_halving_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UV.exists_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Constructive.uv_stability' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=0

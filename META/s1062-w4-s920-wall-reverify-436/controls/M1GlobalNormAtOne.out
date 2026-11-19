@@ -1,0 +1,14 @@
+META/s1062-w4-s920-wall-reverify-436/controls/M1GlobalNormAtOne.lean:28:52: error: unsolved goals
+h : GlobalNormAt 1
+C : ℝ
+hC :
+  ∀ (L : ℕ),
+    2 ≤ L →
+      ∀ (H : Operator L 1) (Ω : State L 1) (E₀ : ℝ),
+        Matrix.IsHermitian H →
+          opNorm H ≤ 1 →
+            UniqueGround H Ω E₀ →
+              FullSystemGap H Ω E₀ 1 → ∀ (A : Finset (Vertex L)), vonNeumannEntropy Ω A ≤ C * boundary A
+⊢ False
+
+exit=1

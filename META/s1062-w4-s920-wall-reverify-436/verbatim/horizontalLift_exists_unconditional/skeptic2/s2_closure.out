@@ -1,0 +1,18 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic2/s2_closure.lean:11:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+PhysProof.parallelTransport_const_loop: reaches exists=true unique=true
+PhysProof.holonomyGroup_one_mem: reaches exists=true unique=true
+PhysProof.parallelTransport: reaches exists=true unique=false
+scanned 548 PhysProof thm/def; reach BOTH walls: [PhysProof.holonomyGroup_one_mem,
+ PhysProof.parallelTransport_const_loop]; reach existence only: 6
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic2/s2_closure.lean:74:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+
+exit=0

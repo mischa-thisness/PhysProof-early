@@ -1,0 +1,57 @@
+'S1062WallReverify436.not_globalNormAreaLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S1062WallReverify436.sizeDependentAreaLaw_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+uniform_area_law_unconditional : UniformAreaLaw
+not_uniform_unitGap_linear_entropy_bound : ∀ (q : ℕ),
+  2 ≤ q →
+    ¬∃ C,
+        ∀ (L : ℕ),
+          2 ≤ L →
+            ∀ (H : Operator L q) (Ω : State L q),
+              Matrix.IsHermitian H →
+                opNorm H ≤ 1 →
+                  UniqueGround H Ω 0 →
+                    FullSystemGap H Ω 0 1 → ∀ (A : Finset (Vertex L)), vonNeumannEntropy Ω A ≤ C * boundary A
+not_uniform_all_state_qudit_linear_entropy_bound : ∀ (q : ℕ),
+  2 ≤ q →
+    ¬∃ C,
+        ∀ (L : ℕ),
+          2 ≤ L → ∀ (Ω : State L q), ‖Ω‖ = 1 → ∀ (A : Finset (Vertex L)), vonNeumannEntropy Ω A ≤ C * boundary A
+@vonNeumannEntropy_le_half_mul_log_boundary : ∀ {L q : ℕ} (Ω : State L q),
+  ‖Ω‖ = 1 → ∀ (A : Finset (Vertex L)), vonNeumannEntropy Ω A ≤ ↑(L / 2) * Real.log ↑q * boundary A
+@grid_hamiltonian_richardson_entropy_le : ∀ {L q : ℕ} {J E₀ Δ : ℝ} {hv : Vertex L → Operator L q}
+  {he : Edge L → Operator L q} {Ω φ : State L q},
+  1 ≤ L →
+    2 ≤ q →
+      IsGridHamiltonian J hv he →
+        UniqueGround (Hamiltonian hv he) Ω E₀ →
+          FullSystemGap (Hamiltonian hv he) Ω E₀ Δ →
+            0 < Δ →
+              ∀ (A : Finset (Vertex L)),
+                HasStateSchmidtRankLe A φ 1 →
+                  inner ℂ Ω φ ≠ 0 →
+                    ∀ (m : ℕ),
+                      richardsonRatio E₀ Δ (3 * ↑L ^ 2 * J) ^ m * ‖φ‖ / ‖inner ℂ Ω φ‖ < 1 →
+                        have E_max := 3 * ↑L ^ 2 * J;
+                        vonNeumannEntropy Ω A ≤
+                          ↑m * Real.log ↑(2 + Fintype.card (CrossingEdge A) * q ^ 2) +
+                            2 * ↑q ^ A.card * √(4 * (richardsonRatio E₀ Δ E_max ^ m * ‖φ‖ / ‖inner ℂ Ω φ‖))
+'PhysProof.GridAreaLaw.uniform_area_law_unconditional' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridAreaLaw.not_uniform_unitGap_linear_entropy_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridAreaLaw.not_uniform_all_state_qudit_linear_entropy_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridAreaLaw.vonNeumannEntropy_le_half_mul_log_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridQuantumState.productHamiltonian_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.GridQuantumState.bellGrid_ground_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.GridAreaLaw.grid_hamiltonian_richardson_entropy_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+exit=0

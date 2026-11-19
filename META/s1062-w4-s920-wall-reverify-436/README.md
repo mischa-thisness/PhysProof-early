@@ -67,7 +67,8 @@ receipt maps each copy to its original).
 
 Every file was compiled with `lean-check.sh` against main's build. The comparison is with each
 file's s920 `.out` (where s920 kept one), message by message, after dropping the style-linter and
-deprecation warnings that 4.36's lakefile options add (`fulldiff` in `receipt.json`).
+deprecation warnings that 4.36's lakefile options add (per-file `differences` under
+`verbatim_manifest` in `receipt.json`; each 4.36 output is the `.out` next to its copy).
 
 | result | files |
 |---|---|

@@ -1,0 +1,73 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/hle_char.lean:5:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/hle_char.lean:66:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/hle_char.lean:144:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/hle_char.lean:154:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/hle_char.lean:182:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/hle_char.lean:215:2: warning: `simp [jump] at h0 h1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+`subst h0`
+uses `h0`, which was modified by the flexible tactic `simp` on line 215!
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/hle_char.lean:215:2: warning: `simp [jump] at h0 h1` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+`exact Bool.false_ne_true h1`
+uses `h0`, which was modified by the flexible tactic `simp` on line 215!
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/hle_char.lean:215:2: warning: `simp [jump] at h0 h1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+`exact Bool.false_ne_true h1`
+uses `h1`, which was modified by the flexible tactic `simp` on line 215!
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/hle_char.lean:222:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'PhysProof.S920.HLExists.pathVelocity_coords_topology_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.HLExists.zeroReading_iff_choose_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.HLExists.body_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.HLExists.wall_of_zeroReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.HLExists.zeroReading_of_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.S920.HLExists.wall_iff_zeroReading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.S920.HLExists.Vind_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.HLExists.bodyV_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.HLExists.bodyV_ind_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.HLExists.bodyV_ind_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.HLExists.wallUnique_of_constReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.HLExists.walls_jointly_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+
+exit=0

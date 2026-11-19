@@ -1,0 +1,48 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic2/WallRun.lean:2:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic2/WallRun.lean:52:4: warning: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic2/WallRun.lean:112:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic2/WallRun.lean:120:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic2/WallRun.lean:120:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic2/WallRun.lean:123:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic2/WallRun.lean:123:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic2/WallRun.lean:129:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+'S920Wall.wall_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Wall.antiDeriv_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Wall.linear_invariant_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Wall.transl_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Wall.OSTheory_schwinger_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Wall.s919_lemma_recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Wall.OSTheory_hasMassGap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Wall.OSTheory_hasMassGapWithConstant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Wall.wall_conclusion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Wall.any_wick_map_is_gapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Wall.no_OSTheory_carries_nonzero_two_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Wall.nonzero_two_point_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0

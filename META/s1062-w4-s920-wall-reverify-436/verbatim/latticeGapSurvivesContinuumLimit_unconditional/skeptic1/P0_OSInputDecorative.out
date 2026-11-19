@@ -1,0 +1,23 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:2:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:41:83: warning: `MeasureTheory.NoAtoms` has been deprecated: Use `MeasureTheory.NullSingletonClass` instead
+
+Hint: Replace the deprecated name:
+  N̵o̵A̵t̵o̵m̵s̵N̲u̲l̲l̲S̲i̲n̲g̲l̲e̲t̲o̲n̲C̲l̲a̲s̲s̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:41:83: error: invalid binder annotation, type is not a class instance
+  NoAtoms μ
+
+Note: Use the command `set_option checkBinderAnnotations false` to disable the check
+META/s1062-w4-s920-wall-reverify-436/verbatim/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:131:20: error(lean.unknownIdentifier): Unknown identifier `exists_not_integrable_mul`
+META/s1062-w4-s920-wall-reverify-436/verbatim/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:131:9: error: Tactic `rcases` failed: `x✝ : ?m.126` is not an inductive datatype
+META/s1062-w4-s920-wall-reverify-436/verbatim/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:192:14: error(lean.unknownIdentifier): Unknown constant `exists_not_integrable_mul`
+'S919QFT.os_hasMassGap_schwinger_two_eq_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'S919QFT.twoPointTie_of_hasMassGap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'S919QFT.os_reconstruction_axiom_iff_existence' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1

@@ -1,0 +1,77 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic1/SkepticHLU.lean:3:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic1/SkepticHLU.lean:144:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic1/SkepticHLU.lean:179:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic1/SkepticHLU.lean:267:19: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic1/SkepticHLU.lean:268:19: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+'PhysProof.horizontalLift_unique' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'S920HLUSkeptic.liveStmt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.Wlive_isW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.live_iff_atV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.horiz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.Wzero_isW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.ptBundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.myConn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLUSkeptic.ramp_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.ramp_one_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.atV_zero_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLUSkeptic.Wpos_isW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.Wpos_null_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.atV_Wpos_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.hFlatPos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLUSkeptic.ramp_not_horiz_Wpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLUSkeptic.clause_does_not_prove' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLUSkeptic.clause_does_not_refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.live_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.idB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.exV_false_of_nullConst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLUSkeptic.exV_zero_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic.nullConst_of_atV' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLUSkeptic.pair_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLUSkeptic.live_pair_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+
+exit=0

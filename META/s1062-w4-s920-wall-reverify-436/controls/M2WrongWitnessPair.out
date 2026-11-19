@@ -1,0 +1,21 @@
+META/s1062-w4-s920-wall-reverify-436/controls/M2WrongWitnessPair.lean:16:2: error: Type mismatch
+  S920UV.uv_stability_provable_as_stated
+has type
+  ∀ (N : ℕ),
+    2 ≤ N →
+      PhysProof.Constructive.BalabanStructuralPackage 4 N →
+        ∃ g₀,
+          0 < g₀ ∧
+            ∀ (g : ℝ),
+              0 < g →
+                g < g₀ →
+                  ∃ rg_steps,
+                    (rg_steps 0).coupling_in = g ∧
+                      (∀ (k : ℕ), (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) ∧
+                        ∀ (k : ℕ), (rg_steps k).coupling_out < (rg_steps k).coupling_in
+but is expected to have type
+  ∀ (_G : Type u) [Group _G] [inst : TopologicalSpace _G] [CompactSpace _G],
+    ∃ gapBound,
+      0 < gapBound ∧ ∃ latticeGap, (∀ (a : ℝ), 0 < a → gapBound ≤ latticeGap a) ∧ ∀ (a : ℝ), 0 < a → 0 < latticeGap a
+
+exit=1

@@ -1,0 +1,65 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic1/HLUChoice.lean:3:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic1/HLUChoice.lean:50:6: warning: Variable name `P` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _P
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic1/HLUChoice.lean:233:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic1/HLUChoice.lean:263:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic1/HLUChoice.lean:273:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'S920HLU.liveV_isWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLU.live_iff_schema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLU.form_apply_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLU.horizontal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLU.schema_iff_zuniq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLU.live_iff_zuniq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLU.schema_of_kernel_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLU.unitBundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLU.kernel_const_of_schema' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLU.live_forces_nonzero_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLU.live_of_kernel_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLU.V0_mem_property' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLU.zero_counterexample_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLU.schema_false_at_zero_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLU.ω₀' depends on axioms: [propext, Classical.choice, Quot.sound, LieAlgValued1FormIsSmooth.placeholder]
+'S920HLU.schema_false_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLU.Vstar_mem_property' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLU.Vstar_kernel_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLU.schema_true_at_Vstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLU.live_choice_dependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+
+exit=0

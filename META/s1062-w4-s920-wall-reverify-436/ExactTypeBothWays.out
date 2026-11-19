@@ -1,0 +1,70 @@
+OK PhysProof.Wightman_massGap_implies_OS_massGap [theorem, sorryAx in closure, universes [u_1,
+ u_2]] vs S920Wall.wall_provable: alpha-equivalent, defeq; witness closure [propext,
+ Classical.choice,
+ Quot.sound]; equals wall closure minus sorryAx: true
+OK PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional [theorem, sorryAx in closure, universes [u_1]] vs live_degenerate_universe_poly: alpha-equivalent, defeq; witness closure [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]; equals wall closure minus sorryAx: true
+OK PhysProof.Metatheory.self_verification_chain [theorem, sorryAx in closure, universes []] vs S920.SVC.svc_as_stated_echo: alpha-equivalent, defeq; witness closure [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Metatheory.IsDefEq]; equals wall closure minus sorryAx: true
+OK PhysProof.latticeGapSurvivesContinuumLimit_unconditional [theorem, sorryAx in closure, universes [u_1]] vs S920LGSCL.live_provable: alpha-equivalent, defeq; witness closure [propext,
+ Classical.choice,
+ Quot.sound]; equals wall closure minus sorryAx: true
+OK PhysProof.Constructive.uv_stability [theorem, sorryAx in closure, universes []] vs S920UV.uv_stability_provable_as_stated: alpha-equivalent, defeq; witness closure [propext,
+ Classical.choice,
+ Quot.sound]; equals wall closure minus sorryAx: true
+self-test OK: mismatched pair reported different (alpha-equivalent: false, defeq: false)
+S920Wall.wall_conclusion_iff : ∀ (Δ : ℝ), (∃ os, os.hasMassGap Δ) ↔ 0 < Δ
+S920LGSCL.live_iff_exists_pos : (∀ (_G : Type u_1) [Group _G] [inst : TopologicalSpace _G] [CompactSpace _G],
+    ∃ gapBound,
+      0 < gapBound ∧ ∃ latticeGap, (∀ (a : ℝ), 0 < a → gapBound ≤ latticeGap a) ∧ ∀ (a : ℝ), 0 < a → 0 < latticeGap a) ↔
+  ∃ x, 0 < x
+S920UV.uv_live_iff_true : (∀ (N : ℕ), 2 ≤ N → PhysProof.Constructive.BalabanStructuralPackage 4 N → S920UV.UVConcl) ↔
+  True
+S920.SVC.svc_iff_true : ((∀ (env : PhysProof.Metatheory.VEnv) (decl : PhysProof.Metatheory.VConstant) (fuel : ℕ),
+      PhysProof.Metatheory.typeCheck env decl fuel = PhysProof.Metatheory.TypeCheckResult.accepted →
+        ∃ u, PhysProof.Metatheory.HasType env decl.uvars [] decl.type (PhysProof.Metatheory.VExpr.sort u)) →
+    (∀ (env : PhysProof.Metatheory.VEnv) (decl : PhysProof.Metatheory.VConstant) (fuel : ℕ),
+        ∃ prog inp bfFuel output, PhysProof.bfRunOnInput prog inp bfFuel = some output) →
+      (∀ (spec : PhysProof.FiniteSpectrum) (fuel : ℕ),
+          (PhysProof.encodeUnary spec).length * 25 + 1200 ≤ fuel →
+            PhysProof.bfRunOnInput PhysProof.gapDetectorUnaryAST (PhysProof.encodeUnary spec) fuel =
+              some [if PhysProof.hasGap spec = true then 1 else 0]) →
+        ∃ prog,
+          ∀ (env : PhysProof.Metatheory.VEnv) (decl : PhysProof.Metatheory.VConstant) (fuel : ℕ),
+            ∃ inp bfFuel,
+              PhysProof.bfRunOnInput prog inp bfFuel =
+                some [PhysProof.Metatheory.verdictByte (PhysProof.Metatheory.typeCheck env decl fuel)]) ↔
+  True
+'PhysProof.Wightman_massGap_implies_OS_massGap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'S920Wall.wall_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'live_degenerate_universe_poly' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.Metatheory.self_verification_chain' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Metatheory.IsDefEq]
+'S920.SVC.svc_as_stated_echo' depends on axioms: [propext, Classical.choice, Quot.sound, PhysProof.Metatheory.IsDefEq]
+'PhysProof.latticeGapSurvivesContinuumLimit_unconditional' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'S920LGSCL.live_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Constructive.uv_stability' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'S920UV.uv_stability_provable_as_stated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0

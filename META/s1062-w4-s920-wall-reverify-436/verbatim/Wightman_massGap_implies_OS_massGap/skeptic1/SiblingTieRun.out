@@ -1,0 +1,36 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic1/SiblingTieRun.lean:2:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic1/SiblingTieRun.lean:84:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic1/SiblingTieRun.lean:92:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic1/SiblingTieRun.lean:92:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic1/SiblingTieRun.lean:95:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic1/SiblingTieRun.lean:95:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic1/SiblingTieRun.lean:101:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+'S920SkepticTie.schwinger_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920SkepticTie.twoPointTie_always' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920SkepticTie.reconstructionProperty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0

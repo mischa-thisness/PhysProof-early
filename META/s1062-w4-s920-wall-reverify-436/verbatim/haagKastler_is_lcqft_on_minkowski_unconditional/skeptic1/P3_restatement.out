@@ -1,0 +1,37 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/haagKastler_is_lcqft_on_minkowski_unconditional/skeptic1/P3_restatement.lean:2:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+'S920HK.ptA_precedes_ptB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HK.timelike_pair_is_LCQFT_spacelike' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HK.timelike_pair_not_causally_spacelike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HK.canonical_net_HK_locality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HK.HK_locality_fails_without_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HK.natConstAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ PreservesOrientationM.placeholder]
+
+exit=0
