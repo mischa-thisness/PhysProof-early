@@ -1,0 +1,63 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/SVCStatement.lean:4:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/SVCStatement.lean:37:8: warning: Variable name `env` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _env
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/SVCStatement.lean:37:21: warning: Variable name `decl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _decl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/SVCStatement.lean:37:40: warning: Variable name `fuel` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _fuel
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/SVCStatement.lean:91:8: warning: Variable name `env` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _env
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/SVCStatement.lean:91:21: warning: Variable name `decl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _decl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/SVCStatement.lean:91:40: warning: Variable name `fuel` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _fuel
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'S920.SVC.conclusionFor_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920.SVC.conclusion_any_checker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920.SVC.conclusionFor_iff_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920.SVC.svc_as_stated_echo' depends on axioms: [propext, Classical.choice, Quot.sound, PhysProof.Metatheory.IsDefEq]
+'S920.SVC.bfTwo_any_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920.SVC.svc_as_stated_stub' depends on axioms: [propext, Classical.choice, Quot.sound, PhysProof.Metatheory.IsDefEq]
+'S920.SVC.svc_iff_true' depends on axioms: [propext, Classical.choice, Quot.sound, PhysProof.Metatheory.IsDefEq]
+'S920.SVC.links_jointly_satisfiable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Metatheory.IsDefEq]
+'S920.SVC.svc_instantiated' depends on axioms: [propext, Classical.choice, Quot.sound, PhysProof.Metatheory.IsDefEq]
+'S920.SVC.pinned_input_still_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Metatheory.self_verification_chain' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Metatheory.IsDefEq]
+
+exit=0

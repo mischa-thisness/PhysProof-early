@@ -1,0 +1,256 @@
+PhysProof.HorizontalLiftChoice.pair_unsat : ∀ (V : PhysProof.HorizontalLiftChoice.VelFamily),
+  PhysProof.HorizontalLiftChoice.IsVelWitness V →
+    PhysProof.HorizontalLiftChoice.ExistsSchema V → PhysProof.HorizontalLiftChoice.UniqSchema V → False
+@PhysProof.UnitaryBundleLift.NormedTransportAtlas.existsUnique_horizontal : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {𝔸 : Type u_2} [inst_2 : NormedRing 𝔸]
+  [inst_3 : NormedAlgebra ℝ 𝔸] [inst_4 : StarRing 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] {F : E → Type u_3}
+  {ι : Type u_4} (B : PhysProof.UnitaryBundleLift.NormedTransportAtlas E 𝔸 F ι) {a b : ℝ}
+  (γ : PhysProof.UnitaryBundleLift.BaseIntervalPath E a b) [CompleteSpace 𝔸] (hab : a ≤ b),
+  B.Covers γ → ∀ (z : F (γ.pos a)), ∃! f, B.IsHorizontal γ f ∧ f ⟨a, ⋯⟩ = z
+@PhysProof.UnitaryBundleLift.NormedTransportAtlas.horizontal_exists_of_start : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {𝔸 : Type u_2} [inst_2 : NormedRing 𝔸]
+  [inst_3 : NormedAlgebra ℝ 𝔸] [inst_4 : StarRing 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] [CompleteSpace 𝔸]
+  {F : E → Type u_3} {ι : Type u_4} (B : PhysProof.UnitaryBundleLift.NormedTransportAtlas E 𝔸 F ι),
+  B.CoversBase →
+    ∀ {a b : ℝ} (hab : a ≤ b) (γ : PhysProof.UnitaryBundleLift.BaseIntervalPath E a b) (z : F (γ.pos a)),
+      ∃ f, B.IsHorizontal γ f ∧ f ⟨a, ⋯⟩ = z
+@PhysProof.UnitaryBundleLift.NormedTransportAtlas.horizontal_eq_of_start : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {𝔸 : Type u_2} [inst_2 : NormedRing 𝔸]
+  [inst_3 : NormedAlgebra ℝ 𝔸] [inst_4 : StarRing 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] [CompleteSpace 𝔸]
+  {F : E → Type u_3} {ι : Type u_4} (B : PhysProof.UnitaryBundleLift.NormedTransportAtlas E 𝔸 F ι),
+  B.CoversBase →
+    ∀ {a b : ℝ} (hab : a ≤ b) (γ : PhysProof.UnitaryBundleLift.BaseIntervalPath E a b)
+      {f₁ f₂ : (t : ↑(Set.Icc a b)) → F (γ.pos ↑t)},
+      B.IsHorizontal γ f₁ → B.IsHorizontal γ f₂ → f₁ ⟨a, ⋯⟩ = f₂ ⟨a, ⋯⟩ → ∀ (t : ↑(Set.Icc a b)), f₁ t = f₂ t
+@PhysProof.UnitaryBundleLift.BundleConnection.horizontalLift_exists_bundle : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {𝔸 : Type u_2} [inst_2 : NormedRing 𝔸]
+  [inst_3 : NormedAlgebra ℝ 𝔸] [inst_4 : StarRing 𝔸] [StarModule ℝ 𝔸] [inst_6 : ContinuousStar 𝔸] {P : Type u_3}
+  [inst_7 : TopologicalSpace P] [inst_8 : MulAction (↥(unitary 𝔸)) P] {ι : Type u_4}
+  {LTB : PhysProof.LocallyTrivialPrincipalBundle (↥(unitary 𝔸)) P E ι} [CompleteSpace 𝔸]
+  (A : PhysProof.UnitaryBundleLift.BundleConnection LTB) (γ : PhysProof.UnitaryBundleLift.BaseIntervalPath E 0 1)
+  (p₀ : P),
+  LTB.proj p₀ = γ.pos 0 → ∃ l, (∀ (t : ↑(Set.Icc 0 1)), LTB.proj (l t) = γ.pos ↑t) ∧ A.IsHorizontalP γ l ∧ l ⟨0, ⋯⟩ = p₀
+@PhysProof.UnitaryBundleLift.BundleConnection.horizontalLift_unique_bundle : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {𝔸 : Type u_2} [inst_2 : NormedRing 𝔸]
+  [inst_3 : NormedAlgebra ℝ 𝔸] [inst_4 : StarRing 𝔸] [StarModule ℝ 𝔸] [inst_6 : ContinuousStar 𝔸] {P : Type u_3}
+  [inst_7 : TopologicalSpace P] [inst_8 : MulAction (↥(unitary 𝔸)) P] {ι : Type u_4}
+  {LTB : PhysProof.LocallyTrivialPrincipalBundle (↥(unitary 𝔸)) P E ι} [CompleteSpace 𝔸]
+  (A : PhysProof.UnitaryBundleLift.BundleConnection LTB) (γ : PhysProof.UnitaryBundleLift.BaseIntervalPath E 0 1)
+  {l₁ l₂ : ↑(Set.Icc 0 1) → P},
+  (∀ (t : ↑(Set.Icc 0 1)), LTB.proj (l₁ t) = γ.pos ↑t) →
+    A.IsHorizontalP γ l₁ →
+      (∀ (t : ↑(Set.Icc 0 1)), LTB.proj (l₂ t) = γ.pos ↑t) → A.IsHorizontalP γ l₂ → l₁ ⟨0, ⋯⟩ = l₂ ⟨0, ⋯⟩ → l₁ = l₂
+@PhysProof.horizontalLift_deriv_existence : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {P : Type u_2} {M : Type u_3} {ι : Type u_4} [inst_2 : TopologicalSpace P] [inst_3 : TopologicalSpace M]
+  [inst_4 : MulAction (Multiplicative E) P] [CompleteSpace E]
+  (LTB : PhysProof.LocallyTrivialPrincipalBundle (Multiplicative E) P M ι) {γ : ℝ → M},
+  Continuous γ →
+    ∀ (A : ι → ℝ → E →L[ℝ] E) (Mb : ι → NNReal),
+      (∀ (i : ι) (t : ℝ), ‖A i t‖ ≤ ↑(Mb i)) →
+        (∀ (i : ι) (x : E), Continuous fun t ↦ -(A i t) x) →
+          ∀ (p₀ : P), LTB.proj p₀ = γ 0 → PhysProof.HorizontalLiftDerivExistenceProperty LTB A γ p₀
+@PhysProof.horizontalLift_deriv_uniqueness : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {P : Type u_2} {M : Type u_3} {ι : Type u_4} [inst_2 : TopologicalSpace P] [inst_3 : TopologicalSpace M]
+  [inst_4 : MulAction (Multiplicative E) P] (LTB : PhysProof.LocallyTrivialPrincipalBundle (Multiplicative E) P M ι)
+  (A : ι → ℝ → E →L[ℝ] E) (Mb : ι → NNReal),
+  (∀ (i : ι) (t : ℝ), ‖A i t‖ ≤ ↑(Mb i)) → ∀ (γ : ℝ → M), PhysProof.HorizontalLiftDerivUniquenessProperty LTB A γ
+@PhysProof.exists_horizontalLift_Icc_zero_one_of_linear : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {A : ℝ → E →L[ℝ] E} (M : NNReal),
+  (∀ t ∈ Set.Icc 0 1, ‖A t‖ ≤ ↑M) →
+    (∀ (x : E), ContinuousOn (fun t ↦ -(A t) x) (Set.Icc 0 1)) →
+      ∀ (g₀ : E), ∃ g, g 0 = g₀ ∧ ∀ t ∈ Set.Icc 0 1, HasDerivWithinAt g (-(A t) (g t)) (Set.Icc 0 1) t
+@PhysProof.horizontalLift_Icc_unique_of_linear : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {A : ℝ → E →L[ℝ] E} {a b : ℝ} (M : NNReal),
+  (∀ t ∈ Set.Ico a b, ‖A t‖ ≤ ↑M) →
+    ∀ {g₁ g₂ : ℝ → E},
+      (∀ t ∈ Set.Icc a b, HasDerivWithinAt g₁ (-(A t) (g₁ t)) (Set.Icc a b) t) →
+        (∀ t ∈ Set.Icc a b, HasDerivWithinAt g₂ (-(A t) (g₂ t)) (Set.Icc a b) t) →
+          g₁ a = g₂ a → Set.EqOn g₁ g₂ (Set.Icc a b)
+'PhysProof.HorizontalLiftChoice.live_pair_unsat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.UnitaryBundleLift.NormedTransportAtlas.existsUnique_horizontal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnitaryBundleLift.NormedTransportAtlas.horizontal_exists_of_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnitaryBundleLift.NormedTransportAtlas.horizontal_eq_of_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnitaryBundleLift.BundleConnection.horizontalLift_exists_bundle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnitaryBundleLift.BundleConnection.horizontalLift_unique_bundle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.horizontalLift_deriv_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.horizontalLift_deriv_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhysProof.OSTheoryCollapse.OSTheory_eq_trivial : ∀ (os : PhysProof.OSTheory), os = PhysProof.trivialOSTheory
+PhysProof.Physics.QFT.Axioms.SchwartzOSReconstructionWithMassGapSpec : (FI : Type) →
+  [Fintype FI] → [DecidableEq FI] → [Nonempty FI] → Prop
+PhysProof.FreeScalarSchwartzTie.freeWightman_reconstruction_instance : ∀ (m : ℝ) (hm : 0 < m),
+  PhysProof.Physics.QFT.Axioms.SchwartzOSMassGapHypotheses
+      (PhysProof.Physics.QFT.Axioms.yukawaSchwartzTwoPoint (2 * Real.pi * m) ⋯) (2 * Real.pi * m) ∧
+    ∃ H x x_1,
+      ∃ (x_2 : CompleteSpace H),
+        ∃ qft,
+          qft.isNontrivial ∧
+            qft.hasMassGap (2 * Real.pi * m) ∧
+              PhysProof.Physics.QFT.Axioms.SchwartzTwoPointTie
+                (PhysProof.Physics.QFT.Axioms.yukawaSchwartzTwoPoint (2 * Real.pi * m) ⋯) qft
+'PhysProof.OSTheoryCollapse.OSTheory_eq_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.OSTheoryCollapse.exists_hasMassGap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSchwartzTie.freeWightman_reconstruction_instance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_causal : ∀ (A : PhysProof.LCQFT.LocCovQFTTheory),
+  (∀ (O : Set PhysProof.MinkowskiSpace) (x : PhysProof.LCQFT.canonicalNet A O),
+      PhysProof.LCQFT.canonicalIncl A ⋯ x = x) ∧
+    (∀ (O₁ O₂ O₃ : Set PhysProof.MinkowskiSpace) (h₁ : O₁ ⊆ O₂) (h₂ : O₂ ⊆ O₃) (x : PhysProof.LCQFT.canonicalNet A O₁),
+        PhysProof.LCQFT.canonicalIncl A ⋯ x =
+          PhysProof.LCQFT.canonicalIncl A h₂ (PhysProof.LCQFT.canonicalIncl A h₁ x)) ∧
+      (∀ (O₁ O₂ : Set PhysProof.MinkowskiSpace) (h : O₁ ⊆ O₂) (x : PhysProof.LCQFT.canonicalNet A O₁),
+          PhysProof.LCQFT.canonicalEmbed A O₂ (PhysProof.LCQFT.canonicalIncl A h x) =
+            PhysProof.LCQFT.canonicalEmbed A O₁ x) ∧
+        (∀ (O₁ O₂ : Set PhysProof.MinkowskiSpace),
+            PhysProof.SpacelikeSeparatedRegions O₁ O₂ →
+              PhysProof.LCQFT.SpacelikeSeparated (PhysProof.LCQFT.minkowskiRegion O₁)
+                (PhysProof.LCQFT.minkowskiRegion O₂) PhysProof.LCQFT.minkowskiGlobHyp
+                (PhysProof.LCQFT.minkowskiRegionEmbed O₁) (PhysProof.LCQFT.minkowskiRegionEmbed O₂)) ∧
+          ∀ (g : PhysProof.MinkowskiSpace → PhysProof.MinkowskiSpace) (hg : PhysProof.IsCausalSymmetry g)
+            (O : Set PhysProof.MinkowskiSpace) (x : PhysProof.LCQFT.canonicalNet A O),
+            PhysProof.LCQFT.canonicalEmbed A (g '' O) (A.push (PhysProof.LCQFT.causalSymmetryOnRegion hg O) x) =
+              A.push (PhysProof.LCQFT.causalSymmetryMorphism hg) (PhysProof.LCQFT.canonicalEmbed A O x)
+PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local : ∀ (A : PhysProof.LCQFT.LocCovMonoidQFT),
+  (∀ (O : Set PhysProof.MinkowskiSpace) (x : A.algebra (PhysProof.LCQFT.CausalGlobHyp.region O)),
+      (A.push (PhysProof.LCQFT.CausalEmbedding.regionIncl ⋯)) x = x) ∧
+    (∀ (O₁ O₂ O₃ : Set PhysProof.MinkowskiSpace) (h₁ : O₁ ⊆ O₂) (h₂ : O₂ ⊆ O₃)
+        (x : A.algebra (PhysProof.LCQFT.CausalGlobHyp.region O₁)),
+        (A.push (PhysProof.LCQFT.CausalEmbedding.regionIncl ⋯)) x =
+          (A.push (PhysProof.LCQFT.CausalEmbedding.regionIncl h₂))
+            ((A.push (PhysProof.LCQFT.CausalEmbedding.regionIncl h₁)) x)) ∧
+      (∀ (O₁ O₂ : Set PhysProof.MinkowskiSpace) (h : O₁ ⊆ O₂) (x : A.algebra (PhysProof.LCQFT.CausalGlobHyp.region O₁)),
+          (A.push (PhysProof.LCQFT.CausalEmbedding.regionEmbed O₂))
+              ((A.push (PhysProof.LCQFT.CausalEmbedding.regionIncl h)) x) =
+            (A.push (PhysProof.LCQFT.CausalEmbedding.regionEmbed O₁)) x) ∧
+        (∀ (O₁ O₂ : Set PhysProof.MinkowskiSpace),
+            PhysProof.SpacelikeSeparatedRegions O₁ O₂ →
+              ∀ (x₁ : A.algebra (PhysProof.LCQFT.CausalGlobHyp.region O₁))
+                (x₂ : A.algebra (PhysProof.LCQFT.CausalGlobHyp.region O₂)),
+                Commute ((A.push (PhysProof.LCQFT.CausalEmbedding.regionEmbed O₁)) x₁)
+                  ((A.push (PhysProof.LCQFT.CausalEmbedding.regionEmbed O₂)) x₂)) ∧
+          ∀ (g : PhysProof.MinkowskiSpace → PhysProof.MinkowskiSpace) (hg : PhysProof.IsCausalSymmetry g)
+            (O : Set PhysProof.MinkowskiSpace) (x : A.algebra (PhysProof.LCQFT.CausalGlobHyp.region O)),
+            (A.push (PhysProof.LCQFT.CausalEmbedding.regionEmbed (g '' O)))
+                ((A.push (PhysProof.LCQFT.CausalEmbedding.symOnRegion hg O)) x) =
+              (A.push (PhysProof.LCQFT.CausalEmbedding.symMorph hg))
+                ((A.push (PhysProof.LCQFT.CausalEmbedding.regionEmbed O)) x)
+PhysProof.LCQFT.trace_mink_timelike_noncomm : ¬Commute
+    ((PhysProof.LCQFT.traceCon PhysProof.LCQFT.CausalGlobHyp.mink).mk' (FreeMonoid.of PhysProof.LCQFT.TraceModel.ptA))
+    ((PhysProof.LCQFT.traceCon PhysProof.LCQFT.CausalGlobHyp.mink).mk' (FreeMonoid.of PhysProof.LCQFT.TraceModel.ptB))
+PhysProof.LCQFT.freeFunctor_fails_locality : ¬∀ (O₁ O₂ : Set PhysProof.MinkowskiSpace),
+    PhysProof.SpacelikeSeparatedRegions O₁ O₂ →
+      ∀ (x₁ : PhysProof.LCQFT.freeFunctor.algebra (PhysProof.LCQFT.CausalGlobHyp.region O₁))
+        (x₂ : PhysProof.LCQFT.freeFunctor.algebra (PhysProof.LCQFT.CausalGlobHyp.region O₂)),
+        Commute ((PhysProof.LCQFT.freeFunctor.push (PhysProof.LCQFT.CausalEmbedding.regionEmbed O₁)) x₁)
+          ((PhysProof.LCQFT.freeFunctor.push (PhysProof.LCQFT.CausalEmbedding.regionEmbed O₂)) x₂)
+'PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_causal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.trace_mink_timelike_noncomm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder]
+'PhysProof.LCQFT.freeFunctor_fails_locality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PhysProof.Metatheory.no_injective_venv_byte_encoder : ∀ (enc : PhysProof.Metatheory.VEnv → List UInt8),
+  ¬Function.Injective enc
+@PhysProof.PinnedOn : {α : Type u_1} → (α → List UInt8) → (α → UInt8) → Prop
+PhysProof.gapDetector_pinned : PhysProof.PinnedOn PhysProof.encodeUnary fun spec ↦
+  if PhysProof.hasGap spec = true then 1 else 0
+'PhysProof.Metatheory.self_verification_chain_conclusion_degenerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.no_injective_venv_byte_encoder' depends on axioms: [propext, Quot.sound]
+'PhysProof.gapDetector_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhysProof.Constructive.LatticeLimitStatementAudit.targetConclusion_iff_exists_pos : PhysProof.Constructive.LatticeLimitStatementAudit.TargetConclusion ↔
+  ∃ x, 0 < x
+@PhysProof.Constructive.LatticeLimitStatementAudit.targets_near_continuum_iff : ∀ {G : Type u_1}
+  [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : IsTopologicalGroup G] [inst_3 : CompactSpace G]
+  [inst_4 : MeasurableSpace G] [inst_5 : BorelSpace G] [inst_6 : PhysProof.CompactSimpleLieGroup G]
+  [inst_7 : SecondCountableTopology G] (N : ℕ) (β : ℝ) (trace : G → ℝ) (n : ℕ) (htrace : Continuous trace) (a₀ : ℝ),
+  0 < a₀ →
+    ((∃ c, 0 < c ∧ ∀ (a : ℝ), 0 < a → a ≤ a₀ → c ≤ PhysProof.latticeMassGap β a trace n htrace) ↔
+      0 <
+        -Real.log
+            (PhysProof.transferMatrix_secondEigenvalue β trace n htrace /
+              PhysProof.transferMatrix_largestEigenvalue β trace n htrace))
+PhysProof.LatticeGapRung4Objects.LatticeGapRung4 : ℕ → Prop
+PhysProof.LatticeGapRung4Objects.latticeGapRung4_one : PhysProof.LatticeGapRung4Objects.LatticeGapRung4 1
+PhysProof.LatticeGapRung4Objects.rung4_inequality_on_strong_window : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ {a : ℝ},
+      PhysProof.LatticeGapRung4Objects.strongWindowSpacing N ≤ a →
+        a < 1 →
+          ENNReal.ofReal (Real.log 2 * a) ≤
+            PhysProof.LatticeGapRung4Objects.clusterRateAt N (PhysProof.LatticeGapRung4Objects.wilsonBetaOneLoop N a)
+'PhysProof.Constructive.LatticeLimitStatementAudit.targetConclusion_iff_exists_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Constructive.LatticeLimitStatementAudit.targets_near_continuum_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.LatticeGapRung4Objects.latticeGapRung4_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.LatticeGapRung4Objects.rung4_inequality_on_strong_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+rate_bounded_conclusion_still_gameable : ∀ (N : ℕ),
+  2 ≤ N →
+    ∃ g₀,
+      0 < g₀ ∧
+        ∀ (g : ℝ),
+          0 < g →
+            g < g₀ →
+              ∃ rg_steps,
+                (rg_steps 0).coupling_in = g ∧
+                  (∀ (k : ℕ), (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) ∧
+                    (∀ (k : ℕ), (rg_steps k).coupling_out < (rg_steps k).coupling_in) ∧
+                      (∀ (k : ℕ),
+                          (rg_steps 0).coupling_in⁻¹ ^ 2 + ↑k * (betaCoefficient_SUN N / 2) ≤
+                            (rg_steps k).coupling_in⁻¹ ^ 2) ∧
+                        ∃ M, ∀ (k : ℕ), (rg_steps k).coupling_in⁻¹ ^ 2 ≤ (rg_steps 0).coupling_in⁻¹ ^ 2 + ↑k * M
+@PhysProof.WilsonBlockLink.blockLink : {N d m : ℕ} →
+  PhysProof.WilsonConfiguration.ConfigSpace N (PhysProof.LatticeRectangle.Edge d (2 * m)) →
+    PhysProof.WilsonConfiguration.ConfigSpace N (PhysProof.LatticeRectangle.Edge d m)
+@PhysProof.WilsonDecimationRG.blockEffAction : {N : ℕ} →
+  {E : Type u_1} →
+    [Fintype E] → Finset (Fin 4 → E × Bool) → Finset E → ℝ → PhysProof.WilsonConfiguration.ConfigSpace N E → ℝ
+'PhysProof.Constructive.RenormalizationGroupStatementAudit.uv_stability_conclusion_is_gameable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Constructive.RenormalizationGroupStatementAudit.rate_bounded_conclusion_still_gameable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonBlockLink.blockLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonDecimationRG.blockEffAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0

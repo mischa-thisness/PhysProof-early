@@ -1,0 +1,13 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic2/MutantControl.lean:2:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/skeptic2/MutantControl.lean:14:85: error: unsolved goals
+os : OSTheory
+⊢ (os.schwingerFn 0 fun x ↦ 1) = 0
+'mutant_S0_one_eq_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=1

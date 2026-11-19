@@ -1,0 +1,110 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/skeptic2/SVCSkeptic2.lean:4:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+self_verification_chain : (∀ (env : VEnv) (decl : VConstant) (fuel : ℕ),
+    typeCheck env decl fuel = TypeCheckResult.accepted → ∃ u, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
+  (∀ (env : VEnv) (decl : VConstant) (fuel : ℕ), ∃ prog inp bfFuel output, bfRunOnInput prog inp bfFuel = some output) →
+    (∀ (spec : FiniteSpectrum) (fuel : ℕ),
+        (encodeUnary spec).length * 25 + 1200 ≤ fuel →
+          bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [if hasGap spec = true then 1 else 0]) →
+      ∃ prog,
+        ∀ (env : VEnv) (decl : VConstant) (fuel : ℕ),
+          ∃ inp bfFuel, bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env decl fuel)]
+typeCheck : VEnv → VConstant → ℕ → TypeCheckResult
+def PhysProof.Metatheory.typeCheck : VEnv → VConstant → ℕ → TypeCheckResult :=
+fun _env _decl _fuel ↦ TypeCheckResult.outOfFuel
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/skeptic2/SVCSkeptic2.lean:37:7: warning: Variable name `env` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _env
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/skeptic2/SVCSkeptic2.lean:37:20: warning: Variable name `decl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _decl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/skeptic2/SVCSkeptic2.lean:37:39: warning: Variable name `fuel` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _fuel
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/skeptic2/SVCSkeptic2.lean:86:25: warning: Variable name `env` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _env
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/skeptic2/SVCSkeptic2.lean:86:38: warning: Variable name `decl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _decl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/skeptic2/SVCSkeptic2.lean:86:57: warning: Variable name `fuel` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _fuel
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/skeptic2/SVCSkeptic2.lean:108:14: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/skeptic2/SVCSkeptic2.lean:125:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+UNCACHED PhysProof.Metatheory.self_verification_chain: [Classical.choice,
+ PhysProof.Metatheory.IsDefEq,
+ Quot.sound,
+ propext,
+ sorryAx]
+UNCACHED-TYPE-ONLY PhysProof.Metatheory.self_verification_chain: [Classical.choice,
+ PhysProof.Metatheory.IsDefEq,
+ Quot.sound,
+ propext]
+UNCACHED PhysProof.Metatheory.self_verification_chain_conclusion_degenerate: [Classical.choice, Quot.sound, propext]
+UNCACHED PhysProof.Metatheory.no_injective_venv_byte_encoder: [Quot.sound, propext]
+UNCACHED PhysProof.Metatheory.verified_typeCheck_bf_simulable: [Classical.choice, Quot.sound, propext]
+UNCACHED PhysProof.gapDetectorUnary_correct: [Classical.choice, Quot.sound, propext]
+UNCACHED S920.Skeptic2.svc_type_is_verbatim: [Classical.choice, PhysProof.Metatheory.IsDefEq, Quot.sound, propext]
+UNCACHED S920.Skeptic2.echo2_prefix: [Classical.choice, Quot.sound, propext]
+UNCACHED S920.Skeptic2.skeptic_svc: [Classical.choice, PhysProof.Metatheory.IsDefEq, Quot.sound, propext]
+UNCACHED S920.Skeptic2.one_program_every_function: [Classical.choice, Quot.sound, propext]
+UNCACHED S920.Skeptic2.one_program_every_function_iff_true: [Classical.choice, Quot.sound, propext]
+UNCACHED S920.Skeptic2.link1_holds: [PhysProof.Metatheory.IsDefEq]
+UNCACHED S920.Skeptic2.skeptic_svc_instantiated: [Classical.choice, PhysProof.Metatheory.IsDefEq, Quot.sound, propext]
+UNCACHED S920.Skeptic2.injective_encoder_loophole: [Classical.choice, Quot.sound, propext]
+UNCACHED S920.Skeptic2.loophole_instantiated: [Classical.choice, Quot.sound, propext]
+'S920.Skeptic2.svc_type_is_verbatim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Metatheory.IsDefEq]
+'S920.Skeptic2.echo2_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920.Skeptic2.skeptic_svc' depends on axioms: [propext, Classical.choice, Quot.sound, PhysProof.Metatheory.IsDefEq]
+'S920.Skeptic2.one_program_every_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920.Skeptic2.one_program_every_function_iff_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920.Skeptic2.link1_holds' depends on axioms: [PhysProof.Metatheory.IsDefEq]
+'S920.Skeptic2.link2_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920.Skeptic2.skeptic_svc_instantiated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Metatheory.IsDefEq]
+'S920.Skeptic2.injective_encoder_loophole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920.Skeptic2.gToy_two_verdicts' does not depend on any axioms
+'S920.Skeptic2.loophole_instantiated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Metatheory.self_verification_chain' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Metatheory.IsDefEq]
+
+exit=0

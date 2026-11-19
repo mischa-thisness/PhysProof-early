@@ -1,0 +1,77 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic2/S2Indep.lean:4:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic2/S2Indep.lean:83:8: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic2/S2Indep.lean:90:8: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic2/S2Indep.lean:94:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic2/S2Indep.lean:141:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic2/S2Indep.lean:236:0: warning: Definition `S920HLUSkeptic2.punitActOn` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic2/S2Indep.lean:255:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic2/S2Indep.lean:282:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_unique/skeptic2/S2Indep.lean:284:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+'S920HLUSkeptic2.live_false_of_choice_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLUSkeptic2.zero_is_legit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic2.live_of_choice_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic2.Vsharp_legit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic2.Vsharp_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic2.live_of_choice_eq_Vsharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic2.Vsharp_nonzero_on_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic2.idBundleZ2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic2.live_exists_forces_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLUSkeptic2.live_pair_unsat'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLUSkeptic2.live_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic2.idBundleOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic2.exists_schema_forces_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLUSkeptic2.exists_schema_false_at_Vsharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'S920HLUSkeptic2.exists_schema_true_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HLUSkeptic2.exists_schema_iff_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+
+exit=0

@@ -1,0 +1,21 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/skeptic2/SVCPinned.lean:4:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/skeptic2/SVCPinned.lean:78:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/self_verification_chain/skeptic2/SVCPinned.lean:78:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'S920.SVC2.bfRunOnInput_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920.SVC2.pinned_stub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920.SVC2.pinned_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920.SVC2.pinned_refutable_every_encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0

@@ -1,0 +1,60 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/haagKastler_is_lcqft_on_minkowski_unconditional/skeptic1/S2_collapse.lean:2:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/haagKastler_is_lcqft_on_minkowski_unconditional/skeptic1/S2_collapse.lean:148:0: warning: Definition `S920HK.discreteCausalOrder` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+'S920HK.ptA_precedes_ptB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HK.timelike_pair_is_LCQFT_spacelike' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HK.timelike_pair_not_causally_spacelike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HK.canonical_net_HK_locality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HK.HK_locality_fails_without_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HK.natConstAlg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HK.discreteCausalOrder' does not depend on any axioms
+'S920HK.spacelikeRegions_discrete_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920HK.causalEinstein_implies_rangeDisjoint_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HK.timelike_observables_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HK.sketch_B_is_range_disjointness_in_disguise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+
+exit=0

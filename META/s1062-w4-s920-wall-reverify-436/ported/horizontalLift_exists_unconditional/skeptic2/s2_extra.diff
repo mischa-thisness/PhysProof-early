@@ -1,0 +1,29 @@
+--- META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic2/s2_extra.lean	2026-11-19 00:10:11.543845713 -0700
++++ META/s1062-w4-s920-wall-reverify-436/ported/horizontalLift_exists_unconditional/skeptic2/s2_extra.lean	2026-11-19 00:13:40.053109283 -0700
+@@ -4,6 +4,8 @@
+ import PhysProof.Geometry.FiberBundle.HorizontalLiftPicard
+ import PhysProof.Geometry.FiberBundle.HorizontalVelocity
+ import PhysProof.Geometry.FiberBundle.ParallelTransportAlong
++-- s1062 port (Lean v4.36.0-rc2): `ULift.ext` now takes x y implicitly, so the three
++-- `ULift.ext _ _ (h)` calls below became `ULift.ext (h)`. No other change.
+ 
+ set_option autoImplicit false
+ 
+@@ -427,14 +429,14 @@
+     action_free := fun _ _ _ => Subsingleton.elim _ _
+     action_transitive := fun p q h => ⟨1, by
+       show p = q
+-      exact ULift.ext _ _ (by simpa using congrArg ULift.down h)⟩
++      exact ULift.ext (by simpa using congrArg ULift.down h)⟩
+     division_continuous := ⟨fun _ => 1, continuousOn_const, fun p q h => by
+       show p = q
+-      exact ULift.ext _ _ (by simpa using congrArg ULift.down h)⟩ }
++      exact ULift.ext (by simpa using congrArg ULift.down h)⟩ }
+ 
+ theorem ulBundle_proj_inj (p q : ULift.{v} Bool)
+     (h : (ulBundle.{u, v, w}).proj p = (ulBundle.{u, v, w}).proj q) : p = q :=
+-  ULift.ext _ _ (by simpa [ulBundle] using congrArg ULift.down h)
++  ULift.ext (by simpa [ulBundle] using congrArg ULift.down h)
+ 
+ /-- **Wall at ANY universe triple ⇒ zero reading on `ULift.{v} Bool`.** -/
+ theorem zeroReading_ulift_of_wall (hW : WallExists.{u, v, w}) : ZeroReading (ULift.{v} Bool) := by

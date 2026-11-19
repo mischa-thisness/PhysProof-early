@@ -1,0 +1,75 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/sk_indep.lean:4:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/sk_indep.lean:101:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/sk_indep.lean:113:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/sk_indep.lean:214:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/sk_indep.lean:250:36: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/sk_indep.lean:258:6: warning: `simp [jumpB] at a b` is a flexible tactic modifying `a`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+`subst a`
+uses `a`, which was modified by the flexible tactic `simp` on line 258!
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/sk_indep.lean:258:6: warning: `simp [jumpB] at a b` is a flexible tactic modifying `a`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+`exact Bool.false_ne_true b`
+uses `a`, which was modified by the flexible tactic `simp` on line 258!
+META/s1062-w4-s920-wall-reverify-436/verbatim/horizontalLift_exists_unconditional/skeptic1/sk_indep.lean:258:6: warning: `simp [jumpB] at a b` is a flexible tactic modifying `b`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+`exact Bool.false_ne_true b`
+uses `b`, which was modified by the flexible tactic `simp` on line 258!
+'PhysProof.S920.Skeptic1.fidelity_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.Skeptic1.fidelity_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.Skeptic1.horiz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.Skeptic1.live_forces_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.S920.Skeptic1.myLift_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.Skeptic1.live_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.Skeptic1.live_iff_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.S920.Skeptic1.live_pair_refuted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.S920.Skeptic1.live_forces_zero_toAdd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.S920.Skeptic1.zero_pin_breaks_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.S920.Skeptic1.two_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.Skeptic1.Vind_zero_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit=0

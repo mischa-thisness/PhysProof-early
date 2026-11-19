@@ -1,0 +1,83 @@
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic1/sk_independent.lean:3:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic1/sk_independent.lean:39:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic1/sk_independent.lean:51:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic1/sk_independent.lean:53:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic1/sk_independent.lean:106:8: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic1/sk_independent.lean:107:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic1/sk_independent.lean:108:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic1/sk_independent.lean:110:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s1062-w4-s920-wall-reverify-436/verbatim/uv_stability/skeptic1/sk_independent.lean:112:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+Expr.equal (names+binders) live vs verbatim: true
+Expr.eqv (alpha) live vs verbatim: true
+levelParams live=[] verbatim=[]
+constants in live type: [Nat,
+ LE.le,
+ instLENat,
+ OfNat.ofNat,
+ instOfNatNat,
+ PhysProof.Constructive.BalabanStructuralPackage,
+ Exists,
+ Real,
+ And,
+ LT.lt,
+ Real.instLT,
+ Zero.toOfNat0,
+ Real.instZero,
+ PhysProof.Constructive.RGStep,
+ Eq,
+ PhysProof.Constructive.RGStep.coupling_in,
+ HAdd.hAdd,
+ instHAdd,
+ instAddNat,
+ PhysProof.Constructive.RGStep.coupling_out]
+live type mentions Classical.choose: false
+PhysProof.Constructive.uv_stability : ∀ (N : ℕ),
+  2 ≤ N →
+    PhysProof.Constructive.BalabanStructuralPackage 4 N →
+      ∃ g₀,
+        0 < g₀ ∧
+          ∀ (g : ℝ),
+            0 < g →
+              g < g₀ →
+                ∃ rg_steps,
+                  (rg_steps 0).coupling_in = g ∧
+                    (∀ (k : ℕ), (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) ∧
+                      ∀ (k : ℕ), (rg_steps k).coupling_out < (rg_steps k).coupling_in
+'S920SK.sk_concl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920SK.sk_uv_verbatim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920SK.sk_live_has_verbatim_type' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'S920SK.sk_live_type_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920SK.sk_inner_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Constructive.uv_stability' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+exit=0
