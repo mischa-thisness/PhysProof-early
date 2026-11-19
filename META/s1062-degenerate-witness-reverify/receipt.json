@@ -1,0 +1,1338 @@
+{
+  "task": "claude-s919-degenerate-witness-reverify-v436-2026-11-16",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1062",
+  "branch": "claude/s919-degenerate-witness-reverify-v436-2026-11-16",
+  "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "informs_decision": "s919-degenerate-restatement-queue (open; JOURNAL/continuity/97d8d920-3dd5-4d50-acb9-94a030043a1a.json); RQ-3 control bears on item RQ-3 s919-restate-typecheck-sound",
+  "kind": "META evidence (no in-tree change, no count change)",
+  "root_import": null,
+  "summary": {
+    "targets": 11,
+    "verbatim_compile_rc0": 9,
+    "verbatim_compile_fail_then_ported_rc0": [
+      "targets-meta/CPWEncodingModels",
+      "gauge-positive/GaugeCarrierRepairs"
+    ],
+    "extra_verify_siblings_compiled_verbatim_rc0": 6,
+    "register_entries_covered": [
+      "compact_simple_classification",
+      "Metatheory.typeCheck_sound",
+      "wightman_forward_tube_analyticity_axiom",
+      "ReflPos.OSHamiltonian_axiom",
+      "Constructive.mathlib_debt_limit_cluster_decomposition",
+      "Constructive.mathlib_debt_limit_temperedness"
+    ],
+    "register_entries_excluded": [
+      "Constructive.transferMatrix_spectral_square_root_exists (TransferSqrtProvable, own job)",
+      "borchers_wightman_hk_net, borchers_wightman_hk_gap_transfer (HKTrivialNet, decision s1060-hasmassgap-yes1-yes2)"
+    ],
+    "exact_type_both_ways": [
+      "OK PhysProof.compact_simple_classification [axiom, universes [u_1]] vs PhysProof.S919LieGutCSC.compact_simple_classification_as_stated [theorem, universes [u_1]]: alpha-equivalent; defeq",
+      "OK PhysProof.Metatheory.typeCheck_sound [axiom, universes []] vs S919.TargetsMeta.typeCheck_sound_free [theorem, universes []]: alpha-equivalent; defeq",
+      "OK PhysProof.wightman_forward_tube_analyticity_axiom [axiom, universes [u_1, u_2]] vs S919QFT.wightman_forward_tube_analyticity_provable [theorem, universes [u_1, u_2]]: alpha-equivalent; defeq",
+      "OK PhysProof.ReflPos.OSHamiltonian_axiom [axiom, universes []] vs S919QFT.osHamiltonian_model [def, universes []]: alpha-equivalent; defeq",
+      "OK PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition [axiom, universes []] vs S919QFT.cluster_decomposition_provable [theorem, universes []]: alpha-equivalent; defeq",
+      "OK PhysProof.Constructive.mathlib_debt_limit_temperedness [axiom, universes []] vs S919QFT.temperedness_provable [theorem, universes []]: alpha-equivalent only up to the let/have (nondep) flag; defeq",
+      "OK PhysProof.cubitt_perez_wolf_encoding [axiom, universes []] vs S919.TargetsMeta.cpwEncodingModel [def, universes []]: alpha-equivalent; defeq",
+      "OK PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1 [axiom, universes []] vs S919.TargetsMeta.falsifier1Model [def, universes []]: alpha-equivalent; defeq",
+      "OK PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2 [axiom, universes []] vs S919.TargetsMeta.falsifier2Model [def, universes []]: alpha-equivalent; defeq",
+      "self-test OK: mismatched pair reported different (alpha-equivalent: false, up to let flag: false, defeq: false)",
+      "temperedness let-flag differences (binder, axiom nondep, witness nondep): [(e, (false, true)), (x, (false, true)), (y, (false, true)), (y', (false, true))]",
+      "cluster-decomposition let-flag differences: []"
+    ]
+  },
+  "files": [
+    {
+      "path": "META/s1062-degenerate-witness-reverify/ExactTypeBothWays.lean",
+      "sha256": "3fcab08deb09e98cf5c96a412a1f1673c1b350f3713a2737fa2d6f53bbd54409",
+      "lines": 249
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/README.md",
+      "sha256": "6ab6396902550d6aa0e302f2bd02211ff110f396a46ecceaf3fa73d462d611e6",
+      "lines": 257
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/RQ3ClosedConstControl.lean",
+      "sha256": "7622bd6fd95fe9c8aa45c4e3d0bc1b0f8b2e68da5edc050267413552853256af",
+      "lines": 176
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/controls/M1DropClosedHyp.lean",
+      "sha256": "74a677e0fdeecaa0190dce5017ca1a5b57f840f381a3b4d94fe703f85975c61c",
+      "lines": 14
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/controls/M1DropClosedHypTwin.lean",
+      "sha256": "609d03455de210c86828ed9e840aa93ebec12f0faae707a7a35b588d2680d740",
+      "lines": 12
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/controls/M2EmptyJointModel.lean",
+      "sha256": "f72926536f496fd8e42160ce85ad96458916fb62d563deb4695363e99175a88e",
+      "lines": 14
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/controls/M2EmptyJointModelTwin.lean",
+      "sha256": "f6a97b6f8e225c3cfe3e6ffcf3791c91acb352def201e5f1c8ad58561ccd4aa5",
+      "lines": 11
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/controls/M3WrongWitnessPair.lean",
+      "sha256": "f5f9b9448476c7abf1253a092236aba121d9c6f6de84b1ccc6c94b77953cc5d0",
+      "lines": 12
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/controls/M3WrongWitnessPairTwin.lean",
+      "sha256": "6e48ace53af774af8bfb1f52e3c3c455fa4cfbc5c7b913b7935e7e60cbf6fcf8",
+      "lines": 8
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/ported/gauge-positive/GaugeCarrierRepairs.diff",
+      "sha256": "8a23d35c0ae5aaa95dc13299d9821088d3bd279f3f38a61858f789f64c78680f",
+      "lines": 108
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/ported/gauge-positive/GaugeCarrierRepairs.lean",
+      "sha256": "3e742cc7b49fd1bdd6e9c25e076134fd593132c03f44d248ae684f3729896b12",
+      "lines": 355
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/ported/targets-meta/CPWEncodingModels.diff",
+      "sha256": "ba69d391639346267e22573359a9de97e6c85e8ca616b7d282005ea411689670",
+      "lines": 10
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/ported/targets-meta/CPWEncodingModels.lean",
+      "sha256": "b05598e793f395b821e15eca2a2ba7fc3b754bc4705fca8c9daad414ae025bb4",
+      "lines": 82
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/sigdiff.py",
+      "sha256": "ac81747d862f741c1f57aa3eee3984776da5ea109e2082dbefcde2d619ce749d",
+      "lines": 42
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/gauge-positive/GaugeCarrierRepairs.lean",
+      "sha256": "3d0399ba9727933dd3f7aff9994dee624b9d84736abc635611a0cd394da72159",
+      "lines": 325,
+      "copy_of": "META/s919-scope/axiom-sweep/gauge-positive/GaugeCarrierRepairs.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/gauge-positive/GaugePlaceholders.lean",
+      "sha256": "f61189bd12ce4cdaa94e5385a2d1d9742b704915b511c94fd95176031cba9f48",
+      "lines": 45,
+      "copy_of": "META/s919-scope/axiom-sweep/gauge-positive/GaugePlaceholders.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/lie-gut-verify/ClassificationAdversarial.lean",
+      "sha256": "186753dcf6aa2f32cfa31b12e281126f218c570cf45f73f8982880d9ff5d13a5",
+      "lines": 179,
+      "copy_of": "META/s919-scope/axiom-sweep/lie-gut-verify/ClassificationAdversarial.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/lie-gut/ClassificationRecheck.lean",
+      "sha256": "9256370e737916c78dea81de9c5c84305ca9ca42e4457daa1c5199f26dd150d6",
+      "lines": 124,
+      "copy_of": "META/s919-scope/axiom-sweep/lie-gut/ClassificationRecheck.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/qd-pregeo/OpaquePropAxioms.lean",
+      "sha256": "ae8bea9bdb3a77c0079d9fe7fed3a159d3f857a2d2ae4ab6b529f1ef3077634c",
+      "lines": 79,
+      "copy_of": "META/s919-scope/axiom-sweep/qd-pregeo/OpaquePropAxioms.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/qft-axioms-verify/ForwardTubeVerify.lean",
+      "sha256": "8880c041384ca04a34f75f00421c893236f225045903ac5870737f114bd4dc00",
+      "lines": 138,
+      "copy_of": "META/s919-scope/axiom-sweep/qft-axioms-verify/ForwardTubeVerify.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/qft-axioms-verify/OSHamiltonianDegenerateRecopy.lean",
+      "sha256": "f4517c2eff2f242097e2e1680e19f3479fd7a9012a0cd7ec2664437ff49e698e",
+      "lines": 24,
+      "copy_of": "META/s919-scope/axiom-sweep/qft-axioms-verify/OSHamiltonianDegenerateRecopy.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/qft-axioms-verify/ThermoClusterRecheck.lean",
+      "sha256": "ef8d02eb9c1583ea5ac4c5ae2b47108694d724e93c5a2d0e6c67b1de468c6be0",
+      "lines": 227,
+      "copy_of": "META/s919-scope/axiom-sweep/qft-axioms-verify/ThermoClusterRecheck.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/qft-axioms-verify/ThermoTemperednessVerify.lean",
+      "sha256": "71d9758c47fee30eb207290d9c1e7e5ae5680746a3bbf6881e726d3728987666",
+      "lines": 161,
+      "copy_of": "META/s919-scope/axiom-sweep/qft-axioms-verify/ThermoTemperednessVerify.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/qft-axioms/CPTJostHypothesisFree.lean",
+      "sha256": "8974256539a681ea7abec9b8fbf08e521a5b5398c91a71ef81e895f883ba13a3",
+      "lines": 67,
+      "copy_of": "META/s919-scope/axiom-sweep/qft-axioms/CPTJostHypothesisFree.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/qft-axioms/ForwardTubeDegenerate.lean",
+      "sha256": "d8e456b491e99ac4fda2b085fe815866f7fcc2627ca74f5a7ff6952d8f0b53ec",
+      "lines": 47,
+      "copy_of": "META/s919-scope/axiom-sweep/qft-axioms/ForwardTubeDegenerate.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/qft-axioms/OSHamiltonianDegenerate.lean",
+      "sha256": "806487d22df27bad419bad77279f3161b3aaa6402a95494b805c90768b66f080",
+      "lines": 24,
+      "copy_of": "META/s919-scope/axiom-sweep/qft-axioms/OSHamiltonianDegenerate.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/qft-axioms/ThermoLimitCollapse.lean",
+      "sha256": "631100df0f22c338e18c1d8915db7166d8fcfa90e0bff6335b19516579c48c35",
+      "lines": 129,
+      "copy_of": "META/s919-scope/axiom-sweep/qft-axioms/ThermoLimitCollapse.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/targets-meta-verify/TypeCheckSoundIndependent.lean",
+      "sha256": "a2f4b8d83f073ed6fbb7e1d5142b609069cbb1fc1c48c41a5ff77bbd5e0d1e81",
+      "lines": 78,
+      "copy_of": "META/s919-scope/axiom-sweep/targets-meta-verify/TypeCheckSoundIndependent.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/targets-meta/CPWEncodingModels.lean",
+      "sha256": "20cb62dfcee6ef718f49d3b70b8aeb0b3dd7be1eed0d9143f5266ab8718bfef4",
+      "lines": 79,
+      "copy_of": "META/s919-scope/axiom-sweep/targets-meta/CPWEncodingModels.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/targets-meta/MetatheoryModels.lean",
+      "sha256": "49c0504eba9bc588aadaeda068b1920a82b200f5394144bd495497998e873eec",
+      "lines": 205,
+      "copy_of": "META/s919-scope/axiom-sweep/targets-meta/MetatheoryModels.lean",
+      "byte_identical_to_original": true
+    },
+    {
+      "path": "META/s1062-degenerate-witness-reverify/verbatim/targets-meta/SheafFalsifiers.lean",
+      "sha256": "2293d0c9b364effe3e13639bbe16cef4bb32a9a1d5029bcf32ee8c20812683ec",
+      "lines": 38,
+      "copy_of": "META/s919-scope/axiom-sweep/targets-meta/SheafFalsifiers.lean",
+      "byte_identical_to_original": true
+    }
+  ],
+  "checks": [
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/lie-gut/ClassificationRecheck.lean --olean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 4.1,
+      "note": "must pass",
+      "output_tail": "META/s1062-degenerate-witness-reverify/verbatim/lie-gut/ClassificationRecheck.lean:70:10: warning: Unused tactic linter: `module` does not change the goal.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'PhysProof.S919LieGutCSC.compact_simple_classification_as_stated' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/targets-meta/MetatheoryModels.lean --olean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 1.1,
+      "note": "must pass",
+      "output_tail": "'S919.TargetsMeta.typeCheck_sound_free' depends on axioms: [propext, PhysProof.Metatheory.IsDefEq]\n'S919.TargetsMeta.isDefEqTheory_empty' depends on axioms: [propext]\n'S919.TargetsMeta.isDefEqTheory_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919.TargetsMeta.closedN'_fails_total' depends on axioms: [propext]\n'S919.TargetsMeta.closedN'_schema_refutes_TConst' depends on axioms: [propext]\n'S919.TargetsMeta.isDefEq_TConst_yields_false' depends on axioms: [propext,\n PhysProof.Metatheory.IsDefEq,\n PhysProof.Metatheory.IsDefEq.closedN']\n'S919.TargetsMeta.adapterTheory_empty' does not depend on any axioms\n'S919.TargetsMeta.adapterTheory_closed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919.TargetsMeta.joint_model' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/targets-meta/SheafFalsifiers.lean --olean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 1.0,
+      "note": "must pass",
+      "output_tail": "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1 : PhysProof.Metatheory.SheafOfSorries.ModuleDAG →\n  (classify : PhysProof.Metatheory.SheafOfSorries.ClassifierRestriction) →\n    (∃ m, ∃ thm ∈ classify m, thm.2 = PhysProof.Awareness.ProofKind.specified) → Prop\nPhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2 : PhysProof.Metatheory.SheafOfSorries.ModuleDAG →\n  (classify : PhysProof.Metatheory.SheafOfSorries.ClassifierRestriction) →\n    (∃ m, ∃ thm ∈ classify m, thm.2 = PhysProof.Awareness.ProofKind.axiomDischarged) → Prop\n'S919.TargetsMeta.falsifier1Model' does not depend on any axioms\n'S919.TargetsMeta.falsifier2Model' does not depend on any axioms\n'S919.TargetsMeta.falsifier1_companion_in_true_model' does not depend on any axioms"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/ported/targets-meta/CPWEncodingModels.lean --olean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 2.4,
+      "note": "must pass",
+      "output_tail": "finite_lattice_gap_decidable_axiom : ∀ (L : ℕ), 0 < L → ComputablePred fun desc ↦ desc.finiteVolumeHasGap L\n'PhysProof.finite_lattice_gap_decidable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919.TargetsMeta.cpwEncodingModel' depends on axioms: [propext, Quot.sound]\n'S919.TargetsMeta.cpw_pair_model' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919.TargetsMeta.cpw_axiom_is_coHalting_reduction' depends on axioms: [propext,\n Classical.choice,\n PhysProof.cubitt_perez_wolf_encoding,\n PhysProof.cubitt_perez_wolf_encoding_computable,\n PhysProof.cubitt_perez_wolf_encoding_halting,\n Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/qft-axioms/ForwardTubeDegenerate.lean --olean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 3.2,
+      "note": "must pass",
+      "output_tail": "'S919QFT.wightman_forward_tube_analyticity_provable' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/qft-axioms/OSHamiltonianDegenerate.lean --olean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 1.7,
+      "note": "must pass",
+      "output_tail": "'S919QFT.osHamiltonian_model' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/qft-axioms/ThermoLimitCollapse.lean --olean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 4.2,
+      "note": "must pass",
+      "output_tail": "'S919QFT.cluster_decomposition_provable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFT.temperedness_provable' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/RQ3ClosedConstControl.lean --olean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 1.0,
+      "note": "must pass",
+      "output_tail": "PhysProof.S1062Reverify.RQ3.closedRel_TConstClosedTypes : PhysProof.S1062Reverify.RQ3.TConstClosedTypes\n  S919.TargetsMeta.closedRel\nPhysProof.S1062Reverify.RQ3.wf_TConst_joint_model : S919.TargetsMeta.IsDefEqTheory S919.TargetsMeta.closedRel ∧\n  PhysProof.S1062Reverify.RQ3.TConstClosedTypes S919.TargetsMeta.closedRel\nPhysProof.S1062Reverify.RQ3.closedRel_not_TConstUnrestricted : ¬PhysProof.S1062Reverify.RQ3.TConstUnrestricted\n    S919.TargetsMeta.closedRel\n'PhysProof.S1062Reverify.RQ3.TConstUnrestricted' does not depend on any axioms\n'PhysProof.S1062Reverify.RQ3.TConstClosedTypes' does not depend on any axioms\n'PhysProof.S1062Reverify.RQ3.ConstTypesClosed' does not depend on any axioms\n'PhysProof.S1062Reverify.RQ3.closedConstEnv' does not depend on any axioms\n'PhysProof.S1062Reverify.RQ3.closedRel_TConstClosedTypes' does not depend on any axioms\n'PhysProof.S1062Reverify.RQ3.closedRel_TConst_of_constTypesClosed' does not depend on any axioms\n'PhysProof.S1062Reverify.RQ3.wf_TConst_joint_model' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062Reverify.RQ3.openConstEnv_not_constTypesClosed' depends on axioms: [propext]\n'PhysProof.S1062Reverify.RQ3.closedRel_not_TConstUnrestricted' depends on axioms: [propext]\n'PhysProof.S1062Reverify.RQ3.TConstUnrestricted_incompatible' depends on axioms: [propext]\n'PhysProof.S1062Reverify.RQ3.closedConstEnv_constTypesClosed' depends on axioms: [propext]\n'PhysProof.S1062Reverify.RQ3.empty_not_TConstClosedTypes' does not depend on any axioms"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/targets-meta/CPWEncodingModels.lean",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "as_expected": true,
+      "seconds": 1.9,
+      "note": "expected failure on v4.36: `open private` unparsed (Batteries import not reached); ported copy compiles",
+      "output_tail": "META/s1062-degenerate-witness-reverify/verbatim/targets-meta/CPWEncodingModels.lean:60:4: error: unexpected token 'private'; expected 'scoped' or identifier\nMETA/s1062-degenerate-witness-reverify/verbatim/targets-meta/CPWEncodingModels.lean:60:12: error: unexpected identifier; expected 'lemma'\nMETA/s1062-degenerate-witness-reverify/verbatim/targets-meta/CPWEncodingModels.lean:65:2: error(lean.unknownIdentifier): Unknown identifier `finite_lattice_gap_decidable_axiom`\nMETA/s1062-degenerate-witness-reverify/verbatim/targets-meta/CPWEncodingModels.lean:67:8: error(lean.unknownIdentifier): Unknown identifier `finite_lattice_gap_decidable_axiom`\n'PhysProof.finite_lattice_gap_decidable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919.TargetsMeta.cpwEncodingModel' depends on axioms: [propext, Quot.sound]\n'S919.TargetsMeta.cpw_pair_model' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919.TargetsMeta.cpw_axiom_is_coHalting_reduction' depends on axioms: [propext,\n Classical.choice,\n PhysProof.cubitt_perez_wolf_encoding,\n PhysProof.cubitt_perez_wolf_encoding_computable,\n PhysProof.cubitt_perez_wolf_encoding_halting,\n Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/gauge-positive/GaugeCarrierRepairs.lean",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "as_expected": true,
+      "seconds": 2.1,
+      "note": "expected failure on v4.36: `open private` unparsed, PrincipalBundle.division_continuous missing in the counter-model, `group` defeated by `show … from`; ported copy compiles",
+      "output_tail": "gValued1FormIsSmooth.placeholder]\n'GaugeCarrierRepairs.not_admissible_of_nonabelian' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'GaugeCarrierRepairs.gribov_shape_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LieAlgValued1FormIsSmooth.placeholder]\n'GaugeCarrierRepairs.theConnection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LieAlgValued1FormIsSmooth.placeholder]\n'GaugeCarrierRepairs.gaugeEquivalent_equiv_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LieAlgValued1FormIsSmooth.placeholder]\n'GaugeCarrierRepairs.gaugeOrbit_eq_of_gaugeEquivalent_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LieAlgValued1FormIsSmooth.placeholder]\n'GaugeCarrierRepairs.gribov_hypothesis_is_necessary_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LieAlgValued1FormIsSmooth.placeholder]\n@GaugeCarrierRepairs.gaugeEquivalent_equiv_exact : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G]\n  [inst_2 : IsTopologicalGroup G] {P : Type u_2} {M : Type u_3} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P]\n  [inst_5 : TopologicalSpace M] {PB : PrincipalBundle G P M}, Equivalence GaugeEquivalent\n@GaugeCarrierRepairs.gribov_hypothesis_is_necessary_exact : ∀ {G : Type u_1} [inst : Group G]\n  [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2} {M : Type u_3}\n  [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M] {PB : PrincipalBundle G P M},\n  (¬∀ (g h : G), g * h = h * g) → ∃ τ S, IsContinuousGaugeSlice τ S\n'GaugeNoGroup.no_left_inverse' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'GaugeNoGroup.no_group_with_comp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/gauge-positive/GaugePlaceholders.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 2.1,
+      "note": "must pass",
+      "output_tail": "'placeholder1_model' depends on axioms: [propext, Classical.choice, Quot.sound]\n'placeholder2_model' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.LieAlgValued1FormIsSmooth.placeholder' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LieAlgValued1FormIsSmooth.placeholder]\n'PhysProof.LieAlgValued2FormIsSmooth.placeholder' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LieAlgValued2FormIsSmooth.placeholder]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/qd-pregeo/OpaquePropAxioms.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 2.9,
+      "note": "must pass",
+      "output_tail": "PhysProof.QuantumDarwinism.StrongQDImpliesApproxSBS: opaqueInfo, type = Prop, value = default, levelParams = [], isUnsafe = false\nPhysProof.Pregeometry.CausalSetDeterminesGeometry: opaqueInfo, type = Prop, value = default, levelParams = [], isUnsafe = false\nPhysProof.Pregeometry.BekensteinConstrainsCausetSize: opaqueInfo, type = Prop, value = default, levelParams = [], isUnsafe = false\nPhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs: axiomInfo, type = PhysProof.QuantumDarwinism.StrongQDImpliesApproxSBS, levelParams = []\nPhysProof.Pregeometry.order_plus_number_eq_geometry: axiomInfo, type = PhysProof.Pregeometry.CausalSetDeterminesGeometry, levelParams = []\nPhysProof.Pregeometry.bekenstein_constrains_causet_size: axiomInfo, type = PhysProof.Pregeometry.BekensteinConstrainsCausetSize, levelParams = []\n'PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs' depends on axioms: [PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs]\n'PhysProof.Pregeometry.order_plus_number_eq_geometry' depends on axioms: [PhysProof.Pregeometry.order_plus_number_eq_geometry]\n'PhysProof.Pregeometry.bekenstein_constrains_causet_size' depends on axioms: [PhysProof.Pregeometry.bekenstein_constrains_causet_size]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/qft-axioms/CPTJostHypothesisFree.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 3.3,
+      "note": "must pass",
+      "output_tail": "'S919QFT.jost_holds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFT.antiunitary_axiom_iff_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/ported/gauge-positive/GaugeCarrierRepairs.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 2.8,
+      "note": "must pass",
+      "output_tail": "rRepairs.not_admissible_of_nonabelian' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n gribov_no_global_gauge_axiom,\n LieAlgValued1FormIsSmooth.placeholder]\n'GaugeCarrierRepairs.gribov_shape_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LieAlgValued1FormIsSmooth.placeholder]\n'GaugeCarrierRepairs.theConnection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LieAlgValued1FormIsSmooth.placeholder]\n'GaugeCarrierRepairs.gaugeEquivalent_equiv_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LieAlgValued1FormIsSmooth.placeholder]\n'GaugeCarrierRepairs.gaugeOrbit_eq_of_gaugeEquivalent_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LieAlgValued1FormIsSmooth.placeholder]\n'GaugeCarrierRepairs.gribov_hypothesis_is_necessary_exact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LieAlgValued1FormIsSmooth.placeholder]\n@GaugeCarrierRepairs.gaugeEquivalent_equiv_exact : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G]\n  [inst_2 : IsTopologicalGroup G] {P : Type u_2} {M : Type u_3} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P]\n  [inst_5 : TopologicalSpace M] {PB : PrincipalBundle G P M}, Equivalence GaugeEquivalent\n@GaugeCarrierRepairs.gribov_hypothesis_is_necessary_exact : ∀ {G : Type u_1} [inst : Group G]\n  [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2} {M : Type u_3}\n  [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M] {PB : PrincipalBundle G P M},\n  (¬∀ (g h : G), g * h = h * g) → ∃ τ S, IsContinuousGaugeSlice τ S\n'GaugeNoGroup.no_left_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'GaugeNoGroup.no_group_with_comp' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/lie-gut-verify/ClassificationAdversarial.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 3.8,
+      "note": "must pass",
+      "output_tail": "META/s1062-degenerate-witness-reverify/verbatim/lie-gut-verify/ClassificationAdversarial.lean:70:10: warning: Unused tactic linter: `module` does not change the goal.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'PhysProof.S919LieGutVerifyCSC.compact_simple_classification_as_stated' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nPhysProof.compact_simple_classification : ∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G]\n  [inst_2 : PhysProof.CompactSimpleLieGroup G], ∃ τ, PhysProof.HasDynkinType G τ\naxiom PhysProof.compact_simple_classification.{u_1} : ∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G]\n  [inst_2 : PhysProof.CompactSimpleLieGroup G], ∃ τ, PhysProof.HasDynkinType G τ\ndef PhysProof.HasDynkinType.{u_1} : (G : Type u_1) →\n  [inst : TopologicalSpace G] →\n    [inst_1 : Group G] → [PhysProof.CompactSimpleLieGroup G] → PhysProof.DynkinType → Prop :=\nfun G [TopologicalSpace G] [Group G] [PhysProof.CompactSimpleLieGroup G] τ ↦\n  ∃ Φ, Φ.IsIrreducible ∧ Φ.roots.card = τ.dim - τ.rank\n'PhysProof.S919LieGutVerifyCSC.csc_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S919LieGutVerifyCSC.csc_core' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S919LieGutVerifyCSC.csc_from_core' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S919LieGutVerifyCSC.hasDynkinType_G_independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S919LieGutVerifyCSC.lieDim_G_independent' depends on axioms: [propext,\n Classical.choice,\n PhysProof.compact_simple_classification,\n Quot.sound]\n'PhysProof.S919LieGutVerifyCSC.hasDynkinType_ignores_instance' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/targets-meta-verify/TypeCheckSoundIndependent.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 0.9,
+      "note": "must pass",
+      "output_tail": "PhysProof.Metatheory.typeCheck_sound : ∀ (env : PhysProof.Metatheory.VEnv) (decl : PhysProof.Metatheory.VConstant)\n  (fuel : ℕ),\n  Eq.{1} (PhysProof.Metatheory.typeCheck env decl fuel) PhysProof.Metatheory.TypeCheckResult.accepted →\n    ∃ u, PhysProof.Metatheory.HasType env decl.uvars List.nil.{0} decl.type (PhysProof.Metatheory.VExpr.sort u)\naxiom PhysProof.Metatheory.typeCheck_sound : ∀ (env : PhysProof.Metatheory.VEnv) (decl : PhysProof.Metatheory.VConstant)\n  (fuel : ℕ),\n  PhysProof.Metatheory.typeCheck env decl fuel = PhysProof.Metatheory.TypeCheckResult.accepted →\n    ∃ u, PhysProof.Metatheory.HasType env decl.uvars [] decl.type (PhysProof.Metatheory.VExpr.sort u)\ndef PhysProof.Metatheory.typeCheck : PhysProof.Metatheory.VEnv →\n  PhysProof.Metatheory.VConstant → ℕ → PhysProof.Metatheory.TypeCheckResult :=\nfun _env _decl _fuel ↦ PhysProof.Metatheory.TypeCheckResult.outOfFuel\n'S919.TargetsMetaVerify.typeCheck_is_stub' does not depend on any axioms\n'S919.TargetsMetaVerify.typeCheck_never_accepts' does not depend on any axioms\n'S919.TargetsMetaVerify.typeCheck_sound_verbatim' depends on axioms: [PhysProof.Metatheory.IsDefEq]\n'S919.TargetsMetaVerify.conclusion_fails_in_empty_model' does not depend on any axioms"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/qft-axioms-verify/ForwardTubeVerify.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 3.6,
+      "note": "must pass",
+      "output_tail": "META/s1062-degenerate-witness-reverify/verbatim/qft-axioms-verify/ForwardTubeVerify.lean:109:19: warning: `if_false` has been deprecated: Use `ite_false` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲\naxiom levelParams = [u_1, u_2], proof levelParams = [u, v]\nsyntactically equal (==): true\ndefeq: true\nisAxiom: true\n'S919QFTVerify.fwd_tube_provable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFTVerify.fwd_tube_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFTVerify.fwd_tube_with_zero_on_tube' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFTVerify.origin_not_in_tube' depends on axioms: [propext, Classical.choice, Quot.sound]\n@wightman_forward_tube_analyticity_axiom.{u_1,\n    u_2} : ∀ {FieldIndex : Type u_1} [inst : Fintype.{u_1} FieldIndex] [inst_1 : DecidableEq.{u_1 + 1} FieldIndex]\n  {H : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} H] [inst_3 : InnerProductSpace.{0, u_2} ℂ H]\n  [inst_4 : CompleteSpace.{u_2} H] (qft : WightmanTheory.{u_1, u_2} FieldIndex H),\n  WightmanForwardTubeProperty.{u_1, u_2} qft"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/qft-axioms-verify/OSHamiltonianDegenerateRecopy.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 1.6,
+      "note": "must pass",
+      "output_tail": "'S919QFTVerify.osHamiltonian_model' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/qft-axioms-verify/ThermoClusterRecheck.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 3.4,
+      "note": "must pass",
+      "output_tail": "'S919QFTV.cluster_decomposition_provable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFTV.temperedness_provable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFTV.cluster_verbatim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFTV.hyps_force_constant_family' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/verbatim/qft-axioms-verify/ThermoTemperednessVerify.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 3.1,
+      "note": "must pass",
+      "output_tail": "axiom PhysProof.Constructive.mathlib_debt_limit_temperedness : ∀ (d : ℕ) (family : FiniteVolumeSchwingerFamily d)\n  (m C : ℝ) (hm : 0 < m) (hC : 0 < C)\n  (hdec :\n    ∀ (L n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),\n      0 < L → |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤ C * Real.exp (-m * ↑L)),\n  familyReproducedByOSTheory d family →\n    ∀ (g f : EuclideanSpace ℝ (Fin 4) → ℝ),\n      (∀ (x : EuclideanSpace ℝ (Fin 4)), f x ≠ 0 → x ∈ positiveHalfSpace) →\n        ∃ M,\n          ∀ (s : ℝ),\n            0 ≤ s →\n              |schwinger_limit d family m C hm hC hdec 2 fun p ↦\n                    let e := (WithLp.equiv 2 (Fin (4 * 2) → ℝ)) p;\n                    let x := (WithLp.equiv 2 (Fin 4 → ℝ)).symm fun k ↦ e ⟨↑k, ⋯⟩;\n                    let y := (WithLp.equiv 2 (Fin 4 → ℝ)).symm fun k ↦ e ⟨4 + ↑k, ⋯⟩;\n                    let y' :=\n                      (WithLp.equiv 2 (Fin 4 → ℝ)).symm fun k ↦\n                        if k = 0 then (WithLp.equiv 2 (Fin 4 → ℝ)) y k - s else (WithLp.equiv 2 (Fin 4 → ℝ)) y k;\n                    g x * f y'| ≤\n                M\n'S919QFTVerify.limit_close_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFTVerify.temperedness_route2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFTVerify.temperedness_verbatim' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/ExactTypeBothWays.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 2.9,
+      "note": "must pass",
+      "output_tail": "tated : ∀ (G : Type u_1) [inst : TopologicalSpace G]\n  [inst_1 : Group G] [inst_2 : PhysProof.CompactSimpleLieGroup G], ∃ τ, PhysProof.HasDynkinType G τ\nS919.TargetsMeta.typeCheck_sound_free : ∀ (env : PhysProof.Metatheory.VEnv) (decl : PhysProof.Metatheory.VConstant)\n  (fuel : ℕ),\n  PhysProof.Metatheory.typeCheck env decl fuel = PhysProof.Metatheory.TypeCheckResult.accepted →\n    ∃ u, PhysProof.Metatheory.HasType env decl.uvars [] decl.type (PhysProof.Metatheory.VExpr.sort u)\n@S919QFT.wightman_forward_tube_analyticity_provable : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]\n  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]\n  [inst_4 : CompleteSpace H] (qft : PhysProof.WightmanTheory FieldIndex H), PhysProof.WightmanForwardTubeProperty qft\nS919QFT.osHamiltonian_model : (rp : PhysProof.ReflPos.ReflectionPositive) →\n  PhysProof.ReflPos.OSHilbertSpace rp → PhysProof.ReflPos.OSHilbertSpace rp\n'PhysProof.S919LieGutCSC.compact_simple_classification_as_stated' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'S919.TargetsMeta.typeCheck_sound_free' depends on axioms: [propext, PhysProof.Metatheory.IsDefEq]\n'S919QFT.wightman_forward_tube_analyticity_provable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFT.osHamiltonian_model' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFT.cluster_decomposition_provable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFT.temperedness_provable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919.TargetsMeta.cpwEncodingModel' depends on axioms: [propext, Quot.sound]\n'S919.TargetsMeta.falsifier1Model' does not depend on any axioms\n'S919.TargetsMeta.falsifier2Model' does not depend on any axioms"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/controls/M1DropClosedHyp.lean",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "as_expected": true,
+      "seconds": 0.9,
+      "note": "mutant, must fail",
+      "output_tail": "META/s1062-degenerate-witness-reverify/controls/M1DropClosedHyp.lean:12:59: error: unsolved goals\nenv : PhysProof.Metatheory.VEnv\nn : ℕ\nctx : PhysProof.Metatheory.VCtx\nc : Lean.Name\nci : PhysProof.Metatheory.VConstant\na✝¹ : env.constants c = some (some ci)\na✝ : ci.uvars = 0\n⊢ ci.type.Closed (List.length ctx)"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/controls/M1DropClosedHypTwin.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 0.9,
+      "note": "must pass",
+      "output_tail": "(no output)"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/controls/M2EmptyJointModel.lean",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "as_expected": true,
+      "seconds": 0.8,
+      "note": "mutant, must fail",
+      "output_tail": "META/s1062-degenerate-witness-reverify/controls/M2EmptyJointModel.lean:12:52: error: unsolved goals\nenv : PhysProof.Metatheory.VEnv\nn : ℕ\nctx : PhysProof.Metatheory.VCtx\nc : Lean.Name\nci : PhysProof.Metatheory.VConstant\na✝² : env.constants c = some (some ci)\na✝¹ : ci.uvars = 0\na✝ : ci.type.Closed 0\n⊢ False"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/controls/M2EmptyJointModelTwin.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 0.9,
+      "note": "must pass",
+      "output_tail": "(no output)"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/controls/M3WrongWitnessPair.lean",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "as_expected": true,
+      "seconds": 3.1,
+      "note": "mutant, must fail",
+      "output_tail": "ave y := (WithLp.equiv 2 (Fin 4 → ℝ)).symm fun k ↦ e ⟨4 + ↑k, ⋯⟩;\n                      have y' :=\n                        (WithLp.equiv 2 (Fin 4 → ℝ)).symm fun k ↦\n                          if k = 0 then (WithLp.equiv 2 (Fin 4 → ℝ)) y k - s else (WithLp.equiv 2 (Fin 4 → ℝ)) y k;\n                      g x * f y'| ≤\n                  M\nbut is expected to have type\n  ∀ (d : ℕ) (family : PhysProof.Constructive.FiniteVolumeSchwingerFamily d) (m C : ℝ) (hm : 0 < m) (hC : 0 < C)\n    (hdec :\n      ∀ (L n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),\n        0 < L → |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤ C * Real.exp (-m * ↑L)),\n    PhysProof.Constructive.familyReproducedByOSTheory d family →\n      ∀ (n k : ℕ) (hk : k < n) (f : EuclideanSpace ℝ (Fin (4 * k)) → ℝ) (g : EuclideanSpace ℝ (Fin (4 * (n - k))) → ℝ)\n        (h : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),\n        (∀ (x : EuclideanSpace ℝ (Fin (4 * n))),\n            h x =\n              f ((WithLp.equiv 2 (Fin (4 * k) → ℝ)).symm fun i ↦ (WithLp.equiv 2 (Fin (4 * n) → ℝ)) x ⟨↑i, ⋯⟩) *\n                g\n                  ((WithLp.equiv 2 (Fin (4 * (n - k)) → ℝ)).symm fun i ↦\n                    (WithLp.equiv 2 (Fin (4 * n) → ℝ)) x ⟨4 * k + ↑i, ⋯⟩)) →\n          ∀ (ε : ℝ),\n            0 < ε →\n              ∃ R,\n                0 < R ∧\n                  ∀ (a : Fin 3 → ℝ),\n                    ∑ i, a i ^ 2 > R ^ 2 →\n                      |PhysProof.Constructive.schwinger_limit d family m C hm hC hdec n\n                              (PhysProof.translateLastBlock n k ⋯ a h) -\n                            PhysProof.Constructive.schwinger_limit d family m C hm hC hdec k f *\n                              PhysProof.Constructive.schwinger_limit d family m C hm hC hdec (n - k) g| <\n                        ε"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 META/s1062-degenerate-witness-reverify/controls/M3WrongWitnessPairTwin.lean",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "seconds": 3.4,
+      "note": "must pass",
+      "output_tail": "(no output)"
+    },
+    {
+      "command": "(cd /home/mischa/projects/PhysProof-worktrees/claude-s919-degenerate-witness-reverify-v436-2026-11-16 && python3 META/s1062-degenerate-witness-reverify/sigdiff.py e844da3bc)",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "as_expected": true,
+      "note": "read-only source-text comparison of signature blocks at the s919 relabel commit e844da3bc vs this worktree's PhysProof/ tree, which is identical to base d1e7780fc (git diff --quiet d1e7780fc -- PhysProof)",
+      "output_tail": "SAME    axiom compact_simple_classification | PhysProof/Algebra/LieGroup/CompactSimple.lean\nSAME    axiom typeCheck_sound | PhysProof/Foundations/Metatheory/Soundness.lean\nSAME    axiom IsDefEq  | PhysProof/Foundations/Metatheory/Soundness.lean\nSAME    axiom IsDefEq.closedN' | PhysProof/Foundations/Metatheory/Soundness.lean\nSAME    axiom IsDefEq.weakN | PhysProof/Foundations/Metatheory/Soundness.lean\nSAME    axiom IsDefEq.isType | PhysProof/Foundations/Metatheory/Soundness.lean\nSAME    axiom IsDefEq.uniq | PhysProof/Foundations/Metatheory/Soundness.lean\nSAME    axiom wightman_forward_tube_analyticity_axiom | PhysProof/Physics/QFT/Axioms/CPTTheorem.lean\nSAME    def WightmanForwardTubeProperty | PhysProof/Physics/QFT/Axioms/CPTTheorem.lean\nSAME    axiom OSHamiltonian_axiom | PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean\nSAME    axiom mathlib_debt_limit_cluster_decomposition | PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean\nSAME    axiom mathlib_debt_limit_temperedness | PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean\nSAME    axiom cubitt_perez_wolf_encoding : | PhysProof/Targets/SpectralGapUndecidability.lean\nSAME    axiom correspondence_falsifier_specified_to_H1 | PhysProof/Foundations/Metatheory/SheafOfSorries.lean\nSAME    axiom correspondence_falsifier_axiom_discharged_to_H2 | PhysProof/Foundations/Metatheory/SheafOfSorries.lean\nSAME    private axiom gribov_no_global_gauge_axiom | PhysProof/Geometry/FiberBundle/GaugeTransformation.lean\nSAME    structure ConnectionForm | PhysProof/Geometry/FiberBundle/Connection.lean\nSAME    def HasDynkinType | PhysProof/Algebra/LieGroup/CompactSimple.lean"
+    }
+  ],
+  "axioms": {
+    "PhysProof.S919LieGutCSC.compact_simple_classification_as_stated": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/lie-gut/ClassificationRecheck.lean"
+      ]
+    },
+    "S919.TargetsMeta.typeCheck_sound_free": {
+      "axioms": [
+        "propext",
+        "PhysProof.Metatheory.IsDefEq"
+      ],
+      "printed_in": [
+        "verbatim/targets-meta/MetatheoryModels.lean",
+        "ExactTypeBothWays.lean"
+      ]
+    },
+    "S919.TargetsMeta.isDefEqTheory_empty": {
+      "axioms": [
+        "propext"
+      ],
+      "printed_in": [
+        "verbatim/targets-meta/MetatheoryModels.lean"
+      ]
+    },
+    "S919.TargetsMeta.isDefEqTheory_closed": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/targets-meta/MetatheoryModels.lean"
+      ]
+    },
+    "S919.TargetsMeta.closedN'_fails_total": {
+      "axioms": [
+        "propext"
+      ],
+      "printed_in": [
+        "verbatim/targets-meta/MetatheoryModels.lean"
+      ]
+    },
+    "S919.TargetsMeta.closedN'_schema_refutes_TConst": {
+      "axioms": [
+        "propext"
+      ],
+      "printed_in": [
+        "verbatim/targets-meta/MetatheoryModels.lean"
+      ]
+    },
+    "S919.TargetsMeta.isDefEq_TConst_yields_false": {
+      "axioms": [
+        "propext",
+        "PhysProof.Metatheory.IsDefEq",
+        "PhysProof.Metatheory.IsDefEq.closedN'"
+      ],
+      "printed_in": [
+        "verbatim/targets-meta/MetatheoryModels.lean"
+      ]
+    },
+    "S919.TargetsMeta.adapterTheory_empty": {
+      "axioms": [],
+      "printed_in": [
+        "verbatim/targets-meta/MetatheoryModels.lean"
+      ]
+    },
+    "S919.TargetsMeta.adapterTheory_closed": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/targets-meta/MetatheoryModels.lean"
+      ]
+    },
+    "S919.TargetsMeta.joint_model": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/targets-meta/MetatheoryModels.lean"
+      ]
+    },
+    "S919.TargetsMeta.falsifier1Model": {
+      "axioms": [],
+      "printed_in": [
+        "verbatim/targets-meta/SheafFalsifiers.lean",
+        "ExactTypeBothWays.lean"
+      ]
+    },
+    "S919.TargetsMeta.falsifier2Model": {
+      "axioms": [],
+      "printed_in": [
+        "verbatim/targets-meta/SheafFalsifiers.lean",
+        "ExactTypeBothWays.lean"
+      ]
+    },
+    "S919.TargetsMeta.falsifier1_companion_in_true_model": {
+      "axioms": [],
+      "printed_in": [
+        "verbatim/targets-meta/SheafFalsifiers.lean"
+      ]
+    },
+    "PhysProof.finite_lattice_gap_decidable": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "ported/targets-meta/CPWEncodingModels.lean"
+      ]
+    },
+    "S919.TargetsMeta.cpwEncodingModel": {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "ported/targets-meta/CPWEncodingModels.lean",
+        "ExactTypeBothWays.lean"
+      ]
+    },
+    "S919.TargetsMeta.cpw_pair_model": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "ported/targets-meta/CPWEncodingModels.lean"
+      ]
+    },
+    "S919.TargetsMeta.cpw_axiom_is_coHalting_reduction": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "PhysProof.cubitt_perez_wolf_encoding",
+        "PhysProof.cubitt_perez_wolf_encoding_computable",
+        "PhysProof.cubitt_perez_wolf_encoding_halting",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "ported/targets-meta/CPWEncodingModels.lean"
+      ]
+    },
+    "S919QFT.wightman_forward_tube_analyticity_provable": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms/ForwardTubeDegenerate.lean",
+        "ExactTypeBothWays.lean"
+      ]
+    },
+    "S919QFT.osHamiltonian_model": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms/OSHamiltonianDegenerate.lean",
+        "ExactTypeBothWays.lean"
+      ]
+    },
+    "S919QFT.cluster_decomposition_provable": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms/ThermoLimitCollapse.lean",
+        "ExactTypeBothWays.lean"
+      ]
+    },
+    "S919QFT.temperedness_provable": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms/ThermoLimitCollapse.lean",
+        "ExactTypeBothWays.lean"
+      ]
+    },
+    "PhysProof.S1062Reverify.RQ3.TConstUnrestricted": {
+      "axioms": [],
+      "printed_in": [
+        "RQ3ClosedConstControl.lean"
+      ]
+    },
+    "PhysProof.S1062Reverify.RQ3.TConstClosedTypes": {
+      "axioms": [],
+      "printed_in": [
+        "RQ3ClosedConstControl.lean"
+      ]
+    },
+    "PhysProof.S1062Reverify.RQ3.ConstTypesClosed": {
+      "axioms": [],
+      "printed_in": [
+        "RQ3ClosedConstControl.lean"
+      ]
+    },
+    "PhysProof.S1062Reverify.RQ3.closedConstEnv": {
+      "axioms": [],
+      "printed_in": [
+        "RQ3ClosedConstControl.lean"
+      ]
+    },
+    "PhysProof.S1062Reverify.RQ3.closedRel_TConstClosedTypes": {
+      "axioms": [],
+      "printed_in": [
+        "RQ3ClosedConstControl.lean"
+      ]
+    },
+    "PhysProof.S1062Reverify.RQ3.closedRel_TConst_of_constTypesClosed": {
+      "axioms": [],
+      "printed_in": [
+        "RQ3ClosedConstControl.lean"
+      ]
+    },
+    "PhysProof.S1062Reverify.RQ3.wf_TConst_joint_model": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "RQ3ClosedConstControl.lean"
+      ]
+    },
+    "PhysProof.S1062Reverify.RQ3.openConstEnv_not_constTypesClosed": {
+      "axioms": [
+        "propext"
+      ],
+      "printed_in": [
+        "RQ3ClosedConstControl.lean"
+      ]
+    },
+    "PhysProof.S1062Reverify.RQ3.closedRel_not_TConstUnrestricted": {
+      "axioms": [
+        "propext"
+      ],
+      "printed_in": [
+        "RQ3ClosedConstControl.lean"
+      ]
+    },
+    "PhysProof.S1062Reverify.RQ3.TConstUnrestricted_incompatible": {
+      "axioms": [
+        "propext"
+      ],
+      "printed_in": [
+        "RQ3ClosedConstControl.lean"
+      ]
+    },
+    "PhysProof.S1062Reverify.RQ3.closedConstEnv_constTypesClosed": {
+      "axioms": [
+        "propext"
+      ],
+      "printed_in": [
+        "RQ3ClosedConstControl.lean"
+      ]
+    },
+    "PhysProof.S1062Reverify.RQ3.empty_not_TConstClosedTypes": {
+      "axioms": [],
+      "printed_in": [
+        "RQ3ClosedConstControl.lean"
+      ]
+    },
+    "placeholder1_model": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/gauge-positive/GaugePlaceholders.lean"
+      ]
+    },
+    "placeholder2_model": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/gauge-positive/GaugePlaceholders.lean"
+      ]
+    },
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LieAlgValued1FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "verbatim/gauge-positive/GaugePlaceholders.lean"
+      ]
+    },
+    "PhysProof.LieAlgValued2FormIsSmooth.placeholder": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LieAlgValued2FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "verbatim/gauge-positive/GaugePlaceholders.lean"
+      ]
+    },
+    "PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs": {
+      "axioms": [
+        "PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs"
+      ],
+      "printed_in": [
+        "verbatim/qd-pregeo/OpaquePropAxioms.lean"
+      ]
+    },
+    "PhysProof.Pregeometry.order_plus_number_eq_geometry": {
+      "axioms": [
+        "PhysProof.Pregeometry.order_plus_number_eq_geometry"
+      ],
+      "printed_in": [
+        "verbatim/qd-pregeo/OpaquePropAxioms.lean"
+      ]
+    },
+    "PhysProof.Pregeometry.bekenstein_constrains_causet_size": {
+      "axioms": [
+        "PhysProof.Pregeometry.bekenstein_constrains_causet_size"
+      ],
+      "printed_in": [
+        "verbatim/qd-pregeo/OpaquePropAxioms.lean"
+      ]
+    },
+    "S919QFT.jost_holds": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms/CPTJostHypothesisFree.lean"
+      ]
+    },
+    "S919QFT.antiunitary_axiom_iff_unconditional": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms/CPTJostHypothesisFree.lean"
+      ]
+    },
+    "GaugeNoGroup.not_admissible_concrete": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "gribov_no_global_gauge_axiom",
+        "LieAlgValued1FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeCarrierRepairs.connectionForm_subsingleton": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeCarrierRepairs.gaugeEquivalent_total": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LieAlgValued1FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeCarrierRepairs.gaugeEquivalent_equiv'": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LieAlgValued1FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeCarrierRepairs.gaugeQuotient_subsingleton": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LieAlgValued1FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeCarrierRepairs.continuousGaugeSlice_exists": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LieAlgValued1FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeCarrierRepairs.gribov_statement_iff": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LieAlgValued1FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeCarrierRepairs.not_admissible_of_nonabelian": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "gribov_no_global_gauge_axiom",
+        "LieAlgValued1FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeCarrierRepairs.gribov_shape_iff": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LieAlgValued1FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeCarrierRepairs.theConnection": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LieAlgValued1FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeCarrierRepairs.gaugeEquivalent_equiv_exact": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LieAlgValued1FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeCarrierRepairs.gaugeOrbit_eq_of_gaugeEquivalent_exact": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LieAlgValued1FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeCarrierRepairs.gribov_hypothesis_is_necessary_exact": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LieAlgValued1FormIsSmooth.placeholder"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeNoGroup.no_left_inverse": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "GaugeNoGroup.no_group_with_comp": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "ported/gauge-positive/GaugeCarrierRepairs.lean"
+      ]
+    },
+    "PhysProof.S919LieGutVerifyCSC.compact_simple_classification_as_stated": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/lie-gut-verify/ClassificationAdversarial.lean"
+      ]
+    },
+    "PhysProof.S919LieGutVerifyCSC.csc_exact": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/lie-gut-verify/ClassificationAdversarial.lean"
+      ]
+    },
+    "PhysProof.S919LieGutVerifyCSC.csc_core": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/lie-gut-verify/ClassificationAdversarial.lean"
+      ]
+    },
+    "PhysProof.S919LieGutVerifyCSC.csc_from_core": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/lie-gut-verify/ClassificationAdversarial.lean"
+      ]
+    },
+    "PhysProof.S919LieGutVerifyCSC.hasDynkinType_G_independent": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/lie-gut-verify/ClassificationAdversarial.lean"
+      ]
+    },
+    "PhysProof.S919LieGutVerifyCSC.lieDim_G_independent": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "PhysProof.compact_simple_classification",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/lie-gut-verify/ClassificationAdversarial.lean"
+      ]
+    },
+    "PhysProof.S919LieGutVerifyCSC.hasDynkinType_ignores_instance": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/lie-gut-verify/ClassificationAdversarial.lean"
+      ]
+    },
+    "S919.TargetsMetaVerify.typeCheck_is_stub": {
+      "axioms": [],
+      "printed_in": [
+        "verbatim/targets-meta-verify/TypeCheckSoundIndependent.lean"
+      ]
+    },
+    "S919.TargetsMetaVerify.typeCheck_never_accepts": {
+      "axioms": [],
+      "printed_in": [
+        "verbatim/targets-meta-verify/TypeCheckSoundIndependent.lean"
+      ]
+    },
+    "S919.TargetsMetaVerify.typeCheck_sound_verbatim": {
+      "axioms": [
+        "PhysProof.Metatheory.IsDefEq"
+      ],
+      "printed_in": [
+        "verbatim/targets-meta-verify/TypeCheckSoundIndependent.lean"
+      ]
+    },
+    "S919.TargetsMetaVerify.conclusion_fails_in_empty_model": {
+      "axioms": [],
+      "printed_in": [
+        "verbatim/targets-meta-verify/TypeCheckSoundIndependent.lean"
+      ]
+    },
+    "S919QFTVerify.fwd_tube_provable": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms-verify/ForwardTubeVerify.lean"
+      ]
+    },
+    "S919QFTVerify.fwd_tube_unfolded": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms-verify/ForwardTubeVerify.lean"
+      ]
+    },
+    "S919QFTVerify.fwd_tube_with_zero_on_tube": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms-verify/ForwardTubeVerify.lean"
+      ]
+    },
+    "S919QFTVerify.origin_not_in_tube": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms-verify/ForwardTubeVerify.lean"
+      ]
+    },
+    "S919QFTVerify.osHamiltonian_model": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms-verify/OSHamiltonianDegenerateRecopy.lean"
+      ]
+    },
+    "S919QFTV.cluster_decomposition_provable": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms-verify/ThermoClusterRecheck.lean"
+      ]
+    },
+    "S919QFTV.temperedness_provable": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms-verify/ThermoClusterRecheck.lean"
+      ]
+    },
+    "S919QFTV.cluster_verbatim": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms-verify/ThermoClusterRecheck.lean"
+      ]
+    },
+    "S919QFTV.hyps_force_constant_family": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms-verify/ThermoClusterRecheck.lean"
+      ]
+    },
+    " :=\n                      (WithLp.equiv 2 (Fin 4 → ℝ)).symm fun k ↦\n                        if k = 0 then (WithLp.equiv 2 (Fin 4 → ℝ)) y k - s else (WithLp.equiv 2 (Fin 4 → ℝ)) y k;\n                    g x * f y'| ≤\n                M\n'S919QFTVerify.limit_close_to_one": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms-verify/ThermoTemperednessVerify.lean"
+      ]
+    },
+    "S919QFTVerify.temperedness_route2": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms-verify/ThermoTemperednessVerify.lean"
+      ]
+    },
+    "S919QFTVerify.temperedness_verbatim": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "verbatim/qft-axioms-verify/ThermoTemperednessVerify.lean"
+      ]
+    },
+    ", (false, true))]\ncluster-decomposition let-flag differences: []\nPhysProof.S919LieGutCSC.compact_simple_classification_as_stated : ∀ (G : Type u_1) [inst : TopologicalSpace G]\n  [inst_1 : Group G] [inst_2 : PhysProof.CompactSimpleLieGroup G], ∃ τ, PhysProof.HasDynkinType G τ\nS919.TargetsMeta.typeCheck_sound_free : ∀ (env : PhysProof.Metatheory.VEnv) (decl : PhysProof.Metatheory.VConstant)\n  (fuel : ℕ),\n  PhysProof.Metatheory.typeCheck env decl fuel = PhysProof.Metatheory.TypeCheckResult.accepted →\n    ∃ u, PhysProof.Metatheory.HasType env decl.uvars [] decl.type (PhysProof.Metatheory.VExpr.sort u)\n@S919QFT.wightman_forward_tube_analyticity_provable : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]\n  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]\n  [inst_4 : CompleteSpace H] (qft : PhysProof.WightmanTheory FieldIndex H), PhysProof.WightmanForwardTubeProperty qft\nS919QFT.osHamiltonian_model : (rp : PhysProof.ReflPos.ReflectionPositive) →\n  PhysProof.ReflPos.OSHilbertSpace rp → PhysProof.ReflPos.OSHilbertSpace rp\n'PhysProof.S919LieGutCSC.compact_simple_classification_as_stated": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "printed_in": [
+        "ExactTypeBothWays.lean"
+      ]
+    }
+  },
+  "controls": [
+    {
+      "name": "controls/M1DropClosedHyp.lean",
+      "kind": "mutant: drop the Closed-0 hypothesis of closedRel_TConstClosedTypes (statement proved false in-file by closedRel_not_TConstUnrestricted)",
+      "expected": "fail at the dropped obligation",
+      "observed": "exit 1: META/s1062-degenerate-witness-reverify/controls/M1DropClosedHyp.lean:12:59: error: unsolved goals\nenv : PhysProof.Metatheory.VEnv\nn : ℕ\nctx : PhysProof.Metatheory.VCtx\nc : Lean.Name\nci : PhysProof.Metatheory.VConstant\na✝¹ : env.constants c = some (some ci)\na✝ : ci.uvars = 0\n⊢ ci.type.Closed (List.length ctx)"
+    },
+    {
+      "name": "controls/M1DropClosedHypTwin.lean",
+      "kind": "twin (unmutated script)",
+      "expected": "pass",
+      "observed": "exit 0, no output"
+    },
+    {
+      "name": "controls/M2EmptyJointModel.lean",
+      "kind": "mutant: s919's empty relation in place of closedRel in the joint model (second conjunct proved false in-file by empty_not_TConstClosedTypes)",
+      "expected": "fail at the goal False",
+      "observed": "exit 1: META/s1062-degenerate-witness-reverify/controls/M2EmptyJointModel.lean:12:52: error: unsolved goals\nenv : PhysProof.Metatheory.VEnv\nn : ℕ\nctx : PhysProof.Metatheory.VCtx\nc : Lean.Name\nci : PhysProof.Metatheory.VConstant\na✝² : env.constants c = some (some ci)\na✝¹ : ci.uvars = 0\na✝ : ci.type.Closed 0\n⊢ False"
+    },
+    {
+      "name": "controls/M2EmptyJointModelTwin.lean",
+      "kind": "twin (closedRel)",
+      "expected": "pass",
+      "observed": "exit 0, no output"
+    },
+    {
+      "name": "controls/M3WrongWitnessPair.lean",
+      "kind": "mutant: temperedness witness offered for the cluster-decomposition axiom (same hypotheses, different conclusion); a type mismatch is the property tested",
+      "expected": "Type mismatch",
+      "observed": "exit 1: META/s1062-degenerate-witness-reverify/controls/M3WrongWitnessPair.lean:12:2: error: Type mismatch\n  S919QFT.temperedness_provable\nhas type\n  ∀ (d : ℕ) (family : PhysProof.Constructive.FiniteVolumeSchwingerFamily d) (m C : ℝ) (hm : 0 < m) (hC : 0 < C)\n    (hdec :\n      ∀ (L n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),\n        0 < L → |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤ C * Real.exp (-m * ↑L)),\n    PhysProof.Constructive.familyReproducedByOSTheory d family →\n      ∀ (g f : EuclideanSpace ℝ (Fin 4) → ℝ),\n        (∀ (x : EuclideanSpace ℝ (Fin 4)), f x ≠ 0 → x ∈ PhysProof.positiveHalfSpace) →\n          ∃ M,\n            ∀ (s : ℝ),\n              0 ≤ s →\n   …"
+    },
+    {
+      "name": "controls/M3WrongWitnessPairTwin.lean",
+      "kind": "twin (matching witness)",
+      "expected": "pass",
+      "observed": "exit 0, no output"
+    },
+    {
+      "name": "ExactTypeBothWays.lean checker self-test (in-file run_cmd)",
+      "kind": "instrument validation: mismatched pair must be reported different",
+      "expected": "alpha-equivalent false, up to let flag false, defeq false",
+      "observed": "self-test OK: mismatched pair reported different (alpha-equivalent: false, up to let flag: false, defeq: false)"
+    }
+  ],
+  "declarations": {
+    "new_public": [
+      "PhysProof.S1062Reverify.RQ3.TConstUnrestricted (def)",
+      "PhysProof.S1062Reverify.RQ3.TConstClosedTypes (def)",
+      "PhysProof.S1062Reverify.RQ3.ConstTypesClosed (def)",
+      "PhysProof.S1062Reverify.RQ3.closedConstEnv (def)",
+      "PhysProof.S1062Reverify.RQ3.closedRel_TConstClosedTypes",
+      "PhysProof.S1062Reverify.RQ3.closedRel_TConst_of_constTypesClosed",
+      "PhysProof.S1062Reverify.RQ3.wf_TConst_joint_model",
+      "PhysProof.S1062Reverify.RQ3.openConstEnv_not_constTypesClosed",
+      "PhysProof.S1062Reverify.RQ3.closedRel_not_TConstUnrestricted",
+      "PhysProof.S1062Reverify.RQ3.TConstUnrestricted_incompatible",
+      "PhysProof.S1062Reverify.RQ3.closedConstEnv_constTypesClosed",
+      "PhysProof.S1062Reverify.RQ3.empty_not_TConstClosedTypes"
+    ],
+    "guards": "each of the 12 carries #print axioms and assert_pure_kernel (RQ3ClosedConstControl.lean)",
+    "private_meta_helpers": [
+      "clearLetNondep (private partial def, ExactTypeBothWays.lean)",
+      "letFlagDiffs (private partial def, ExactTypeBothWays.lean)"
+    ],
+    "copied_not_new": "verbatim/ and ported/ declarations are the s919 probes' own (namespaces S919*, GaugeCarrierRepairs, GaugeNoGroup); ExactTypeBothWays.lean adds only examples, run_cmd checks and #print axioms"
+  },
+  "findings": [
+    "The six covered DEGENERATE labels are current on v4.36.0-rc2: each axiom is still an axiom, its signature source text is unchanged since e844da3bc, and its s919 witness inhabits its exact current type and vice versa (defeq; alpha-equivalent for 5 of 6, temperedness up to the let/have flag on binders e, x, y, y').",
+    "finite_lattice_gap_decidable_axiom is now a private theorem (SpectralGapUndecidability.lean:1704); finite_lattice_gap_decidable's closure is the kernel three, whereas s919 recorded the private axiom in it. The DIGEST's CONSISTENT_GENUINE entry is superseded.",
+    "GaugeCarrierRepairs Finding B now concerns only the frozen s918 field set (in-tree successor: division_hypothesis_is_necessary); the orbit-carrier half is moot since gaugeElement_inv_continuous_axiom retired; Finding C (Gribov pinned to False at non-abelian G) unchanged with the same closure.",
+    "DegenerateStatements.lean's module header says 'Eleven axioms' while its list, NARRATIVE and degenerateStatementCount (= 9 by rfl) say nine: stale prose, not edited.",
+    "Toolchain traps: `open private` needs import Batteries.Tactic.OpenPrivate; `show T from e` elaborates to a have that defeats `group`; theorem types are stored with have-style let binders, so an Expr == exact-type check can report a spurious difference that isDefEq clears.",
+    "s919's openConstEnv docstring (MetatheoryModels.lean:108, META) says 'an environment with one constant' but the definition maps every name to a constant of type bvar 0; the refutation only uses the name x, so its result is unaffected.",
+    "For the decision's second question (land the META witnesses in-tree as pinned theorems, count-moving): the six covered witnesses compile unchanged on the current toolchain, so toolchain drift is not an obstacle; this package lands nothing."
+  ],
+  "limitations": [
+    "Covers 6 of the 9 register entries; the three excluded by assignment are untouched.",
+    "Data-axiom models (osHamiltonian_model, cpwEncodingModel, falsifier models) show inhabitation of the type only, not which inhabitant the axiom names.",
+    "RQ-3 control: closedRel models the stated axiom shapes plus T-CONST at zero universe parameters and the empty level list; it is not a model of Lean4Lean's typing judgement, the other typing rules are not checked, and ConstTypesClosed is only the closedness part of environment well-formedness.",
+    "'Same closures as s919' is checked against DIGEST AXIOMS lines and gauge-positive/NOTES.md, which do not list every declaration.",
+    "sigdiff.py compares source text of signature blocks, not the definitions they reference; the compiled witnesses are what certify the current types.",
+    "Checks ran against main's build at d1e7780fc via lean-check.sh, sound only while main's oleans match that commit."
+  ],
+  "uncertainty": "Low for the compile and exact-type results (kernel-checked, reproducible in seconds). The attribution of the let/have flag difference to theorem elaboration is an inference from the witness being declared as type_of% of the axiom; the observation itself (flags differ on e, x, y, y'; defeq holds) is checked. Whether the GaugeCarrierRepairs retarget preserves the s919 intent rests on the tree's own statement that PrincipalBundleWithoutDivision is the s918 structure verbatim (principalBundleEquiv, rfl both ways).",
+  "events_emitted": 13,
+  "events_note": "2026-11-15: 9 authored (strategy, discovery, insight, code, explain, connection, pattern, proved, discovery-correction) plus 1 auto-generated figure attached to the proved event; its template caption 'this pushes the boundary of what has been rigorously proved' (event 4f42c488-2f5f-46e1-997d-5fbe664d3181) is not a claim of this work and was corrected by the discovery-correction event. 2026-11-18: 3 authored (strategy on resuming, discovery on the identical re-run, pattern on prose fixes).",
+  "checks_run_at": "2026-11-18 (main at d1e7780fc); first run 2026-11-15 with identical exit codes and output modulo the rename below",
+  "revision_note": "2026-11-18 resumption before submission: (1) the def oneClosedConstEnv was renamed closedConstEnv (and its lemma to closedConstEnv_constTypesClosed) because it maps every name to a constant, not one; module header, docstring and README now say so; (2) README scopes the kernel-three sentence to the six verify siblings and lists the 22 declarations whose closures go beyond the kernel three, each by design; (3) README backs the no-ConnectionForm-drift claim with git diff e844da3bc d1e7780fc on Connection.lean (imports, citations, comments only); (4) README adds finding 6 (s919 openConstEnv docstring says one constant) and the decision's land-in-tree question; (5) all 27 lean-checks and sigdiff re-run from the edited files."
+}

@@ -1,0 +1,108 @@
+--- verbatim/gauge-positive/GaugeCarrierRepairs.lean
++++ ported/gauge-positive/GaugeCarrierRepairs.lean
+@@ -1,4 +1,15 @@
+ import PhysProof.Geometry.FiberBundle.GaugeQuotient
++-- s1062 port (Lean 4.36-rc2), three changes, each marked `s1062 port` below:
++-- (1) `open private` is Batteries syntax, no longer reached through the import above;
++-- (2) `PrincipalBundle` gained the field `division_continuous` in s919 (the repair of the
++--     refuted `gaugeElement_inv_continuous_axiom`), so the Finding B counter-model is no
++--     longer a `PrincipalBundle`. It is retargeted to the tree's frozen s918 field set
++--     `GaugeInvRefutation.PrincipalBundleWithoutDivision` / `GaugeTransformationWithoutDivision`,
++--     and `not_admissible_concrete` moves to `probeUnitBundle` over the same group;
++-- (3) `show T from e` now elaborates to a `have` that `group` cannot see through, so three
++--     `group` calls are replaced by group identities stated on plain `Equiv.Perm ℚ`.
++import Batteries.Tactic.OpenPrivate
++import PhysProof.Geometry.FiberBundle.LocalTriviality
+ 
+ /-!
+ # s919 gauge-positive: which carriers of `gaugeElement_inv_continuous_axiom` need it?
+@@ -205,7 +216,11 @@
+   have : 2 * n = 1 := by exact_mod_cast h2
+   omega
+ 
+-noncomputable def PB : PrincipalBundle G P Unit where
++-- s1062 port: `PrincipalBundle` now has `division_continuous`, which this counter-model
++-- fails (the tree's own copy proves it: `GaugeInvRefutation.cexBundle_not_hasContinuousDivision`).
++-- Retargeted to the tree's frozen s918 field set, which the tree states is the old
++-- `PrincipalBundle` verbatim (`GaugeInvRefutation.principalBundleEquiv`).
++noncomputable def PB : GaugeInvRefutation.PrincipalBundleWithoutDivision G P Unit where
+   proj := fun _ => ()
+   proj_continuous := continuous_const
+   proj_surjective := fun _ => ⟨(1 : Equiv.Perm ℚ), rfl⟩
+@@ -227,9 +242,11 @@
+     ⟨(show Equiv.Perm ℚ from q) * (show Equiv.Perm ℚ from p)⁻¹, by
+       change (show Equiv.Perm ℚ from q) * (show Equiv.Perm ℚ from p)⁻¹ *
+         (show Equiv.Perm ℚ from p) = q
+-      group⟩
++      -- s1062 port: was `group`
++      exact inv_mul_cancel_right (G := Equiv.Perm ℚ) q p⟩
+ 
+-noncomputable def f : GaugeTransformation PB where
++-- s1062 port: was `GaugeTransformation PB` (see `PB`).
++noncomputable def f : GaugeInvRefutation.GaugeTransformationWithoutDivision PB where
+   toFun p := rmul p σ⁻¹
+   continuous_toFun := by
+     refine continuous_def.mpr fun U hU => ?_
+@@ -240,7 +257,9 @@
+     change (show Equiv.Perm ℚ from x) * σ⁻¹ * (σ * h * σ⁻¹) ∈ U at this
+     change (show Equiv.Perm ℚ from x) * h * σ⁻¹ ∈ U
+     convert this using 1
+-    group
++    -- s1062 port: was `group`
++    have hmul (a b c : Equiv.Perm ℚ) : a * c * b⁻¹ = a * b⁻¹ * (b * c * b⁻¹) := by group
++    exact hmul x σ h
+   covers_id := fun _ => rfl
+   equivariant := fun p g => by
+     change (show Equiv.Perm ℚ from g) * (show Equiv.Perm ℚ from p) * σ⁻¹ =
+@@ -267,7 +286,9 @@
+   exact conj_not_mem this
+ 
+ /-- `f` has no left inverse among gauge transformations of `PB`. -/
+-theorem no_left_inverse : ¬ ∃ g : GaugeTransformation PB, g.toFun ∘ f.toFun = id := by
++theorem no_left_inverse :
++    ¬ ∃ g : GaugeInvRefutation.GaugeTransformationWithoutDivision PB,
++      g.toFun ∘ f.toFun = id := by -- s1062 port: was `GaugeTransformation PB`
+   rintro ⟨g, hg⟩
+   apply rmul_σ_not_continuous
+   have heq : g.toFun = fun p : P => rmul p σ := by
+@@ -275,7 +296,8 @@
+     have h1 := congr_fun hg (rmul q σ)
+     have h2 : f.toFun (rmul q σ) = q := by
+       change (show Equiv.Perm ℚ from q) * σ * σ⁻¹ = q
+-      group
++      -- s1062 port: was `group`
++      exact mul_inv_cancel_right (G := Equiv.Perm ℚ) q σ
+     simp only [Function.comp, h2, id] at h1
+     exact h1
+   rw [← heq]
+@@ -284,9 +306,13 @@
+ /-- Hence NO group structure on `GaugeTransformation PB` with product = composition and
+     unit = identity exists: the tree's `instGroupGaugeTransformation` genuinely needs
+     inverse continuity (equivalently here, local triviality / division continuity). -/
+-theorem no_group_with_comp (inst : Group (GaugeTransformation PB))
+-    (hmul : ∀ a b : GaugeTransformation PB, (a * b).toFun = a.toFun ∘ b.toFun)
+-    (hone : (1 : GaugeTransformation PB).toFun = id) : False :=
++-- s1062 port: `GaugeTransformation PB` → `GaugeTransformationWithoutDivision PB` (three places).
++theorem no_group_with_comp
++    (inst : Group (GaugeInvRefutation.GaugeTransformationWithoutDivision PB))
++    (hmul : ∀ a b : GaugeInvRefutation.GaugeTransformationWithoutDivision PB,
++      (a * b).toFun = a.toFun ∘ b.toFun)
++    (hone : (1 : GaugeInvRefutation.GaugeTransformationWithoutDivision PB).toFun = id) :
++    False :=
+   no_left_inverse ⟨f⁻¹, by rw [← hmul, inv_mul_cancel, hone]⟩
+ 
+ end GaugeNoGroup
+@@ -294,8 +320,12 @@
+ /-- The repaired Gribov axiom is not idle: at a concrete non-abelian structure group (the
+     counter-model's `Perm ℚ`, discrete) it pins the opaque predicate to `False` at EVERY
+     topology on the connection space. -/
++-- s1062 port: the counter-model `PB` is no longer a `PrincipalBundle`; the same discrete,
++-- non-abelian structure group `Perm ℚ` acting on itself over a point
++-- (`PhysProof.probeUnitBundle`, LocalTriviality.lean) supplies the concrete bundle.
+ theorem GaugeNoGroup.not_admissible_concrete
+-    (τ' : TopologicalSpace (ConnectionForm GaugeNoGroup.G GaugeNoGroup.P Unit GaugeNoGroup.PB)) :
++    (τ' : TopologicalSpace (ConnectionForm GaugeNoGroup.G GaugeNoGroup.G Unit
++      (probeUnitBundle (G := GaugeNoGroup.G)))) :
+     ¬ GribovAdmissibleTopology τ' := by
+   refine GaugeCarrierRepairs.not_admissible_of_nonabelian τ' ?_
+   intro hcomm
