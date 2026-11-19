@@ -1,3 +1,10 @@
+.scratch-work/Mutants.lean:3:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.AluminumPippardPenetration`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
 .scratch-work/Mutants.lean:11:2: error: unsolved goals
 case left
 ⊢ False

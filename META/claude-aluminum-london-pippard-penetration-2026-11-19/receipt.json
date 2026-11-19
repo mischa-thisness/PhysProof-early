@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean",
-   "sha256": "172fc801e4d398883e202501eac9ec6a15a9bbb8326b8978bfd0f6967e77ae05",
-   "lines": 1409
+   "sha256": "23380e90bb35487c5c66da1536e415fae5495ade4dd16275a566f0a7601c74ca",
+   "lines": 1461
   },
   {
    "path": "META/claude-aluminum-london-pippard-penetration-2026-11-19/numeric_checks.py",
@@ -28,45 +28,45 @@
   },
   {
    "path": "META/claude-aluminum-london-pippard-penetration-2026-11-19/mutants.out",
-   "sha256": "9a4e1d449cb4f8311ef6db65fa1da865b58795cd95181d912c1e18b7d5fa9c37",
-   "lines": 68
+   "sha256": "4ed01100ed1e4a506bd79ef5184f234be9b719077577878274e019087a0f656e",
+   "lines": 75
   },
   {
    "path": "META/claude-aluminum-london-pippard-penetration-2026-11-19/axiom_report.lean.txt",
-   "sha256": "aeb436d9199844236871215b10fe8ea5d12d1127653213d10b24a2f5ab70d6e6",
-   "lines": 67
+   "sha256": "66f907c42fdae537471063eaecefdd412577b88e918c499fa15496ffd27311a6",
+   "lines": 69
   },
   {
    "path": "META/claude-aluminum-london-pippard-penetration-2026-11-19/axioms.out",
-   "sha256": "efb542cd820d095b9ab8822a1476c3e84ed04208f2bd51e4bd6ee5ba585eca75",
-   "lines": 126
+   "sha256": "afa647a0ee355bc0f923b83c54ba4e771aad119b5a38e3374bbf911f77621f03",
+   "lines": 129
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-aluminum-london-pippard-penetration-2026-11-19 PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean",
    "exit_code": 0,
-   "output_tail": "repair round: no errors, no warnings; output is only the 36 #check echoes. Last lines:\n@pippard_at_freeElectronCoherence : ∀ {lamD lamS : ℝ},\n  lamD ^ 3 = pippardDiffuseCoeff * freeElectronCoherenceNm * londonDepthSqNm aluminumElectronDensity →\n    lamS ^ 3 = pippardSpecularCoeff * freeElectronCoherenceNm * londonDepthSqNm aluminumElectronDensity →\n      (466 / 10 ≤ lamD ∧ lamD ≤ 468 / 10 ∧ lamD ∈ london_penetration_al.interval) ∧\n        414 / 10 ≤ lamS ∧ lamS ≤ 416 / 10 ∧ lamS ∉ london_penetration_al.interval"
+   "output_tail": "review round 2, with weak.linter.mathlibStandardSet applied: the output has no warning lines and no error lines; its 122 lines are only the 37 #check echoes (the round-1 `show` at the diffAnti_continuousWithinAt congr step, which the new linter set flagged, is now `change`). Last lines:\n@pippard_at_freeElectronCoherence : ∀ {lamD lamS : ℝ},\n  lamD ^ 3 = pippardDiffuseCoeff * freeElectronCoherenceNm * londonDepthSqNm aluminumElectronDensity →\n    lamS ^ 3 = pippardSpecularCoeff * freeElectronCoherenceNm * londonDepthSqNm aluminumElectronDensity →\n      (466 / 10 ≤ lamD ∧ lamD ≤ 468 / 10 ∧ lamD ∈ london_penetration_al.interval) ∧\n        414 / 10 ≤ lamS ∧ lamS ≤ 416 / 10 ∧ lamS ∉ london_penetration_al.interval"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-aluminum-london-pippard-penetration-2026-11-19 PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean --olean",
    "exit_code": 0,
-   "output_tail": "olean written to the worker overlay so the scratch axiom report and mutants import the repaired module; no errors"
+   "output_tail": "olean written to the worker overlay so the scratch axiom report and mutants import the round-2 module; output identical to the plain check (122 lines, no warning lines, no error lines)"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-aluminum-london-pippard-penetration-2026-11-19 .scratch-work/AxiomReport.lean  (copy: META/claude-aluminum-london-pippard-penetration-2026-11-19/axiom_report.lean.txt; output: META/claude-aluminum-london-pippard-penetration-2026-11-19/axioms.out)",
    "exit_code": 0,
-   "output_tail": "66 theorems (88 declarations including 22 defs); each theorem 'depends on axioms: [propext, Classical.choice, Quot.sound]'. Last line:\n'PhysProof.AluminumPippardPenetration.pippard_at_freeElectronCoherence' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+   "output_tail": "67 theorems (89 declarations including 22 defs); each theorem 'depends on axioms: [propext, Classical.choice, Quot.sound]'; no warning lines (the probe now carries a module doc-string). Last lines:\n'PhysProof.AluminumPippardPenetration.pippard_at_freeElectronCoherence' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-aluminum-london-pippard-penetration-2026-11-19 .scratch-work/Mutants.lean  (copy: META/claude-aluminum-london-pippard-penetration-2026-11-19/mutants.lean.txt; output: META/claude-aluminum-london-pippard-penetration-2026-11-19/mutants.out)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-aluminum-london-pippard-penetration-2026-11-19 .scratch-work/Mutants.lean  (copy: META/claude-aluminum-london-pippard-penetration-2026-11-19/mutants.lean.txt, unchanged; output: META/claude-aluminum-london-pippard-penetration-2026-11-19/mutants.out)",
    "exit_code": 1,
-   "output_tail": "expected failure: nine mutants, nine errors (M1-M5, M7, M8 end in '⊢ False' from norm_num; M6 ends in '⊢ Real.pi * 8 = Real.pi * 24'; M9 ends in '⊢ 0 = Real.pi'). Tail:\n.scratch-work/Mutants.lean:117:53: error: unsolved goals\nhpi : 0 < Real.pi\n⊢ 0 = Real.pi"
+   "output_tail": "expected failure, rerun against the round-2 module: nine mutants, nine errors at the same positions as round 1 (M1-M5, M7, M8 end in '⊢ False' from norm_num; M6 ends in '⊢ Real.pi * 8 = Real.pi * 24'; M9 ends in '⊢ 0 = Real.pi'). The one warning is the header-docstring style lint on the scratch probe itself (Mutants.lean:3:0), not on the module; the probe was left unchanged so the recorded line numbers stay valid. Tail:\n.scratch-work/Mutants.lean:117:53: error: unsolved goals\nhpi : 0 < Real.pi\n⊢ 0 = Real.pi"
   },
   {
    "command": "python3 META/claude-aluminum-london-pippard-penetration-2026-11-19/numeric_checks.py",
    "exit_code": 0,
-   "output_tail": "  q=1.0: numeric 0.856194  closed 0.856194  3pi/(4q) 2.356194\n  q=50.0: numeric 0.045943  closed 0.045943  3pi/(4q) 0.047124\n  q=400.0: numeric 0.005872  closed 0.005872  3pi/(4q) 0.005890\nfree-electron xi0 (tabulated vF) [nm] = 2362.8678174231254\nvF = hbar (3 pi^2 n)^(1/3) / m_e at the cited n = 2024417.4862960763  xi0 [nm] = 2356.369914974197\n  all-free-electron (tabulated vF): diffuse 46.700  specular 41.511\n  all-free-electron (vF from n): diffuse 46.658  specular 41.473\neffective mass that maps xi0 = 1600 nm onto the free-electron product: m*/m_e = 1.4767923858894534  back-solved vF = 1374600.8033332028  matching lambda_L [nm] = 15.196025780199555\nproducts xi0*lambda_L^2 [nm^3]: mixed(1600, free lambda_L) = 250184.60465413058  all-free-electron = 369470.71921998315  (1600, lambda_L(m*)) = 369470.71921998315"
+   "output_tail": "not rerun in round 2 (numeric_checks.py and numeric_checks.out unchanged; their hashes are as recorded). Round-1 tail: all-free-electron (tabulated vF): diffuse 46.700  specular 41.511; all-free-electron (vF from n): diffuse 46.658  specular 41.473"
   }
  ],
  "axioms": {
@@ -206,6 +206,21 @@
    "Quot.sound"
   ],
   "specular_cube_law": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippard_coherence_hypothesis_needed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ninthEighths_variant_enters_measurement": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippard_with_literal_16nm": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -355,21 +370,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "pippard_coherence_hypothesis_needed": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "ninthEighths_variant_enters_measurement": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "pippard_with_literal_16nm": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "coherence_london_product_mass_free": [
    "propext",
    "Classical.choice",
@@ -381,6 +381,11 @@
    "Quot.sound"
   ],
   "coherence_london_product_mixed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "freeElectronCoherenceNm_mem_Icc": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -442,55 +447,55 @@
    "name": "M1 mutant_local_london_in_band",
    "kind": "mutant must fail",
    "expected": "claim lambda_L(cited density) in [30,70] fails on the false numerical inequality",
-   "observed": "Mutants.lean:11:2: error: unsolved goals ... ⊢ False"
+   "observed": "Mutants.lean:11:2: error: unsolved goals ... ⊢ False (rerun in review round 2: same error position)"
   },
   {
    "name": "M2 mutant_diffuse_reaches_45",
    "kind": "mutant must fail",
    "expected": "claim 45 <= diffuse Pippard depth fails at the cube lower bound",
-   "observed": "Mutants.lean:30:5: error: unsolved goals ... ⊢ False"
+   "observed": "Mutants.lean:30:5: error: unsolved goals ... ⊢ False (rerun in review round 2: same error position)"
   },
   {
    "name": "M3 mutant_specular_is_41",
    "kind": "mutant must fail",
    "expected": "the work item's labelling (specular coefficient gives ~41 nm, 40 <= lam) fails",
-   "observed": "Mutants.lean:43:5: error: unsolved goals ... ⊢ False"
+   "observed": "Mutants.lean:43:5: error: unsolved goals ... ⊢ False (rerun in review round 2: same error position)"
   },
   {
    "name": "M4 mutant_threshold_31",
    "kind": "mutant must fail",
    "expected": "lambda_L < 30 for every n >= 3.1e28 fails at the constant bound",
-   "observed": "Mutants.lean:50:55: error: unsolved goals ... ⊢ False"
+   "observed": "Mutants.lean:50:55: error: unsolved goals ... ⊢ False (rerun in review round 2: same error position)"
   },
   {
    "name": "M5 mutant_wider_coherence",
    "kind": "mutant must fail",
    "expected": "lam <= 42 with xi0 up to 2000 fails at the cube upper bound",
-   "observed": "Mutants.lean:65:19: error: unsolved goals ... ⊢ False"
+   "observed": "Mutants.lean:65:19: error: unsolved goals ... ⊢ False (rerun in review round 2: same error position)"
   },
   {
    "name": "M6 mutant_specular_integral_wrong_constant",
    "kind": "mutant must fail",
    "expected": "int_0^inf x/(x^3+1) = 2pi/sqrt3 (the diffuse constant) fails after the same antiderivative proof",
-   "observed": "Mutants.lean:70:71: error: unsolved goals ... ⊢ Real.pi * 8 = Real.pi * 24"
+   "observed": "Mutants.lean:70:71: error: unsolved goals ... ⊢ Real.pi * 8 = Real.pi * 24 (rerun in review round 2: same error position)"
   },
   {
    "name": "M7 mutant_freeElectron_diffuse_below_45",
    "kind": "mutant must fail (repair round)",
    "expected": "lam <= 45 for the all-free-electron diffuse solution fails at the cube upper bound",
-   "observed": "Mutants.lean:97:19: error: unsolved goals ... ⊢ False"
+   "observed": "Mutants.lean:97:19: error: unsolved goals ... ⊢ False (rerun in review round 2: same error position)"
   },
   {
    "name": "M8 mutant_freeElectron_specular_reaches_45",
    "kind": "mutant must fail (repair round)",
    "expected": "45 <= lam for the all-free-electron specular solution fails at the cube lower bound",
-   "observed": "Mutants.lean:111:5: error: unsolved goals ... ⊢ False"
+   "observed": "Mutants.lean:111:5: error: unsolved goals ... ⊢ False (rerun in review round 2: same error position)"
   },
   {
    "name": "M9 mutant_mass_free_at_zero",
    "kind": "mutant must fail (repair round)",
    "expected": "the mass-cancellation identity with m != 0 dropped, at m = 0 (other inputs 1), fails on the false equation",
-   "observed": "Mutants.lean:117:53: error: unsolved goals hpi : 0 < Real.pi ⊢ 0 = Real.pi"
+   "observed": "Mutants.lean:117:53: error: unsolved goals hpi : 0 < Real.pi ⊢ 0 = Real.pi (rerun in review round 2: same error position)"
   }
  ],
  "declarations": [
@@ -579,14 +584,16 @@
   "PhysProof.AluminumPippardPenetration.coherence_london_product_mass_free",
   "PhysProof.AluminumPippardPenetration.coherence_london_product_eq",
   "PhysProof.AluminumPippardPenetration.coherence_london_product_mixed",
+  "PhysProof.AluminumPippardPenetration.freeElectronCoherenceNm_mem_Icc",
   "PhysProof.AluminumPippardPenetration.freeElectronCoherenceNm_bracket",
   "PhysProof.AluminumPippardPenetration.pippard_freeElectron_consistent",
   "PhysProof.AluminumPippardPenetration.pippard_at_freeElectronCoherence"
  ],
  "root_import": "PhysProof.Validation.CondensedMatter.AluminumPippardPenetration",
  "targets": {
-  "SuperconductorTest.london_penetration_al / LondonPenetrationAlTest [30,70] band": "local free-electron London depth proved to miss (12.504-12.505 nm; every n >= 3.2e28 m^-3). Pippard extreme-anomalous depth proved inside the band with Tinkham's xi0 interval [1500,1700] nm and the free-electron lambda_L (35.6-42 nm, both surface conventions) and with all-free-electron inputs (diffuse 46.6-46.8, specular 41.4-41.6). Below the 1-sigma interval [45,55] only for the mixed pair; the all-free-electron diffuse depth lies inside it.",
-  "CondensedMatterClassicsTest.aluminum_coherence_length": "its measurement interval is the input of pippard_depth_mem, aluminumDiffuseDepth_mem and aluminumSpecularDepth_mem; the module now states that this is Tinkham's effective-v_F value (per the record and aluminum_coherence_free_electron_derivation_excluded), so pairing it with the free-electron lambda_L mixes two models, and gives the one-model alternative (freeElectronCoherenceNm, pippard_freeElectron_consistent)."
+  "SuperconductorTest.london_penetration_al / LondonPenetrationAlTest [30,70] band": "local free-electron London depth proved to miss (12.504-12.505 nm; every n >= 3.2e28 m^-3). The record is labelled 'London penetration depth' (lambda_L) in SuperconductorTest, but its 50 +- 5 nm is aluminium's bulk effective (nonlocal) penetration depth lambda(0) (Lopez-Nunez et al., arXiv:2311.14119v2, read 2026-11-19 UTC), so the local miss does not refute it; SuperconductorTest is left unchanged. Pippard extreme-anomalous depth proved inside the band with Tinkham's xi0 interval [1500,1700] nm and the free-electron lambda_L (35.6-42 nm, both surface conventions) and with all-free-electron inputs (diffuse 46.6-46.8, specular 41.4-41.6). Every convention lies below the 1-sigma interval [45,55] only for the mixed pair; with one-model inputs the diffuse depth lies inside it and the specular depth stays below it.",
+  "CondensedMatterClassicsTest.aluminum_coherence_length": "its measurement interval is the input of pippard_depth_mem, aluminumDiffuseDepth_mem and aluminumSpecularDepth_mem; the module states that this is Tinkham's effective-v_F value (per the record and aluminum_coherence_free_electron_derivation_excluded), so pairing it with the free-electron lambda_L mixes two models, and gives the one-model alternative (freeElectronCoherenceNm, pippard_freeElectron_consistent).",
+  "CondensedMatterClassicsTest.cm_classics_s991_bcsCoherence / cm_classics_s991_bcs_pippard_coherence_and_helium_ratio_matches_derived": "reused, not duplicated: freeElectronCoherenceNm is 10^9 * cm_classics_s991_bcsCoherence at the s991 inputs; freeElectronCoherenceNm_mem_Icc is the s991 [2362, 2363] conjunct; freeElectronCoherenceNm_bracket takes its upper end from it and adds only the strict lower end and the exclusion from the measurement interval [1500, 1700] (s991 excludes the different band [1400, 1800])."
  },
  "premise_corrections": [
   "The work item called sqrt3/(2pi) the specular coefficient and said diffuse scattering multiplies the depth by 9/8 (about 46 nm). With the Reuter-Sondheimer depth formulas (Gao 2008 Eqs. 2.35, 2.36, 2.39) and Pippard's large-q tail 3pi/(4 xi0 lambda_L^2 q), sqrt3/(2pi) is the diffuse coefficient and specular is 8/9 of the diffuse depth; proved here as diffuseDepth_pippardTail_cube, specularDepth_pippardTail_cube and specularDepth_eq_eight_ninths_diffuseDepth. The 46 nm variant counts 9/8 twice; ninthEighths_variant_enters_measurement records where it would land.",
@@ -598,11 +605,12 @@
   "Inputs are cited literals without uncertainty propagation: CODATA 2022 m_e and mu0 (read from NIST pages this run), exact e, n(Al) = 18.06e28 m^-3 (Ashcroft-Mermin Table 1.1, not opened; HyperPhysics quotes 18.1e28 from the same table), xi0 = 1600 +- 100 nm (Tinkham, in-tree). The London miss holds for every n >= 3.2e28 m^-3, so it does not rest on the density digits.",
   "The free-electron coherence length freeElectronCoherenceNm reuses the cited inputs of aluminum_coherence_free_electron_derivation_excluded (CODATA hbar, tabulated free-electron v_F = 2.03e6 m/s, Delta0 = 0.18 meV). The BCS formula xi0 = hbar v_F/(pi Delta) is cited, not derived. The theorem covers xi0 in [2350,2370] nm, which also contains the 2356.4 nm obtained from v_F = hbar (3 pi^2 n)^(1/3)/m_e at the cited density (numeric only).",
   "Partially specular surfaces are not treated; pippard_depth_mem covers every coefficient between the two pure conventions, but no theorem says a partially specular surface yields such a coefficient.",
-  "Finite temperature, Fermi-surface anisotropy and finite-xi0/lambda corrections to the extreme limit are not analysed. The comparison with the recorded 50 +- 5 nm: the mixed pair (Tinkham's effective-v_F xi0 = 1600 +- 100 nm with the free-electron lambda_L) gives 35.6-42 nm, below [45,55]; since xi0*lambda_L^2 does not depend on the carrier mass when both inputs use one mass (coherence_london_product_mass_free), the all-free-electron pair gives diffuse 46.6-46.8 nm (inside) and specular 41.4-41.6 nm (below) (pippard_freeElectron_consistent). 'lam < 45' is a property of the mixed inputs, not a physical residual. Which surface convention fits the measured samples is not decided, and no agreement with the measurement is claimed. The effective-mass reading (m* ~ 1.48 m_e, lambda_L ~ 15.2 nm) is numeric only (numeric_checks.out).",
+  "Finite temperature, Fermi-surface anisotropy and finite-xi0/lambda corrections to the extreme limit are not analysed. The comparison with the recorded 50 +- 5 nm: the mixed pair (Tinkham's effective-v_F xi0 = 1600 +- 100 nm with the free-electron lambda_L) gives 35.6-42 nm, below [45,55]; since xi0*lambda_L^2 does not depend on the carrier mass when both inputs use one mass (coherence_london_product_mass_free), the all-free-electron pair gives diffuse 46.6-46.8 nm (inside) and specular 41.4-41.6 nm (below) (pippard_freeElectron_consistent). Only the claim that every surface convention stays below 45 nm comes from the mixed inputs. With one-model inputs the diffuse depth enters [45, 55] (46.6-46.8 nm), while the specular depth stays below it (41.4-41.6 nm; 42-43.9 nm with Tinkham's 1600 +- 100 nm and the 16 nm literal lambda_L, pippard_with_literal_16nm). Whether a shortfall remains therefore depends on the surface convention, which is not decided here. Which surface convention fits the measured samples is not decided, and no agreement with the measurement is claimed. The effective-mass reading (m* ~ 1.48 m_e, lambda_L ~ 15.2 nm) is numeric only (numeric_checks.out).",
+  "The 50 +- 5 nm record (london_penetration_al) is labelled 'London penetration depth lambda_L' in SuperconductorTest, but it is aluminium's bulk effective (nonlocal) penetration depth lambda(0): Lopez-Nunez et al., 'Superconducting penetration depth of Aluminum thin films', arXiv:2311.14119v2 (2025), https://arxiv.org/abs/2311.14119, read 2026-11-19 UTC, quote lambda_bulk = 50 nm (citing de Gennes and Faber & Pippard 1955) against the London value 15.7 nm, and measure 54 +- 1 nm on their thickest films. The module's local London value is the free-electron 12.5 nm; the in-tree 16 nm literal is a different estimate of the local London depth. SuperconductorTest is left unchanged; the label is not corrected here.",
   "No @experiment entry or TestablePrediction instance is added; SuperconductorTest and CondensedMatterClassicsTest are unchanged."
  ],
  "uncertainty": "Kernel-checked statements are exact. Physical uncertainty sits in the cited formulas (London, BCS coherence length, Pippard tail, Reuter-Sondheimer boundary formulas) and in the inputs. The convention correction (diffuse vs specular) rests on the depth formulas as quoted in Gao (2008) and on the kernel normalization in Arovas's notes, both secondary sources; the primary Pippard paper was not readable. Whether the depth reaches the recorded interval depends on input consistency and surface convention (proved sensitivity statements), so the module makes no agreement claim. The pippard_regime_selfconsistent check (lam/xi0 < 0.03) supports using the extreme limit but is not an error bound.",
- "events_emitted": 13,
+ "events_emitted": 14,
  "repair_round": {
   "review_findings_fixed": [
    "major (claims): the 'below the recorded 1-sigma interval' result paired the free-electron lambda_L with Tinkham's effective-v_F xi0 without saying so. Fixed: header, @dashboard desc/relevance, PLAIN, Inputs, What-is-proved, Controls, What-is-not-proved and the docstrings of pippard_in_band_below_measurement, aluminumDiffuseDepth_mem, aluminumSpecularDepth_mem now state the mixing and cite aluminum_coherence_length and aluminum_coherence_free_electron_derivation_excluded; added coherence_london_product_mass_free, coherence_london_product_eq, coherence_london_product_mixed, freeElectronCoherenceNm(+_bracket), pippard_freeElectron_consistent, pippard_at_freeElectronCoherence; 'the gap is not explained' replaced by this account. No statement was weakened; pippard_in_band_below_measurement is unchanged and its docstring now names the mixed inputs.",
@@ -611,5 +619,37 @@
    "minor: PLAIN no longer calls 1600 nm 'the measured pair size'; it says Tinkham's coherence length, fitted with an effective electron speed."
   ],
   "previous_head": "ae6937b72fa1f96702b8d138d891b976706df088"
+ },
+ "review_round_2": {
+  "previous_head": "f1ea3c03e46002e2045b5191dfb57a1825aef58e",
+  "issues_fixed": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "The round-1 repair said 'the value below 45 nm is a property of the mixed inputs, not a physical residual'. That is true only for the claim that every surface convention stays below 45 nm: with one-model inputs the specular depth is still below 45 nm (41.4-41.6 nm, pippard_freeElectron_consistent; 42-43.9 nm with the 16 nm literal, pippard_with_literal_16nm).",
+    "fix": "Replaced with the convention-specific statement ('Only the claim that every surface convention stays below 45 nm comes from the mixed inputs. With one-model inputs the diffuse depth enters [45, 55] (46.6-46.8 nm) while the specular depth stays below it (41.4-41.6 nm; 42-43.9 nm with the 16 nm literal). Whether a shortfall remains depends on the surface convention, which is not decided here.') in the @dashboard relevance line, the Controls bullet, the section doc 'The inputs come from two models' and receipt limitations[5]. The same overclaim was also tightened in the What-is-proved bullet and docstring of pippard_in_band_below_measurement and in the docstring of pippard_freeElectron_consistent. No theorem statement changed."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "freeElectronCoherenceNm and freeElectronCoherenceNm_bracket re-defined and re-bracketed the in-tree cm_classics_s991_bcsCoherence value without citing cm_classics_s991_bcs_pippard_coherence_and_helium_ratio_matches_derived, which already proves [2362, 2363].",
+    "fix": "freeElectronCoherenceNm is now 10 ^ 9 * cm_classics_s991_bcsCoherence (1054571817 / 10 ^ 43) (203 * 10 ^ 4) (28839179412 / 10 ^ 33) (same value, definitionally). New freeElectronCoherenceNm_mem_Icc is the s991 bracket conjunct (.2.1), labelled as a restatement, not a new bound. freeElectronCoherenceNm_bracket keeps its statement; its upper end now comes from the s991 bracket and only the strict lower end and the exclusion from [1500, 1700] are proved here (s991 excludes the different band [1400, 1800]). The Inputs bullet, What-is-proved bullet and docstrings cite the s991 declarations. 67 theorems now (was 66), each assert_pure_kernel."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "SuperconductorTest labels london_penetration_al 'London penetration depth' lambda_L = 50 +- 5 nm, while the module proves a local London lambda_L of 12.5 nm and the tree elsewhere quotes lambda_L = 16 nm; the module never said the record's 50 nm is the effective depth, so a reader could take it to refute the record.",
+    "fix": "Added an Inputs bullet 'The recorded depth' and a sentence in the londonDepthNm_misses docstring: the record is labelled lambda_L in SuperconductorTest, but 50 +- 5 nm is aluminium's bulk effective (nonlocal) penetration depth lambda(0); the local London value is the module's free-electron 12.5 nm, and the in-tree 16 nm literal is a different estimate of the local London depth; SuperconductorTest is left unchanged. The @dashboard desc carries a short parenthetical saying the same. The effective-depth reading is sourced from a page fetched in this run: Lopez-Nunez et al., arXiv:2311.14119v2, https://arxiv.org/abs/2311.14119 (abstract and PDF), read 2026-11-19 UTC; added to the @dashboard ref line."
+   }
+  ],
+  "other_changes": [
+   "With weak.linter.mathlibStandardSet now applied by lean-check.sh, the module produced one style warning (`show` changing the goal at the diffAnti_continuousWithinAt congr step). Replaced by `change`; the check output now has no warning lines.",
+   "Scratch axiom-report probe gained a module doc-string so its output has no warning lines; the mutant probe is unchanged (its one warning is the same header lint on the probe file)."
+  ],
+  "commit_message_corrections": [
+   "f1ea3c03e ('Aluminium's Pippard depth sat below 50 nm because two models were mixed; one-model inputs put the diffuse depth inside') is loose: the one-model diffuse depth (46.7 nm) is also below 50 nm, and the one-model specular depth (41.4-41.6 nm) is still below the 1-sigma interval [45, 55]. What the model mix explains is only that every surface convention fell below [45, 55]. The pushed message stays as it is; this receipt and the round-2 commit message state the correction."
+  ],
+  "events": "No event emitted in round 2: none of the three issues concerns a live-feed event, and the round-1 events do not repeat the 'not a physical residual' wording. events_emitted is the count of JOURNAL/events/1062 records with investigation_id claude-aluminum-london-pippard-penetration-2026-11-19 (14, measured at round-2 commit time; round 1 recorded 13).",
+  "statements_changed": "none; one theorem added (freeElectronCoherenceNm_mem_Icc), one definition body rewritten to the in-tree s991 function with the same value"
  }
 }
