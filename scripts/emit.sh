@@ -670,7 +670,7 @@ fi
 # ── Truncate fields (text only — SVGs are unlimited) ─────────────────
 # The caps and the cuts are unchanged. Session 1062 makes a cut audible: just
 # before it, one stderr WARNING names the field, its length and how much of it
-# the stored event drops, so the author can re-emit a shorter text instead of
+# the cut drops, so the author can re-emit a shorter text instead of
 # finding a clipped record on the feed. Measured on JOURNAL/events/ at the
 # change: 497 of 6915 archived non-SVG messages are exactly 600 long, against
 # at most 4 at each length from 590 to 599, so most of those 497 were cut.
@@ -683,6 +683,10 @@ fi
 # Units. ${#VAR} and ${VAR:0:N} count in the shell's locale: characters under
 # a UTF-8 locale, bytes under LC_ALL=C. The warning reports the same unit the
 # cut used, and names it by measuring one two-byte UTF-8 character (U+00E9).
+# Known and unchanged here: under LC_ALL=C a byte cut through a multibyte
+# character leaves invalid UTF-8, session-record.py then refuses the payload
+# and the event is neither archived nor sent (exit 1). The warning still
+# prints first, which is why it says what the cut does, not what is stored.
 # On a proved event whose target is in .sorry-db the length includes the
 # "[rated ...]" note appended above; the warning says so.
 _EMIT_TARGET_CAP=120
@@ -690,7 +694,7 @@ _EMIT_MESSAGE_CAP=600
 _emit_cut_warning() {  # <field> <length> <cap> [<note>]
     local unit=characters sample=$'\xc3\xa9'
     [ "${#sample}" -eq 1 ] || unit=bytes
-    printf 'emit.sh: WARNING — %s is %d %s%s; the stored event keeps the first %d and drops %d.\n' \
+    printf 'emit.sh: WARNING — %s is %d %s%s; truncated to the first %d, dropping %d.\n' \
         "$1" "$2" "$unit" "${4:-}" "$3" "$(( $2 - $3 ))" >&2
 }
 if [ "${#TARGET}" -gt "$_EMIT_TARGET_CAP" ]; then

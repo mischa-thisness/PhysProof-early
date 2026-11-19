@@ -4,7 +4,7 @@
 scripts/emit.sh keeps the first 600 characters of a text message (SVG payloads
 and sysmetrics/vitals telemetry are exempt) and the first 120 of a target.
 Session 1062 added one stderr WARNING per cut naming the field, its length and
-how much the stored event drops. This test pins both halves:
+how much the cut drops. This test pins both halves:
 
   * the warning fires exactly when a cut happens, on stderr only, with the
     right numbers and unit, and never for an exempt payload or a field at or
@@ -28,7 +28,10 @@ green run of the real script is evidence the checks can see those defects.
 
 Scope: this covers the activity-event path of emit.sh (the default command).
 The --context/--limits/--vitals subcommands re-enter that path with short
-messages or an exempt type; they are not run here.
+messages or an exempt type; they are not run here. The C-locale case uses a
+message whose 600-byte cut falls between characters: a cut through a
+multibyte character makes session-record.py refuse the payload (exit 1, no
+archive), before and after this change alike, and is not pinned here.
 
     python3 tests/test-emit-truncation-warning.py      # exit 0 = all pass
 """
@@ -50,8 +53,8 @@ ENRICH_NOTE = ', including the .sorry-db note emit.sh appended to this proved ev
 WARNING = re.compile(
     r'^emit\.sh: WARNING \u2014 (?P<field>target|message) is (?P<total>\d+) '
     r'(?P<unit>characters|bytes)(?P<note>, including the \.sorry-db note emit\.sh '
-    r'appended to this proved event)?; the stored event keeps the first '
-    r'(?P<kept>\d+) and drops (?P<dropped>\d+)\.$')
+    r'appended to this proved event)?; truncated to the first '
+    r'(?P<kept>\d+), dropping (?P<dropped>\d+)\.$')
 
 
 def text(n, alphabet='abcdefghijklmnopqrstuvwxyz0123456789'):
