@@ -79,9 +79,10 @@ import PhysProof.Util.AssertPureKernel
 `HulseTaylorPetersMathews` transcribes the eccentricity enhancement
 `f(e) = (1 + 73/24 e² + 37/96 e⁴) / (1 − e²)^(7/2)` and the period derivative
 `Ṗ_b = −(192π/5) T_⊙^(5/3) (P_b/2π)^(−5/3) f(e) m₁ m₂ (m₁+m₂)^(−1/3)` from WH2016 Eq. 22, with
-the note "Cited, not derived from the field equations". This file computes both from two
-cited inputs one level lower: the instantaneous quadrupole luminosity of a Keplerian binary
-(Peters & Mathews 1963, Eq. 15) and Newtonian Kepler orbits.
+the note "Cited, not derived from the field equations". This file computes both from cited
+inputs one level lower: the instantaneous quadrupole luminosity of a Keplerian binary
+(Peters & Mathews 1963, Eq. 15), Newtonian Kepler orbits, and, for `Ṗ_b` only, the
+orbit-averaged energy balance `dE/dt = −⟨L⟩`.
 
 ## The mechanism
 
@@ -117,8 +118,9 @@ and `P/2π` as cubes of their cube roots turns the result into WH2016 Eq. 22 wit
   the Kepler period. So the weight `(r²/h)/T` integrates to one over a turn.
   The latter rests on `integral_inv_one_add_mul_cos_sq`:
   `∫₀^{2π} dφ / (1 + e cos φ)² = 2π / ((1 − e²) √(1 − e²))` for `e² < 1`.
-* `orbitAverageLuminosity_eq` (main result): for `G (m₁+m₂) > 0`, `a > 0`, `e² < 1` and any `c`,
-  the Kepler-weighted average of `petersMathewsLuminosity` equals
+* `orbitAverageLuminosity_eq` (main result): for `G (m₁+m₂) > 0`, `a > 0`, `e² < 1` and every
+  real `c` (the identity is algebraic in `c`; physically `c > 0`), the Kepler-weighted
+  average of `petersMathewsLuminosity` equals
   `(32/5) · G⁴ m₁² m₂² (m₁+m₂)/(a⁵ c⁵) · petersMathewsEnhancement e`.
 * `keplerPeriod_keplerSemiMajorAxis`: the semi-major axis that Kepler's third law assigns to
   the period `P > 0` has Kepler period `P`.
@@ -158,8 +160,9 @@ and `P/2π` as cubes of their cube roots turns the result into WH2016 Eq. 22 wit
   the change of variables `t ↦ φ(t)`. It is not formalised as an integral over time here; the
   kernel checks only that the weight integrates to `T`.
 * The orbit-averaged energy balance `dE/dt = −⟨L⟩` (adiabatic inspiral). It is a hypothesis of
-  `pbdot_iff_energy_balance`, not a theorem. The eccentricity evolves too (Peters 1964), but
-  `E` depends on `a` alone, so `ė` does not enter `Ṗ`.
+  `pbdot_iff_energy_balance`, not a theorem. The eccentricity also evolves under radiation
+  reaction (Peters 1964, named for context only, not read or used here), but `E` depends on
+  `a` alone, so `ė` does not enter `Ṗ`.
 * Equation numbers of Peters & Mathews 1963 are as quoted by Mead (2015), arXiv:1503.04866v1,
   Eqs. 41–44. The original Phys. Rev. paper was not read in this session.
 
@@ -312,8 +315,8 @@ theorem one_add_mul_cos_pos {e : ℝ} (he : e ^ 2 < 1) (φ : ℝ) : 0 < 1 + e * 
   nlinarith [mul_nonneg (sq_nonneg e) (sub_nonneg.2 hc)]
 
 /-- **The Kepler weight in closed form.** For `GM > 0`, `a > 0`, `e² < 1`:
-    `r²/h = √(a³/GM) (1 − e²) √(1 − e²) / (1 + e cos φ)²`, i.e. `(T/2π)(1 − e²)^(3/2)/(1 +
-    e cos φ)²`. The hinge is `h · √(a³/GM) = a² √(1 − e²)`. -/
+    `r²/h = √(a³/GM) (1 − e²) √(1 − e²) / (1 + e cos φ)²`, which is
+    `(T/2π) (1 − e²)^(3/2) / (1 + e cos φ)²`. The hinge is `h · √(a³/GM) = a² √(1 − e²)`. -/
 theorem keplerTimeWeight_eq {GM a e : ℝ} (hGM : 0 < GM) (ha : 0 < a) (he : e ^ 2 < 1)
     (φ : ℝ) :
     keplerTimeWeight GM a e φ =
@@ -428,8 +431,8 @@ theorem keplerTimeWeight_integral {GM a e : ℝ} (hGM : 0 < GM) (ha : 0 < a)
   field_simp
 
 /-- **The Peters–Mathews factor as an orbit average (main result).** For `G (m₁+m₂) > 0`,
-    `a > 0` and `e² < 1` (a bound orbit), and any `c`, the Kepler-weighted time average of the
-    cited instantaneous luminosity is
+    `a > 0` and `e² < 1` (a bound orbit), and every real `c`, the Kepler-weighted time average
+    of the cited instantaneous luminosity is
     `(32/5) · G⁴ m₁² m₂² (m₁+m₂)/(a⁵ c⁵) · petersMathewsEnhancement e`, the in-tree
     `f(e) = (1 + 73/24 e² + 37/96 e⁴)/(1 − e²)^(7/2)`. -/
 theorem orbitAverageLuminosity_eq {G c m1 m2 a e : ℝ} (hGM : 0 < G * (m1 + m2))
