@@ -1,0 +1,798 @@
+{
+ "task": "claude-thermo-limit-hrep-pins-family-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/thermo-limit-hrep-pins-family-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "informs_decision": "s919-degenerate-restatement-queue (item RQ-7, s919-restate-thermo-limit-hdec; proposal ancestor prop-2026-08-10-001, expired 2026-09-09); depends on the open decision s920-ostheory-test-function-restatement",
+ "kind": "META evidence (no in-tree change, no .sorry-db label change, no count change)",
+ "verdict": "RQ-7 is insufficient while s920 is open, not wrong: _hrep alone pins the family to trivialSchwingerFunction for L >= 1, so every candidate RQ-7 form of both axioms and of the four consumers is provable as typed; RQ-7 does remove the s803 homogeneity collapse (Part I).",
+ "files": [
+  {
+   "path": "META/s1062-thermo-limit-hrep-collapse/ThermoLimitHrepCollapse.lean",
+   "sha256": "74e8f409a6f980503b1f7b21364a6b078fbc9b5a511f9b400e693f8b700f4f76",
+   "lines": 1035
+  },
+  {
+   "path": "META/s1062-thermo-limit-hrep-collapse/README.md",
+   "sha256": "137d822109b396155ab26a76878022ca01d6275724811be551fe35ba4469ee78",
+   "lines": 160
+  },
+  {
+   "path": "META/s1062-thermo-limit-hrep-collapse/controls/M1DropHrepCluster.lean",
+   "sha256": "70f26d21ff24cf51434d9b70de522c5410bbaf527b33ecc0525077a957dfa7ef",
+   "lines": 24
+  },
+  {
+   "path": "META/s1062-thermo-limit-hrep-collapse/controls/M1DropHrepClusterTwin.lean",
+   "sha256": "56961ff8bead5d4d6d7f3115799b324bbb11415837bc34a45f7a9dce83c50357",
+   "lines": 23
+  },
+  {
+   "path": "META/s1062-thermo-limit-hrep-collapse/controls/M2DropHrepTemperedness.lean",
+   "sha256": "288a5319a3fd064b020a43256dffd587dc621ac6f14ba6bf5de6e96cdc064591",
+   "lines": 21
+  },
+  {
+   "path": "META/s1062-thermo-limit-hrep-collapse/controls/M2DropHrepTemperednessTwin.lean",
+   "sha256": "fd2d4031de7500805acc211769546e1db78313a39e28cb6d091e624542895665",
+   "lines": 20
+  },
+  {
+   "path": "META/s1062-thermo-limit-hrep-collapse/controls/M3DropHuniformConstruct.lean",
+   "sha256": "0fe7e6faa5374207fb45d4e49faea67caee6bb9ca1dba451a471b7bda9de930d",
+   "lines": 23
+  },
+  {
+   "path": "META/s1062-thermo-limit-hrep-collapse/controls/M3DropHuniformConstructTwin.lean",
+   "sha256": "c50a5dfff47417b6a0679ec95a071edb2ac6aaefa9d525ff802d1cbe0d6e0d16",
+   "lines": 26
+  },
+  {
+   "path": "META/s1062-thermo-limit-hrep-collapse/controls/M4NegativeC.lean",
+   "sha256": "d0680fb011408801f3eabb0f5c0b550ba4463bcae41fd7cce3c96ff0b5f636c7",
+   "lines": 21
+  },
+  {
+   "path": "META/s1062-thermo-limit-hrep-collapse/controls/M4NegativeCTwin.lean",
+   "sha256": "054669ac4de097f94b2802ced03d693f5fa7ba33576028937b86a1b6bf395198",
+   "lines": 19
+  },
+  {
+   "path": "META/s1062-thermo-limit-hrep-collapse/controls/M5PinAtZero.lean",
+   "sha256": "bdfc8bafa708e39ebebc925482643d48bf01e15f32764733ce13eb02fbe07549",
+   "lines": 17
+  },
+  {
+   "path": "META/s1062-thermo-limit-hrep-collapse/controls/M5PinAtZeroTwin.lean",
+   "sha256": "2d1841be254fe7e3a12ee6e86bfd5b11713f8ca54c0a6c519dd91f91477424d0",
+   "lines": 14
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-thermo-limit-hrep-pins-family-2026-11-16 META/s1062-thermo-limit-hrep-collapse/ThermoLimitHrepCollapse.lean --olean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.S1062ThermoHrep.linearFamily_not_hrep' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Constructive.constructInfiniteVolumeLimit' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition,\n PhysProof.Constructive.mathlib_debt_limit_temperedness]",
+   "note": "final run 2026-11-19T01:25Z; 75 '#print axioms' lines: 74 for PhysProof.S1062ThermoHrep.* all [propext, Classical.choice, Quot.sound], plus the baseline line for PhysProof.Constructive.constructInfiniteVolumeLimit naming both mathlib_debt_limit_* axioms; 6 #check lines; no errors, no warnings; all 74 assert_pure_kernel guards pass"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-thermo-limit-hrep-pins-family-2026-11-16 META/s1062-thermo-limit-hrep-collapse/controls/M1DropHrepCluster.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-thermo-limit-hrep-collapse/controls/M1DropHrepCluster.lean:20:67: error: unsolved goals\nd : ℕ\nfamily : FiniteVolumeSchwingerFamily d\nm C : ℝ\nhm : 0 < m\nhC : 0 < C\nhdec :\n  ∀ (L n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),\n    0 < L → |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤ C * Real.exp (-m * ↑L)\n⊢ familyReproducedByOSTheory d family",
+   "note": "final run against the overlay olean of the final main file (2026-11-19T01:26Z)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-thermo-limit-hrep-pins-family-2026-11-16 META/s1062-thermo-limit-hrep-collapse/controls/M1DropHrepClusterTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)",
+   "note": "final run against the overlay olean of the final main file (2026-11-19T01:26Z)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-thermo-limit-hrep-pins-family-2026-11-16 META/s1062-thermo-limit-hrep-collapse/controls/M2DropHrepTemperedness.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-thermo-limit-hrep-collapse/controls/M2DropHrepTemperedness.lean:17:83: error: unsolved goals\nd : ℕ\nfamily : FiniteVolumeSchwingerFamily d\nm C : ℝ\nhm : 0 < m\nhC : 0 < C\nhdec : HdecRQ7 family m C l1Weight\n⊢ familyReproducedByOSTheory d family",
+   "note": "final run against the overlay olean of the final main file (2026-11-19T01:26Z)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-thermo-limit-hrep-pins-family-2026-11-16 META/s1062-thermo-limit-hrep-collapse/controls/M2DropHrepTemperednessTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)",
+   "note": "final run against the overlay olean of the final main file (2026-11-19T01:26Z)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-thermo-limit-hrep-pins-family-2026-11-16 META/s1062-thermo-limit-hrep-collapse/controls/M3DropHuniformConstruct.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-thermo-limit-hrep-collapse/controls/M3DropHuniformConstruct.lean:20:54: error: unsolved goals\nd : ℕ\nfamily : FiniteVolumeSchwingerFamily d\nΔ₀ : ℝ\nhΔ₀ : 0 < Δ₀\n_hdecay :\n  ∃ m C,\n    0 < m ∧\n      0 < C ∧\n        ∀ (L n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),\n          0 < L → |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤ C * Real.exp (-m * ↑L)\n⊢ familyReproducedByOSTheory d family",
+   "note": "final run against the overlay olean of the final main file (2026-11-19T01:26Z)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-thermo-limit-hrep-pins-family-2026-11-16 META/s1062-thermo-limit-hrep-collapse/controls/M3DropHuniformConstructTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)",
+   "note": "final run against the overlay olean of the final main file (2026-11-19T01:26Z)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-thermo-limit-hrep-pins-family-2026-11-16 META/s1062-thermo-limit-hrep-collapse/controls/M4NegativeC.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-thermo-limit-hrep-collapse/controls/M4NegativeC.lean:21:2: error: linarith failed to find a contradiction\nL n : ℕ\nf : EuclideanSpace ℝ (Fin (4 * n)) → ℝ\nhL : 0 < L\na✝ : -1 * Real.exp (-1 * ↑L) < 0\n⊢ False\nfailed",
+   "note": "final run against the overlay olean of the final main file (2026-11-19T01:26Z)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-thermo-limit-hrep-pins-family-2026-11-16 META/s1062-thermo-limit-hrep-collapse/controls/M4NegativeCTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)",
+   "note": "final run against the overlay olean of the final main file (2026-11-19T01:26Z)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-thermo-limit-hrep-pins-family-2026-11-16 META/s1062-thermo-limit-hrep-collapse/controls/M5PinAtZero.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-thermo-limit-hrep-collapse/controls/M5PinAtZero.lean:17:2: error: Tactic `decide` proved that the proposition\n  0 < 0\nis false",
+   "note": "final run against the overlay olean of the final main file (2026-11-19T01:26Z)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-thermo-limit-hrep-pins-family-2026-11-16 META/s1062-thermo-limit-hrep-collapse/controls/M5PinAtZeroTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)",
+   "note": "final run against the overlay olean of the final main file (2026-11-19T01:26Z)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.S1062ThermoHrep.ClusterConclusion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.HdecRQ7": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.TemperednessConclusion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.candidate_cluster_without_hrep_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.candidate_construct_without_huniform_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.candidate_rq7_cluster_decomposition": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.candidate_rq7_constructInfiniteVolumeLimit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.candidate_rq7_temperedness": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.candidate_temperedness_without_hrep_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.cluster_axiom_type_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.cluster_decomposition_exact_type": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.cluster_type_without_hrep_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.constTwoFamily": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.constTwoFamily_hdec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.constTwoFamily_hdecRQ7": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.constTwoFamily_not_hrep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.constructInfiniteVolumeLimit_exact_type": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.construct_type_without_huniform_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.evalFamily": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.evalFamily_hdec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.evalFamily_hdecRQ7": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.evalFamily_not_hrep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.evalPt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.evalSeminorm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.evalSeminorm_add_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.evalSeminorm_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.evalSeminorm_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.exp_gap_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.familyReproduced_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.family_eq_trivialSchwinger_of_hrep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.family_eq_trivial_of_hrep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.floorFamily": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.floorFamily_hrep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.floorFamily_hypotheses": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.hdecRQ7_of_hrep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.hdec_of_hrep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.hdec_of_hrep_needs_nonneg_C": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.hrep_of_huniform": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.l1Weight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.l1Weight_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.limUnder_eq_trivial_of_hrep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.limitTheory_eq_trivial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.linearFamily": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.linearFamily_diff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.linearFamily_hdecRQ7": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.linearFamily_linear": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.linearFamily_not_const": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.linearFamily_not_hdec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.linearFamily_not_hrep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.nonempty_limitData_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.nonempty_limitData_of_hrep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.not_clusterConclusion_constTwo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.not_nonempty_limitData_constTwo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.not_temperednessConclusion_eval": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.pin_needs_pos_volume": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.recipTime": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.recipTime_supp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.schwingerLimitRQ7": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.schwingerLimitRQ7_constTwo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.schwingerLimitRQ7_eq_schwinger_limit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.schwingerLimitRQ7_eq_trivial_of_hrep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.schwingerLimitRQ7_eval": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.schwinger_limit_constTwo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.schwinger_limit_eq_trivial_of_hrep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.schwinger_limit_eval": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.temperedness_axiom_type_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.temperedness_exact_type": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.temperedness_type_without_hrep_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.tendsto_trivial_of_hrep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.thermodynamic_limit_exists_unconditional_exact_type": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.thermodynamic_limit_preserves_OS_unconditional_exact_type": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.thermodynamic_limit_preserves_gap_unconditional_exact_type": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.trivial_clusterConclusion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062ThermoHrep.trivial_temperednessConclusion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "baseline_axioms": {
+  "PhysProof.Constructive.constructInfiniteVolumeLimit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+   "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+  ]
+ },
+ "controls": [
+  {
+   "name": "M1DropHrepCluster (mutant: mathlib_debt_limit_cluster_decomposition's type minus _hrep, proof of cluster_decomposition_exact_type)",
+   "kind": "mutant-compile-failure",
+   "expected": "fail at the goal familyReproducedByOSTheory d family, which hdec does not supply",
+   "observed": "exit 1; META/s1062-thermo-limit-hrep-collapse/controls/M1DropHrepCluster.lean:20:67: error: unsolved goals [hypotheses elided] ⊢ familyReproducedByOSTheory d family"
+  },
+  {
+   "name": "M1DropHrepClusterTwin (unmutated twin of M1)",
+   "kind": "positive-control",
+   "expected": "pass (shows M1 fails because _hrep was dropped, not for a type error)",
+   "observed": "exit 0; no output"
+  },
+  {
+   "name": "M2DropHrepTemperedness (mutant: candidate RQ-7 temperedness with the L1 weight, minus _hrep)",
+   "kind": "mutant-compile-failure",
+   "expected": "fail at the goal familyReproducedByOSTheory d family",
+   "observed": "exit 1; META/s1062-thermo-limit-hrep-collapse/controls/M2DropHrepTemperedness.lean:17:83: error: unsolved goals d : ℕ family : FiniteVolumeSchwingerFamily d m C : ℝ hm : 0 < m hC : 0 < C hdec : HdecRQ7 family m C l1Weight ⊢ familyReproducedByOSTheory d family"
+  },
+  {
+   "name": "M2DropHrepTemperednessTwin",
+   "kind": "positive-control",
+   "expected": "pass",
+   "observed": "exit 0; no output"
+  },
+  {
+   "name": "M3DropHuniformConstruct (mutant: constructInfiniteVolumeLimit's type minus huniform, hdecay kept)",
+   "kind": "mutant-compile-failure",
+   "expected": "fail at the goal familyReproducedByOSTheory d family, which hdecay does not supply",
+   "observed": "exit 1; META/s1062-thermo-limit-hrep-collapse/controls/M3DropHuniformConstruct.lean:20:54: error: unsolved goals [hypotheses elided] ⊢ familyReproducedByOSTheory d family"
+  },
+  {
+   "name": "M3DropHuniformConstructTwin",
+   "kind": "positive-control",
+   "expected": "pass",
+   "observed": "exit 0; no output"
+  },
+  {
+   "name": "M4NegativeC (mutant: hdec_of_hrep at C = -1 on floorFamily 4 0)",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: after the pin the goal 0 <= -exp(-L) is false",
+   "observed": "exit 1; META/s1062-thermo-limit-hrep-collapse/controls/M4NegativeC.lean:21:2: error: linarith failed to find a contradiction L n : ℕ f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ hL : 0 < L a✝ : -1 * Real.exp (-1 * ↑L) < 0 ⊢ False failed"
+  },
+  {
+   "name": "M4NegativeCTwin (C = 1)",
+   "kind": "positive-control",
+   "expected": "pass",
+   "observed": "exit 0; no output"
+  },
+  {
+   "name": "M5PinAtZero (mutant: the pin at L = 0 for floorFamily 4 2)",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: the route asks for 0 < 0",
+   "observed": "exit 1; META/s1062-thermo-limit-hrep-collapse/controls/M5PinAtZero.lean:17:2: error: Tactic `decide` proved that the proposition 0 < 0 is false"
+  },
+  {
+   "name": "M5PinAtZeroTwin (L = 1)",
+   "kind": "positive-control",
+   "expected": "pass",
+   "observed": "exit 0; no output"
+  },
+  {
+   "name": "cluster_type_without_hrep_false",
+   "kind": "kernel-proved negation",
+   "expected": "the in-tree cluster axiom type with _hrep removed is false",
+   "observed": "proved, pure kernel; witness constTwoFamily 4 (S = 2), m = C = 1; at n = 1, k = 0 the gap |2 - 4| = 2 is not < 1"
+  },
+  {
+   "name": "candidate_cluster_without_hrep_false",
+   "kind": "kernel-proved negation",
+   "expected": "the candidate RQ-7 cluster form with _hrep removed is false for every nonnegative weight w",
+   "observed": "proved, pure kernel, universally in w (constTwoFamily_hdecRQ7)"
+  },
+  {
+   "name": "temperedness_type_without_hrep_false",
+   "kind": "kernel-proved negation",
+   "expected": "the in-tree temperedness axiom type with _hrep removed is false",
+   "observed": "proved, pure kernel; witness evalFamily 4 (point evaluation at (0, e0)), g = 1, f = recipTime (1/y0 on y0 > 0): value 1/(1 - s), unbounded on 0 <= s < 1"
+  },
+  {
+   "name": "candidate_temperedness_without_hrep_false",
+   "kind": "kernel-proved negation",
+   "expected": "false for every nonnegative weight w",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "construct_type_without_huniform_false",
+   "kind": "kernel-proved negation",
+   "expected": "constructInfiniteVolumeLimit's type with huniform removed is false",
+   "observed": "proved, pure kernel; witness constTwoFamily 4, Delta0 = 1: any limit theory has S0(1) = 1 (schwinger_zero), the family is constantly 2"
+  },
+  {
+   "name": "candidate_construct_without_huniform_false",
+   "kind": "kernel-proved negation",
+   "expected": "false for every nonnegative weight w",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "hdec_of_hrep_needs_nonneg_C",
+   "kind": "kernel-proved negation",
+   "expected": "hdec_of_hrep without C >= 0 is false",
+   "observed": "proved, pure kernel; C = -1, floorFamily 4 0"
+  },
+  {
+   "name": "pin_needs_pos_volume",
+   "kind": "kernel-proved negation",
+   "expected": "the pin without L >= 1 is false",
+   "observed": "proved, pure kernel; floorFamily 4 2 has S0(1) = 2 at L = 0"
+  },
+  {
+   "name": "linearFamily_hdecRQ7 + linearFamily_not_hdec + linearFamily_not_const + linearFamily_not_hrep",
+   "kind": "positive control on RQ-7 itself",
+   "expected": "RQ-7 removes the s803 homogeneity collapse: some linear, L-dependent family meets HdecRQ7 with a seminorm and fails the in-tree hdec",
+   "observed": "proved, pure kernel: S_L f = (1 + e^-L) f(p) meets HdecRQ7 1 1 evalSeminorm, fails the in-tree hdec for every m, C, is not constant in L; under the candidate hypotheses it is excluded by _hrep alone (linearFamily_not_hrep)"
+  },
+  {
+   "name": "floorFamily_hypotheses + three examples",
+   "kind": "non-vacuity",
+   "expected": "the hypotheses of the Part D/E theorems are jointly satisfiable",
+   "observed": "proved: floorFamily d c meets _hrep, the in-tree hdec (m = C = 1) and HdecRQ7 with the L1 weight; examples instantiate the candidate cluster theorem, the in-tree temperedness exact type, and limit data at Delta0 = 1000"
+  }
+ ],
+ "declarations": [
+  "ClusterConclusion",
+  "HdecRQ7",
+  "TemperednessConclusion",
+  "candidate_cluster_without_hrep_false",
+  "candidate_construct_without_huniform_false",
+  "candidate_rq7_cluster_decomposition",
+  "candidate_rq7_constructInfiniteVolumeLimit",
+  "candidate_rq7_temperedness",
+  "candidate_temperedness_without_hrep_false",
+  "cluster_axiom_type_eq",
+  "cluster_decomposition_exact_type",
+  "cluster_type_without_hrep_false",
+  "constTwoFamily",
+  "constTwoFamily_hdec",
+  "constTwoFamily_hdecRQ7",
+  "constTwoFamily_not_hrep",
+  "constructInfiniteVolumeLimit_exact_type",
+  "construct_type_without_huniform_false",
+  "evalFamily",
+  "evalFamily_hdec",
+  "evalFamily_hdecRQ7",
+  "evalFamily_not_hrep",
+  "evalPt",
+  "evalSeminorm",
+  "evalSeminorm_add_le",
+  "evalSeminorm_nonneg",
+  "evalSeminorm_smul",
+  "exp_gap_nonneg",
+  "familyReproduced_iff",
+  "family_eq_trivialSchwinger_of_hrep",
+  "family_eq_trivial_of_hrep",
+  "floorFamily",
+  "floorFamily_hrep",
+  "floorFamily_hypotheses",
+  "hdecRQ7_of_hrep",
+  "hdec_of_hrep",
+  "hdec_of_hrep_needs_nonneg_C",
+  "hrep_of_huniform",
+  "l1Weight",
+  "l1Weight_nonneg",
+  "limUnder_eq_trivial_of_hrep",
+  "limitTheory_eq_trivial",
+  "linearFamily",
+  "linearFamily_diff",
+  "linearFamily_hdecRQ7",
+  "linearFamily_linear",
+  "linearFamily_not_const",
+  "linearFamily_not_hdec",
+  "linearFamily_not_hrep",
+  "nonempty_limitData_iff",
+  "nonempty_limitData_of_hrep",
+  "not_clusterConclusion_constTwo",
+  "not_nonempty_limitData_constTwo",
+  "not_temperednessConclusion_eval",
+  "pin_needs_pos_volume",
+  "recipTime",
+  "recipTime_supp",
+  "schwingerLimitRQ7",
+  "schwingerLimitRQ7_constTwo",
+  "schwingerLimitRQ7_eq_schwinger_limit",
+  "schwingerLimitRQ7_eq_trivial_of_hrep",
+  "schwingerLimitRQ7_eval",
+  "schwinger_limit_constTwo",
+  "schwinger_limit_eq_trivial_of_hrep",
+  "schwinger_limit_eval",
+  "temperedness_axiom_type_eq",
+  "temperedness_exact_type",
+  "temperedness_type_without_hrep_false",
+  "tendsto_trivial_of_hrep",
+  "thermodynamic_limit_exists_unconditional_exact_type",
+  "thermodynamic_limit_preserves_OS_unconditional_exact_type",
+  "thermodynamic_limit_preserves_gap_unconditional_exact_type",
+  "trivial_clusterConclusion",
+  "trivial_temperednessConclusion"
+ ],
+ "root_import": null,
+ "targets": [
+  {
+   "target": "family_eq_trivial_of_hrep (schwingerAtVolume L n f = trivialOSTheory.schwingerFn n f for L >= 1)",
+   "status": "proved",
+   "decls": [
+    "family_eq_trivial_of_hrep",
+    "family_eq_trivialSchwinger_of_hrep",
+    "familyReproduced_iff"
+   ]
+  },
+  {
+   "target": "hdec_of_hrep for every m and C >= 0",
+   "status": "proved",
+   "decls": [
+    "hdec_of_hrep",
+    "hdecRQ7_of_hrep"
+   ]
+  },
+  {
+   "target": "candidate RQ-7 forms of both axioms, proved as typed (labelled candidate)",
+   "status": "proved",
+   "decls": [
+    "HdecRQ7",
+    "schwingerLimitRQ7",
+    "candidate_rq7_cluster_decomposition",
+    "candidate_rq7_temperedness",
+    "candidate_rq7_constructInfiniteVolumeLimit"
+   ]
+  },
+  {
+   "target": "exact types of constructInfiniteVolumeLimit and the three _unconditional consumers, pure kernel",
+   "status": "proved",
+   "decls": [
+    "constructInfiniteVolumeLimit_exact_type",
+    "thermodynamic_limit_exists_unconditional_exact_type",
+    "thermodynamic_limit_preserves_OS_unconditional_exact_type",
+    "thermodynamic_limit_preserves_gap_unconditional_exact_type"
+   ]
+  },
+  {
+   "target": "controls: without _hrep the cluster and temperedness conclusions are false; without huniform, constructInfiniteVolumeLimit's conclusion is false",
+   "status": "proved (kernel negations) plus mutant/twin pairs",
+   "decls": [
+    "cluster_type_without_hrep_false",
+    "candidate_cluster_without_hrep_false",
+    "temperedness_type_without_hrep_false",
+    "candidate_temperedness_without_hrep_false",
+    "construct_type_without_huniform_false",
+    "candidate_construct_without_huniform_false"
+   ]
+  }
+ ],
+ "limitations": [
+  "Everything rests on OSTheoryCollapse.OSTheory_eq_trivial (s920). After an OSTheory restatement under which that theorem fails, Part A no longer applies and RQ-7 must be re-tested as FOLLOWUPS section 5 says; this package says nothing about that situation.",
+  "The candidate RQ-7 forms are this package's transcription of FOLLOWUPS section 5 with the norm left as an arbitrary weight w (covering a Schwartz seminorm, the L1 norm and the Skolemised C_n(f)). They are not in-tree statements. A restatement that also changes _hrep, huniform, InfiniteVolumeLimitData or the limit's definition is not covered; schwingerLimitRQ7 keeps the in-tree limUnder body (equal to schwinger_limit by rfl).",
+  "The exact-type theorems for the two axioms were already proved in s919 META from hdec and _hrep together; what is new here is that no property of hdec is used, the candidate forms, the four consumers without the axioms, Part I and the controls. OSTheoryCollapse.lean lines 31-37 already stated the consequence in prose.",
+  "No physics is formalised: the results concern the in-tree types as typed. The two axioms stay axioms in the tree; nothing is retired or relabelled, and .sorry-db is unchanged (it records the three _unconditional theorems as done, proof kind genuine; constructInfiniteVolumeLimit has no record).",
+  "l1Weight is the Bochner integral of |f|, 0 on non-integrable f; it is used only as one nonnegative example weight.",
+  "Mutants M1 to M3 fail at an unsolved goal (the dropped hypothesis), not at a false arithmetic fact; that the dropped goal is undischargeable is shown by the kernel-proved negations, not by the mutants. M4 and M5 fail at a false arithmetic fact."
+ ],
+ "uncertainty": "Low on the mathematics: every claim is a pure-kernel theorem checked against main's build at base d1e7780fc, and the rfl theorems cluster_axiom_type_eq and temperedness_axiom_type_eq tie the abstracted predicates to the live axiom types. The interpretive claim (insufficient while s920 is open, not wrong) depends on reading FOLLOWUPS section 5 as proposing a restatement of hdec alone; if a combined restatement of hdec and OSTheory is intended, this package addresses only the hdec half. The check script elaborates against main's oleans, sound only while those match origin/main (the script's own caveat).",
+ "process_notes": [
+  "Scratch iterations in .scratch-work/ (untracked): T1 (pin, exact types), T2 (temperedness counterexample computation, rfl transcription), T3 (Part I). Two build errors on the way, both fixed: a deprecated if_neg (replaced by split_ifs) and a simp normal form ||M| + 1| <= M (closed with abs_of_pos).",
+  "M5 first used omega, whose message ('No usable constraints found') hid the false goal; switched to decide, which names 0 < 0 as false."
+ ],
+ "events_emitted": 9,
+ "events_detail": [
+  "strategy",
+  "insight",
+  "code",
+  "discovery",
+  "explain (depth 1)",
+  "connection (depth 1)",
+  "pattern",
+  "struggle (depth 1; emit.sh warns the type is deprecated)",
+  "proved (local check, pending integration)"
+ ]
+}
