@@ -1,0 +1,573 @@
+{
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "existing_entries": 637,
+ "new_entries": 4,
+ "checks": {
+  "ids-are-new": {
+   "ok": true,
+   "detail": []
+  },
+  "match-term-collisions": {
+   "ok": true,
+   "detail": {
+    "collisions": [],
+    "duplicates": [],
+    "terms_checked": 40
+   }
+  },
+  "reserved-terms-absent": {
+   "ok": true,
+   "detail": []
+  },
+  "audit-entries-introduced-errors": {
+   "ok": true,
+   "detail": {
+    "introduced": [],
+    "baseline_errors_environment_only": 3200,
+    "combined_match_terms": 1649,
+    "baseline_match_terms": 1616
+   }
+  },
+  "fragments-count-as-evidence-bound": {
+   "ok": true,
+   "detail": {
+    "bound": [
+     "clifford-algebra",
+     "chiral-spinor",
+     "exterior-algebra",
+     "special-orthogonal-group"
+    ]
+   }
+  },
+  "review-freshness": {
+   "ok": true,
+   "detail": {
+    "clifford-algebra": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "chiral-spinor": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "exterior-algebra": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "special-orthogonal-group": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    }
+   }
+  },
+  "snapshots-equal-base": {
+   "ok": true,
+   "detail": []
+  },
+  "popup-definition": {
+   "ok": true,
+   "detail": {
+    "clifford-algebra": {
+     "chars": 1623,
+     "has_intuition": false
+    },
+    "chiral-spinor": {
+     "chars": 1693,
+     "has_intuition": false
+    },
+    "exterior-algebra": {
+     "chars": 1686,
+     "has_intuition": false
+    },
+    "special-orthogonal-group": {
+     "chars": 1684,
+     "has_intuition": false
+    }
+   }
+  },
+  "popup-length-within-base-range": {
+   "ok": true,
+   "detail": {
+    "base_max": 1720,
+    "base_median": 531,
+    "base_p99": 1500,
+    "new": {
+     "clifford-algebra": 1623,
+     "chiral-spinor": 1693,
+     "exterior-algebra": 1686,
+     "special-orthogonal-group": 1684
+    }
+   }
+  },
+  "semantic-links": {
+   "ok": true,
+   "detail": []
+  },
+  "code-names-resolve": {
+   "ok": true,
+   "detail": {
+    "unresolved": [],
+    "code_spans_checked": 64
+   }
+  },
+  "prose-module-mentions-bound": {
+   "ok": true,
+   "detail": []
+  },
+  "cross-links-resolve": {
+   "ok": true,
+   "detail": {
+    "links": {
+     "clifford-algebra": [
+      "chiral-spinor",
+      "exterior-algebra",
+      "pauli-matrices",
+      "special-orthogonal-group",
+      "spin-group-spinor"
+     ],
+     "chiral-spinor": [
+      "clifford-algebra",
+      "representation-theory",
+      "spin-group-spinor",
+      "spin-spinor",
+      "spin10-gut"
+     ],
+     "exterior-algebra": [
+      "clifford-algebra",
+      "determinant",
+      "hodge-star",
+      "special-orthogonal-group",
+      "symmetric-exterior-power"
+     ],
+     "special-orthogonal-group": [
+      "clifford-algebra",
+      "spin-group-spinor",
+      "su-n"
+     ]
+    },
+    "internal_to_package": {
+     "clifford-algebra": [
+      "chiral-spinor",
+      "exterior-algebra",
+      "special-orthogonal-group"
+     ],
+     "chiral-spinor": [
+      "clifford-algebra"
+     ],
+     "exterior-algebra": [
+      "clifford-algebra",
+      "special-orthogonal-group"
+     ],
+     "special-orthogonal-group": [
+      "clifford-algebra"
+     ]
+    },
+    "unknown": {
+     "clifford-algebra": [],
+     "chiral-spinor": [],
+     "exterior-algebra": [],
+     "special-orthogonal-group": []
+    }
+   }
+  },
+  "mutation-controls-all-rejected": {
+   "ok": true,
+   "detail": []
+  },
+  "sibling-collisions-advisory": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "baseline_errors_in_main_checkout": {
+  "errors": 0,
+  "codes": []
+ },
+ "controls": [
+  {
+   "name": "collision-mutant: add 'exterior power' to exterior-algebra",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "ambiguous-match-term",
+     "term": "exterior-algebra, symmetric-exterior-power",
+     "detail": "exterior power"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "collision-mutant: add bare 'spinor' to chiral-spinor",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "ambiguous-match-term",
+     "term": "chiral-spinor, spin-spinor",
+     "detail": "spinor"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "wording-mutant: chiral-spinor 'inequivalent' -> 'equivalent' after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "matching-mutant: add 'double cover' to special-orthogonal-group after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "receipt-tamper-mutant: SO(n) receipt disposition edited after hashing (clean copy first)",
+   "expected": "rejected",
+   "observed": {
+    "clean_copy": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "tampered": [
+     "authored review receipt changed",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/CompactSimple.lean",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+     "source snapshots must cover every authored local source",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/CompactSimple.lean",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+     "review source lacks authored evidence: https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean",
+     "review source lacks authored evidence: https://en.wikipedia.org/wiki/Orthogonal_group",
+     "review source lacks authored evidence: https://en.wikipedia.org/wiki/Cartan%E2%80%93Dieudonn%C3%A9_theorem",
+     "review source lacks authored evidence: https://en.wikipedia.org/wiki/Givens_rotation"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "statement-drift-mutant: weaken toSpecialOrthogonal_kernel_set (= to ⊆); SO(n) review must go stale",
+   "expected": "rejected",
+   "observed": [
+    "source changed: PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "statement-drift-mutant: chiral_intertwiner_zero concluding True; chiral-spinor review must go stale",
+   "expected": "rejected",
+   "observed": [
+    "source changed: PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "unbound-mention-mutant: drop EuclideanSpin10Spinor.lean from the clifford-algebra snapshots",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "clifford-algebra",
+     "mention": "EuclideanSpin10Spinor",
+     "needs_bound_source_matching": "EuclideanSpin10Spinor"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "semantic-mutant: 'spinor' linked to #chiral-spinor",
+   "expected": "rejected",
+   "observed": [
+    [
+     "spinor",
+     "chiral-spinor",
+     "spin-spinor",
+     "high"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "length-mutant: repeat one SO(n) scope paragraph (popup must exceed the base maximum)",
+   "expected": "rejected",
+   "observed": {
+    "chars": 2159,
+    "base_max": 1720
+   },
+   "rejected": true
+  },
+  {
+   "name": "markup-mutant: remove the exterior-algebra entry-definition paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "definition-count",
+     "term": "exterior-algebra",
+     "detail": "expected exactly one nonempty entry-definition paragraph"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent chiral_intertwiner_iso in chiral-spinor",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "chiral-spinor",
+     "name": "chiral_intertwiner_iso"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "subset-mutant: insert three fragments without clifford-algebra (links must break)",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "broken-cross-reference",
+     "term": "chiral-spinor",
+     "detail": "#clifford-algebra"
+    },
+    {
+     "code": "broken-cross-reference",
+     "term": "exterior-algebra",
+     "detail": "#clifford-algebra"
+    },
+    {
+     "code": "broken-cross-reference",
+     "term": "special-orthogonal-group",
+     "detail": "#clifford-algebra"
+    }
+   ],
+   "rejected": true
+  }
+ ],
+ "siblings": {
+  "fragments_scanned": 40,
+  "rows": [
+   {
+    "id": "fourier-transform",
+    "package": "analysis-fourier-l2",
+    "terms": 7
+   },
+   {
+    "id": "l2-function-space",
+    "package": "analysis-fourier-l2",
+    "terms": 3
+   },
+   {
+    "id": "strong-operator-topology",
+    "package": "analysis-fourier-l2",
+    "terms": 2
+   },
+   {
+    "id": "cluster-state",
+    "package": "entangled-states",
+    "terms": 5
+   },
+   {
+    "id": "maximally-entangled-state",
+    "package": "entangled-states",
+    "terms": 11
+   },
+   {
+    "id": "parent-hamiltonian",
+    "package": "entangled-states",
+    "terms": 3
+   },
+   {
+    "id": "perfect-tensor",
+    "package": "entangled-states",
+    "terms": 5
+   },
+   {
+    "id": "holevo-quantity",
+    "package": "quantum-measurement",
+    "terms": 8
+   },
+   {
+    "id": "povm",
+    "package": "quantum-measurement",
+    "terms": 8
+   },
+   {
+    "id": "trace-distance-helstrom",
+    "package": "quantum-measurement",
+    "terms": 8
+   },
+   {
+    "id": "klein-gordon-equation",
+    "package": "relativistic-kinematics",
+    "terms": 5
+   },
+   {
+    "id": "mass-shell",
+    "package": "relativistic-kinematics",
+    "terms": 7
+   },
+   {
+    "id": "poincare-cover",
+    "package": "relativistic-kinematics",
+    "terms": 7
+   },
+   {
+    "id": "spectrum-condition",
+    "package": "relativistic-kinematics",
+    "terms": 4
+   },
+   {
+    "id": "cartan-matrix",
+    "package": "roots-cartan-simple",
+    "terms": 5
+   },
+   {
+    "id": "cartan-subalgebra",
+    "package": "roots-cartan-simple",
+    "terms": 3
+   },
+   {
+    "id": "root-system",
+    "package": "roots-cartan-simple",
+    "terms": 5
+   },
+   {
+    "id": "simple-lie-algebra",
+    "package": "roots-cartan-simple",
+    "terms": 9
+   },
+   {
+    "id": "covering-map",
+    "package": "topological-groups",
+    "terms": 14
+   },
+   {
+    "id": "no-small-subgroups",
+    "package": "topological-groups",
+    "terms": 5
+   },
+   {
+    "id": "normal-subgroup-simple-group",
+    "package": "topological-groups",
+    "terms": 7
+   },
+   {
+    "id": "topological-group",
+    "package": "topological-groups",
+    "terms": 8
+   },
+   {
+    "id": "anomaly-cancellation",
+    "package": "anomaly-clebsch-gordan",
+    "terms": 1
+   },
+   {
+    "id": "anomaly",
+    "package": "anomaly-clebsch-gordan",
+    "terms": 2
+   },
+   {
+    "id": "lie-group-algebra",
+    "package": "anomaly-clebsch-gordan",
+    "terms": 4
+   },
+   {
+    "id": "su2-irrep",
+    "package": "anomaly-clebsch-gordan",
+    "terms": 3
+   },
+   {
+    "id": "symmetric-exterior-power",
+    "package": "anomaly-clebsch-gordan",
+    "terms": 2
+   },
+   {
+    "id": "holographic-entropy",
+    "package": "pregeometry-darwinism",
+    "terms": 2
+   },
+   {
+    "id": "myrheim-meyer-dimension",
+    "package": "pregeometry-darwinism",
+    "terms": 2
+   },
+   {
+    "id": "quantum-discord",
+    "package": "pregeometry-darwinism",
+    "terms": 1
+   },
+   {
+    "id": "spectrum-broadcast-structure",
+    "package": "pregeometry-darwinism",
+    "terms": 2
+   },
+   {
+    "id": "sprinkling",
+    "package": "pregeometry-darwinism",
+    "terms": 2
+   },
+   {
+    "id": "tensor-network",
+    "package": "pregeometry-darwinism",
+    "terms": 4
+   },
+   {
+    "id": "cluster-expansion",
+    "package": "qft-entries",
+    "terms": 4
+   },
+   {
+    "id": "forward-tube",
+    "package": "qft-entries",
+    "terms": 6
+   },
+   {
+    "id": "wightman",
+    "package": "qft-entries",
+    "terms": 2
+   },
+   {
+    "id": "gut-embeddings",
+    "package": "spin10-gut",
+    "terms": 3
+   },
+   {
+    "id": "gut",
+    "package": "spin10-gut",
+    "terms": 3
+   },
+   {
+    "id": "spin-group-spinor",
+    "package": "spin10-gut",
+    "terms": 3
+   },
+   {
+    "id": "spin10-gut",
+    "package": "spin10-gut",
+    "terms": 2
+   }
+  ],
+  "clashes": []
+ },
+ "corpus_reach": {
+  "clifford-algebra": 24,
+  "chiral-spinor": 28,
+  "exterior-algebra": 26,
+  "special-orthogonal-group": 299
+ },
+ "corpus_files": 1508,
+ "failures": []
+}
