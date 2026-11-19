@@ -1,0 +1,436 @@
+{
+ "task": "claude-rapid-decrease-dual-coordinates-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/rapid-decrease-dual-coordinates-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/Measure/RapidDecreaseDual.lean",
+   "sha256": "7a9117ee12e984442c0182906416e68ef3b7e75985e7a247a03e112f0eb077ff",
+   "lines": 766
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-dual-coordinates-2026-11-19 PhysProof/Analysis/Measure/RapidDecreaseDual.lean",
+   "exit_code": 0,
+   "output_tail": "Repair round: 0 warnings, 0 errors; 4 assert_no_sorry and 48 assert_pure_kernel guards pass. Tail:\nof_weakDual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.RapidDecreaseDual.unitSeq_coeff_unique_of_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.RapidDecreaseDual.hasSum_smul_unitSeq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.RapidDecreaseDual.slowlyIncreasingEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.RapidDecreaseDual.measurableSpace_eq_comap_coords' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.RapidDecreaseDual.measure_ext_of_map_coords' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.RapidDecreaseDual.extends_whiteNoise_iff_coords' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.RapidDecreaseDual.whiteNoise_ae_not_ell2_functional' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.RapidDecreaseDual.not_exists_uniform_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.RapidDecreaseDual.not_exists_weakDual_coord_two_pow' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.RapidDecreaseDual.exists_linearMap_coord_expansion_fails' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.RapidDecreaseDual.exists_ne_zero_hasSum_smul_unitSeq_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-dual-coordinates-2026-11-19 PhysProof/Analysis/Measure/RapidDecreaseDual.lean --olean  (writes the module olean into the worker overlay for the scratch checks below)",
+   "exit_code": 0,
+   "output_tail": "opext,\n Classical.choice,\n Quot.sound]\n'PhysProof.RapidDecreaseDual.exists_linearMap_coord_expansion_fails' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.RapidDecreaseDual.exists_ne_zero_hasSum_smul_unitSeq_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-dual-coordinates-2026-11-19 .scratch-work/Axioms2.lean  (#print axioms for all 48 declarations, importing the module via the --olean overlay)",
+   "exit_code": 0,
+   "output_tail": "48 of 48 declarations depend on exactly [propext, Classical.choice, Quot.sound]. Last lines:\noof.RapidDecreaseDual.not_exists_weakDual_coord_two_pow' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.RapidDecreaseDual.finiteSupport' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.RapidDecreaseDual.halfPow_not_mem_span_unitSeq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.RapidDecreaseDual.exists_linearMap_coord_expansion_fails' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.RapidDecreaseDual.exists_ne_zero_hasSum_smul_unitSeq_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-dual-coordinates-2026-11-19 .scratch-work/Mutants.lean  (three original mutants, rerun against the repaired module; output identical to the first round up to line numbers)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants.lean:11:4: error: linarith failed to find a contradiction\nω : WeakDual ℝ RapidDecrease\nC : ℝ\nhC0 : 0 ≤ C\nk : ℕ\nhC : ∀ (n : ℕ), |ω (unitSeq n)| ≤ C * rapidWeight k n\nn : ℕ\nthis : 1 ≤ rapidWeight k n\na✝ : C < C * rapidWeight k n\n⊢ False\nfailed\n.scratch-work/Mutants.lean:18:2: error: linarith failed to find a contradiction\nn : ℕ\na✝ : ((↑n + 1) ^ 1) ^ 2 < (fun n ↦ 2 ^ n) n\n⊢ False\nfailed\n.scratch-work/Mutants.lean:26:4: error: `fun_prop` was unable to prove `Continuous ⇑φ`\n\nIssues:\n  No theorems found for `φ` in order to prove `Continuous fun a ↦ φ a`\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-dual-coordinates-2026-11-19 .scratch-work/MutRepair.lean  (mutant M4: uniqueness proof run on the repeated system (delta_0, delta_0, ...))",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutRepair.lean:16:73: error: unsolved goals\ncase pos\na : ℕ → ℝ\nf : RapidDecrease\nm N : ℕ\nh : Tendsto (fun N ↦ ∑ x ∈ Finset.range N, a x • unitSeq m) atTop (𝓝 f)\nh2 : Tendsto (⇑(coordFunctional m) ∘ fun N ↦ ∑ x ∈ Finset.range N, a x • unitSeq m) atTop (𝓝 ((coordFunctional m) f))\nhN : m < N\nh✝ : 0 = m\n⊢ ∑ x ∈ Finset.range N, a x = a m\n\ncase neg\na : ℕ → ℝ\nf : RapidDecrease\nh : Tendsto (fun N ↦ ∑ n ∈ Finset.range N, a n • unitSeq 0) atTop (𝓝 f)\nm : ℕ\nh2 : Tendsto (⇑(coordFunctional m) ∘ fun N ↦ ∑ n ∈ Finset.range N, a n • unitSeq 0) atTop (𝓝 ((coordFunctional m) f))\nN : ℕ\nhN : m < N\nh✝ : ¬0 = m\n⊢ 0 = a m\n"
+  }
+ ],
+ "axioms": {
+  "seq_finset_sum_smul_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rapidSeminorm_sq_sub_finset_sum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasSum_unitSeq_expansion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasSum_coord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "eq_tsum_coord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ext_coord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "one_le_rapidWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rapidWeight_mono_left": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rapidWeight_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_polyBound_of_weakDual": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tempered_iff_exists_polyBound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tempered_coord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseDiagonalGaussian.Tempered.add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseDiagonalGaussian.Tempered.const_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "slowlyIncreasing": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mem_slowlyIncreasing": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "memℓp_div_rapidWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "dualVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasSum_mul_seq_inner": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "summable_mul_seq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "abs_tsum_mul_seq_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pairingLinear": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_pairingLinear": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pairing": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pairing_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pairing_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tempered_single": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "coordFunctional": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "coordFunctional_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "coordFunctional_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "unitSeq_coeff_unique_of_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasSum_unitSeq_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasSum_smul_unitSeq_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "slowlyIncreasingEquiv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "slowlyIncreasingEquiv_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "slowlyIncreasingEquiv_symm_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ae_hasSum_coord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "measurable_eval_comap_coords": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "measurableSpace_eq_comap_coords": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "measure_ext_of_map_coords": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "extends_whiteNoise_iff_coords": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "whiteNoise_ae_not_ell2_functional": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_exists_uniform_exponent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_exists_weakDual_coord_two_pow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finiteSupport": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "halfPow_not_mem_span_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_linearMap_coord_expansion_fails": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_ne_zero_hasSum_smul_unitSeq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "not_exists_uniform_exponent",
+   "kind": "in-file theorem (negative control: concrete counterexample to the naive variant)",
+   "expected": "for each k some omega in s' has coordinates not O((n+1)^k); at k = 0 s' is not the bounded sequences",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]; witness pairing with (n+1)^(k+1), contradiction at n = ceil C"
+  },
+  {
+   "name": "not_exists_weakDual_coord_two_pow",
+   "kind": "in-file theorem (necessity of the growth condition)",
+   "expected": "(2^n)_n is the coordinate sequence of no omega in s'",
+   "observed": "proved; hasSum_coord at halfPow = (2^-n)_n would make sum_n 1 converge"
+  },
+  {
+   "name": "exists_linearMap_coord_expansion_fails",
+   "kind": "in-file theorem (drop continuity)",
+   "expected": "some linear functional on s vanishes on every delta_n, is nonzero on halfPow, fails the coordinate expansion, and is not continuous",
+   "observed": "proved via Submodule.exists_le_ker_of_notMem and halfPow_not_mem_span_unitSeq (uses Classical.choice, which is in the allowed set)"
+  },
+  {
+   "name": "mutant_bounded",
+   "kind": "mutant that must fail (naive variant s' = bounded sequences)",
+   "expected": "proof attempt via exists_polyBound_of_weakDual fails at C * rapidWeight k n <= C",
+   "observed": "error: linarith failed to find a contradiction, hypothesis a: C < C * rapidWeight k n (Mutants.lean:11)"
+  },
+  {
+   "name": "mutant_two_pow",
+   "kind": "mutant that must fail (drop the growth condition in the converse)",
+   "expected": "Tempered (fun n => 2^n) with C = 1, k = 1 fails at 2^n <= (n+1)^2",
+   "observed": "error: linarith failed, hypothesis ((n+1)^1)^2 < 2^n (Mutants.lean:18)"
+  },
+  {
+   "name": "mutant_linear",
+   "kind": "mutant that must fail (drop continuity in hasSum_coord)",
+   "expected": "expansion for an arbitrary linear map needs Continuous phi",
+   "observed": "error: fun_prop was unable to prove Continuous phi (Mutants.lean:26)"
+  },
+  {
+   "name": "exists_ne_zero_hasSum_smul_unitSeq_zero",
+   "kind": "in-file theorem (negative control for coefficient uniqueness)",
+   "expected": "for the repeated system (delta_0, delta_0, ...) the nonzero coefficients (1, -1, 0, ...) give a HasSum expansion of 0, so uniqueness is a property of the distinct delta_n, not of convergence",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "mutant_coeff_unique_repeated (M4)",
+   "kind": "mutant that must fail (uniqueness proof run verbatim on the repeated system)",
+   "expected": "fails at the step where the image of the N-th partial sum under coordFunctional m should be eventually a m",
+   "observed": "error: unsolved goals; case pos (0 = m): sum over x < N of a x = a m; case neg: 0 = a m (MutRepair.lean:16). These are the false claims themselves, not a type error."
+  }
+ ],
+ "declarations": [
+  "PhysProof.RapidDecreaseDual.seq_finset_sum_smul_unitSeq",
+  "PhysProof.RapidDecreaseDual.rapidSeminorm_sq_sub_finset_sum",
+  "PhysProof.RapidDecreaseDual.hasSum_unitSeq_expansion",
+  "PhysProof.RapidDecreaseDual.hasSum_coord",
+  "PhysProof.RapidDecreaseDual.eq_tsum_coord",
+  "PhysProof.RapidDecreaseDual.ext_coord",
+  "PhysProof.RapidDecreaseDual.one_le_rapidWeight",
+  "PhysProof.RapidDecreaseDual.rapidWeight_mono_left",
+  "PhysProof.RapidDecreaseDual.rapidWeight_sq",
+  "PhysProof.RapidDecreaseDual.exists_polyBound_of_weakDual",
+  "PhysProof.RapidDecreaseDual.tempered_iff_exists_polyBound",
+  "PhysProof.RapidDecreaseDual.tempered_coord",
+  "PhysProof.RapidDecreaseDiagonalGaussian.Tempered.add",
+  "PhysProof.RapidDecreaseDiagonalGaussian.Tempered.const_smul",
+  "PhysProof.RapidDecreaseDual.slowlyIncreasing",
+  "PhysProof.RapidDecreaseDual.mem_slowlyIncreasing",
+  "PhysProof.RapidDecreaseDual.memℓp_div_rapidWeight",
+  "PhysProof.RapidDecreaseDual.dualVec",
+  "PhysProof.RapidDecreaseDual.hasSum_mul_seq_inner",
+  "PhysProof.RapidDecreaseDual.summable_mul_seq",
+  "PhysProof.RapidDecreaseDual.abs_tsum_mul_seq_le",
+  "PhysProof.RapidDecreaseDual.pairingLinear",
+  "PhysProof.RapidDecreaseDual.continuous_pairingLinear",
+  "PhysProof.RapidDecreaseDual.pairing",
+  "PhysProof.RapidDecreaseDual.pairing_apply",
+  "PhysProof.RapidDecreaseDual.pairing_unitSeq",
+  "PhysProof.RapidDecreaseDual.tempered_single",
+  "PhysProof.RapidDecreaseDual.coordFunctional",
+  "PhysProof.RapidDecreaseDual.coordFunctional_apply",
+  "PhysProof.RapidDecreaseDual.coordFunctional_unitSeq",
+  "PhysProof.RapidDecreaseDual.unitSeq_coeff_unique_of_tendsto",
+  "PhysProof.RapidDecreaseDual.hasSum_unitSeq_unique",
+  "PhysProof.RapidDecreaseDual.hasSum_smul_unitSeq_iff",
+  "PhysProof.RapidDecreaseDual.slowlyIncreasingEquiv",
+  "PhysProof.RapidDecreaseDual.slowlyIncreasingEquiv_apply",
+  "PhysProof.RapidDecreaseDual.slowlyIncreasingEquiv_symm_apply",
+  "PhysProof.RapidDecreaseDual.ae_hasSum_coord",
+  "PhysProof.RapidDecreaseDual.measurable_eval_comap_coords",
+  "PhysProof.RapidDecreaseDual.measurableSpace_eq_comap_coords",
+  "PhysProof.RapidDecreaseDual.measure_ext_of_map_coords",
+  "PhysProof.RapidDecreaseDual.extends_whiteNoise_iff_coords",
+  "PhysProof.RapidDecreaseDual.whiteNoise_ae_not_ell2_functional",
+  "PhysProof.RapidDecreaseDual.not_exists_uniform_exponent",
+  "PhysProof.RapidDecreaseDual.not_exists_weakDual_coord_two_pow",
+  "PhysProof.RapidDecreaseDual.finiteSupport",
+  "PhysProof.RapidDecreaseDual.halfPow_not_mem_span_unitSeq",
+  "PhysProof.RapidDecreaseDual.exists_linearMap_coord_expansion_fails",
+  "PhysProof.RapidDecreaseDual.exists_ne_zero_hasSum_smul_unitSeq_zero"
+ ],
+ "root_import": "PhysProof.Analysis.Measure.RapidDecreaseDual",
+ "target_map": {
+  "hasSum_unitSeq_expansion": "PhysProof.RapidDecreaseDual.hasSum_unitSeq_expansion (existence); repair round adds uniqueness: unitSeq_coeff_unique_of_tendsto, hasSum_unitSeq_unique, hasSum_smul_unitSeq_iff, with continuous coefficient functionals coordFunctional",
+  "WeakDual.hasSum_coord": "PhysProof.RapidDecreaseDual.hasSum_coord (plus eq_tsum_coord, ext_coord)",
+  "exists_polyBound_of_weakDual": "PhysProof.RapidDecreaseDual.exists_polyBound_of_weakDual (exponent form |omega(delta_n)| <= C (n+1)^k with C >= 0); tempered_coord gives the in-tree Tempered form",
+  "slowlyIncreasingEquiv": "PhysProof.RapidDecreaseDual.slowlyIncreasingEquiv : WeakDual R RapidDecrease ≃ₗ[R] slowlyIncreasing (submodule of Tempered sequences; tempered_iff_exists_polyBound identifies Tempered with polynomial boundedness)",
+  "measure corollary": "ae_hasSum_coord (any measure; deterministic content only) plus measurableSpace_eq_comap_coords, measure_ext_of_map_coords, extends_whiteNoise_iff_coords, whiteNoise_ae_not_ell2_functional"
+ },
+ "reuse": "Reuses RapidDecreaseDiagonalGaussian.Tempered, nonneg_of_bound, tempered_zero, tempered_one, halfPow; RapidDecreaseNuclear.withSeminorms_rapidSeminorm, rapidSeminorm_sq_eq_tsum, rapidSeminorm_monotone, rapidSeminorm_unitSeq, summable_inv_succ_sq; RapidDecreaseWhiteNoiseCoordinates.measurable_coords, whiteNoise_coords_map_eq_infinitePi, whiteNoise_coords_ae_not_memℓp; RapidDecreaseWhiteNoise.whiteNoise_exists. Tempered.add and Tempered.const_smul are new (grep found no in-tree versions); since the repair round they are declared as PhysProof.RapidDecreaseDiagonalGaussian.Tempered.add / .const_smul (in this file), next to the in-tree Tempered.neg and Tempered.exists_nonneg.",
+ "limitations": [
+  "The identification s' ≃ slowly increasing sequences is of real vector spaces only; the weak-* topology and the cylinder sigma-algebra are not transported to slowlyIncreasing and nothing is called Borel.",
+  "ae_hasSum_coord holds for every omega and every measure; its almost-sure form has no probabilistic content beyond the deterministic hasSum_coord.",
+  "Completeness of s and the strong topology on s' are not treated.",
+  "Everything concerns the sequence space s; nothing about Schwartz space, the Hermite functions, a free field or Yang-Mills.",
+  "Finer white-noise sample properties (e.g. almost-sure growth rate of omega(delta_n)) are not proved; whiteNoise_ae_not_ell2_functional is derived from the in-tree whiteNoise_coords_ae_not_memℓp."
+ ],
+ "uncertainty": "Low. All 48 declarations elaborate against main's build (no PhysProof source change on main since base 1b787c6a0) with 0 warnings and depend only on propext, Classical.choice, Quot.sound. The pre-commit sorry-db guard printed a drift WARN on the first-round module commit (it proceeded; .sorry-db is not an owned path and the module contains no sorry token). The first two live-feed events carried --plg-conf 7 and 8 meant on a 0-10 scale; the scale is 0-100 (read them as 70 and 80); disclosed in event 735b85eb.",
+ "events_emitted": 12,
+ "review_repair": {
+  "round": "repair round 1 (claims lens, five minor findings)",
+  "fixes": [
+   "Overclaim 'unconditional basis' (section heading, hasSum_unitSeq_expansion docstring): fixed by proving the missing half rather than rewording. New: tempered_single, coordFunctional (f -> f_m as an element of s'), coordFunctional_apply, coordFunctional_unitSeq, unitSeq_coeff_unique_of_tendsto (coefficients unique even for convergence of partial sums along Finset.range), hasSum_unitSeq_unique, hasSum_smul_unitSeq_iff. The first-section heading now says only that the expansion converges unconditionally; the 'unconditional basis' label sits on hasSum_smul_unitSeq_iff, whose docstring says it is a topological (Schauder-type) basis, not a Mathlib Basis, and cites halfPow_not_mem_span_unitSeq.",
+   "Ambiguous docstring of exists_linearMap_coord_expansion_fails: now reads 'the statement of hasSum_coord becomes false if it is extended from continuous to arbitrary linear functionals'.",
+   "Stale in-tree scope notes: listed under integrator_followups (files outside the owned paths, left untouched).",
+   "Tempered.add / Tempered.const_smul moved to the predicate's namespace (_root_.PhysProof.RapidDecreaseDiagonalGaussian.Tempered.*); a check example uses hc.add (hd.const_smul 2) by dot notation; guards use the full names.",
+   "plg-conf values 7 and 8 on events c72de7b2 (strategy) and ebbfb27d (insight): append-only, not correctable; they mean 70 and 80 on the 0-100 scale."
+  ],
+  "not_changed": "Commit 06eaba8dd's message and the two early live-feed events still say 'unconditional (Schauder) basis' from before the uniqueness lemma existed; history is not rewritten. With hasSum_smul_unitSeq_iff and unitSeq_coeff_unique_of_tendsto the label is now backed by a theorem."
+ },
+ "integrator_followups": [
+  {
+   "location": "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean:108-109",
+   "current": "... and the dual is not identified with the slowly increasing sequences.",
+   "suggested": "... and the dual is identified with the slowly increasing sequences only as a real vector space, in RapidDecreaseDual.lean (slowlyIncreasingEquiv, hasSum_coord); no topology or Borel structure is transported."
+  },
+  {
+   "location": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean:27-28",
+   "current": "... and the dual is not identified with the slowly increasing sequences.",
+   "suggested": "same wording as above (vector-space identification in RapidDecreaseDual.lean; cylinder sigma-algebra, not Borel)."
+  },
+  {
+   "location": "PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean:85-86",
+   "current": "... and the dual is not identified with the slowly increasing sequences.",
+   "suggested": "same wording as above."
+  },
+  {
+   "location": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean:84-87",
+   "current": "That omega is determined by its coordinates (omega f = sum_n f_n omega(delta_n), ...) is NOT proved here; the coordinate statements do not use it.",
+   "suggested": "That omega is determined by its coordinates is proved in RapidDecreaseDual.lean (hasSum_coord, ext_coord); the cylinder sigma-algebra is generated by the coordinates (measurableSpace_eq_comap_coords). The statements of this file do not use it."
+  }
+ ],
+ "events_note": "12 events emitted by this worker: 9 in the first round (strategy c72de7b2, insight ebbfb27d, discovery b69c0287, attempt 735b85eb, explain 2d8f34c4, connection 76a037cb, struggle 4f191b3a, pattern 117cae5e, proved 7b22203e) and 3 in the repair round (discovery 4f42f134, pattern 51ab8b7b, code 95a4a8fd). emit.sh also wrote an automatic celebration figure e5e01698 after the proved event; it is not counted."
+}
