@@ -1,0 +1,275 @@
+{
+ "task": "claude-su-n-adjoint-lie-automorphism-killing-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/su-n-adjoint-lie-automorphism-killing-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryAdjointKilling.lean",
+   "sha256": "c4e10954288aab9cbdffd543620bbf897c0e9e771aa529bf5fd07ca17dd554df",
+   "lines": 587
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-adjoint-lie-automorphism-killing-2026-11-19 PhysProof/Algebra/LieGroup/SpecialUnitaryAdjointKilling.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings, no sorry; 54 assert_pure_kernel guards pass; 25 #print axioms lines, all within [propext, Classical.choice, Quot.sound] (mem_lieAutSubgroup_iff: [propext, Quot.sound]). Last line: 'PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuLie_symm_ne_self' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-adjoint-lie-automorphism-killing-2026-11-19 .scratch-work/MutantInverse.lean (untracked scratch; imports the module via --olean overlay)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantInverse.lean:10:25: error: Type mismatch\n  congrArg ofLieAlg (SpecialUnitaryAdjoint.Ad_inv_Ad g (toLieAlg X))\nhas type\n  ofLieAlg (SpecialUnitaryAdjoint.Ad g⁻¹ (SpecialUnitaryAdjoint.Ad g (toLieAlg X))) = ofLieAlg (toLieAlg X)\nbut is expected to have type\n  (adSuLinear g) ((adSuLinear g).toFun X) = X\n.scratch-work/MutantInverse.lean:11:26: error: Type mismatch\n  congrArg ofLieAlg (SpecialUnitaryAdjoint.Ad_Ad_inv g (toLieAlg X))\nhas type\n  ofLieAlg (SpecialUnitaryAdjoint.Ad g (SpecialUnitaryAdjoint.Ad g⁻¹ (toLieAlg X))) = ofLieAlg (toLieAlg X)\nbut is expected to have type\n  (adSuLinear g).toFun ((adSuLinear g) X) = X"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-adjoint-lie-automorphism-killing-2026-11-19 .scratch-work/SynthCheck.lean (untracked scratch)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/SynthCheck.lean:4:0: error: failed to synthesize\n  Mul (↥(suLie 2) ≃ₗ⁅ℝ⁆ ↥(suLie 2))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n.scratch-work/SynthCheck.lean:5:0: error: failed to synthesize\n  Mul (↥(suLie 2) →ₗ⁅ℝ⁆ ↥(suLie 2))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nLinearEquiv.automorphismGroup"
+  }
+ ],
+ "axioms": {
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie_toLieAlg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuAut": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuRep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.killingForm_adSuLie": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.killingForm_adSuLie_via_inHouse": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.killingForm_adSuAut": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.ad_eq_lieAlgebra_ad": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.inHouse_killingForm_eq_trace_ad": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.lieAlgebra_ad_adSuLie": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.mem_lieAutSubgroup_iff": [
+   "propext",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuRep_suSubmoduleEquiv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie_su_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuLie_diagI_ne_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuAut_ne_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuLie_negOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuAut_not_injective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuRep_not_injective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.killingForm_adSuLie_diagI_T₁": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.scaleTwo_not_mem_lieAutSubgroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.not_forall_linearEquiv_preserves_killingForm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuLie_symm_ne_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "SU2Control.adSuLie_diagI_ne_one / adSuLie_diagI_T₁_ne / adSuAut_ne_one",
+   "kind": "non-triviality (proved in file)",
+   "expected": "adSuLie diagI moves T₁ (to -T₁), so it is not 1 and adSuAut 2 is not the trivial hom",
+   "observed": "proved; axioms clean"
+  },
+  {
+   "name": "SU2Control.adSuLie_negOne / adSuAut_not_injective / adSuRep_not_injective",
+   "kind": "non-injectivity (proved in file)",
+   "expected": "Ad(-1) = 1 while -1 ≠ 1, so neither hom is injective",
+   "observed": "proved; axioms clean"
+  },
+  {
+   "name": "SU2Control.killingForm_adSuLie_diagI_T₁",
+   "kind": "concrete instance (proved in file)",
+   "expected": "κ(Ad diagI T₁, Ad diagI T₁) = -2 at a point Ad diagI moves",
+   "observed": "proved via killingForm_adSuLie + killingForm_suLie_apply"
+  },
+  {
+   "name": "SU2Control.scaleTwo_changes_killingForm / not_forall_linearEquiv_preserves_killingForm / scaleTwo_not_mem_lieAutSubgroup",
+   "kind": "negative control, drop the bracket law (proved negation)",
+   "expected": "the real-linear automorphism X ↦ 2X changes κ(H,H) from -8 to -32; 'every linear automorphism preserves κ' is false; scaleTwo is not a Lie automorphism",
+   "observed": "proved; κ(2H,2H) = -32 (killingForm_scaleTwo_suH)"
+  },
+  {
+   "name": "SU2Control.adSuLie_symm_ne_self (quarter turn q = exp((π/2)T₃), q² = diagI)",
+   "kind": "negative control, inverse must be Ad g⁻¹ (proved negation)",
+   "expected": "(adSuLie q).symm ≠ adSuLie q",
+   "observed": "proved; note diagI alone would not work since Ad diagI is an involution"
+  },
+  {
+   "name": "MutantInverse.lean: LieEquiv with invFun := adSuLinear g (g⁻¹ dropped)",
+   "kind": "mutant (scratch, must fail)",
+   "expected": "left_inv/right_inv fail: Ad_inv_Ad proves Ad g⁻¹ (Ad g X) = X, not Ad g (Ad g X) = X; the false claim is refuted in-file by adSuLie_symm_ne_self",
+   "observed": "exit 1, two 'Type mismatch' errors at the inverse laws (see checks[1])"
+  },
+  {
+   "name": "adSuLie_su_one",
+   "kind": "degenerate model",
+   "expected": "on SU(1), su(1) = 0 so adSuLie g = 1; general statements hold for an identity action there, the SU(2) controls separate adSuLie from the identity",
+   "observed": "proved"
+  },
+  {
+   "name": "SynthCheck.lean",
+   "kind": "premise check for the packaging choice",
+   "expected": "no Mul instance on suLie 2 ≃ₗ⁅ℝ⁆ suLie 2 or on suLie 2 →ₗ⁅ℝ⁆ suLie 2; Group (suLie 2 ≃ₗ[ℝ] suLie 2) found",
+   "observed": "exit 1: both Mul syntheses fail; Group resolves to LinearEquiv.automorphismGroup"
+  }
+ ],
+ "declarations": [
+  "PhysProof.SpecialUnitaryAdjointKilling.ofLieAlg",
+  "PhysProof.SpecialUnitaryAdjointKilling.ofLieAlg_val",
+  "PhysProof.SpecialUnitaryAdjointKilling.toLieAlg_val",
+  "PhysProof.SpecialUnitaryAdjointKilling.toLieAlg_ofLieAlg",
+  "PhysProof.SpecialUnitaryAdjointKilling.ofLieAlg_toLieAlg",
+  "PhysProof.SpecialUnitaryAdjointKilling.lie_val",
+  "PhysProof.SpecialUnitaryAdjointKilling.ad_eq_lieAlgebra_ad",
+  "PhysProof.SpecialUnitaryAdjointKilling.inHouse_killingForm_eq_trace_ad",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLinear",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLinear_val",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLinear_lie",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLinear_inv_apply",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLinear_apply_inv",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie_apply_val",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie_toLieAlg",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie_ofLieAlg",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie_symm",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie_one",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie_mul",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie_mul_apply",
+  "PhysProof.SpecialUnitaryAdjointKilling.killingForm_adSuLie",
+  "PhysProof.SpecialUnitaryAdjointKilling.killingForm_adSuLie_via_inHouse",
+  "PhysProof.SpecialUnitaryAdjointKilling.lieAlgebra_ad_adSuLie",
+  "PhysProof.SpecialUnitaryAdjointKilling.lieAutSubgroup",
+  "PhysProof.SpecialUnitaryAdjointKilling.toLieEquiv",
+  "PhysProof.SpecialUnitaryAdjointKilling.toLieEquiv_apply",
+  "PhysProof.SpecialUnitaryAdjointKilling.mem_lieAutSubgroup_iff",
+  "PhysProof.SpecialUnitaryAdjointKilling.killingForm_lieAut",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuAut",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuAut_apply",
+  "PhysProof.SpecialUnitaryAdjointKilling.toLieEquiv_adSuAut",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuRep",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuRep_apply",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuRep_lie",
+  "PhysProof.SpecialUnitaryAdjointKilling.suSubmoduleEquiv",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuRep_suSubmoduleEquiv",
+  "PhysProof.SpecialUnitaryAdjointKilling.killingForm_adSuAut",
+  "PhysProof.SpecialUnitaryAdjointKilling.adSuLie_su_one",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuLie_diagI_T₁_ne",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuLie_diagI_ne_one",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuAut_ne_one",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuLie_negOne",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuAut_not_injective",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuRep_not_injective",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.killingForm_adSuLie_diagI_T₁",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.scaleTwo",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.killingForm_scaleTwo_suH",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.scaleTwo_changes_killingForm",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.scaleTwo_not_mem_lieAutSubgroup",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.not_forall_linearEquiv_preserves_killingForm",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.quarterTurn",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.quarterTurn_mul_self",
+  "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuLie_symm_ne_self"
+ ],
+ "root_import": "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjointKilling",
+ "limitations": [
+  "The pinned Mathlib has no Group/Monoid on L ≃ₗ⁅R⁆ L or L →ₗ⁅R⁆ L, so the homomorphism lands in lieAutSubgroup ℝ (suLie n), a stand-in defined here (bracket-preserving elements of the group L ≃ₗ[R] L); mem_lieAutSubgroup_iff identifies its members with Lie equivalences.",
+  "Only -1 ∈ ker(adSuAut 2) is shown; ker = {±1}, the image (all Lie automorphisms of su(2), or SO(3)), and surjectivity onto lieAutSubgroup for any n are not addressed. The non-surjectivity for n ≥ 3 (complex conjugation is outer) is cited in the header, not proved.",
+  "No continuity or smoothness of g ↦ adSuAut n g; no operator identity Ad(exp X) = exp(ad X); lieAutSubgroup carries no topology.",
+  "The SU(2) → SO(3) double cover in SpecialOrthogonalGroup.lean is stated through private declarations and is not linked.",
+  "The identity placeholders adjointAction, adjointRep and AdjointRep are not changed or rewired; nothing in the tree consumes this module yet.",
+  "killingForm_lieAut and inHouse_killingForm_eq_trace_ad are thin restatements (of killingForm_of_equiv_apply and killingForm_suLie_eq_inHouse respectively), included as bridges, not as new mathematics."
+ ],
+ "uncertainty": "Low. The module elaborates against main at 1b787c6a0 with the lakefile options via lean-check.sh; it has not been built by the integrator's full lake build. The two Killing routes share the identity-on-matrices carrier bridge, so their agreement checks the bridge and the 2n·Re tr(XY) identification, not su(n) independently of the matrices.",
+ "events_emitted": 9
+}
