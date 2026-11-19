@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
-   "sha256": "498b5f1e8ddbbf7b20238a36020283942838348a1c747e4694d878a670925ddb",
-   "lines": 1484
+   "sha256": "16b35c45d2d521f701896f992cc0188edd36bb3674cb450c545a790765296b58",
+   "lines": 1490
   },
   {
    "path": "META/claude-schwarzschild-perihelion-darwin-2026-11-16/axioms.log",
@@ -57,6 +57,16 @@
    "command": "lean-check.sh <worktree> .scratch-work/Mut14.lean  (repair round: mutants E, F, G; source appended to mutants.lean.txt, output appended to mutants.log)",
    "exit_code": 1,
    "output_tail": "5 errors: positivity nonzeroness x3 (E, one per branch), linarith failed on 1 - 1^2 <= 0 (F), ring failed (G); no type or name errors"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-schwarzschild-perihelion-darwin-2026-11-16 PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean --olean  (review round 2, docstring-only change, final source)",
+   "exit_code": 0,
+   "output_tail": "105 output lines, all #check output; no line contains 'error' or 'warning'; last: PhysProof.mercuryDarwin_exceeds_first_order : ↑mercuryGRPrecession_arcsec_per_century * (1 + 1 / 10 ^ 7) < mercuryDarwinAdvance_arcsec_per_century"
+  },
+  {
+   "command": "lean-check.sh <worktree> .scratch-work/Axioms13.lean  (review round 2: #print axioms for all 76 theorems against the rebuilt olean)",
+   "exit_code": 0,
+   "output_tail": "76 of 76 theorems: [propext, Classical.choice, Quot.sound]; output byte-identical to the committed axioms.log"
   }
  ],
  "axioms": {
@@ -650,7 +660,7 @@
   "The second-order Mercury window (delta in [1.2009, 1.2010]e-7) is a statement about the Schwarzschild integral at the in-file p; it is of the same order as the coordinate and period-convention ambiguities above, so it is not presented as an observable correction.",
   "Chandrasekhar and MTW references were not fetched in session 1062; Darwin's bibliographic record was checked against Crossref only.",
   "Bounds need p >= (12+4e)M (y <= 1/2); the Binet/orbit theorems need the orbit window M > 0, 0 <= e <= 1, p > (6+2e)M. The window includes the parabolic edge e = 1, where E^2 = 1 (darwinE2_eq_one_of_parabolic) and the curve reaches u = 0, r = infinity, at chi = pi (darwinU_parabolic_pi): there the theorems hold for the Binet solution but the periodic/perihelion reading is not physical; it is physical for e < 1. Hyperbolic orbits (e > 1) are not covered.",
-  "Cited, not proved: that a physical orbit obeys the second-order Binet equation (from the geodesic equation) and that Binet's initial-value problem has a unique solution (Picard-Lindelof; polynomial right-hand side). Together they make any orbit with u(0) = (1+e)/p, u'(0) = 0 equal to darwinOrbit, which is what lets Delta-phi be read as the advance of the orbit with these turning points rather than of this one solution.",
+  "Cited, not proved: that a physical orbit obeys the second-order Binet equation (from the geodesic equation) and that Binet's initial-value problem has a unique solution for given M and L^2 (Picard-Lindelof; polynomial right-hand side). Together they make any orbit with the same M, with L^2 = darwinL2 M p e (the value Darwin's construction assigns to the turning points (1 +- e)/p) and with u(0) = (1+e)/p, u'(0) = 0 equal to darwinOrbit, which is what lets Delta-phi be read as the advance of the orbit with these turning points rather than of this one solution. The initial data alone do not fix the orbit, because they leave L^2 free: for p > 3(1+e)M the circular orbit u = u0 = (1+e)/p, with its own L^2 = M/(u0 - 3M u0^2), has the same u(0) and u'(0) and, for 0 < e, is not darwinOrbit.",
   "kepler_ellipse_not_schwarzschild_orbit covers the ellipse with perihelion at phi = 0; rotated ellipses follow from the rotation invariance of the equation, which is not stated as a theorem here.",
   "Feed: the session-1062 explain event's '180 times thinner ... measured' was wrong on two counts (computed, not measured; ratio about 174); a correction event was emitted in the repair round. Two repair-round events (discovery, insight) were emitted with --plg-conf 0.85 / 0.8, which emit.sh's schema reads as a missing 0-100 confidence rating (SCHEMA_WARN); the events landed without a rating."
  ],
@@ -663,6 +673,25 @@
    "kepler_ellipse_not_schwarzschild_orbit now proves the general claim (no M, E^2, L^2 work); the old narrower theorem is kept as kepler_rate_fails_darwin_identity with its constants stated; header bullets restore M > 0 (two_pi_not_perihelion, with an M = 0 example showing it fails) and p > (3+e^2)M",
    "Binet IVP uniqueness (and Binet from the geodesic equation) added to 'What is cited, not derived'",
    "feed correction emitted (computed, ratio about 174); the frontier fallback text in the auto figure is tooling outside the owned paths, left to the integrator"
+  ]
+ },
+ "review_round_2": {
+  "reviewed_commit": "d4c0e32de9c4a53ea0bec94d430387a4c102c4cc",
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "The 'What is cited, not derived' bullet (module header) and the matching receipt limitations entry said Binet's equation plus IVP uniqueness make 'any orbit with u(0) = (1+e)/p, u'(0) = 0' equal to darwinOrbit. False as stated: the initial data leave L^2 free (the circular orbit u = (1+e)/p with its own L^2 has the same data and is not darwinOrbit for e > 0). The repair in d4c0e32de dropped the 'these turning points' qualifier.",
+    "fix": "Both places now require the same M and L^2 = darwinL2 M p e (the value Darwin's construction assigns to the turning points (1 +- e)/p) in addition to u(0) = (1+e)/p, u'(0) = 0, say uniqueness is for given M and L^2, and give the circular orbit (for p > 3(1+e)M) as the reason the initial data alone are not enough. Docstring and receipt text only; no theorem statement or proof changed. The pushed commit message of d4c0e32de did not carry the false condition (it says 'the advance of every orbit with these turning points'), and no live-feed event did either (63e129b1 and a22538e0 only say Binet IVP uniqueness is cited), so no feed correction was emitted.",
+    "status": "fixed"
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "Auto-generated figure 34f4f1ca (kepler_ellipse_not_schwarzschild_orbit) carries the PRINCIPLE['frontier'] fallback 'this pushes the boundary of what has been rigorously proved' for a classical result; the first-round proved event e4a2edcb still says 'a measured gap' in its analogy.",
+    "fix": "Not changed by this task. The frontier caption comes from scripts/svg_physics_common.py, outside the owned paths; it is fixed by the svg-captions task (claude-svg-captions-name-subject-not-result-2026-11-16). The 'measured' wording in e4a2edcb is already corrected by f98e6fcd (computed, not measured); the review says the worker owes nothing, so no further event was emitted.",
+    "status": "not_fixed (outside owned paths; fixed by the svg-captions task)"
+   }
   ]
  }
 }

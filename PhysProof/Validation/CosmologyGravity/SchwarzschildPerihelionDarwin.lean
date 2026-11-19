@@ -137,11 +137,17 @@ per radial period, is physical only for `e < 1`.
   a definition, and the theorems are about its solutions.
 * That a physical orbit obeys the second-order Binet equation
   `u″ + u = M/L² + 3Mu²` (it follows from the geodesic equation), and that
-  Binet's initial-value problem has a unique solution (Picard–Lindelöf; the
-  right-hand side is a polynomial in `u`). Together they make any orbit with
-  `u(0) = (1 + e)/p`, `u′(0) = 0` equal to `darwinOrbit`, which is what lets
-  `Δφ` be read as the advance of the orbit with these turning points rather
-  than of this one solution. Neither step is proved here.
+  Binet's initial-value problem has a unique solution for given `M` and `L²`
+  (Picard–Lindelöf; the right-hand side is a polynomial in `u`). Together
+  they make any orbit with the same `M`, with `L² = darwinL2 M p e` (the
+  value Darwin's construction assigns to the turning points `(1 ± e)/p`) and
+  with `u(0) = (1 + e)/p`, `u′(0) = 0` equal to `darwinOrbit`, which is what
+  lets `Δφ` be read as the advance of the orbit with these turning points
+  rather than of this one solution. The initial data alone do not fix the
+  orbit, because they leave `L²` free: for `p > 3(1 + e)M` the circular
+  orbit `u ≡ u₀ = (1 + e)/p`, with its own `L² = M/(u₀ − 3Mu₀²)`, has the
+  same `u(0)` and `u′(0)` and, for `0 < e`, is not `darwinOrbit`. Neither
+  step is proved here.
 * The identification of the Schwarzschild-coordinate `p` with the ephemeris
   `a(1 − e²)`. Here `a` is defined as the mean of the two turning radii in
   Schwarzschild coordinates, which gives `p = a(1 − e²)` exactly
