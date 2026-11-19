@@ -1,0 +1,18 @@
+{
+  "type": "pattern",
+  "target": "one-line mutant twins",
+  "message": "Controls as one-line twins: M1 changes only the distance-one weight 9/10 -> 1/2 (form becomes +1213/62500, proved in a value file); M2 only the test state (constant Perron mode, form 141/250); M3 only drops the symmetry clause and stops at the goal PairingSymmetric mu5 A, whose falsity is a theorem (a linear non-symmetric root exists). Each twin passes, each mutant fails on the false claim, not on a type.",
+  "timestamp": "2026-11-19T04:43:35.890575+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Change one ingredient at a time; if the cake still rises you have not found what makes it rise.",
+  "analogy_conf": 75,
+  "analogy_breaks": "a passing twin shows the script is sound, not that every mutation is caught",
+  "event_id": "ca2440ad-adee-4a0a-9bf3-3011b46e259f",
+  "session_id": "1062",
+  "investigation_id": "claude-rq4-zmod5-sign-not-criterion-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

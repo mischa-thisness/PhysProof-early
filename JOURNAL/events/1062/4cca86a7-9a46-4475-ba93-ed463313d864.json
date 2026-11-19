@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "temporalTransfer_unitState_eigen_iff",
+  "message": "Mutants fail on the false claim, not on types: decide reports '2 < 2 is false' for 'always an eigenvector at beta>0' and '1 < 2 iff 2 <= 1 is false' for the flipped condition. Dropping 0<N or 2<=N fails at the hypothesis, and in-file theorems refute the conclusions: at N=0 the action is the plaquette count, positive yet constant, so T1 stays on the line. 2<=L has no control: L=1 is left undecided. || A test that only trips on spelling never checks the arithmetic.",
+  "timestamp": "2026-11-16T05:03:07.212270+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A test that only trips on spelling never checks the arithmetic.",
+  "analogy_conf": 70,
+  "event_id": "4cca86a7-9a46-4475-ba93-ed463313d864",
+  "session_id": "1062",
+  "investigation_id": "claude-wilson-temporal-constant-state-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

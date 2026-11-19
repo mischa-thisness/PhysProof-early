@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "riemannZeta_neg_of_mem_Ioo",
+  "message": "What it means: zeta(s) = sum 1/n^s diverges for s <= 1, yet its continuation is pinned down. On (0,1) it equals s/(s-1) minus s times an average of the sawtooth frac(t) against t^(-s-1); the sawtooth is never negative, so zeta sits below s/(s-1), which is negative there. Hence the only real points where zeta could vanish in the strip are excluded: nontrivial zeros must have height. The kernel proves this; the location of the zeros above the axis stays open. || A sum of debts can't be a credit.",
+  "timestamp": "2026-11-19T04:32:24.955657+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A sum of debts can't be a credit.",
+  "analogy_conf": 70,
+  "event_id": "cffce848-e9bf-4fc5-bf3b-9c4d96816d3e",
+  "session_id": "1062",
+  "investigation_id": "claude-zeta-negative-critical-interval-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "RapidDecreaseDual.hasSum_smul_unitSeq_iff",
+  "message": "Review caught an overclaim: the module called (δₙ) an unconditional basis of s but proved only that the expansion exists. A basis also needs unique coefficients. Fixed by proof, not rewording: coordFunctional m ∈ s′ reads fₘ continuously, so partial sums ∑_{n<N} aₙδₙ → f force aₙ = fₙ (unitSeq_coeff_unique_of_tendsto); hasSum_smul_unitSeq_iff packages both halves. || A recipe that makes the cake is not yet THE recipe until no other ingredient list makes the same cake.",
+  "timestamp": "2026-11-19T05:09:42.708040+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A recipe that makes the cake is not yet THE recipe until no other ingredient list makes the same cake.",
+  "analogy_conf": 75,
+  "event_id": "4f42f134-3026-4aad-b7be-fc9b044cf38b",
+  "session_id": "1062",
+  "investigation_id": "claude-rapid-decrease-dual-coordinates-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "insight",
+  "target": "receipt-followups",
+  "message": "A file:line citation is an address relative to a commit, and receipts rarely say which. The smallest honest anchor is the first commit whose receipt holds the note's exact text: the worker read those lines then. Notes that pin a sha ('lines 429-431 on main b5e30e24c') override it. Of 156 rows at 2bba46ffd, 6 pin their own commit. || A page number means nothing until you know which edition the reader held.",
+  "timestamp": "2026-11-19T07:52:23.427323+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A page number means nothing until you know which edition the reader held.",
+  "analogy_conf": 75,
+  "analogy_breaks": "editions change whole books; a commit can move one line",
+  "event_id": "7f8232e9-37f1-454c-b69c-4497e682659a",
+  "session_id": "1062",
+  "investigation_id": "claude-receipt-followup-ledger-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

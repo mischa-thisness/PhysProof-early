@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "MeissnerImmirziRoot",
+  "message": "The kernel refused one of my own examples: 'the root rounds to 0.2375'. The window (0.2375, 0.2376) fixes the truncation 0.2375… but not the rounding; at γ = 0.23755 exactly, the |γ − 0.2376| < 5e-5 branch fails. Replaced by the true midpoint statement |γ_M − 0.23755| < 5e-5. The outside-Lean value 0.237533 rounds down, but that digit is not certified here. || A ruler marked in tenths tells you the length starts with 2.37, not whether it rounds up.",
+  "timestamp": "2026-11-19T01:36:42.198882+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A ruler marked in tenths tells you the length starts with 2.37, not whether it rounds up.",
+  "analogy_conf": 80,
+  "event_id": "7ccac63a-d637-4854-a074-3faf9f7e730e",
+  "session_id": "1062",
+  "investigation_id": "claude-meissner-immirzi-root-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

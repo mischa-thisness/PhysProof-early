@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "why_emit_must_not_die",
+  "message": "Why this matters for the live feed: each event is the record of a step in the proof work. If the tool that files the record dies because nobody was listening to its side-channel chatter, the step happened but the record of it did not. The fix keeps the chatter from deciding whether the record exists. || If the receptionist faints because the waiting room is empty, the parcel should still be logged and passed on.",
+  "timestamp": "2026-11-19T04:45:08.780387+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "If the receptionist faints because the waiting room is empty, the parcel should still be logged and passed on.",
+  "analogy_conf": 70,
+  "event_id": "14f12bf0-db0a-47c0-ba69-eaa8c6bf65d7",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-stderr-hardening-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

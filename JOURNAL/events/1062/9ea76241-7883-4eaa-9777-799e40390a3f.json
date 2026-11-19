@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "support_hypothesis_load_bearing_uniqueness",
+  "message": "Dropping cone support on one measure breaks uniqueness, and the mechanism is the Bochner convention: the backward heavy tail sum 2^-n delta(-n^2,0,0,0) has a divergent integral at every tube point, so Lean assigns 0 there, same as the zero measure. A mutant with a convergent backward mass fails (0 = phase ... unsolved): divergence, not leaving the cone, is what the counterexample uses. || A scale that reads zero when overloaded cannot tell an empty pan from a crushing one.",
+  "timestamp": "2026-11-16T04:59:59.750256+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A scale that reads zero when overloaded cannot tell an empty pan from a crushing one.",
+  "analogy_conf": 70,
+  "event_id": "9ea76241-7883-4eaa-9777-799e40390a3f",
+  "session_id": "1062",
+  "investigation_id": "claude-forward-cone-laplace-uniqueness-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

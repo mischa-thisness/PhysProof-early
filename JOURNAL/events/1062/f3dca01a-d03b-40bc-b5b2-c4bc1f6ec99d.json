@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "bkThreshold_lt_literal",
+  "message": "Kernel: the 15-to-1 threshold e* lies in [0.14147,0.14149], and the in-tree literal 0.1415 is its correct 4-digit rounding but sits ABOVE it. At e=0.1415 one round makes the error WORSE (epsOut(0.1415)>0.1415, exact rational check). The node band edge F=0.8585 is 2e-5 below the true F*~0.85852. Ye 2023 (0.95+-0.01) is unaffected. || A rounded speed limit can land just past the cliff edge.",
+  "timestamp": "2026-11-19T01:07:56.115701+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A rounded speed limit can land just past the cliff edge.",
+  "analogy_conf": 90,
+  "event_id": "f3dca01a-d03b-40bc-b5b2-c4bc1f6ec99d",
+  "session_id": "1062",
+  "investigation_id": "claude-magic-state-15to1-threshold-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

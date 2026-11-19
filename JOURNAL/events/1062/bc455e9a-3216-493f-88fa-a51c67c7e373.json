@@ -1,0 +1,16 @@
+{
+  "type": "strategy",
+  "target": "lean-check-file.sh",
+  "message": "Plan: one script reads lakefile.toml [leanOptions] with tomllib, flattens nested tables the way Lake's decodeLeanOptionsAux does, and runs lake env lean with those -D flags. Ground truth is Lake's own trace: Linter.trace records exactly six -D options, weak.linter.mathlibStandardSet among them; the test compares against that set. || Copy the recipe card off the fridge instead of cooking from memory",
+  "timestamp": "2026-11-19T01:01:06.730713+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Copy the recipe card off the fridge instead of cooking from memory",
+  "event_id": "bc455e9a-3216-493f-88fa-a51c67c7e373",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-file-lakefile-options-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

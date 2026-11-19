@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "deploy-dashboard.sh",
+  "message": "What it means: the deploy puts new site code live first, then checks it, then sends the data (sorry counts, the atlas, journals). If the JS checker died there, the run stopped with new code live and that data unsent, with no line saying why. Now a dead checker prints a failed Layer 2 line, the data still goes out, and the run exits 2. No check result changes when node works. || A shop that opens, finds its till broken, and still puts out the day's papers, with a 'till down' note on the door.",
+  "timestamp": "2026-11-19T07:30:52.197446+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A shop that opens, finds its till broken, and still puts out the day's papers, with a 'till down' note on the door.",
+  "analogy_conf": 80,
+  "event_id": "20ab2960-c803-4c3d-8f8f-94865c890cb3",
+  "session_id": "1062",
+  "investigation_id": "claude-deploy-layer2-node-failure-capture-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

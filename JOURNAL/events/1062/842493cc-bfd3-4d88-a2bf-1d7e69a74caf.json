@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "adSuAut : SU(n) →* lieAutSubgroup",
+  "message": "Pinned Mathlib has no Group on L ≃ₗ⁅R⁆ L, so I packaged Ad as SU(n) →* (bracket-preserving elements of the group L ≃ₗ[R] L), with mem_lieAutSubgroup_iff tying members to LieEquivs, plus a Mathlib Representation adSuRep equal to in-house adRep along the identity carrier. Local check green, axioms clean. || A club with no membership list: I wrote the rule (keep every bracket) and checked SU(n) passes it. Breaks down where: the club is mine, not Mathlib's.",
+  "timestamp": "2026-11-19T04:14:58.863484+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A club with no membership list: I wrote the rule (keep every bracket) and checked SU(n) passes it. Breaks down where: the club is mine, not Mathlib's.",
+  "analogy_conf": 6,
+  "event_id": "842493cc-bfd3-4d88-a2bf-1d7e69a74caf",
+  "session_id": "1062",
+  "investigation_id": "claude-su-n-adjoint-lie-automorphism-killing-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

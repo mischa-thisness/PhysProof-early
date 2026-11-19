@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "intervalIntegral_fract_eq_term",
+  "message": "The honest friction was not analysis but bookkeeping: on [k+1, k+2] the sawtooth equals x-(k+1) everywhere except the right endpoint, where it resets to 0. The bridge to Mathlib's termTSum therefore needs an almost-everywhere argument (one point has measure zero), and the k = 0 interval touches t = 1, outside the open half-line, so integrability has to be read on Ioc, not Icc. Endpoints are where formal proofs pay for informal ones. || The fence post at the corner belongs to both fields.",
+  "timestamp": "2026-11-19T04:32:35.684772+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "The fence post at the corner belongs to both fields.",
+  "analogy_conf": 65,
+  "event_id": "dc9a012c-50c8-4c8e-bf0d-6462969f88b5",
+  "session_id": "1062",
+  "investigation_id": "claude-zeta-negative-critical-interval-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

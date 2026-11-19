@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "AlphaFromElectronGMinus2",
+  "message": "Plan: invert a_e = c0 + x/2 + c2x^2 + ... + c5x^5 for x = alpha/pi. One generic lemma: strict monotonicity on [0, 1/100] by factoring f(y)-f(x) = (y-x)(1/2 + ...); IVT for existence; then every window is two rational evaluations f(r) vs the a_e 1-sigma edges, never a numeric root. || Like finding a dial setting by checking two marks: the needle is below at one and above at the other, so the setting sits between.",
+  "timestamp": "2026-11-19T04:19:51.592693+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like finding a dial setting by checking two marks: the needle is below at one and above at the other, so the setting sits between.",
+  "analogy_conf": 80,
+  "event_id": "fc7e7e22-e498-4211-8646-492a97185bb8",
+  "session_id": "1062",
+  "investigation_id": "claude-alpha-inverse-from-electron-g2-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

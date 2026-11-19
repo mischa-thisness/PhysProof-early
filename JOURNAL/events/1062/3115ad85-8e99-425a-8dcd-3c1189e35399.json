@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "report-symlink-edge",
+  "message": "The reviewer's one-line fix, refuse os.path.isdir(report), is slightly too wide: isdir follows symlinks, but os.replace renames over the link itself, so --report <symlink-to-dir> succeeds on base (exit 0, link replaced by the report). Refusing it would change a working run. The guard is isdir AND NOT islink, pinned by a test and a mutant. || A fence should stop the cars that crash, not the ones that already take the side road safely.",
+  "timestamp": "2026-11-19T07:46:30.103031+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A fence should stop the cars that crash, not the ones that already take the side road safely.",
+  "analogy_conf": 65,
+  "event_id": "3115ad85-8e99-425a-8dcd-3c1189e35399",
+  "session_id": "1062",
+  "investigation_id": "claude-tooling-review-minors-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

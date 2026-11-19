@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-16T03:28:14.830139+00:00",
+  "generated": "2026-11-19T19:02:44.741947+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -928,6 +928,18 @@
       "cited_edition": 2022
     },
     {
+      "decl": "proton_charge_radius_codata2010",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 241,
+      "check": "stale-codata-edition",
+      "severity": "informational",
+      "detail": "cites CODATA 2010; the current adjustment is CODATA 2022. Staleness is not an error \u2014 the project deliberately retains superseded editions for shift detection \u2014 but the record should say which it is.",
+      "experimentName": "Proton charge radius (CODATA 2010, electronic data)",
+      "value": "351/400",
+      "uncertainty": "51/10000",
+      "cited_edition": 2010
+    },
+    {
       "decl": "delta_m21_squared",
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
       "line": 169,
@@ -1206,12 +1218,12 @@
     }
   ],
   "stats": {
-    "literal_field_sites": 420,
-    "literals_seen": 418,
-    "literal_sites_upper_bound": 420,
-    "records_parsed": 411,
+    "literal_field_sites": 423,
+    "literals_seen": 421,
+    "literal_sites_upper_bound": 423,
+    "records_parsed": 414,
     "records_skipped": 7,
-    "physics_records": 398,
+    "physics_records": 401,
     "toy_records_excluded": 13,
     "parse_success_rate": 97.9,
     "head_vs_field_site_gap": 2,
@@ -1232,14 +1244,14 @@
       "proposal-design": 5
     },
     "value_quote_forms": {
-      "decimal": 218,
+      "decimal": 221,
       "integer": 152,
       "exact-rational": 19,
       "compound": 11,
       "scientific": 11
     },
     "sigfig_status": {
-      "coherent": 256,
+      "coherent": 259,
       "skipped: single-significant-digit integer reference value carries no decimal-place claim": 8,
       "n/a (uncertainty is exactly 0)": 118,
       "skipped: value written as `compound` \u2014 no decimal resolution is defined for it": 11,
@@ -1247,14 +1259,14 @@
       "under-quoted": 1,
       "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 14
     },
-    "findings_total": 86,
+    "findings_total": 87,
     "findings_by_check": {
       "fake-exact-experimental": 3,
       "uncertainty-exceeds-value": 7,
       "sigfig-over-quoted": 1,
       "empty-doi-on-cited-record": 44,
       "year-source-mismatch": 7,
-      "stale-codata-edition": 5,
+      "stale-codata-edition": 6,
       "cross-source-tension": 4,
       "zero-value-with-uncertainty": 3,
       "stale-pdg-edition": 12
@@ -1263,7 +1275,7 @@
       "critical": 3,
       "high": 8,
       "low": 51,
-      "informational": 24
+      "informational": 25
     },
     "duplicate_cluster_count": 0
   }

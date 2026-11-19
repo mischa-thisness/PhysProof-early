@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "transferMatrix_squareRoot_zero_case",
+  "message": "Pattern for restating a degenerate axiom: write the restated property as a def, prove an iff with the plain mathematical condition (here: exists-unique positive root iff the operator is positive), then port each consumer. Ports with hypotheses that can never hold (beta-3: T = 0) should be retired, not proved by contradiction. || When moving house, a box labelled 'empty' is thrown away, not carried.",
+  "timestamp": "2026-11-19T07:19:58.906712+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "When moving house, a box labelled 'empty' is thrown away, not carried.",
+  "analogy_conf": 70,
+  "event_id": "2b26f826-3a45-4a86-a1c0-dc986593f72b",
+  "session_id": "1062",
+  "investigation_id": "claude-w4-rq4-restatement-dryrun-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

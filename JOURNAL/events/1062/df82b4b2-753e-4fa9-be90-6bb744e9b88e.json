@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "cubitt_perez_wolf_encoding_halting",
+  "message": "Plan: kernel-check that hasSpectralGap takes both values. Zero interaction: H_L = 0, gap 0 at every L. Penalty |1><1| (x) I: H_L diagonal, entry = number of bonds whose first site is excited; only the all-zero state scores 0, so gap >= 1 via multiset of charpoly roots. Then the CPW-orientation reduction (halts <-> gapped) gives the same undecidability. || A switch that is always ON can't encode a program; first show the gap switch flips.",
+  "timestamp": "2026-11-19T01:15:26.144064+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A switch that is always ON can't encode a program; first show the gap switch flips.",
+  "analogy_conf": 70,
+  "event_id": "df82b4b2-753e-4fa9-be90-6bb744e9b88e",
+  "session_id": "1062",
+  "investigation_id": "claude-cpw-spectral-gap-nonconstant-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

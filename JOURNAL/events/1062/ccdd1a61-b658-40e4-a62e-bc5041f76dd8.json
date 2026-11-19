@@ -1,0 +1,17 @@
+{
+  "type": "milestone",
+  "target": "emit_truncation_warning",
+  "message": "Local check, pending integration: emit.sh now warns on stderr before each 600/120 cut with total, kept, dropped and the locale unit. Green: the new 16-case test with 10 mutants, test-emission-identity, emit-flush-selftest, bash -n, doc freshness, and a base-vs-new stored-bytes differential (0 of 16 differ; control 10 of 16). Not done: registering the test in make test, since the Makefile is outside my claim. || The trimmer still trims the same amount; it now speaks up each time, and nothing it keeps has moved.",
+  "timestamp": "2026-11-19T01:07:41.853266+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The trimmer still trims the same amount; it now speaks up each time, and nothing it keeps has moved.",
+  "analogy_conf": 85,
+  "event_id": "ccdd1a61-b658-40e4-a62e-bc5041f76dd8",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-truncation-stderr-warning-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

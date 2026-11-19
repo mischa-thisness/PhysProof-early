@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "lean-check-file.sh",
+  "message": "What changes for a worker: the quick one-file check now runs under the same six rules as the full build, so a file it passes is one the build will not reject for an auto-bound name or a lower heartbeat ceiling, and the build's long-line warnings show up early. What it still cannot see: edits to files this one imports, which stay invisible until those are rebuilt. || A dress rehearsal on the real stage, with last week's scenery",
+  "timestamp": "2026-11-19T01:11:31.874714+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A dress rehearsal on the real stage, with last week's scenery",
+  "analogy_conf": 75,
+  "event_id": "33f09ee2-d745-4296-8b02-53f8e8118a98",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-file-lakefile-options-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

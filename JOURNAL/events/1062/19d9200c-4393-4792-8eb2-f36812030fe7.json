@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "atlas-size-report",
+  "message": "Plan: a read-only meter for the 1 MiB atlas budget. Decode the PATL container with atlas_format, reproduce the shipped .bin.gz with the builder's own compress_atlas_gzip in three modes (zlib, +7z, +Zopfli), and zero-fill one section at a time to price it. || Like weighing a suitcase, then taking out one item at a time to see what each really costs.",
+  "timestamp": "2026-11-19T07:25:28.569300+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like weighing a suitcase, then taking out one item at a time to see what each really costs.",
+  "analogy_conf": 4,
+  "event_id": "19d9200c-4393-4792-8eb2-f36812030fe7",
+  "session_id": "1062",
+  "investigation_id": "claude-atlas-size-report-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

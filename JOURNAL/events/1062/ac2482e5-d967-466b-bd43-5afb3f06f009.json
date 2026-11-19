@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "SU(n) adjoint -> Mathlib LieEquiv",
+  "message": "Plan: wrap X -> gXg^dagger on Mathlib's real Lie subalgebra suLie n as a LieEquiv (inverse Ad g^-1), so Killing invariance is Mathlib's killingForm_of_equiv_apply, then cross-check against the in-house killingForm_Ad through killingForm_suLie_eq_inHouse. Two independent routes must agree. || Rotating a crystal: if it is a true symmetry, every angle between bonds survives; we measure the angles two different ways.",
+  "timestamp": "2026-11-19T04:09:30.320802+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Rotating a crystal: if it is a true symmetry, every angle between bonds survives; we measure the angles two different ways.",
+  "analogy_conf": 4,
+  "event_id": "ac2482e5-d967-466b-bd43-5afb3f06f009",
+  "session_id": "1062",
+  "investigation_id": "claude-su-n-adjoint-lie-automorphism-killing-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "TermCheck control gate",
+  "message": "A mutant survived: removing the de Bruijn lowering from dropBinder left all four controls green, because ctrl_absent's conclusion (0 < 1) never pointed past the dropped binder. Rewrote the control as (n) (h : 0 < n) : n + 0 = n; now the kernel rejects the unlowered strip with 'loose bound variables'. Controls only test shapes they plant. || A smoke alarm tested only with an empty room never learns what smoke looks like.",
+  "timestamp": "2026-11-19T07:46:34.425154+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A smoke alarm tested only with an empty room never learns what smoke looks like.",
+  "analogy_conf": 80,
+  "event_id": "918bbeaf-7364-4b8e-8b53-0d44b6eb50f8",
+  "session_id": "1062",
+  "investigation_id": "claude-unused-hypothesis-reconcile-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

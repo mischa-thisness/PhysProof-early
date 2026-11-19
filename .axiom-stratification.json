@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-16T03:28:10.386446+00:00",
+  "generated": "2026-11-19T19:02:40.017197+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -1539,6 +1539,18 @@
       ]
     },
     {
+      "node_id": "ym_gauge_group_action",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "[open sorry in connection]",
+        "KillingFormNegativeDefinite.placeholder",
+        "compact_simple_classification"
+      ]
+    },
+    {
       "node_id": "ym_mass_gap",
       "trust_level": 6,
       "trust_name": "Open Sorry",
@@ -1552,6 +1564,18 @@
         "transferMatrix_spectral_square_root_exists",
         "LieAlgValued1FormIsSmooth.placeholder",
         "OSHamiltonian_axiom"
+      ]
+    },
+    {
+      "node_id": "ym_matrix_gauge_covariance",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued2FormIsSmooth.placeholder",
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "[open sorry in connection]",
+        "KillingFormNegativeDefinite.placeholder",
+        "compact_simple_classification"
       ]
     },
     {
@@ -1823,6 +1847,17 @@
       "trust_name": "Physics Extended",
       "axioms_in_closure": [
         "ConstructorRetainsAbility.placeholder"
+      ]
+    },
+    {
+      "node_id": "meissner_immirzi_root",
+      "trust_level": 4,
+      "trust_name": "Physics Extended",
+      "axioms_in_closure": [
+        "VolumeOperatorSelfAdjointHolds.placeholder",
+        "SpinNetworkFromTriangulationHolds.placeholder",
+        "SpinNetworkHolonomyHolds.placeholder",
+        "LieGroupRepIsSmooth.placeholder"
       ]
     },
     {
@@ -2328,6 +2363,18 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "alpha_from_electron_g_minus_2",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "aluminum_pippard_penetration",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "analytic_vector",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -2491,6 +2538,18 @@
     },
     {
       "node_id": "awareness_thermo",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "awareness_thermo_bekenstein_si",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "awareness_thermo_quantum_landauer",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -2688,6 +2747,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "bose_einstein_integrals",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "bounded_borel_integration",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -2869,6 +2934,12 @@
     },
     {
       "node_id": "chsh_prediction_certificate",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "ckm_vud_from_neutron_lifetime",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3144,6 +3215,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "cyclic_universe_quantum_recurrence",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "cyclic_universe_spectrum",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3157,6 +3234,12 @@
     },
     {
       "node_id": "cyclic_universe_time_symmetry",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "cyclic_universe_time_symmetry_fourier",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3690,6 +3773,24 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "helium_ideal_bose_miss",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "hermite_completeness",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "hermite_function_schwartz",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "hidden_symmetry",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3888,6 +3989,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "kerr_pole_on_shadow",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "kolmogorov_complexity",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3907,6 +4014,12 @@
     },
     {
       "node_id": "lagrangian",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "lamb_shift_recoil_two_loop",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4021,6 +4134,12 @@
     },
     {
       "node_id": "lp_separable",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "magic_state_distillation_threshold",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4212,7 +4331,25 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "muon_decay_radiative_correction",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "muon_gminus2_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "muonic_hydrogen_proton_radius",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "muonic_hydrogen_radial_superposition",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4249,6 +4386,12 @@
     },
     {
       "node_id": "neutron_interferometry_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "neutron_lifetime_master_formula",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4387,6 +4530,18 @@
     },
     {
       "node_id": "perron_frobenius",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "peters_mathews_orbit_average",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "phase_covariant_cloning",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4572,7 +4727,25 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "positronium_order_alpha_four",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "postselected_teleportation",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "ppn_light_deflection_integral",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "ppn_schwarzschild_cassini_tie",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4639,6 +4812,12 @@
     },
     {
       "node_id": "qcd_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qcd_two_loop_running_tau",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4776,6 +4955,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "qed_three_loop_closed_form",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "qed_two_loop_closed_form",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4789,6 +4974,18 @@
     },
     {
       "node_id": "quantum_cloning_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "quantum_landauer_erasure_reeb_wolf",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "quantum_landauer_full_rank_no_exact_erasure",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4873,6 +5070,12 @@
     },
     {
       "node_id": "sat_hardness_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "sat_popper_cell_binomial",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -5346,6 +5549,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "w_mass_radiative_window",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "wboson_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -5474,12 +5683,12 @@
       "4": 65,
       "5": 1
     },
-    "avg_trust_level": 1.64,
-    "avg_node_trust_level": 1.64,
+    "avg_trust_level": 1.63,
+    "avg_node_trust_level": 1.63,
     "avg_axiom_level": 3.52,
-    "nodes_total": 653,
-    "nodes_at_level_0_1": 535,
-    "nodes_at_level_3_plus": 97,
+    "nodes_total": 685,
+    "nodes_at_level_0_1": 564,
+    "nodes_at_level_3_plus": 100,
     "degenerate_statement_count": 9,
     "degenerate_statement_unmatched": []
   }

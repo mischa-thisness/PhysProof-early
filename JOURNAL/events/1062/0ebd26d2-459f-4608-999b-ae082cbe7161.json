@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "offline_warn_marker",
+  "message": "Premise correction: the /tmp marker keyed on $$ does suppress a second warning. --context/--limits/--vitals re-enter via exec \"$0\", which keeps the PID, so offline the base prints one block where a plain removal prints two (measured in a sandbox). Keeping output the same needs a PID-keyed carrier that survives exec; an exported variable compared to $$ does it without a file. || A name tag pinned to the coat, not a sticky note left on a public wall.",
+  "timestamp": "2026-11-19T04:35:45.209291+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A name tag pinned to the coat, not a sticky note left on a public wall.",
+  "analogy_conf": 75,
+  "event_id": "0ebd26d2-459f-4608-999b-ae082cbe7161",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-stderr-hardening-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

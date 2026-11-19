@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-16T03:28:22.983764+00:00",
+  "generated": "2026-11-19T19:02:52.205082+00:00",
   "root": "PhysProof",
   "thresholds": {
     "sigma": 1000.0,
@@ -317,6 +317,30 @@
       "measurement_site": "PhysProof/Validation/SATHardnessTest.lean:448",
       "detail": "paired measurement `sat3_sat_fraction_n60_a55` has `doi := \"\"` (source = 'sat3_source')",
       "falsifying_outcome": "A reading of 0.0075 \u00b1 0.0075 outside the declared bound would fire the falsifier \u2014 but with no DOI there is no external record to re-check the datum against, so the refutation is unauditable."
+    },
+    {
+      "check": "uncited-measurement",
+      "severity": "medium",
+      "name": "Sat3PopperCellTest",
+      "decl": "TestablePrediction Sat3PopperCellTest",
+      "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "line": 568,
+      "measurement": "sat3_sat_count_n60_a70",
+      "measurement_site": "PhysProof/Validation/SATHardnessTest.lean:419",
+      "detail": "paired measurement `sat3_sat_count_n60_a70` has `doi := \"\"` (source = 'sat3_source')",
+      "falsifying_outcome": "A reading of 0 \u00b1 0 outside the declared bound would fire the falsifier \u2014 but with no DOI there is no external record to re-check the datum against, so the refutation is unauditable."
+    },
+    {
+      "check": "uncited-measurement",
+      "severity": "medium",
+      "name": "Sat3TailBandN60A55Test",
+      "decl": "TestablePrediction Sat3TailBandN60A55Test",
+      "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "line": 640,
+      "measurement": "sat3_sat_count_n60_a55",
+      "measurement_site": "PhysProof/Validation/SATHardnessTest.lean:394",
+      "detail": "paired measurement `sat3_sat_count_n60_a55` has `doi := \"\"` (source = 'sat3_source')",
+      "falsifying_outcome": "A reading of 0 \u00b1 0 outside the declared bound would fire the falsifier \u2014 but with no DOI there is no external record to re-check the datum against, so the refutation is unauditable."
     },
     {
       "check": "uncited-measurement",
@@ -719,6 +743,30 @@
     {
       "check": "construction-floor-edge",
       "severity": "informational",
+      "name": "Sat3PopperCellTest",
+      "decl": "TestablePrediction Sat3PopperCellTest",
+      "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "line": 568,
+      "bound": "Set.Icc (0 : \u211d) (999 / 1000)",
+      "measurement": "sat3_sat_count_n60_a70",
+      "detail": "lower edge 0 sits at or below zero for a quantity classified nonnegative by construction (name-based) \u2014 that edge is dead",
+      "falsifying_outcome": "No outcome violates the lower edge: a 'random 3-SAT model W, n = 60, \u03b1 = 7.0: satisfiable count of 200 (Popper cell)' below 0 is not a physically producible reading. Only the upper edge is live."
+    },
+    {
+      "check": "construction-floor-edge",
+      "severity": "informational",
+      "name": "Sat3TailBandN60A55Test",
+      "decl": "TestablePrediction Sat3TailBandN60A55Test",
+      "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "line": 640,
+      "bound": "Set.Icc (0 : \u211d) 44",
+      "measurement": "sat3_sat_count_n60_a55",
+      "detail": "lower edge 0 sits at or below zero for a quantity classified nonnegative by construction (name-based) \u2014 that edge is dead",
+      "falsifying_outcome": "No outcome violates the lower edge: a 'random 3-SAT model W, n = 60, \u03b1 = 5.5: satisfiable count of 200' below 0 is not a physically producible reading. Only the upper edge is live."
+    },
+    {
+      "check": "construction-floor-edge",
+      "severity": "informational",
       "name": "Biosphere_Below_Sun_Compute_Ceiling",
       "decl": "TestablePrediction Biosphere_Below_Sun_Compute_Ceiling",
       "file": "PhysProof/Validation/SolarComputeTest.lean",
@@ -754,27 +802,27 @@
     }
   ],
   "stats": {
-    "files_scanned": 1301,
-    "measurements_found": 414,
-    "instances_found": 246,
-    "instances_resolved": 246,
-    "instances_numeric": 242,
-    "theorems_scanned": 28484,
+    "files_scanned": 1367,
+    "measurements_found": 417,
+    "instances_found": 254,
+    "instances_resolved": 254,
+    "instances_numeric": 249,
+    "theorems_scanned": 31229,
     "stub_props": 50,
-    "findings_count": 33,
-    "informational_count": 30,
+    "findings_count": 35,
+    "informational_count": 32,
     "critical": 0,
     "high": 2,
-    "medium": 27,
+    "medium": 29,
     "low": 4,
     "by_check": {
       "numeric-unreachable-bound": 1,
-      "uncited-measurement": 16,
+      "uncited-measurement": 18,
       "exact-datum-unreachable-bound": 5,
       "bound-edge-tied-to-own-measurement": 7,
       "untested-test-file": 4,
       "consistency-only-file": 8,
-      "construction-floor-edge": 22
+      "construction-floor-edge": 24
     },
     "unparsed_bounds": [
       {
@@ -782,6 +830,12 @@
         "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
         "line": 57,
         "bound": "Set.Icc 0 (radiatedEnergyBound (gw150914_primary_initial_mass.value : \u211d) (gw150914_secondary_initial_mass.value : \u211d))"
+      },
+      {
+        "alpha": "MuonicLambShiftCodata2022Test",
+        "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+        "line": 1258,
+        "bound": "MuonicHydrogen.lambShiftBandOf proton_charge_radius"
       },
       {
         "alpha": "Erven2014MerminTest",

@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "bekensteinCoef_lb_le_real",
+  "message": "Plan: Thermo.lean stores the Bekenstein coefficient 2pi c/(hbar ln2) as the literal 2.5e43 with its derivation only in a docstring. Write hbar = h/(2pi) with exact SI h and c, so the coefficient is 4 pi^2 c/(h ln2); bound pi below by Mathlib's 3.14 and ln2 above by the 9-digit bracket; then lift WithinBekenstein to the real bound in bits. || Checking a price tag against the receipt rather than trusting the label.",
+  "timestamp": "2026-11-19T04:21:53.133181+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Checking a price tag against the receipt rather than trusting the label.",
+  "analogy_conf": 80,
+  "event_id": "9d7fd2e9-63f6-4355-9e27-ba6a0f1d1d5c",
+  "session_id": "1062",
+  "investigation_id": "claude-awareness-bekenstein-si-real-bound-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

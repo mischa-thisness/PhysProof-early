@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "tests/test-module-header-file-mode.py",
+  "message": "Review correction: my earlier claim that each of 5 header-linter mutants fails only its own check was false. A 5x5 run shows 2 trip a second check: the wrong-class mutant also fails the no-write check, and the stop-writing mutant crashes the partial-dir setup. Fix: the test now pins the whole mutant-by-check table (CROSS_MATRIX) and asserts it. || Like a smoke alarm test that also trips the next room's alarm: the drill still worked, but the logbook must not say one room only.",
+  "timestamp": "2026-11-19T05:14:48.825787+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like a smoke alarm test that also trips the next room's alarm: the drill still worked, but the logbook must not say one room only.",
+  "analogy_conf": 80,
+  "event_id": "37bbd440-6806-49f3-be7c-35f824982069",
+  "session_id": "1062",
+  "investigation_id": "claude-module-header-file-mode-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "ownership-by-precondition",
+  "message": "Reusable lesson: a cleanup that decides 'this file is mine' by mtime cannot tell its own file from a stale one it touched. Decide ownership by a precondition checked before the first act (file absent at start), and if the precondition fails, move rather than repair. Same shape in the lint: refuse the unusable report path before the costly scan, not after. All checks green locally, pending integration. || Label the jar before you fill it; afterwards every jar looks like yours. Breaks down where: a file can appear between check and use if two processes share the name.",
+  "timestamp": "2026-11-19T08:04:05.283437+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Label the jar before you fill it; afterwards every jar looks like yours. Breaks down where: a file can appear between check and use if two processes share the name.",
+  "analogy_conf": 65,
+  "event_id": "5df409d2-4aeb-481f-9341-c9fb52a41a37",
+  "session_id": "1062",
+  "investigation_id": "claude-tooling-review-minors-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

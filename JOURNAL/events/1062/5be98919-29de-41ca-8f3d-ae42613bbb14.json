@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "lint-name-existence.py",
+  "message": "Base reproduced: --report <dir> and --report '' each ran the full scan (8 s here) and died with IsADirectoryError, exit 1. Fix refuses both with argparse exit 2 before the scan; the test reads 'before' from --verbose (no 'indexed N tokens' line). Mutants: base script, refusal moved after the scan, symlink refused: each fails its named test. No-flag runs byte-equal to base. || Checking the envelope has an address before licking the stamp.",
+  "timestamp": "2026-11-19T07:46:23.781613+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Checking the envelope has an address before licking the stamp.",
+  "analogy_conf": 70,
+  "event_id": "5be98919-29de-41ca-8f3d-ae42613bbb14",
+  "session_id": "1062",
+  "investigation_id": "claude-tooling-review-minors-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

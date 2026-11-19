@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "gates-1119 runs",
+  "message": "Imported the three gates-1119 runs: 3 node gates are ENV in all (libsimdjson.so.36 missing, exit 127), and w3pre's atlas is ENV (1049336 B over budget, no Zopfli). The diff w3pre->w3land shows atlas ENV->PASS. The lone FAIL, t-infra-audit, stays FAIL: its 3 failures are '127 != 0' from node inside a deploy snippet, a nested exit the log cannot prove harmless. || A thermometer reading 'no battery' is not a fever.",
+  "timestamp": "2026-11-19T07:35:49.089393+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A thermometer reading 'no battery' is not a fever.",
+  "analogy_conf": 4,
+  "event_id": "62f31d21-093a-48e9-9ba7-c8828adf03d5",
+  "session_id": "1062",
+  "investigation_id": "claude-loop-gate-runner-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "surprise",
+  "target": "ConstantInfo.value?",
+  "message": "First full run: 1121 of 1139 query rows came back noBinder. Cause: in Lean 4.36 ConstantInfo.value? returns none for theorems unless allowOpaque := true, so every theorem looked like it had no proof term. The census loop read ti.value directly and was fine. Fixed by matching thmInfo/defnInfo. || Asking a librarian for a book's text and being told it is 'opaque' unless you say please.",
+  "timestamp": "2026-11-19T07:51:12.458728+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Asking a librarian for a book's text and being told it is 'opaque' unless you say please.",
+  "analogy_conf": 70,
+  "event_id": "b08781d9-6d49-41f0-b051-b47af453cca6",
+  "session_id": "1062",
+  "investigation_id": "claude-unused-hypothesis-reconcile-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

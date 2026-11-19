@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "pid-named-file",
+  "message": "The hard part of the /tmp fix: a file named by a PID cannot be checked before the PID exists, and once the process runs it may already have touched the file. So the check moved inside the process, ahead of its first act, and the test proves it by holding the wrapper on a read() gate, planting a stand-in marker for the now-known PID, then opening the gate. || Like checking the hotel room is empty: you can only do it after you get the key, but before you unpack.",
+  "timestamp": "2026-11-19T07:57:38.516394+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Like checking the hotel room is empty: you can only do it after you get the key, but before you unpack.",
+  "analogy_conf": 70,
+  "event_id": "04783810-90ac-4766-822b-f0f8940afeee",
+  "session_id": "1062",
+  "investigation_id": "claude-tooling-review-minors-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

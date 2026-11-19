@@ -1,36 +1,7 @@
 {
-  "generated": "2026-11-16T03:28:29.174352+00:00",
+  "generated": "2026-11-19T19:02:59.847130+00:00",
   "root": "PhysProof",
   "findings": [
-    {
-      "name": "PhysProof.Analysis.hilbertSchmidt_isCompact",
-      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 285,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": "done",
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.Analysis.IsHilbertSchmidt"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.Analysis.IsHilbertSchmidt",
-          "base": "IsHilbertSchmidt",
-          "bracket": "(",
-          "binder": "hhs : IsHilbertSchmidt T",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Analysis/HilbertSchmidt.lean:174",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(T : H \u2192L[\u2102] H) (hhs : IsHilbertSchmidt T) : IsCompactOperator T := by classical obtain \u27e8\u03b9, b, hsum\u27e9 := hhs have hrank1 : \u2200 n : \u03b9, IsCompactOperator ((innerSL \u2102 (b n)).smulRight (T (b n))) := by intro n have h1 : IsCompa"
-    },
     {
       "name": "PhysProof.hardware_preserves_gap_detection",
       "file": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
@@ -1575,7 +1546,7 @@
           "bracket": "(",
           "binder": "A : GaugeField gAlg",
           "state": "supplied",
-          "producer_count": 2,
+          "producer_count": 8,
           "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:238",
           "defined_kind": "structure"
         }
@@ -5101,16 +5072,6 @@
       "is_opaque_prop": false
     },
     {
-      "symbol": "PhysProof.Analysis.IsHilbertSchmidt",
-      "base": "IsHilbertSchmidt",
-      "state": "unsuppliable",
-      "defined_kind": "def",
-      "defined_at": "PhysProof/Analysis/HilbertSchmidt.lean:174",
-      "consumer_count": 1,
-      "producer_count": 0,
-      "is_opaque_prop": false
-    },
-    {
       "symbol": "PhysProof.Awareness.CompatibleRevision",
       "base": "CompatibleRevision",
       "state": "unsuppliable",
@@ -5342,17 +5303,17 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 348,
-    "total_occurrences": 19925,
+    "distinct_symbols": 353,
+    "total_occurrences": 20724,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Finset",
-        3445
+        3469
       ],
       [
         "Fin",
-        1649
+        1700
       ],
       [
         "List",
@@ -5360,11 +5321,11 @@
       ],
       [
         "Set",
-        1059
+        1071
       ],
       [
         "Matrix",
-        629
+        658
       ],
       [
         "Measurable",
@@ -5372,11 +5333,11 @@
       ],
       [
         "MState",
-        534
+        584
       ],
       [
         "Fintype",
-        510
+        533
       ],
       [
         "h",
@@ -5387,12 +5348,16 @@
         436
       ],
       [
+        "Measure",
+        432
+      ],
+      [
         "NormedAddCommGroup",
-        416
+        419
       ],
       [
         "InnerProductSpace",
-        371
+        373
       ],
       [
         "Nat",
@@ -5403,40 +5368,40 @@
         363
       ],
       [
-        "Measure",
-        355
-      ],
-      [
         "DecidableEq",
-        331
+        357
       ],
       [
         "\u03b9",
         327
       ],
       [
+        "Continuous",
+        286
+      ],
+      [
         "CompleteSpace",
-        275
+        276
       ],
       [
         "TopologicalSpace",
-        267
+        270
       ],
       [
-        "Continuous",
-        247
+        "NeZero",
+        226
       ],
       [
         "ProbDistribution",
         211
       ],
       [
-        "NeZero",
-        202
+        "Bool",
+        204
       ],
       [
-        "Bool",
-        198
+        "Lp",
+        191
       ],
       [
         "Disjoint",
@@ -5448,46 +5413,42 @@
       ],
       [
         "\u03b1",
-        134
+        137
+      ],
+      [
+        "IsFiniteMeasure",
+        136
       ],
       [
         "IsProbabilityMeasure",
-        129
-      ],
-      [
-        "P",
-        124
+        134
       ],
       [
         "Integrable",
-        123
-      ],
-      [
-        "Option",
-        123
+        130
       ]
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 283,
-    "total_occurrences": 10983,
+    "distinct_symbols": 289,
+    "total_occurrences": 11508,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1316
+        1326
       ],
       [
         "State",
-        945
+        969
       ],
       [
         "E",
-        604
+        648
       ],
       [
         "L",
-        442
+        483
       ],
       [
         "Configuration",
@@ -5499,7 +5460,11 @@
       ],
       [
         "Site",
-        260
+        263
+      ],
+      [
+        "C",
+        257
       ],
       [
         "ConfigSpace",
@@ -5522,10 +5487,6 @@
         187
       ],
       [
-        "C",
-        165
-      ],
-      [
         "Space",
         148
       ],
@@ -5535,6 +5496,10 @@
       ],
       [
         "Group",
+        144
+      ],
+      [
+        "X",
         143
       ],
       [
@@ -5550,28 +5515,28 @@
         137
       ],
       [
-        "X",
-        125
+        "GaugeGroup",
+        128
       ],
       [
         "Edge",
-        113
+        126
+      ],
+      [
+        "SpecialUnitaryGroup",
+        120
       ],
       [
         "unitary",
         98
       ],
       [
+        "TorusPlaq",
+        96
+      ],
+      [
         "SpinLabel",
         95
-      ],
-      [
-        "GaugeGroup",
-        94
-      ],
-      [
-        "TorusPlaq",
-        92
       ],
       [
         "OneParticleSpace",
@@ -5588,10 +5553,6 @@
       [
         "SpatialSchwartz",
         88
-      ],
-      [
-        "Vec",
-        81
       ]
     ]
   },
@@ -5652,27 +5613,27 @@
     ]
   },
   "stats": {
-    "files_scanned": 1301,
-    "declarations_parsed": 41332,
-    "prop_valued_defs": 171,
-    "prop_def_unfoldings": 199,
-    "definition_sites": 8231,
-    "producer_symbols": 2144,
-    "theorems_with_premises": 16800,
+    "files_scanned": 1367,
+    "declarations_parsed": 44984,
+    "prop_valued_defs": 177,
+    "prop_def_unfoldings": 207,
+    "definition_sites": 8756,
+    "producer_symbols": 2192,
+    "theorems_with_premises": 17685,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 10983,
+    "data_alias_premises_skipped": 11508,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
-    "findings_total": 121,
+    "findings_total": 120,
     "by_tier": {
-      "unreachable_theorem": 52,
+      "unreachable_theorem": 51,
       "premise_currently_unsuppliable": 69
     },
     "by_severity": {
-      "high": 52,
+      "high": 51,
       "medium": 69
     },
-    "closed_unreachable": 52,
-    "done_and_unreachable": 6
+    "closed_unreachable": 51,
+    "done_and_unreachable": 5
   }
 }

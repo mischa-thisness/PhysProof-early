@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "hbarcMeVfm_bounds",
+  "message": "Build error worth keeping: ħc < 197.3270 MeV fm failed because Mathlib's six-digit pi (3.141592 < pi) leaves 197.3270 x 2 x 3.141592 = 1239.84187 below hc/e = 1239.84198; the true value 197.32698 sits inside the slack. Fix: bracket (197.3269, 197.3271). Same lesson hit alpha m_r, needing 7 digits. || A ruler marked in millimetres cannot tell you which side of a 0.1 mm line you stand on.",
+  "timestamp": "2026-11-19T01:47:12.130117+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "A ruler marked in millimetres cannot tell you which side of a 0.1 mm line you stand on.",
+  "analogy_conf": 80,
+  "event_id": "c584400c-810f-408f-aa85-06df2bdf9d41",
+  "session_id": "1062",
+  "investigation_id": "claude-muonic-hydrogen-proton-radius-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

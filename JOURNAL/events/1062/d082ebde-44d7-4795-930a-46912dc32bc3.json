@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "SATPopperCellBinomial",
+  "message": "Reusable lesson: specializing a card-ratio lemma to Formula 60 420 via exact_mod_cast tripped KERNEL deep recursion (the checker tried to reduce casts against a type with 8^420-ish elements). Fix: prove the bridge satProb n m = card/card by rfl for SYMBOLIC n m, rewrite with it, then instantiate. Keep the kernel away from concrete giant Fintypes; let numerals appear only after the rewrite. || Do the algebra with letters, plug in the big number last.",
+  "timestamp": "2026-11-19T04:47:03.933747+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Do the algebra with letters, plug in the big number last.",
+  "analogy_conf": 85,
+  "event_id": "d082ebde-44d7-4795-930a-46912dc32bc3",
+  "session_id": "1062",
+  "investigation_id": "claude-sat3-popper-cell-binomial-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

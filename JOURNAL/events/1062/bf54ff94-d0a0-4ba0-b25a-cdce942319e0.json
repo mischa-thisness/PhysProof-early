@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "termTSumR_eq_termTSum",
+  "message": "Bridge compiled (scratch): for every real sigma > 0, int_1^inf frac(t) t^(-sigma-1) dt equals Mathlib's ZetaAsymptotics.termTSum sigma. Unit intervals stitched by sum_integral_adjacent_intervals, the improper limit by intervalIntegral_tendsto_integral_Ioi, frac(x) = x-(k+1) off the endpoint (a.e.), and nonnegativity of each term turns the limit into HasSum. So termTSumC really extends Mathlib's termTSum, and zeta_limit_aux1 now holds on 0 < sigma, not only sigma > 1. || The new road joins the old one at a surveyed marker.",
+  "timestamp": "2026-11-19T04:27:14.236818+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The new road joins the old one at a surveyed marker.",
+  "analogy_conf": 75,
+  "event_id": "bf54ff94-d0a0-4ba0-b25a-cdce942319e0",
+  "session_id": "1062",
+  "investigation_id": "claude-zeta-negative-critical-interval-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

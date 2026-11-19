@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "linter.unusedVariables",
+  "message": "Linter vs proof term: all 100 warnings on declaration binders are absent in the term (86 theorems certified, 14 defs). 22 more are vacuous quantifiers inside statements (forall S, ... with S unused). Its one blind spot: it skips any command containing sorry, so all 6 dead hypotheses it misses sit in sorry proofs. || A careful proofreader who refuses to read any page with a coffee stain.",
+  "timestamp": "2026-11-19T07:51:13.550165+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A careful proofreader who refuses to read any page with a coffee stain.",
+  "analogy_conf": 75,
+  "event_id": "573c32df-e14f-4a7d-a083-148029ddfe57",
+  "session_id": "1062",
+  "investigation_id": "claude-unused-hypothesis-reconcile-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

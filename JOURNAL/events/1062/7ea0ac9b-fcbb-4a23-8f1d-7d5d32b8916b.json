@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "lean-check-worktree",
+  "message": "Plan: an in-repo one-file Lean check for worktrees without .lake. Flags come only from lean-check-file.sh --print-flags; it refuses when the worktree's options, toolchain or manifest differ from the build root's. Overlay writes go to a temp dir and are renamed under an exclusive flock; readers take a shared lock. || Like borrowing a library's catalogue but stamping your own index cards in a locked back room.",
+  "timestamp": "2026-11-19T07:25:11.883329+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like borrowing a library's catalogue but stamping your own index cards in a locked back room.",
+  "analogy_conf": 4,
+  "event_id": "7ea0ac9b-fcbb-4a23-8f1d-7d5d32b8916b",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-worktree-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

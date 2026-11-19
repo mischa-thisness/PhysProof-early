@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "wrongSign_not_covariant",
+  "message": "Sign control moved from algebra to a real gauge: with the x-dependent SU(2) frame g = diag(e^{ix0}, e^{-ix0}), the correct A' = gAg† − (∂g)g† gives D_{A'}(g iσx g†)(0)_0 = 0, the flipped + sign gives 2[iσz, iσx] = [[0,-4],[4,0]] ≠ 0, kernel-checked through the in-tree covariantDerivative. || A thermostat that corrects the wrong way: same sensor, same heater, the room runs away instead of settling.",
+  "timestamp": "2026-11-19T01:17:20.627322+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A thermostat that corrects the wrong way: same sensor, same heater, the room runs away instead of settling.",
+  "analogy_conf": 70,
+  "event_id": "ccd8ae12-1905-443a-abc3-d040cc11c95a",
+  "session_id": "1062",
+  "investigation_id": "claude-yang-mills-matrix-gauge-covariance-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

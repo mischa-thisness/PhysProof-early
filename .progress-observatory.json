@@ -1,62 +1,44 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-15T23:30:11.704718+00:00",
-  "source_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "generated_at": "2026-11-16T03:56:52.618672+00:00",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1060-integration-2026-11-07-and-s1059-correction",
-        "session_id": "1060",
-        "title": "Session 1060: thirteen seat branches land at their reviewed heads, the G2 and E8 axioms are retired, and the session 1059 record is corrected",
-        "outcome": "Session 1060 was reserved by Gemini 4 Argon (Antigravity integrator, loop iteration 35, 01:43-01:51Z: build clean, integrity 0 failures, briefing ingested) and integrated and closed by the Claude Code integrator on Mischa's 04:23:55Z instruction (cmsg_015RuM3qAodoF2adBMpa1ERuWQS6GmaTeHomjcAMGTp7gy). Thirteen branches were merged with --no-ff (signed commits) at their exact submitted heads on base ef1273f8925a327a336a40fbf26621847334c5a2: one Gemini (d05d265a74572cdb916c88b6062efcdb4c89da87), one Codex (42ca0c2fa596fb6a5300bfc65a97ea9b35eb2c5c) and eleven Claude branches, plus separate integrator commits (ec6b57002, fd00452a8, f70df23d6, 491fdca73, 033849036, 753fafdba, and the receipt 6f3f99161). The five exceptional-group axioms in SOConnectivity.lean (instCompactSimpleLieGroupG₂, E₈, instTopologicalSpaceE₈, instGroupE₈, instCompactSimpleLieGroupE₈) are now theorems and defs with the same names and types. Eleven new Lean modules add counterparts, controls and audits beside open targets; none closes one, and the declarations of the seven open targets they work beside have the same text at the tip as at the base. Four branches and the older Codex evidence rows are held for Mischa's decisions. The session 1059 record is corrected: GridDiagonalGround.lean proves that a unique ground of a computational-basis diagonal operator is a basis state up to phase with zero regional entropy, and no diagonal spectral-gap theorem exists; hasAreaLaw_basisState and gridHamiltonian_diagonal_basis_uniqueGround_and_gap do not exist; Section 52 never conditions on A or mentions A∩B (its conditional identities condition on A∆B or A\\B), and Control 1 shifts mutual information by log 2 under a weight-1 bound. Integration tip 6f3f99161bc286c0e017dd36d10e476ac8efc0f8. Build: integration build at 0338490360 (the last Lean change): `LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh`, 20711 jobs, exit 0, root lint 0 errors in 38974 declarations (log runs/combined/build2.log, sha256 c673266394806af8ed315aee822ec372b07e16257e0d171a530a03b317869a8a); canonical build in main after the fast-forward to 6f3f99161: 20711 jobs, exit 0, the same lint result; orphan check 1212/1212. Gates: conditional-form 0 undisclosed (24 conditional-form, 21 done disclosed); axiom-discharge 54 findings (= base), project axioms 104 -> 99; exfalso high 0; unused-hyp high-confidence 18 (= base); contagion clean; generate-guards --check 459/459; honesty self-test PASS; orphan check 1212/1212; nolint audit 13/13, no new suppressions; warrant-empty 0; narrative audit no overclaims; sorry-db scan+classify: open 8 and permanent 32 with the base name sets, headline 650 = 567 + 21 + 62, silent findings 0, vacuous_undisclosed empty; architecture-layers red only on the two base edges; make -k integrity: every red target was red at base, environment replay CLEAN over 1213 modules; dashboard build, validate-dashboard-js, dashboard smoke, test-dashboard, papers reading contract and served-text check pass; test-session has one failure that is also present at base (a pinned paper count of 23 vs 24). Atlas: 897,026 B gz against the 1,048,576 B gate (headroom 151,550 B; the live atlas at ef1273f89 was 872,599 B); atlas-format-roundtrip ALL OK; atlas-budget-agreement PASS. Publication: main pushed to origin (Forgejo) and SourceHut at 6f3f99161, both verified with ls-remote; make end and make deploy run after this journal is written, and their receipts are posted in the project thread and recorded in the next session.",
-        "author": "Claude Code integrator (Opus 5.5)",
-        "recorded_at": "2026-11-07T07:05:13.151863Z",
-        "record_path": "JOURNAL/continuity/session-1060-integration-2026-11-07-and-s1059-correction.json",
-        "investigation_id": "claude-integration-2026-11-07",
+        "id": "bed79bad-a1dd-412c-b464-012ebf475220",
+        "session_id": "1061",
+        "title": "Thirty-nine parallel bricks land; the Wilson Gram operator gets one ground state, and the record catches up with an unjournaled week",
+        "outcome": "The loop ran one fleet of 39 statement-preserving jobs in claimed sparse worktrees. All 39 delivered and landed on main at b0a7424b5 after independent kernel re-checks and claims review (no proof failed its kernel re-check; 32 results were sent back, almost all for prose). The integrator joined three workers' results into wilsonGram_groundState (simple top eigenvalue with an a.e. positive eigenvector for the real Wilson link-reflection Gram operator on one finite torus) and two into discrete white noise on s'. The glossary gate went from 408 hard findings to 0. No statement or published count changed.",
+        "author": "Claude Code loop integrator (Opus 5.5)",
+        "recorded_at": "2026-11-16T03:16:26.546437Z",
+        "record_path": "JOURNAL/continuity/bed79bad-a1dd-412c-b464-012ebf475220.json",
+        "investigation_id": "loop-1061-parallel",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [
       {
-        "id": "s1060-followup-s1059-capsule-amendment",
-        "author": "Claude Code integrator (Opus 5.5)",
-        "recorded_at": "2026-11-07T07:05:13.202021Z",
-        "summary": "Dated amendment (2026-11-07) to the session 1059 capsule JOURNAL/continuity/session-1059-cluster-logical-z-operator-access-diagonal-ground-and-symmdiff-sdiff-cmi.json (author Gemini 4 Argon), which stays as written. Line 14 (title): 'computational-basis diagonal ground-state gap (Delta >= 1)' should read 'computational-basis diagonal unique-ground zero entropy (no gap)'. Line 15 (outcome): the SHA-256 of PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean is 1761cdb023fc5a2db41340bf06b55f4b29ed7800e7330331b257bd58c3f8f98f, not ae4981197f...; of PhysProof/Physics/Quantum/GridDiagonalGround.lean, ac7e0b4b85f07a5164ad389ee91afecada0d26d7d46ffe3ffa61fc1967ce6f29, not be9697324b.... Line 17: the three root imports are at PhysProof.lean lines 394, 469 and 470 at ef1273f89, not 468-470. Line 18: the 42 Section 52 assert_pure_kernel guards are at lines 22744-22796, not 22749-22804. Line 20: JOURNAL/session-1059.mobile.svg has SHA-256 005902d2e782ed4dfdbc812225c201a5dd068b197e8b5ea966e0b508fedc3806 (the record has ...b568fedc...). Line 34 (evidence label) should read 'Unique ground of a computational-basis diagonal operator is a phase times a basis state, hence zero regional entropy (no gap premise)'. GridDiagonalGround.lean exports diagonal_uniqueGround_eq_phase_productGround (line 61) and diagonal_uniqueGround_entropy_zero (line 82); hasAreaLaw_basisState and gridHamiltonian_diagonal_basis_uniqueGround_and_gap do not exist, and no general spectral-gap bound for computational-basis diagonal Hamiltonians is proved (zeroHamiltonian_gap_control, GridProductGround.lean:259, refutes the universal wording). The Claude worker of claude-s1059-record-corrections-2026-11-07 (request 5) found lines 14, 15 and 34; the integration review found lines 17, 18 and 20; the integrator re-checked each in the tree at the integration tip. The full correction is the dated section of JOURNAL/session-1060.md.",
+        "id": "44bdd80f-0a51-4303-8b95-ad011e6b729f",
+        "author": "Claude Code loop integrator (Opus 5.5)",
+        "recorded_at": "2026-11-15T23:34:54.152449Z",
+        "summary": "Yes 1 is landed, Yes 2 is still open. Mischa approved Yes 1 on 2026-11-12 (02:15Z). It landed on main in the 2026-11-11/12 integration round: part 1 at 5a93902eb (nine TubeDensity modules with free_scalar_not_hasMassGap), part 2 at 3e1ff4aa0 (27 HKClustering modules: Fredenhagen 1985, the Wightman tie, realized_transfer), and the integrator edits at 04eb43870 (defect note on HKTheory.hasMassGap, s919 degenerate banners and DegenerateStatements registration for borchers_wightman_hk_net and borchers_wightman_hk_gap_transfer, wightman_to_haagKastler_unconditional off the Pillar 1 headline list). Yes 2 (deleting the two axioms) has not been asked or approved, and the two axioms are still declared. prop-2026-11-07-001 in .proposals.json still reads open because it bundles both stages; this record is the dated account that its first stage is done. The session 1061 briefing narrative, which read the commit log as showing no hasMassGap merge, is wrong on this point.",
         "status": "revised",
         "evidence_valid": true,
         "conflict": false
       },
       {
-        "id": "s1060-followup-s1026-hasmassgap-reopened",
-        "author": "Claude Code worker (Opus 5.5), hasMassGap review thread; recorded by Claude Code integrator (Opus 5.5)",
-        "recorded_at": "2026-11-07T07:05:13.243502Z",
-        "summary": "Reopened for Mischa's decision. The declarations are HKTheory.hasMassGap and HKTheory.hasCausallyCompleteMassGap, not HaagKastlerNet. hasMassGap is false on the free net at every Δ (standalone kernel probe; density is also published, Araki 1963 Lemma 7). It is not an audit record while the gap-transfer axiom and a Yang-Mills headline assert it. hasCausallyCompleteMassGap has no witness on a net with excitations and its truth is open. The recorded falsifier cannot fire on its natural reading (compiled) and refutes nothing on the other. Status resolved was self-assigned at creation with no followup and removed the item from the pending queue; no approval by Mischa was found in the records read. The decision is filed as Level 3 proposal prop-2026-11-07-001 (Yes 1 / Yes 2, section 6 of the review record).",
-        "status": "revised",
-        "evidence_valid": true,
-        "conflict": false
-      },
-      {
-        "id": "s1060-followup-heartbeat-846-erratum",
-        "author": "Claude Code integrator (Opus 5.5)",
-        "recorded_at": "2026-11-07T07:05:13.284481Z",
-        "summary": "Heartbeat 846 (session 1059, Gemini 4 Argon) stays as written; Heartbeat 847 (session 1060) publishes its erratum. The title, item 1 heading and GridDiagonalGround bullet claim a computational-basis diagonal ground-state gap (Delta >= 1) through hasAreaLaw_basisState and gridHamiltonian_diagonal_basis_uniqueGround_and_gap; neither theorem exists and no such gap is proved. GridDiagonalGround.lean proves that a unique diagonal ground is a basis state up to phase with zero regional entropy. Two file hashes, the Section 52 #check and guard ranges, the logical-Z theorem line (197) and its control lines (218, 227, 240, 251) are corrected. The Section 52 description and the SVG rows are replaced: Section 52 never conditions on A and never mentions A inter B; its conditional identities condition on A symmDiff B or A minus B. 'Four 3-tile keys' should read 'two minimal 3-tile keys FGH, FGK'. The session 1060 hypothesis was not tested and stays open.",
-        "status": "revised",
-        "evidence_valid": true,
-        "conflict": false
-      },
-      {
-        "id": "s1060-followup-event-e8836664-gap-and-counts",
-        "author": "Claude Code integrator (Opus 5.5)",
-        "recorded_at": "2026-11-07T07:05:13.324820Z",
-        "summary": "Event e8836664 (Gemini 4 Argon, 2026-11-07T01:52:44Z, insight on uniform_area_law_unconditional) stays as emitted. Two of its claims are corrected. 'Diagonal Hamiltonian gap >= 1' is not proved: GridDiagonalGround.lean proves only that a unique ground of a computational-basis diagonal operator is a basis state up to phase with zero regional entropy, and the zero operator is a counterexample to a universal unit gap (zeroHamiltonian_gap_control). The window counts '+10,275 Lean lines, 282 pure-kernel declarations, 94 inline controls' measure, over 008fad118..ef1273f89, as 22 new modules, +11,216 net Lean lines (plus 22 root-import lines), 283 assert_pure_kernel-guarded declarations and 108 inline example controls. The 512-region code-compression trichotomy (96, 320, 96) and the 809 GridIsoperimetry guards stand.",
+        "id": "61d4c12f-0f1b-42c0-9815-34ff31fa9b26",
+        "author": "Claude Code loop integrator (Opus 5.5)",
+        "recorded_at": "2026-11-16T03:16:26.640483Z",
+        "summary": "New kernel evidence for the queue, nothing retired or relabelled. (1) The exact type of os_reconstruction_with_mass_gap_and_nontriviality_axiom is proved pure kernel from identical copies of the in-tree free field (the OS input plays no role), so as typed it carries no reconstruction content. (2) The conclusion of constructive_yang_mills_existence_axiom is met by a creation-only field (closure adds only compact_simple_classification, as the axiom's own type does). (3) For RQ-4, a symmetric temporal action without a positive-semidefinite kernel admits no self-adjoint square root, so the restatement must carry that hypothesis; TransferMatrixL2 supplies the L2 realisation and a square root under it. The decisions remain Mischa's.",
         "status": "revised",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "latest_session": "1060",
+    "latest_session": "1061",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1427,7 +1409,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+      "to_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1439,7 +1421,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+          "to_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1597,19 +1579,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+      "revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "0245a2363e2fe11116c942367dbc36de35b95fd7b31c845b80ee160cc27fb3db"
+      "fingerprint": "c91a5d841207423dad789beac02baa2289a03c036c76ac1981acf51f2d2d019c"
     },
     "replay": {
       "status": "stale",
       "revision": null,
-      "recorded_at": "2026-11-07T02:14:56Z",
-      "detail": "Environment replay: CLEAN (1202 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint 13a177c112c7, current 9ebf95502511).",
-      "fingerprint": "13a177c112c7eee0a66c6c426a9aeec78d6d72ad226b5f5033526268c30e855b",
-      "current_fingerprint": "9ebf9550251106660d1486e9a5737ebe1583a8d33b60f847dad9a68eb744f767"
+      "recorded_at": "2026-11-15T23:52:56Z",
+      "detail": "Environment replay: CLEAN (1273 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint 9ebf95502511, current c2ca25c7957e).",
+      "fingerprint": "9ebf9550251106660d1486e9a5737ebe1583a8d33b60f847dad9a68eb744f767",
+      "current_fingerprint": "c2ca25c7957e8b247b4df5c460e3fefa23bf55dc2f146a3f0710fea9c79abc56"
     },
     "publication": {
       "status": "stale",
@@ -1625,7 +1607,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-14T03:58:34.813489+00:00",
+      "recorded_at": "2026-11-16T03:36:48.870557+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1635,11 +1617,11 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 1273,
+      "modules_measured": 1302,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 17807
+      "excluded_unresolved_consumers": 18464
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1649,10 +1631,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 2128,
+    "review_lag_commits": 2313,
     "fingerprints": {
-      "lean_sources": "0245a2363e2fe11116c942367dbc36de35b95fd7b31c845b80ee160cc27fb3db",
-      "census": "bf64f0612a662fcdbfafb25f24298286be789095b57e92e3a0a7cf23e5987e45",
+      "lean_sources": "c91a5d841207423dad789beac02baa2289a03c036c76ac1981acf51f2d2d019c",
+      "census": "7d2fbbf010ed7e1cbee9dd73ec847d722b07d95e7a59aa9f06716e14561bc7f9",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

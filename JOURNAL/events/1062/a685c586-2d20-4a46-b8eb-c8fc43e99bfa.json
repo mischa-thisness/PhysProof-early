@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "atlas-size-report",
+  "message": "Premise check: 31.6 B/node is not a non-Zopfli property. The w3pre 1,049,336 B bin was never kept and no mode reproduces it from 13ef9987ec32 (zlib 1,074,995; +7z 1,022,959). Same-mode slopes main->w3, +3,075 nodes: zlib 24.20, +7z 23.08, Zopfli 23.02 B/node; Zopfli reproduces both stored .gz byte for byte. || Two scales disagree by 8 g, but both gain the same 23 g per apple.",
+  "timestamp": "2026-11-19T07:39:27.793769+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two scales disagree by 8 g, but both gain the same 23 g per apple.",
+  "analogy_conf": 75,
+  "event_id": "a685c586-2d20-4a46-b8eb-c8fc43e99bfa",
+  "session_id": "1062",
+  "investigation_id": "claude-atlas-size-report-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

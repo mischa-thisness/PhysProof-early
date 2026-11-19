@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "ContinuousKernelTrace.kernelOperator_comp",
+  "message": "The composed kernel needs no new continuity argument: (K*L)(x,z) = <row_K x, col_L z> in L2, and col_L z is literally the row of the adjoint kernel L+(x,y)=conj L(y,x). So row_{K*L} x = T_{L+}(row_K x), and T_K T_L = T_{K*L} is one adjoint swap. Local check: axioms propext/choice/Quot.sound. || Composing two blurs is a single blur whose spread is read off by sliding one profile across the other.",
+  "timestamp": "2026-11-19T04:16:50.042482+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Composing two blurs is a single blur whose spread is read off by sliding one profile across the other.",
+  "analogy_conf": 65,
+  "event_id": "9d3f53f4-0fc4-4d75-8608-934a9123601e",
+  "session_id": "1062",
+  "investigation_id": "claude-continuous-kernel-trace-formula-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

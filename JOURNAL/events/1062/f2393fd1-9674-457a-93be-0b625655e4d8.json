@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "emit_truncation_warning",
+  "message": "Plan: emit.sh cuts targets at 120 and text messages at 600 with no word to the author; 497 of 6915 archived non-SVG events sit at exactly 600. Add one stderr WARNING per cut naming total and dropped length, keep caps and cuts byte-identical, and pin stored bytes in a sandboxed test with a mutant that removes the warning. || Like a mail slot that trims long letters: the slot stays the same size, but now it tells the sender how many lines fell on the floor.",
+  "timestamp": "2026-11-19T00:59:36.439534+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like a mail slot that trims long letters: the slot stays the same size, but now it tells the sender how many lines fell on the floor.",
+  "analogy_conf": 85,
+  "event_id": "f2393fd1-9674-457a-93be-0b625655e4d8",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-truncation-stderr-warning-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

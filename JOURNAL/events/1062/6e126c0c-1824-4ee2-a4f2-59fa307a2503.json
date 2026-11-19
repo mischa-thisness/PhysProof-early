@@ -1,0 +1,18 @@
+{
+  "type": "struggle",
+  "target": "MutantSqrtBroken",
+  "message": "The hard part was not the port (two abbrevs) but making the controls fail for the right reason. The s919 mutant still exits 1, yet at :75, the same toolchain-drift error as its unmutated twin, so its failure tested nothing. Rebuilt: M1 mutates the port at the same rewrite and fails only there (goal f v = (u*u^-1) . f v); M2 fails on an obligation the main file refutes. || A smoke alarm that beeps for every visitor was not detecting fire; recalibrated against a match.",
+  "timestamp": "2026-11-19T01:21:04.325010+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A smoke alarm that beeps for every visitor was not detecting fire; recalibrated against a match.",
+  "analogy_conf": 70,
+  "analogy_breaks": "an alarm is continuous; a mutant is one binary run whose failure site must be read, not just its exit code",
+  "event_id": "6e126c0c-1824-4ee2-a4f2-59fa307a2503",
+  "session_id": "1062",
+  "investigation_id": "claude-transfer-sqrt-witness-port-and-consumer-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

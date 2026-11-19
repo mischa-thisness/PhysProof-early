@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-16T03:28:22.263147+00:00",
+  "generated": "2026-11-19T19:02:52.780554+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -1241,6 +1241,19 @@
       "statement_preview": "hydrogen_lamb_1s_berkeland1995.value - (ionization_dirac_codata_eV - hydrogen_ionization_nist.value) * eOverH_HzPerEV / 10 ^ 6 < 251 / 10"
     },
     {
+      "decl": "robust_codata2022_inclusion_fails",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1127,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: muonic_hydrogen_lamb_shift_2013 [energy], proton_charge_radius [dimensionless] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "\u00ac \u2200 A B C E : \u211d, |A - lambShiftRadiusIndependent| \u2264 lambShiftRadiusIndependentUnc \u2192 |B - lambShiftRadiusCoeff| \u2264 lambShiftRadiusCoeffUnc \u2192 |C - lambShiftTPE| \u2264 lambShiftTPEUnc \u2192 |E - muonic_hydrogen_l"
+    },
+    {
       "decl": "neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived",
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
       "line": 573,
@@ -1252,6 +1265,19 @@
         "energy"
       ],
       "statement_preview": "(delta_m21_squared.value : \u211d) * (1 / 100000 : \u211d) < (neutrino_mass_katrin.value : \u211d) ^ 2"
+    },
+    {
+      "decl": "positroniumPrediction_1s_2s_alpha4_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 325,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: alpha_inverse_codata2022 [dimensionless], rydbergFrequency [frequency] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "frequency"
+      ],
+      "statement_preview": "positroniumPrediction_1s_2s_alpha4 = 3 / 8 * rydbergFrequency.value - 719 / 3072 * (2 * rydbergFrequency.value / alpha_inverse_codata2022.value ^ 2)"
     },
     {
       "decl": "rydberg_mInverse_c_exact_gap",
@@ -2056,6 +2082,26 @@
     },
     {
       "decl": "lamb_shift_2s_2p",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
+      "line": 808,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `lamb_shift_2s_2p` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (1057627 / 1000) (1058228 / 1000)"
+    },
+    {
+      "decl": "lamb_shift_qed_prediction",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
+      "line": 826,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `lamb_shift_qed_prediction` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (1057627 / 1000) (1058228 / 1000)"
+    },
+    {
+      "decl": "lamb_shift_2s_2p",
       "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
       "line": 290,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
@@ -2075,6 +2121,16 @@
       "bound_preview": "Set.Icc 1050 1065"
     },
     {
+      "decl": "muonic_hydrogen_lamb_shift_2013",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1259,
+      "check": "bound-measurement-dimension-mismatch",
+      "severity": "medium",
+      "advisory": true,
+      "detail": "theoretical bound is built from measurements tagged ['dimensionless'] while the paired measurement `muonic_hydrogen_lamb_shift_2013` is tagged `energy`",
+      "bound_preview": "MuonicHydrogen.lambShiftBandOf proton_charge_radius"
+    },
+    {
       "decl": "neutrino_mass_katrin",
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
       "line": 346,
@@ -2083,6 +2139,26 @@
       "advisory": true,
       "detail": "measurement `neutrino_mass_katrin` is tagged `energy` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
       "bound_preview": "Set.Icc 0 2"
+    },
+    {
+      "decl": "neutron_lifetime",
+      "file": "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean",
+      "line": 670,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `neutron_lifetime` is tagged `time_` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (8764 / 10 : \u211d) (8805 / 10)"
+    },
+    {
+      "decl": "positronium_1s_2s_fee1993",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 426,
+      "check": "bare-numeric-bound-for-dimensionful-measurement",
+      "severity": "informational",
+      "advisory": true,
+      "detail": "measurement `positronium_1s_2s_fee1993` is tagged `frequency` but the theoretical bound is a bare numeric interval with no unit provenance \u2014 the comparison is only meaningful in the measurement's implicit unit, which is nowhere machine-checked",
+      "bound_preview": "Set.Icc (1233606262400000 : \u211d) 1233611196700000"
     },
     {
       "decl": "proton_mass_pdg",
@@ -2436,42 +2512,42 @@
     }
   ],
   "coverage": {
-    "measurements_parsed": 414,
+    "measurements_parsed": 417,
     "by_dimension": {
-      "dimensionless": 312,
-      "energy": 56,
+      "dimensionless": 313,
+      "energy": 57,
       "frequency": 11,
       "mass_": 9,
       "time_": 9,
-      "length_": 6,
+      "length_": 7,
       "temperature_": 4,
       "power": 3,
       "area": 2,
       "charge": 2
     },
-    "dimensionless_count": 312,
-    "dimensionless_fraction": 0.7536,
+    "dimensionless_count": 313,
+    "dimensionless_fraction": 0.7506,
     "dimensionless_breakdown": {
       "allowlisted": 183,
       "flagged": 49,
-      "unclassified": 51,
+      "unclassified": 52,
       "suppressed": 29
     },
     "suppressed": 29
   },
   "stats": {
-    "files_scanned": 1301,
+    "files_scanned": 1367,
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
-    "measurements_parsed": 414,
-    "statements_scanned": 31231,
-    "testable_prediction_instances": 252,
+    "measurements_parsed": 417,
+    "statements_scanned": 34313,
+    "testable_prediction_instances": 260,
     "ambiguous_measurement_names": [],
-    "findings_total": 211,
+    "findings_total": 218,
     "by_severity": {
-      "medium": 68,
+      "medium": 71,
       "high": 68,
-      "informational": 75
+      "informational": 79
     },
     "gating_findings": 68
   }

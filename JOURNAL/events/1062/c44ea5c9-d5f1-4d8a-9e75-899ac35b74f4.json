@@ -1,0 +1,18 @@
+{
+  "type": "explain",
+  "target": "s918-node-trust-kernel-census",
+  "message": "What the dry run means: the dashboard's trust badge comes from a hand-drawn dependency map; the kernel census reads what each Lean module actually uses. They disagree on 100 of 653 nodes: 19 badges look cleaner than the code (open-question sorrys, imported placeholders, compiler-trusted checks), 81 look different the other way or rise. The decision on which to show is Mischa's. || Two inventories of one warehouse: the floor plan and the barcode scan.",
+  "timestamp": "2026-11-19T07:30:32.110803+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Two inventories of one warehouse: the floor plan and the barcode scan.",
+  "analogy_conf": 70,
+  "analogy_breaks": "a barcode scan is exact per item; the census is exact per module, coarser than per theorem",
+  "event_id": "c44ea5c9-d5f1-4d8a-9e75-899ac35b74f4",
+  "session_id": "1062",
+  "investigation_id": "claude-w4-node-trust-census-dryrun-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

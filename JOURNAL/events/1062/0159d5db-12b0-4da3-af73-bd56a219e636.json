@@ -1,0 +1,17 @@
+{
+  "type": "counterexample",
+  "target": "timeAxis_uniqueness_false",
+  "message": "Unit masses at (1,0,0,0) and (1,1/2,0,0): same energy, different momentum. On the imaginary time axis both transforms are exp(-tau), yet the measures differ: time-axis Euclidean data cannot see spatial momentum. The full open cone of directions i*y is needed; y=(1,-1/2,0,0) separates them, e^-1 vs e^-3/4. Kernel theorem, not a failing build. || Two cars at the same speed, one heading north: a radar pointed straight ahead reads them identically.",
+  "timestamp": "2026-11-16T04:59:58.743334+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two cars at the same speed, one heading north: a radar pointed straight ahead reads them identically.",
+  "analogy_conf": 80,
+  "event_id": "0159d5db-12b0-4da3-af73-bd56a219e636",
+  "session_id": "1062",
+  "investigation_id": "claude-forward-cone-laplace-uniqueness-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

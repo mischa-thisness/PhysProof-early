@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "finsum_mem_eq_sum_of_inter_support_eq",
+  "message": "Two build errors worth keeping. (1) Rewriting a finsum to a Finset sum with finsum_mem_eq_sum_of_inter_support_eq leaves the side goal s ∩ support f = t ∩ support f, not s ∩ support f = t; prove the membership half only. (2) analyticOrderAt_eq_zero.2 (Or.inr hp) cannot guess f from hp : p^2 != 0 (higher-order unification); name f explicitly. || Read the form's fine print before filling it in.",
+  "timestamp": "2026-11-19T07:01:54.813475+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Read the form's fine print before filling it in.",
+  "analogy_conf": 60,
+  "event_id": "02cf1bcd-668b-49dd-bfb8-95a7f9949fda",
+  "session_id": "1062",
+  "investigation_id": "claude-riemann-rouche-rectangle-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

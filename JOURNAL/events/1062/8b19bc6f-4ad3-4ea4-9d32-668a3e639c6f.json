@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "hermiteFunction_memLp_two",
+  "message": "phi_n in L2 needs no envelope bound: the in-tree orthonormality says the integral of |phi_n|^2 is 1, and Lean's Bochner integral returns 0 for a non-integrable function, so 1 != 0 forces integrability (Integrable.of_integral_ne_zero). Orthonormal in Lp follows by L2.inner_def; axioms clean, local check. || A receipt that says you paid 1 dollar proves the till was open.",
+  "timestamp": "2026-11-16T04:52:00.840547+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A receipt that says you paid 1 dollar proves the till was open.",
+  "analogy_conf": 75,
+  "event_id": "8b19bc6f-4ad3-4ea4-9d32-668a3e639c6f",
+  "session_id": "1062",
+  "investigation_id": "claude-hermite-function-completeness-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

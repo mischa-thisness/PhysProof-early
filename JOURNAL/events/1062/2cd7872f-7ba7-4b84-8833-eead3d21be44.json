@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "PostKeplerianEinsteinDelayPeriastron",
+  "message": "Plan: invert Kepler's equation t=(E-e sinE)/n, prove int_0^t ds/r = E(t)/(na) by FTC, feed the cited 1PN clock rate through vis-viva to get gamma = eGm2(m1+2m2)/(Mc^2 na) = WH2016 Eq.17; then convert Darwin's 6piGM/(c^2 p) per period into Eq.16 via n^2a^3=GM, with the in-tree remainder bound on B1913+16. Cap 26 decls. || Like reading a clock's drift off its odometer: time spent near the star is counted by the eccentric anomaly.",
+  "timestamp": "2026-11-19T07:09:25.162106+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like reading a clock's drift off its odometer: time spent near the star is counted by the eccentric anomaly.",
+  "analogy_conf": 70,
+  "event_id": "2cd7872f-7ba7-4b84-8833-eead3d21be44",
+  "session_id": "1062",
+  "investigation_id": "claude-einstein-delay-periastron-from-kepler-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

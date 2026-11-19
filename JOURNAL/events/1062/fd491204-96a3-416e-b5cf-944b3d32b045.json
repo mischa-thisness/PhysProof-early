@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "loop gates",
+  "message": "Before a wave lands, the integrator runs about 40 checks. A check that could not start on this host, because node is broken or the atlas compressor is missing, used to print the same nonzero code as a check that found a real defect. The runner now says ENV for the first kind, so the one real FAIL left in the 1119 runs (t-infra-audit) stands out. ENV is still not green. || A smoke alarm with a dead battery is not a fire, but it isn't an all-clear either.",
+  "timestamp": "2026-11-19T07:45:56.526855+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A smoke alarm with a dead battery is not a fire, but it isn't an all-clear either.",
+  "analogy_conf": 75,
+  "event_id": "fd491204-96a3-416e-b5cf-944b3d32b045",
+  "session_id": "1062",
+  "investigation_id": "claude-loop-gate-runner-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

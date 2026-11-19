@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-16T03:25:55.612004+00:00",
+  "generated": "2026-11-19T19:00:13.825225+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -377,6 +377,22 @@
       "proof_preview": "by                             set b := Real.sqrt ((1 + R.val 2 2) / 2) with hb_def   have hb_pos : 0 < b := Real.sqrt_pos_of_pos (by linarith)   have hb_sq : b"
     },
     {
+      "name": "orbitAverageLuminosity_lt_angleAverage",
+      "file": "PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean",
+      "line": 668,
+      "unused": [
+        "hG",
+        "hc",
+        "hm1",
+        "hm2",
+        "he0"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h1 : 0 < 1 - e ^ 2 := by linarith   have he2 : 0 < e ^ 2 := by positivity   have hGM : 0 < G * (m1 + m2) := by positivity   set K := G ^ 4 * m1 ^ 2 * "
+    },
+    {
       "name": "surj_of_trace_neg1_case11",
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
       "line": 1935,
@@ -424,6 +440,21 @@
       "proof_preview": "by   nlinarith"
     },
     {
+      "name": "arcsec_bracket",
+      "file": "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean",
+      "line": 505,
+      "unused": [
+        "hlo0",
+        "hhi0",
+        "hlo",
+        "hhi"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hpi1 := Real.pi_gt_d6   have hpi2 := Real.pi_lt_d6   rw [arcsecPerRad, \u2190 mul_div_assoc]   constructor   \u00b7 rw [lt_div_iff\u2080 Real.pi_pos]     nlinarith  "
+    },
+    {
       "name": "bfMultiStep_bfSplitR",
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
       "line": 1092,
@@ -437,6 +468,21 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hbf : bfSplitR d1 d2 = [.loop (bfRight d1 ++ [.increment] ++       bfRight (d2 - d1) ++ [.increment] ++ bfLeft d2 ++ [.decrement])] := by     simp [bf"
+    },
+    {
+      "name": "darwinY_nonneg",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 435,
+      "unused": [
+        "hM",
+        "hp",
+        "he0",
+        "he1"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold darwinY   have : 0 \u2264 3 + e * cos \u03c7 := by nlinarith [neg_one_le_cos \u03c7, cos_le_one \u03c7]   positivity"
     },
     {
       "name": "gw170817_chirp_mass_envelope_derived",
@@ -482,6 +528,21 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold prodErr; positivity"
+    },
+    {
+      "name": "truncationGap_sub",
+      "file": "PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean",
+      "line": 618,
+      "unused": [
+        "ha",
+        "hb",
+        "haM",
+        "hbM"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hM : zMass \u2260 0 := zMass_pos.ne'   have ha1 : 1 - a ^ 2 / zMass ^ 2 = (zMass ^ 2 - a ^ 2) / zMass ^ 2 := by     field_simp   have hb1 : 1 - b ^ 2 / zMa"
     },
     {
       "name": "Rint_differentiableOn",
@@ -540,6 +601,20 @@
       "proof_preview": "by   refine \u27e8by linarith, hc2, by linarith, by linarith, ?_\u27e9   exact (theophyseval_hidden_zero_xi_exact c33 a33 hc3 ha3).2.2"
     },
     {
+      "name": "idealBoseTc_pos",
+      "file": "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean",
+      "line": 400,
+      "unused": [
+        "hk",
+        "hm",
+        "hn"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold idealBoseTc   have hz := zetaThreeHalves_pos   have := Real.pi_pos   have : 0 < (n / zetaThreeHalves) ^ ((2 : \u211d) / 3) := Real.rpow_pos_of_pos (by po"
+    },
+    {
       "name": "leadingPhase_deBroglie",
       "file": "PhysProof/Physics/Quantum/NeutronGravityPhase.lean",
       "line": 156,
@@ -566,6 +641,20 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [livDispersion_deviation, livDispersion_deviation]   gcongr"
+    },
+    {
+      "name": "pbdot_iff_energy_balance",
+      "file": "PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean",
+      "line": 539,
+      "unused": [
+        "hMsun",
+        "hm1",
+        "hm2"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hGM : 0 < G * (Msun * m1 + Msun * m2) := by positivity   have hchain : HasDerivAt (fun s => keplerOrbitalEnergy G (Msun * m1) (Msun * m2) (P s))      "
     },
     {
       "name": "phases14_phase6_gives_expected",
@@ -666,6 +755,20 @@
       "proof_preview": "by   have hx : 0 \u2264 4 * t * s := by positivity   have h1 : (4 * t * s) ^ n / n.factorial \u2264 Real.exp (4 * t * s) :=     Real.pow_div_factorial_le_exp _ hx n   hav"
     },
     {
+      "name": "step_bracket",
+      "file": "PhysProof/Validation/ParticlePhysics/QCDTwoLoopRunning.lean",
+      "line": 412,
+      "unused": [
+        "n1",
+        "n2",
+        "h"
+      ],
+      "total_hypotheses": 11,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have S := (twoLoopG_strictAntiOn hb0 hc).antitoneOn   have ha0 : (0 : \u211d) < a0 := lt_of_lt_of_le hA1 hA1a   have hA2 : (0 : \u211d) < A2 := lt_of_lt_of_le ha0 ha"
+    },
+    {
       "name": "triangular_wedge_bound",
       "file": "PhysProof/Combinatorics/PlaneColoring/Covering.lean",
       "line": 18,
@@ -678,6 +781,34 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hnonneg : 0 \u2264 (1 - x) - s * y := by linarith   have hplus : 0 \u2264 (1 - x) + s * y := by     nlinarith [mul_nonneg (le_of_lt hs) hy0]   have hprod := mul"
+    },
+    {
+      "name": "vudFromLifetime_pos",
+      "file": "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
+      "line": 193,
+      "unused": [
+        "hf",
+        "hr",
+        "h\u03c4"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold vudFromLifetime   have hD : 0 < f * (1 + rc) * \u03c4 * (1 + 3 * lam ^ 2) := by positivity   exact Real.sqrt_pos.mpr (div_pos masterK_pos hD)"
+    },
+    {
+      "name": "vudFromLifetime_sq",
+      "file": "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
+      "line": 184,
+      "unused": [
+        "hf",
+        "hr",
+        "h\u03c4"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold vudFromLifetime   rw [Real.sq_sqrt]   have hD : 0 < f * (1 + rc) * \u03c4 * (1 + 3 * lam ^ 2) := by positivity   exact div_nonneg masterK_pos.le hD.le"
     },
     {
       "name": "Measurement.addValues_interval_contains",
@@ -901,6 +1032,32 @@
       "proof_preview": "by   unfold activationProbability   have h := Real.exp_le_exp.mpr (show -2 * \u03b2 \u2264 -\u03b2 * (2 - s) by nlinarith)   linarith"
     },
     {
+      "name": "aeSeries_root_inv_lt",
+      "file": "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
+      "line": 298,
+      "unused": [
+        "hfL",
+        "ha"
+      ],
+      "total_hypotheses": 10,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hrx : rL < x :=     ((aeSeries_strictMonoOn h2 h3 h4 h5).lt_iff_lt \u27e8hrL0.le, hrL1\u27e9 \u27e8hx.1.le, hx.2.le\u27e9).mp       (by rw [hfx]; linarith)   exact inv_pi"
+    },
+    {
+      "name": "aeSeries_root_lt_inv",
+      "file": "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
+      "line": 312,
+      "unused": [
+        "hfH",
+        "ha"
+      ],
+      "total_hypotheses": 11,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hxr : x < rH :=     ((aeSeries_strictMonoOn h2 h3 h4 h5).lt_iff_lt \u27e8hx.1.le, hx.2.le\u27e9 \u27e8hrH0, hrH1\u27e9).mp       (by rw [hfx]; linarith)   exact lt_inv_pi"
+    },
+    {
       "name": "arccos_trace_su2AdjointMatrix_su2AxisAngle",
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
       "line": 4011,
@@ -966,6 +1123,19 @@
       "proof_preview": "by   unfold bekensteinBound   have hpi : (0 : \u211d) < Real.pi := Real.pi_pos   positivity"
     },
     {
+      "name": "binet_darwin_algebra",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 381,
+      "unused": [
+        "hM",
+        "hp"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs : sin \u03c7 ^ 2 = 1 - cos \u03c7 ^ 2 := by rw [\u2190 sin_sq_add_cos_sq \u03c7]; ring   rw [hs]   unfold binetRHS darwinL2 darwinU darwinY   generalize hQ : p - (3 + "
+    },
+    {
       "name": "bit_weight_nonneg",
       "file": "PhysProof/Physics/Quantum/MetrologyDetectionChannel.lean",
       "line": 64,
@@ -1003,6 +1173,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   induction n generalizing c10 tail fuel with   | zero =>                                                            have htail_nil : tail = [] := by       c"
+    },
+    {
+      "name": "bkThreshold_mem_of_sign_change",
+      "file": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+      "line": 699,
+      "unused": [
+        "ha",
+        "hb"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hcont : ContinuousOn sexticInEps (Icc a b) := by     apply Continuous.continuousOn     unfold sexticInEps thresholdSextic     fun_prop   obtain \u27e8c, hc"
     },
     {
       "name": "calibrated_voltage",
@@ -1135,6 +1318,58 @@
       "proof_preview": "by   unfold countEigsBelow; rw [leadingMinorSeq_sturm_general]; unfold signChanges   rw [show (List.finRange 3) = [0, 1, 2] from rfl]   have hp1 : 0 < (1 + t) *"
     },
     {
+      "name": "cube_bounds_of_product",
+      "file": "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean",
+      "line": 462,
+      "unused": [
+        "hlo",
+        "hhi"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hodd : Odd 3 := by decide   have hc0 : 0 \u2264 c := hc\u2080.trans hc.1   have h\u03be0 : 0 \u2264 \u03be := h\u03be\u2080.trans h\u03be.1   have hL0 : 0 \u2264 L := hL\u2080.trans hL.1   have hc1 : "
+    },
+    {
+      "name": "darwin_q_pos",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 272,
+      "unused": [
+        "he0",
+        "he1"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   nlinarith [mul_le_mul_of_nonneg_right (by nlinarith : e ^ 2 \u2264 3 + 2 * e) hM.le]"
+    },
+    {
+      "name": "darwin_semi_major_axis",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 323,
+      "unused": [
+        "he0",
+        "he1"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h1 : (1 + e) \u2260 0 := by linarith   have h2 : (1 - e) \u2260 0 := by linarith   have h3 : (1 - e ^ 2) \u2260 0 := by nlinarith   field_simp   ring"
+    },
+    {
+      "name": "deltaRAt_strictAntiOn",
+      "file": "PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean",
+      "line": 193,
+      "unused": [
+        "h\u03b1",
+        "hG"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro a ha b hb hab   have hfa := onShellFactor_pos hM ha   have hfb := onShellFactor_pos hM hb   obtain \u27e8ha0, ha1, ha2\u27e9 := ha   obtain \u27e8hb0, hb1, hb2\u27e9 := "
+    },
+    {
       "name": "dissipative_resolvent_doubling",
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
       "line": 2622,
@@ -1185,6 +1420,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by                                                                                                                             refine hsa.isSymmetric.eigenvalue"
+    },
+    {
+      "name": "eikonalDeflection_pos",
+      "file": "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean",
+      "line": 395,
+      "unused": [
+        "h\u03b3",
+        "hM"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [deflection_eq \u03b3 M hb.ne']   positivity"
     },
     {
       "name": "empirical_discharge_enclosure_monotonicity_matches_derived",
@@ -1408,6 +1656,19 @@
       "proof_preview": "by                                                                                                                                       suffices hbody : \u2203 (n :"
     },
     {
+      "name": "idealBoseTc_nonneg",
+      "file": "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean",
+      "line": 411,
+      "unused": [
+        "hk",
+        "hm"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold idealBoseTc   have := Real.pi_pos   have : 0 \u2264 (n / zetaThreeHalves) ^ ((2 : \u211d) / 3) :=     Real.rpow_nonneg (div_nonneg hn zetaThreeHalves_pos.le) "
+    },
+    {
       "name": "identification_existential_gameable",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLiftStatementAudit.lean",
       "line": 112,
@@ -1460,6 +1721,19 @@
       "proof_preview": "by   have hb : \u2200 k, ((initList tm (pref ++ certificate)).stk k).length \u2264 S := by     intro k     dsimp [initList]     split_ifs with hk     \u00b7 subst k; change (p"
     },
     {
+      "name": "inv_sqrt_le_second_order_add_cube",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 784,
+      "unused": [
+        "hy0",
+        "hy1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs : 0 < \u221a(1 - y) := Real.sqrt_pos.2 (by linarith)   have hss : \u221a(1 - y) ^ 2 = 1 - y := Real.sq_sqrt (by linarith)   rw [div_le_iff\u2080 hs]   have hx0 : "
+    },
+    {
       "name": "isotropicLapseN_pos",
       "file": "PhysProof/Physics/Gravity/SchwarzschildPPN.lean",
       "line": 750,
@@ -1497,6 +1771,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "isotropic_spatial_conformal M \u03c1 (by linarith) (by linarith) (by linarith)"
+    },
+    {
+      "name": "keplerTimeWeight_eq",
+      "file": "PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean",
+      "line": 322,
+      "unused": [
+        "hGM",
+        "ha"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h1 : 0 < 1 - e ^ 2 := by linarith   have hu := one_add_mul_cos_pos he \u03c6   have hh : keplerAngularMomentum GM a e * \u221a(a ^ 3 / GM) = a ^ 2 * \u221a(1 - e ^ 2"
     },
     {
       "name": "kernel_gap_bound",
@@ -1551,6 +1838,32 @@
       "proof_preview": "by   have hpos : 0 < (1 : \u211d) + y := by linarith   have hle : (1 : \u211d) + y \u2264 1 + exp x := by linarith   exact (log_le_log hpos hle).trans (log_one_add_exp_le_add_"
     },
     {
+      "name": "mem_Ioo_of_hasSum_one",
+      "file": "PhysProof/Validation/QuantumGravity/MeissnerImmirziRoot.lean",
+      "line": 657,
+      "unused": [
+        "hfa",
+        "hfb"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h\u03b3 : 0 < \u03b3 := pos_of_summable h.summable   have hf : meissnerSum \u03b3 = 1 := h.tsum_eq   constructor   \u00b7 by_contra hle     have := meissnerSum_strictAnti"
+    },
+    {
+      "name": "mem_physicalBranch",
+      "file": "PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean",
+      "line": 306,
+      "unused": [
+        "h1",
+        "h2"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [zMass_eq]   refine \u27e8by linarith, by nlinarith, by linarith\u27e9"
+    },
+    {
       "name": "mooreRead_half_flux_pumped_charge",
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
       "line": 612,
@@ -1562,6 +1875,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold pumpedChargeHalfFlux hallConductanceNatural   field_simp <;> ring"
+    },
+    {
+      "name": "muonic_radius_band_1sigma",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1147,
+      "unused": [
+        "hr",
+        "hsolve"
+      ],
+      "total_hypotheses": 11,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [lamb_value, lamb_unc] at hE   unfold lambShiftRadiusIndependent lambShiftRadiusIndependentUnc at hA   unfold lambShiftRadiusCoeff lambShiftRadiusCoeffU"
     },
     {
       "name": "neg_log_wilsonW_even_box_div_IJ_bounds",
@@ -1616,6 +1942,45 @@
       "proof_preview": "by   set N : \u211d := \u2016(1 : \ud835\udd38)\u2016 with hN   set E : \u211d := N * Real.exp m with hEdef   have hNnn : 0 \u2264 N := by rw [hN]; exact norm_nonneg _   have hEnn : 0 \u2264 E := by po"
     },
     {
+      "name": "oddWeightMass_pos",
+      "file": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+      "line": 890,
+      "unused": [
+        "h0",
+        "h1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h1' : 0 < 1 - \u03b5 := by linarith   unfold oddWeightMass   positivity"
+    },
+    {
+      "name": "one_add_half_le_inv_sqrt",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 722,
+      "unused": [
+        "hy0",
+        "hy1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs : 0 < \u221a(1 - y) := Real.sqrt_pos.2 (by linarith)   have hss : \u221a(1 - y) ^ 2 = 1 - y := Real.sq_sqrt (by linarith)   rw [le_div_iff\u2080 hs]   have hx0 : "
+    },
+    {
+      "name": "one_add_half_lt_inv_sqrt",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 736,
+      "unused": [
+        "hy0",
+        "hy1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs : 0 < \u221a(1 - y) := Real.sqrt_pos.2 (by linarith)   have hss : \u221a(1 - y) ^ 2 = 1 - y := Real.sq_sqrt (by linarith)   rw [lt_div_iff\u2080 hs]   have hx0 : "
+    },
+    {
       "name": "one_add_le_three_mul_one_add_of_le_two_mul_max",
       "file": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean",
       "line": 187,
@@ -1627,6 +1992,32 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hmax : max x 1 \u2264 1 + x := max_le_iff.2 \u27e8by linarith, by linarith\u27e9   nlinarith"
+    },
+    {
+      "name": "one_le_darwinRate",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 472,
+      "unused": [
+        "hy0",
+        "hy"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold darwinRate   have hs : 0 < \u221a(1 - darwinY M p e \u03c7) := Real.sqrt_pos.2 (by linarith)   have hs1 : \u221a(1 - darwinY M p e \u03c7) \u2264 1 := Real.sqrt_le_one.2 (by"
+    },
+    {
+      "name": "orbitRHS_darwin_factor",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 252,
+      "unused": [
+        "hM",
+        "hp"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold orbitRHS darwinE2 darwinL2   generalize hQ : p - (3 + e ^ 2) * M = q at hq \u22a2   field_simp   subst hQ   ring"
     },
     {
       "name": "pair_charge_wrong_control",
@@ -1707,6 +2098,19 @@
       "proof_preview": "by   rw [(coherence_polar r s \u03b8 \u03c6).1, population_polar, population_polar]   field_simp"
     },
     {
+      "name": "poleOn_orbit_mem_Icc",
+      "file": "PhysProof/Validation/CosmologyGravity/KerrPoleOnShadow.lean",
+      "line": 361,
+      "unused": [
+        "ha",
+        "hr"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)   have h0 : 0 \u2264 Real.sqrt 2 := Real.sqrt_nonneg 2   have hr1 : 0 < r + 1 := by linarith   have "
+    },
+    {
       "name": "polynomial_quantization",
       "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
       "line": 74,
@@ -1733,6 +2137,32 @@
       "proof_preview": "by   rw [ppn_gij_expansion u]   have hu2 : 0 \u2264 u ^ 2 := by positivity   refine \u27e8by ring_nf; positivity, ?_\u27e9   have hq : u / 2 + u ^ 2 / 16 \u2264 1 / 2 + 1 / 16 := b"
     },
     {
+      "name": "psi2P_radial_equation",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
+      "line": 651,
+      "unused": [
+        "hm",
+        "hr"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [psi2P_deriv2 _ r, (psi2P_hasDerivAt _ r).deriv]   rcases eq_or_ne \u03b1 0 with rfl | h\u03b1   \u00b7 simp only [zero_mul, div_zero, mul_zero, neg_zero, Real.exp_zer"
+    },
+    {
+      "name": "psi2S_radial_equation",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 609,
+      "unused": [
+        "hm",
+        "hr"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [psi2S_deriv2 _ r, (psi2S_hasDerivAt _ r).deriv]   rcases eq_or_ne \u03b1 0 with rfl | h\u03b1   \u00b7 simp [psi2S]   unfold psi2S   field_simp   ring"
+    },
+    {
       "name": "rawPolynomialMap_mem",
       "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
       "line": 327,
@@ -1744,6 +2174,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have h := bi_mul (bi_pow delta_mem r)     (polarization_mem (degree n m r) (m-r) (encode (degree n m r) v))   have h1 : 1*r + (degree n m r-(m-r)) = n := b"
+    },
+    {
+      "name": "rectangleIntegral'_logDeriv_riemannZeta_of_one_lt_re",
+      "file": "PhysProof/Analysis/ComplexAnalysis/Residues/ZetaZeroCounting.lean",
+      "line": 267,
+      "unused": [
+        "hz",
+        "hw"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hR : \u2200 p \u2208 Rectangle z w, 1 < p.re := by     intro p hp     have := hp.1     rw [Set.mem_preimage, Set.mem_uIcc] at this     rcases this with h | h <;"
     },
     {
       "name": "rectangle_in_convex",
@@ -1863,6 +2306,19 @@
       "proof_preview": "by   obtain \u27e8h\u2081lo, h\u2081hi\u27e9 := h\u2081   obtain \u27e8h\u2082lo, h\u2082hi\u27e9 := h\u2082   constructor   \u00b7 intro t ht0 ht\u03b5     by_cases hlt : t < T\u2081     \u00b7 simpa [concatCoeff, hlt] using h\u2081lo"
     },
     {
+      "name": "riemannZeta_neg_of_mem_Ioo_neg_two_zero",
+      "file": "PhysProof/Analysis/ComplexAnalysis/ZetaZeroSymmetry.lean",
+      "line": 373,
+      "unused": [
+        "h2",
+        "h0"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set s : \u211d := 1 - \u03c3 with hs   have hs1 : 1 < s := by linarith   have hs3 : s < 3 := by linarith   have hn : \u2200 n : \u2115, (s : \u2102) \u2260 -n := ne_neg_natCast_of_re_po"
+    },
+    {
       "name": "rt_subadditivity",
       "file": "PhysProof/Targets/HolographicEntropy.lean",
       "line": 310,
@@ -1913,6 +2369,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold secantGradient torque   field_simp   ring"
+    },
+    {
+      "name": "second_order_le_inv_sqrt",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 769,
+      "unused": [
+        "hy0",
+        "hy1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs : 0 < \u221a(1 - y) := Real.sqrt_pos.2 (by linarith)   have hss : \u221a(1 - y) ^ 2 = 1 - y := Real.sq_sqrt (by linarith)   rw [le_div_iff\u2080 hs]   have hx0 : "
     },
     {
       "name": "series_bound",
@@ -2058,6 +2527,19 @@
       "proof_preview": "by   apply RectSubRect' <;> simpa using by linarith"
     },
     {
+      "name": "step_exists",
+      "file": "PhysProof/Validation/ParticlePhysics/QCDTwoLoopRunning.lean",
+      "line": 435,
+      "unused": [
+        "n1",
+        "n2"
+      ],
+      "total_hypotheses": 9,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have S := (twoLoopG_strictAntiOn hb0 hc).antitoneOn   have ha0 : (0 : \u211d) < a0 := lt_of_lt_of_le hA1 hA1a   have hA2 : (0 : \u211d) < A2 := lt_of_lt_of_le ha0 ha"
+    },
+    {
       "name": "sub_sq_le_sq_sub_sq",
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
       "line": 817,
@@ -2084,6 +2566,19 @@
       "proof_preview": "by   have hS : 0 < vonNeumannEntropy mixedQubit := mixedQubit_entropy_pos   have hN0 : 0 < N := hN   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN0    "
     },
     {
+      "name": "tail_cube_root",
+      "file": "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean",
+      "line": 960,
+      "unused": [
+        "h\u03be",
+        "hL"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have ha : 0 < 3 * Real.pi / (4 * \u03be * L) := by positivity   refine \u27e8(3 * Real.pi / (4 * \u03be * L)) ^ ((3 : \u2115) : \u211d)\u207b\u00b9, Real.rpow_pos_of_pos ha _, ?_, ?_\u27e9   \u00b7 rw"
+    },
+    {
       "name": "tooth_eq_right",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 1455,
@@ -2108,6 +2603,32 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   by_cases hx : x \u2264 1 / 2   \u00b7 by_cases hxy : s * y \u2264 1 - x     \u00b7 exact Or.inl (triangular_wedge_bound s x y hs hsq hx0 hx hy0 hxy)     \u00b7 right; right       h"
+    },
+    {
+      "name": "truncation_existsUnique_of_located",
+      "file": "PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean",
+      "line": 1051,
+      "unused": [
+        "ha",
+        "hb"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8\u27e8m, hm, heq\u27e9, hloc\u27e9 := h   have hmB : m \u2208 physicalBranch zMass :=     mem_physicalBranch (by linarith [hm.1]) (by linarith [hm.2])   refine \u27e8m, \u27e8hm"
+    },
+    {
+      "name": "truncation_misses_band_robust",
+      "file": "PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean",
+      "line": 732,
+      "unused": [
+        "h\u03b1",
+        "h\u03c1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro m hm   have hmB := mem_physicalBranch (m := m) (by linarith [hm.1]) (by linarith [hm.2])   have h805B := mem_physicalBranch (m := 805 / 10) (by norm_"
     },
     {
       "name": "unitQuaternion_exists_product_re",
@@ -2147,6 +2668,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   field_simp"
+    },
+    {
+      "name": "vudFromLifetime_lifetimeAt",
+      "file": "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
+      "line": 213,
+      "unused": [
+        "hf",
+        "hr"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold vudFromLifetime lifetimeAt   have hK := masterK_pos   have hL : 0 < 1 + 3 * lam ^ 2 := by positivity   have h : masterK / (f * (1 + rc) * (masterK /"
     },
     {
       "name": "weight_nonneg",
@@ -2487,6 +3021,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold activationBound   exact sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by linarith))"
+    },
+    {
+      "name": "aeSeries_existsUnique_root",
+      "file": "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
+      "line": 232,
+      "unused": [
+        "ha1"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hmono := aeSeries_strictMonoOn (c0 := c0) h2 h3 h4 h5   have hc : Continuous fun x : \u211d => c0 + x / 2 + c2 * x ^ 2 + c3 * x ^ 3 + c4 * x ^ 4       + c5"
     },
     {
       "name": "ae_closedForwardCone_of_W3",
@@ -3005,6 +3551,54 @@
       "proof_preview": "by   set b : \u211d := (P.bd : \u211d) with hb   have hbnn : 0 \u2264 b := by rw [hb]; exact P.bd.coe_nonneg   have hbd\u2081 : \u2200 s t, \u2016P.A\u2081 s t\u2016 \u2264 b := by     intro s t; rw [hb, \u2190"
     },
     {
+      "name": "bransDickeGamma_eq",
+      "file": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+      "line": 342,
+      "unused": [
+        "h\u03c9"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold bransDickeGamma   field_simp   ring"
+    },
+    {
+      "name": "bransDickeGamma_lt_one",
+      "file": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+      "line": 351,
+      "unused": [
+        "h\u03c9"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h2 : 0 < 2 + \u03c9 := by linarith   rw [bransDickeGamma, div_lt_one h2]   linarith"
+    },
+    {
+      "name": "bransDickeGamma_mem_cassiniTwoSigma_iff",
+      "file": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+      "line": 374,
+      "unused": [
+        "h\u03c9"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h2 : 0 < 2 + \u03c9 := by linarith   rw [cassiniTwoSigma_eq, Set.mem_Icc, bransDickeGamma, le_div_iff\u2080 h2, div_le_iff\u2080 h2]   constructor   \u00b7 rintro \u27e8h1, -\u27e9"
+    },
+    {
+      "name": "bransDickeGamma_mem_cassini_iff",
+      "file": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+      "line": 361,
+      "unused": [
+        "h\u03c9"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h2 : 0 < 2 + \u03c9 := by linarith   rw [cassini_interval_eq, Set.mem_Icc, bransDickeGamma, le_div_iff\u2080 h2, div_le_iff\u2080 h2]   constructor   \u00b7 rintro \u27e8h1, -"
+    },
+    {
       "name": "calibrated_bound",
       "file": "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean",
       "line": 95,
@@ -3221,6 +3815,18 @@
       "proof_preview": "by   refine unique_continuation_of_transmutation (\u03ba := Real.pi ^ 2 * m ^ 2)     (u := fun t x => regularizedCoefficient m hm v f (t, x))     (\u03b5 := 1 / 4 - r) (r"
     },
     {
+      "name": "coherence_london_product_mass_free",
+      "file": "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean",
+      "line": 1150,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold londonDepthSq   rw [div_mul_div_comm]   congr 1   field_simp"
+    },
+    {
       "name": "collarRadius_pos",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTimeWidthClustering.lean",
       "line": 27,
@@ -3339,6 +3945,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   refine \u27e8div_nonneg (abs_nonneg _) hpos.le, ?_\u27e9   apply (div_le_one hpos).2   exact abs_le.2 \u27e8by linarith, by linarith\u27e9"
+    },
+    {
+      "name": "control_source_polarizes",
+      "file": "PhysProof/Physics/GUT/ElitzurInequality.lean",
+      "line": 726,
+      "unused": [
+        "hJ"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold gibbsExpect   refine div_pos ?_ (partitionFunction_pos _ _ _)   rw [sum_fin_two_units]   simp [gibbsWeight, linkSource, linkSpin, Fin.sum_univ_two] "
     },
     {
       "name": "coordPolynomialFunction_uniform_relu_approximable_affine",
@@ -3545,6 +4163,66 @@
       "proof_preview": "by   rw [exact_dark_totalized_information N eta 1 hN]   positivity"
     },
     {
+      "name": "darwinRate_pos",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 467,
+      "unused": [
+        "hy"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold darwinRate   exact one_div_pos.2 (Real.sqrt_pos.2 (by linarith))"
+    },
+    {
+      "name": "darwinW_sq",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 418,
+      "unused": [
+        "hy"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h1 : 0 < 1 - darwinY M p e \u03c7 := by linarith   have hs2 : \u221a(1 - darwinY M p e \u03c7) ^ 2 = 1 - darwinY M p e \u03c7 := Real.sq_sqrt h1.le   rw [orbitRHS_darwin_"
+    },
+    {
+      "name": "darwinY_le",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 442,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold darwinY   rw [div_le_div_iff_of_pos_right hp]   nlinarith [cos_le_one \u03c7, mul_le_mul_of_nonneg_left (cos_le_one \u03c7) he0]"
+    },
+    {
+      "name": "darwin_identity",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 337,
+      "unused": [
+        "hy"
+      ],
+      "total_hypotheses": 7,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h1 : 0 < 1 - darwinY M p e \u03c7 := by linarith   have hr : darwinRate M p e \u03c7 ^ 2 = 1 / (1 - darwinY M p e \u03c7) := by     unfold darwinRate     rw [div_pow"
+    },
+    {
+      "name": "debyeIntegral_eq",
+      "file": "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean",
+      "line": 413,
+      "unused": [
+        "hs"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hsum : Summable fun n : \u2115 => \u2016(n : \u2102)\u2016 / (n : \u211d) ^ s.re := by     have h := Real.summable_one_div_nat_rpow.mpr (show 1 < s.re - 1 by linarith)     ref"
+    },
+    {
       "name": "deferral_stops_paying",
       "file": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
       "line": 517,
@@ -3579,6 +4257,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hD : (0 : \u211d) < ((4 * (2 * (d - 1) - 1) : \u2115) : \u211d) := by     have : 0 < 4 * (2 * (d - 1) - 1) := by omega     exact_mod_cast this   have key := Activate"
+    },
+    {
+      "name": "denom_mem",
+      "file": "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean",
+      "line": 472,
+      "unused": [
+        "hv1"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8hv1', hv2'\u27e9 := hv   obtain \u27e8hl1, hl2\u27e9 := hl   have hR : 1 + rc \u2208 Set.Icc (1 + r1) (1 + r2) := \u27e8by linarith [hr.1], by linarith [hr.2]\u27e9   have hV : "
     },
     {
       "name": "denominator_from_particle_moments",
@@ -3639,6 +4329,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have h0 := ha 0   have h1 := ha 1   have h2 := ha 2   have h3 := ha 3   norm_num [separatedCenter, Matrix.cons_val_two, Matrix.cons_val_three] at h0 h1 h2 "
+    },
+    {
+      "name": "diffG_hasDerivAt",
+      "file": "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean",
+      "line": 799,
+      "unused": [
+        "hx"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hx1 : x + 1 \u2260 0 := by positivity   have hq := quad_pos x   have h := ((((hasDerivAt_logQuad x).sub ((hasDerivAt_logLin x hx1).const_mul 2)).neg).div_c"
+    },
+    {
+      "name": "differentiableAt_termTSumC",
+      "file": "PhysProof/Analysis/ComplexAnalysis/ZetaRealAxisNegative.lean",
+      "line": 175,
+      "unused": [
+        "hs"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h : DifferentiableAt \u2102 (mellin fractWeight) (-s) :=     mellin_differentiableAt_of_isBigO_rpow (a := 0) (b := -s.re - 1)       (locallyIntegrable_frac"
     },
     {
       "name": "dilution_iff_triage_binding",
@@ -3857,6 +4571,18 @@
       "proof_preview": "by   field_simp"
     },
     {
+      "name": "epsOut_lt_half",
+      "file": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+      "line": 899,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hy : 0 < 1 - 2 * \u03b5 := by linarith   have hd := epsOut_denom_pos \u03b5   rw [epsOut, div_lt_iff\u2080 hd]   have : 0 < (1 - 2 * \u03b5) ^ 7 := pow_pos hy 7   have : "
+    },
+    {
       "name": "eqOn_smallStrip_of_real",
       "file": "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
       "line": 531,
@@ -3903,6 +4629,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   classical   induction t using Finset.induction_on with   | empty =>     intro g _ hsub     have hempty : tsupport g = \u2205 := by simpa using hsub     have hz "
+    },
+    {
+      "name": "eta10Coefficient_eq",
+      "file": "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean",
+      "line": 718,
+      "unused": [
+        "hT"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h\u03c0 : Real.pi \u2260 0 := Real.pi_ne_zero   have hz : QEDTwoLoop.aperyConstant \u2260 0 :=     (lt_trans (by norm_num) QEDTwoLoop.aperyConstant_bracket.1).ne'   "
     },
     {
       "name": "even_crossing_not_normal",
@@ -4025,6 +4763,18 @@
       "proof_preview": "by   classical   obtain \u27e8e, he\u27e9 := exists_surjective_nat I   have hcoverNat : \u2200 x : X, \u2203 n : \u2115, dist x (center (e n)) \u2264 r := by     intro x     obtain \u27e8i, hi\u27e9 :"
     },
     {
+      "name": "exists_normalizedTrace_commutator",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonTemporalSideOne.lean",
+      "line": 187,
+      "unused": [
+        "hN"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8k, rfl\u27e9 : \u2203 k, N = k + 2 := \u27e8N - 2, by omega\u27e9   refine \u27e8embedTwo k dElt, embedTwo k jElt, ?_\u27e9   rw [\u2190 map_inv, \u2190 map_inv, \u2190 map_mul, \u2190 map_mul, \u2190 m"
+    },
+    {
       "name": "exists_rowPrefix_entropy_mutualInfo_saturation",
       "file": "PhysProof/Targets/GridStripSharpness.lean",
       "line": 121,
@@ -4107,6 +4857,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   set \u03ba := min 1 (c / 4) with h\u03ba   have h\u03ba0 : 0 < \u03ba := lt_min one_pos (by positivity)   have h\u03ba1 : \u03ba \u2264 1 := min_le_left _ _   have h\u03ba2 : \u03ba \u2264 c / 4 := min_le_"
+    },
+    {
+      "name": "exp_neg_pi_mul_le_of",
+      "file": "PhysProof/Validation/QuantumGravity/MeissnerImmirziRoot.lean",
+      "line": 412,
+      "unused": [
+        "hy"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hpi : 3.141592 * \u03b3 \u2264 Real.pi * \u03b3 := mul_le_mul_of_nonneg_right Real.pi_gt_d6.le h\u03b3   have hexp : Real.exp (-(Real.pi * \u03b3)) \u2264 Real.exp (-y) := Real.exp"
     },
     {
       "name": "fanScan_run",
@@ -4697,6 +5459,66 @@
       "proof_preview": "by   dsimp [hardyDenom]   positivity"
     },
     {
+      "name": "hasDerivAt_darwinU_eq_W_mul_rate",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 372,
+      "unused": [
+        "hy"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs : \u221a(1 - darwinY M p e \u03c7) \u2260 0 := (Real.sqrt_pos.2 (by linarith)).ne'   convert hasDerivAt_darwinU p e \u03c7 using 1   unfold darwinW darwinRate   field_"
+    },
+    {
+      "name": "hasDerivAt_darwinW",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 396,
+      "unused": [
+        "hy"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h1 : 0 < 1 - darwinY M p e \u03c7 := by linarith   have hsq := ((hasDerivAt_darwinY M p e \u03c7).const_sub 1).sqrt h1.ne'   have hsin := ((hasDerivAt_sin \u03c7).co"
+    },
+    {
+      "name": "hasDerivAt_impactPrimitive",
+      "file": "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean",
+      "line": 200,
+      "unused": [
+        "hb"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs : 0 < b ^ 2 + z ^ 2 := by positivity   have hb2 : 0 < b ^ 2 := by positivity   have hsq : HasDerivAt (fun z => b ^ 2 + z ^ 2) (2 * z) z := by     s"
+    },
+    {
+      "name": "hasDerivAt_keplerOrbitalEnergy",
+      "file": "PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean",
+      "line": 504,
+      "unused": [
+        "hPb"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set \u03bc := G * (m1 + m2) with h\u03bc   have hf : HasDerivAt (fun P : \u211d => \u03bc * (P / (2 * \u03c0)) ^ 2)       (\u03bc * (2 * (Pb / (2 * \u03c0)) * (1 / (2 * \u03c0)))) Pb := by     ha"
+    },
+    {
+      "name": "hasDerivAt_pointMassPotential",
+      "file": "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean",
+      "line": 316,
+      "unused": [
+        "hb"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs : 0 < b ^ 2 + z ^ 2 := by positivity   have hsq : HasDerivAt (fun b' => b' ^ 2 + z ^ 2) (2 * b) b := by     simpa using (hasDerivAt_pow 2 b).add_co"
+    },
+    {
       "name": "hasMassGap_of_dirichletFormLink",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
       "line": 1401,
@@ -4709,6 +5531,18 @@
       "proof_preview": "\u27e8by linarith, hlink.1, hlink.2\u27e9"
     },
     {
+      "name": "hasSum_trace_kernelOperator_pow'",
+      "file": "PhysProof/Analysis/ContinuousKernelTrace.lean",
+      "line": 455,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8n, rfl\u27e9 : \u2203 n, m = n + 2 := \u27e8m - 2, by omega\u27e9   exact hasSum_trace_kernelOperator_pow \u03bc b K n"
+    },
+    {
       "name": "heat_re_le",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
       "line": 686,
@@ -4719,6 +5553,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [BorelPVM.offDiagIntegralB_self, integral_complex_ofReal, Complex.ofReal_re]   set \u03bc := (freeEnergyPVM m hm).scalarPVMMeasureB x with h\u03bc   have hae : \u2200\u1d50"
+    },
+    {
+      "name": "heliumIdealBoseTc_gt_of_density",
+      "file": "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean",
+      "line": 529,
+      "unused": [
+        "h\u03c1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h\u03c10 : 0 < \u03c1 := by linarith   have h := (heliumIdealBoseTc_cube_bounds \u03c1 h\u03c10).1   have hK : 0 \u2264 planckSI ^ 6 / (8 * helium4AtomMass ^ 5 * boltzmannSI ^"
     },
     {
       "name": "herald_score_is_log_derivative",
@@ -4817,6 +5663,42 @@
       "proof_preview": "by   cases i <;> simp_all [Instr.map,Instr.Within,retract,Function.comp_def]"
     },
     {
+      "name": "integrableOn_fract_mul_cpow",
+      "file": "PhysProof/Analysis/ComplexAnalysis/ZetaRealAxisNegative.lean",
+      "line": 193,
+      "unused": [
+        "hs"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   refine Integrable.mono' (integrableOn_Ioi_cpow_of_lt (a := -(s + 1))     (by simp only [neg_re, add_re, one_re]; linarith) zero_lt_one).norm ?_ ?_   \u00b7 exac"
+    },
+    {
+      "name": "integrableOn_fract_mul_rpow",
+      "file": "PhysProof/Analysis/ComplexAnalysis/ZetaRealAxisNegative.lean",
+      "line": 306,
+      "unused": [
+        "h\u03c3"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   refine Integrable.mono' (integrableOn_Ioi_rpow_of_lt (a := -(\u03c3 + 1)) (by linarith)     zero_lt_one) ?_ ?_   \u00b7 exact (measurable_fract.mul (measurable_id.po"
+    },
+    {
+      "name": "integrableOn_shell_weighted",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
+      "line": 219,
+      "unused": [
+        "hw"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hg : Continuous (fun r : \u211d => w r * (4 * Real.pi * r - 4 * Real.pi / s * r ^ 2)) := by     fun_prop   have h1 : IntegrableOn (fun r => 4 * Real.pi * r"
+    },
+    {
       "name": "integrable_balanceIntegrand",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
       "line": 273,
@@ -4841,6 +5723,18 @@
       "proof_preview": "by   apply (integrable_const (1 : \u211d)).mono' (by fun_prop)   exact Filter.Eventually.of_forall fun \u03c9 => by     rw [\u2190 Complex.ofReal_mul, Complex.norm_exp_ofReal_"
     },
     {
+      "name": "integral_Ioi_one_cpow_neg",
+      "file": "PhysProof/Analysis/ComplexAnalysis/ZetaRealAxisNegative.lean",
+      "line": 210,
+      "unused": [
+        "hs"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [integral_Ioi_cpow_of_lt (by simp only [neg_re]; linarith) zero_lt_one]   have h1 : s - 1 \u2260 0 := by     intro h; have := congrArg Complex.re h; simp at "
+    },
+    {
       "name": "integral_diagMeasure_gramSqrt",
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
       "line": 516,
@@ -4851,6 +5745,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [diagMeasure_gramSqrt_withDensity T hsa x,     integral_withDensity_eq_integral_smul       (f := fun t => Real.toNNReal (1 - t * t)) (by fun_prop) g]   "
+    },
+    {
+      "name": "integral_dipoleShells",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
+      "line": 507,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold dipoleShells   rw [integral_withDensity_eq_integral_toReal_smul (by fun_prop)     (Filter.Eventually.of_forall (fun _ => ENNReal.ofReal_lt_top))]   "
     },
     {
       "name": "integral_exp_coefficient_nonneg",
@@ -4877,6 +5783,18 @@
       "proof_preview": "by   have heq (p : X \u00d7 X) :       f p.1 * g p.2 * ((t * dotKernel \u03c6 p.1 p.2) ^ n / n.factorial) =         (t ^ n / n.factorial) * (f p.1 * g p.2 * dotKernel \u03c6 p"
     },
     {
+      "name": "integral_pow_mul_exp_neg_div",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 489,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h := Real.integral_rpow_mul_exp_neg_mul_Ioi (a := (n : \u211d) + 1) (r := 1 / a)     (by positivity) (by positivity)   rw [Real.Gamma_nat_eq_factorial, one"
+    },
+    {
       "name": "interlace_step_core",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
       "line": 2227,
@@ -4899,6 +5817,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hA_le : A \u2264 2 * A := by nlinarith   have hconst : IntervalIntegrable (fun _ : \u211d => (Real.log 2 : \u211d)) volume A (2 * A) :=     _root_.intervalIntegrable"
+    },
+    {
+      "name": "inv_pi_mul_lt",
+      "file": "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
+      "line": 263,
+      "unused": [
+        "hU"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h\u03c0 : (314159265358979323846 / 10 ^ 20 : \u211d) < Real.pi := by     have := Real.pi_gt_d20     norm_num at this \u22a2     linarith   have hx : 0 < x := hr.tran"
     },
     {
       "name": "isotropicConformalFactor_eq_ppnSpatial",
@@ -4973,6 +5903,54 @@
       "proof_preview": "by   refine \u27e8?_, ?_\u27e9   \u00b7 rw [deriv_isotropicRadius M \u03c1 h\u03c1, isotropic_lapse_eq M \u03c1 h\u03c1 hplus]     unfold isotropicRadiusDeriv     have e1 : 1 + M / (2 * \u03c1) = (2 *"
     },
     {
+      "name": "keplerPeriod_keplerSemiMajorAxis",
+      "file": "PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean",
+      "line": 489,
+      "unused": [
+        "hPb"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold keplerPeriod   rw [keplerSemiMajorAxis_cube hGM.le,     show GM * (Pb / (2 * \u03c0)) ^ 2 / GM = (Pb / (2 * \u03c0)) ^ 2 by field_simp,     Real.sqrt_sq (by p"
+    },
+    {
+      "name": "keplerSemiMajorAxis_cube",
+      "file": "PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean",
+      "line": 481,
+      "unused": [
+        "hGM"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold keplerSemiMajorAxis   rw [rpow_third_pow (by positivity)]   norm_num"
+    },
+    {
+      "name": "kepler_ellipse_not_schwarzschild_orbit",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 1017,
+      "unused": [
+        "he"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro h   have hd : \u2200 \u03c6 : \u211d, deriv (darwinU p e) \u03c6 ^ 2 = e ^ 2 * (1 - cos \u03c6 ^ 2) * p\u207b\u00b9 ^ 2 := by     intro \u03c6     rw [(hasDerivAt_darwinU p e \u03c6).deriv]     "
+    },
+    {
+      "name": "kepler_rate_fails_darwin_identity",
+      "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "line": 991,
+      "unused": [
+        "he"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [orbitRHS_darwin_factor M p e _ hM.ne' hp.ne' hq.ne']   unfold darwinU   rw [sin_pi_div_two, cos_pi_div_two]   intro h   have hM' : M \u2260 0 := hM.ne'   ha"
+    },
+    {
       "name": "key",
       "file": "PhysProof/Analysis/Distribution/OVDAdjointCounterexample.lean",
       "line": 219,
@@ -4995,6 +5973,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   intro X hX   unfold killingForm                                                                                                                            "
+    },
+    {
+      "name": "kinoshitaSirlinDelta_neg",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonDecayRadiativeCorrection.lean",
+      "line": 173,
+      "unused": [
+        "h\u03b1"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold kinoshitaSirlinDelta   have h3 := Real.pi_gt_three   apply mul_neg_of_pos_of_neg   \u00b7 positivity   \u00b7 nlinarith"
     },
     {
       "name": "kpMargin_pos",
@@ -5129,6 +6119,18 @@
       "proof_preview": "by   have hpos : 0 < (1 : \u211d) + y := by linarith   have hone : 1 + y \u2264 exp x := (log_le_iff_le_exp hpos).1 hxy   linarith"
     },
     {
+      "name": "le_punctureTerm_of_bounds",
+      "file": "PhysProof/Validation/QuantumGravity/MeissnerImmirziRoot.lean",
+      "line": 367,
+      "unused": [
+        "hy"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs : punctureArea n \u2264 h := by     unfold punctureArea     rw [Real.sqrt_le_left hh0]     exact hh   have hs0 := (punctureArea_pos n).le   have hpi : R"
+    },
+    {
       "name": "lebesgueAvgApprox_blockSymbol_even",
       "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
       "line": 913,
@@ -5211,6 +6213,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [lorentz_add_expand]   have hb := neg_le_of_abs_le (abs_lorentzInner_le q h)   have hh := neg_le_of_abs_le (abs_lorentzInner_le h h)   have hqM : 4 * \u2016q"
+    },
+    {
+      "name": "lt_inv_pi_mul",
+      "file": "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
+      "line": 283,
+      "unused": [
+        "hL"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h\u03c0 : Real.pi < 314159265358979323847 / 10 ^ 20 := by     have := Real.pi_lt_d20     norm_num at this \u22a2     linarith   rw [lt_div_iff\u2080 (by positivity)]"
     },
     {
       "name": "massCoefficient_pos",
@@ -5499,6 +6513,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by                            have hn1 : 1 \u2264 n := by omega                                              have hf_i : \u2200 i : Fin k, Continuous (fun x => f x i) := "
+    },
+    {
+      "name": "ne_neg_natCast_of_re_pos",
+      "file": "PhysProof/Analysis/ComplexAnalysis/ZetaZeroSymmetry.lean",
+      "line": 132,
+      "unused": [
+        "h0"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro n hn   have h := congrArg re hn   rw [neg_re, natCast_re] at h   have : (0 : \u211d) \u2264 n := Nat.cast_nonneg n   linarith"
     },
     {
       "name": "neighborhoodRadius_mul_le",
@@ -5837,6 +6863,18 @@
       "proof_preview": "by   intro hgap   have hpi := Real.pi_pos   have hgapPos : 0 < \u0394 - 2 * Real.pi * m := by linarith   obtain \u27e8N\u2080, hN\u2080\u27e9 := exists_nat_gt (4 * Real.pi * m / (\u0394 - 2 "
     },
     {
+      "name": "not_hasSum_one_of_le_02375",
+      "file": "PhysProof/Validation/QuantumGravity/MeissnerImmirziRoot.lean",
+      "line": 839,
+      "unused": [
+        "h\u03b3"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "fun h => by   have := (hasSum_one_mem_sharp_window h).1   linarith"
+    },
+    {
       "name": "not_schwartzTwoPointTie_yukawa_of_lt",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
       "line": 793,
@@ -5943,6 +6981,54 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   ext x   simp only [mem_compl_iff, mem_union, mem_singleton_iff, mem_Ici, not_or, not_le, mem_iUnion,     mem_Ioo]   constructor   \u00b7 rintro \u27e8h0, hx\u27e9     rca"
+    },
+    {
+      "name": "onShellFactor_pos",
+      "file": "PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean",
+      "line": 181,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8h0, -, h2\u27e9 := hm   have hM2 : 0 < MZ ^ 2 := by positivity   have hlt : m ^ 2 < MZ ^ 2 := by nlinarith   have : 0 < 1 - m ^ 2 / MZ ^ 2 := by rw [sub"
+    },
+    {
+      "name": "one_add_mul_cos_pos",
+      "file": "PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean",
+      "line": 313,
+      "unused": [
+        "he"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   by_contra h   have h' := not_lt.mp h   have hc := cos_sq_le_one \u03c6   nlinarith [mul_nonneg (sq_nonneg e) (sub_nonneg.2 hc)]"
+    },
+    {
+      "name": "one_le_halfWeight",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonTemporalVacuum.lean",
+      "line": 561,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "Real.one_le_exp (mul_nonneg (by linarith) (spatialAction_nonneg U))"
+    },
+    {
+      "name": "one_sub_one_sub_pow_le",
+      "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "line": 287,
+      "unused": [
+        "hp"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h := one_add_mul_le_pow (a := -p) (by linarith) N   have he : (1 : R) + -p = 1 - p := by ring   rw [he] at h   linarith"
     },
     {
       "name": "orthProj_ext",
@@ -6053,6 +7139,18 @@
       "proof_preview": "by   have hc : 0 < 1 - e ^ 2 := by linarith   unfold petersMathewsEnhancement   rw [show (7 / 2 : \u211d) = ((3 : \u2115) : \u211d) + 1 / 2 by norm_num, Real.rpow_add hc,     "
     },
     {
+      "name": "petersMathews_angle_integral_ne_mutant",
+      "file": "PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean",
+      "line": 634,
+      "unused": [
+        "he"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [petersMathews_angle_integral]   intro h   have he2 : 0 < e ^ 2 := by positivity   nlinarith [Real.pi_pos]"
+    },
+    {
       "name": "petzRecoveryBound_antitone",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
       "line": 1656,
@@ -6063,6 +7161,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   intro r\u2081 r\u2082 hr   unfold petzRecoveryBound   apply mul_le_mul_of_nonneg_left _ hC.le   apply Real.exp_le_exp.mpr                                            "
+    },
+    {
+      "name": "photonOrbit_double_root",
+      "file": "PhysProof/Validation/CosmologyGravity/KerrPoleOnShadow.lean",
+      "line": 206,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hr1 : r - 1 \u2260 0 := sub_ne_zero.mpr hr   set X := photonXi a r with hX   set Y := photonEta a r with hY   have hp : HasDerivAt (fun s : \u211d => s ^ 2) (2 "
     },
     {
       "name": "physical_slab",
@@ -6147,6 +7257,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [polarized_coincidence t r s a b hs]   have ht4 : t ^ 4 = (1 / 2:\u211d) ^ 2 := by nlinarith   have hr4 : r ^ 4 = (1 / 2:\u211d) ^ 2 := by nlinarith   rw [ht4, hr"
+    },
+    {
+      "name": "popper_tail_le_markov_form",
+      "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "line": 535,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hE0 := sat3_expected_sat_count_n60_a70_nonneg   have hE1 : sat3_expected_sat_count_n60_a70 \u2264 1 / 1000 := le_of_lt sat3_expected_count_tiny   obtain \u27e8j"
+    },
+    {
+      "name": "popper_tail_lt_pow",
+      "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "line": 518,
+      "unused": [
+        "hk"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "lt_of_le_of_lt (popper_tail_le_pow k)     (pow_lt_pow_left\u2080 sat3_expected_count_tiny sat3_expected_sat_count_n60_a70_nonneg       (by omega))"
     },
     {
       "name": "positiveSelfAdjoint_sqrtExists",
@@ -6425,6 +7559,90 @@
       "proof_preview": "by   intro h   have hb := h (centeredOriginState \u03b2) (integral_centeredOriginState \u03b2)   rw [blockOperator_centeredOriginState] at hb   have hp := norm_pos_iff.mp"
     },
     {
+      "name": "psi2S_node",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 622,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold psi2S; field_simp; ring"
+    },
+    {
+      "name": "psi2S_sq_antitone",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 832,
+      "unused": [
+        "hr'"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [psi2S_sq a r, psi2S_sq a r']   have hq : r / a \u2264 r' / a := div_le_div_of_nonneg_right hrr ha.le   have h1 : 0 \u2264 2 - r' / a := by     have : r' / a \u2264 2 "
+    },
+    {
+      "name": "psi2S_sq_ge_of_le_four_thousandths",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
+      "line": 1048,
+      "unused": [
+        "hsa"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [psi2S_sq a s, psi2S_sq a 0]   have hx : s / a \u2264 4 / 1000 := by rw [div_le_iff\u2080 ha]; linarith   have he : 1 - s / a \u2264 Real.exp (-s / a) := by     have :"
+    },
+    {
+      "name": "psi2S_sq_ge_of_small",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 897,
+      "unused": [
+        "hsa"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [psi2S_sq a s, psi2S_sq a 0]   have hx : s / a \u2264 3 / 1000 := by rw [div_le_iff\u2080 ha]; linarith   have he : 1 - s / a \u2264 Real.exp (-s / a) := by     have :"
+    },
+    {
+      "name": "psi_recurrence_quantitative",
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean",
+      "line": 257,
+      "unused": [
+        "hK"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8m, hm0, hmM, hm\u27e9 := phase_recurrence_quantitative E hM K   have hm1 : (1 : \u211d) \u2264 m := by exact_mod_cast hm0   have hmM' : (m : \u211d) \u2264 (M : \u211d) ^ D := b"
+    },
+    {
+      "name": "psi_return_of_populated_commensurable",
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean",
+      "line": 423,
+      "unused": [
+        "h\u03c9"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   funext k   rw [psi_zero]   by_cases hk : \u03b1 k = 0   \u00b7 simp [psi, hk]   obtain \u27e8p, hp\u27e9 := h k hk   have key : Complex.exp ((\u2191(-(E k) * ((n : \u211d) * (2 * \u03c0 / \u03c9)"
+    },
+    {
+      "name": "punctureTerm_le_of_bounds",
+      "file": "PhysProof/Validation/QuantumGravity/MeissnerImmirziRoot.lean",
+      "line": 391,
+      "unused": [
+        "hy"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs : l \u2264 punctureArea n := by     unfold punctureArea     rw [Real.le_sqrt hl0 (by positivity)]     exact hl   have hpi : 3.141592 * \u03b3 * l \u2264 Real.pi *"
+    },
+    {
       "name": "pureQuat_mem_S3",
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
       "line": 4515,
@@ -6591,6 +7809,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold ratio   apply div_pos   \u00b7 exact mul_pos (Real.Gamma_pos_of_pos (by linarith))       (Real.Gamma_pos_of_pos (by linarith))   \u00b7 exact mul_pos (by norm"
+    },
+    {
+      "name": "real_bound_of_nonneg_bits",
+      "file": "PhysProof/Foundations/Awareness/ThermoBekensteinSI.lean",
+      "line": 335,
+      "unused": [
+        "hs"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hMR : 0 \u2264 M * R := by     have h' : s \u2264 25 * 10 ^ 42 * (M * R) := by       rw [\u2190 mul_assoc]; simpa [bekensteinCoef_lb_bits_per_kg_m] using h     by_co"
     },
     {
       "name": "rectangleBorder_subset_punctured_rect",
@@ -6941,6 +8171,18 @@
       "proof_preview": "by   interval_cases n <;> decide +kernel"
     },
     {
+      "name": "shift_zero_ne_zero",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonTemporalGaugeCovariance.lean",
+      "line": 573,
+      "unused": [
+        "hL"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro h   have h1 := congrFun h \u03bc   simp only [shift, shiftBy, Function.update_self, Pi.zero_apply, zero_add, Nat.cast_one] at h1   have : Fact (1 < L) := "
+    },
+    {
       "name": "shiftedKineticInverseSymbol_cancel",
       "file": "PhysProof/Physics/Quantum/FreeKineticResolvent.lean",
       "line": 33,
@@ -7131,6 +8373,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [frameTime_one, translationElement, translation_region]   rintro _ \u27e8_, \u27e8w, hw, rfl\u27e9, rfl\u27e9 a ha   have ha' := fun i => abs_lt.mp (ha i)   have hw' := fun"
+    },
+    {
+      "name": "specAnti_hasDerivAt",
+      "file": "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean",
+      "line": 763,
+      "unused": [
+        "hx"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hx1 : x + 1 \u2260 0 := by positivity   have hq := quad_pos x   have h := (((hasDerivAt_logQuad x).sub ((hasDerivAt_logLin x hx1).const_mul 2)).div_const 6"
     },
     {
       "name": "spectrum_avoids_gap",
@@ -7481,6 +8735,18 @@
       "proof_preview": "(symbol_bound \u0394 hz x).trans (Real.exp_le_one_iff.mpr (by nlinarith))"
     },
     {
+      "name": "tail_bands_le_43_not_certified",
+      "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "line": 724,
+      "unused": [
+        "hK"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   interval_cases K <;> rw [Nat.choose_eq_descFactorial_div_factorial] <;> norm_num"
+    },
+    {
       "name": "tail_bound_uniform",
       "file": "PhysProof/Analysis/Measure/MinlosConcentration.lean",
       "line": 1242,
@@ -7553,6 +8819,18 @@
       "proof_preview": "by   apply (h.temp j d hjd).put (L.fresh+k) v   \u00b7 change L.fresh+k < L.fresh+d; omega   \u00b7 change L.input \u2260 L.fresh+k; have := L.input_lt; omega   \u00b7 intro i; cha"
     },
     {
+      "name": "temporalKernel_originFlipGauge_lt",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonTemporalGaugeCovariance.lean",
+      "line": 813,
+      "unused": [
+        "h\u03b2"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [siteGauge_one, temporalKernel_eq_exp, temporalKernel_eq_exp, Real.exp_lt_exp]   unfold temporalAction   rw [spatialAction_siteGauge, kineticAction_one_"
+    },
+    {
       "name": "tendsto_apply_of_bound",
       "file": "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean",
       "line": 23,
@@ -7623,6 +8901,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   induction n generalizing m with   | zero =>     cases m with     | zero => omega     | succ m =>       simpa only [pureFock_zero, vacuum_inner_pureFock_suc"
+    },
+    {
+      "name": "thresholdSextic_eq_cube_mul",
+      "file": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+      "line": 503,
+      "unused": [
+        "hz"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [thresholdSextic, thresholdCubic]   field_simp   ring"
     },
     {
       "name": "timeTranslateTestFn_preserves_positiveTime",
@@ -7709,6 +8999,18 @@
       "proof_preview": "by   have hexp : \u2200 t \u2208 Icc (0 : \u211d) T,       HasDerivWithinAt (fun u : \u211d => NormedSpace.exp (-(u \u2022 a)))         (-(a * NormedSpace.exp (-(t \u2022 a)))) (Icc (0 : \u211d) "
     },
     {
+      "name": "transverseGradient_neg",
+      "file": "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean",
+      "line": 341,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [transverseGradient_eq M hb.ne' z, neg_lt_zero]   have : 0 < (b ^ 2 + z ^ 2) ^ (3 / 2 : \u211d) := Real.rpow_pos_of_pos (by positivity) _   positivity"
+    },
+    {
       "name": "triageYield_ample",
       "file": "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
       "line": 473,
@@ -7719,6 +9021,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold triageYield   rw [min_eq_right h]   field_simp"
+    },
+    {
+      "name": "truncation_roots_between",
+      "file": "PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean",
+      "line": 797,
+      "unused": [
+        "h\u03b1"
+      ],
+      "total_hypotheses": 8,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have d70 := deltaR_mem_of (m := 70) (lo := 3094 / 10000) (hi := 3095 / 10000)     (by norm_num) (by norm_num) (by norm_num)   have h70B := mem_physicalBran"
     },
     {
       "name": "tube_bounded",
@@ -8093,6 +9407,18 @@
       "proof_preview": "by   unfold yukawaMultiplier   positivity  omit [InnerProductSpace \u211d E] [FiniteDimensional \u211d E] [MeasurableSpace E] [BorelSpace E] in"
     },
     {
+      "name": "z2_no_local_gauge_breaking",
+      "file": "PhysProof/Physics/GUT/ElitzurInequality.lean",
+      "line": 472,
+      "unused": [
+        "h\u03b5"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hlog : 0 < Real.log (1 + \u03b5) := Real.log_pos (by linarith)   have hpos : (0 : \u211d) < 2 * ((d : \u211d) + 1) := by positivity   refine \u27e8Real.log (1 + \u03b5) / (2 *"
+    },
+    {
       "name": "zero_notMem_massHyperboloidInterior",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastlerAlgebra.lean",
       "line": 246,
@@ -8127,13 +9453,25 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rintro \u27e8h, -\u27e9   simp only [Pi.zero_apply] at h   linarith"
+    },
+    {
+      "name": "zetaTerm_le",
+      "file": "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean",
+      "line": 291,
+      "unused": [
+        "hq"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs : q \u2264 Real.sqrt ((n : \u211d) + 1) := Real.le_sqrt_of_sq_le h   unfold zetaTerm   exact one_div_le_one_div_of_le (by positivity) (mul_le_mul_of_nonneg_l"
     }
   ],
   "stats": {
-    "total_findings": 660,
-    "findings_with_3plus": 30,
+    "total_findings": 767,
+    "findings_with_3plus": 39,
     "high_confidence": 22,
-    "low_confidence": 638,
+    "low_confidence": 745,
     "high_confidence_3plus": 3
   }
 }

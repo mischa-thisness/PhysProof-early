@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "test-deploy-layer2-node-failure.py",
+  "message": "Hard part: the honest 127 case. A stub that exits 127 only shows bash sees a number, so the test instead runs Layer 2 on a PATH with python3, mktemp, rm, tail, sed and cat but no node. bash itself then says 'command not found'. That PATH also hid bash from Python's subprocess, so the test calls bash by absolute path. The other hard call: PASS printed, then exit 1. Status wins over output, and a mutant without that check passes it. || Proving the alarm works means cutting the real wire, not unplugging a toy.",
+  "timestamp": "2026-11-19T07:30:53.623078+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Proving the alarm works means cutting the real wire, not unplugging a toy.",
+  "analogy_conf": 70,
+  "event_id": "a74d9a49-2760-4f10-8e4d-9fd4a5467551",
+  "session_id": "1062",
+  "investigation_id": "claude-deploy-layer2-node-failure-capture-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

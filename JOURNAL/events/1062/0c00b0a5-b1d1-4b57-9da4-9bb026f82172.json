@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "scripts/loop-gates.py",
+  "message": "A timeout killed only the direct child: make->lake or bash->python grandchildren kept writing after the FAIL was recorded. Each gate now leads its own session and the runner SIGKILLs the whole group on --timeout, Ctrl-C, SIGTERM or SIGHUP; a SIGHUP ignored under nohup stays ignored. 39 tests pass; 14 planted mutants are each killed by an assertion. || Switch off the power strip, not just the lamp.",
+  "timestamp": "2026-11-19T08:40:44.177783+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Switch off the power strip, not just the lamp.",
+  "analogy_conf": 85,
+  "event_id": "0c00b0a5-b1d1-4b57-9da4-9bb026f82172",
+  "session_id": "1062",
+  "investigation_id": "claude-loop-gate-runner-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

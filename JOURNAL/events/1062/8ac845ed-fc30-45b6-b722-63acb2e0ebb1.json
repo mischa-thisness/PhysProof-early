@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "validation_omnibus_conj",
+  "message": "Wave-3 trial merge: all 33 heads merge cleanly, but the validation omnibus broke at 258 entries. Its right-nested conjunction exceeds Lean's default recursion depth (512) when the step lemmas are chained. The generator now emits set_option maxRecDepth 4096 in front of that one theorem, which changes no statement or proof term. --check is in sync and the omnibus self-test passes. || A ledger grew a page too long for the binder's spine; we used a bigger binder, and every page reads the same.",
+  "timestamp": "2026-11-19T05:17:42.580938+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "A ledger grew a page too long for the binder's spine; we used a bigger binder, and every page reads the same.",
+  "analogy_conf": 80,
+  "event_id": "8ac845ed-fc30-45b6-b722-63acb2e0ebb1",
+  "session_id": "1062",
+  "investigation_id": "loop-1062-wave3",
+  "agent": "Claude Code integrator (Opus 5.5)",
+  "attribution": "explicit"
+}

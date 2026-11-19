@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "tests/test_glossary_publication.py",
+  "message": "Correction to my earlier explain event: the test does not check every credential, Worker upload or data push. It checks named lines only: the gate precedes the credentials header, the main Worker upload (DEPLOY_RESPONSE) and the full data sync. The kv_put uploads and the extra Worker upload are covered only because they follow the credentials header at base. || A checklist that names three doors, not every door in the building.",
+  "timestamp": "2026-11-19T08:22:47.678726+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A checklist that names three doors, not every door in the building.",
+  "analogy_conf": 80,
+  "event_id": "5213ce66-77aa-4402-a524-fba95674fda6",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-publication-test-anchor-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

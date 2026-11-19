@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "ThermodynamicLimit.constructInfiniteVolumeLimit",
+  "message": "Scratch check: the exact type of constructInfiniteVolumeLimit closes with limitTheory := trivialOSTheory; hdecay is never touched, and #print axioms shows only propext, Classical.choice, Quot.sound (no mathlib_debt_limit_* axiom). The decay hypothesis is idle; huniform alone carries the proof, through the s920 collapse. || The bridge was never load-tested: it stands because the river is empty.",
+  "timestamp": "2026-11-19T01:11:14.511805+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The bridge was never load-tested: it stands because the river is empty.",
+  "analogy_conf": 85,
+  "event_id": "cb6a3122-dc82-4a44-9cdb-6bf126fb4b37",
+  "session_id": "1062",
+  "investigation_id": "claude-thermo-limit-hrep-pins-family-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

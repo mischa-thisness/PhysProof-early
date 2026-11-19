@@ -1,0 +1,18 @@
+{
+  "type": "pattern",
+  "target": "test-anchors",
+  "message": "A text-order test built on str.index fails OPEN in practice: when the anchored line is reworded it raises ValueError, the suite shows an ERROR that reads as environment noise, and nothing checks the order. Assert presence first with a message naming the anchor, require uniqueness where the comparison needs it, and keep a mutant per anchor in the suite. || A tripwire tied to a fencepost that was moved lies on the ground.",
+  "timestamp": "2026-11-19T07:27:09.689922+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A tripwire tied to a fencepost that was moved lies on the ground.",
+  "analogy_conf": 80,
+  "analogy_breaks": "an ERROR is still red; the harm is that it is read as noise",
+  "event_id": "0fc0a10b-ad79-405e-8dd7-27ca8821be2c",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-publication-test-anchor-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

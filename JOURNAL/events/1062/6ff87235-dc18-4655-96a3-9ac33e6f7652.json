@@ -1,0 +1,18 @@
+{
+  "type": "explain",
+  "target": "glossary-gate",
+  "message": "What this protects: when Mischa opts in with a reviewed STRATEGY hash, deploy-dashboard.sh must check the glossary after the dashboard is built and before any credential, Worker upload or data push. This test reads the script and confirms that order. It does not run a deploy and does not prove the glossary is right; it keeps the review step from being silently overtaken. || The proofreader must read the page after it is typeset and before it goes to press.",
+  "timestamp": "2026-11-19T07:27:10.290116+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "The proofreader must read the page after it is typeset and before it goes to press.",
+  "analogy_conf": 80,
+  "analogy_breaks": "the test reads the script's text, it does not watch a press run",
+  "event_id": "6ff87235-dc18-4655-96a3-9ac33e6f7652",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-publication-test-anchor-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

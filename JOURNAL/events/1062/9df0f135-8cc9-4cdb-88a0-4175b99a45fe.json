@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "trace_pow_even_ge",
+  "message": "Both bounds elaborate in scratch. Lower: Orthonormal.exists_hilbertBasis_extension puts the Jentzsch vector v0 inside a Hilbert basis, le_hasSum keeps its term |T|^2k because every other term is |T^k b|^2 >= 0. Upper needs only symmetry, not positivity. || To weigh a trace from below, make the ground state one of the measuring sticks.",
+  "timestamp": "2026-11-19T06:55:06.931596+00:00",
+  "git_hash": "c7db9809b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "To weigh a trace from below, make the ground state one of the measuring sticks.",
+  "analogy_conf": 4,
+  "event_id": "9df0f135-8cc9-4cdb-88a0-4175b99a45fe",
+  "session_id": "1062",
+  "investigation_id": "claude-wilson-transfer-trace-growth-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

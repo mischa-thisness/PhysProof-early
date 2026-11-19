@@ -1,0 +1,18 @@
+{
+  "type": "explain",
+  "target": "lean-check-worktree",
+  "message": "A worker checking a proof file in its own folder now runs Lean with the build's own settings (heartbeat budget, auto-implicit rule, style linters) read from lakefile.toml, against the same compiled library. If those differ, it stops and says why. The kernel's verdict on a file is unchanged; what the lab now fixes is the conditions under which it asks. || Grading every exam against the same answer key, and refusing to grade when the key differs.",
+  "timestamp": "2026-11-19T07:47:24.064387+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Grading every exam against the same answer key, and refusing to grade when the key differs.",
+  "analogy_conf": 70,
+  "analogy_breaks": "an answer key is static; a build can change under a running check",
+  "event_id": "624a6eb2-c4e2-4710-b0fe-d9de88da9dcc",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-worktree-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-15T20:27:12.407303",
+  "generated": "2026-11-19T12:01:38.142380",
   "stats": {
     "total": 9,
     "open": 8,
@@ -37763,9 +37763,9 @@
         "ym_mass_gap"
       ],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-05-09T20:05:32.533445",
-      "last_attempt_notes": "",
+      "attempts": 1,
+      "last_attempt": "2026-11-19T11:55:30.131518",
+      "last_attempt_notes": "[fail] verification:wave-4 META task pillar-headline-closure-receipt re-checked conjunct 1 of the Spin(10) chain against the D2 concrete inclusions; its pivot event named this target: No proof attempt on this target: the META task only re-cited conjunct 1 after D2; that task is held with review findings and did not land",
       "tags": [
         "honest-unconditional"
       ],
@@ -37782,7 +37782,17 @@
       "provenance": "present",
       "proof_form_kind": "genuine",
       "proof_evidence_status": "unverified",
-      "proof_evidence_extra_axioms": null
+      "proof_evidence_extra_axioms": null,
+      "attempt_history": [
+        {
+          "session": 1062,
+          "strategy": "verification:wave-4 META task pillar-headline-closure-receipt re-checked conjunct 1 of the Spin(10) chain against the D2 concrete inclusions; its pivot event named this target",
+          "result": "fail",
+          "reason": "No proof attempt on this target: the META task only re-cited conjunct 1 after D2; that task is held with review findings and did not land",
+          "timestamp": "2026-11-19T11:55:30.131518"
+        }
+      ],
+      "last_attempt_session": 1062
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
@@ -37887,8 +37897,8 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 96,
-      "last_attempt": "2026-11-15T20:24:10.411733",
+      "attempts": 121,
+      "last_attempt": "2026-11-19T11:58:37.458606",
       "last_attempt_notes": "[fail] brute:hint: tactic sweep `hint`: build not clean \u2014 Build completed successfully (7433 jobs).",
       "tags": [],
       "dummy_model_candidate": null,
@@ -38665,6 +38675,181 @@
           "result": "fail",
           "reason": "tactic sweep `hint`: build not clean \u2014 Build completed successfully (7433 jobs).",
           "timestamp": "2026-11-15T20:24:10.411733"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:rfl",
+          "result": "fail",
+          "reason": "tactic sweep `rfl`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: Tactic `rfl` failed: Expected the goal to be a binary relation",
+          "timestamp": "2026-11-19T11:55:41.943404"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:trivial",
+          "result": "fail",
+          "reason": "tactic sweep `trivial`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: Tactic `assumption` failed",
+          "timestamp": "2026-11-19T11:55:49.449224"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:decide",
+          "result": "fail",
+          "reason": "tactic sweep `decide`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: failed to synthesize",
+          "timestamp": "2026-11-19T11:55:56.809885"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:simp",
+          "result": "fail",
+          "reason": "tactic sweep `simp`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: `simp` made no progress",
+          "timestamp": "2026-11-19T11:56:03.694211"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:simp_all",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: simp_all made no progress",
+          "timestamp": "2026-11-19T11:56:10.916647"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:norm_num",
+          "result": "fail",
+          "reason": "tactic sweep `norm_num`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:60:59: unsolved goals",
+          "timestamp": "2026-11-19T11:56:18.215483"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:omega",
+          "result": "fail",
+          "reason": "tactic sweep `omega`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: omega could not prove the goal:",
+          "timestamp": "2026-11-19T11:56:25.028843"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:tauto",
+          "result": "fail",
+          "reason": "tactic sweep `tauto`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: Tactic `tauto` failed",
+          "timestamp": "2026-11-19T11:56:32.058477"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:assumption",
+          "result": "fail",
+          "reason": "tactic sweep `assumption`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: Tactic `assumption` failed",
+          "timestamp": "2026-11-19T11:56:38.827968"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:constructor",
+          "result": "fail",
+          "reason": "tactic sweep `constructor`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: Tactic `constructor` failed: target is not an inductive datatype",
+          "timestamp": "2026-11-19T11:56:45.821753"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:ring1",
+          "result": "fail",
+          "reason": "tactic sweep `ring1`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: ring failed: not an equality",
+          "timestamp": "2026-11-19T11:56:53.105052"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:field_simp",
+          "result": "fail",
+          "reason": "tactic sweep `field_simp`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: `field_simp` made no progress on the goal",
+          "timestamp": "2026-11-19T11:57:00.309647"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:positivity",
+          "result": "fail",
+          "reason": "tactic sweep `positivity`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: not a positivity goal",
+          "timestamp": "2026-11-19T11:57:07.285243"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:linarith",
+          "result": "fail",
+          "reason": "tactic sweep `linarith`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: linarith failed to find a contradiction",
+          "timestamp": "2026-11-19T11:57:13.997852"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:nlinarith",
+          "result": "fail",
+          "reason": "tactic sweep `nlinarith`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: linarith failed to find a contradiction",
+          "timestamp": "2026-11-19T11:57:21.421500"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:grind",
+          "result": "fail",
+          "reason": "tactic sweep `grind`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: `grind` failed",
+          "timestamp": "2026-11-19T11:57:28.497741"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:grind_linarith",
+          "result": "fail",
+          "reason": "tactic sweep `grind_linarith`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: `grind` failed",
+          "timestamp": "2026-11-19T11:57:35.394823"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:grobner",
+          "result": "fail",
+          "reason": "tactic sweep `grobner`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: `grind` failed",
+          "timestamp": "2026-11-19T11:57:42.451705"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:bound",
+          "result": "fail",
+          "reason": "tactic sweep `bound`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: Tactic `aesop` failed, failed to prove the goal after exhaustive search.",
+          "timestamp": "2026-11-19T11:57:49.611448"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:gcongr",
+          "result": "fail",
+          "reason": "tactic sweep `gcongr`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: gcongr failed, not a relation",
+          "timestamp": "2026-11-19T11:57:56.541625"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:aesop",
+          "result": "fail",
+          "reason": "tactic sweep `aesop`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: Tactic `aesop` failed, made no progress",
+          "timestamp": "2026-11-19T11:58:03.569461"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:exact absurd rfl (by decide)",
+          "result": "fail",
+          "reason": "tactic sweep `exact absurd rfl (by decide)`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:23: Expected type must not contain metavariables",
+          "timestamp": "2026-11-19T11:58:10.464528"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:simp_all <;> omega",
+          "result": "fail",
+          "reason": "tactic sweep `simp_all <;> omega`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:2: simp_all made no progress",
+          "timestamp": "2026-11-19T11:58:17.274959"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:aesop (config := .default)",
+          "result": "fail",
+          "reason": "tactic sweep `aesop (config := .default)`: build not clean \u2014 error: PhysProof/Targets/GridAreaLaw.lean:63:19: Unknown constant `Aesop.Options.default`",
+          "timestamp": "2026-11-19T11:58:24.196181"
+        },
+        {
+          "session": 1062,
+          "strategy": "brute:hint",
+          "result": "fail",
+          "reason": "tactic sweep `hint`: build not clean \u2014 Build completed successfully (7433 jobs).",
+          "timestamp": "2026-11-19T11:58:37.458606"
         }
       ],
       "proof_kind": "open",
@@ -48275,6 +48460,75 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Awareness/ThermoBekensteinSI.lean",
+      "id": "awareness_thermo_bekenstein_si",
+      "label": "AWARENESS \u00b7 rich A2 \u2014 the Bekenstein bracket checked against exact SI c and h",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_thermo"
+      ],
+      "witness_level": "intended",
+      "desc": "Kernel proof that the stored Bekenstein coefficient 2.5\u00d710\u2074\u00b3 bit\u00b7kg\u207b\u00b9\u00b7m\u207b\u00b9 of Thermo.lean is a lower bracket of the real coefficient 2\u03c0c/(\u0127 ln 2), with c and h the exact SI values and \u0127 = h/(2\u03c0) the in-tree reducedPlanckJouleSeconds. Brackets the real coefficient two-sidedly in (2.5767\u00d710\u2074\u00b3, 2.577\u00d710\u2074\u00b3), so the stored value is under 3.1% below it. Lifts WithinBekenstein to the real-valued Bekenstein bound in bits, storedBits \u2264 2\u03c0R(Mc\u00b2)/(\u0127c ln 2), and instantiates it on the 295 K dossier bfThermo.",
+      "relevance": "Thermo.lean derived its Bekenstein coefficient only in a docstring, so the claim \"fitting under the stored bracket means fitting under the physical formula\" rested on prose. Here the kernel checks it, as LandauerAccounted.real_bound already did for the Landauer half. Controls show the bracket direction matters (a coefficient rounded up to 2.6\u00d710\u2074\u00b3 is not a lower bracket), the lift needs exactly M\u00b7R \u2265 0 (an iff; the positivity of M and R is one route to it and a nonnegative bit count is another, and the one concrete counterexample to the variant with no sign hypothesis has a negative bit count), the real bound rejects an over-capacity dossier, and the implication is one-way (a dossier in the 3% slack band passes the real bound but fails WithinBekenstein).",
+      "diffRationale": "Two exact \u211a constants (c, h), one bridge to the in-tree \u0127, one noncomputable real coefficient, its closed form 4\u03c0\u00b2c/(h ln 2), a formula-to-coefficient identity, a two-sided numeric bracket from Mathlib's \u03c0 and ln 2 brackets, the lower-bracket theorem, the lift of WithinBekenstein, the 295 K corollary, the exact condition for the lift (M\u00b7R \u2265 0, an iff), the lift for nonnegative bit counts with no sign hypotheses on M or R (generic and dossier forms), and four negative controls. Zero axioms beyond propext/Classical.choice/Quot.sound, zero sorrys, no native_decide.",
+      "ref": "Bekenstein, Phys. Rev. D 23, 287 (1981) (bound S \u2264 2\u03c0kRE/(\u0127c), as cited in Physics/Quantum/BekensteinBound.lean); BIPM SI Brochure, 9th ed. (2019) (h and c exact); Mathlib Real.pi_gt_d4, Real.pi_lt_d6, Real.log_two_lt_d9, Real.log_two_gt_d9",
+      "url": "https://physproof.thisness.us/awareness",
+      "links": [
+        {
+          "title": "The Participatory Proof (paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        },
+        {
+          "title": "Bekenstein bound",
+          "url": "https://en.wikipedia.org/wiki/Bekenstein_bound",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean",
+      "id": "awareness_thermo_quantum_landauer",
+      "label": "AWARENESS \u00b7 rich A2 floor kT ln 2 as the supremum of quantum erasure floors",
+      "phase": 10,
+      "difficulty": "medium",
+      "domain": "information_theory",
+      "blocks": [],
+      "blockedBy": [
+        "awareness_thermo",
+        "quantum_landauer_erasure_reeb_wolf"
+      ],
+      "desc": "For a fair qubit, a finite Gibbs bath at temperature T > 0 (inverse temperature 1/(k_B T) with the CODATA k_B of Thermo.lean), any bath Hamiltonian and any unitary on qubit x bath, the second law (wave-2 quantum Reeb-Wolf bound) forces the bath heat to be at least the floor k_B T (ln 2 - S(rho'_S)), where S(rho'_S) is the qubit's residual entropy. This module proves that k_B T ln 2 is exactly the least upper bound of these floors over all unitaries and all baths of dimension n+1. Upper bound: S >= 0. Approach: swap with a Gibbs qubit of gap eps, whose entropy tends to 0 as eps grows. The supremum is never attained: the residual entropy is strictly positive for every protocol, because the qubit marginal of a unitary conjugate of (uniform x Gibbs) is positive definite. Consequences: k_B T ln 2 <= E iff E clears every floor; LandauerAccounted implies E clears every floor (the converse fails, kernel-checked, because of the rational ln 2 bracket); and a budget E < k_B T ln 2 forces residual entropy at least ln 2 - E/(k_B T) > 0 in every protocol whose heat is at most E. Boundary, also kernel-checked: along the approximating swaps the actual bath heat tends to infinity, so the result is about forced floors, not about any protocol paying close to k_B T ln 2.",
+      "relevance": "Thermo.lean declares the floor k_B T ln 2 as a number. This module ties that number to finite-dimensional unitary dynamics: it is the tight upper envelope of the second-law floors of near-complete qubit erasures, and the real-form A2Rich inequality is equivalent to clearing all of them. It speaks about floors only: the approximating swaps pay unbounded actual heat (swap_heat_tendsto_atTop). Whether some protocol's actual heat approaches k_B T ln 2 (achievability, which Reeb and Wolf tie to growing bath dimension) is not formalized.",
+      "ref": "Reeb & Wolf, New J. Phys. 16, 103011 (2014); Landauer 1961; CODATA 2018 k_B (via Thermo.lean)",
+      "url": "https://arxiv.org/abs/1306.4352",
+      "links": [
+        {
+          "title": "Reeb & Wolf 2014: An improved Landauer principle with finite-size corrections",
+          "url": "https://doi.org/10.1088/1367-2630/16/10/103011",
+          "type": "paper"
+        },
+        {
+          "title": "Landauer 1961: Irreversibility and Heat Generation in the Computing Process",
+          "url": "https://doi.org/10.1147/rd.53.0183",
+          "type": "paper"
+        },
+        {
+          "title": "The Participatory Proof (AWARENESS paper)",
+          "url": "https://physproof.thisness.us/awareness",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/CellularAutomata.lean",
       "body": "# Cellular Automata: Zuse's Computational Substrate\n\n> \"Rechnender Raum\" (Calculating Space)\n> \u2014 Konrad Zuse (1969)\n\nZuse proposed in 1969 that the universe is computed by a cellular automaton.\nThis file formalizes the basic theory: deterministic evolution, reversibility,\nand the key theorem that reversible CAs conserve information (no entropy\nincrease when the rule is injective).\n\n## Main definitions\n\n* `CellularAutomaton` \u2014 a CA with finite state set and local transition rule\n* `CellularAutomaton.evolve` \u2014 deterministic n-step evolution\n* `CellularAutomaton.IsReversible` \u2014 the global rule is injective (surjectivity is not proved here)\n* `CA_deterministic` \u2014 evolution is a function (deterministic by construction)\n* `reversible_CA_information_conservation` \u2014 injective rule \u2192 information is preserved\n\n## Connection to Digital Physics\n\nThe BF tape in `ItFromBit/Brainfuck.lean` IS a 1D cellular automaton with\na moving head. Formalizing CAs separately gives a cleaner foundation for\nZuse's thesis: the universe is a CA, and the BF interpreter is a specific\ninstance of CA-like computation on a tape.\n\n## Connection to Yang-Mills\n\nLattice gauge theory (`LatticeGaugeTheory.lean`) discretizes Yang-Mills on\na lattice \u2014 effectively a cellular automaton where the state at each link\nis a group element and the update rule is the Wilson action. The spectral\ngap of the lattice Hamiltonian is the mass gap in the continuum limit.",
       "id": "cellular_automata",
@@ -50282,6 +50536,72 @@
         {
           "title": "Deffner & Campbell 2017: Quantum speed limits \u2014 from Heisenberg's uncertainty principle to optimal quantum control",
           "url": "https://doi.org/10.1088/1751-8121/aa86c6",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean",
+      "id": "quantum_landauer_erasure_reeb_wolf",
+      "label": "Quantum Landauer bound from unitary system-bath dynamics",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "medium",
+      "blockedBy": [
+        "spectrum_broadcast_information_loss",
+        "spectrum_broadcast_quantum_criterion"
+      ],
+      "desc": "Finite-dimensional quantum Reeb-Wolf identity. A system state rho starts uncorrelated with a bath state gamma, and a unitary U acts on the joint space. For every gamma, with no hypothesis, <rho'_B - gamma, -log gamma> = [S(rho) - S(rho'_S)] + I(S':B') + <rho'_B, log rho'_B - log gamma>, where < , > is Re Tr of the product and S is von Neumann entropy. When the support of rho'_B lies in the support of gamma (in particular for full-rank gamma), Klein's inequality gives <rho'_B - gamma, -log gamma> >= S(rho) - S(rho'_S). For the Gibbs bath gamma = exp(-beta H)/Z the left side is beta times the bath's energy increase Q, so beta*Q >= S(rho) - S(rho'_S) for every real beta, and Q >= (S(rho) - S(rho'_S))/beta when beta > 0; for a fair qubit this reads beta*Q >= log 2 - S(rho'_S). A swap with a qubit Gibbs bath at beta != 0 drops the system entropy strictly and forces Q > 0 at beta > 0, with the bound strict there. Kernel-checked controls: a pure bath with the swap violates the bound (support is load-bearing), the heat form fails for a non-Gibbs bath, and a CNOT with a pure bath shows the mutual-information term cannot be dropped from the identity. Finite dimension only.",
+      "relevance": "Quantum counterpart of LandauerErasure.lean (classical finite Reeb-Wolf). Validation/LandauerTest.lean compares measured erasure heats with kT ln 2. For unitary dynamics on finite density matrices this module derives beta*Q >= log 2 - S(rho'_S) for a fair qubit: the kT ln 2 line lowered by the residual entropy S(rho'_S) of the bit after the unitary. Against a full-rank bath that residual is positive, so the derived bound sits strictly below log 2 (a rank argument stated in the docstring of quantum_landauer_qubit, not formalized). Reeb and Wolf's finite-size corrections are not formalized. It does not touch the experimental literals or their open s921 owner decision.",
+      "ref": "Reeb & Wolf, New J. Phys. 16, 103011 (2014)",
+      "url": "https://arxiv.org/abs/1306.4352",
+      "links": [
+        {
+          "title": "Reeb & Wolf 2014: An improved Landauer principle with finite-size corrections",
+          "url": "https://doi.org/10.1088/1367-2630/16/10/103011",
+          "type": "paper"
+        },
+        {
+          "title": "Esposito, Lindenberg & Van den Broeck 2010: Entropy production as correlation between system and reservoir",
+          "url": "https://doi.org/10.1088/1367-2630/12/1/013013",
+          "type": "paper"
+        },
+        {
+          "title": "Landauer 1961: Irreversibility and Heat Generation in the Computing Process",
+          "url": "https://doi.org/10.1147/rd.53.0183",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
+      "id": "quantum_landauer_full_rank_no_exact_erasure",
+      "label": "Quantum Landauer: a full-rank bath forbids exact erasure",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "medium",
+      "blockedBy": [
+        "quantum_landauer_erasure_reeb_wolf"
+      ],
+      "desc": "Formalizes the rank argument that QuantumLandauerErasure.lean left in the docstring of quantum_landauer_qubit. For finite-dimensional states, if the system state rho and the bath state gamma both have trivial kernel (full rank), then for every unitary U the joint state U (rho (x) gamma) U* and its system marginal rho'_S have trivial kernel. A full-rank state in dimension at least 2 has von Neumann entropy strictly above 0, so S(rho'_S) > 0 and the system marginal is never pure. For a fair qubit and a full-rank bath this gives log 2 - S(rho'_S) < log 2 for every U: the entropy drop that the quantum Reeb-Wolf bound charges is strictly below log 2, so the derived lower bound on beta*Q sits strictly below the kT ln 2 line (it does not say beta*Q itself is below log 2). A finite Gibbs bath at any real beta is full rank, and every full-rank state is the Gibbs state of H = -log gamma at beta = 1, so full rank coincides with being the beta = 1 Gibbs state of some Hamiltonian. Kernel-checked controls: a pure bath with the swap leaves the bit exactly pure, a two-qubit bath |0><0| (x) I/2 of entropy log 2, with two of its four eigenvalues zero, also lets a swap leave the bit exactly pure (so the proved obstruction is full rank, not positive bath entropy; zero bath entropy is not necessary), a pure system with the identity unitary stays pure, entropy positivity fails in dimension 1, and no bath-independent gap exists (for every epsilon > 0, swapping the fair qubit with some full-rank qubit bath leaves S(rho'_S) < epsilon). Finite dimension only; the strictness is pointwise in U and the bath, not a uniform gap. One direction only: a bath that is not full rank need not allow exact erasure, and the sharp condition for a fair qubit (rank gamma <= d_B/2, from a rank count) is not formalized.",
+      "relevance": "Quantum counterpart of LandauerErasure.exact_erasure_impossible_finite_bath (classical, full-support bit and finite Gibbs bath). It proves the rank argument that the relevance line of QuantumLandauerErasure.lean marks as not formalized; updating that line is an integration task outside this module. It does not formalize Reeb and Wolf's finite-size corrections, and it does not touch the experimental literals in Validation/LandauerTest.lean or their open s921 owner decision.",
+      "ref": "Reeb & Wolf, New J. Phys. 16, 103011 (2014)",
+      "url": "https://arxiv.org/abs/1306.4352",
+      "links": [
+        {
+          "title": "Reeb & Wolf 2014: An improved Landauer principle with finite-size corrections",
+          "url": "https://doi.org/10.1088/1367-2630/16/10/103011",
+          "type": "paper"
+        },
+        {
+          "title": "Landauer 1961: Irreversibility and Heat Generation in the Computing Process",
+          "url": "https://doi.org/10.1147/rd.53.0183",
           "type": "paper"
         }
       ],
@@ -57326,6 +57646,78 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/Classical/YangMillsGaugeGroupAction.lean",
+      "id": "ym_gauge_group_action",
+      "label": "Unitary Gauge Transformations: Group Action, u(n), Yang-Mills Equations and Matter",
+      "domain": "particle_physics",
+      "phase": 2,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "ym_matrix_gauge_covariance"
+      ],
+      "desc": "For the unitary gauge transformation A' = g A g^dagger - (dg) g^dagger of a flat-space GaugeField with analytic g, transforming by g1 and then g2 equals transforming by g2 g1 (only g1 unitary is used), the constant gauge 1 acts as the identity, g^dagger undoes g for unitary-valued g, -g acts like g, anti-Hermitian (u(n)) fields stay anti-Hermitian under unitary-valued g, anti-Hermitian traceless (su(n)) fields stay in su(n) under SU(n)-valued g (more generally under unitary-valued g of constant determinant), a unitary-valued g maps solutions of the in-tree Yang-Mills equation sum_mu D_mu F_{mu nu} = 0 to solutions and back, and a fundamental matter field psi differentiable at x with D_mu psi = d_mu psi + A_mu psi transforms as D_{A'}(g psi) = g D_A psi at x. Kernel-checked controls show that the order of composition matters, that the group, inverse, u(n) and matter laws fail for particular non-unitary g, that U(n)-valuedness alone is not enough for the trace law (a varying determinant breaks it; det g = 1 or any constant determinant suffices), that pure gauges are nonzero solutions, and that the constant su(2) field of the covariance module is not a solution.",
+      "relevance": "The covariance module proved F' = g F g^dagger but left out the group-action law, preservation of u(n), the Yang-Mills equations and matter fields. This module adds them for the same GaugeField, fieldStrength, covariantDerivative and isYangMillsSolution definitions; before this module a grep of the tree found no theorem about isYangMillsSolution.",
+      "diffRationale": "One product rule, the identity g g^dagger = 1 and its derivative, the field-strength covariance law from the covariance module, a finite sum conjugated by an invertible g, the product rule for a continuous bilinear map (Matrix.mulVec), and, for su(n), the in-tree Maurer-Cartan trace lemma SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero (Liouville's determinant formula), applied by packaging g as a BaseUnitaryFrame.",
+      "ref": "C. N. Yang, R. L. Mills, Phys. Rev. 96, 191 (1954); M. E. Peskin, D. V. Schroeder, An Introduction to Quantum Field Theory (1995), Sec. 15.1-15.2",
+      "links": [
+        {
+          "title": "Yang-Mills theory (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory",
+          "type": "wiki"
+        },
+        {
+          "title": "Gauge covariant derivative (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Gauge_covariant_derivative",
+          "type": "wiki"
+        },
+        {
+          "title": "Yang & Mills 1954",
+          "url": "https://doi.org/10.1103/PhysRev.96.191",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Classical/YangMillsMatrixGaugeCovariance.lean",
+      "id": "ym_matrix_gauge_covariance",
+      "label": "Yang-Mills Field Strength under Unitary Matrix Gauge Transformations",
+      "domain": "particle_physics",
+      "phase": 2,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "ym_action"
+      ],
+      "desc": "For an analytic gauge function g with values in the unitary group of a normed star-algebra (in particular U(n) matrices), the connection A'_mu = g A_mu g^dagger - (d_mu g) g^dagger is again a GaugeField, its field strength (bracket = commutator) is g F_{mu nu} g^dagger at every point, the in-tree covariant derivative satisfies D_{A'}(g w g^dagger) = g (D_A w) g^dagger, tr(F_{mu nu} F_{rho sigma}) is pointwise unchanged, and the in-tree yangMillsAction with the real trace form is gauge invariant. Kernel-checked controls show the transformation acts non-trivially, that unitarity cannot be dropped, and that the sign of the inhomogeneous term is load-bearing.",
+      "relevance": "The older fieldStrength_gauge_covariant (YangMillsClassical.lean) binds AdjointRep, which the tree itself proves is the identity representation only (AdjointRep.eq_trivial). This module proves the covariance law for genuine, x-dependent, non-commuting matrix gauge transformations of the same fieldStrength, covariantDerivative and yangMillsAction definitions.",
+      "diffRationale": "Product rule in a normed algebra, the derivative of g^dagger from differentiating g g^dagger = 1, Schwarz symmetry of second derivatives of g (in-tree schwarz_fderiv_apply), and one non-commutative ring identity that uses g^dagger g = 1.",
+      "ref": "C. N. Yang, R. L. Mills, Phys. Rev. 96, 191 (1954); M. E. Peskin, D. V. Schroeder, An Introduction to Quantum Field Theory (1995), Sec. 15.1-15.2",
+      "links": [
+        {
+          "title": "Yang-Mills theory (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory",
+          "type": "wiki"
+        },
+        {
+          "title": "Gauge covariant derivative (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Gauge_covariant_derivative",
+          "type": "wiki"
+        },
+        {
+          "title": "Yang & Mills 1954",
+          "url": "https://doi.org/10.1103/PhysRev.96.191",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean",
       "id": "bcs_gap_ratio",
       "label": "BCS Gap Ratio Enclosure",
@@ -58050,6 +58442,33 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean",
+      "id": "cyclic_universe_quantum_recurrence",
+      "label": "Quantum Cyclic Universe \u2014 Quantum Recurrence",
+      "domain": "cosmology_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "cyclic_universe_entropy"
+      ],
+      "desc": "The approximate-recurrence half of the Carroll-Diachenko-Dulani (2026) dichotomy, proved for the model rather than cited. For every amplitude vector \u03b1, every real spectrum E, every \u03b5 > 0 and every T\u2080 there is t \u2265 T\u2080 with \u2016psi \u03b1 E t \u2212 psi \u03b1 E 0\u2016 < \u03b5 (sup norm, and also in the squared \u2113\u00b2 form), and the Born probabilities and S_QB return \u03b5-close at the same time. Exact return at a nonzero time happens iff the energies of the populated modes are integer multiples of one scale; with an irrational energy ratio between populated modes the state recurs but never returns exactly.",
+      "relevance": "Periodicity.lean cites \"the quantum recurrence theorem\" in prose and proves only the exact-periodicity half (commensurable \u27f9 periodic, irrational \u27f9 no period). This node proves the other half for the paper's finite-dimensional model by a D-dimensional Dirichlet pigeonhole, with an explicit time bound t \u2264 M^D\u00b7K for per-coordinate accuracy 2\u03c0\u2016\u03b1_k\u2016/M. It also proves that exact return at some nonzero time happens iff the energies of the populated modes (\u03b1_k \u2260 0) are integer multiples of one scale \u03c9 > 0. Together with psi_periodic and no_period_of_irrational this gives the kernel-checked dichotomy: approximate recurrence for every spectrum; exact return for a commensurable spectrum, and never when two populated modes have an irrational energy ratio. Commensurability of the whole spectrum is sufficient but not necessary for exact return, because Commensurable also constrains modes with zero amplitude (exact_return_without_commensurable).",
+      "diffRationale": "Easy. One pigeonhole argument (Finset.exists_ne_map_eq_of_card_lt_of_maps_to on M^D+1 multiples and M^D boxes), the bound \u2016e^{ix} \u2212 1\u2016 \u2264 |x|, and continuity of S_QB in the state. Zero axioms, zero sorrys.",
+      "ref": "Carroll, Diachenko, Dulani, arXiv:2605.30405 (2026), \u00a7II; Dirichlet simultaneous approximation (pigeonhole)",
+      "url": "https://arxiv.org/abs/2605.30405",
+      "links": [
+        {
+          "title": "Carroll, Diachenko, Dulani 2026: Toward a Phenomenologically Acceptable Quantum Cyclic Universe",
+          "url": "https://arxiv.org/abs/2605.30405",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
       "id": "cyclic_universe_spectrum",
       "label": "Quantum Cyclic Universe \u2014 Spectrum & State",
@@ -58101,6 +58520,33 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "links": [
+        {
+          "title": "Carroll, Diachenko, Dulani 2026: Toward a Phenomenologically Acceptable Quantum Cyclic Universe",
+          "url": "https://arxiv.org/abs/2605.30405",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetryFourier.lean",
+      "id": "cyclic_universe_time_symmetry_fourier",
+      "label": "Quantum Cyclic Universe \u2014 Bounce Symmetry, Fourier Criterion",
+      "domain": "cosmology_gravity",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "cyclic_universe_time_symmetry"
+      ],
+      "desc": "The necessity half of the bounce symmetry of Carroll-Diachenko-Dulani (2026) \u00a7IV. For every Hermitian coarse-graining, every amplitude vector and every real spectrum, the Born probability p_a is an even function of time iff Im c_a(\u03c9) = 0 at every Bohr frequency \u03c9, where c_a(\u03c9) = \u03a3_{E_k \u2212 E_k' = \u03c9} conj(\u03b1_k) \u03b1_k' M^{(a)}_{kk'} is the eq. (25) sum. S_QB is even iff \u03a3_a log d_a \u00b7 Im c_a(\u03c9) = 0 at every \u03c9, so eq. (25) for all a is sufficient for an even S_QB; a D = 2 witness with S_QB \u2261 0 and p_0 = 1 + sin t shows it is not necessary.",
+      "relevance": "TimeSymmetry.lean proves the real-gauge sufficiency (p_a and S_QB even when amplitudes and projector entries are real) and leaves the necessity direction as documented physics. This node closes that direction: p_a(t) \u2212 p_a(\u2212t) = \u03a3_\u03c9 2i Im c_a(\u03c9) e^{i\u03c9t}, and Dedekind independence of the characters t \u21a6 e^{i\u03c9t} of (\u211d, +) (Mathlib linearIndependent_monoidHom) forces every Im c_a(\u03c9) to vanish. Only Hermiticity of the projectors is used. The S_QB criterion is the log d_a-weighted version of the same identity; the witness that eq. (25) is not necessary for S_QB is degenerate (both macrostates one-dimensional, so S_QB vanishes for every state). The spacetime map of the paper is untouched.",
+      "diffRationale": "Medium. A finite Fourier expansion of the quadratic form over the image of energy differences (Finset.sum_fiberwise_of_maps_to), the reality of the form from Hermiticity, and Dedekind independence of characters applied to an injective family of phase characters. Zero axioms, zero sorrys.",
+      "ref": "Carroll, Diachenko, Dulani, arXiv:2605.30405 (2026), \u00a7IV eq. (25), as quoted in TimeSymmetry.lean; Dedekind independence of characters (Mathlib linearIndependent_monoidHom)",
+      "url": "https://arxiv.org/abs/2605.30405",
       "links": [
         {
           "title": "Carroll, Diachenko, Dulani 2026: Toward a Phenomenologically Acceptable Quantum Cyclic Universe",
@@ -62114,6 +62560,98 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/HermiteCompleteness.lean",
+      "body": "# Hermite functions form a Hilbert basis of `L\u00b2(\u211d)`\n\n`HarmonicOscillator.lean` defines the Hermite functions `hermiteFunction n`\nrecursively by the creation operator (`\u03c6\u2080(x) = \u03c0^{-1/4} e^{-x\u00b2/2}`,\n`\u03c6_{n+1} = a\u2020\u03c6_n / \u221a(n+1)`) and proves they are orthonormal as integrals\n(`hermiteFunction_orthonormal`). Its module header also calls them an orthonormal\nbasis of `L\u00b2(\u211d)`; no theorem there proves completeness. This module proves it.\n\n## What is proved\n\nAll statements concern `L\u00b2(\u211d, \u2102)` with Lebesgue measure, `Lp \u2102 2 (volume : Measure \u211d)`,\nand the in-tree `hermiteFunction` (unit oscillator frequency, `\u210f = m = \u03c9 = 1`).\n\n* `hermiteFunction_memLp_two` \u2014 each `\u03c6_n` is square integrable. The proof uses the\n  in-tree normalization `\u222b conj(\u03c6_n) \u03c6_n = 1`: Lean's Bochner integral of a\n  non-integrable function is `0`, so a value `1` forces integrability of `|\u03c6_n|\u00b2`.\n* `hermiteL2 n` \u2014 the class of `\u03c6_n` in `L\u00b2`; `hermiteL2_coeFn` says it agrees with\n  `\u03c6_n` a.e.; `inner_hermiteL2` writes the `L\u00b2` inner product as the integral;\n  `orthonormal_hermiteL2` \u2014 the family is orthonormal in `L\u00b2`.\n* `pow_mul_gaussian_mem_span` \u2014 `x^k e^{-x\u00b2/2}` lies in the complex span of\n  `\u03c6\u2080, \u2026, \u03c6_k`, as functions `\u211d \u2192 \u2102` (exact pointwise identity, not a.e.). The proof\n  uses `\u03c6\u2081 = \u221a2 x \u03c6\u2080` (from `\u03c6\u2080' = -x \u03c6\u2080`, re-derived here because the in-tree lemma\n  is private) and the public three-term recurrence `hermiteFunction_three_term_succ`.\n* `HermiteCompleteness.ae_eq_zero_of_fourier` \u2014 Fourier uniqueness on `L\u00b9(\u211d)`: an\n  integrable `g : \u211d \u2192 \u2102` with `\u222b e^{itx} g(x) dx = 0` for every real `t` is `0` a.e.\n  Proved from Mathlib's `Measure.ext_of_charFun` applied to the finite measures with\n  densities `max(u, 0)` and `max(-u, 0)` for `u = Re g` and `u = Im g`.\n* `HermiteCompleteness.fourier_eq_zero_of_moments` \u2014 the series/integral exchange:\n  if `g` is a.e. strongly measurable, `e^{c|x|} |g(x)|` is integrable for every real\n  `c`, and every moment `\u222b x^k g(x) dx` is `0`, then `\u222b e^{itx} g(x) dx = 0` for every\n  `t`. Proved by `hasSum_integral_of_dominated_convergence` with the summable bound\n  `|tx|^k / k! \u00b7 |g(x)|`, whose sum `e^{|t||x|} |g(x)|` is integrable by hypothesis.\n* `HermiteCompleteness.integrable_exp_mul_norm_gaussian` \u2014 for `f \u2208 L\u00b2` and every\n  real `c`, `e^{c|x|} |f(x)| e^{-x\u00b2/2}` is integrable (Young's inequality\n  `ab \u2264 (a\u00b2 + b\u00b2)/2` and `2c|x| - x\u00b2 \u2264 2c\u00b2 - x\u00b2/2`).\n* `eq_zero_of_forall_inner_hermite_eq_zero` \u2014 completeness: `f \u2208 L\u00b2` with\n  `\u27ea\u03c6_n, f\u27eb = 0` for **every** `n` is `0`.\n* `hermiteBasis : HilbertBasis \u2115 \u2102 (Lp \u2102 2 volume)` with `hermiteBasis_apply`\n  (`\u21d1hermiteBasis = hermiteL2`), `hermiteBasis_repr_apply` (the coefficients are\n  `\u27ea\u03c6_n, f\u27eb`), `hasSum_hermite_expansion` (`f = \u03a3 \u27ea\u03c6_n, f\u27eb \u03c6_n` in `L\u00b2`),\n  `hasSum_hermite_parseval` (`\u03a3 \u27eaf, \u03c6_n\u27eb\u27ea\u03c6_n, g\u27eb = \u27eaf, g\u27eb`) and\n  `dense_span_hermiteL2`.\n\n## Controls (`HermiteControls`)\n\n* `tail_not_complete` \u2014 the mutant with `n = 0` dropped is false: the shifted family\n  `n \u21a6 hermiteL2 (n + 1)` is orthonormal (`tail_orthonormal`), yet `hermiteL2 0` is a\n  nonzero vector orthogonal to all of it. So orthonormality alone (what the tree had)\n  does not give a basis, and the hypothesis \"for every `n`\" in\n  `eq_zero_of_forall_inner_hermite_eq_zero` cannot be weakened to `n \u2265 1`.\n* `fourier_uniqueness_fails_without_integrable` \u2014 dropping `Integrable g` from Fourier\n  uniqueness is false in Lean: the constant `1` has `\u222b e^{itx} \u00b7 1 dx = 0` for every\n  `t` (the integrand is not integrable, so Lean returns `0`), yet `1` is not `0` a.e.\n* Positive instances: `x e^{-x\u00b2/2}` and `x\u00b2 e^{-x\u00b2/2}` in the spans of `{\u03c6\u2080, \u03c6\u2081}` and\n  `{\u03c6\u2080, \u03c6\u2081, \u03c6\u2082}`; the coefficient of `\u03c6_n` in `\u03c6_n` is `1`; the vector `hermiteL2 0`\n  is nonzero (so the basis is not a statement about a trivial space).\n\n## What is not proved\n\n* Nothing here identifies the spectrum of a self-adjoint oscillator Hamiltonian on\n  `L\u00b2(\u211d)`; `HO_Hamiltonian` in the tree is a map on functions `\u211d \u2192 \u2102`, not an\n  operator on `Lp`. Completeness is the ingredient such a statement would use, but\n  the operator-theoretic statement (pure point spectrum `{n + 1/2}`) is not made here.\n* The Hermite isomorphism `\ud835\udce2(\u211d) \u2245 s` (rapid decay of Hermite coefficients of Schwartz\n  functions, needed for white noise on `\ud835\udce2'(\u211d)`) is not proved here; this module gives\n  only the `L\u00b2` basis.\n* No explicit formula `\u03c6_n = (2^n n! \u221a\u03c0)^{-1/2} H_n e^{-x\u00b2/2}` relating\n  `hermiteFunction` to Mathlib's `Polynomial.hermite` is proved; the span lemma uses\n  only the recurrence.\n* Only one dimension, unit frequency, Lebesgue measure.\n* Vanishing moments alone do not force `g = 0`: there are nonzero integrable functions\n  on `(0, \u221e)` with every moment zero (Stieltjes' lognormal example). The\n  exponential-moment hypothesis of `fourier_eq_zero_of_moments` rules them out and is\n  what makes the series/integral exchange valid. That counterexample is not\n  formalized here.\n* The header of `HarmonicOscillator.lean` (line 41, \"forming an ONB of L^2(R)\") is now\n  backed by `hermiteBasis`; this module does not edit that file.\n\n## References\n\n* Reed & Simon, *Methods of Modern Mathematical Physics I*, Sec. V.3 (the citation\n  `HarmonicOscillator.lean` gives for the Hermite basis of `L\u00b2(\u211d)`).\n* S. Thangavelu, *Lectures on Hermite and Laguerre Expansions*, Ch. 1.",
+      "id": "hermite_completeness",
+      "label": "Hermite completeness",
+      "phase": 3,
+      "difficulty": "hard",
+      "status": "done",
+      "blocks": [],
+      "blockedBy": [
+        "harmonic_osc"
+      ],
+      "desc": "The Hermite functions phi_n of HarmonicOscillator.lean (the ladder-built oscillator eigenfunctions) form a Hilbert basis of L2(R, C) for Lebesgue measure. Proved: phi_n is in L2 (hermiteFunction_memLp_two), the L2 classes hermiteL2 n are orthonormal, x^k e^{-x^2/2} lies in span{phi_0..phi_k} (pow_mul_gaussian_mem_span), an L2 function orthogonal to every phi_n is 0 (eq_zero_of_forall_inner_hermite_eq_zero), hence hermiteBasis : HilbertBasis N C (L2(R)) with hermiteBasis n = hermiteL2 n, the expansion f = sum <phi_n, f> phi_n in L2 and Parseval. The analytic core (moments to Fourier transform by dominated convergence, Fourier uniqueness for L1 via characteristic functions) is proved here, not assumed.",
+      "relevance": "The oscillator eigenfunctions span every square-integrable wave function on the line, so the number-operator eigenbasis is a genuine orthonormal basis of the single-mode Hilbert space. Each free-field momentum mode is such an oscillator, so this is the one-mode completeness statement behind Fock-space constructions.",
+      "diffRationale": "Orthonormality was already in the tree. Completeness needs analysis: the polynomial span from the three-term recurrence, an exchange of a power series with an integral (dominated convergence with an exponential-moment bound from Young's inequality), and Fourier uniqueness for integrable functions, built from Mathlib's Measure.ext_of_charFun on positive and negative parts.",
+      "ref": "Reed & Simon, Methods of Modern Mathematical Physics I, Sec. V.3 (the citation HarmonicOscillator.lean uses); Thangavelu, Lectures on Hermite and Laguerre expansions, Ch. 1",
+      "url": "https://en.wikipedia.org/wiki/Hermite_polynomials#Hermite_functions",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-11-15",
+      "links": [
+        {
+          "title": "Hermite functions (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Hermite_polynomials#Hermite_functions",
+          "type": "wiki"
+        },
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics I",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "textbook"
+        },
+        {
+          "title": "Thangavelu, Lectures on Hermite and Laguerre expansions",
+          "url": "https://doi.org/10.2307/j.ctv10crg8w",
+          "type": "textbook"
+        },
+        {
+          "title": "Mathlib: HilbertBasis",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/l2Space.html",
+          "type": "mathlib"
+        }
+      ],
+      "axiom_count": 0,
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HermiteFunctionSchwartz.lean",
+      "id": "hermite_function_schwartz",
+      "label": "Hermite functions are Schwartz functions",
+      "phase": 3,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "harmonic_osc"
+      ],
+      "domain": "quantum",
+      "desc": "The harmonic-oscillator eigenfunctions \u03c6_n of HarmonicOscillator.lean, defined there by the ladder recursion \u03c6_{n+1} = a\u2020\u03c6_n/\u221a(n+1), are proved to be (real polynomial of degree n with positive leading coefficient) \u00d7 exp(\u2212x\u00b2/2), with the polynomial unique. The Gaussian exp(\u2212x\u00b2/2) is built as a Mathlib SchwartzMap, every polynomial times it is a SchwartzMap, and \u03c6_n is packaged as hermiteSchwartz n : \ud835\udce2(\u211d, \u2102) with coercion exactly hermiteFunction n. Consequences: \u03c6_n lies in every L\u1d56, all derivatives decay faster than every power, and the L\u00b2 classes form an Orthonormal family in HO_Hilbert. The polynomial factor equals \u03c0^(-1/4) (n!)^(-1/2) He_n(\u221a2 x) with Mathlib's probabilists' Hermite polynomial He_n.",
+      "relevance": "The Hermite functions are the standard bridge between the Schwartz space \ud835\udcae(\u211d) and the rapidly decreasing sequence space s (RapidDecreaseNuclear.lean). This module supplies one ingredient of that bridge (each \u03c6_n is in \ud835\udcae(\u211d)); it does not prove completeness, coefficient decay or the isomorphism.",
+      "diffRationale": "Medium. Mathlib's deriv_gaussian_eq_hermite_mul_gaussian gives every derivative of exp(\u2212x\u00b2/2) as He_n\u00b7exp(\u2212x\u00b2/2), so the Schwartz decay reduces to boundedness of one polynomial times the Gaussian (continuity plus vanishing at infinity). Polynomials have temperate growth, so smulLeftCLM gives polynomial \u00d7 Gaussian. The ladder step sends p\u00b7G to ((2Xp \u2212 p\u2032)/\u221a(2(n+1)))\u00b7G.",
+      "ref": "Reed & Simon, Methods of Modern Mathematical Physics I, \u00a7V.3",
+      "links": [
+        {
+          "title": "Hermite functions (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Hermite_polynomials#Hermite_functions",
+          "type": "wiki"
+        },
+        {
+          "title": "Schwartz space (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schwartz_space",
+          "type": "wiki"
+        },
+        {
+          "title": "Mathlib: SchwartzMap",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Distribution/SchwartzSpace/Basic.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Mathlib: Hermite polynomials and Gaussians",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Polynomial/Hermite/Gaussian.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics I",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "textbook"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
       "body": "# Hilbert Space Quantum Mechanics\n\nThis file formalises the mathematical framework of quantum mechanics:\nHilbert spaces as the space of states, self-adjoint operators as\nobservables, and the Born rule for measurement probabilities.\n\n## Main definitions\n\n- `QuantumState H`    : a unit vector in a complex Hilbert space H\n- `Observable H`      : a densely-defined self-adjoint operator on H\n- `expectationValue`  : <psi|A|psi> = inner(psi, A psi)\n- `bornProbability`   : P(A in Omega) = norm(P_Omega psi)^2 (Born rule)\n- `isCompatible`      : two observables commute on a dense domain\n- `uncertaintyPrinciple` : Delta A * Delta B >= (1/2)|<[A,B]>|\n\n## Sorry status\n\nThis file is **sorry-free**. All theorems are fully proven:\n`expectationValue_real`, `Observable.spectrum_real`, `uncertainty_principle`,\n`timeEvolution_unitary`, and `ehrenfest`.",
       "id": "hilbert_qm",
@@ -62599,6 +63137,26 @@
           "type": "wiki"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/PhaseCovariantCloning.lean",
+      "id": "phase_covariant_cloning",
+      "label": "Phase-Covariant 1\u21923 Cloner \u2014 5/6 on the Whole Equator",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blockedBy": [
+        "quantum_cloning_test",
+        "buzek_hillery_cloner"
+      ],
+      "blocks": [],
+      "desc": "An explicit ancilla-free 1\u21923 qubit cloner, |0\u27e9 \u21a6 |W\u27e9 = (|001\u27e9+|010\u27e9+|100\u27e9)/\u221a3 and |1\u27e9 \u21a6 |W\u0304\u27e9 = (|011\u27e9+|101\u27e9+|110\u27e9)/\u221a3, written as a three-qubit amplitude table. Its three single-qubit marginals are computed by explicit partial traces and proved equal to (2/3)|\u03c8\u27e9\u27e8\u03c8| + (1/3)\u00b7diag(|b|\u00b2,|a|\u00b2) for input \u03c8 = a|0\u27e9 + b|1\u27e9. For unit inputs the clone fidelity is 2/3 + (2/3)|a|\u00b2|b|\u00b2: exactly 5/6 for every equatorial input (and only there), exactly 2/3 at the two poles (and only there), and 7/9 on average over the Bloch sphere.",
+      "relevance": "QuantumCloningTest.lean records the Sciarrino 2005 phase-covariant measurement F \u2248 0.833 \u00b1 0.02 and cites the optimal phase-covariant law phaseCovariantFidelityOdd 3 = 5/6 with no achieving map in the tree. This module supplies an achieving map, an isometry, with all three clones at fidelity exactly 5/6 on every equatorial input. Its fidelity varies with the input and falls to 2/3 < 7/9 at the poles, so it does not reach the universal 1\u21923 value on every input. That 5/6 is optimal among phase-covariant cloners stays cited (Fan et al. 2002; D'Ariano\u2013Macchiavello 2003); only achievability is proved.",
+      "ref": "Sciarrino & De Martini, PRA 72, 062313 (2005); Fan, Matsumoto, Wang, Wadati, PRA 65, 012304 (2002); D'Ariano & Macchiavello, PRA 67, 042306 (2003); Werner, PRA 58, 1827 (1998)",
+      "url": "https://doi.org/10.1103/PhysRevA.72.062313",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -64552,6 +65110,51 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean",
+      "id": "aluminum_pippard_penetration",
+      "label": "Aluminium penetration depth: local London misses, Pippard's nonlocal limit lands in the band",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "superconductor_test",
+        "condensed_matter_classics_test"
+      ],
+      "desc": "Evaluates the local London penetration depth \u03bb_L\u00b2 = m_e/(\u03bc\u2080 n e\u00b2) of free-electron aluminium exactly (CODATA 2022 m_e and \u03bc\u2080, SI-exact e, n = 18.06\u00d710\u00b2\u2078 m\u207b\u00b3 from Ashcroft\u2013Mermin Table 1.1) and proves \u03bb_L lies in (12.504, 12.505) nm, below the cited [30, 70] nm band of LondonPenetrationAlTest and below the recorded 50 \u00b1 5 nm (london_penetration_al; SuperconductorTest labels it \u03bb_L, but 50 nm is aluminium's bulk effective, nonlocal penetration depth, not the local London depth, so this miss does not refute the record). The miss holds for every electron density of at least 3.2\u00d710\u00b2\u2078 m\u207b\u00b3 and fails at 3.1\u00d710\u00b2\u2078 m\u207b\u00b3. Pippard's extreme-anomalous cube law \u03bb\u00b3 = c\u00b7\u03be\u2080\u00b7\u03bb_L\u00b2 is then stated for every \u03be\u2080 in the coherence-length interval [1500, 1700] nm and every coefficient c between the specular value (8/9)\u00b3\u00b7\u221a3/(2\u03c0) and the diffuse value \u221a3/(2\u03c0): every real \u03bb solving it lies in [35.6, 42] nm, inside [30, 70] and below 45 nm. Such a \u03bb exists and is unique. The two coefficients are derived, not quoted: the improper integrals \u222b\u2080^\u221e x/(x\u00b3+1) dx = 2\u03c0/(3\u221a3) and \u222b\u2080^\u221e ln(1+x\u207b\u00b3) dx = 2\u03c0/\u221a3 are proved, so the cited Reuter\u2013Sondheimer specular and diffuse depth formulas, applied to the cited large-q Pippard kernel tail 3\u03c0/(4\u03be\u2080\u03bb_L\u00b2q), give exactly these cube laws. The [35.6, 42] nm result pairs the free-electron \u03bb_L with Tinkham's effective-v_F coherence length; the product \u03be\u2080\u03bb_L\u00b2 does not depend on the carrier mass when both inputs use one mass (proved), and with the free-electron coherence length (\u2248 2363 nm, the value aluminum_coherence_free_electron_derivation_excluded evaluates) the diffuse depth lies in [46.6, 46.8] nm, inside the recorded 1\u03c3 interval, and the specular depth in [41.4, 41.6] nm.",
+      "relevance": "The [30, 70] nm band of LondonPenetrationAlTest is cited, and the aluminium coherence length had been combined with a penetration depth only through the literal \u03bb_L = 16 nm of cm_classics_s989_type_i_gl_kappa_and_free_electron_exclusion_matches_derived. This module shows that the local free-electron formula cannot supply the band. Pippard's nonlocal correction does land in it, whether its inputs are Tinkham's coherence length with the free-electron \u03bb_L or both free-electron. Nonlocality is load-bearing for the band claim. Whether the depth also reaches the recorded 1\u03c3 interval [45, 55] nm depends on the inputs and the surface convention: the mixed pair (Tinkham's effective-v_F \u03be\u2080 = 1600 \u00b1 100 nm with the free-electron \u03bb_L) gives 35.6-42 nm, below it; all-free-electron inputs give 46.6-46.8 nm (diffuse, inside it) and 41.4-41.6 nm (specular, below it). Only the claim that every surface convention stays below 45 nm comes from the mixed inputs. With one-model inputs the diffuse depth enters [45, 55] while the specular depth stays below it (41.4-41.6 nm; 42-43.9 nm with Tinkham's 1600 \u00b1 100 nm and the 16 nm literal \u03bb_L), so whether a shortfall remains depends on the surface convention, which is not decided here.",
+      "diffRationale": "Exact rational arithmetic on cited inputs; \u221a3 and \u03c0 enter through rational brackets (Mathlib's six-digit \u03c0 bounds); cube roots are avoided by stating every Pippard result on the cube and using the strict monotonicity of x \u21a6 x\u00b3. The two integral constants come from one shared log/arctan antiderivative and Mathlib's improper-integral fundamental theorem, plus the scaling substitution q = kx.",
+      "ref": "A. B. Pippard, Proc. R. Soc. Lond. A 216, 547 (1953), doi:10.1098/rspa.1953.0040; N. W. Ashcroft & N. D. Mermin, Solid State Physics (1976), Table 1.1; G. E. H. Reuter & E. H. Sondheimer, Proc. R. Soc. Lond. A 195, 336 (1948); J. Gao, The Physics of Superconducting Microwave Resonators, PhD thesis, California Institute of Technology (2008); D. L\u00f3pez-N\u00fa\u00f1ez et al., Superconducting penetration depth of Aluminum thin films, arXiv:2311.14119v2 (2025)",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean",
+      "id": "bose_einstein_integrals",
+      "label": "Bose\u2013Einstein integrals \u222b t^(s\u22121)/(e\u1d57 \u2212 1) = \u0393(s)\u03b6(s) behind \u03b6(3/2), \u03c0\u2074/15, 12\u03c0\u2074/5 and the CMB photon density",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "helium_ideal_bose_miss",
+        "condensed_matter_classics_test",
+        "qed_two_loop_closed_form",
+        "cmb_test",
+        "bbn_deuterium_test",
+        "fundamental_constants_test",
+        "particle_zoo_test"
+      ],
+      "desc": "Proves in the kernel that the Mellin transform of the Bose\u2013Einstein occupation 1/(e\u1d57 \u2212 1) is \u0393(s)\u03b6(s) for every complex s with Re s > 1, and that the Mellin transform of e\u1d57/(e\u1d57 \u2212 1)\u00b2 is \u0393(s)\u03b6(s \u2212 1) for Re s > 2, both through Mathlib's hasSum_mellin. Specialisations: \u222b \u221at/(e\u1d57 \u2212 1) = (\u221a\u03c0/2)\u00b7\u03b6(3/2) (the \u03b6(3/2) of the Bose condensation temperature), \u222b t\u00b2/(e\u1d57 \u2212 1) = 2\u03b6(3), \u222b t\u00b3/(e\u1d57 \u2212 1) = \u03c0\u2074/15 (Planck), \u222b t\u2074e\u1d57/(e\u1d57 \u2212 1)\u00b2 = 4\u03c0\u2074/15 (Debye), so 9\u00d7 the Debye integral is 12\u03c0\u2074/5, the prefactor behind cm_classics_w5_debyeT3Factor's 12/5. With SI-exact h, k_B, c the photon number density (2\u03b6(3)/\u03c0\u00b2)(k_B T/\u0127c)\u00b3 lies in [410.4, 411.1] cm\u207b\u00b3 over the cited CMB interval [2.7249, 2.7261] K, and \u03c3 = 2\u03c0\u2075k_B\u2074/(15h\u00b3c\u00b2) lies in (5.670374419, 5.670374420)\u00d710\u207b\u2078 W m\u207b\u00b2 K\u207b\u2074. The \u03b7\u2081\u2080 coefficient 10\u00b9\u2070\u03c1_crit/(m_p n_\u03b3) at 2.7255 K lies in (273.41, 273.42), 0.17\u20130.18 % below the 273.9 that bbnEta10 cites.",
+      "relevance": "Two constants the tree cites (\u03b6(3/2) in n \u03bb\u00b3 = \u03b6(3/2) in HeliumIdealBoseMiss, and the Debye 12/5 of cm_classics_w5_debyeT3Factor, given the cited Debye factor 9) and two textbook constants not previously stated in the tree (the blackbody \u03c0\u2074/15 and the CMB photon density, which bbnEta10's cited 273.9 uses only implicitly) become values of one integral identity proved in the kernel. The density of states and the sum-to-integral thermodynamic limit stay cited.",
+      "diffRationale": "The integral identity is Mathlib's hasSum_mellin applied to the geometric series 1/(e\u1d57 \u2212 1) = \u03a3 e^{\u2212(n+1)t} and to its derivative series e\u1d57/(e\u1d57 \u2212 1)\u00b2 = \u03a3 n e^{\u2212nt}; \u03b6 values come from Mathlib (riemannZeta_four) and from in-tree brackets for \u03b6(3/2) and \u03b6(3); the SI evaluations are exact rational arithmetic with Mathlib's \u03c0 bounds.",
+      "ref": "S. N. Bose, Z. Phys. 26, 178 (1924); A. Einstein, Sitzungsber. Preuss. Akad. Wiss. (1925) 3; P. Debye, Ann. Phys. (Leipzig) 39, 789 (1912); D. J. Fixsen, ApJ 707, 916 (2009), doi:10.1088/0004-637X/707/2/916; P. J. Mohr, D. B. Newell, B. N. Taylor and E. Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025), doi:10.1103/RevModPhys.97.025002 (the source of the in-tree G and m_p records); IAU 2012 Resolution B2 (au); IAU 2015 Resolution B2 (states the parsec as 648000/\u03c0 au)",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean",
       "id": "casimir_calibration_bridge",
       "label": "Calibrated force-gradient interval",
@@ -64851,6 +65454,26 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean",
+      "id": "helium_ideal_bose_miss",
+      "label": "London's ideal-Bose-gas estimate for liquid \u2074He misses the \u03bb point",
+      "domain": "condensed_matter",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "condensed_matter_classics_test",
+        "qed_two_loop_closed_form"
+      ],
+      "desc": "Evaluates London's free-gas Bose\u2013Einstein condensation temperature T_BEC = (2\u03c0\u0127\u00b2/(m k_B))\u00b7(n/\u03b6(3/2))^(2/3) for liquid \u2074He in the kernel and shows it misses the measured \u03bb point. The cube T_BEC\u00b3 = (2\u03c0\u0127\u00b2/(m k_B))\u00b3\u00b7(n/\u03b6(3/2))\u00b2 carries no fractional power; \u03b6(3/2), identified with Mathlib's riemannZeta (3/2), is bracketed in (2.6118, 2.6127) by eight explicit terms plus a telescoping midpoint majorant and trapezoid minorant. With SI-exact h and k_B, the \u2074He atom mass (AME2020 \u00d7 CODATA m_u) and the tabulated liquid density 0.1461049 g/cm\u00b3 (2.20 K, saturated vapour pressure), T_BEC lies in (3.150, 3.151) K, about 45 % above T_\u03bb = 2.1768 K (ratio in (1.447, 1.448)). The miss holds for every density of at least 0.085 g/cm\u00b3, and fails at 0.084 g/cm\u00b3, where the same formula lands inside the [2.17, 2.18] K band.",
+      "relevance": "The [2.17, 2.18] K band on Helium4LambdaTest is not derived in the tree (the derive-all roadmap lists T_\u03bb as OPEN). This module shows the obvious candidate, the ideal Bose gas, cannot supply it; T_\u03bb stays OPEN.",
+      "diffRationale": "Exact rational arithmetic on cited inputs; \u03c0 enters through Mathlib's six-digit bounds; \u03b6(3/2) through a convexity (Hermite\u2013Hadamard) bracket whose two telescoping steps reduce to (b \u2212 a)(a + b) = 1 for square roots one apart.",
+      "ref": "F. London, Nature 141, 643 (1938), doi:10.1038/141643a0; Donnelly & Barenghi, J. Phys. Chem. Ref. Data 27, 1217 (1998), doi:10.1063/1.556028; D. M. Ceperley, Rev. Mod. Phys. 67, 279 (1995), doi:10.1103/RevModPhys.67.279",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -65369,6 +65992,27 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/CosmologyGravity/KerrPoleOnShadow.lean",
+      "id": "kerr_pole_on_shadow",
+      "label": "Pole-on Kerr shadow \u2014 R\u00b2 = 8r\u00b3/(r\u00b2 \u2212 1), the spin range [2(1+\u221a2), \u221a27] and the a* \u2248 0.235 edge of the [5.18, 5.21] band",
+      "domain": "cosmology_gravity",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "black_hole_shadow_test",
+        "photon_sphere_geodesic"
+      ],
+      "desc": "For an observer on the spin axis of a Kerr black hole (M = 1), takes Bardeen's spherical-photon-orbit constants \u03be(r), \u03b7(r) as cited, checks in the kernel that they make r a double root of Carter's radial potential, and sets \u03be = 0. Then a\u00b2 = r\u00b2(3 \u2212 r)/(r + 1) and the shadow radius obeys R\u00b2 = \u03b7 + a\u00b2 = 8r\u00b3/(r\u00b2 \u2212 1). With d(a\u00b2)/dr = \u22122r(r\u00b2 \u2212 3)/(r + 1)\u00b2 and d(R\u00b2)/dr = 8r\u00b2(r\u00b2 \u2212 3)/(r\u00b2 \u2212 1)\u00b2, every spin with a\u00b2 \u2264 1 has exactly one orbit radius r > 1, it lies in [1 + \u221a2, 3], and R runs from \u221a27 (a = 0, r = 3, PhotonSphere's critical impact parameter) down to 2(1 + \u221a2) \u2248 4.828 (a = 1). The registered [5.18, 5.21] coefficient band holds R exactly for |a| \u2264 a* with a* \u2208 (0.235, 0.236).",
+      "relevance": "BlackHoleShadowTest registers the shadow coefficient band [5.18, 5.21] and its prose says the Kerr spin dependence stays within \u00b10.2 or ~5% and is absorbed by that band, with \"~5.0-5.2 for extremal Kerr\". No module in the tree derived a shadow size for spin a \u2260 0: PhotonSphere derives the Schwarzschild \u221a27, and the 9.6 \u03b8_g corridor edge is asserted. This module does it for the pole-on view, and turns those prose claims into theorems that decide them: the band covers only near-Schwarzschild spins, the extremal pole-on radius is 4.83 (below 5.0, 0.37 below \u221a27, more than 7% down), and the 9.6 \u03b8_g lower edge of the spin corridor does contain every pole-on diameter.",
+      "diffRationale": "Rational-function identities in r by field_simp and ring (one \u221a2 at the extremal end); monotonicity from HasDerivAt and strictMonoOn_of_deriv_pos / strictAntiOn_of_deriv_neg on [\u221a3, \u221e); existence of the orbit radius and of the threshold by intermediate_value_Icc; the threshold bracket from two rational radii, 119/40 and 59503/20000.",
+      "ref": "J. M. Bardeen, in Black Holes (Les Houches 1972), 215-239 (1973); E. Teo, Gen. Relativ. Gravit. 35, 1909 (2003); B. Carter, Phys. Rev. 174, 1559 (1968)",
+      "url": "https://doi.org/10.1023/A:1026286607562",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
       "id": "neutron_interferometry_test",
       "label": "Neutron Interferometry \u2014 Gravitational Quantum Phase (COW)",
@@ -65401,6 +66045,73 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean",
+      "id": "ppn_light_deflection_integral",
+      "label": "PPN light deflection as an integral \u2014 the 4M/b normalisation and Einstein's 1.75\u2033",
+      "domain": "cosmology_gravity",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "precision_gr_test",
+        "ppn_schwarzschild_cassini_tie",
+        "classical_and_pta_test",
+        "solar_compute_substrate",
+        "fundamental_constants_test"
+      ],
+      "desc": "Evaluates the line-of-sight integral behind weak-field light bending. For every b \u2260 0, \u222b_\u211d b/(b\u00b2 + z\u00b2)^{3/2} dz = 2/b (primitive z/(b\u00b2\u221a(b\u00b2 + z\u00b2)), Mathlib's whole-line fundamental theorem of calculus; the half-line z > 0 alone gives 1/b). The transverse gradient \u2202U/\u2202b of U = M/\u221a(b\u00b2 + z\u00b2) is computed as a derivative, and the cited weak-field eikonal formula \u03b1 = (1 + \u03b3)\u222b(\u2212\u2202U/\u2202b)dz then evaluates to 2(1 + \u03b3)M/b = (4M/b)\u00b7ppnShapiroFactor(\u03b3 \u2212 1). The deflection ratio to general relativity over Cassini's \u03b3 interval is exactly [1 \u2212 10\u207b\u2076, 1 + 2.2 \u00d7 10\u207b\u2075]. At the solar limb, from the in-tree GM\u2609, c and R\u2609, the GR value lies in (1.75118\u2033, 1.75120\u2033); over Cassini's \u03b3 interval in (1.75118\u2033, 1.75123\u2033); the \u03b3 = 0 value in (0.87559\u2033, 0.87560\u2033); and from CODATA G times the in-tree M\u2609, over G's whole 1\u03c3 interval, in (1.75167\u2033, 1.75175\u2033).",
+      "relevance": "The PPN tie and PrecisionGRTest cite the light-deflection factor (1 + \u03b3)/2 without computing it. Evaluating the line-of-sight integral in the kernel fixes the normalisation 4M/b, so the cited prefactor (1 + \u03b3) becomes the factor (1 + \u03b3)/2 on Einstein's value, and Einstein's 1.75 arcseconds (the value the 1919 Eddington expeditions tested) follows from encoded solar data. The \u03b3 dependence itself enters through the cited weak-field eikonal formula, and the ratio \u03b1(\u03b3)/\u03b1(1) = (1 + \u03b3)/2 needs only that the integral is nonzero.",
+      "diffRationale": "Whole-line FTC (integral_of_hasDerivAt_of_tendsto) with integrability from integrable_rpow_neg_one_add_norm_sq rescaled by z \u21a6 z/b; derivative of \u221a by HasDerivAt.sqrt; the solar brackets are rational inequalities plus Real.pi_gt_d6 / pi_lt_d6.",
+      "ref": "C. M. Will, Living Rev. Relativ. 17, 4 (2014); F. W. Dyson, A. S. Eddington, C. Davidson, Phil. Trans. R. Soc. A 220, 291 (1920); A. Einstein, Ann. Phys. 354, 769 (1916)",
+      "url": "https://doi.org/10.12942/lrr-2014-4",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+      "id": "ppn_schwarzschild_cassini_tie",
+      "label": "Schwarzschild-forced PPN \u03b3 = \u03b2 = 1 against Cassini and LLR, and the exact Brans\u2013Dicke \u03c9 bound",
+      "domain": "cosmology_gravity",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "schwarzschild_isotropic_ppn",
+        "precision_gr_test"
+      ],
+      "desc": "Routes the iff theorems of SchwarzschildPPN (the isotropic Schwarzschild expansion admits exactly \u03b3 = 1 and \u03b2 = 1) into the Cassini and Lunar Laser Ranging measurement intervals of PrecisionGRTest: every admitted \u03b3 lies in ppn_gamma's 1\u03c3 interval [0.999998, 1.000044] and every admitted \u03b2 in ppn_beta's [0.999963, 1.000119], both in the u = M/\u03c1 \u2192 0\u207a form and in the \u03c1 \u2192 \u221e form at fixed M > 0 (\u03b3 read off g_\u03c1\u03c1, which carries Schwarzschild's g_rr = 1/f). Then solves the Brans\u2013Dicke value \u03b3(\u03c9) = (1 + \u03c9)/(2 + \u03c9) against the same encoded interval in exact rationals: for \u03c9 > \u22122, \u03b3(\u03c9) is in the 1\u03c3 interval iff \u03c9 \u2265 499998 and in the 2\u03c3 interval iff \u03c9 \u2265 39998; over all real \u03c9 the exact sets are \u03c9 \u2265 499998 or \u03c9 \u2264 \u2212250022/11 (1\u03c3) and \u03c9 \u2265 39998 or \u03c9 \u2264 \u22121000134/67 (2\u03c3).",
+      "relevance": "PrecisionGRTest labels its \u03b3 and \u03b2 nodes \"GR: \u03b3 = 1\" and \"GR: \u03b2 = 1\" without deriving the 1; SchwarzschildPPN derives it from the Schwarzschild lapse but no Validation module imported it. This module connects the two and turns the Cassini node into the standard lower bound on the Brans\u2013Dicke coupling, with the \u03c9 < \u22122 branch that the naive iff misses stated and refuted.",
+      "diffRationale": "Rewrites with the cited iff theorems; the \u03c9 bounds are linear inequalities after clearing a denominator of known sign (le_div_iff\u2080 / le_div_iff_of_neg), split by trichotomy at \u03c9 = \u22122.",
+      "ref": "C. H. Brans and R. H. Dicke, Phys. Rev. 124, 925 (1961); B. Bertotti, L. Iess, P. Tortora, Nature 425, 374 (2003); C. M. Will, Living Rev. Relativ. 17, 4 (2014)",
+      "url": "https://doi.org/10.12942/lrr-2014-4",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean",
+      "body": "For a bound Keplerian orbit (G\u00b7M > 0, a > 0, e\u00b2 < 1) the time average of the cited\nPeters\u2013Mathews instantaneous luminosity, taken with the Kepler weight dt/d\u03c6 = r\u00b2/h, equals\n(32/5) G\u2074 m\u2081\u00b2 m\u2082\u00b2 M / (a\u2075 c\u2075) \u00b7 f(e), where f is the in-tree petersMathewsEnhancement\n(1 + 73/24 e\u00b2 + 37/96 e\u2074)(1 \u2212 e\u00b2)^(\u22127/2). The angle integral behind it,\n\u222b\u2080^{2\u03c0} (1 + e cos \u03c6)\u00b2 (12 (1 + e cos \u03c6)\u00b2 + e\u00b2 sin\u00b2 \u03c6) d\u03c6 = 2\u03c0 (12 + 73/2 e\u00b2 + 37/8 e\u2074),\nholds for every real e. The weight integrates to the Kepler period. Differentiating the Kepler\nbinding energy E(P) = \u2212G m\u2081 m\u2082 / (2 a(P)) and imposing dE/dt = \u2212\u27e8L\u27e9 gives exactly the in-tree\npetersMathewsPbdot with T\u2609 = G M\u2609 / c\u00b3 (an iff). The instantaneous luminosity, Kepler's laws\nand the energy balance are cited inputs, not derived.",
+      "id": "peters_mathews_orbit_average",
+      "label": "Peters\u2013Mathews f(e) as an orbit average, and \u1e56_b from Kepler's energy\u2013period law",
+      "domain": "cosmology_gravity",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "precision_gr_test",
+        "classical_and_pta_test"
+      ],
+      "desc": "Kepler-weighted average of P(\u03c6) = (32/5)K\u00b7f(e), f = (1 + 73/24 e\u00b2 + 37/96 e\u2074)(1 \u2212 e\u00b2)^(\u22127/2).",
+      "relevance": "Turns the transcribed f(e) behind the Hulse\u2013Taylor \u1e56_b into a computed orbit average.",
+      "diffRationale": "cos^k moments by Mathlib's reduction formula; an arctan primitive; rpow algebra.",
+      "ref": "P. C. Peters & J. Mathews, Phys. Rev. 131, 435 (1963)",
+      "url": "https://doi.org/10.1103/PhysRev.131.435",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -66214,7 +66925,7 @@
       ],
       "witness_level": "stub",
       "domain": "other",
-      "desc": "GENERATED by scripts/generate-validation-omnibus.py (session 921). One Lean conjunction, validation_omnibus_conj, whose type lists every closed TestablePrediction.isConsistent theorem in Validation/ \u2014 250 registered predictions over 263 of the 373 benchmark experiments \u2014 and whose proof is the tuple of those theorems. A second list, refutationRegistry, carries the 88 closed refutations (a cited datum proved to lie OUTSIDE a rival theory's band, the modus-tollens half). The counts are kernel-checked by rfl, so the module cannot claim more entries than it carries, and `--check` fails the generator when a consistency theorem exists in Validation/ that the registry omits.",
+      "desc": "GENERATED by scripts/generate-validation-omnibus.py (session 921). One Lean conjunction, validation_omnibus_conj, whose type lists every closed TestablePrediction.isConsistent theorem in Validation/ \u2014 258 registered predictions over 266 of the 373 benchmark experiments \u2014 and whose proof is the tuple of those theorems. A second list, refutationRegistry, carries the 93 closed refutations (a cited datum proved to lie OUTSIDE a rival theory's band, the modus-tollens half). The counts are kernel-checked by rfl, so the module cannot claim more entries than it carries, and `--check` fails the generator when a consistency theorem exists in Validation/ that the registry omits.",
       "relevance": "The owner's standing goal is a single theorem incorporating all experimental validation. This module is the honest form of that object at the DECLARED witness level (docs/WITNESS-DEPTH.md): it aggregates what the library has kernel-checked against published measurements, and it names the INTENDED witness \u2014 every quantitative law of known physics with a published measurement \u2014 as open. It proves nothing a constituent theorem did not; its content is (a) the single object and (b) the sync contract that keeps the object complete relative to the files.",
       "diffRationale": "Pure aggregation: a structure bundling a phantom experiment type, its TestablePrediction instance and its consistency theorem; a generated list; an explicit And-chain; rfl length facts. Zero sorrys, zero axioms by construction (every entry is an existing kernel-checked theorem).",
       "ref": "Popper, The Logic of Scientific Discovery (1959); PhysProof docs/VALIDATION-AS-PROOF.md, docs/WITNESS-DEPTH.md, docs/AXIOM-LEDGER.md \u00a74",
@@ -66354,6 +67065,25 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
+      "id": "alpha_from_electron_g_minus_2",
+      "label": "Fine-structure constant from the measured electron g-2, loop by loop",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "qed_three_loop_closed_form",
+        "qed_two_loop_closed_form",
+        "electron_gminus2_test"
+      ],
+      "desc": "Solves the truncated QED series a_e = c\u2080 + x/2 + c\u2082x\u00b2 + c\u2083x\u00b3 + c\u2084x\u2074 + c\u2085x\u2075 for x = \u03b1/\u03c0, with a_e anywhere in the 1\u03c3 interval of the Fan et al. 2023 measurement. Under coefficient bounds the module states (|c\u2082| \u2264 1, |c\u2083| \u2264 2, |c\u2084| \u2264 2, |c\u2085| \u2264 10) the series is strictly increasing on [0, 1/100], so each such a_e has exactly one root there (intermediate value theorem plus monotonicity), and the kernel brackets \u03b1\u207b\u00b9 = 1/(\u03c0x) for every a_e in the interval. Schwinger's term alone gives (137.2436888, 137.2436890), outside [137.03, 137.04]. Two loops give (137.0342530, 137.0342532). Three loops give (137.0360051, 137.0360052), more than 5.9\u00d710\u207b\u2076 above CODATA 2022's 1\u03c3 interval. Adding the cited four-loop (Laporta 2017), five-loop, mass-dependent, hadronic and electroweak terms (Aoyama, Kinoshita and Nio 2019) gives (137.03599914, 137.03599919), which excludes CODATA 2018's 1\u03c3 interval and overlaps CODATA 2022's. Two-loop and three-loop coefficients enter as their closed forms (Petermann\u2013Sommerfield, Laporta\u2013Remiddi); the higher-order and non-QED terms are cited numbers.",
+      "relevance": "One of the three most precise determinations of the fine-structure constant (with the rubidium and caesium atom-recoil measurements) is the root of a fifth-degree polynomial in \u03b1/\u03c0; the kernel brackets that root and shows which terms decide where it lands.",
+      "ref": "Fan et al., PRL 130, 071801 (2023); Aoyama, Kinoshita and Nio, Atoms 7, 28 (2019); Laporta, Phys. Lett. B 772, 232 (2017)",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
       "body": "/- @experiment\n- name: alpha_s_tau\n  display_name: \"Strong coupling alpha_s(m_tau) (PDG 2024)\"\n  lean_def: alpha_s_tau\n  value: 0.314\n  uncertainty: 0.014\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 1)\"\n  theory_bound_name: \"Perturbative QCD regime\"\n  pass: true\n  reference: \"PDG 2024, Navas et al. (Phys. Rev. D 110, 030001), tau pre-average, Sec. 9.4.1\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_mz\n  display_name: \"Strong coupling alpha_s(M_Z) world average (PDG 2024)\"\n  lean_def: alpha_s_mz\n  value: 0.1180\n  uncertainty: 0.0009\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at Z pole\"\n  pass: true\n  reference: \"PDG 2024, Navas et al., Phys. Rev. D 110, 030001 (2024)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG\"\n- name: alpha_s_1tev\n  display_name: \"Strong coupling alpha_s(1 TeV) (CMS 2015)\"\n  lean_def: alpha_s_1tev\n  value: 0.0876\n  uncertainty: 0.0047\n  unit: \"dimensionless\"\n  theory_bound: \"[0, 0.5]\"\n  theory_bound_name: \"Perturbative QCD at TeV\"\n  pass: true\n  reference: \"CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)\"\n  doi: \"10.1140/epjc/s10052-015-3376-y\"\n  year: 2015\n  lab: \"CERN CMS\"\n- name: alpha1_inv_mz\n  display_name: \"Inverse U(1) coupling alpha1^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha1_inv_mz\n  value: 59.00\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[55, 65]\"\n  theory_bound_name: \"GUT normalization\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"\n- name: alpha2_inv_mz\n  display_name: \"Inverse SU(2) coupling alpha2^-1(M_Z) (derived, PDG 2022 EW inputs)\"\n  lean_def: alpha2_inv_mz\n  value: 29.57\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[27, 32]\"\n  theory_bound_name: \"Electroweak fit\"\n  pass: true\n  reference: \"derived from PDG 2022 EW parameters (LEP EWWG data)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"LEP/PDG\"\n- name: alpha3_inv_mz\n  display_name: \"Inverse SU(3) coupling alpha_3^-1(M_Z)\"\n  lean_def: alpha3_inv_mz\n  value: 8.475\n  uncertainty: 0.065\n  unit: \"dimensionless (inverse strong coupling at M_Z)\"\n  theory_bound: \"[8, 9]\"\n  theory_bound_name: \"Perturbative QCD inverse-coupling window at M_Z\"\n  pass: true\n  reference: \"inverse of the PDG 2024 alpha_s(M_Z) = 0.1180(9) (this file alpha_s_mz)\"\n  doi: \"10.1103/PhysRevD.110.030001\"\n  year: 2024\n  lab: \"PDG world average\"\n  witness_level: intended",
       "id": "asymptotic_freedom_test",
@@ -66476,6 +67206,44 @@
         {
           "title": "Giustina et al. 2015: Significant-loophole-free test of Bell's theorem with entangled photons",
           "url": "https://arxiv.org/abs/1511.03190",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
+      "id": "ckm_vud_from_neutron_lifetime",
+      "label": "|V_ud| from the neutron lifetime (master formula read backwards)",
+      "domain": "particle_physics",
+      "phase": 4,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "neutron_lifetime_master_formula",
+        "particle_zoo_test",
+        "cp_violation_test"
+      ],
+      "desc": "Inverts the neutron-decay master formula of NeutronLifetimeMasterFormula, defining |V_ud| = \u221a(K / (f (1 + RC) \u03c4_n (1 + 3\u03bb\u00b2))) with the same kernel-bracketed K = 2\u03c0\u00b3\u0127 / (G_F\u00b2 m_e\u2075). Proves the round trip in both directions for positive f, 1 + RC and \u03c4_n (and positive V_ud), and that this is the only non-negative V_ud reproducing a given \u03c4_n (\u2212V_ud also does, so non-negativity is needed). Over f \u2208 [1.6886, 1.6888], RC \u2208 [0.03970, 0.04014] (Seng et al. dispersive \u00b11\u03c3), \u03c4_n in the PDG 2024 interval [877.9, 878.9] s and \u03bb \u2208 [\u22121.2767, \u22121.2741], every value lies in [0.9731, 0.9757]; widening RC to [0.03915, 0.04014] (also covering Czarnecki\u2013Marciano\u2013Sirlin 2019) gives [0.9731, 0.9759]. The band edges are close to values attained at box corners (within 0.00004 below and 0.0001 above; within 0.00004 above for the wider band), and kernel theorems show neither edge of the main band can be moved inward to those corner brackets. At the central inputs |V_ud| \u2208 [0.97437, 0.97438]. Registers the PDG 2022 CKM global-fit |V_ud| = 0.97435(16) against the band (inside with more than 0.001 to spare on each side); the direct superallowed 0.97373(31) is also inside. Controls, at the central values of the other inputs: dropping RC, the pre-2002 \u03bb, and the NIST beam lifetime each put |V_ud| outside the band; the beam statement also holds for every \u03c4_n \u2265 885.45 s (at or below the beam's lower one-deviation edge 887.7 \u2212 \u221a(1.2\u00b2 + 1.9\u00b2) \u2248 885.4528 s) with f, RC and \u03bb anywhere in the wider box, and the 885.45 s threshold cannot be lowered to 885.44 s.",
+      "relevance": "This is the wave-2 master-formula relation read the other way: the input is the timed lifetime and the output is a CKM matrix element. It adds an enclosure and a registry entry, not new physical input: the agreement it records is the same agreement NeutronLifetimeMasterFormulaTest records, and the two registry entries are not independent tests.",
+      "diffRationale": "Exact rational interval arithmetic. The square root is handled by comparing squares (Real.le_sqrt', Real.sqrt_le_left); the denominator is a product of four positive interval factors, bracketed as in the wave-2 module.",
+      "ref": "Czarnecki, Marciano & Sirlin, Phys. Rev. Lett. 120, 202002 (2018); Czarnecki, Marciano & Sirlin, Phys. Rev. D 100, 073008 (2019); Seng, Gorchtein, Patel & Ramsey-Musolf, Phys. Rev. Lett. 121, 241804 (2018); Yue et al., Phys. Rev. Lett. 111, 222501 (2013); R. L. Workman et al. (PDG), PTEP 2022, 083C01 (2022); S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)",
+      "links": [
+        {
+          "title": "Czarnecki, Marciano & Sirlin 2018, Neutron Lifetime and Axial Coupling Connection",
+          "url": "https://doi.org/10.1103/PhysRevLett.120.202002",
+          "type": "paper"
+        },
+        {
+          "title": "Czarnecki, Marciano & Sirlin 2019, Radiative Corrections to Neutron and Nuclear Beta Decays Revisited",
+          "url": "https://arxiv.org/abs/1907.06737",
+          "type": "paper"
+        },
+        {
+          "title": "Seng, Gorchtein, Patel & Ramsey-Musolf 2018, Reduced hadronic uncertainty in the determination of V_ud",
+          "url": "https://arxiv.org/abs/1807.10197",
           "type": "paper"
         }
       ],
@@ -66996,6 +67764,42 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
+      "id": "lamb_shift_recoil_two_loop",
+      "label": "Hydrogen 2S\u20132P Lamb shift with reduced mass, the two-loop B40 term and the proton size",
+      "domain": "particle_physics",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "lamb_shift_test",
+        "qed_two_loop_closed_form"
+      ],
+      "desc": "Extends the in-tree infinite-proton-mass two-term Lamb shift (one-loop \u03b1(Z\u03b1)\u2074 plus the \u03b1(Z\u03b1)\u2075 Baranger\u2013Bethe\u2013Feynman term, 1059.334 MHz) with three corrections in CODATA's prescription. (1) Reduced mass: every self-energy and vacuum-polarization term is multiplied by (m_r/m_e)\u00b3, the 2P\u2081/\u2082 magnetic-moment term by (m_r/m_e)\u00b2, and the logarithm's argument (Z\u03b1)\u207b\u00b2 becomes (m_e/m_r)(Z\u03b1)\u207b\u00b2, with m_r/m_e = \u03bc/(1+\u03bc) and \u03bc = m_p/m_e the CODATA-2022 record. (2) The two-loop \u03b1\u00b2(Z\u03b1)\u2074 coefficient B40 for S and P\u2081/\u2082 states, written through the in-tree Petermann\u2013Sommerfield closed form and \u03b6(3). (3) The leading finite-proton-size shift (2/3n\u00b3)(Z\u03b1)\u2074 m_r\u00b3 r_p\u00b2, with \u0127/(m_e c) = \u03b1\u00b2/(4\u03c0R\u221e) built from the in-tree \u03b1 and R\u221e and r_p the CODATA-2022 record. The kernel proves the derived 2S\u2081/\u2082\u20132P\u2081/\u2082 splitting lies in (1057.927, 1057.928) MHz, 0.094\u20130.095 MHz above the Eides 2001 QED value and 0.082\u20130.083 MHz above Lundeen\u2013Pipkin 1981, where the infinite-mass two-term value sat 1.500\u20131.502 MHz above QED. The Bethe logarithms and every coefficient formula are cited, not derived; the named omitted terms (Salpeter recoil \u2248 +0.358 MHz, \u03b1(Z\u03b1)\u2076 self-energy \u2248 \u22120.390 MHz, B50 \u2248 \u22120.037 MHz, smaller ones) are evaluated outside the kernel and net \u2248 \u22120.084 MHz against the +0.094 MHz residual, leaving \u2248 0.01 MHz that this budget does not account for.",
+      "relevance": "LambShiftTest enclosed the infinite-mass two-term value only in [1054, 1061.5] MHz (its residuals against QED and experiment within about \u00b13.8 MHz); this module pins it at 1.500\u20131.502 MHz above QED (twoTerm_infinite_mass_bracket) and accounts for the change term by term. The reduced-mass prescription moves the value down 1.65 MHz, to 0.145 MHz below QED; B40 and the proton size add 0.24 MHz, ending 0.094 MHz above. The remaining +0.094 MHz is not a bound on omitted physics: it is mostly the net of named terms larger than it that partly cancel.",
+      "ref": "Mohr, Taylor & Newell, CODATA 2006, Rev. Mod. Phys. 80, 633 (2008), arXiv:0801.0028; Mohr, Taylor & Newell, CODATA 2010, Rev. Mod. Phys. 84, 1527 (2012), arXiv:1203.5425; Eides, Grotch & Shelyuto, Phys. Rep. 342, 63 (2001)",
+      "links": [
+        {
+          "title": "Mohr, Taylor & Newell 2008: CODATA 2006 (two-photon reduced-mass prescription, B40 eq. 31)",
+          "url": "https://arxiv.org/abs/0801.0028",
+          "type": "paper"
+        },
+        {
+          "title": "Mohr, Taylor & Newell 2012: CODATA 2010 (self-energy, vacuum-polarization and finite-size formulas, B40 eq. 54)",
+          "url": "https://arxiv.org/abs/1203.5425",
+          "type": "paper"
+        },
+        {
+          "title": "Eides, Grotch & Shelyuto 2001: Theory of light hydrogenlike atoms",
+          "url": "https://doi.org/10.1016/S0370-1573(00)00077-6",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
       "body": "/- @experiment\n- name: lamb_shift_2s_2p\n  display_name: \"Hydrogen 2S-2P Lamb shift (Lundeen & Pipkin 1981)\"\n  lean_def: lamb_shift_2s_2p\n  value: 1057.845\n  uncertainty: 0.009\n  unit: \"MHz\"\n  theory_bound: \"[1050, 1065]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Lundeen & Pipkin, PRL 46, 232 (1981)\"\n  doi: \"10.1103/PhysRevLett.46.232\"\n  year: 1981\n  lab: \"Harvard\"\n  note: \"VALUE DEFECT (s921, owner decision pending) \u2014 superseded datum: the modern 2S1/2\u20132P1/2 Lamb shift is Bezginov et al., Science 365, 1007 (2019), DOI 10.1126/science.aau7807: 1057.8298(32) MHz (CODATA-2022 input A29), whose 1\u03c3 interval [1057.8266, 1057.8330] is DISJOINT from this row's [1057.836, 1057.854] (1.6\u03c3 in quadrature; the 1981 abstract itself says the result is not in good agreement with theory). lamb_shift_consistent_with_qed rests on the 1 kHz overlap sliver [1057.836, 1057.837] with Eides 2001, which the 2019 datum does not share (Bezginov vs Eides: 0.6\u03c3, overlapping). Numbers kept; owner decision whether to add the 2019 row with a 1981\u21922019 disjointness lock. Ledger: META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl (lamb_shift_2s_2p rows).\"\n- name: lamb_shift_qed_prediction\n  display_name: \"Lamb shift QED prediction (Eides et al. 2001)\"\n  lean_def: lamb_shift_qed_prediction\n  value: 1057.833\n  uncertainty: 0.004\n  unit: \"MHz\"\n  theory_bound: \"[1050, 1065]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Eides et al., Phys. Rep. 342, 63 (2001)\"\n  doi: \"10.1016/S0370-1573(00)00077-6\"\n  year: 2001\n  lab: \"Theory\"",
       "id": "lamb_shift_test",
@@ -67031,6 +67835,27 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/MuonDecayRadiativeCorrection.lean",
+      "id": "muon_decay_radiative_correction",
+      "label": "Muon lifetime with electron phase space and the one-loop QED factor",
+      "domain": "particle_physics",
+      "phase": 4,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "particle_zoo_test",
+        "higgs_test",
+        "fundamental_constants_test"
+      ],
+      "desc": "Multiplies the tree-level muon-decay rate by the electron phase-space factor F(x) = 1 \u2212 8x + 8x\u00b3 \u2212 x\u2074 \u2212 12x\u00b2 ln x at x = (m_e/m_\u03bc)\u00b2 and by the Kinoshita\u2013Sirlin one-loop QED factor 1 + (\u03b1/2\u03c0)(25/4 \u2212 \u03c0\u00b2), then checks the encoded PDG Fermi constant, muon mass and lifetime, CODATA electron mass and fine-structure constant and SI-exact Planck constant against the corrected formula. The ratio G_F\u00b2 m_\u03bc\u2075 \u03c4_\u03bc F(x)(1 + \u03b4)/(192\u03c0\u00b3\u0127) lies in [0.999994, 0.999995], inside the window [1 \u2212 5\u00d710\u207b\u2075, 1 + 5\u00d710\u207b\u2075]. Dropping the loop factor gives [1.0042, 1.0043]; dropping the phase-space factor gives [1.00018, 1.00019]; flipping the sign of the loop coefficient gives [1.0084, 1.0085]; all three fall outside the window.",
+      "relevance": "ParticleZooTest brackets a 0.44 % gap between the PDG G_F\u00b2 and the tree-level extraction from the muon lifetime and leaves the loop correction open. This module evaluates the two corrections that account for that gap and shows that together they leave a residual between 5\u00d710\u207b\u2076 and 6\u00d710\u207b\u2076 in the ratio. PDG extracts G_F from \u03c4_\u03bc with this formula, so the result is a consistency check of the encoded literals, not an independent prediction of G_F.",
+      "diffRationale": "Exact rational arithmetic. \u03c0 enters through Mathlib's six-digit bounds, ln 2 through its nine-digit bounds; the electron mass ratio is pinned between 2\u207b\u00b9\u2076 and 2\u207b\u00b9\u2074 so that the logarithm in F(x) is bracketed by multiples of ln 2.",
+      "ref": "T. Kinoshita and A. Sirlin, Phys. Rev. 113, 1652 (1959); T. van Ritbergen and R. G. Stuart, Phys. Rev. Lett. 82, 488 (1999); S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -67086,6 +67911,46 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "id": "muonic_hydrogen_proton_radius",
+      "label": "Proton radius from the muonic-hydrogen Lamb shift",
+      "domain": "particle_physics",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "fundamental_constants_test",
+        "particle_zoo_test",
+        "lamb_shift_test"
+      ],
+      "desc": "Computes the leading finite-size coefficient of the muonic-hydrogen 2S level, (1/12)\u00b7\u03b1\u2074\u00b7m_r\u00b3/(\u0127c)\u00b2, from the repo's CODATA-2022 \u03b1, PDG muon mass, CODATA-2022 proton mass and the SI-exact h, c, e, and proves it lies in (5.19745, 5.19746) meV/fm\u00b2. The factor 1/12 = (2\u03c0/3)\u00b7(1/(8\u03c0)) is assembled from two kernel theorems: the shell moment \u222b\u2080\u02e2 4\u03c0r\u00b2(1/r \u2212 1/s) dr = (2\u03c0/3)s\u00b2, and |\u03c8_2S(0)|\u00b2 = 1/(8\u03c0a\u00b3) for (2 \u2212 r/a)e^{\u2212r/2a}, which is proved to solve the l = 0 Coulomb equation at E = \u2212\u03b1\u00b2m/8 and to integrate to 32\u03c0a\u00b3; for a shell-shaped proton the first-order shift with the exact 2S density lies within 1 % below the leading term. Solving the cited Antognini et al. 2013 theory 206.0336 \u2212 5.2275\u00b7r\u00b2 + 0.0332 meV against the measured 202.3706(23) meV gives r_p\u00b2 = 36962/52275 fm\u00b2, r_p \u2208 (0.84087, 0.84088) fm, inside the CODATA-2022 1\u03c3 interval. The leading coefficient alone gives r_p \u2208 (0.8433, 0.84331) fm, outside that interval and more than 6 propagated standard deviations from the full-theory value. The CODATA-2010 electronic value 0.8775(51) fm is 7.1\u20137.2 combined standard deviations away, and every input moved by up to 10\u03c3 in the worst direction still gives r_p below its 1\u03c3 lower edge 0.8724 fm.",
+      "relevance": "The proton-radius node now has a kernel-checked route from a measured muonic Lamb shift to its value, with the dominant size coefficient computed rather than copied and the cited subleading corrections shown to matter at the measurement's precision.",
+      "diffRationale": "Exact rational arithmetic, Mathlib's six-digit \u03c0 bounds for the single \u03c0\u00b2 in \u0127c = hc/(2\u03c0), squared rational brackets for the square roots, polynomial interval integrals, Mathlib's Gamma integral for the 2S normalisation, and HasDerivAt for the radial equation.",
+      "ref": "Antognini et al., Science 339, 417 (2013); Antognini et al., Ann. Phys. 331, 127 (2013); Mohr, Taylor & Newell (CODATA 2010), Rev. Mod. Phys. 84, 1527 (2012)",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
+      "id": "muonic_hydrogen_radial_superposition",
+      "label": "Muonic hydrogen \u2014 every spherical proton is a sum of shells; the 2P level shifts only at higher order",
+      "domain": "particle_physics",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "muonic_hydrogen_proton_radius"
+      ],
+      "desc": "Extends the muonic-hydrogen finite-size node from a charged shell to every nonnegative spherical charge distribution (a charge density that changes sign is not covered), and settles the 2P level at the same order. A distribution is a finite measure \u03bd on shell radii; its potential dent is the \u03bd-superposition of shell dents, which is nonnegative, so Tonelli swaps the two integrals and the shell identity \u222b4\u03c0r\u00b2\u03b4V dr = (2\u03c0/3)s\u00b2 becomes (2\u03c0/3)\u222bs\u00b2 d\u03bd for every finite \u03bd with nonnegative support and finite second moment. The uniform ball (whose dent the superposition rebuilds, recovering the parent's ball identity for R > 0 without its polynomial integral) and the exponential (dipole) proton with \u27e8r\u00b2\u27e9 = 12a\u00b2 are instances; a shell at negative radius is a kernel counterexample to dropping the support condition. The 2P function r\u00b7e^{\u2212r/2a} is proved to solve the l = 1 Coulomb equation at E = \u2212\u03b1\u00b2m/8; its density vanishes at the origin, so for a, s > 0 a shell of radius s overlaps it by between e^{\u2212s/a}(\u03c0/5)s\u2074 and (\u03c0/5)s\u2074: divided by s\u00b2 this tends to 0 as s \u2192 0\u207a, while for 0 < s \u2264 0.003a the 2S overlap divided by s\u00b2 stays above 0.99\u00b78\u03c0/3. By superposition, every proton supported inside 0.004 a_\u03bc (about 1.14 fm) has its first-order 2S shift within 1 % below c\u2080\u222bs\u00b2 d\u03bd and its 2P shift at most ((R/a_\u03bc)\u00b2/40)\u00b7c\u2080\u222bs\u00b2 d\u03bd; for a uniformly charged proton with the extracted rms radius the 2P shift is below 2\u00b710\u207b\u2076 meV.",
+      "relevance": "Removes two items from the parent module's list of steps that were not formalised (superposition of shells; the 2P finite-size shift at this order) and extends its 1 % shell bracket to every distribution supported inside 0.004 a_\u03bc (about 1.14 fm), including the uniform-ball proton of the extracted radius. First-order perturbation theory stays the definition, the potential of a distribution is taken as the superposition of shell potentials, and the 2P statements are non-relativistic.",
+      "diffRationale": "Tonelli on a nonnegative integrand (Mathlib lintegral_lintegral_swap) with ENNReal/Bochner conversions, withDensity measures for the ball and the exponential proton, polynomial interval integrals, Mathlib's Gamma integral, HasDerivAt for the l = 1 radial equation, a squeeze for the s \u2192 0\u207a limit, and exact rational bounds for the muonic numbers.",
+      "ref": "Antognini et al., Ann. Phys. 331, 127 (2013) \u2014 the theory frame inherited from muonic_hydrogen_proton_radius; no new numerical values are cited here",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
       "body": "/- @experiment\n- name: neutrino_mass_katrin\n  display_name: \"Neutrino mass upper bound (KATRIN 2025, 259 days)\"\n  lean_def: neutrino_mass_katrin\n  value: 0.45\n  uncertainty: 0\n  unit: \"eV\"\n  theory_bound: \"[0, 2]\"\n  theory_bound_name: \"Seesaw mechanism prediction\"\n  pass: true\n  reference: \"KATRIN Collaboration, Science 388, 180 (2025)\"\n  doi: \"10.1126/science.adq9592\"\n  year: 2025\n  lab: \"KATRIN\"\n- name: delta_m21_squared\n  display_name: \"Neutrino mass-squared difference (solar)\"\n  lean_def: delta_m21_squared\n  value: 7.53\n  uncertainty: 0.18\n  unit: \"1e-5 eV^2\"\n  theory_bound: \"[6, 9]\"\n  theory_bound_name: \"Solar neutrino oscillation\"\n  pass: true\n  reference: \"Super-Kamiokande + SNO, PDG 2022\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2022\n  lab: \"Super-Kamiokande\"\n- name: neutrino_generations_lep\n  display_name: \"Number of neutrino generations N_nu (LEP)\"\n  lean_def: neutrino_generations_lep\n  value: 2.9840\n  uncertainty: 0.0082\n  unit: \"dimensionless\"\n  theory_bound: \"[2.9, 3.1]\"\n  theory_bound_name: \"SM 3-generation prediction\"\n  pass: true\n  reference: \"LEP EWWG, Phys. Rept. 427, 257 (2006)\"\n  doi: \"10.1016/j.physrep.2005.12.006\"\n  year: 2006\n  lab: \"LEP\"",
       "id": "neutrino_test",
@@ -67113,6 +67978,89 @@
         {
           "title": "KATRIN Collaboration 2024: Direct neutrino-mass measurement based on 259 days of KATRIN data",
           "url": "https://arxiv.org/abs/2406.13516",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean",
+      "id": "neutron_lifetime_master_formula",
+      "label": "Neutron lifetime from G_F, m_e, V_ud and \u03bb (master formula)",
+      "domain": "particle_physics",
+      "phase": 4,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "particle_zoo_test",
+        "higgs_test",
+        "cp_violation_test"
+      ],
+      "desc": "Evaluates the neutron-decay master formula \u03c4_n = K / (f (1 + RC) |V_ud|\u00b2 (1 + 3\u03bb\u00b2)) with K = 2\u03c0\u00b3\u0127 / (G_F\u00b2 m_e\u2075) built from three in-tree literals (the muon-decay G_F of HiggsTest, the CODATA 2022 electron mass and the SI-exact Planck constant of ParticleZooTest), the in-tree CKM global-fit |V_ud| of CPViolationTest, the PDG average \u03bb = g_A/g_V = \u22121.2754, and cited theory numbers (the rate function f = 1.6887 and the total radiative correction RC, for which three published evaluations are used: the Seng et al. dispersive 0.03992, Czarnecki\u2013Marciano\u2013Sirlin's own 2019 value 0.03947 and the 2006 value 0.03886). Proves K \u2208 [8611.2525, 8611.2527] s, \u03c4_n \u2208 [878.43, 878.44] s at the central inputs with the dispersive RC (0.04 s from the PDG average 878.4 s; 878.82 s with the CMS 2019 RC), \u03c4_n \u2208 [876.4, 880.5] s over the \u00b11\u03c3 box with the dispersive RC and [876.4, 880.93] s when the RC range also covers the CMS 2019 value, and that the NIST beam value 887.7 s lies more than three of its own combined standard deviations above every value in both boxes; in the second box the margin is about 0.04 s, and it fails just outside it.",
+      "relevance": "The bottle and beam neutron-lifetime methods disagree by about 9 s. The master formula ties \u03c4_n to quantities measured without timing neutrons (G_F from the muon lifetime, |V_ud|, and \u03bb from decay asymmetries), so it is an independent referee. Here the referee's verdict is a kernel-checked interval statement over the input box, not a single central number.",
+      "diffRationale": "Exact rational interval arithmetic; \u03c0 enters only as \u03c0\u00b2, bracketed with Mathlib's 20-digit \u03c0 bounds. The box enclosure is a monotonicity argument on a product of four positive factors.",
+      "ref": "Czarnecki, Marciano & Sirlin, Phys. Rev. Lett. 120, 202002 (2018); Czarnecki, Marciano & Sirlin, Phys. Rev. D 100, 073008 (2019); Seng, Gorchtein, Patel & Ramsey-Musolf, Phys. Rev. Lett. 121, 241804 (2018); Marciano & Sirlin, Phys. Rev. Lett. 96, 032002 (2006); Yue et al., Phys. Rev. Lett. 111, 222501 (2013); S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)",
+      "links": [
+        {
+          "title": "Czarnecki, Marciano & Sirlin 2018, Neutron Lifetime and Axial Coupling Connection",
+          "url": "https://doi.org/10.1103/PhysRevLett.120.202002",
+          "type": "paper"
+        },
+        {
+          "title": "Czarnecki, Marciano & Sirlin 2019, Radiative Corrections to Neutron and Nuclear Beta Decays Revisited",
+          "url": "https://arxiv.org/abs/1907.06737",
+          "type": "paper"
+        },
+        {
+          "title": "Seng, Gorchtein, Patel & Ramsey-Musolf 2018, Reduced hadronic uncertainty in the determination of V_ud",
+          "url": "https://arxiv.org/abs/1807.10197",
+          "type": "paper"
+        },
+        {
+          "title": "Yue et al. 2013, Improved Determination of the Neutron Lifetime",
+          "url": "https://doi.org/10.1103/PhysRevLett.111.222501",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "id": "positronium_order_alpha_four",
+      "label": "Positronium 1\u00b3S\u2081\u20132\u00b3S\u2081 at O(m\u03b1\u2074) \u2014 the Bohr residual shrinks 55-fold, from \u221283.5 GHz to \u22121.51 GHz",
+      "domain": "particle_physics",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "hydrogen_like_ladder_test",
+        "spectral_test",
+        "fundamental_constants_test"
+      ],
+      "witness_level": "intended",
+      "desc": "HydrogenLikeLadderTest meets the Fee 1993 positronium 1\u00b3S\u2081\u20132\u00b3S\u2081 interval with the naive Bohr value (3/8)R\u221ec and finds it 83.5 GHz (\u22126.77\u00d710\u207b\u2075) too high, refuted at the hydrogen tolerance 3\u00d710\u207b\u2075. This module adds the closed-form next order. The O(m\u03b1\u2074) energy of a positronium nS level is (m\u03b1\u2074/n\u00b3)(11/(64n) \u2212 1/2 + (7/12)\u03b4_{s1}) \u2014 cited from Czarnecki, Melnikov & Yelkhovsky 1999 eqs. (91)\u2013(93) and checked against that text in this run; the kernel proves this closed form equals CMY's spin-averaged-plus-hyperfine parameterisation for every n, and that six named Breit\u2013Pauli and annihilation contributions (whose S-state expectation values were computed outside the kernel) add up to it. For the triplet the 1S\u21922S coefficient is \u2212719/3072; with m\u03b1\u2074c\u00b2/h = 2R\u221ec\u03b1\u00b2 = 350.377 GHz the shift is \u221282.006 GHz and the O(m\u03b1\u2074) prediction is 1 233 608 729.52 MHz. The Fee datum sits \u22121513.12 MHz (\u22121.2266\u00d710\u207b\u2076) from it: 55 times closer than Bohr, and 0.59 m\u03b1\u2075/h, the size of the first omitted order. The datum passes \u03bd\u2084(1 \u00b1 2\u00d710\u207b\u2076) (the registry test, tolerance just below m\u03b1\u2075/(h\u03bd\u2084) = 2.07\u00d710\u207b\u2076) and therefore the hydrogen tolerance 3\u00d710\u207b\u2075 that the naive formula fails; it is REFUTED at 1\u00d710\u207b\u2076, so the O(m\u03b1\u2075) terms are load-bearing. Dropping the one-photon virtual annihilation term \u2014 which hydrogen lacks \u2014 moves the prediction 76.6 GHz and is refuted at 3\u00d710\u207b\u2075. Against the cited full CMY theory 1 233 607 222.18 MHz the datum differs by \u22125.78 MHz (1.8\u03c3).",
+      "relevance": "The in-tree positronium node said its O(\u03b1\u00b2) structure was \"cited, not derived\" and showed only that the Bohr miss is larger than hydrogen's. This module evaluates that structure in closed form, cross-checks its coefficients by two independent routes, and shows the residual drops from 6.8\u00d710\u207b\u2075 to 1.2\u00d710\u207b\u2076, with a kernel-checked refutation proving the next order is visible in the datum. It also isolates virtual annihilation, an e\u207ae\u207b-only effect, as load-bearing at the hydrogen tolerance.",
+      "diffRationale": "Exact rational arithmetic in \u211a closed by norm_num, field_simp and ring; real-valued bands reached through the exact \u211a-to-\u211d bridge Measurement.withinBandQ_one_iff and band monotonicity. One TestablePrediction instance with a literal band locked inside the derived tolerance band, one refutation with modus-tollens wrapper, one control refutation (no annihilation), and one cited-theory comparison. Zero sorrys; every theorem is pure-kernel guarded.",
+      "ref": "Czarnecki, Melnikov & Yelkhovsky, Phys. Rev. A 59, 4316 (1999), arXiv:hep-ph/9901394; Fee et al., Phys. Rev. Lett. 70, 1397 (1993)",
+      "url": "https://doi.org/10.1103/PhysRevA.59.4316",
+      "links": [
+        {
+          "title": "Czarnecki, Melnikov & Yelkhovsky 1999: Positronium S state spectrum, analytic results at O(m\u03b1\u2076) (eqs. 91\u201393, 97)",
+          "url": "https://arxiv.org/abs/hep-ph/9901394",
+          "type": "paper"
+        },
+        {
+          "title": "Fee et al. 1993: Measurement of the positronium 1\u00b3S\u2081\u20132\u00b3S\u2081 interval by continuous-wave two-photon excitation",
+          "url": "https://doi.org/10.1103/PhysRevLett.70.1397",
+          "type": "paper"
+        },
+        {
+          "title": "Fulton & Martin 1954: Two-Body System in Quantum Electrodynamics. Energy Levels of Positronium (the \u03b1\u00b3Ry, i.e. O(m\u03b1\u2075), n = 2 levels; not used for the O(m\u03b1\u2074) formula)",
+          "url": "https://doi.org/10.1103/PhysRev.95.811",
           "type": "paper"
         }
       ],
@@ -67151,6 +68099,43 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/QCDTwoLoopRunning.lean",
+      "id": "qcd_two_loop_running_tau",
+      "label": "\u03b1_s(m_\u03c4) from \u03b1_s(M_Z) by exact two-loop running",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "asymptotic_freedom_test",
+        "qcd_test",
+        "quark_mass_test"
+      ],
+      "desc": "Runs the world-average strong coupling quoted at the Z mass, \u03b1_s(M_Z) = 0.1180, down to the \u03c4 mass with the two-loop renormalization-group equation da/d ln \u03bc\u00b2 = \u2212\u03b2\u2080a\u00b2 \u2212 \u03b2\u2081a\u00b3 (a = \u03b1_s/4\u03c0, MS-bar coefficients \u03b2\u2080 = 11 \u2212 2n_f/3, \u03b2\u2081 = 102 \u2212 38n_f/3), five flavours down to m_b and four below, with the coupling continuous at \u03bc = m_b. The equation is integrated exactly: G(a) = 1/(\u03b2\u2080a) + (\u03b2\u2081/\u03b2\u2080\u00b2) ln(a/(\u03b2\u2080 + \u03b2\u2081a)) has G\u2032 = \u22121/(a\u00b2(\u03b2\u2080 + \u03b2\u2081a)), every positive solution satisfies G(a(\u03bc)) = G(a(\u03bc\u2080)) + ln(\u03bc\u00b2/\u03bc\u2080\u00b2), and G is strictly decreasing, so brackets come from signs of G at rational points. The kernel shows the two-loop value lies in (0.313, 0.314), inside the PDG \u03c4 value 0.314 \u00b1 0.014, for the central input, and inside that 1\u03c3 window for every input in \u03b1_s(M_Z)'s own 1\u03c3 interval; the one-loop truncation (\u03b2\u2081 = 0) gives (0.279, 0.280) and stays below 0.300 on the whole input interval. With a charm threshold and three active flavours at m_\u03c4, the convention of \u03c4-decay determinations, the same split holds: two loops (0.3079, 0.3085) at the central input and inside the window on the whole input interval, one loop (0.2762, 0.2772) and below 0.300.",
+      "relevance": "The tree already checks the ordering of measured couplings and a one-loop slope between M_Z and 1 TeV (AsymptoticFreedomTest). This module carries the world-average coupling quoted at M_Z down to the \u03c4 mass with the exact solution of the two-loop equation, whose coefficients QCDTest encodes from the SU(3) Casimirs, and shows the result lands within the \u03c4 measurement's quoted error while the one-loop truncation does not.",
+      "ref": "Caswell, Phys. Rev. Lett. 33, 244 (1974); Jones, Nucl. Phys. B 75, 531 (1974); Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024), QCD review Sec. 9.4.1",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/QEDThreeLoopClosedForm.lean",
+      "id": "qed_three_loop_closed_form",
+      "label": "Electron g-2 three-loop coefficient from its closed form",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "qed_two_loop_closed_form",
+        "electron_gminus2_test"
+      ],
+      "desc": "Evaluates the Laporta\u2013Remiddi closed form of the three-loop QED coefficient of the electron anomalous magnetic moment, 28259/5184 + (17101/810)\u03c0\u00b2 \u2212 (298/9)\u03c0\u00b2 ln 2 + (139/18)\u03b6(3) \u2212 (239/2160)\u03c0\u2074 + (83/72)\u03c0\u00b2\u03b6(3) \u2212 (215/24)\u03b6(5) + (100/3)(Li\u2084(1/2) + ln\u20742/24 \u2212 \u03c0\u00b2 ln\u00b22/24). \u03b6(3) and \u03b6(5) are Mathlib's riemannZeta 3 and riemannZeta 5, each bracketed by explicit terms plus a two-sided telescoping tail; Li\u2084(1/2) is its defining series, bracketed by sixteen terms plus a geometric tail. Terms as large as 226 cancel to 1.18; the kernel shows the closed form lies in (1.18124140, 1.18124150), within 6\u00d710\u207b\u2078 of the 10-digit literal used by the g-2 test, and that, at the encoded CODATA-2022 \u03b1, the residual of the Fan 2023 measurement against the three-loop sum with both closed forms lies in (\u22125.2, \u22124.9)\u00d710\u207b\u00b9\u00b9. That this closed form is the coefficient of the 72 three-loop Feynman diagrams is cited, not derived.",
+      "relevance": "The theory side of the electron g-2 comparison no longer rests on a copied 10-digit decimal at three loops; the decimal is checked against its exact formula to 6\u00d710\u207b\u2078, and the remaining residual has the sign and order of magnitude of the cited four-loop term.",
+      "ref": "Laporta and Remiddi, Phys. Lett. B 379, 283 (1996)",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -67315,6 +68300,29 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean",
+      "id": "w_mass_radiative_window",
+      "label": "W mass band as a window on the electroweak correction \u0394r",
+      "domain": "particle_physics",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "wboson_test",
+        "higgs_test",
+        "top_quark_test",
+        "fundamental_constants_test",
+        "asymptotic_freedom_test"
+      ],
+      "desc": "Writes Sirlin's on-shell relation as \u0394r(M_W) = 1 \u2212 \u03c0\u03b1/(\u221a2 G_F M_W\u00b2(1 \u2212 M_W\u00b2/M_Z\u00b2)) with \u03b1(0), G_F and M_Z from the tree, proves it strictly decreasing on the physical branch M_Z/\u221a2 < M_W < M_Z, and so turns the [80.2, 80.5] GeV \"SM prediction\" band of the W-mass node into the exact window \u0394r \u2208 [\u0394r(80.5), \u0394r(80.2)] \u2282 [0.028130, 0.045913]. Tree level (\u0394r = 0) puts M_W in (80.93, 80.95) GeV, above the band; the tree relation with the on-shell running coupling \u03b1(M_Z) (\u0394r = \u0394\u03b1) puts it in (79.96, 79.97) GeV, below. Adding Veltman's one-loop top-quark term inserted linearly, \u0394r \u2248 \u0394\u03b1 \u2212 (c\u00b2/s\u00b2)\u00b73G_F m_t\u00b2/(8\u221a2\u03c0\u00b2), gives exactly one solution on the physical branch, in (80.50, 80.55) GeV: it misses the band by less than 50 MeV. That size depends on the convention: the resummed form 1 \u2212 \u0394r = (1 \u2212 \u0394\u03b1)(1 + (c\u00b2/s\u00b2)\u0394\u03c1), which differs only by the second-order cross term, puts the solution in (80.50, 80.51) GeV, and with m_t one standard deviation low it puts it in (80.49, 80.50) GeV, inside the band. Dressing the top term with its first QCD correction, factor 1 \u2212 (2/3)(1 + \u03c0\u00b2/3)\u03b1_s/\u03c0 for any \u03b1_s in [0.10, 0.12], moves the linear solution into (80.4, 80.5) GeV, inside the band.",
+      "relevance": "The node's band was a quoted interval. Here it becomes a statement about the loop correction: no M_W in the band is reachable at tree level with either \u03b1(0) or \u03b1(M_Z), and the band pins \u0394r to a window of width 0.018. The one-loop truncation with linear insertion lands less than 50 MeV above the band (34 MeV at the central inputs, a numerical estimate), and what it leaves out is 0.0099 in \u0394r at the CMS mass. The resummed form of the same two pieces lands less than 10 MeV above (about 0.5 MeV, numerical) and inside at m_t \u2212 1\u03c3, and the first QCD correction to the top term also brings the truncation inside. The near miss is a property of the insertion convention and of where the series is cut, not a statement about the Standard Model.",
+      "diffRationale": "Strict monotonicity is an algebraic identity plus sign analysis; every number is exact rational arithmetic with \u03c0 from Mathlib's certified decimal bounds (20 digits for A\u00b2, 6 digits for \u0394\u03c1 and the QCD coefficient) and \u221a2 from squared rational brackets; the root statements use the intermediate value theorem, and uniqueness uses strict monotonicity.",
+      "ref": "Sirlin, Phys. Rev. D 22, 971 (1980); Veltman, Nucl. Phys. B 123, 89 (1977); Steinhauser, Phys. Lett. B 429, 158 (1998); Keshavarzi, Nomura & Teubner, Phys. Rev. D 97, 114025 (2018); Djouadi & Verzegnassi, Phys. Lett. B 195, 265 (1987); Consoli, Hollik & Jegerlehner, Phys. Lett. B 227, 167 (1989)",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -67785,6 +68793,25 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumGravity/MeissnerImmirziRoot.lean",
+      "id": "meissner_immirzi_root",
+      "label": "Barbero\u2013Immirzi \u03b3_M as the unique root of the puncture-counting equation",
+      "domain": "quantum_gravity",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "immirzi_barbero_test",
+        "spin_network_test"
+      ],
+      "desc": "Defines the Domagala\u2013Lewandowski / Meissner horizon puncture-counting function f(\u03b3) = \u03a3_{k\u22651} 2\u00b7exp(\u2212\u03c0\u03b3\u221a(k(k+2))) as a real series and proves in the kernel that it is summable and strictly decreasing for \u03b3 > 0, continuous there, above 1 at \u03b3 = 0.2375 (and at 0.237) and below 1 at \u03b3 = 0.2376 (and at 0.238). Hence the series sums to 1 at exactly one real \u03b3, and that \u03b3 lies in (0.2375, 0.2376). The root lies in the 1\u03c3 band of the Meissner 2004 literal 0.23753 \u00b1 0.0001 in ImmirziBarberoTest. Keeping only the k = 1 term gives the ABCK value ln 2/(\u03c0\u221a3) exactly, and the full root lies above it. That this equation is the black-hole state-counting condition is cited, not derived.",
+      "relevance": "The Barbero\u2013Immirzi value \u03b3_M that SpinNetworkTest records as a root checked outside Lean, and that LoopQuantumCosmologyBounceTest notes is not built in-repo, is now a kernel object: the unique solution of the counting equation, located in a window 10\u207b\u2074 wide.",
+      "ref": "Meissner, Class. Quantum Grav. 21, 5245 (2004); Domagala & Lewandowski, Class. Quantum Grav. 21, 5233 (2004)",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -68264,6 +69291,25 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+      "id": "magic_state_distillation_threshold",
+      "label": "Bravyi\u2013Kitaev 15-to-1 distillation threshold as the root of an explicit sextic",
+      "domain": "quantum_info",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "quantum_algorithm_benchmarks_test"
+      ],
+      "desc": "Takes the Bravyi\u2013Kitaev output-error map of the 15-to-1 magic-state distillation protocol, epsOut(\u03b5) = (1 \u2212 15y\u2077 + 15y\u2078 \u2212 y\u00b9\u2075)/(2(1 + 15y\u2078)) with y = 1 \u2212 2\u03b5 (their eq. 36), rederives it from the weight distribution of the 15-bit Hamming code (counted in the kernel; which error patterns the protocol accepts and which it lets through is the paper's analysis, taken as given), and proves that one round lowers the error exactly when y(1 \u2212 y\u00b2)q(y\u00b2) < 0 for the palindromic sextic q(z) = 1 + z + z\u00b2 \u2212 14z\u00b3 + z\u2074 + z\u2075 + z\u2076. q has exactly one root in (0, 1); the matching error rate \u03b5* is the unique fixed point of the map in (0, 1/2), lies in [0.1414802, 0.1414803], and has a closed form in radicals. Iterating the map drives the error to 0 when \u03b5 < \u03b5* and to 1/2 when \u03b5 > \u03b5*. The in-tree literal 0.1415 is \u03b5* rounded to four digits but lies above it, so one round at \u03b5 = 0.1415 raises the error.",
+      "relevance": "The 0.8585 fidelity band edge of the magic-state benchmark was a four-digit number attributed to Bravyi\u2013Kitaev, who print only \u03b5\u2080 \u2248 0.141 and the root fidelity F_H \u2248 0.927. It now sits next to a kernel-proved root, and the comparison shows the attributed edge lies 1.97\u00d710\u207b\u2075 to 1.98\u00d710\u207b\u2075 on the non-distilling side. The H-type fidelities reported by the experiment the node cites (Ye et al., PRL 131, 210603 (2023), reporting 0.8771 \u00b1 0.0009 and 0.9090 \u00b1 0.0009) clear the derived edge, and the threshold Ye et al. quote, 0.859, is 1 \u2212 \u03b5* to three digits. The node's own record of that experiment (0.95 \u00b1 0.01) does not match the paper (audit U62__empirical-008).",
+      "diffRationale": "Polynomial identities closed by ring and field_simp, exact rational evaluations by norm_num, existence by the intermediate value theorem, uniqueness by reducing the palindromic sextic to a cubic in z + 1/z, the code's weight distribution by a kernel-evaluated recursive count bridged to a Finset cardinality. No project axioms.",
+      "ref": "Bravyi & Kitaev, Phys. Rev. A 71, 022316 (2005), arXiv:quant-ph/0403025, eqs. (35)\u2013(36) and Lemma 1",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -68816,6 +69862,39 @@
         {
           "title": "Validation as Proof (methodology paper)",
           "url": "https://physproof.thisness.us/validation-as-proof",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "id": "sat_popper_cell_binomial",
+      "label": "Random 3-SAT Popper cell, sampling step in the kernel (iid count, Bernoulli, union-bound tail)",
+      "domain": "information_theory",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "sat_hardness_test",
+        "random_sat_first_moment"
+      ],
+      "desc": "The Popper cell of Validation/SATHardnessTest.lean (200 random 3-SAT formulas at n = 60, \u03b1 = 7, none satisfiable) rested on a cited step, \"Markov's inequality itself is cited, not formalized\" (sat3_markov_falsifier). This module does that step by counting. Two hundred independent uniform draws from a finite type A are one uniform point of the function type Fin 200 \u2192 A, so the probability that the sample hits a set S is a ratio of finite cardinalities. Proved for every finite type A, every S \u2286 A and every N (no nonemptiness or size hypotheses) \u2014 (i) hitTuples_card and hitFraction_eq: exactly |A|^N \u2212 (|A| \u2212 |S|)^N tuples hit S, a fraction of exactly 1 \u2212 (1 \u2212 |S|/|A|)^N; (ii) one_sub_one_sub_pow_le: 1 \u2212 (1 \u2212 p)^N \u2264 N\u00b7p for every p \u2264 2 (Bernoulli via Mathlib's one_add_mul_le_pow), so the hit fraction is at most N\u00b7|S|/|A|; (iii) tailTuples_card_le and tailFraction_le: at most C(N,k)\u00b7|S|^k\u00b7|A|^(N\u2212k) tuples hit S at least k times (union over the k-subsets of positions). Specialized to model W (S = RandomSAT.satisfiable 60 420): popper_hitFraction_eq gives the exact 1 \u2212 (1 \u2212 satProb 60 420)^200, popper_hitFraction_lt bounds it below 10\u207b\u00b3 through satProb_le and first_moment_n60_alpha7, and popper_tail_le_markov_form proves, for every k \u2265 1, the inequality P(count \u2265 k) \u2264 E/k that sat3_markov_falsifier used, with E = 200\u00b72^60\u00b7(7/8)^420 the first-moment ceiling, as a union bound (P(count \u2265 k) \u2264 E^k), not through Markov's inequality (Mathlib's measure-theoretic MeasureTheory.mul_meas_ge_le_lintegral\u2080 is not invoked; this finite counting model is not connected to it). Sat3PopperCellTest registers the \u03b1 = 7 count row against the band [0, 0.999], and popper_band_exit_fraction_lt proves that a count leaves that band exactly when some sampled formula is satisfiable, an event of probability below 10\u207b\u00b3 under model W. At \u03b1 = 5.5, a55_tailFraction_lt gives P(count \u2265 45) \u2264 C(200,45)\u00b70.085^45 < 10\u207b\u00b3, and Sat3TailBandN60A55Test registers that count row against [0, 44], not against the row's expectation band [0, 16.81]: from that first-moment ceiling Markov's inequality gives only P(count \u2265 17) \u2264 16.81/17 \u2248 0.99, a tail bound at a useless level, and at 10\u207b\u00b3 it certifies no band [0, K] with K < 200, since 16.81/k \u2265 0.084 for every k \u2264 200 (arithmetic only; Markov is not invoked here). Controls: the level 10\u207b\u2074 is not certified (the ceiling is 1.014\u00b710\u207b\u2074), no band [0, K] with K \u2264 43 is certified at 10\u207b\u00b3 with the constant satProb 60 330 \u2264 0.085 (tail_bands_le_43_not_certified, all 44 cases evaluated), Bernoulli fails without p \u2264 2 (p = 4, N = 3), and the union bound is not an equality in general (exact 3/4 against the bound 1 at |A| = 2, |S| = 1, N = 2). That the sampler scripts/sat-hardness.py draws iid model-W formulas, and that its DPLL solver reports satisfiability correctly, are empirical assumptions, not theorems. Zero sorrys, zero axioms.",
+      "relevance": "A falsification test is only as strong as the probability statement behind its band. Before this module the \u03b1 = 7 cell's band was justified by an expected value plus a cited inequality; now the probability that the band is exited under the model is a kernel-checked rational inequality, and the only things the lab supplies are the count itself and the claim that the generator samples the model. The same counting lemma gives a tail band for any count row, which is the honest replacement for registering an expectation as if it were a prediction interval.",
+      "diffRationale": "Finite counting on a Pi type (Fintype.piFinset, Fintype.card_piFinset_const, Finset.card_compl, Finset.prod_ite, Finset.card_biUnion_le over Finset.powersetCard), Bernoulli from Mathlib's one_add_mul_le_pow, the binomial ceiling C(N,k) \u2264 N^k (Nat.choose_le_pow), and exact rational arithmetic: C(200,45) is evaluated through Nat.choose_eq_descFactorial_div_factorial and norm_num's factorial extension. The model enters only through RandomSAT.satProb, satProb_le and the two in-tree numeric cells. Zero sorrys, zero axioms.",
+      "ref": "Franco & Paull, Discrete Appl. Math. 5, 77 (1983); Popper, The Logic of Scientific Discovery (1959); PhysProof scripts/sat-hardness.py (seed 20260910, session 904)",
+      "url": "https://physproof.thisness.us/p-vs-np",
+      "links": [
+        {
+          "title": "The Polynomial Haystack, Compiled (paper)",
+          "url": "https://physproof.thisness.us/p-vs-np",
+          "type": "paper"
+        },
+        {
+          "title": "Franco & Paull 1983, Probabilistic analysis of the Davis Putnam procedure",
+          "url": "https://doi.org/10.1016/0166-218X(83)90017-3",
           "type": "paper"
         }
       ],

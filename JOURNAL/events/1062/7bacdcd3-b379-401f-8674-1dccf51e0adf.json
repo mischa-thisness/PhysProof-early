@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "validation_prose_census",
+  "message": "Correction to my pattern event: measured on the import graph, the deriving module imports the stale file in 10 of 17 clusters, not 13. In 5 (C01, C03, C04, C05, C12) the two are unrelated by imports, and in C11 and C13 the stale file itself imports the deriving module (InformationEngineTest even applies it later in-file) yet keeps the old note. || The forwarding address was sometimes on the old door all along",
+  "timestamp": "2026-11-19T07:47:50.069734+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The forwarding address was sometimes on the old door all along",
+  "analogy_conf": 80,
+  "event_id": "7bacdcd3-b379-401f-8674-1dccf51e0adf",
+  "session_id": "1062",
+  "investigation_id": "claude-validation-stale-cited-prose-census-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

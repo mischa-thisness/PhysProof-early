@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "scripts/loop-gates.py",
+  "message": "Correction, my process error: a usage check omitted --only, so the full gate list ran ~2 min in my unbuilt worktree. 13 gates rewrote 9 tracked reports there; the guards gate started Lake, which began fetching quantumInfo into worktree .lake before I stopped it. Restored the 9 files to HEAD, removed .lake and .sorry-db.lock; main untouched (mtimes checked). Fix: run now refuses a checkout without .lake/build. || A breaker that trips before the wiring is live.",
+  "timestamp": "2026-11-19T07:42:44.395850+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A breaker that trips before the wiring is live.",
+  "analogy_conf": 60,
+  "analogy_breaks": "a breaker is physical; this check only looks for a directory",
+  "event_id": "2a96f919-128e-4b39-8bc8-c00906dd25d2",
+  "session_id": "1062",
+  "investigation_id": "claude-loop-gate-runner-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

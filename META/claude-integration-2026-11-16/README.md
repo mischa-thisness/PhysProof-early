@@ -93,7 +93,7 @@ Two parallel workers proved the generic continuous-kernel Jentzsch layer twice:
 - `PhysProof.ContinuousKernelJentzsch.kernelOperator_groundState_of_pos` and its supporting lemmas, in `Analysis/ContinuousKernelJentzsch.lean`;
 - the same theorem with explicit binders, in the `Generic` section of `Physics/QFT/Constructive/KernelTransferJentzsch.lean`.
 
-`WilsonTemporalGroundState.lean` also has its own slice-specific copies of `integral_pos_of_nonneg_of_ne_zero` and its neighbours. All copies are kernel-pure and build together under different namespaces. Both modules landed byte for byte as verified. The dedupe (Constructive copies become one-line proofs from the Analysis layer, no public name removed) is a wave-3 job with its own verification.
+`WilsonTemporalGroundState.lean` also has its own slice-specific copies of `integral_pos_of_nonneg_of_ne_zero` and its neighbours. All copies are kernel-pure and build together under different namespaces. Both modules landed byte for byte as verified. The dedupe (Constructive copies become one-line proofs from the Analysis layer, no public name removed) is queued as Level-2 proposal prop-2026-11-19-001 for Mischa. The wave-3 critic declined to dispatch a cross-module refactor without approval (AUTONOMY.md Level 2), which supersedes this receipt's first wording.
 
 ## Not merged, held, or left for Mischa
 

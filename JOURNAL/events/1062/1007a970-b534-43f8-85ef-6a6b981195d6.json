@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "hammingWeightCount_values",
+  "message": "Kernel counting without native_decide: a naive 2^15 scan took ~50 s per weight; splitting on the top bit (count(k+1,s,w) = count(k,s,w) + count(k, s xor (k+1), w-1)) and pruning w>k cut all 16 weights to ~8 s, and the same recursion is the induction that proves the counter equals a Finset card. || Count a crowd by halves, and the halving is also the proof you counted right.",
+  "timestamp": "2026-11-19T01:25:55.884244+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Count a crowd by halves, and the halving is also the proof you counted right.",
+  "analogy_conf": 80,
+  "event_id": "1007a970-b534-43f8-85ef-6a6b981195d6",
+  "session_id": "1062",
+  "investigation_id": "claude-magic-state-15to1-threshold-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

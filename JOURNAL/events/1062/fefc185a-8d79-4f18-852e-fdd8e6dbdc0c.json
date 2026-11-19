@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "simultaneous_dirichlet",
+  "message": "simultaneous_dirichlet checks clean: for theta in R^D and M>0 there is 1<=m<=M^D with every |m theta_k - p_k| < 1/M (strict, stronger than the <= asked). Pigeonhole: M^D+1 multiples, M^D boxes Ico 0 M per axis via floor(fract*M). phase_recurrence follows: all D phases e^{-iE_k t} within delta of 1 at some t >= T0, t = m*max(T0,1). Axioms: propext, choice, Quot.sound. || Drop M^D+1 marbles into M^D cups: two share a cup, and their gap is the recurrence time.",
+  "timestamp": "2026-11-19T04:13:18.473900+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Drop M^D+1 marbles into M^D cups: two share a cup, and their gap is the recurrence time.",
+  "analogy_conf": 80,
+  "event_id": "fefc185a-8d79-4f18-852e-fdd8e6dbdc0c",
+  "session_id": "1062",
+  "investigation_id": "claude-quantum-recurrence-psi-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

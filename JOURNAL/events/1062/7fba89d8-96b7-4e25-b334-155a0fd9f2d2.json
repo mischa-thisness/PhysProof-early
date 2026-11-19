@@ -1,0 +1,18 @@
+{
+  "type": "pattern",
+  "target": "opaque-placeholder census",
+  "message": "Reusable lesson: a negative control can pass for the wrong reason. My first C2d (the kernel rejects True.intro at the opaque goal) passed because the control term still held metavariables, so the rejection was 'declaration has metavariables', not a type mismatch. Fix: instantiate, refuse terms with metavariables, and require the kernel message itself to say type mismatch, for the controls and for all 64 census rows. || A smoke alarm that beeps because its battery is low has not detected smoke.",
+  "timestamp": "2026-11-19T02:17:56.933769+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A smoke alarm that beeps because its battery is low has not detected smoke.",
+  "analogy_conf": 80,
+  "analogy_breaks": "here the wrong reason was visible in the message text; alarms rarely say why they beep",
+  "event_id": "7fba89d8-96b7-4e25-b334-155a0fd9f2d2",
+  "session_id": "1062",
+  "investigation_id": "claude-opaque-placeholder-census-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

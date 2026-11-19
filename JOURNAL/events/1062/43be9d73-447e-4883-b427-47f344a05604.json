@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "named vs run",
+  "message": "Review correction to struggle 27b7951d and pattern bf3881c6: test-dashboard-freshness.py's 9 cases do run. test-census-contract-root-module.py loads it and its load_tests hook adds DashboardCensusTests; make test and test-proof-evidence name that file (ran it: 18 tests, the 9 among them). So 4 of the 16 Makefile-unnamed test files run, not 3. Also 3 early events, not 2, rated analogies 3-4 on a 0-100 scale. || A guest list that misses plus-ones: the name is absent, the guest is at the party.",
+  "timestamp": "2026-11-19T08:49:35.791639+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A guest list that misses plus-ones: the name is absent, the guest is at the party.",
+  "analogy_conf": 70,
+  "event_id": "43be9d73-447e-4883-b427-47f344a05604",
+  "session_id": "1062",
+  "investigation_id": "claude-test-wiring-census-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

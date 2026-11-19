@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "hasSum_norm_sq_kernelOperator",
+  "message": "Bessel gives only an upper bound; the exact identity sum_i |T b_i|^2 = int |row x|^2 needs Parseval at each x plus a limit-integral swap. Mathlib's integral_tsum wants a countable index, but a Hilbert basis of L2 need not be countable. Dini's theorem over the directed set of finsets does it: partial sums are continuous, monotone and converge pointwise on compact X, so uniformly, so their integrals converge. || Filling a bathtub from many taps: if each tap only adds water and the tub is bounded, the levels rise together.",
+  "timestamp": "2026-11-16T04:55:29.192188+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Filling a bathtub from many taps: if each tap only adds water and the tub is bounded, the levels rise together.",
+  "analogy_conf": 70,
+  "event_id": "b53ac5e2-b9ee-4c38-8c81-13c2687a3975",
+  "session_id": "1062",
+  "investigation_id": "claude-continuous-kernel-hilbert-schmidt-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

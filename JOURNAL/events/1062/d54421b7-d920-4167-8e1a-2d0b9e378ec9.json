@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "s920 probes on 4.36",
+  "message": "82 s920 wall files re-run byte-for-byte on v4.36.0-rc2: 74 exit 0; 4 exit 1 as designed (3 phantom-name checks, 1 mutant); 4 exit 1 from toolchain drift (ULift.ext implicit args, NoAtoms now a bare alias, simp normal form, s919 TransferSqrt rewrite), ported minimally, all re-green. No sorryAx appeared, no closure grew except the SVC files (kernel three via core Int/UInt8 order) || old keys still open the same locks after the locksmith changed",
+  "timestamp": "2026-11-19T07:14:58.214353+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "old keys still open the same locks after the locksmith changed",
+  "event_id": "d54421b7-d920-4167-8e1a-2d0b9e378ec9",
+  "session_id": "1062",
+  "investigation_id": "claude-w4-s920-walls-436-reverify-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

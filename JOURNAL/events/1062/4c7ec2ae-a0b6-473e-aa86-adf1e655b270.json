@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "mutant_riemann_continuity",
+  "message": "Mutant: weaken DifferentiableAt to ContinuousAt in the Riemann step. Lean rejects: 'argument hd has type ContinuousAt ... expected DifferentiableAt' at Mathlib's removable-singularity call. The kernel refutation (CW false without hd) is the decisive control; this mutant only shows where hd is consumed. || The lock needs the exact key; a key-shaped stick does not turn.",
+  "timestamp": "2026-11-19T06:57:52.369670+00:00",
+  "git_hash": "c7db9809b",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "The lock needs the exact key; a key-shaped stick does not turn.",
+  "analogy_conf": 75,
+  "event_id": "4c7ec2ae-a0b6-473e-aa86-adf1e655b270",
+  "session_id": "1062",
+  "investigation_id": "claude-riemann-casorati-weierstrass-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

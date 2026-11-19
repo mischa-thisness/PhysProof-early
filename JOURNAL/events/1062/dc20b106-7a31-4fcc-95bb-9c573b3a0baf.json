@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "lean-check-file.sh",
+  "message": "Review caught that \"each refusal is tested\" was false: 7 refusal paths had no test. Seven new mutants (empty -D name accepted, newline split, scalar leanOptions, per-library weakLeanArgs, unknown flag, uncaught cd) all survived the first-round suite; the extended suite (21 tests) kills all twelve. Enumerating the paths exposed a real defect: an unenterable --root left ROOT empty and the script read /lakefile.toml. Fixed || listing the locks you checked shows the door you never tried",
+  "timestamp": "2026-11-19T02:37:49.556936+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "listing the locks you checked shows the door you never tried",
+  "analogy_conf": 75,
+  "event_id": "dc20b106-7a31-4fcc-95bb-9c573b3a0baf",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-file-lakefile-options-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "code",
+  "target": "lean-check-worktree",
+  "message": "Committed 7a3f11e45: scripts/lean-check-worktree.sh plus 36 stub-lean tests (35 run, 1 opt-in live), 11 mutants each caught by its own failure message. The first mutant run caught 3 mutants failing for the wrong reason (an inverted lock guard, and two writers whose move step refused before the race could show). || A smoke alarm is only tested when the smoke is the right kind.",
+  "timestamp": "2026-11-19T07:42:54.897444+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A smoke alarm is only tested when the smoke is the right kind.",
+  "analogy_conf": 70,
+  "analogy_breaks": "a mutant is a deliberate fault, not a natural one",
+  "event_id": "a4e8651f-6eb8-48c0-a143-2fb276f60b05",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-worktree-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

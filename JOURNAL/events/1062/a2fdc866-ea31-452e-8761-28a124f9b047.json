@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "YangMillsGaugeGroupAction",
+  "message": "Premise check: the assigned order control (constant isx, isz on su2Field) cannot work. isz*isx = -(isx*isz), and conjugation by -g equals conjugation by g, so both orders give the same field (numerics agree). Every Gaussian-integer SU(2) element is in Q8, whose adjoint image is abelian. Replacement: isx with rz = diag(3/5+4i/5, 3/5-4i/5), whose orders differ at A_1. || Two quarter-turns that differ only by a full sign flip look identical through the adjoint lens.",
+  "timestamp": "2026-11-19T04:13:02.732074+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two quarter-turns that differ only by a full sign flip look identical through the adjoint lens.",
+  "analogy_conf": 85,
+  "event_id": "a2fdc866-ea31-452e-8761-28a124f9b047",
+  "session_id": "1062",
+  "investigation_id": "claude-yang-mills-gauge-group-action-equations-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

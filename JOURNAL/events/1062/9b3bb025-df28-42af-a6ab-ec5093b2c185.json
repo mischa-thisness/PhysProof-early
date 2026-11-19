@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "raiseOp_lowerOp",
+  "message": "First build failed: 'fun m => (m : ℂ) * ψ m' elaborated the binder m as ℂ from the ascription, so ψ m was ill-typed. Reusable rule: in a statement about ℕ-indexed sequences, annotate the binder (fun m : ℕ => ...). Second lesson: write √(m+1) as Real.sqrt ↑(m+1), not √↑m + 1. Then raiseOp after lowerOp lands on syntactically identical casts and √x·√x = x closes with no push_cast juggling. || Write the house number on the envelope, not just the street. The sorting machine guessed the wrong kind of address.",
+  "timestamp": "2026-11-19T07:03:16.075522+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Write the house number on the envelope, not just the street. The sorting machine guessed the wrong kind of address.",
+  "analogy_conf": 80,
+  "event_id": "9b3bb025-df28-42af-a6ab-ec5093b2c185",
+  "session_id": "1062",
+  "investigation_id": "claude-graphene-dirac-landau-levels-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

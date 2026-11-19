@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "kepler_ellipse_not_schwarzschild_orbit",
+  "message": "Review caught an overclaim: the old Kepler control fixed Darwin's E², L² and rate 1, so it refuted one pairing only. Repaired: for e≠0, p≠0 the ellipse u=(1+e cos φ)/p solves u′²=F(u) for NO M, E², L². Hinge: F carries 2Me³/p³·cos³φ while u′² is quadratic in cos φ; the third divided difference at cos φ=1,−1,0,1/2 isolates it. || Four sample points expose a hidden cubic: no tuning of two constants can cancel it.",
+  "timestamp": "2026-11-19T02:48:05.271528+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Four sample points expose a hidden cubic: no tuning of two constants can cancel it.",
+  "event_id": "b3ac7778-9700-4fd8-a5f8-c8a7dcbd6a1e",
+  "session_id": "1062",
+  "investigation_id": "claude-schwarzschild-perihelion-darwin-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

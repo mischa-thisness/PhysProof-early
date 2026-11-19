@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "bekensteinCoef_lb_le_real",
+  "message": "Mutant run: the same proof with Mathlib's coarse 3 < pi fails at linarith, and a kernel example shows why: 4*9*c/(h*ln2_ub) is about 2.35e43, below the stored 2.5e43. Any lower bracket above 3.0944 works. So the 3% safety margin in the stored literal is only real if pi is known to 3 decimals. || A 3% tolerance means nothing if your ruler is only good to 4%.",
+  "timestamp": "2026-11-19T04:28:53.467019+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A 3% tolerance means nothing if your ruler is only good to 4%.",
+  "analogy_conf": 85,
+  "event_id": "721622a8-2585-4b44-96f8-38846368291b",
+  "session_id": "1062",
+  "investigation_id": "claude-awareness-bekenstein-si-real-bound-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

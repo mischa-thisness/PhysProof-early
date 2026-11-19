@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "META/claude-atlas-size-report-2026-11-19/build-sources.json",
+  "message": "Second catch: I had written that main's atlas input tree was unrecorded, so d1e7780fc was an assumption. The manifest's sources.gitHead records d1e7780fc for main and ec9d45d7c for wave 3, and no PhysProof/*.lean file changes from ec9d45d7c to 2bba46ffd. Now tools/build-sources.py reads both into the README; only working-tree cleanliness stays unrecorded. || I called a parcel unlabelled without turning it over; the label was on the back.",
+  "timestamp": "2026-11-19T08:44:22.935618+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "I called a parcel unlabelled without turning it over; the label was on the back.",
+  "analogy_conf": 85,
+  "event_id": "06458557-e4d1-466e-9e9d-7982a56bd01e",
+  "session_id": "1062",
+  "investigation_id": "claude-atlas-size-report-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

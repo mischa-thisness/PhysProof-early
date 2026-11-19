@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "quantum_landauer_qubit",
+  "message": "Correction to the auto figure caption 'erasing one bit costs at least kT ln 2': the kernel proves beta*Q >= log 2 - S(rho'_S) for a fair qubit, any unitary, any finite Gibbs bath. A full-rank bath never lets the bit be fully erased (the rank of rho x gamma survives the unitary), so S(rho'_S) > 0 and the bound sits strictly below log 2; that rank step is in the docstring, not formalized. || The invoice charges for the order actually made, not for a clean slate the bath cannot deliver.",
+  "timestamp": "2026-11-19T02:30:03.459584+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "The invoice charges for the order actually made, not for a clean slate the bath cannot deliver.",
+  "analogy_conf": 65,
+  "event_id": "2c26d7d0-96b2-4d07-8a76-cde43964a12c",
+  "session_id": "1062",
+  "investigation_id": "claude-quantum-landauer-reeb-wolf-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

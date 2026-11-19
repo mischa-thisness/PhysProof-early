@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "lean-check-worktree",
+  "message": "A stub's write model is a premise, not a detail. Two write mutants had been caught under a stub that wrote -o in place through links, as Lean never does. Fix: the stub defaults to Lean's traced tmp-then-rename; the in-place writer stays as an explicit pessimistic variant. The wrapper mutant is now caught by the no-olean gap alone, and a new test shows the direct-write mutant harmless under the real model. LEAN_CHECK_SLOT_POLL must now be a positive decimal: '.', '1..' made the slot wait spin. || Test the bridge with the trucks that use it.",
+  "timestamp": "2026-11-19T08:47:24.627049+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Test the bridge with the trucks that use it.",
+  "analogy_conf": 65,
+  "event_id": "12854118-241a-4ae9-932b-7d21495fa839",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-worktree-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

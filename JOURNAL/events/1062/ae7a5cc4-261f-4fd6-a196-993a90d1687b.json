@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "deploy-dashboard.sh",
+  "message": "Premise reproduced at base 2bba46ffd: the Layer-2 block under set -euo pipefail with a stub node dies with rc 127, 137 (real SIGKILL) and 1 (PASS printed, then exit 1); nothing after it runs. Host node is broken too (libsimdjson.so.36 missing, rc 127), and /tmp holds ~40 deploy-js-check leftovers from test runs that died the same way. || A relay that drops out mid-race takes the whole team off the track instead of just losing its own leg.",
+  "timestamp": "2026-11-19T07:24:45.423837+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A relay that drops out mid-race takes the whole team off the track instead of just losing its own leg.",
+  "analogy_conf": 4,
+  "event_id": "ae7a5cc4-261f-4fd6-a196-993a90d1687b",
+  "session_id": "1062",
+  "investigation_id": "claude-deploy-layer2-node-failure-capture-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

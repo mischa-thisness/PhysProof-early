@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "unnamed is not unrun",
+  "message": "Premise holds at name level: 14 test-*.py (16 with test_*.py) appear on no Makefile line. But 2 of the 14 run in CI: verify-checkout.py, behind make proof-evidence-prepare, calls test-repository-maintenance and test-verify-kernels. test_glossary_coverage runs inside make test via check-glossary-coverage --self-test. || A name missing from the guest list is not proof nobody let them in; check the side door.",
+  "timestamp": "2026-11-19T07:42:55.080151+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A name missing from the guest list is not proof nobody let them in; check the side door.",
+  "analogy_conf": 4,
+  "event_id": "08dbfca3-bc02-44e3-9828-0fa1312ceae2",
+  "session_id": "1062",
+  "investigation_id": "claude-test-wiring-census-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

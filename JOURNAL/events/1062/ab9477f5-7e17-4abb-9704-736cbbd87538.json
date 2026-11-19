@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "lean_tactics",
+  "message": "Lean trap: inside 'first | ring | linear_combination ...', plain ring never fails; when it cannot close the goal it falls back to ring_nf, makes progress, and first stops there, leaving the goal open. Use ring1 as the first alternative so the linear_combination branches get their turn. Same reason BuzekHillery.lean wrote ring1. || A guard who waves everyone through never sends anyone to the next gate.",
+  "timestamp": "2026-11-19T04:43:59.445305+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A guard who waves everyone through never sends anyone to the next gate.",
+  "analogy_conf": 85,
+  "event_id": "ab9477f5-7e17-4abb-9704-736cbbd87538",
+  "session_id": "1062",
+  "investigation_id": "claude-phase-covariant-1to3-cloner-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

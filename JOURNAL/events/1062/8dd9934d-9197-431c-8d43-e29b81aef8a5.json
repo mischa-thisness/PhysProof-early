@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "TimeSymmetryFourier",
+  "message": "Plan: write p_a(t)-p_a(-t) as a finite sum over energy gaps w of 2i*Im(c_w)*e^{iwt}, c_w the eq. 25 sum. Evenness then forces every Im c_w=0 by Dedekind independence of the characters t->e^{iwt} (Mathlib linearIndependent_monoidHom). Same route weighted by log d_a gives an exact S_QB criterion. || A chord is silent only if every note in it is silent: distinct pitches cannot cancel each other.",
+  "timestamp": "2026-11-19T06:52:36.942609+00:00",
+  "git_hash": "c7db9809b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A chord is silent only if every note in it is silent: distinct pitches cannot cancel each other.",
+  "analogy_conf": 75,
+  "event_id": "8dd9934d-9197-431c-8d43-e29b81aef8a5",
+  "session_id": "1062",
+  "investigation_id": "claude-qcu-bounce-symmetry-fourier-iff-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "MutantOnePointDefect",
+  "message": "First run of the one-point mutant failed for the wrong reason: a Type mismatch between Fintype.decidablePiFintype and Classical.decEq inside Function.update, not the false claim. Pinning the instance with a local let makes it fail on exactly the two false goals, ContinuousOn bumped (closure cptTube) and 0 = 1, and a must-pass twin proves both false. Read a must-fail log before recording it. || A smoke alarm that went off because of a dead battery, not smoke.",
+  "timestamp": "2026-11-19T04:21:23.255574+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A smoke alarm that went off because of a dead battery, not smoke.",
+  "analogy_conf": 85,
+  "event_id": "c8414a74-60a0-4aee-932b-a10d12b8650c",
+  "session_id": "1062",
+  "investigation_id": "claude-rq5-unbounded-witness-uniqueness-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

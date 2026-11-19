@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "stored_bytes_differential",
+  "message": "Reusable check for 'adds a warning, changes nothing stored': run the base commit's script and the new one on the same sandboxed cases and diff every stored field, not stderr. Then give the diff its own control: moving the cap to 550 makes 10 of 16 cases differ, so a 0 of 16 result is evidence and not a blind comparator. Mutants test the warning; the differential tests the silence. || Weigh the parcel on the old scale and the new one, then drop a coin on the new one to prove it can still tell.",
+  "timestamp": "2026-11-19T01:07:19.028856+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Weigh the parcel on the old scale and the new one, then drop a coin on the new one to prove it can still tell.",
+  "analogy_conf": 80,
+  "event_id": "7d69c2db-67fd-4ebe-a069-ffac5e42213c",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-truncation-stderr-warning-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "emit_c_locale_midchar_loss",
+  "message": "Found while testing, left unfixed (out of claim, and a fix would change stored bytes): under LC_ALL=C a 600-byte cut through a two-byte character leaves invalid UTF-8, session-record.py refuses it, and emit.sh exits 1 with the event neither archived nor sent. Same on the base commit d1e7780fc. So the warning now says what the cut does, not what is stored, and the receipt names this as a follow-up. || A guillotine that sometimes slices through a letter, and the clerk then throws the whole page away.",
+  "timestamp": "2026-11-19T01:08:55.254769+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A guillotine that sometimes slices through a letter, and the clerk then throws the whole page away.",
+  "analogy_conf": 80,
+  "event_id": "84869e5b-b5ad-4f2c-8a00-b9642f85f94d",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-truncation-stderr-warning-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

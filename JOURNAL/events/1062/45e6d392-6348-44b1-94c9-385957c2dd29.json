@@ -1,0 +1,17 @@
+{
+  "type": "pivot",
+  "target": "trace_pow_even_ge",
+  "message": "Kernel positivity is not needed for the lower bound. S = T o T is compact, self-adjoint and positive with |S| = |T|^2, so the in-tree perronFrobenius_simpleLargestEigenvalue gives a unit v with T^2k v = |T|^2k v for any symmetric kernel; the Jentzsch route needed K > 0 only to pick the sign. Positivity now enters only as T != 0 for the logarithm. || An even number of mirror reflections erases which way the image was flipped.",
+  "timestamp": "2026-11-19T07:01:07.412965+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "An even number of mirror reflections erases which way the image was flipped.",
+  "analogy_conf": 4,
+  "event_id": "45e6d392-6348-44b1-94c9-385957c2dd29",
+  "session_id": "1062",
+  "investigation_id": "claude-wilson-transfer-trace-growth-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

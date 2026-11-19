@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "loop-receipt.py",
+  "message": "Hard part: receipts are free-form JSON written by 128 different runs, so declarations arrive as names, 'Foo.bar (def)', 'A.{x, y}', 'instance C T', prose, or Python function notes. A strict parser fails good receipts; a loose one passes bad ones. The tool reads the common shorthands, warns on prose, and fails only when a name is absent from the files outright. || Reading 128 people's handwriting: you learn the common scrawls and ask about the rest, rather than guessing.",
+  "timestamp": "2026-11-19T07:37:26.304590+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Reading 128 people's handwriting: you learn the common scrawls and ask about the rest, rather than guessing.",
+  "analogy_conf": 70,
+  "event_id": "d55cf783-6cb4-4434-ad9f-2190ebc8396c",
+  "session_id": "1062",
+  "investigation_id": "claude-loop-receipt-toolkit-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

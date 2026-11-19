@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "469cb8fd37591595e5d889b91f72481a9adbdc88f977218140e690f28f28e27f",
+  "source_fingerprint": "c5c069ccf8d3f2e87255939522758da0ac467d8bd1a8894396e748fe1c144e8c",
   "hub": {
     "name": "PhysProof.unified_validation_with_quantum_protocols",
     "file": "PhysProof/Validation/Unified.lean",
@@ -36,19 +36,19 @@
     "denominator": 18
   },
   "counts": {
-    "rows": 373,
-    "registered": 263,
+    "rows": 376,
+    "registered": 265,
     "reviewed": 246,
     "source_audited": 7,
-    "predictions": 250,
-    "bands": 61,
-    "refutations": 88,
+    "predictions": 258,
+    "bands": 62,
+    "refutations": 93,
     "domains": {
       "information_theory": 47,
       "other": 88,
       "condensed_matter": 28,
       "cosmology_gravity": 42,
-      "particle_physics": 89,
+      "particle_physics": 92,
       "quantum_info": 45,
       "quantum_gravity": 34
     }
@@ -36071,6 +36071,148 @@
       }
     },
     {
+      "name": "muonic_hydrogen_lamb_shift_2013",
+      "display_name": "Muonic hydrogen 2S-2P Lamb shift (CREMA, Antognini et al. 2013)",
+      "lean_def": "muonic_hydrogen_lamb_shift_2013",
+      "value": 202.3706,
+      "uncertainty": 0.0023,
+      "unit": "meV",
+      "theory_bound": "[202.36605, 202.37731]",
+      "theory_bound_name": "Antognini 2013 theory evaluated over the CODATA-2022 1-sigma proton radius",
+      "reference": "Antognini et al., Science 339, 417 (2013)",
+      "doi": "10.1126/science.1230016",
+      "year": 2013,
+      "lab": "PSI (CREMA collaboration)",
+      "source_file": "MuonicHydrogenProtonRadius.lean",
+      "domain": "particle_physics",
+      "dashboard_id": "muonic_hydrogen_proton_radius",
+      "phase": 10,
+      "witness_level": "stub",
+      "source_path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "id": "muonic_hydrogen_lamb_shift_2013-504aea06",
+      "measurement": {
+        "name": "PhysProof.muonic_hydrogen_lamb_shift_2013",
+        "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+        "line": 226
+      },
+      "claims": [
+        {
+          "name": "PhysProof.muonicLambShiftCodata2022Test_consistent",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+          "line": 1264,
+          "kind": "prediction",
+          "bound": "MuonicHydrogen.lambShiftBandOf proton_charge_radius"
+        },
+        {
+          "name": "PhysProof.muonic_lamb_shift_refutes_codata2010_radius",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+          "line": 1286,
+          "kind": "refutation",
+          "bound": "(MuonicHydrogen.lambShiftBandOf proton_charge_radius_codata2010)"
+        },
+        {
+          "name": "PhysProof.muonic_lamb_shift_refutes_leading_order_theory",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+          "line": 1354,
+          "kind": "refutation",
+          "bound": "(MuonicHydrogen.leadingOrderBandOf proton_charge_radius)"
+        }
+      ],
+      "registered": true,
+      "metadata_pass": true,
+      "source_leads": [],
+      "review_status": "unreviewed",
+      "trail": [
+        {
+          "name": "PhysProof.muonic_hydrogen_lamb_shift_2013",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+          "line": 226,
+          "role": "observation",
+          "label": "Recorded input"
+        },
+        {
+          "name": "PhysProof.muonicLambShiftCodata2022Test_consistent",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+          "line": 1264,
+          "kind": "prediction",
+          "bound": "MuonicHydrogen.lambShiftBandOf proton_charge_radius",
+          "role": "comparison",
+          "label": "Registered comparison"
+        },
+        {
+          "name": "PhysProof.unified_validation_with_quantum_protocols",
+          "file": "PhysProof/Validation/Unified.lean",
+          "line": 247,
+          "role": "assembly",
+          "label": "Single theorem"
+        }
+      ]
+    },
+    {
+      "name": "proton_charge_radius_codata2010",
+      "display_name": "Proton charge radius (CODATA 2010, electronic data)",
+      "lean_def": "proton_charge_radius_codata2010",
+      "value": 0.8775,
+      "uncertainty": 0.0051,
+      "unit": "fm",
+      "theory_bound": "[0.84, 0.842]",
+      "theory_bound_name": "Muonic-hydrogen radius band: every nonnegative root of the 2013 Lamb-shift theory with all four inputs in their 1-sigma boxes (MuonicHydrogen.muonic_radius_band_1sigma)",
+      "reference": "Mohr, Taylor & Newell (CODATA 2010), Rev. Mod. Phys. 84, 1527 (2012)",
+      "doi": "10.1103/RevModPhys.84.1527",
+      "year": 2012,
+      "lab": "CODATA Task Group",
+      "source_file": "MuonicHydrogenProtonRadius.lean",
+      "domain": "particle_physics",
+      "dashboard_id": "muonic_hydrogen_proton_radius",
+      "phase": 10,
+      "witness_level": "stub",
+      "source_path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "id": "proton_charge_radius_codata2010-a4aedf17",
+      "measurement": {
+        "name": "PhysProof.proton_charge_radius_codata2010",
+        "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+        "line": 241
+      },
+      "claims": [
+        {
+          "name": "PhysProof.proton_radius_codata2010_outside_muonic_band",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+          "line": 1326,
+          "kind": "refutation",
+          "bound": "(Set.Icc (84 / 100 : ℝ) (842 / 1000))"
+        }
+      ],
+      "registered": false,
+      "metadata_pass": false,
+      "source_leads": [],
+      "review_status": "unreviewed",
+      "trail": [
+        {
+          "name": "PhysProof.proton_charge_radius_codata2010",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+          "line": 241,
+          "role": "observation",
+          "label": "Recorded input"
+        },
+        {
+          "name": "PhysProof.proton_radius_codata2010_outside_muonic_band",
+          "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+          "line": 1326,
+          "kind": "refutation",
+          "bound": "(Set.Icc (84 / 100 : ℝ) (842 / 1000))",
+          "role": "comparison",
+          "label": "Registered refutation"
+        },
+        {
+          "name": "PhysProof.unified_validation_with_quantum_protocols",
+          "file": "PhysProof/Validation/Unified.lean",
+          "line": 247,
+          "role": "assembly",
+          "label": "Single theorem"
+        }
+      ]
+    },
+    {
       "name": "neutrino_mass_katrin",
       "display_name": "Neutrino mass upper bound (KATRIN 2025, 259 days)",
       "lean_def": "neutrino_mass_katrin",
@@ -36667,6 +36809,97 @@
         "inputs_note": "Published experimental values and uncertainties transcribed as exact rationals in PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean.",
         "limits": "Evaluates exact rational interval enclosures and algebraic identities at leading order."
       }
+    },
+    {
+      "name": "positronium_1s_2s_fee1993_order_alpha4",
+      "display_name": "Positronium 1³S₁-2³S₁ interval (Fee 1993) vs the O(mα⁴) prediction",
+      "lean_def": "positronium_1s_2s_fee1993",
+      "value": 1233607216400000.0,
+      "uncertainty": 3200000.0,
+      "unit": "Hz",
+      "theory_bound": "[1233606262400000, 1233611196700000]",
+      "theory_bound_name": "positroniumOrderAlpha4Test_consistent — the O(mα⁴) prediction (3/8)R∞c − (719/3072)·2R∞cα² (positroniumPrediction_1s_2s_alpha4_matches_derived) at tolerance 2e-6, literal band locked inside ν₄(1 ± 2e-6) by positronium_alpha4_band_lock; the same prediction at 1e-6 is refuted by positronium_alpha4_not_consistent_at_1e6",
+      "reference": "Fee et al., Phys. Rev. Lett. 70, 1397 (1993)",
+      "doi": "10.1103/PhysRevLett.70.1397",
+      "year": 1993,
+      "lab": "Bell Labs / University of Michigan",
+      "source_file": "PositroniumOrderAlphaFour.lean",
+      "domain": "particle_physics",
+      "dashboard_id": "positronium_order_alpha_four",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "id": "positronium_1s_2s_fee1993-bd426c75",
+      "measurement": {
+        "name": "positronium_1s_2s_fee1993",
+        "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+        "line": 24,
+        "reference_only": true
+      },
+      "claims": [
+        {
+          "name": "PhysProof.positroniumOrderAlpha4Test_consistent",
+          "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+          "line": 431,
+          "kind": "prediction",
+          "bound": "Set.Icc (1233606262400000 : ℝ) 1233611196700000"
+        },
+        {
+          "name": "PhysProof.positronium_alpha4_consistent_at_hydrogen_tolerance",
+          "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+          "line": 442,
+          "kind": "band",
+          "bound": "(Set.Icc ((positroniumPrediction_1s_2s_alpha4 * (1 - bohrTolerance) : ℚ) : ℝ)\n        ((positroniumPrediction_1s_2s_alpha4 * (1 + bohrTolerance) : ℚ) : ℝ))"
+        },
+        {
+          "name": "PhysProof.positronium_alpha4_not_consistent_at_1e6",
+          "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+          "line": 476,
+          "kind": "refutation",
+          "bound": "(Set.Icc ((positroniumPrediction_1s_2s_alpha4 * (1 - 1 / 10 ^ 6) : ℚ) : ℝ)\n        ((positroniumPrediction_1s_2s_alpha4 * (1 + 1 / 10 ^ 6) : ℚ) : ℝ))"
+        }
+      ],
+      "registered": true,
+      "metadata_pass": true,
+      "source_leads": [
+        {
+          "name": "PhysProof.positroniumPrediction_1s_2s_alpha4_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+          "line": 325
+        },
+        {
+          "name": "PhysProof.positronium_ground_hfs_alpha4_matches_derived",
+          "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+          "line": 565
+        }
+      ],
+      "review_status": "unreviewed",
+      "trail": [
+        {
+          "name": "positronium_1s_2s_fee1993",
+          "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+          "line": 24,
+          "reference_only": true,
+          "role": "observation",
+          "label": "Benchmark annotation"
+        },
+        {
+          "name": "PhysProof.positroniumOrderAlpha4Test_consistent",
+          "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+          "line": 431,
+          "kind": "prediction",
+          "bound": "Set.Icc (1233606262400000 : ℝ) 1233611196700000",
+          "role": "comparison",
+          "label": "Registered comparison"
+        },
+        {
+          "name": "PhysProof.unified_validation_with_quantum_protocols",
+          "file": "PhysProof/Validation/Unified.lean",
+          "line": 247,
+          "role": "assembly",
+          "label": "Single theorem"
+        }
+      ]
     },
     {
       "name": "strong_coupling_mz",

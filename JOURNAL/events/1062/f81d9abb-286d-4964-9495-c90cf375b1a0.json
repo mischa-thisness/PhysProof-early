@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "JentzschPowerIteration",
+  "message": "Five planted mutants (drop u>=0, weaken overlap>0 to !=0, factor 2->1, improving->preserving, drop delta>=0) each fail to elaborate, and each also has a kernel-checked refutation theorem with a concrete counterexample, so the failure is the false claim, not a typo. Factor 2 is needed: x=-1/2, u=1, c=1 on R gives 2 > 3/2. || A lock tested by trying wrong keys AND showing each wrong key is really wrong.",
+  "timestamp": "2026-11-19T07:01:28.930863+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A lock tested by trying wrong keys AND showing each wrong key is really wrong.",
+  "analogy_conf": 70,
+  "event_id": "f81d9abb-286d-4964-9495-c90cf375b1a0",
+  "session_id": "1062",
+  "investigation_id": "claude-jentzsch-power-iteration-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

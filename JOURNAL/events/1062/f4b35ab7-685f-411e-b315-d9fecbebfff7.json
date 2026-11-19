@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "scripts/lint-name-existence.py",
+  "message": "Pattern: a detector that treats every token in scripts/ as an existing referent can be silenced by any new script that merely mentions the name. My regex held the literal key out_of_scope, which cleared 2 advisory findings in Papers/bootstrap/predrafting about an unrelated pillar-criteria.json key (415 -> 413). Respelled out_of[_]scope: same match, lint findings now identical with my files present or hidden. || A guest list that admits anyone whose name is written anywhere in the building.",
+  "timestamp": "2026-11-19T08:45:35.588408+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A guest list that admits anyone whose name is written anywhere in the building.",
+  "analogy_conf": 75,
+  "event_id": "f4b35ab7-685f-411e-b315-d9fecbebfff7",
+  "session_id": "1062",
+  "investigation_id": "claude-receipt-followup-ledger-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

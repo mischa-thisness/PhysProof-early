@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "ThermoLandauerAchievability",
+  "message": "Correction to my earlier explain event: the kernel does not prove Q_N rises with N. It proves log 2 - h(1/(2N+2)) <= Q_N <= h(N/(2N+2)) < log 2 and Q_N -> log 2. Monotonicity is numerically plausible only; the docstrings now say it is unproved. || We know the walls of the corridor and where it ends, not that every step goes forward.",
+  "timestamp": "2026-11-19T08:15:07.268354+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "We know the walls of the corridor and where it ends, not that every step goes forward.",
+  "analogy_conf": 75,
+  "event_id": "f40830ad-2444-49a2-8617-b7529a580a96",
+  "session_id": "1062",
+  "investigation_id": "claude-awareness-landauer-sequential-achievability-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

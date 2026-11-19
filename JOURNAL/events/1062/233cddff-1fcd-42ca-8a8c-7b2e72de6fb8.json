@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "Jentzsch.inner_pow_sub_le",
+  "message": "The two power lemmas differ in one hypothesis. ||T^n w|| <= delta^n ||w|| on v0-perp needs no sign on delta: delta < 0 forces v0-perp = {0}. The matrix-element bound |<f,T^n g> - ev0^n <f,v0><v0,g>| <= delta^n ||f|| ||g|| does need 0 <= delta: on R with T = id, delta = -1, n = 1 it reads 0 <= -1. Kernel-checked as inner_pow_sub_le_fails_without_nonneg. || A rule about an empty room is true for any headcount, even a negative one",
+  "timestamp": "2026-11-16T05:01:49.704347+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A rule about an empty room is true for any headcount, even a negative one",
+  "analogy_conf": 75,
+  "event_id": "233cddff-1fcd-42ca-8a8c-7b2e72de6fb8",
+  "session_id": "1062",
+  "investigation_id": "claude-continuous-kernel-jentzsch-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

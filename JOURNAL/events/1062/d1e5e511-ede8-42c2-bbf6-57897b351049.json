@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "integral_impact_kernel",
+  "message": "Junk-value check: at b = 0 the integrand is 0 and Lean's 2/0 = 0, so the kernel statement holds there too. The hypothesis b != 0 is used, but it excludes only a degenerate case, and the docstring says so instead of implying it is load-bearing. Where a hypothesis is load-bearing (M != 0 in the window, since 0/0 = 0), a kernel refutation proves it. || Check whether the guard rail ever touches the car before calling it a safety feature.",
+  "timestamp": "2026-11-19T04:38:44.220162+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Check whether the guard rail ever touches the car before calling it a safety feature.",
+  "analogy_conf": 80,
+  "event_id": "d1e5e511-ede8-42c2-bbf6-57897b351049",
+  "session_id": "1062",
+  "investigation_id": "claude-ppn-weak-field-deflection-integral-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

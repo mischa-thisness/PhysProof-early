@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "scripts/loop-gates.py",
+  "message": "Review caught a fail-open: --no-zopfli reported Zopfli absent yet passed an exported PHYSPROOF_ATLAS_ZOPFLI_PYTHON to the gate, and the builder's .venv fallback could still fire, so a real budget FAIL was labelled ENV. Fix: gates get the variable set to /dev/null, which the builder rejects, and each gate's state is recomputed from the env it got, by the builder's own lookup. Mutant M9 shows unsetting it is not enough. || The form said no calculators while one sat in the pocket.",
+  "timestamp": "2026-11-19T08:40:43.688359+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The form said no calculators while one sat in the pocket.",
+  "analogy_conf": 75,
+  "event_id": "84b96b46-a7d8-4ab3-affe-8b8c2ca3dd33",
+  "session_id": "1062",
+  "investigation_id": "claude-loop-gate-runner-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

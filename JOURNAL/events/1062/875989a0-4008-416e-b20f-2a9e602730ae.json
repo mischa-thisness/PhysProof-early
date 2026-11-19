@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "swap_residual_entropy_tendsto_zero",
+  "message": "Hinge found: gibbsState b (eps*H) = gibbsState (b*eps) H, so widening the gap is cooling. Qubit Gibbs weights p1 = e^{-b} p0 <= e^{-b}, and S = negMulLog p0 + negMulLog p1 is continuous, so S -> negMulLog 1 + negMulLog 0 = 0. Local check green first try, axioms clean. || Stretching the energy ladder and chilling the bath are the same knob: the bit's leftover doubt drains away either way.",
+  "timestamp": "2026-11-19T04:26:46.216933+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Stretching the energy ladder and chilling the bath are the same knob: the bit's leftover doubt drains away either way.",
+  "analogy_conf": 85,
+  "event_id": "875989a0-4008-416e-b20f-2a9e602730ae",
+  "session_id": "1062",
+  "investigation_id": "claude-awareness-landauer-floor-tight-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

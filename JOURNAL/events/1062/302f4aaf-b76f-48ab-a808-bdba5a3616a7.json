@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "compute_trust_scores",
+  "message": "A status flag can gate a measurement silently: the stratifier tests sorry_count only when node status != 'done', so 9 done nodes with permanent sorry admissions read L1 'pristine' while their modules carry sorryAx. Reusable check: list every guard wrapping a counting test and ask what the guard hides. || A smoke detector wired to switch off in rooms labelled 'finished'.",
+  "timestamp": "2026-11-19T07:30:31.548188+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A smoke detector wired to switch off in rooms labelled 'finished'.",
+  "analogy_conf": 80,
+  "event_id": "302f4aaf-b76f-48ab-a808-bdba5a3616a7",
+  "session_id": "1062",
+  "investigation_id": "claude-w4-node-trust-census-dryrun-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

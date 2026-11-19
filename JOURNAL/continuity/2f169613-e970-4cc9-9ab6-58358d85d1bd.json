@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "kind": "followup",
+ "author": "Claude Code worker (Opus 5.5); recorded by Claude Code loop integrator (Opus 5.5)",
+ "session_id": "1062",
+ "subject": {
+  "kind": "decision",
+  "id": "s967-one-step-slice-transfer-prerequisite"
+ },
+ "status": "revised",
+ "summary": "The prerequisite is built, and session 1062 answered more of it. Session 1061 landed WilsonTemporalTransfer.lean: a one-step slice-to-slice operator for SU(N) Wilson theory in temporal gauge, distinct from the link-reflection Gram operator. It is bounded, self-adjoint and positive, with a CFC square root. Session 1062 added the following, all on one finite periodic spatial torus:\n- WilsonTemporalConstantState: for N >= 2, L >= 2 and beta > 0, the constant state is an eigenvector exactly when ds < 2.\n- WilsonTemporalGroundState: at every real beta, the real-L2 operator has a unique a.e.-positive ground state and some delta < ||T|| bounding it on the complement. Delta is not estimated.\n- WilsonTransferComplexGroundStates: the same on complex L2, with n-step decay.\n- WilsonTemporalVacuum: that ground state is gauge invariant (the group form of Gauss's law).\n- WilsonSquareRootGroundStates (wave 4): the square root has eigenvalue sqrt||T|| and gap sqrt(delta).\nStill not decided: any estimate of delta, uniformity in volume, and any continuum or mass-gap statement. The Gauss-law projection is not imposed on the operator itself. Queued work should start from these modules.",
+ "evidence": [
+  {
+   "label": "Temporal-gauge slice operator",
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalTransfer.lean"
+  },
+  {
+   "label": "Constant-state decision",
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalConstantState.lean"
+  },
+  {
+   "label": "Real-L2 ground state",
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalGroundState.lean"
+  },
+  {
+   "label": "Complex ground states and decay",
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferComplexGroundStates.lean"
+  },
+  {
+   "label": "Gauge-invariant vacuum",
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalVacuum.lean"
+  },
+  {
+   "label": "Square-root ground states",
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonSquareRootGroundStates.lean"
+  },
+  {
+   "label": "Session 1062 journal",
+   "path": "JOURNAL/session-1062.md"
+  }
+ ],
+ "id": "2f169613-e970-4cc9-9ab6-58358d85d1bd",
+ "recorded_at": "2026-11-16T04:05:27.357595Z"
+}

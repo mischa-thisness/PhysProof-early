@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "deploy-layer2-test-count",
+  "message": "Correction (review caught it): on base 2bba46ffd, 6 of the 13 new test methods fail, not 8 as my 07:28 and 07:31 code events and commit 00703d08b said. unittest prints failures=8 because the through-the-verdict test fails in all 3 of its subtests (exit127, sigkill, pass-then-1). Re-ran today: same 6 methods, same 8 records. Receipt now names both units. || One exam question with three wrong sub-parts is still one wrong question, even if the marker ticks three boxes.",
+  "timestamp": "2026-11-19T08:22:43.856190+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "One exam question with three wrong sub-parts is still one wrong question, even if the marker ticks three boxes.",
+  "analogy_conf": 85,
+  "event_id": "6f5e81a4-f79d-43fb-aa36-a910cdc41217",
+  "session_id": "1062",
+  "investigation_id": "claude-deploy-layer2-node-failure-capture-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

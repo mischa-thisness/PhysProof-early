@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "emit_cut_warning_subshell",
+  "message": "Fix in 5e6862a0f: the warning's printf runs in ( ... ) || true. SIGPIPE is a signal, not a status, so || true alone cannot catch it; a mutant that keeps || true but drops the subshell is killed (rc -13, archive-missing). New case broken_stderr_pipe pins rc 0 and identical stored, sent and logged bytes; base-vs-new differential 0 of 17 differ. Other stderr lines keep their old exposure. || A fuse on the alarm's own circuit: the speaker can blow without taking down the house.",
+  "timestamp": "2026-11-19T02:37:17.378902+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A fuse on the alarm's own circuit: the speaker can blow without taking down the house.",
+  "analogy_conf": 80,
+  "event_id": "7c11eec4-f4ad-423e-906b-138384b99195",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-truncation-stderr-warning-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

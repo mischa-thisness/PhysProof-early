@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "loop-receipt-universe-suffix",
+  "message": "Fix: DECL_RE now captures a name as non-empty dot-separated components, so '.{u}' ends it; fixture adds theorem poly_thm.{u} and structure PolyBox.{v}, and a mutant restoring the old capture must fail the clean receipt. Resweep of waves 1-3 at merged heads: 110 PASS / 18 WARN (was 109/19); declaration_only_mentioned 2 receipts / 70 findings, both names built by metaprograms (addDecl, elab). || Recalibrated the nicked ruler, then re-measured every table it touched; one verdict changed.",
+  "timestamp": "2026-11-19T08:29:27.001989+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Recalibrated the nicked ruler, then re-measured every table it touched; one verdict changed.",
+  "analogy_conf": 80,
+  "event_id": "529d7876-0af6-4434-903e-4a9530a61a57",
+  "session_id": "1062",
+  "investigation_id": "claude-loop-receipt-toolkit-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

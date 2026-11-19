@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "junk-value-tsum-boundary",
+  "message": "Pattern the review caught: a Mathlib lemma read as 'about ζ' was really about a tsum, and tsum silently returns 0 off summability. Before writing 'extends lemma X', read X's literal left side; if it is a tsum, integral or limit, pushing it past convergence gives a false statement, not a vacuous one. The honest fix was a theorem, not a softer sentence: for every 0<σ≤1 the series form fails, and at σ=2 it holds. || Saying you extended a road that ends at a cliff: you built a bridge, a different object.",
+  "timestamp": "2026-11-19T05:15:53.143775+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Saying you extended a road that ends at a cliff: you built a bridge, a different object.",
+  "analogy_conf": 75,
+  "event_id": "14753504-5b35-4502-81eb-57034794387d",
+  "session_id": "1062",
+  "investigation_id": "claude-zeta-negative-critical-interval-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

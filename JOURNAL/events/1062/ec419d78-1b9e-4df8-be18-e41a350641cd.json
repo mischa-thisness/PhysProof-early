@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "kernelOperator_isHilbertSchmidt",
+  "message": "Plan: (T_K f)(x) = <row x, f> with row x the conjugated kernel slice. For any orthonormal family v and finite s, sum_i |<row x, v_i>|^2 <= |row x|^2 (Bessel, pointwise in x); integrate over X to get sum_i |T v_i|^2 <= mu(X)(|incl| |K|)^2. Bounded partial sums give summability for every orthonormal family. || Shine a lamp through finitely many slits: total light out never exceeds the lamp, whatever slits you cut.",
+  "timestamp": "2026-11-16T04:50:19.613228+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Shine a lamp through finitely many slits: total light out never exceeds the lamp, whatever slits you cut.",
+  "analogy_conf": 80,
+  "event_id": "ec419d78-1b9e-4df8-be18-e41a350641cd",
+  "session_id": "1062",
+  "investigation_id": "claude-continuous-kernel-hilbert-schmidt-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

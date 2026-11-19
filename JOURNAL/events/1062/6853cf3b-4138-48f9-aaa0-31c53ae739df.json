@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "TimeSymmetryFourier",
+  "message": "The necessity proof needs no reindexing w -> -w. Hermiticity (Coarsegraining.herm) already makes <psi|Pi_a|psi> real, so p_a(-t) equals the conjugate of its own Fourier sum, and p_a(t)-p_a(-t) = sum_w 2i*Im(c_w)*e^{iwt} falls out in two lines. Idempotency and completeness play no role. || A mirror image of a real photo is still real: conjugating reverses time for free.",
+  "timestamp": "2026-11-19T06:56:52.363703+00:00",
+  "git_hash": "c7db9809b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A mirror image of a real photo is still real: conjugating reverses time for free.",
+  "analogy_conf": 70,
+  "event_id": "6853cf3b-4138-48f9-aaa0-31c53ae739df",
+  "session_id": "1062",
+  "investigation_id": "claude-qcu-bounce-symmetry-fourier-iff-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

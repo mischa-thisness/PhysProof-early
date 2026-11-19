@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "gaussian-moments-all-orders",
+  "message": "Plan: one ODE instead of 2k derivatives. The mgf M(t)=exp(vt²/2) obeys M'=vtM; Leibniz at t=0 gives M^(n+2)(0)=(n+1)v·M^(n)(0), so E[X^(n+2)]=(n+1)v·E[X^n] for all n, and induction yields (2k-1)‼vᵏ and vanishing odd moments. Weak dual: transport by the one-point law; odd correlations by ω↦-ω symmetry + Minlos uniqueness. || One rule climbs the whole ladder instead of building each rung by hand.",
+  "timestamp": "2026-11-19T07:04:40.981302+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "One rule climbs the whole ladder instead of building each rung by hand.",
+  "analogy_conf": 4,
+  "event_id": "3619281d-3df3-4e68-891f-38eef0f02198",
+  "session_id": "1062",
+  "investigation_id": "claude-gaussian-moments-all-orders-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "insight",
+  "target": "lean-check-file.sh",
+  "message": "Read Lake 4.36 source: lake env only loads the workspace and spawns lean, so no option reaches it; the build passes options through --setup JSON, and Lean strips weak. after imports in reparseOptions, the same path a -D flag takes. Lean defaults differ on four of six: maxHeartbeats 200000, autoImplicit true, maxSynthPendingDepth 1, the lint set off. || Same oven, different thermostat dial",
+  "timestamp": "2026-11-19T01:05:33.608422+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Same oven, different thermostat dial",
+  "event_id": "c9ba6566-0cc4-4da0-8076-babc965f0404",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-file-lakefile-options-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

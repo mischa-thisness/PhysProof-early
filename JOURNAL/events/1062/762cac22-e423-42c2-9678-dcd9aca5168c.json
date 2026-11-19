@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "emit_truncation_warning",
+  "message": "Committed 4515a241a: _emit_cut_warning runs just before each cut, from the same ${#VAR} the cut uses, prints field, total, kept, dropped and unit to stderr, and leaves exit status and stored bytes alone. 16 sandboxed cases pin the archive, the transport payload and the log line; 10 mutants (removed, stdout, off by one, at cap, unit, cap, cut, env overrides) each fail the check they target. || The same doorman who trims long coats now tells each guest how many centimetres went.",
+  "timestamp": "2026-11-19T01:06:03.651528+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The same doorman who trims long coats now tells each guest how many centimetres went.",
+  "analogy_conf": 80,
+  "event_id": "762cac22-e423-42c2-9678-dcd9aca5168c",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-truncation-stderr-warning-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "struggle",
+  "target": "WilsonSquareRootGroundStates",
+  "message": "The hard part was not the analysis but Mathlib's junk values: CFC.sqrt of a non-positive operator silently returns 0, so every positivity hypothesis is load-bearing and invisible. TransferMatrixL2's sqrtTransferL2 is defined for every beta and S; the ground-state theorem for it is honest only under IsPositive, and the Bool kernel shows a full Jentzsch ground state whose square root is junk. || A calculator that answers 0 for the square root of a negative number never errors; it just lies quietly.",
+  "timestamp": "2026-11-19T07:08:00.125287+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A calculator that answers 0 for the square root of a negative number never errors; it just lies quietly.",
+  "analogy_conf": 70,
+  "analogy_breaks": "Mathlib documents the junk value; it is a convention, not a bug",
+  "event_id": "c3f83ec5-a6a1-4fa5-afef-bb39f7d44ad7",
+  "session_id": "1062",
+  "investigation_id": "claude-wilson-sqrt-ground-states-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

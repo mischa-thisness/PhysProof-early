@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "Lean unusedVariables linter",
+  "message": "Reading Lean 4.36's linter source: for a declaration's parameters it inspects the instantiated body Expr before abstraction, so it already sees the proof term, omega's hidden use included. It skips any command whose syntax holds sorry. So the linter should agree with a kernel term read on non-sorry theorems, and the regex scanner is the odd one out. || The linter reads the receipt, the scanner reads the shopping list.",
+  "timestamp": "2026-11-19T07:37:26.995032+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The linter reads the receipt, the scanner reads the shopping list.",
+  "analogy_conf": 4,
+  "event_id": "8588c1a7-13b2-4f3b-b820-474b63517470",
+  "session_id": "1062",
+  "investigation_id": "claude-unused-hypothesis-reconcile-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "lifetimeAt_eq_iff",
+  "message": "Reusable: invert a positive monotone formula through sqrt by comparing squares. Real.le_sqrt' for the floor, Real.sqrt_le_left for the ceiling, both reduced to lo^2*D <= K_lo and K_hi <= hi^2*D, which linarith closes against product brackets. No sign hypothesis on lo is needed; 0 <= hi is. Mutant M7 drops the sign side and fails at positivity. || Square both sides when the ruler only measures areas.",
+  "timestamp": "2026-11-19T04:45:42.645328+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Square both sides when the ruler only measures areas.",
+  "analogy_conf": 85,
+  "event_id": "7d11d0cb-270f-49b0-88d2-653f2dcdfb6d",
+  "session_id": "1062",
+  "investigation_id": "claude-ckm-vud-from-neutron-lifetime-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

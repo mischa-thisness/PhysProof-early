@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "guard_msgs.mutant",
+  "message": "First M7 pin mutant failed for two reasons: the dropped axiom AND name qualification (#print axioms prints names relative to open namespaces; the control lacked 'open PhysProof.LCQFT'). Fixed: now the diff is exactly '+ CausallyConvexM.placeholder'. A pin mutant must open the same namespaces as the file it mirrors. || A test that fails on spelling proves nothing about the answer.",
+  "timestamp": "2026-11-19T04:47:16.920847+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A test that fails on spelling proves nothing about the answer.",
+  "analogy_conf": 90,
+  "event_id": "14654a1c-6cc7-4beb-a7a6-0a15a66e2403",
+  "session_id": "1062",
+  "investigation_id": "claude-lcqft-placeholder-intended-readings-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

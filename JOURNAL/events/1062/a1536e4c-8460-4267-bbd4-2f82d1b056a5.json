@@ -1,0 +1,16 @@
+{
+  "type": "error",
+  "target": "WilsonSquareRootGroundStates",
+  "message": "Mutant suite, failing as intended: M1 (gap delta instead of sqrt delta) stalls at the unsolved goal 'sqrt delta <= delta', false at delta=1/4; M2 (drop 0<=T) dies on CFC.norm_sqrt's side goal '0 <= T'. Kernel refutations, pure axioms: eigenvalue ||T|| instead of sqrt||T|| (diag(4,1/4): sqrt T e0 = 2 e0, not 4 e0), and dropping 0<=r in sqrt_eigenspace_simple (T=0, r=-1).",
+  "timestamp": "2026-11-19T07:07:33.830921+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "(diag(4,1/4): sqrt T e0 = 2 e0, not 4 e0), and dropping 0<=r in sqrt_eigenspace_simple (T=0, r=-1).",
+  "event_id": "a1536e4c-8460-4267-bbd4-2f82d1b056a5",
+  "session_id": "1062",
+  "investigation_id": "claude-wilson-sqrt-ground-states-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

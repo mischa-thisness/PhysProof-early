@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "TermCheck.lean",
+  "message": "Stage: local check, pending integration (repair round). The repaired TermCheck passes its gate (4 controls; 2 ties where the kernel accepts the falsity witness as a proof of not-T', T' the statement dropBinder builds), reproduces every R, C and X row of the first run, and keeps 64 of 64 certificates. Six mutants killed, two of them full-file runs that now print zero rows. META only. || The inspector now locks the gate before the line starts, not after.",
+  "timestamp": "2026-11-19T08:46:00.909253+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The inspector now locks the gate before the line starts, not after.",
+  "analogy_conf": 80,
+  "event_id": "6bdf717c-c61a-4c5f-8995-1efc7df62719",
+  "session_id": "1062",
+  "investigation_id": "claude-unused-hypothesis-reconcile-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

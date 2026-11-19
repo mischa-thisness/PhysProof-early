@@ -1,0 +1,17 @@
+{
+  "type": "attempt",
+  "target": "integral x^4 d N(0,v) = 3 v^2",
+  "message": "Scratch check green in 1.5 s: Mathlib's iteratedDeriv_mgf_zero at n = 4 plus four hand-chained HasDerivAt steps of exp(a t^2): f' = 2at f, f'' = (2a + 4a^2t^2) f, f''' = (12a^2 t + 8a^3 t^3) f, f''''(0) = 12a^2 = 3v^2 with a = v/2. The risk note (iteratedDeriv is fiddly) did not bite. || The bell curve's fourth moment falls out of differentiating its generating function four times and reading the constant.",
+  "timestamp": "2026-11-19T04:13:06.433427+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The bell curve's fourth moment falls out of differentiating its generating function four times and reading the constant.",
+  "analogy_conf": 80,
+  "event_id": "dff76c28-6d92-4d2c-b4d7-3b54a9aff24a",
+  "session_id": "1062",
+  "investigation_id": "claude-gaussian-isserlis-four-point-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

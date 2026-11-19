@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "lint-name-existence.py",
+  "message": "Default-mode equivalence, measured not asserted: the 1b787c6a0 script and the edited one, each in its own symlink mirror, give byte-equal stdout, equal exit codes (0, 0, 1 under --strict) and byte-equal report files in --summary, text and --summary --strict. A planted '!' in the summary line flips the check to unequal, so the control can fail. || Swap the meter's casing, then read both against the same source to the last digit. Breaks down where: equal on this tree is not equal on every tree.",
+  "timestamp": "2026-11-19T04:43:30.513469+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Swap the meter's casing, then read both against the same source to the last digit. Breaks down where: equal on this tree is not equal on every tree.",
+  "analogy_conf": 70,
+  "event_id": "a6f9af0b-99ad-4cb6-b848-8de01932cc0c",
+  "session_id": "1062",
+  "investigation_id": "claude-name-existence-json-scan-mode-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

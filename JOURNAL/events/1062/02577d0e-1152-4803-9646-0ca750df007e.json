@@ -1,0 +1,18 @@
+{
+  "type": "pivot",
+  "target": "lean-check-worktree",
+  "message": "Stale rule changed from the scout's HEAD+mtime to a fingerprint of all 1357 mirrored files (path, size, mtime, inode): a one-module rebuild leaves the root olean's mtime alone, and main's HEAD moved 2bba46ffd -> dbdf44b2b in wave 4 on two commits touching no .lean. Fingerprint drift refuses; HEAD drift only warns. || Check the ingredients, not the date on the menu.",
+  "timestamp": "2026-11-19T07:36:04.574888+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Check the ingredients, not the date on the menu.",
+  "analogy_conf": 70,
+  "analogy_breaks": "a menu date can matter when the kitchen is mid-rebuild, which neither check sees",
+  "event_id": "02577d0e-1152-4803-9646-0ca750df007e",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-worktree-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

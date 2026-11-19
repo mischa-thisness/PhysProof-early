@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "lean-check-file.sh",
+  "message": "Side trap found while reading Lake: lake env loads the workspace, and loading clones every manifest package missing from .lake/packages. A single-file check run from a fresh worktree would start cloning Mathlib. The script now refuses first; on this worker worktree it refused with the ten missing package dirs listed. || Check the pantry before the recipe sends you shopping",
+  "timestamp": "2026-11-19T01:05:34.370678+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Check the pantry before the recipe sends you shopping",
+  "event_id": "ba3202c4-7c19-4404-8fe3-c864ad7b0e1d",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-file-lakefile-options-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

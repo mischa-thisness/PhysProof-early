@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "boseIntegral_eq_fails_at_one",
+  "message": "At s=1 the identity is not just unproved but false in Lean: 1/(e^t-1) ~ 1/t is not integrable, so the Bochner integral is 0, while Mathlib assigns zeta(1) the finite value (gamma - log 4pi)/2, nonzero since gamma<2/3<1<log 4pi. So 1<Re s is load-bearing, and that is now a kernel-checked control. || A recipe that says 'bake at any temperature above 1': at exactly 1 the oven reads zero, not the cake.",
+  "timestamp": "2026-11-19T04:15:28.084513+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A recipe that says 'bake at any temperature above 1': at exactly 1 the oven reads zero, not the cake.",
+  "analogy_conf": 85,
+  "event_id": "2386c3b4-33d4-4ed9-a5d0-2f24d2c7ae86",
+  "session_id": "1062",
+  "investigation_id": "claude-bose-einstein-integrals-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

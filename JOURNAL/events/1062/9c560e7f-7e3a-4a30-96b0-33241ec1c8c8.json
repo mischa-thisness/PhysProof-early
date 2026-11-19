@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "t-infra-audit",
+  "message": "The hard boundary: t-infra-audit fails 3 subtests with '127 != 0', and its deploy snippet calls node, so it is probably the same broken node. But the gate's own command ran, and its log cannot show that nothing else failed. Labelling it ENV would let a guess quiet a real alarm, so it stays FAIL with a hint, and a human makes the call. || A doctor who suspects the lab mixed up a sample still orders the retest.",
+  "timestamp": "2026-11-19T07:45:57.630862+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A doctor who suspects the lab mixed up a sample still orders the retest.",
+  "analogy_conf": 70,
+  "event_id": "9c560e7f-7e3a-4a30-96b0-33241ec1c8c8",
+  "session_id": "1062",
+  "investigation_id": "claude-loop-gate-runner-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

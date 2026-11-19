@@ -1,0 +1,18 @@
+{
+  "type": "attempt",
+  "target": "test_glossary_publication",
+  "message": "Controls, scratch-only: the gate block moved after the data sync FAILS the order test and the fixture run (events lack 'coverage'); the 2026-11-01 parent script FAILS naming the missing data-sync anchor; three planted test mutants (no presence check, index for rindex, no exactly-once) each turn the new mutation test red. 17 OK on the real script. || Each lock was tried with the wrong key before we trusted it.",
+  "timestamp": "2026-11-19T07:27:09.000865+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Each lock was tried with the wrong key before we trusted it.",
+  "analogy_conf": 80,
+  "analogy_breaks": "mutants cover the anchors I chose, not every way a deploy could be reordered",
+  "event_id": "c3814523-6ee5-40d9-858d-260a35a528ef",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-publication-test-anchor-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

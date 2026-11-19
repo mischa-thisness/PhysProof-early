@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "opaque-placeholder census",
+  "message": "First environment walk (scratch, 7 s): 91 project axioms; 63 conclude an opaque Prop applied to exactly their own binders (the 60 *.placeholder plus the 3 bare Props s919 already checked), 1 applies an opaque to other arguments, 6 are data, 21 other. On all 63 the kernel rejects fun _ => True.intro, and accepts it once the opaque is swapped for its own stored value. || A locked box whose key is taped to its underside.",
+  "timestamp": "2026-11-19T01:53:36.936756+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A locked box whose key is taped to its underside.",
+  "analogy_conf": 4,
+  "event_id": "d25ff363-660b-49f5-b97b-458a2b6cb793",
+  "session_id": "1062",
+  "investigation_id": "claude-opaque-placeholder-census-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

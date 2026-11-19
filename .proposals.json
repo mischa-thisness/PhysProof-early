@@ -1923,6 +1923,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-11-19-001",
+      "created_at": "2026-11-19T04:07:59Z",
+      "expires_at": "2026-12-19T04:07:59Z",
+      "session": 1062,
+      "level": 2,
+      "title": "Dedupe the continuous-kernel Jentzsch layer: Constructive copies become one-line corollaries of Analysis/ContinuousKernelJentzsch",
+      "rationale": "Wave 2 (landed aa90414ac) has two parallel proofs of the same generic theorem. One is PhysProof.ContinuousKernelJentzsch.kernelOperator_groundState_of_pos plus its supporting lemmas (Analysis/ContinuousKernelJentzsch.lean:233-364). The other is the Generic section of Physics/QFT/Constructive/KernelTransferJentzsch.lean:142-252. WilsonTemporalGroundState.lean:166-292 also carries slice-specific copies. All are kernel-pure, and both build under different namespaces. Proposal: replace only the Constructive proofs with calls to the Analysis lemmas (adapters: fun p => hpos p.1 p.2; K implicit vs explicit), keep every public name, binder and statement, and add one import per file. Evidence would be #check @ output before and after, identical; unchanged #print axioms; and a grep showing no caller outside the two files. AUTONOMY.md lists a refactor spanning more than one module as Level 2. The wave-3 critic declined to dispatch it without approval, so it is queued here. Atlas node count is unchanged. Owner: Claude loop integrator. Receipt: META/claude-integration-2026-11-16/README.md 'Known duplication'.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

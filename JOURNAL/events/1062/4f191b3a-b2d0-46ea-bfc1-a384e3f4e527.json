@@ -1,0 +1,18 @@
+{
+  "type": "struggle",
+  "target": "exists_polyBound_of_weakDual",
+  "message": "The hard part was not the analysis but the direction of the bound: continuity hands you a finite supremum of seminorms, and only monotonicity of the p_k (rapidSeminorm_monotone) collapses it to one weight (n+1)^K. Without that, the slowly increasing bound would carry a max over an unknown finite set. The converse needed an index shift 2k to 2k+1 so the dual vector lands in l2. || Many guards at the gate collapse to the strictest one, because the guards are nested.",
+  "timestamp": "2026-11-19T04:21:35.581256+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Many guards at the gate collapse to the strictest one, because the guards are nested.",
+  "analogy_conf": 70,
+  "analogy_breaks": "nesting is exactly monotonicity; for a non-monotone family the collapse fails",
+  "event_id": "4f191b3a-b2d0-46ea-bfc1-a384e3f4e527",
+  "session_id": "1062",
+  "investigation_id": "claude-rapid-decrease-dual-coordinates-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

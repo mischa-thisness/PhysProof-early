@@ -1,0 +1,17 @@
+{
+  "type": "calibration",
+  "target": "emit_cut_test_model",
+  "message": "My first test failed its own C-locale case: it expected msg[:600] in Python characters and wrongly called the byte cut a defect. The script was right and my model was wrong, so the check now cuts in whichever unit the case runs under. A test that encodes the wrong unit would have flagged the honest warning as broken. || I graded the scale for reading kilograms when the shop had set it to pounds; the scale was fine.",
+  "timestamp": "2026-11-19T01:06:02.716392+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "I graded the scale for reading kilograms when the shop had set it to pounds; the scale was fine.",
+  "analogy_conf": 85,
+  "event_id": "09bca793-e6ba-4c5b-94c9-0de0030b858d",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-truncation-stderr-warning-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

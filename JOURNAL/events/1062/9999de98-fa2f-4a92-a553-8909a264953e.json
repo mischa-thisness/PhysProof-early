@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "emit_cut_units",
+  "message": "The 600 cap is not one unit: bash counts ${#MESSAGE} in its locale, so under UTF-8 it cuts characters and under LC_ALL=C bytes; 300 e-acutes + abc is 303 characters but 603 bytes. The warning measures one two-byte character to name the unit the cut actually used. Second find: a '||' gloss is split off before the cut, so its analogy field survives whole. || A ruler marked in inches on one side and centimetres on the other: the warning now reads off the side the scissors used.",
+  "timestamp": "2026-11-19T01:05:13.381008+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A ruler marked in inches on one side and centimetres on the other: the warning now reads off the side the scissors used.",
+  "analogy_conf": 80,
+  "event_id": "9999de98-fa2f-4a92-a553-8909a264953e",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-truncation-stderr-warning-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "lint-name-existence.py",
+  "message": "Plan: in main(), whole-tree scan writes res to --report PATH (default the tracked .name-existence-report.json), then if --json print json.dumps(res, indent=2) and return the unchanged exit code, before --summary (mirrors the --check-records precedence). Test runs two scans into a temp dir and pins the tracked report's sha256, inode and mtime. || Add a second output jack and a 'record to tape here' knob; the needle and the alarm are untouched. Breaks down where: tape is free to rewind, a tracked file is not.",
+  "timestamp": "2026-11-19T04:32:05.518047+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Add a second output jack and a 'record to tape here' knob; the needle and the alarm are untouched. Breaks down where: tape is free to rewind, a tracked file is not.",
+  "analogy_conf": 70,
+  "event_id": "e0d6deb1-bd41-4fa0-8804-133fc3903e01",
+  "session_id": "1062",
+  "investigation_id": "claude-name-existence-json-scan-mode-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

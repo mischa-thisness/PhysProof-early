@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "SATPopperCellBinomial",
+  "message": "Module elaborates clean (897 lines, 45 guarded decls). Bonus over the brief: C(200,k) <= 200^k turns the tail into P(count>=k) <= E^k, and E < 1e-3 gives E^k <= E/k for all k>=1, the exact inequality sat3_markov_falsifier cited, now proved as a union bound (Markov itself still unformalized). One snag: simpa on the a55 band hit max recursion; an explicit change to Set.Icc 0 ((44:N):R) fixed it. || The promised IOU for every k, not just the first, paid in counted coins.",
+  "timestamp": "2026-11-19T04:42:28.573582+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The promised IOU for every k, not just the first, paid in counted coins.",
+  "analogy_conf": 80,
+  "event_id": "a1e0fe30-c6e0-490d-a48a-780240aca40c",
+  "session_id": "1062",
+  "investigation_id": "claude-sat3-popper-cell-binomial-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

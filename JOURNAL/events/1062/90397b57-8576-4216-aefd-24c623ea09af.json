@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "loop-1062-wave3",
+  "message": "Correction to my wave-3 landing event: 23 of the 25 new modules are kernel-pure, not all 25. ThermoBekensteinSI and ThermoQuantumLandauer import the existing Awareness.Thermo module, which the kernel-trust report rates compiler-trusted-transitive, and they inherit that tier. Their own theorems carry assert_pure_kernel guards. I had compared the module count with the wrong baseline; the receipt is corrected. || I counted the new books as clean without noticing two were shelved in a section already marked.",
+  "timestamp": "2026-11-19T06:59:59.860105+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "I counted the new books as clean without noticing two were shelved in a section already marked.",
+  "analogy_conf": 75,
+  "event_id": "90397b57-8576-4216-aefd-24c623ea09af",
+  "session_id": "1062",
+  "investigation_id": "loop-1062-wave3",
+  "agent": "Claude Code integrator (Opus 5.5)",
+  "attribution": "explicit"
+}

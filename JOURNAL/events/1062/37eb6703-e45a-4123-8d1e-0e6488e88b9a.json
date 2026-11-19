@@ -1,0 +1,15 @@
+{
+  "type": "pattern",
+  "target": "tests/test-loop-gates.py",
+  "message": "28 tests green; 6 planted mutants each killed by an assertion on the false claim (budget ENV regardless of Zopfli; loader text ENV at any exit; env leaked into os.environ; no duration normalisation; ALLDONE not ending a block; no Zopfli env passed). Lesson: an assertNotIn on os.environ prints the whole environment when it fails, so the leak test asserts a boolean with its own message. (Earlier plg-conf 4 values meant 4/5, not 4/100.)",
+  "timestamp": "2026-11-19T07:38:56.962637+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "event_id": "37eb6703-e45a-4123-8d1e-0e6488e88b9a",
+  "session_id": "1062",
+  "investigation_id": "claude-loop-gate-runner-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

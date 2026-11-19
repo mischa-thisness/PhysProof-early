@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "deploy-dashboard.sh",
+  "message": "Committed 6f1c22ed1: JS_NODE_RC=0; JS_CHECK=$(node - ...) || JS_NODE_RC=$?; a nonzero status prints 'node checker exited N', fails Layer 2 and PROD_OK, and falls through to Layer 3. New test: 13 cases, 13/13 green with a working node, 11/11 + 2 skipped with the host's broken one; on base 2bba46ffd 8 of them fail. || A referee whose whistle breaks now writes 'no call' on the card instead of stopping the match.",
+  "timestamp": "2026-11-19T07:28:25.100498+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A referee whose whistle breaks now writes 'no call' on the card instead of stopping the match.",
+  "analogy_conf": 80,
+  "event_id": "9ceb0e94-f46c-4602-8f38-8c54816fcc58",
+  "session_id": "1062",
+  "investigation_id": "claude-deploy-layer2-node-failure-capture-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

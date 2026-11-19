@@ -1,19 +1,19 @@
 {
-  "generated": "2026-11-16T03:28:29.270420+00:00",
+  "generated": "2026-11-19T19:03:00.489756+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
-      "DISCRIMINATING": 176,
-      "WEAK": 99,
+      "DISCRIMINATING": 180,
+      "WEAK": 102,
       "NON_DISCRIMINATING": 23,
       "UNFALSIFIABLE_BY_WIDTH": 2,
       "SELF_BANDED_TAUTOLOGY": 185,
-      "UNDEFINED_ZERO_WIDTH": 52,
-      "NEGATED_CLAIM": 124,
+      "UNDEFINED_ZERO_WIDTH": 54,
+      "NEGATED_CLAIM": 128,
       "HYPOTHESIS_POSITION": 39
     },
-    "median_approach_margin_decades": 0.6728,
-    "scored_claims": 300,
+    "median_approach_margin_decades": 0.669,
+    "scored_claims": 307,
     "most_discriminating_top10": [
       {
         "name": "HolevoQubitTest",
@@ -93,6 +93,20 @@
             "site_kind": "consistentWith"
           }
         ]
+      },
+      {
+        "name": "codata2022_inside_muonic_band",
+        "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+        "line": 1197,
+        "class": "DISCRIMINATING",
+        "approach_margin": -1.0658,
+        "slack_decades": 0.1938,
+        "binding_side": "lo",
+        "binding_edge_is_data_set": false,
+        "measurement": "proton_charge_radius",
+        "bound_raw": "Set.Icc (84 / 100 : \u211d) (842 / 1000)",
+        "sites": 1,
+        "also_at": []
       },
       {
         "name": "MMRatioDim6Test",
@@ -193,20 +207,6 @@
             "site_kind": "consistentWith"
           }
         ]
-      },
-      {
-        "name": "m87_shadow_consistent_with_gr",
-        "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
-        "line": 213,
-        "class": "DISCRIMINATING",
-        "approach_margin": -0.7782,
-        "slack_decades": 0.1249,
-        "binding_side": "lo",
-        "binding_edge_is_data_set": false,
-        "measurement": "m87_shadow_diameter",
-        "bound_raw": "Set.Icc (38 : \u211d) 46",
-        "sites": 1,
-        "also_at": []
       }
     ],
     "least_discriminating_top10": [
@@ -12286,7 +12286,7 @@
     {
       "name": "RefutedBound",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 187,
+      "line": 193,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "rivalBand",
@@ -12300,7 +12300,7 @@
     {
       "name": "BandClaim",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 921,
+      "line": 954,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "band",
@@ -12314,7 +12314,7 @@
     {
       "name": "refutation_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1654,
+      "line": 1712,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -12328,7 +12328,7 @@
     {
       "name": "band_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1659,
+      "line": 1717,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -12544,6 +12544,125 @@
           "site_kind": "consistentWith"
         }
       ]
+    },
+    {
+      "name": "MuonicLambShiftCodata2022Test",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1259,
+      "site_kind": "theoreticalBound",
+      "measurement": "muonic_hydrogen_lamb_shift_2013",
+      "bound_raw": "MuonicHydrogen.lambShiftBandOf proton_charge_radius",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
+      "also_at": [
+        {
+          "name": "muonicLambShiftCodata2022Test_consistent",
+          "line": 1266,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "muonic_lamb_shift_refutes_codata2010_radius",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1287,
+      "site_kind": "consistentWith",
+      "measurement": "muonic_hydrogen_lamb_shift_2013",
+      "bound_raw": "(MuonicHydrogen.lambShiftBandOf proton_charge_radius_codata2010)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
+    },
+    {
+      "name": "muonic_lamb_shift_refutes_leading_order_theory",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1355,
+      "site_kind": "consistentWith",
+      "measurement": "muonic_hydrogen_lamb_shift_2013",
+      "bound_raw": "(MuonicHydrogen.leadingOrderBandOf proton_charge_radius)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
+    },
+    {
+      "name": "positronium_alpha4_consistent_at_hydrogen_tolerance",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 443,
+      "site_kind": "consistentWith",
+      "measurement": "positronium_1s_2s_fee1993",
+      "bound_raw": "(Set.Icc ((positroniumPrediction_1s_2s_alpha4 * (1 - bohrTolerance) : \u211a) : \u211d) ((positroniumPrediction_1s_2s_alpha4 * (1 + bohrTolerance) : \u211a",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:positroniumPrediction_1s_2s_alpha4",
+      "also_at": [
+        {
+          "name": "positronium_alpha4_rescues_hydrogen_tolerance",
+          "line": 462,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "positronium_alpha4_not_consistent_at_1e6",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 477,
+      "site_kind": "consistentWith",
+      "measurement": "positronium_1s_2s_fee1993",
+      "bound_raw": "(Set.Icc ((positroniumPrediction_1s_2s_alpha4 * (1 - 1 / 10 ^ 6) : \u211a) : \u211d) ((positroniumPrediction_1s_2s_alpha4 * (1 + 1 / 10 ^ 6) : \u211a) : \u211d)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:positroniumPrediction_1s_2s_alpha4"
+    },
+    {
+      "name": "positronium_alpha4_at_1e6_refuted",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 490,
+      "site_kind": "consistentWith",
+      "measurement": "positronium_1s_2s_fee1993",
+      "bound_raw": "(Set.Icc ((positroniumPrediction_1s_2s_alpha4 * (1 - 1 / 10 ^ 6) : \u211a) : \u211d) ((positroniumPrediction_1s_2s_alpha4 * (1 + 1 / 10 ^ 6) : \u211a) : \u211d)",
+      "negated": false,
+      "hypothesis": true,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:positroniumPrediction_1s_2s_alpha4"
+    },
+    {
+      "name": "positronium_alpha4_without_annihilation_refuted",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 513,
+      "site_kind": "consistentWith",
+      "measurement": "positronium_1s_2s_fee1993",
+      "bound_raw": "(Set.Icc ((positroniumPrediction_1s_2s_alpha4_noAnnihilation * (1 - bohrTolerance) : \u211a) : \u211d) ((positroniumPrediction_1s_2s_alpha4_noAnnihila",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:positroniumPrediction_1s_2s_alpha4_noAnnihilation"
     },
     {
       "name": "phase_covariant_sciarrino_matches_derived",
@@ -13003,6 +13122,21 @@
       "measurement_file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:unresolved-identifier:g2Fock"
+    },
+    {
+      "name": "magic_state_input_fidelity_consistent_derived",
+      "file": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+      "line": 1118,
+      "site_kind": "consistentWith",
+      "measurement": "magic_state_input_fidelity",
+      "bound_raw": "(Icc (1 - bkThreshold) 1)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
     },
     {
       "name": "Erven2014MerminTest",
@@ -25161,7 +25295,7 @@
     {
       "name": "RefutedBound",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 187,
+      "line": 193,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "rivalBand",
@@ -25175,7 +25309,7 @@
     {
       "name": "BandClaim",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 921,
+      "line": 954,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "band",
@@ -25189,7 +25323,7 @@
     {
       "name": "refutation_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1654,
+      "line": 1712,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -25203,7 +25337,7 @@
     {
       "name": "band_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1659,
+      "line": 1717,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -27105,6 +27239,51 @@
       "binding_side": null,
       "klass": "NEGATED_CLAIM",
       "negated_but_contained": false
+    },
+    {
+      "name": "CKMVudNeutronTest",
+      "file": "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
+      "line": 534,
+      "site_kind": "theoreticalBound",
+      "measurement": "ckm_vud",
+      "bound_raw": "Set.Icc (9731 / 10000 : \u211d) (9757 / 10000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+      "measurement_value": "19487/20000",
+      "measurement_uncertainty": "1/6250",
+      "measurement_interval": [
+        "97419/100000",
+        "97451/100000"
+      ],
+      "bound": [
+        "9731/10000",
+        "9757/10000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "13/5000",
+      "measurement_width": "1/3125",
+      "dist_to_lo": "109/100000",
+      "dist_to_hi": "119/100000",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 0.9098,
+      "approach_margin_raw": 0.5323,
+      "binding_side": "lo",
+      "approach_margin": 0.5323,
+      "klass": "DISCRIMINATING",
+      "also_at": [
+        {
+          "name": "ckmVudNeutronTest_consistent",
+          "line": 541,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "BaseQMRatioTest",
@@ -30519,6 +30698,135 @@
       "klass": "HYPOTHESIS_POSITION"
     },
     {
+      "name": "LambShiftRecoilTwoLoopTest",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
+      "line": 808,
+      "site_kind": "theoreticalBound",
+      "measurement": "lamb_shift_2s_2p",
+      "bound_raw": "Set.Icc (1057627 / 1000) (1058228 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "measurement_value": "211569/200",
+      "measurement_uncertainty": "9/1000",
+      "measurement_interval": [
+        "264459/250",
+        "528927/500"
+      ],
+      "bound": [
+        "1057627/1000",
+        "264557/250"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "601/1000",
+      "measurement_width": "9/500",
+      "dist_to_lo": "209/1000",
+      "dist_to_hi": "187/500",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 1.5236,
+      "approach_margin_raw": 1.0649,
+      "binding_side": "lo",
+      "approach_margin": 1.0649,
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "lambShiftRecoilTwoLoopTest_consistent",
+          "line": 814,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "LambShiftRecoilTwoLoopQedTest",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
+      "line": 826,
+      "site_kind": "theoreticalBound",
+      "measurement": "lamb_shift_qed_prediction",
+      "bound_raw": "Set.Icc (1057627 / 1000) (1058228 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "measurement_value": "1057833/1000",
+      "measurement_uncertainty": "1/250",
+      "measurement_interval": [
+        "1057829/1000",
+        "1057837/1000"
+      ],
+      "bound": [
+        "1057627/1000",
+        "264557/250"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "601/1000",
+      "measurement_width": "1/125",
+      "dist_to_lo": "101/500",
+      "dist_to_hi": "391/1000",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 1.8758,
+      "approach_margin_raw": 1.4023,
+      "binding_side": "lo",
+      "approach_margin": 1.4023,
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "lambShiftRecoilTwoLoopQedTest_consistent",
+          "line": 832,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "lamb_infinite_mass_two_term_band_refuted",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
+      "line": 863,
+      "site_kind": "consistentWith",
+      "measurement": "lamb_shift_2s_2p",
+      "bound_raw": "Set.Icc (10590337 / 10 ^ 4 : \u211d) (10596342 / 10 ^ 4)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "measurement_value": "211569/200",
+      "measurement_uncertainty": "9/1000",
+      "measurement_interval": [
+        "264459/250",
+        "528927/500"
+      ],
+      "bound": [
+        "10590337/10000",
+        "5298171/5000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1201/2000",
+      "measurement_width": "9/500",
+      "dist_to_lo": "-11977/10000",
+      "dist_to_hi": "8901/5000",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 1.5232,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
       "name": "LambShiftTest",
       "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
       "line": 290,
@@ -31057,6 +31365,212 @@
       "klass": "WEAK"
     },
     {
+      "name": "MuonicLambShiftCodata2022Test",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1259,
+      "site_kind": "theoreticalBound",
+      "measurement": "muonic_hydrogen_lamb_shift_2013",
+      "bound_raw": "MuonicHydrogen.lambShiftBandOf proton_charge_radius",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
+      "also_at": [
+        {
+          "name": "muonicLambShiftCodata2022Test_consistent",
+          "line": 1266,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "codata2022_inside_muonic_band",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1197,
+      "site_kind": "consistentWith",
+      "measurement": "proton_charge_radius",
+      "bound_raw": "Set.Icc (84 / 100 : \u211d) (842 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "measurement_value": "3363/4000",
+      "measurement_uncertainty": "2/3125",
+      "measurement_interval": [
+        "84011/100000",
+        "84139/100000"
+      ],
+      "bound": [
+        "21/25",
+        "421/500"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/500",
+      "measurement_width": "4/3125",
+      "dist_to_lo": "11/100000",
+      "dist_to_hi": "61/100000",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 0.1938,
+      "approach_margin_raw": -1.0658,
+      "binding_side": "lo",
+      "approach_margin": -1.0658,
+      "klass": "DISCRIMINATING"
+    },
+    {
+      "name": "codata2010_overshoots_coarse_band",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1218,
+      "site_kind": "consistentWith",
+      "measurement": "proton_charge_radius_codata2010",
+      "bound_raw": "Set.Icc (82 / 100 : \u211d) (88 / 100)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "measurement_value": "351/400",
+      "measurement_uncertainty": "51/10000",
+      "measurement_interval": [
+        "2181/2500",
+        "4413/5000"
+      ],
+      "bound": [
+        "41/50",
+        "22/25"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "3/50",
+      "measurement_width": "51/5000",
+      "dist_to_lo": "131/2500",
+      "dist_to_hi": "-13/5000",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 0.7696,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
+      "name": "muonic_lamb_shift_refutes_codata2010_radius",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1287,
+      "site_kind": "consistentWith",
+      "measurement": "muonic_hydrogen_lamb_shift_2013",
+      "bound_raw": "(MuonicHydrogen.lambShiftBandOf proton_charge_radius_codata2010)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
+    },
+    {
+      "name": "proton_radius_codata2010_outside_muonic_band",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1327,
+      "site_kind": "consistentWith",
+      "measurement": "proton_charge_radius_codata2010",
+      "bound_raw": "Set.Icc (84 / 100 : \u211d) (842 / 1000)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "measurement_value": "351/400",
+      "measurement_uncertainty": "51/10000",
+      "measurement_interval": [
+        "2181/2500",
+        "4413/5000"
+      ],
+      "bound": [
+        "21/25",
+        "421/500"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/500",
+      "measurement_width": "51/5000",
+      "dist_to_lo": "81/2500",
+      "dist_to_hi": "-203/5000",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": -0.7076,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
+      "name": "muonic_lamb_shift_refutes_leading_order_theory",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1355,
+      "site_kind": "consistentWith",
+      "measurement": "muonic_hydrogen_lamb_shift_2013",
+      "bound_raw": "(MuonicHydrogen.leadingOrderBandOf proton_charge_radius)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
+    },
+    {
+      "name": "muonic_lamb_shift_in_yaml_band",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1412,
+      "site_kind": "consistentWith",
+      "measurement": "muonic_hydrogen_lamb_shift_2013",
+      "bound_raw": "Set.Icc (20236605 / 100000 : \u211d) (20237731 / 100000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "measurement_value": "1011853/5000",
+      "measurement_uncertainty": "23/10000",
+      "measurement_interval": [
+        "2023683/10000",
+        "2023729/10000"
+      ],
+      "bound": [
+        "4047321/20000",
+        "20237731/100000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "563/50000",
+      "measurement_width": "23/5000",
+      "dist_to_lo": "9/4000",
+      "dist_to_hi": "441/100000",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 0.3888,
+      "approach_margin_raw": -0.3106,
+      "binding_side": "lo",
+      "approach_margin": -0.3106,
+      "klass": "DISCRIMINATING"
+    },
+    {
       "name": "NeutrinoGenerationTest",
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
       "line": 334,
@@ -31393,6 +31907,202 @@
       "binding_side": null,
       "klass": "NEGATED_CLAIM",
       "negated_but_contained": false
+    },
+    {
+      "name": "NeutronLifetimeMasterFormulaTest",
+      "file": "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean",
+      "line": 670,
+      "site_kind": "theoreticalBound",
+      "measurement": "neutron_lifetime",
+      "bound_raw": "Set.Icc (8764 / 10 : \u211d) (8805 / 10)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/ParticleZooTest.lean",
+      "measurement_value": "4392/5",
+      "measurement_uncertainty": "1/2",
+      "measurement_interval": [
+        "8779/10",
+        "8789/10"
+      ],
+      "bound": [
+        "4382/5",
+        "1761/2"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "41/10",
+      "measurement_width": "1",
+      "dist_to_lo": "3/2",
+      "dist_to_hi": "8/5",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 0.6128,
+      "approach_margin_raw": 0.1761,
+      "binding_side": "lo",
+      "approach_margin": 0.1761,
+      "klass": "DISCRIMINATING",
+      "also_at": [
+        {
+          "name": "neutronLifetimeMasterFormulaTest_consistent",
+          "line": 677,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "PositroniumOrderAlpha4Test",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 426,
+      "site_kind": "theoreticalBound",
+      "measurement": "positronium_1s_2s_fee1993",
+      "bound_raw": "Set.Icc (1233606262400000 : \u211d) 1233611196700000",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": true,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "measurement_value": "1233607216400000",
+      "measurement_uncertainty": "3200000",
+      "measurement_interval": [
+        "1233607213200000",
+        "1233607219600000"
+      ],
+      "bound": [
+        "1233606262400000",
+        "1233611196700000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "4934300000",
+      "measurement_width": "6400000",
+      "dist_to_lo": "950800000",
+      "dist_to_hi": "3977100000",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 2.887,
+      "approach_margin_raw": 2.1719,
+      "binding_side": "lo",
+      "approach_margin": 2.1719,
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "positroniumOrderAlpha4Test_consistent",
+          "line": 433,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "positronium_alpha4_consistent_at_hydrogen_tolerance",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 443,
+      "site_kind": "consistentWith",
+      "measurement": "positronium_1s_2s_fee1993",
+      "bound_raw": "(Set.Icc ((positroniumPrediction_1s_2s_alpha4 * (1 - bohrTolerance) : \u211a) : \u211d) ((positroniumPrediction_1s_2s_alpha4 * (1 + bohrTolerance) : \u211a",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:positroniumPrediction_1s_2s_alpha4",
+      "also_at": [
+        {
+          "name": "positronium_alpha4_rescues_hydrogen_tolerance",
+          "line": 462,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "positronium_alpha4_rescues_hydrogen_tolerance",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 460,
+      "site_kind": "consistentWith",
+      "measurement": "positronium_1s_2s_fee1993",
+      "bound_raw": "Set.Icc (12336537243719971785 / 10000 : \u211d) (12337277458161028215 / 10000)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "measurement_value": "1233607216400000",
+      "measurement_uncertainty": "3200000",
+      "measurement_interval": [
+        "1233607213200000",
+        "1233607219600000"
+      ],
+      "bound": [
+        "2467307448743994357/2000",
+        "2467455491632205643/2000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "74021444105643/1000",
+      "measurement_width": "6400000",
+      "dist_to_lo": "-93022343994357/2000",
+      "dist_to_hi": "241052432205643/2000",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 4.0632,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
+      "name": "positronium_alpha4_not_consistent_at_1e6",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 477,
+      "site_kind": "consistentWith",
+      "measurement": "positronium_1s_2s_fee1993",
+      "bound_raw": "(Set.Icc ((positroniumPrediction_1s_2s_alpha4 * (1 - 1 / 10 ^ 6) : \u211a) : \u211d) ((positroniumPrediction_1s_2s_alpha4 * (1 + 1 / 10 ^ 6) : \u211a) : \u211d)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:positroniumPrediction_1s_2s_alpha4"
+    },
+    {
+      "name": "positronium_alpha4_at_1e6_refuted",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 490,
+      "site_kind": "consistentWith",
+      "measurement": "positronium_1s_2s_fee1993",
+      "bound_raw": "(Set.Icc ((positroniumPrediction_1s_2s_alpha4 * (1 - 1 / 10 ^ 6) : \u211a) : \u211d) ((positroniumPrediction_1s_2s_alpha4 * (1 + 1 / 10 ^ 6) : \u211a) : \u211d)",
+      "negated": false,
+      "hypothesis": true,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:positroniumPrediction_1s_2s_alpha4"
+    },
+    {
+      "name": "positronium_alpha4_without_annihilation_refuted",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 513,
+      "site_kind": "consistentWith",
+      "measurement": "positronium_1s_2s_fee1993",
+      "bound_raw": "(Set.Icc ((positroniumPrediction_1s_2s_alpha4_noAnnihilation * (1 - bohrTolerance) : \u211a) : \u211d) ((positroniumPrediction_1s_2s_alpha4_noAnnihila",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:positroniumPrediction_1s_2s_alpha4_noAnnihilation"
     },
     {
       "name": "MassGapScaleTest",
@@ -39520,6 +40230,21 @@
       ]
     },
     {
+      "name": "magic_state_input_fidelity_consistent_derived",
+      "file": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+      "line": 1118,
+      "site_kind": "consistentWith",
+      "measurement": "magic_state_input_fidelity",
+      "bound_raw": "(Icc (1 - bkThreshold) 1)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
+    },
+    {
       "name": "Erven2014MerminTest",
       "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
       "line": 185,
@@ -45121,6 +45846,104 @@
       ]
     },
     {
+      "name": "Sat3PopperCellTest",
+      "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "line": 569,
+      "site_kind": "theoreticalBound",
+      "measurement": "sat3_sat_count_n60_a70",
+      "bound_raw": "Set.Icc (0 : \u211d) (999 / 1000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/SATHardnessTest.lean",
+      "measurement_value": "0",
+      "measurement_uncertainty": "0",
+      "measurement_interval": [
+        "0",
+        "0"
+      ],
+      "bound": [
+        "0",
+        "999/1000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "999/1000",
+      "measurement_width": "0",
+      "dist_to_lo": "0",
+      "dist_to_hi": "999/1000",
+      "contained": true,
+      "positivity_floor_excluded": [
+        "lo"
+      ],
+      "data_set_edges": [
+        "lo"
+      ],
+      "slack_decades": null,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": "hi",
+      "klass": "UNDEFINED_ZERO_WIDTH",
+      "also_at": [
+        {
+          "name": "sat3PopperCellTest_consistent",
+          "line": 575,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "Sat3TailBandN60A55Test",
+      "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "line": 641,
+      "site_kind": "theoreticalBound",
+      "measurement": "sat3_sat_count_n60_a55",
+      "bound_raw": "Set.Icc (0 : \u211d) 44",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/SATHardnessTest.lean",
+      "measurement_value": "0",
+      "measurement_uncertainty": "0",
+      "measurement_interval": [
+        "0",
+        "0"
+      ],
+      "bound": [
+        "0",
+        "44"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "44",
+      "measurement_width": "0",
+      "dist_to_lo": "0",
+      "dist_to_hi": "44",
+      "contained": true,
+      "positivity_floor_excluded": [
+        "lo"
+      ],
+      "data_set_edges": [
+        "lo"
+      ],
+      "slack_decades": null,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": "hi",
+      "klass": "UNDEFINED_ZERO_WIDTH",
+      "also_at": [
+        {
+          "name": "sat3TailBandN60A55Test_consistent",
+          "line": 647,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
       "name": "Biosphere_Below_Sun_Compute_Ceiling",
       "file": "PhysProof/Validation/SolarComputeTest.lean",
       "line": 292,
@@ -48452,29 +49275,31 @@
     }
   ],
   "stats": {
-    "files_scanned": 1301,
-    "measurements_indexed": 413,
-    "claims_total": 831,
-    "claims_parsed": 700,
-    "claims_unparsed": 131,
-    "coverage_pct": 84.24,
+    "files_scanned": 1367,
+    "measurements_indexed": 416,
+    "claims_total": 852,
+    "claims_parsed": 713,
+    "claims_unparsed": 139,
+    "coverage_pct": 83.69,
     "findings_count": 208,
-    "suppressed_count": 6,
+    "suppressed_count": 7,
     "containment_violation_count": 0,
     "falsifier_contained_count": 0,
     "unparsed_reasons": {
       "measurement-not-resolved": 43,
       "no-measurement-receiver": 39,
       "bound-unparsed:unsupported-token:\u2016": 15,
+      "bound-unparsed:non-Set-bound-expression": 9,
       "bound-unparsed:unresolved-identifier:g2Fock": 8,
-      "bound-unparsed:non-Set-bound-expression": 5,
       "bound-unparsed:unresolved-identifier:Real.logb": 4,
+      "bound-unparsed:unresolved-identifier:positroniumPrediction_1s_2s_alpha4": 3,
       "bound-unparsed:unresolved-identifier:merminAllPlus.correlation": 3,
       "bound-unparsed:unresolved-identifier:mermin_ghz_lhv_ceiling.value": 3,
       "bound-unparsed:unresolved-identifier:glmHeisenbergSqlRatio": 2,
       "bound-unparsed:unresolved-identifier:g2ofDist": 2,
       "bound-unparsed:unbalanced-parentheses": 1,
       "bound-unparsed:unresolved-identifier:_": 1,
+      "bound-unparsed:unresolved-identifier:positroniumPrediction_1s_2s_alpha4_noAnnihilation": 1,
       "bound-unparsed:unresolved-identifier:wernerUniversalFidelity": 1,
       "bound-unparsed:unsupported-token:\u230a": 1,
       "bound-unparsed:unresolved-identifier:qalgo_fisherScalingExponent": 1,

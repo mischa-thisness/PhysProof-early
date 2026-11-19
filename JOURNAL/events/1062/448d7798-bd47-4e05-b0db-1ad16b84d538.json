@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "TransferSqrtProvable",
+  "message": "The s919 witness cited by TransferMatrix.lean and DegenerateStatements.lean no longer compiles on 4.36-rc2: two rw failures (:75, :250) because goals over def Fib / def Comp are not type-correct at instance transparency; closure now carries sorryAx. The s919 mutant also fails at :75, before its own mutation at :326. || A receipt whose ink faded: the claim may hold, but the paper no longer proves it.",
+  "timestamp": "2026-11-19T01:13:08.543761+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "A receipt whose ink faded: the claim may hold, but the paper no longer proves it.",
+  "analogy_conf": 4,
+  "event_id": "448d7798-bd47-4e05-b0db-1ad16b84d538",
+  "session_id": "1062",
+  "investigation_id": "claude-transfer-sqrt-witness-port-and-consumer-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

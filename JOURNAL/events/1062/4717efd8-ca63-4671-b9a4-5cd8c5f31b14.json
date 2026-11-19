@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "exec_keeps_the_pid",
+  "message": "The hard part was a premise, not code: the brief said the per-PID marker never suppressed anything, and a plain delete looked statement-preserving. One sandbox run showed exec \"$0\" keeps the PID, so the marker did silence the re-entered --context run. Deleting it would have doubled a warning while every stored-bytes check stayed green. || The spare key under the mat looked useless until someone noticed the night shift uses it.",
+  "timestamp": "2026-11-19T04:45:18.646141+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "The spare key under the mat looked useless until someone noticed the night shift uses it.",
+  "analogy_conf": 65,
+  "event_id": "4717efd8-ca63-4671-b9a4-5cd8c5f31b14",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-stderr-hardening-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

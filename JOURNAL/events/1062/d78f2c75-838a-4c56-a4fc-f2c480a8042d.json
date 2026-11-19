@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "scripts/receipt-followups.py",
+  "message": "Review caught: the own-file test matched path suffixes both ways, so a receipt listing META/<dir>/README.md silently dropped any note citing the root README.md. Fix: a files[] entry counts only if it equals the resolved path or is a shorter tail of it; a same-named own file is now shown as own_same_name, never used to drop a row. 2 fixture cases + 4 mutants pin it. || A coat check that hands back any coat with your size on the tag, not just yours.",
+  "timestamp": "2026-11-19T08:41:39.035302+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A coat check that hands back any coat with your size on the tag, not just yours.",
+  "analogy_conf": 70,
+  "event_id": "d78f2c75-838a-4c56-a4fc-f2c480a8042d",
+  "session_id": "1062",
+  "investigation_id": "claude-receipt-followup-ledger-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

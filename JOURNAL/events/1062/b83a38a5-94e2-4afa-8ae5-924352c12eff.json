@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "deploy-dashboard.sh",
+  "message": "Layer 2 runs JS_CHECK=$(node ...) with no exit capture under set -euo pipefail, after the Worker upload. Plan: capture rc as Layer 3 already does, fail Layer 2 on any nonzero node exit (even after a PASS line), keep going to Layer 3, the data sync and Layer 4, exit 2. Tests: stub node 127, SIGKILL 137, PASS-then-1, plus a no-capture mutant. || A smoke alarm that, when its own battery dies, locks the building instead of logging a fault and letting the rest of the inspection finish.",
+  "timestamp": "2026-11-19T07:24:15.458259+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A smoke alarm that, when its own battery dies, locks the building instead of logging a fault and letting the rest of the inspection finish.",
+  "analogy_conf": 4,
+  "event_id": "b83a38a5-94e2-4afa-8ae5-924352c12eff",
+  "session_id": "1062",
+  "investigation_id": "claude-deploy-layer2-node-failure-capture-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

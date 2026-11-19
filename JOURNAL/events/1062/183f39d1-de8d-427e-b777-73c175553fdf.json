@@ -1,0 +1,18 @@
+{
+  "type": "pattern",
+  "target": "receipt-followups",
+  "message": "Mutation-control trap: a check that unpacks '(row,) = rows' turns a mutant's wrong row count into ValueError, a crash, not a property failure, so the control proves nothing. Fixed with one(rows), which asserts len == 1. After the fix all 8 mutants of receipt-followups.py fail their own check with AssertionError. || A smoke alarm that trips because its battery fell out has not smelled smoke.",
+  "timestamp": "2026-11-19T07:52:40.909088+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A smoke alarm that trips because its battery fell out has not smelled smoke.",
+  "analogy_conf": 80,
+  "analogy_breaks": "a crash can still coincide with the bug; it just does not show it",
+  "event_id": "183f39d1-de8d-427e-b777-73c175553fdf",
+  "session_id": "1062",
+  "investigation_id": "claude-receipt-followup-ledger-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

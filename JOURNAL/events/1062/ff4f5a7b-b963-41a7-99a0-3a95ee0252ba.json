@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "deploy-dashboard.sh",
+  "message": "The bare REQUIRE_DASHBOARD_SYNC=1 opens two lines: the read-only ordering check at :87 (before the gate) and the data sync at :1271. Only the full 'REQUIRE_DASHBOARD_SYNC=1 SKIP_BUILD=1 FULL_JOURNAL_PUSH=1' names the publish; a shorter anchor would make a correct script fail (control C7: 7711 not less than 4006). || Two doors share a house number; the inspector must name the street too.",
+  "timestamp": "2026-11-19T07:26:25.702775+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two doors share a house number; the inspector must name the street too.",
+  "analogy_conf": 4,
+  "event_id": "ff4f5a7b-b963-41a7-99a0-3a95ee0252ba",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-publication-test-anchor-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

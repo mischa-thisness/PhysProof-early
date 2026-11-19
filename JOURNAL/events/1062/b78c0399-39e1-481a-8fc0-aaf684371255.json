@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "real_bound_needs_positivity",
+  "message": "Planted mutant: WithinBekenstein.real_bound with 0<M, 0<R dropped. nlinarith fails, and the module proves the variant false outright: M=-1, R=1, storedBits=-2.55e43 passes the rational check (-2.55e43 <= -2.5e43) but not the real one (RHS < -2.5767e43). Raising the coefficient only raises the bound when M*R >= 0. || Rounding a discount up helps you only if the price is positive.",
+  "timestamp": "2026-11-19T04:28:54.063564+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "Rounding a discount up helps you only if the price is positive.",
+  "analogy_conf": 80,
+  "event_id": "b78c0399-39e1-481a-8fc0-aaf684371255",
+  "session_id": "1062",
+  "investigation_id": "claude-awareness-bekenstein-si-real-bound-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

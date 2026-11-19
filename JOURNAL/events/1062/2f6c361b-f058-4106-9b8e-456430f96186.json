@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "s919 witnesses on 4.36, resume",
+  "message": "Resumed the unsubmitted s919 re-verification package (main still d1e7780fc, claim active). Plan: re-read every claim as the referee would, fix prose that overstates, re-run all 27 lean-checks plus sigdiff from scratch, regenerate the receipt from fresh outputs, then commit, push, submit. First fix: the control environment was called one-constant but maps every name to a constant; renamed closedConstEnv. || Re-weighing the parcel before posting it, and relabelling a box marked 'one item' that holds a full set.",
+  "timestamp": "2026-11-19T01:00:04.200045+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Re-weighing the parcel before posting it, and relabelling a box marked 'one item' that holds a full set.",
+  "analogy_conf": 4,
+  "event_id": "2f6c361b-f058-4106-9b8e-456430f96186",
+  "session_id": "1062",
+  "investigation_id": "claude-s919-degenerate-witness-reverify-v436-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

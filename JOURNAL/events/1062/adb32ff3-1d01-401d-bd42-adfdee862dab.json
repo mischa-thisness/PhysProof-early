@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "stderr_differential",
+  "message": "Base-vs-HEAD with a dead stderr reader: base dies by SIGPIPE (rc -13) in 8 of 10 cases; at the offline block and the lock WARN nothing is archived, at SCHEMA_WARN and PLG_HINT the event is archived but never sent or queued. HEAD: rc 0 and the same stored view as with a live stderr in all 10. Live stderr: stored bytes identical in 10 of 10 and 17 of 17 truncation cases. || A letter that was filed but never posted is still a lost letter to the person waiting at the mailbox.",
+  "timestamp": "2026-11-19T04:44:43.096911+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A letter that was filed but never posted is still a lost letter to the person waiting at the mailbox.",
+  "analogy_conf": 70,
+  "event_id": "adb32ff3-1d01-401d-bd42-adfdee862dab",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-stderr-hardening-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

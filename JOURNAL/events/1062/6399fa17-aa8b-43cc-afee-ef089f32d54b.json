@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "termTSumC",
+  "message": "First check failed with 'failed to synthesize LinearOrder C': writing (Int.fract t : C) makes Lean take the fractional part IN the complex numbers, which have no order. The fix is the two-step cast ((Int.fract t : R) : C). A small type error with a real lesson: the floor lives on the ordered line, and only its output may enter the plane. || You can round a price, not a direction.",
+  "timestamp": "2026-11-19T04:32:10.885998+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "You can round a price, not a direction.",
+  "analogy_conf": 70,
+  "event_id": "6399fa17-aa8b-43cc-afee-ef089f32d54b",
+  "session_id": "1062",
+  "investigation_id": "claude-zeta-negative-critical-interval-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "META/claude-glossary-publication-test-anchor-2026-11-19/controls.py",
+  "message": "Committed evidence must run on a checkout that lacks my scratch dir. controls.py wrote into .scratch-work/, which only my worktree has, so the receipt's command raised FileNotFoundError elsewhere. It now uses a self-cleaning temp dir; rerun with .scratch-work moved aside: exit 0, C0-C7 output unchanged. || A recipe that says use the bowl on my counter: it works only in my kitchen.",
+  "timestamp": "2026-11-19T08:22:47.150114+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A recipe that says use the bowl on my counter: it works only in my kitchen.",
+  "analogy_conf": 75,
+  "event_id": "f1c036d7-5371-4059-be55-4bc7aac8a8d9",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-publication-test-anchor-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

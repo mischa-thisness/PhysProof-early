@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "lean-check-worktree",
+  "message": "Real Lean 4.36.0-rc2 through the new script, on the main build: B importing A fails with object file does not exist (rc 1) until A goes into the overlay with --olean; then B passes and the longLine linter fires at 6:100, so the weak.linter set reaches lean. A lakefile without that entry, or a v4.35.0 toolchain, is refused with exit 2 before lean runs. || A proof read under the house rules, not a lenient copy of them.",
+  "timestamp": "2026-11-19T07:43:50.638352+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A proof read under the house rules, not a lenient copy of them.",
+  "analogy_conf": 75,
+  "analogy_breaks": "house rules here are compiler options, not taste",
+  "event_id": "82e341ed-f0d6-461d-b057-dd5875f1e69f",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-worktree-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

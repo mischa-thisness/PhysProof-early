@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "white-noise-coords",
+  "message": "Discrete white noise is a random linear functional on rapidly decreasing sequences. Read along the basis delta_n, it is an endless list of independent coin-like bell-curve draws, each N(0,1). Their squares sum to infinity almost surely, so the sample is not an l2 vector; damp draw n by 1/(n+1) and the total energy becomes finite, with mean pi^2/6. || Static on an old TV: every pixel independent and equally loud, so the total power is infinite until you dim the fine pixels.",
+  "timestamp": "2026-11-19T01:05:02.816402+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Static on an old TV: every pixel independent and equally loud, so the total power is infinite until you dim the fine pixels.",
+  "analogy_conf": 70,
+  "event_id": "a6a47da2-518a-4414-99f7-38c3486ac4f9",
+  "session_id": "1062",
+  "investigation_id": "claude-white-noise-coords-iid-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

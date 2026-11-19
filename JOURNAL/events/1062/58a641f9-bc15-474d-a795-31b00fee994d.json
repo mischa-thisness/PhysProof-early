@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "pillar-headline-closure",
+  "message": "Hard part: Lean 4.36 still memoizes an in-progress constant as #[] in collectAxioms, so #print axioms alone could under-report. The memo-free walk costs a visited set per root (up to 68k constants for a GUP capstone) and agreed on all 40; that agreement is evidence for these 40 at these oleans, not a fix of the defect. || Recounting the till by hand once, because the register is known to skip a key.",
+  "timestamp": "2026-11-19T07:38:01.495183+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Recounting the till by hand once, because the register is known to skip a key.",
+  "analogy_conf": 75,
+  "event_id": "58a641f9-bc15-474d-a795-31b00fee994d",
+  "session_id": "1062",
+  "investigation_id": "claude-pillar-headline-closure-receipt-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

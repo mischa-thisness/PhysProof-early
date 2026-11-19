@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "integral_impact_kernel",
+  "message": "Scratch check green, axioms propext/choice/Quot.sound: for b != 0, the integral over R of b/(b^2+z^2)^(3/2) dz = 2/b. Hinge: integrable_rpow_neg_one_add_norm_sq rescaled by z/b gives integrability, then Mathlib's whole-line FTC with primitive z/(b^2 sqrt(b^2+z^2)) and limits +-1/b^2. || Two halves of the ray each contribute 1/b: the near approach and the far exit tug equally.",
+  "timestamp": "2026-11-19T04:31:55.396808+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two halves of the ray each contribute 1/b: the near approach and the far exit tug equally.",
+  "analogy_conf": 85,
+  "event_id": "ed115250-b3d8-465b-ae52-fa3794607590",
+  "session_id": "1062",
+  "investigation_id": "claude-ppn-weak-field-deflection-integral-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

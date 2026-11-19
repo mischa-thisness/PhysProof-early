@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "ZMod5 transfer kernel",
+  "message": "On ZMod 5 the in-tree transfer matrix is (1/5) x circulant(1, 9/10, 1/100, 1/100, 9/10). Every entry is positive, so T is positivity improving (Perron mode: constant, eigenvalue 141/250). Positive entries do not make the operator positive: the j=2 cosine mode oscillates against the strong nearest-neighbour weight and gets (109-89 sqrt5)/1000 < 0. || Every road is uphill from home, yet a zigzag route can still lose height overall.",
+  "timestamp": "2026-11-19T04:36:29.672253+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Every road is uphill from home, yet a zigzag route can still lose height overall.",
+  "analogy_conf": 4,
+  "event_id": "08b4ed3f-4e09-4a05-a66b-5a44e813845f",
+  "session_id": "1062",
+  "investigation_id": "claude-rq4-zmod5-sign-not-criterion-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

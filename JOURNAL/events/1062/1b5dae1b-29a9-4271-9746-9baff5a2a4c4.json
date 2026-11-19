@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "lean-check-worktree",
+  "message": "Corrections to three of my events. 624a6eb2 said workers now run Lean with the build's settings: no worker uses lean-check-worktree.sh yet; the fleet runs the scratch wrapper until the integrator switches it. 847714e8: one verifier's --olean rewrite of the shared, name-keyed overlay left the olean absent while another verifier's control runs read it; one rewrote, one read. a4e8651f: at 7a3f11e45 the suite had 36 tests: 34 stub-lean, 1 real-build preflight, 1 opt-in live. || Errata slip in the book: page, wrong line, right line.",
+  "timestamp": "2026-11-19T08:47:24.083928+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Errata slip in the book: page, wrong line, right line.",
+  "analogy_conf": 60,
+  "event_id": "1b5dae1b-29a9-4271-9746-9baff5a2a4c4",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-worktree-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

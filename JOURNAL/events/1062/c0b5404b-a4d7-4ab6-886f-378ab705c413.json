@@ -1,0 +1,17 @@
+{
+  "type": "pivot",
+  "target": "emit-stderr-marker",
+  "message": "Restore-after-delete was the suggested fix; leave-alone is stronger. The PID is unknown until spawn, so the wrapper now checks first: a stale /tmp marker for its PID is never touched, the PID is flagged taken and the case reruns on a new PID. Old rule (mtime >= start-1) reproduced deleting a stand-in once touched. Gate trick: hold the wrapper on read, plant the stand-in for its PID, release. 36 host markers unchanged across runs. || Instead of moving a guest's coat and putting it back, hang yours on another hook.",
+  "timestamp": "2026-11-19T07:51:05.763641+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Instead of moving a guest's coat and putting it back, hang yours on another hook.",
+  "analogy_conf": 70,
+  "event_id": "c0b5404b-a4d7-4ab6-886f-378ab705c413",
+  "session_id": "1062",
+  "investigation_id": "claude-tooling-review-minors-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

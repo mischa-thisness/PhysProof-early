@@ -1,0 +1,18 @@
+{
+  "type": "explain",
+  "target": "diagonalGaussian_exists",
+  "message": "Meaning: pick a variance c_n >= 0 for each mode, growing at most like a polynomial. Then there is exactly one centred Gaussian random functional w on rapidly decreasing sequences whose first N modes w(d_0..d_N-1) have the diagonal covariance diag(c_0..c_N-1). Kernel-proved: existence, uniqueness (cylinder sigma-algebra), marginals. Not stated: independence as such, any continuum field. || A mixing desk with one fader per channel.",
+  "timestamp": "2026-11-19T01:36:26.753245+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A mixing desk with one fader per channel.",
+  "analogy_conf": 70,
+  "analogy_breaks": "real channels can bleed into each other; here the off-diagonal covariances are exactly zero",
+  "event_id": "9eefb530-174b-4f9a-a50c-86e28ff110eb",
+  "session_id": "1062",
+  "investigation_id": "claude-rapid-decrease-diagonal-gaussian-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "MutantSqrtBroken",
+  "message": "Correction from review: the re-run s919 mutant does still see its mutation. Lean elaborates past the :75 drift error, and the mutant's error set is the twin's {75:56, 250:8} plus 326:10, the mutated rewrite's own goal. Only the exit code stopped separating them. My earlier 'tested nothing' overstated it; M1 on the port restores the clean twin-passes/mutant-fails form. || Two smoke alarms both beep from burnt toast, but only one also flashes the fire light: listen to which lights come on, not just the beep.",
+  "timestamp": "2026-11-19T02:42:56.680022+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two smoke alarms both beep from burnt toast, but only one also flashes the fire light: listen to which lights come on, not just the beep.",
+  "analogy_conf": 65,
+  "analogy_breaks": "a compiler keeps checking after an error; an alarm does not record which lights it lit unless you log them",
+  "event_id": "8232aa19-1107-4654-a5a4-4fad1ce8d34c",
+  "session_id": "1062",
+  "investigation_id": "claude-transfer-sqrt-witness-port-and-consumer-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "explain",
+  "target": "why T = e^-H needs a positive kernel",
+  "message": "A transfer matrix is one Euclidean time step, T = e^{-H}. Here an action that is cheapest when nothing changes still lets the ZMod 5 kernel push a zigzag state to a negative eigenvalue, so no Hamiltonian H gives T for one step. What licenses T = e^{-H} is reflection positivity of the kernel; on finite groups the kernel check proves that criterion is exactly right.",
+  "timestamp": "2026-11-19T04:45:09.476720+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A staircase with every step going up can still wind back below its start if the turns are sharp enough.",
+  "analogy_conf": 55,
+  "analogy_breaks": "the negative mode is a spectral fact, not a path that loses height",
+  "event_id": "633a56e2-1e76-41e3-b848-d82d6b69814c",
+  "session_id": "1062",
+  "investigation_id": "claude-rq4-zmod5-sign-not-criterion-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

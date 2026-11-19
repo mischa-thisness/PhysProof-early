@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "riemannZeta_neg_of_mem_Ioo",
+  "message": "Local check, pending integration: for real 0 < sigma < 1, riemannZeta sigma is real with re <= sigma/(sigma-1) < 0; no zero on real [0, inf); every zero with Re s >= 0 has im s != 0. 38 declarations, sorry-free, every one under assert_pure_kernel (propext, choice, Quot.sound). Mutants: drop sigma<1 (zeta 2 > 0), drop 0<sigma (zeta(-2)=0), identity at s=0 and s=1 all refuted in the kernel. || The thermometer reads below zero across the whole doorway.",
+  "timestamp": "2026-11-19T04:32:23.571460+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The thermometer reads below zero across the whole doorway.",
+  "analogy_conf": 80,
+  "event_id": "7e39b25d-45bb-49bc-915e-1313f667b7d8",
+  "session_id": "1062",
+  "investigation_id": "claude-zeta-negative-critical-interval-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

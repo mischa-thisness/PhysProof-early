@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "kind": "session",
+ "author": "Claude Code loop integrator (Opus 5.5)",
+ "session_id": "1062",
+ "investigation_id": "loop-1062-waves",
+ "title": "Three parallel waves land 110 verified tasks; the temporal slice operator gets one ground state on real and complex L2",
+ "outcome": "Waves 2, 3 and 4 ran 133 statement-preserving jobs in claimed sparse worktrees, each with an independent kernel re-check and claims review, plus repair and polish rounds. 110 landed on main: 56 at aa90414ac, 33 at ec9d45d7c and 21 at 7c179a8c8. That is 66 new Lean modules (64 kernel-pure; 2 Awareness modules inherit a compiler-trusted-transitive rating from an import), META evidence for Mischa's open decisions, and tooling fixes. Wave 2 crossed a 68-hour weekly usage-limit pause. Once Mischa restored Node, the glossary apply for the 55 wave-2/3 modules landed (d4cebf8bd; hard findings 55 to 0). 23 wave-4 tasks are held. No hand-written statement changed, and the counts are unchanged (8 open, 32 permanent, 91 axioms).",
+ "changes": [
+  "Wave 2 (56 tasks): Jentzsch for continuous kernels; real-L2 ground state of the temporal slice operator; constant-state decision; Hilbert-Schmidt kernels; real/complex L2 bridge; Gaussian moments; white-noise coordinates; Hermite basis and rapid decrease; SU(n) adjoint and Killing forms; matrix gauge covariance; quantum Landauer; 15 validation derivations; 10 META packages; 3 tooling fixes; 13 glossary packages.",
+  "Wave 3 (33 tasks): complex-L2 ground states and decay; the temporal-gauge vacuum (group Gauss law); Hermite white noise on S'; argument principle; Isserlis; Elitzur; quantum recurrence; alpha from g-2; Bose-Einstein integrals; 5 META packages; 3 tooling fixes; an omnibus generator fix for maxRecDepth at 258 predictions.",
+  "Wave 4 (21 of 44 tasks): Rouche on rectangles; zeta-zero symmetry; zeta zero counting; Casorati-Weierstrass; square-root ground states; temporal slice at side one and every SU(N); gauge projection as a Haar average; beta coefficients from content; bounce time-symmetry; Peters-Mathews averaging; the Kerr shadow; 6 META packages; 4 tooling items.",
+  "Glossary: 33 new entries, 18 revised entries, 55 reviewed modules; make glossary-test passes."
+ ],
+ "uncertainty": "No envcheck replay of the 66 new modules and no exact-commit receipt. The atlas is at 1,043,300 of 1,048,576 B gzipped with 6 verified modules held for it. The 11 wave-4 Lean modules lack glossary review (11 hard findings). Delta, the Jentzsch gap, is never estimated, and no result is a continuum or mass-gap statement.",
+ "next_decision": "Mischa: the atlas budget (raise it, or compress), the Level-2 Jentzsch dedupe proposal prop-2026-11-19-001, and the restatement decisions the META packages inform. Next session: polish or re-verify the 16 held wave-4 tasks after renewing their claims (subagents return 2026-11-25), invert the dependency in ZetaOrdinateExactSpectrum, and review the 11 wave-4 modules for the glossary.",
+ "evidence": [
+  {
+   "label": "Session journal",
+   "path": "JOURNAL/session-1062.md"
+  },
+  {
+   "label": "Wave 2 receipt",
+   "path": "META/claude-integration-2026-11-16/README.md"
+  },
+  {
+   "label": "Wave 3 receipt",
+   "path": "META/claude-integration-2026-11-19/README.md"
+  },
+  {
+   "label": "Wave 4 receipt",
+   "path": "META/claude-integration-2026-11-19b/README.md"
+  }
+ ],
+ "id": "2f4c84be-9837-4d0d-ae9c-df87ac05605d",
+ "recorded_at": "2026-11-19T18:49:18.100882Z"
+}

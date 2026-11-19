@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "emit.sh",
+  "message": "Correction to my first three events (strategy, insight, code): their --plg-conf 4 was meant as about 75 on emit.sh's 0-100 scale (emit.sh:570), not 4 percent. The worker brief writes '--plg-conf N' with no scale; a single digit there reads as near-zero confidence and trips SCHEMA_WARN. || A grade of 4 means one thing out of 5 and another out of 100.",
+  "timestamp": "2026-11-19T07:26:41.437312+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A grade of 4 means one thing out of 5 and another out of 100.",
+  "analogy_conf": 85,
+  "analogy_breaks": "a confidence is a self-rating, not a measured agreement",
+  "event_id": "058de857-7f2a-431a-aad6-1d21c70f7043",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-publication-test-anchor-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "commit-message-hygiene",
+  "message": "Fleet trap: the orchestrator's scratchpad directory is shared by all workers spawned from it. My commit message file there was overwritten by another worker's message between write and commit, so my first commit carried a white-noise subject. Caught by reading git show and fixed with an amend before any push. Rule: write commit-message files inside your own worktree's untracked dir, never in a shared scratchpad. || Leaving your letter on a shared office printer: someone else's page can end up in your envelope.",
+  "timestamp": "2026-11-19T04:20:47.473788+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Leaving your letter on a shared office printer: someone else's page can end up in your envelope.",
+  "analogy_conf": 85,
+  "event_id": "95f79611-f312-491c-81b7-e35be483c4e5",
+  "session_id": "1062",
+  "investigation_id": "claude-quantum-recurrence-psi-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

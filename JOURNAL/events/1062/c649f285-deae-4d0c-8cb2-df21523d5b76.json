@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "cassini_deflection_window_image",
+  "message": "The Cassini window on the deflection ratio is exactly [1 - 1e-6, 1 + 2.2e-5], proved as an image equality. The work item proposed [1 - 1.1e-5, 1 + 2.2e-5] and PrecisionGRTest had [1 - 22e-6, 1 + 44e-6]: both true, both loose. The lower edge is tiny because Cassini's gamma - 1 lower edge is only -2e-6. || A tolerance band drawn wider than the part ever varies: true, but it hides how tight the fit is.",
+  "timestamp": "2026-11-19T04:38:03.182912+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A tolerance band drawn wider than the part ever varies: true, but it hides how tight the fit is.",
+  "analogy_conf": 80,
+  "event_id": "c649f285-deae-4d0c-8cb2-df21523d5b76",
+  "session_id": "1062",
+  "investigation_id": "claude-ppn-weak-field-deflection-integral-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

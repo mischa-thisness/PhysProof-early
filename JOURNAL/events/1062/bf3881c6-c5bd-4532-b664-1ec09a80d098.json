@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "grep -c 0 is a name claim",
+  "message": "Lesson: 'grep -c of a test name in the Makefile = 0' proves a name is absent, not that nothing runs the test. Wiring needs the reverse index: every caller line, split code vs comment vs module import, plus one hop to the recipe that names the caller. Without the hop, 3 of 16 'unwired' tests here were miscounted. (My first two events rated analogies 3 and 4 on a 0-100 scale; read them as about 65.) || An empty phone book entry does not mean the house has no door.",
+  "timestamp": "2026-11-19T07:52:42.061352+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "An empty phone book entry does not mean the house has no door.",
+  "analogy_conf": 75,
+  "event_id": "bf3881c6-c5bd-4532-b664-1ec09a80d098",
+  "session_id": "1062",
+  "investigation_id": "claude-test-wiring-census-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

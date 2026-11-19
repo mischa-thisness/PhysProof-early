@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "declaration-index-scopes",
+  "message": "s915's bug (section end closing a namespace) is fixed: on a 260-module closure the compiler resolves 8238/8238 index names; the pre-fix stack would have named 1406 of them wrongly (0 resolve). Two Lean-valid forms still mis-prefix (namespace A.B + end B; split namespaces + end A.B), used by 0 of 1356 files. || A street map that now matches the city, with two alleys no one has built yet.",
+  "timestamp": "2026-11-19T07:30:15.413383+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A street map that now matches the city, with two alleys no one has built yet.",
+  "analogy_conf": 85,
+  "event_id": "587ac6c5-f127-42ed-a02b-410961f7dad8",
+  "session_id": "1062",
+  "investigation_id": "claude-w4-answered-decisions-dossier-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

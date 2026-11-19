@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "l2-function-space",
+  "message": "Two normalizers disagree: the reader popup and coverage gate use NFC, so 'L² space' and lp-space's 'ℓ² space' stay distinct, but check-glossary-semantic.py uses NFKC and folds both to 'l2 space'. As a match term, 'L² space' would blind the link linter between the two entries. Moved to aliases; new validator check semantic-label-conflation. || Two spell-checkers, one ignores accents: words it merges it can no longer police.",
+  "timestamp": "2026-11-19T01:42:25.336320+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two spell-checkers, one ignores accents: words it merges it can no longer police.",
+  "analogy_conf": 80,
+  "event_id": "6ea14e24-db67-4ef2-9235-b07e30a22e69",
+  "session_id": "1062",
+  "investigation_id": "claude-gloss-new-analysis-fourier-l2-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

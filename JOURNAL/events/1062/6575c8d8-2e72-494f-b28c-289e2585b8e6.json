@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "MagicStateDistillationThreshold",
+  "message": "Plan: Bravyi-Kitaev eq.(36) gives epsOut(e)=(1-15y^7+15y^8-y^15)/(2(1+15y^8)), y=1-2e. epsOut-e factors as y(1-z)q(z)/(2(1+15y^8)), z=y^2, so the threshold is the root of one sextic q; bracket it by exact rationals, IVT for existence. || Find where a recipe stops improving the batch: the break-even point is a root, not a measured number.",
+  "timestamp": "2026-11-19T01:00:55.926357+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Find where a recipe stops improving the batch: the break-even point is a root, not a measured number.",
+  "analogy_conf": 80,
+  "event_id": "6575c8d8-2e72-494f-b28c-289e2585b8e6",
+  "session_id": "1062",
+  "investigation_id": "claude-magic-state-15to1-threshold-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

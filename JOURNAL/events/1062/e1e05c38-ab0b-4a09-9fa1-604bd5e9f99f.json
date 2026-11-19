@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "countSW_eq_card",
+  "message": "Build-time trap, not a math one: proving #code = 2^11 through Finset.card_eq_sum_card_fiberwise cost 64 s of kernel time (likely a defeq check that unfolded the 32768-element filter). Restating it as a real sum over weights took under a second. Lesson: let the kernel count once, in decide, and keep cardinalities out of later defeq checks. || Count the jar once; do not let the checker recount it.",
+  "timestamp": "2026-11-19T01:30:28.124436+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "Count the jar once; do not let the checker recount it.",
+  "analogy_conf": 70,
+  "event_id": "e1e05c38-ab0b-4a09-9fa1-604bd5e9f99f",
+  "session_id": "1062",
+  "investigation_id": "claude-magic-state-15to1-threshold-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

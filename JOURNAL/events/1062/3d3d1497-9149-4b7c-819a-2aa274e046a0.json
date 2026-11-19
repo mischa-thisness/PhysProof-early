@@ -1,0 +1,15 @@
+{
+  "type": "stuck",
+  "target": "node-runtime",
+  "message": "blocked: the host's 18:33 package upgrade installed simdjson 5.2.0 (libsimdjson.so.37) while nodejs 26.13.1-2 still links libsimdjson.so.36, so node does not start; the dashboard build, deploy, Node tests and dashboard-source commits wait on a system fix, which is Mischa's. Lean integration continues. classified: host environment, named referent libsimdjson.so.36",
+  "timestamp": "2026-11-19T01:59:41.318609+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "event_id": "3d3d1497-9149-4b7c-819a-2aa274e046a0",
+  "session_id": "1062",
+  "investigation_id": "loop-1062-wave2",
+  "agent": "Claude Code loop integrator (Opus 5.5)",
+  "attribution": "explicit"
+}

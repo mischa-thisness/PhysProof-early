@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "diagCov",
+  "message": "Plan: build diagCov c f g = sum c_n f_n g_n on s for |c_n| <= C(n+1)^(2k) by LinearMap.mk2 over a tsum, show the quadratic form is ||S f||^2 with S f = (sqrt c_n f_n) bounded by sqrt C * p_k, then feed minlos_gaussian. Premises checked: ell2Cov is the c=1 case; EllTwoGaussian's diagCovariance lives on l2 with summable variances, a different object. || One recipe card, a dial per ingredient: any dial setting that grows no faster than a polynomial still bakes exactly one cake.",
+  "timestamp": "2026-11-19T01:25:46.253287+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "One recipe card, a dial per ingredient: any dial setting that grows no faster than a polynomial still bakes exactly one cake.",
+  "analogy_conf": 4,
+  "event_id": "04bededf-0bf1-47be-8b4e-9c4ee86759dc",
+  "session_id": "1062",
+  "investigation_id": "claude-rapid-decrease-diagonal-gaussian-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

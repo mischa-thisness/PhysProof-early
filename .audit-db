@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-15T16:22:48.706668",
+  "generated": "2026-11-15T20:37:11.748336",
   "stats": {
     "total_findings": 37,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 1272,
+    "files_audited": 1301,
     "files_with_findings": 14,
-    "files_clean": 1258,
+    "files_clean": 1287,
     "integrity_avg": 98
   },
   "findings": [
@@ -364,6 +364,14 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Analysis/FunctionalIntegral/EllTwoGaussian.lean",
+      "id": "ell2_gaussian",
+      "label": "Gaussian measure on \u2113\u00b2 (EllTwoGaussian)",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
       "id": "gaussian",
       "label": "Gaussian Measures",
@@ -410,6 +418,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-21"
+    },
+    {
+      "file": "PhysProof/Analysis/JentzschSimplicity.lean",
+      "id": "jentzsch_simplicity",
+      "label": "Jentzsch simplicity",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-11-15"
     },
     {
       "file": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
@@ -1616,6 +1634,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean",
+      "id": "landauer_erasure_reversible_bath",
+      "label": "Landauer erasure from reversible dynamics with a finite Gibbs bath",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
@@ -3207,6 +3233,15 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/CondensedMatter/DiracBerryPhase.lean",
+      "id": "dirac_berry_phase",
+      "label": "Dirac-cone Berry phase",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
       "id": "josephson_relation",
       "label": "Flux Quantum Phi_0 = h/(2e) (derived)",
@@ -3436,6 +3471,14 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Physics/Gravity/SchwarzschildPPN.lean",
+      "id": "schwarzschild_isotropic_ppn",
+      "label": "Schwarzschild in Isotropic Coordinates \u2014 PPN \u03b3 = \u03b2 = 1 and Surface Gravity \u03ba = 1/(4M)",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
       "id": "cpt_theorem",
       "label": "CPT Theorem",
@@ -3502,6 +3545,15 @@
       "id": "minkowski_causal",
       "label": "Minkowski is a causal order",
       "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/OSHalfSpaceBridge.lean",
+      "id": "os_halfspace_bridge",
+      "label": "Positive Euclidean time, two definitions joined",
+      "phase": 3,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -4073,6 +4125,14 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/QFT/SU3ColorFactors.lean",
+      "id": "su3_color_factors",
+      "label": "QCD colour factors from the Gell-Mann matrices",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
       "id": "yangmills_2d",
       "label": "2D Yang-Mills",
@@ -4178,6 +4238,14 @@
       "id": "chsh_expectation",
       "label": "CHSH \u2014 from operators to predicted scores",
       "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/CHSHLocalSharpness.lean",
+      "id": "chsh_local_sharpness",
+      "label": "CHSH local bound 2 is sharp",
+      "phase": 9,
       "integrity": 100,
       "findings": 0
     },
@@ -5493,6 +5561,14 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Validation/ParticlePhysics/QEDTwoLoopClosedForm.lean",
+      "id": "qed_two_loop_closed_form",
+      "label": "Electron g-2 two-loop coefficient from its closed form",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
       "id": "quark_mass_test",
       "label": "Quark Mass Spectrum",
@@ -5527,6 +5603,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/ZBosonWidthDerivation.lean",
+      "id": "z_boson_width_derivation",
+      "label": "Z width from Standard Model partial widths (light-neutrino count)",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Validation/ParticleZooTest.lean",

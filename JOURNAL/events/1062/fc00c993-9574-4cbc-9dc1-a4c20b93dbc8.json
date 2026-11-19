@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "set-e-post-deploy",
+  "message": "Pattern for any step after a deploy is live: wrap each external tool as VAR=$(tool ...) || RC=$?, decide on RC before parsing output, and treat a nonzero RC as a failed check even when the output looks like a pass. Layer 2 extraction and Layer 3 already did; the node checker between them was the one bare call. || After the doors open, every staff member reports to the shift log; nobody locks the building because their own radio died.",
+  "timestamp": "2026-11-19T07:30:37.905094+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "After the doors open, every staff member reports to the shift log; nobody locks the building because their own radio died.",
+  "analogy_conf": 75,
+  "event_id": "fc00c993-9574-4cbc-9dc1-a4c20b93dbc8",
+  "session_id": "1062",
+  "investigation_id": "claude-deploy-layer2-node-failure-capture-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

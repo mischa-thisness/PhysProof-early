@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "ContinuousKernelTrace.hasSum_inner_kernelOperator_kernelOperator",
+  "message": "Hard part: polarizing over every RCLike field at once. Rows are conjugate-linear in the kernel (row_{cK} = conj c row_K), and over R the unit i is 0, so row-level norm swaps like |a - ib| = |b + ia| are false there. Fix: polarize at the kernel level, conj K L = sum of four |K + cL|^2, where no conjugation enters, then let a linear iterated integral carry it. || Translate before you average, not after; breaks down where the four readings are not all available.",
+  "timestamp": "2026-11-19T04:25:21.893865+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Translate before you average, not after; breaks down where the four readings are not all available.",
+  "analogy_conf": 50,
+  "event_id": "463d046b-5937-4dcc-b6b1-b39eb05125b9",
+  "session_id": "1062",
+  "investigation_id": "claude-continuous-kernel-trace-formula-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "lint-name-existence.py",
+  "message": "Premise reproduced: on the whole-tree scan, --json is parsed but never read, so the run prints the human banner (json.loads fails at char 0) and rewrites the tracked .name-existence-report.json (sha c5f78d8e -> 3f25cc1e, restored). || A thermometer whose 'digital output' switch is wired to nothing, and which repaints the wall chart every time you read it.",
+  "timestamp": "2026-11-19T04:31:01.787042+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A thermometer whose 'digital output' switch is wired to nothing, and which repaints the wall chart every time you read it.",
+  "analogy_conf": 5,
+  "event_id": "36405771-187c-44ea-99aa-33d8f9dfc27b",
+  "session_id": "1062",
+  "investigation_id": "claude-name-existence-json-scan-mode-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

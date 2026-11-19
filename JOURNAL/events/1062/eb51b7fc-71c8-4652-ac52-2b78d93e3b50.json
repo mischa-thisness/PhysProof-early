@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "BoseEinsteinIntegrals",
+  "message": "Plan: expand 1/(e^t-1) as the geometric series sum e^{-(n+1)t}, then Mathlib's hasSum_mellin swaps sum and integral, giving Gamma(s)zeta(s) for Re s>1. Planck (s=4), photon number (s=3), Bose 3/2 and Debye (a_n=n kernel, Gamma(s)zeta(s-1)) all fall out. Grep: no in-tree Bose integral or hasSum_mellin user. || One recipe card, four dishes: every thermal-radiation constant is the same integral at a different power.",
+  "timestamp": "2026-11-19T04:12:02.411612+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "One recipe card, four dishes: every thermal-radiation constant is the same integral at a different power.",
+  "analogy_conf": 80,
+  "event_id": "eb51b7fc-71c8-4652-ac52-2b78d93e3b50",
+  "session_id": "1062",
+  "investigation_id": "claude-bose-einstein-integrals-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

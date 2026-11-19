@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "rouche_rectangle",
+  "message": "The hard part was not the analysis but the junk values. Lean gives a non-integrable interval integral the value 0, so a vanishing border integral could be an artefact; continuousOn_logDeriv_rectangleBorder rules that out on every edge. And analyticOrderNatAt reads the zero function's infinite order as 0, which is exactly why the non-strict mutant (f=s, g=-s) reports 0 zeros, not infinitely many. The kernel checks the bookkeeping; the meaning of a count is ours to state. || A scale that reads 0 when unplugged.",
+  "timestamp": "2026-11-19T07:01:55.363429+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A scale that reads 0 when unplugged.",
+  "analogy_conf": 65,
+  "event_id": "e326014e-4298-4e2e-b154-d4b6c7ed0940",
+  "session_id": "1062",
+  "investigation_id": "claude-riemann-rouche-rectangle-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

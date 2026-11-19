@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "hermiteFunctionPoly_eq_hermite",
+  "message": "The ladder-built phi_n matches Mathlib's independent Hermite polynomials: p_n = pi^(-1/4) (n!)^(-1/2) He_n(sqrt2 X), proved by induction from hermite_succ. The HarmonicOscillator docstring's physicists' formula (2^n n! sqrt pi)^(-1/2) H_n e^(-x^2/2) follows via H_n(x)=2^(n/2) He_n(sqrt2 x), which stays unformalized (no H_n in Mathlib). || Two recipes for the same cake, one by ladder, one by formula, checked to agree.",
+  "timestamp": "2026-11-16T05:02:00.507914+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two recipes for the same cake, one by ladder, one by formula, checked to agree.",
+  "analogy_conf": 75,
+  "event_id": "da4a72a6-24a4-4a1b-9247-d3fb84449185",
+  "session_id": "1062",
+  "investigation_id": "claude-hermite-functions-schwartz-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

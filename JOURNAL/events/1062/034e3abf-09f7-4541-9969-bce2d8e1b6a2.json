@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "deploy-layer2-sync-scope",
+  "message": "Correction to my 07:30 explain: the sync that runs after Layer 2 (push-dashboard.sh) sends the sorry/state data and the journals, not the atlas. The atlas is uploaded before the Worker switch and after Layer 2 is only hash-checked by Layer 4. So the fix restores the state and journal sync plus the Layer 3 and 4 checks; the atlas was already out. || The shop's stock was shelved before opening; what a dropped clipboard used to block was the day's ledger, not the shelving.",
+  "timestamp": "2026-11-19T08:22:48.594622+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "The shop's stock was shelved before opening; what a dropped clipboard used to block was the day's ledger, not the shelving.",
+  "analogy_conf": 70,
+  "event_id": "034e3abf-09f7-4541-9969-bce2d8e1b6a2",
+  "session_id": "1062",
+  "investigation_id": "claude-deploy-layer2-node-failure-capture-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

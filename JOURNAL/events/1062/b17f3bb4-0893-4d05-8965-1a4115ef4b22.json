@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "lean-check-worktree",
+  "message": "Correction (review caught it): Lean 4.36 writes each -o olean to <out>.tmp.<pid> and renames it. Traced with an LD_PRELOAD shim: a linked olean was replaced, its target kept ORIGINAL; a failed compile writes nothing; only the -i ilean is opened in place through a link. So insight 0d219c49 was wrong: -o through a mirror link cannot touch main's olean. The wave-3 failure was only the gap with no olean, from the wrapper's rm -f to lean's rename. || The courier swaps parcels in one motion; the risk was the empty doorstep in between.",
+  "timestamp": "2026-11-19T08:47:23.540252+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The courier swaps parcels in one motion; the risk was the empty doorstep in between.",
+  "analogy_conf": 70,
+  "event_id": "b17f3bb4-0893-4d05-8965-1a4115ef4b22",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-worktree-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

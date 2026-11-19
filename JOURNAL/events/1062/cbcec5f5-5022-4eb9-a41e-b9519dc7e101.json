@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "integral_inv_one_add_mul_cos_sq",
+  "message": "Hard part: proving the Kepler weight sums to the period. The textbook primitive of 1/(1+e cos φ) uses arctan(√((1−e)/(1+e)) tan(φ/2)), which jumps at φ=π, so the fundamental theorem of calculus fails on [0,2π]. The fix is the eccentric-anomaly form φ − 2 arctan(β sin φ/(1+β cos φ)), smooth since β²<1. Without it the 'average' could quietly divide by the wrong total. || A stopwatch that skips at half-lap gives a plausible but wrong lap time.",
+  "timestamp": "2026-11-19T07:12:29.634692+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A stopwatch that skips at half-lap gives a plausible but wrong lap time.",
+  "analogy_conf": 70,
+  "event_id": "cbcec5f5-5022-4eb9-a41e-b9519dc7e101",
+  "session_id": "1062",
+  "investigation_id": "claude-peters-mathews-orbit-average-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

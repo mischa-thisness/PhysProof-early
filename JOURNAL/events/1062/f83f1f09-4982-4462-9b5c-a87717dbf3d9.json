@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "SATPopperCellBinomial",
+  "message": "Plan: the alpha=7 Popper cell leans on a cited Markov step. Replace it by counting: 200 iid formulas = one uniform point of (Formula 60 420)^200, so P(some sat) is a card ratio, exactly 1-(1-p)^200, and Bernoulli gives <= 200p < 1e-3. Kernel does the probability; the lab supplies only 'the sampler is iid model W'. || Instead of quoting a rule about averages, count every possible box of 200 tickets and see how few hold a winner.",
+  "timestamp": "2026-11-19T04:32:05.831425+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Instead of quoting a rule about averages, count every possible box of 200 tickets and see how few hold a winner.",
+  "analogy_conf": 80,
+  "event_id": "f83f1f09-4982-4462-9b5c-a87717dbf3d9",
+  "session_id": "1062",
+  "investigation_id": "claude-sat3-popper-cell-binomial-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "curiosityValue",
+  "message": "The in-tree totalGain already takes the experiment as a function of the history, so a policy is just a map from histories to actions composed with experiments. Dynamic programming then needs one locality fact: totalGain at a history reads the kernel only on extensions of that history. With it, the max over actions and the max over policies agree, and the first scratch compiled. || A tree of choices you can prune branch by branch, because no branch looks at another's leaves.",
+  "timestamp": "2026-11-19T07:22:22.340509+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A tree of choices you can prune branch by branch, because no branch looks at another's leaves.",
+  "analogy_conf": 75,
+  "event_id": "b936c0db-5a87-4b30-b0ee-2fedaee2c2d8",
+  "session_id": "1062",
+  "investigation_id": "claude-w4-curiosity-acting-agent-probe-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

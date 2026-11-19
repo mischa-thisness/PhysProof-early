@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-15T20:28:10.932541",
+  "generated": "2026-11-19T12:02:40.578285",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -4170,6 +4170,52 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"10\" y=\"18\" width=\"28\" height=\"40\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <line x1=\"15\" y1=\"28\" x2=\"33\" y2=\"28\" stroke=\"var(--text2)\"/>\n  <line x1=\"15\" y1=\"36\" x2=\"33\" y2=\"36\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"15\" y1=\"44\" x2=\"28\" y2=\"44\" stroke=\"var(--text2)\"/>\n  <text x=\"24\" y=\"70\" font-size=\"7\" fill=\"var(--text2)\" stroke=\"none\" text-anchor=\"middle\">kT ln 2</text>\n  <path d=\"M48 58 v-26\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <path d=\"M45 35 l3 -3 l3 3\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <line x1=\"42\" y1=\"58\" x2=\"72\" y2=\"58\" stroke=\"var(--red)\" stroke-dasharray=\"3 2\"/>\n  <circle cx=\"62\" cy=\"66\" r=\"5\" stroke=\"var(--red)\"/>\n  <line x1=\"58\" y1=\"70\" x2=\"66\" y2=\"62\" stroke=\"var(--red)\"/>\n</svg>"
       }
     },
+    "PhysProof/Foundations/Awareness/ThermoBekensteinSI.lean": {
+      "narrative": "Thermo.lean gives the rich A2 two halves. The Landauer half came with a real-form\ncorollary (LandauerAccounted.real_bound) showing that clearing the rational floor\nimplies clearing k_B\u00b7T\u00b7Real.log 2. The Bekenstein half did not: its coefficient\nbekensteinCoef_lb_bits_per_kg_m = 2.5\u00d710\u2074\u00b3 was a stored literal whose derivation,\n2\u03c0c/(\u0127 ln 2) \u2248 2.577\u00d710\u2074\u00b3, lived only in a docstring, quoted with a rounded\ndecimal \u0127. This module closes that gap with no measured constant. It takes c and\nh at their exact SI values and \u0127 = h/(2\u03c0), reusing the in-tree\nPhysProof.Axioms.reducedPlanckJouleSeconds (the same \u0127 the Margolus-Levitin module\nuses) and proving it equals h_SI/(2\u03c0). The 2\u03c0 in the numerator then squares into\n4\u03c0\u00b2c/(h ln 2), so the only irrationals left are \u03c0\u00b2 and ln 2. Mathlib's brackets\n3.1415 < \u03c0 < 3.141593 and 0.6931471803 < ln 2 < 0.6931471808 place the real\ncoefficient in (2.5767\u00d710\u2074\u00b3, 2.577\u00d710\u2074\u00b3); the stored 2.5\u00d710\u2074\u00b3 is therefore a lower\nbracket, under 3.1% below the true value. WithinBekenstein.real_bound then lifts the\nrational check to the real Bekenstein bound in bits with E = Mc\u00b2: storedBits \u2264\n2\u03c0R(Mc\u00b2)/(\u0127c ln 2). The proof uses WithinBekenstein's 0 < M and 0 < R only to get\nM\u00b7R \u2265 0, and that is exactly the condition: for fixed M and R the lift holds for\nevery bit count iff M\u00b7R \u2265 0. A nonnegative bit count gives M\u00b7R \u2265 0 by itself, so\nthe sign hypotheses exclude only sign-degenerate dossiers; the counterexample to\nthe variant with no sign hypothesis (M = -1, R = 1) needs a negative bit count.\nThe precision of the \u03c0 bracket matters, though less than one might fear: Mathlib's\n3 < \u03c0 cannot certify the 2.5\u00d710\u2074\u00b3 bracket, while any lower bracket above 3.0944\n(already 3.1 < \u03c0) can. The real bound\nrejects a 3\u00d710\u2074\u00b2 bit claim for the 1 kg, 0.1 m device, and a 2.575\u00d710\u2074\u00b2 bit claim\npasses the real bound while failing the bracket, so the implication is one-way. What\nthe kernel does not prove: that any physical system obeys Bekenstein's bound (that is\nBekenstein's 1981 physics, cited, not derived), or that the declared dossier\ndescribes the real machine (an empirical matter, as in Thermo.lean).",
+      "plain": {
+        "text": "The rule says a box of a given size and weight can hold only so many bits. The old\ncheck compared the machine's storage against a number written on the box \u2014 2.5\nfollowed by 43 zeros \u2014 and a note in the margin claimed that number was a safe\nunderestimate of the true physical ceiling. Now the note is checked: using the\nexact defined values of the speed of light and Planck's constant, the kernel shows\nthe true ceiling coefficient lies between 2.5767 and 2.577 (times 10\u2074\u00b3), so the\nwritten number really is a safe underestimate, by about 3%. Anything that fits\nunder the written number therefore fits under the true ceiling.",
+        "confidence": 85,
+        "breaks": "the box image suggests the kernel proves physics caps storage; it proves only arithmetic \u2014 that the declared numbers fit under Bekenstein's formula evaluated with exact SI constants. That nature obeys the formula is Bekenstein's physics, cited, not proved here.",
+        "svg": null
+      }
+    },
+    "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Reeb & Wolf, \"An improved Landauer principle with finite-size corrections\", New J. Phys. 16, 103011 (2014)",
+          "url": "https://arxiv.org/abs/1306.4352",
+          "doi": "10.1088/1367-2630/16/10/103011",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The equality beta Q = Delta S + I + D behind the floor used here is proved in QuantumLandauerErasure.lean. Their finite-size corrections and their achievability discussion are cited, not formalized.",
+          "urls": [
+            "https://arxiv.org/abs/1306.4352"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Landauer, \"Irreversibility and Heat Generation in the Computing Process\", IBM J. Res. Dev. 5, 183 (1961)",
+          "url": null,
+          "doi": "10.1147/rd.53.0183",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Original kT ln 2 argument for erasing one bit.",
+          "urls": []
+        }
+      ],
+      "narrative": "Thermo.lean gives AWARENESS's rich A2 a Landauer inequality: a declared energy\nper erasure must clear k_B T ln 2. The number is declared, not derived.\nQuantumLandauerErasure.lean (wave 2) derives, from unitary dynamics on finite\ndensity matrices, the bound beta Q >= ln 2 - S(rho'_S) for a fair qubit and a\nGibbs bath. That bound sits below ln 2 by the residual entropy of the bit, and\nthe wave-2 docstring argued, without formalizing it, that the residual is\nalways positive. This module takes the two together. It defines the floor of a\nprotocol as k_B T (ln 2 - S(rho'_S)) with beta = 1/(k_B T), collects the floors\nof every unitary against every finite Gibbs bath (bath type Fin (n+1)), and\nproves the supremum of that set is k_B T ln 2.\n\nThe upper half is S >= 0. The lower half uses one hinge: gibbsState beta\n(eps H) = gibbsState (beta eps) H, so widening the gap of a bath qubit is the\nsame as cooling it. The Gibbs weights of the qubit Hamiltonian diag(0, 1)\nsatisfy p1 = e^{-b} p0 <= e^{-b}, so p1 -> 0 and p0 -> 1, and the entropy\nnegMulLog p0 + negMulLog p1 tends to 0 by continuity. Swapping the fair qubit\nwith that bath qubit hands the system the near-pure state, so the floor tends\nto k_B T ln 2. The non-attainment half formalizes the wave-2 rank argument:\nuniform x Gibbs is positive definite (Kronecker), unitary conjugation keeps\nthat, the upstream lemma PosDef_traceRight keeps it under the partial trace,\nand a positive-definite qubit has two eigenvalues in (0, 1), hence positive\nentropy.\n\nThe classical counterpart is already in the tree, in LandauerErasure.lean:\nexact_erasure_impossible_finite_bath (a full-support bit keeps full support\nafter any bijection against a Gibbs bath), approximate_erasure_reachable (a\nswap with a two-level Gibbs bath reaches errors arbitrarily close to 0) and\nfair_bit_attainable_errors (the attainable errors are exactly (0, 1)). This\nmodule proves the quantum analogues of the first two, for the von Neumann\nentropy floor of a unitary erasure: residualEntropy_pos for\nexact_erasure_impossible_finite_bath, with the rank argument in place of the\nsupport argument, and swap_residual_entropy_tendsto_zero for\napproximate_erasure_reachable. The exact attainment of every value in\nfair_bit_attainable_errors has no quantum counterpart here: no theorem in this\nmodule says which residual entropies are attained exactly.\n\nEverything rests on the wave-2 bound and so inherits its scope: finite\ndimension, a product initial state, a fixed bath Hamiltonian, heat as the\nbath's mean-energy rise. The theorem is about floors. The protocols that\napproach the supremum are single sudden swaps, and the module computes their\nheat, Q = eps (1/2 - p1(beta eps)), which tends to infinity: the floor tends to\nk_B T ln 2 while the bill actually paid grows without bound. No protocol's\nheat is shown to approach k_B T ln 2; achievability is not formalized.",
+      "plain": {
+        "text": "Wiping a coin-flip bit clean means pushing its disorder into a warm\nreservoir. The wave-2 file proved the bill for every reversible wipe: the\nreservoir must take in heat at least kT ln 2, minus a discount equal to the\ndisorder still left on the bit. This file asks what the largest such bill is.\nAnswer: exactly kT ln 2. A wipe that swaps the bit with a reservoir bit whose\nenergy gap is huge leaves almost no disorder, so its bill comes as close to\nkT ln 2 as you like. No bill ever exceeds it, and none ever reaches it: some\ndisorder always survives against a reservoir at positive temperature. So the\nfixed fee written in the AWARENESS ledger is the top of the bill schedule,\nreached only in the limit.",
+        "confidence": 72,
+        "breaks": "\"Bill\" here is a lower bound the second law forces, not what any machine actually pays. The file also shows the near-perfect swap wipes pay real heat that grows without limit, so they do not come close to paying kT ln 2; whether some other wipe does is a separate question it does not answer.",
+        "svg": null
+      }
+    },
     "PhysProof/Foundations/CellularAutomata.lean": {
       "references": [
         {
@@ -6677,6 +6723,94 @@
         "confidence": 80,
         "breaks": "The switch analogy covers time-independent positive-energy unitary evolution to an orthogonal state. It does not establish a speed limit for every open-system process, nor identify an experimental datum with this model.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"20\" cy=\"58\" r=\"2.2\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"20\" y1=\"58\" x2=\"54\" y2=\"58\" stroke=\"var(--text2)\"/>\n  <polyline points=\"50,55 54,58 50,61\" stroke=\"var(--text2)\"/>\n  <line x1=\"20\" y1=\"58\" x2=\"20\" y2=\"24\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <polyline points=\"17,28 20,24 23,28\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <path d=\"M28 58 L28 50 L20 50\" stroke=\"var(--text2)\"/>\n  <path d=\"M54 58 A34 34 0 0 0 20 24\" stroke=\"var(--green)\"/>\n  <line x1=\"12\" y1=\"72\" x2=\"68\" y2=\"72\" stroke=\"var(--amber)\" stroke-width=\"2.4\"/>\n  <line x1=\"22\" y1=\"72\" x2=\"18\" y2=\"76\" stroke=\"var(--amber)\"/>\n  <line x1=\"40\" y1=\"72\" x2=\"36\" y2=\"76\" stroke=\"var(--amber)\"/>\n  <line x1=\"58\" y1=\"72\" x2=\"54\" y2=\"76\" stroke=\"var(--amber)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Reeb & Wolf, \"An improved Landauer principle with finite-size corrections\", New J. Phys. 16, 103011 (2014)",
+          "url": "https://arxiv.org/abs/1306.4352",
+          "doi": "10.1088/1367-2630/16/10/103011",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Unitary on system plus a thermal reservoir; Landauer's bound as the equality beta*Q = dS + I(S':R') + D(rho'_R || rho_R). This module proves that equality and the resulting bound in finite dimension; the finite-size corrections are not formalized.",
+          "urls": [
+            "https://arxiv.org/abs/1306.4352"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Esposito, Lindenberg & Van den Broeck, \"Entropy production as correlation between system and reservoir\", New J. Phys. 12, 013013 (2010)",
+          "url": "https://arxiv.org/abs/0908.1125",
+          "doi": "10.1088/1367-2630/12/1/013013",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Entropy production written as system-reservoir mutual information plus the reservoir's relative entropy to its initial Gibbs state; the same two terms appear in `quantum_reeb_wolf_identity`.",
+          "urls": [
+            "https://arxiv.org/abs/0908.1125"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Landauer, \"Irreversibility and Heat Generation in the Computing Process\", IBM J. Res. Dev. 5, 183 (1961)",
+          "url": null,
+          "doi": "10.1147/rd.53.0183",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Original argument that logically irreversible erasure of one bit dissipates at least kT ln 2.",
+          "urls": []
+        }
+      ],
+      "narrative": "LandauerErasure.lean proves the classical finite Reeb-Wolf identity and says\nthe quantum statement was not formalized. This module proves it for finite\nquantum systems. Three facts carry the proof. Conjugation by a unitary keeps\nthe spectrum, so it keeps von Neumann entropy. Entropy adds on a product state.\nAnd S(sigma) = -<log sigma, sigma>. With those, the identity\n<rho'_B - gamma, -log gamma> = dS + I + D is linear algebra, and it holds for\nevery bath state gamma. Klein's inequality, proved in-tree without the upstream\nrelative-entropy definition that embeds an admitted proof, makes D nonnegative\nonce the support of rho'_B lies in that of gamma. Mutual information is\nnonnegative by the same in-tree route. For gamma = exp(-beta H)/Z the matrix\nlog is -beta H - log Z, so the left side becomes beta times the bath's energy\nchange. Controls show what each hypothesis does: a pure bath with a swap gives\nD = -log 2 and breaks the bound, and a CNOT with a pure bath makes I = log 2,\nso the identity fails without its mutual-information term.",
+      "plain": {
+        "text": "A qubit (the bit) sits next to a warm quantum reservoir (the bath). Any\nreversible quantum motion of the pair may act, the kind that never merges two\nstates into one. If the bit ends up more ordered, its lost disorder has to go\nsomewhere. The file proves the exact bill. The bath's thermal bookkeeping\nchange equals the disorder the bit lost, plus what bit and bath now share,\nplus how far the bath was pushed from thermal balance. The last two are never\nnegative when the bath is spread over all its states. So the bath takes in at\nleast the bit's lost disorder, counted in units of temperature, as heat. A\nbath frozen into one pure state breaks this, and the file shows it.",
+        "confidence": 74,
+        "breaks": "Finite-dimensional density matrices only. \"Heat\" is the bath's mean-energy rise under its fixed Hamiltonian; nothing is said about work done by an outside drive, energy conservation, or whether any device reaches the bound. The reservoir picture also hides that the left side is defined for every bath state and only becomes heat over temperature for a Gibbs bath.",
+        "svg": null
+      }
+    },
+    "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Reeb & Wolf, \"An improved Landauer principle with finite-size corrections\", New J. Phys. 16, 103011 (2014)",
+          "url": "https://arxiv.org/abs/1306.4352",
+          "doi": "10.1088/1367-2630/16/10/103011",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Unitary on system plus a thermal reservoir; Landauer's bound as an equality. This module proves only the finite-dimensional rank consequence that exact erasure against a full-rank reservoir is impossible; the paper's finite-size corrections are not formalized.",
+          "urls": [
+            "https://arxiv.org/abs/1306.4352"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Landauer, \"Irreversibility and Heat Generation in the Computing Process\", IBM J. Res. Dev. 5, 183 (1961)",
+          "url": null,
+          "doi": "10.1147/rd.53.0183",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Original argument that logically irreversible erasure of one bit dissipates at least kT ln 2.",
+          "urls": []
+        }
+      ],
+      "narrative": "QuantumLandauerErasure.lean proves the quantum Reeb-Wolf bound\nbeta*Q >= log 2 - S(rho'_S) for a fair qubit and states in prose that a\nfull-rank bath forces S(rho'_S) > 0. This module proves that sentence. Full\nrank is carried by determinants through the first two steps: the Kronecker\nproduct of nonsingular matrices is nonsingular, and conjugation by a unitary\n(a unit in the matrix ring) keeps nonsingularity. The partial trace needs\npositivity: a positive definite joint matrix has a positive definite marginal\n(QuantumInfo's PosDef_traceRight). Positivity of entropy is then spectral:\nthe eigenvalues of a trace-one positive definite matrix are positive and sum\nto 1, so in dimension at least 2 one of them lies strictly inside (0, 1), and\nits -x log x term is positive. Controls mark each hypothesis: the pure bath\nwith a swap erases exactly, a bath of entropy log 2 with two zero eigenvalues\nout of four (|0><0| (x) I/2) erases exactly too, a pure system under the identity stays pure, a\none-dimensional system has zero entropy, and full-rank qubit baths of small\nentropy show that the gap is not uniform.",
+      "plain": {
+        "text": "A qubit (the bit) sits next to a quantum reservoir (the bath) that is spread\nover every one of its states, as a bath at any finite temperature is. Any reversible quantum motion\nof the pair may act. The file proves that the bit can never come out in a\nperfectly definite state. A state spread over every direction stays spread\nafter a reversible motion, and the part of it that belongs to the bit is\nspread over every direction too. A bit spread that way keeps some disorder.\nSo the disorder the bit loses is always strictly less than one full bit, and\nthe minimum heat bill the earlier file derived is always strictly below\nkT ln 2. The leftover can be made as small as you like by picking a suitable\nbath (energy levels far apart compared with its temperature), so there is no\nfixed minimum leftover.",
+        "confidence": 80,
+        "breaks": "Finite-dimensional density matrices only. \"Never definite\" is exact for each motion and each bath, but the leftover disorder has no lower bound that holds for all baths at once. The bound being below kT ln 2 is a statement about the lower bound the identity derives, not a claim that any device spends less than kT ln 2 of heat.",
+        "svg": null
       }
     },
     "PhysProof/Foundations/InformationThermodynamics/SolarComputeSubstrate.lean": {
@@ -13623,6 +13757,82 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"14\" y=\"26\" width=\"34\" height=\"34\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <line x1=\"25.3\" y1=\"26\" x2=\"25.3\" y2=\"60\" stroke=\"var(--text2)\"/>\n  <line x1=\"36.7\" y1=\"26\" x2=\"36.7\" y2=\"60\" stroke=\"var(--text2)\"/>\n  <line x1=\"14\" y1=\"37.3\" x2=\"48\" y2=\"37.3\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"14\" y1=\"48.7\" x2=\"48\" y2=\"48.7\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <path d=\"M16 21 Q31 9 46 19\" stroke=\"var(--text2)\"/>\n  <polyline points=\"41 15.5 46.5 19 42 22.5\" stroke=\"var(--text2)\"/>\n  <circle cx=\"62\" cy=\"44\" r=\"9\" stroke=\"var(--green)\"/>\n  <path d=\"M62 38.5 A5.5 5.5 0 1 1 56.7 46\" stroke=\"var(--green)\"/>\n  <polyline points=\"54.5 43.5 56.7 46.3 59.4 44.6\" stroke=\"var(--green)\"/>\n</svg>"
       }
     },
+    "PhysProof/Physics/Classical/YangMillsGaugeGroupAction.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "C. N. Yang, R. L. Mills, \"Conservation of Isotopic Spin and Isotopic Gauge Invariance\", Phys. Rev. 96, 191-195 (1954)",
+          "url": "https://doi.org/10.1103/PhysRev.96.191",
+          "doi": "10.1103/PhysRev.96.191",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "",
+          "urls": [
+            "https://doi.org/10.1103/PhysRev.96.191"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "M. E. Peskin, D. V. Schroeder, An Introduction to Quantum Field Theory, CRC Press (2018 reissue of the 1995 Addison-Wesley edition), Sec. 15.1-15.2",
+          "url": "https://doi.org/10.1201/9780429503559",
+          "doi": "10.1201/9780429503559",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "",
+          "urls": [
+            "https://doi.org/10.1201/9780429503559"
+          ]
+        }
+      ],
+      "plain": {
+        "text": "A gauge transformation re-labels the internal directions of a field differently at every point, by a unitary matrix g(x). This file proves four things about those re-labellings. Doing one re-labelling and then another is the same as doing their product once, so the re-labellings form a group acting on fields, and undoing one gives back the field you started with. Fields that live in the Lie algebra u(n) (anti-Hermitian matrices) stay there, and fields in su(n) (also traceless) stay there when the determinant of g is constant, for instance 1. A field that solves the Yang-Mills equations still solves them after any analytic unitary re-labelling, and a re-labelled field solves them only if the original did. Matter fields that carry the defining (vector) representation, like a quark's colour vector, are rotated along with the field and their covariant derivative is rotated the same way. Explicit counterexamples show that the order of re-labellings matters, that the group, inverse, u(n) and matter laws fail for particular non-unitary g, that tracelessness can fail for a unitary g whose determinant varies, and that the test field of the earlier module is not a Yang-Mills solution.",
+        "confidence": 80,
+        "breaks": "The picture hides that g must be analytic (the in-tree GaugeField asks for ContDiff of order omega), that space is flat R^4 in one global frame, and that the in-tree Yang-Mills equation sums the index mu without a Minkowski metric.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"8\" y=\"30\" width=\"18\" height=\"18\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <rect x=\"54\" y=\"30\" width=\"18\" height=\"18\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <path d=\"M26 36 Q40 22 54 36\" stroke=\"var(--green)\"/>\n  <polyline points=\"50 31.5 54 36 48.5 37\" stroke=\"var(--green)\"/>\n  <path d=\"M26 44 Q40 58 54 44\" stroke=\"var(--text2)\"/>\n  <polyline points=\"50 48.5 54 44 48.5 43\" stroke=\"var(--text2)\"/>\n  <text x=\"40\" y=\"20\" font-size=\"7\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">g\u2082 \u2218 g\u2081</text>\n  <text x=\"40\" y=\"66\" font-size=\"7\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">g\u2082 g\u2081</text>\n</svg>"
+      }
+    },
+    "PhysProof/Physics/Classical/YangMillsMatrixGaugeCovariance.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "C. N. Yang, R. L. Mills, \"Conservation of Isotopic Spin and Isotopic Gauge Invariance\", Phys. Rev. 96, 191-195 (1954)",
+          "url": "https://doi.org/10.1103/PhysRev.96.191",
+          "doi": "10.1103/PhysRev.96.191",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "",
+          "urls": [
+            "https://doi.org/10.1103/PhysRev.96.191"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "M. E. Peskin, D. V. Schroeder, An Introduction to Quantum Field Theory, Addison-Wesley (1995), Sec. 15.1-15.2",
+          "url": "https://doi.org/10.1201/9780429503559",
+          "doi": "10.1201/9780429503559",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "",
+          "urls": [
+            "https://doi.org/10.1201/9780429503559"
+          ]
+        }
+      ],
+      "plain": {
+        "text": "A gauge field is a rule for comparing internal \"directions\" (like colour charge) at neighbouring points of spacetime. A gauge transformation re-labels those internal directions differently at every point by a rotation g(x). This file proves that, when the rotation is a smoothly varying unitary matrix, the measurable twist of the field (the **field strength** F) simply rotates along with the labels, F becomes g F g\u2020, so its size, tr F\u00b2, does not change, and the Yang-Mills action is exactly the same. It also proves, with explicit counterexamples, that the labels really do move F (the transformation is not secretly the identity) and that the law can fail when g is not unitary or when the correction term carries the wrong sign.",
+        "confidence": 80,
+        "breaks": "The picture of \"rotating labels\" hides that g must be analytic here (the in-tree GaugeField asks for ContDiff of order omega), that space is flat R^4 with one global frame, and that the field values are all n-by-n complex matrices rather than only the Lie algebra u(n).",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"12\" y=\"24\" width=\"24\" height=\"24\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <path d=\"M18 30 L30 42 M30 30 L18 42\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <path d=\"M40 36 Q44 28 50 30\" stroke=\"var(--text2)\"/>\n  <polyline points=\"47 26.5 50.5 30 46.5 33\" stroke=\"var(--text2)\"/>\n  <g transform=\"rotate(30 62 36)\">\n    <rect x=\"50\" y=\"24\" width=\"24\" height=\"24\" rx=\"2\" stroke=\"var(--text2)\"/>\n    <path d=\"M56 30 L68 42 M68 30 L56 42\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  </g>\n</svg>"
+      }
+    },
     "PhysProof/Physics/CondensedMatter/BCSGapRatio.lean": {
       "plain": {
         "text": "The weak-coupling BCS model assigns the same gap-to-temperature ratio to materials in its domain. This file checks the numerical value of its exact formula, 2 pi e^(\u2212gamma_E), like tightening the brackets around a point on a ruler. The point is proved to lie between 3.52 and 3.54. Deriving why the physical model gives this formula is a separate task.",
@@ -17789,6 +17999,44 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"12\" r=\"2.8\" stroke=\"var(--amber)\"/>\n  <line x1=\"26\" y1=\"22\" x2=\"54\" y2=\"22\" stroke=\"var(--green)\"/>\n  <line x1=\"26\" y1=\"34\" x2=\"54\" y2=\"34\" stroke=\"var(--green)\"/>\n  <line x1=\"26\" y1=\"46\" x2=\"54\" y2=\"46\" stroke=\"var(--green)\"/>\n  <line x1=\"26\" y1=\"58\" x2=\"54\" y2=\"58\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"16\" y1=\"72\" x2=\"64\" y2=\"72\" stroke=\"var(--text2)\"/>\n  <line x1=\"61\" y1=\"60\" x2=\"61\" y2=\"20\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <polyline points=\"57,24 61,20 65,24\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"19\" y1=\"20\" x2=\"19\" y2=\"56\" stroke=\"var(--green)\"/>\n  <polyline points=\"15,52 19,56 23,52\" stroke=\"var(--green)\"/>\n  <circle cx=\"19\" cy=\"61\" r=\"2.2\" stroke=\"var(--text2)\"/>\n  <path d=\"M37 58 L43 58 M40 58 L40 72 M37 72 L43 72\" stroke=\"var(--green)\"/>\n</svg>"
       }
     },
+    "PhysProof/Physics/Quantum/HermiteCompleteness.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Reed & Simon, Methods of Modern Mathematical Physics, Vol. I",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "doi": "10.1016/B978-0-12-585001-8.X5001-6",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Sec. V.3: Hermite functions on the line (the section HarmonicOscillator.lean cites for the Hermite basis of L^2(R))",
+          "urls": [
+            "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Thangavelu, Lectures on Hermite and Laguerre expansions",
+          "url": "https://doi.org/10.2307/j.ctv10crg8w",
+          "doi": "10.2307/j.ctv10crg8w",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Ch. 1: Hermite functions and Hermite expansions on the line",
+          "urls": [
+            "https://doi.org/10.2307/j.ctv10crg8w"
+          ]
+        }
+      ],
+      "plain": {
+        "text": "Every possible wave shape a particle on a line can have, as long as its total probability is finite, can be built by stacking the oscillator's standing waves, one per energy rung, with the right amounts of each. The proof works by elimination: if some shape had no overlap with any rung, it would have no overlap with \"polynomial times bell curve\" either, and then its frequency spectrum would be flat zero; a shape with no frequencies at all is nothing. So no shape escapes the ladder.",
+        "confidence": 72,
+        "breaks": "\"Stacking\" hides that the sum is an infinite series converging in the L2 (mean-square) sense, not pointwise; \"no frequencies\" stands for a vanishing Fourier transform of the shape times a Gaussian, and the step from vanishing moments to vanishing Fourier transform needs the Gaussian's fast decay, which the picture does not show.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"8\" y1=\"66\" x2=\"72\" y2=\"66\" stroke=\"var(--text2)\"/>\n  <path d=\"M10 66 C 28 66, 32 46, 40 46 C 48 46, 52 66, 70 66\" stroke=\"var(--green)\"/>\n  <path d=\"M10 56 C 24 56, 30 40, 36 48 C 42 56, 46 38, 52 44 C 58 50, 62 56, 70 56\" stroke=\"var(--green)\" stroke-width=\"1.2\"/>\n  <path d=\"M10 46 C 20 46, 26 30, 32 38 C 38 46, 42 26, 48 34 C 54 42, 58 34, 70 46\" stroke=\"var(--green)\" stroke-width=\"1\"/>\n  <path d=\"M14 22 C 26 10, 40 30, 52 16 C 58 10, 64 14, 68 18\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <line x1=\"40\" y1=\"24\" x2=\"40\" y2=\"32\" stroke=\"var(--amber)\"/>\n  <polyline points=\"37,29 40,32 43,29\" stroke=\"var(--amber)\"/>\n</svg>"
+      }
+    },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean": {
       "references": [
         {
@@ -18071,6 +18319,14 @@
         "confidence": 76,
         "breaks": "the single \"score\" the bar shows is really an operator norm (the maximum over all quantum states) and each \"gadget\" is a 4x4 Pauli matrix, so the per-round game picture is a simplification of the exact spectral statement.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"16\" r=\"4\" stroke=\"var(--text2)\"/>\n  <rect x=\"4\" y=\"27\" width=\"6\" height=\"6\" stroke=\"var(--text2)\"/>\n  <rect x=\"13\" y=\"27\" width=\"6\" height=\"6\" stroke=\"var(--text2)\"/>\n  <circle cx=\"68\" cy=\"16\" r=\"4\" stroke=\"var(--text2)\"/>\n  <rect x=\"61\" y=\"27\" width=\"6\" height=\"6\" stroke=\"var(--text2)\"/>\n  <rect x=\"70\" y=\"27\" width=\"6\" height=\"6\" stroke=\"var(--text2)\"/>\n  <line x1=\"11\" y1=\"34\" x2=\"33\" y2=\"64\" stroke=\"var(--text2)\"/>\n  <line x1=\"69\" y1=\"34\" x2=\"47\" y2=\"64\" stroke=\"var(--text2)\"/>\n  <line x1=\"30\" y1=\"66\" x2=\"50\" y2=\"66\" stroke=\"var(--text2)\"/>\n  <line x1=\"31\" y1=\"37\" x2=\"49\" y2=\"37\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"40\" y1=\"66\" x2=\"40\" y2=\"22\" stroke=\"var(--green)\" stroke-width=\"2.8\"/>\n  <line x1=\"31\" y1=\"22\" x2=\"49\" y2=\"22\" stroke=\"var(--green)\"/>\n  <circle cx=\"40\" cy=\"22\" r=\"2.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Physics/Quantum/PhaseCovariantCloning.lean": {
+      "plain": {
+        "text": "One original goes in and three copies come out. The machine does not read the original. It spreads the original's single \"0 or 1\" over three slots in a fixed, symmetric way, so each copy carries a share of it plus a little noise. We compute each copy exactly by averaging over the two slots we are not looking at. The quality of a copy depends only on the original's latitude on the globe of qubit states. On the equator every copy is five-sixths faithful. That is the value the 2005 optical experiment aimed for, and it lies inside the 0.833 \u00b1 0.02 the experiment reports. At the poles it drops to two-thirds. Averaged over the whole globe it is seven-ninths, the best that any machine copying all originals equally well can manage, according to the cited theorem.",
+        "confidence": 78,
+        "breaks": "\"Latitude on a globe\" is the Bloch-sphere picture: the fidelity is an overlap probability, not a fraction of readable text, and \"copies\" are reduced density matrices of one entangled three-qubit state, not independent objects. The proof covers achievability only. That no phase-covariant copier beats five-sixths is cited, not proved here, and the seven-ninths average matching the universal optimum is an equality of numbers, not a derived optimality statement.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"22\" cy=\"40\" r=\"14\" stroke=\"var(--text2)\"/>\n  <ellipse cx=\"22\" cy=\"40\" rx=\"14\" ry=\"4.5\" stroke=\"var(--amber)\" stroke-width=\"2.2\"/>\n  <circle cx=\"22\" cy=\"26\" r=\"2\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <circle cx=\"22\" cy=\"54\" r=\"2\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"38\" y1=\"40\" x2=\"50\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <polyline points=\"47 37 50 40 47 43\" stroke=\"var(--text2)\"/>\n  <rect x=\"54\" y=\"14\" width=\"18\" height=\"12\" rx=\"1.5\" stroke=\"var(--green)\"/>\n  <rect x=\"54\" y=\"34\" width=\"18\" height=\"12\" rx=\"1.5\" stroke=\"var(--green)\"/>\n  <rect x=\"54\" y=\"54\" width=\"18\" height=\"12\" rx=\"1.5\" stroke=\"var(--green)\"/>\n  <text x=\"63\" y=\"23\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\" text-anchor=\"middle\">5/6</text>\n  <text x=\"63\" y=\"43\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\" text-anchor=\"middle\">5/6</text>\n  <text x=\"63\" y=\"63\" font-size=\"7\" fill=\"var(--green)\" stroke=\"none\" text-anchor=\"middle\">5/6</text>\n</svg>"
       }
     },
     "PhysProof/Physics/Quantum/PhotonCountingBackground.lean": {
@@ -20264,6 +20520,22 @@
         "svg": null
       }
     },
+    "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean": {
+      "plain": {
+        "text": "A superconductor pushes a magnetic field out, but the field still leaks in a short\ndistance before it dies away. The simplest theory, due to the London brothers, says\nthe leak depth depends only on how many free electrons the metal has. For aluminium,\nwith three free electrons per atom, that recipe gives about 12.5 nanometres. The\nrecorded value is about 50 nanometres, and the comparison band runs from 30 to 70.\nThe simple recipe misses by a factor of four. Aluminium's Cooper pairs are huge, more\nthan a thousand nanometres across, far larger than the leak depth, so the electrons respond\nto the field averaged over a long stretch instead of point by point. Pippard's 1953\ncorrection accounts for that averaging. Fed Tinkham's coherence length (1600 nanometres, a\nvalue fitted with an effective electron speed) together with the free-electron London\ndepth, it gives 36 to 42 nanometres, depending on how electrons bounce off the surface.\nThat lands inside the band but below the recorded value. Those two inputs come from\ndifferent models, though. In Pippard's formula the electron mass cancels when both inputs\nuse the same electrons, and taking both from the free-electron model gives about 46.7\nnanometres for rough (diffuse) surfaces, inside the recorded range, and about 41.5 for\nmirror-like (specular) ones.",
+        "confidence": 80,
+        "breaks": "The London formula, Pippard's kernel, the BCS coherence-length formula and the two surface-scattering depth formulas are quoted, not derived from BCS theory here. The file proves the integrals those formulas need and where they land on cited inputs. Which surface convention fits the measured samples, finite temperature and corrections to the extreme limit are not analysed.",
+        "svg": null
+      }
+    },
+    "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean": {
+      "plain": {
+        "text": "Every glowing hot object and every cold cloud of bosons shares one integral: add up\nt^(s\u22121)/(e\u1d57 \u2212 1) over all positive t. This file proves, inside the proof checker,\nthat the answer is always \u0393(s)\u00b7\u03b6(s), the Gamma function times the Riemann zeta\nfunction, as long as s is bigger than 1. The trick is that 1/(e\u1d57 \u2212 1) is a sum of\ndecaying exponentials, and each exponential integrates to a Gamma value. Four famous\nnumbers then drop out: \u03c0\u2074/15 in the brightness of a black body (and the\nStefan\u2013Boltzmann constant 5.670374419\u00d710\u207b\u2078), 2\u03b6(3) in the number of photons left over\nfrom the Big Bang (about 410.7 per cubic centimetre at today's 2.7255 K), \u03b6(3/2) \u2248 2.612 in the temperature\nwhere an ideal Bose gas condenses, and 12\u03c0\u2074/5 in how a crystal's heat capacity grows\nas T\u00b3 near absolute zero. At s = 1 the integral diverges, and the file proves the\nformula then fails, so the condition s > 1 is doing real work.",
+        "confidence": 85,
+        "breaks": "The step from physics to the integral (counting photon or phonon modes with a density of states and replacing a sum over modes by an integral) is quoted, not derived. The Debye result is the low-temperature limit, with the upper cutoff sent to infinity.",
+        "svg": null
+      }
+    },
     "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean": {
       "plain": {
         "text": "Two oscillators can tick at the same rate while responding to different force\ngradients. Calibrating their inertia, spring and lever distinguishes them.\nThis interval tracks bounded errors in those calibrations and the clock reading.",
@@ -20699,6 +20971,14 @@
         "confidence": 75,
         "breaks": "The dial captures the three fixed allowed readings, the forbidden one, and the half-turn twist, but not why graphene picks those values -- massless Dirac fermions and a Berry phase pi -- which the file cites but does not derive (it only checks pi lands in the band).",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <path d=\"M 12 52 A 28 28 0 0 1 68 52\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"52\" r=\"2.4\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"52\" x2=\"33\" y2=\"25\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <circle cx=\"33\" cy=\"25\" r=\"3.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"16\" cy=\"38\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"54\" cy=\"28\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"67\" cy=\"45\" r=\"3.4\" stroke=\"var(--red)\"/>\n  <line x1=\"64.6\" y1=\"47.4\" x2=\"69.4\" y2=\"42.6\" stroke=\"var(--red)\"/>\n  <path d=\"M 33 68 A 7 7 0 0 1 47 68\" stroke=\"var(--amber)\"/>\n  <polyline points=\"45,69.6 47,68 46,65.4\" stroke=\"var(--amber)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean": {
+      "plain": {
+        "text": "In 1938 Fritz London guessed that liquid helium turns superfluid for the same\nreason an ideal gas of bosons condenses: once the atoms are cold enough that\ntheir quantum wavelengths overlap, they pile into one state. Plug helium's mass\nand the density of the liquid into the ideal-gas recipe and it says the change\nshould happen at about 3.15 K. Helium actually does it at 2.1768 K. The guess is\nthe right idea in the wrong material: the recipe assumes atoms that never touch,\nand helium atoms crowd each other in a liquid. This file checks the arithmetic\nof the guess exactly, including the one awkward number in the recipe (about\n2.612, the sum 1 + 1/2^1.5 + 1/3^1.5 + ...), and proves that the answer lands\nwell above the measured band. For a liquid about 42 % less dense than real helium\n(0.084 g/cm\u00b3) the same recipe does land in the band, so the miss is about helium's\nactual density, not a quirk of the formula.",
+        "confidence": 85,
+        "breaks": "The recipe itself (the condensation rule n \u03bb\u00b3 = \u03b6(3/2) for a gas with no forces) is quoted, not derived from statistical mechanics here. The file proves the ideal-gas estimate misses; it does not explain the measured 2.1768 K, which needs the interactions this recipe leaves out.",
+        "svg": null
       }
     },
     "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean": {
@@ -21370,12 +21650,221 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"14\" cy=\"26\" r=\"6\" stroke=\"var(--text2)\"/>\n  <circle cx=\"14\" cy=\"46\" r=\"5\" stroke=\"var(--text2)\"/>\n  <line x1=\"20\" y1=\"28\" x2=\"30\" y2=\"34\" stroke=\"var(--text2)\"/>\n  <line x1=\"18\" y1=\"45\" x2=\"30\" y2=\"42\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"38\" r=\"11\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <path d=\"M 54 30 A 8 8 0 0 1 54 46\" stroke=\"var(--green)\"/>\n  <path d=\"M 58 26 A 12 12 0 0 1 58 50\" stroke=\"var(--green)\"/>\n  <path d=\"M 62 22 A 16 16 0 0 1 62 54\" stroke=\"var(--green)\"/>\n  <circle cx=\"60\" cy=\"14\" r=\"2.6\" fill=\"var(--amber)\" stroke=\"var(--amber)\"/>\n</svg>"
       }
     },
+    "PhysProof/Validation/CosmologyGravity/KerrPoleOnShadow.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "J. M. Bardeen, \"Timelike and null geodesics in the Kerr metric\", in Black Holes (Les Houches 1972), eds. C. DeWitt and B. S. DeWitt, Gordon and Breach, pp. 215-239 (1973)",
+          "url": "https://ui.adsabs.harvard.edu/abs/1973blho.conf..215B",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "",
+          "urls": [
+            "https://ui.adsabs.harvard.edu/abs/1973blho.conf..215B"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "E. Teo, \"Spherical Photon Orbits Around a Kerr Black Hole\", Gen. Relativ. Gravit. 35, 1909-1926 (2003)",
+          "url": "https://doi.org/10.1023/A:1026286607562",
+          "doi": "10.1023/A:1026286607562",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "",
+          "urls": [
+            "https://doi.org/10.1023/A:1026286607562"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "B. Carter, \"Global Structure of the Kerr Family of Gravitational Fields\", Phys. Rev. 174, 1559-1571 (1968)",
+          "url": "https://doi.org/10.1103/PhysRev.174.1559",
+          "doi": "10.1103/PhysRev.174.1559",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "",
+          "urls": [
+            "https://doi.org/10.1103/PhysRev.174.1559"
+          ]
+        }
+      ],
+      "plain": {
+        "text": "Look straight down the spin axis of a black hole and its shadow is a perfect circle. How big that circle is depends on how fast the hole spins. For a hole that does not spin, the radius is \u221a27 \u2248 5.196 in units of the hole's mass. For a hole spinning as fast as possible, this file proves the radius shrinks to exactly 2(1 + \u221a2) \u2248 4.828, and that every spin in between gives a radius between those two values, smaller for faster spin. The library already records a narrow window, 5.18 to 5.21, for this number. Seen along the axis, the proof shows that window holds only for slow spins, up to about 0.235 of the maximum. Some prose in the library says spin changes the size by at most about 5%, or by at most 0.2, or puts a maximally spinning hole at about 5.0 to 5.2. Looked at along the axis, the real change is about 7%, or 0.37, and the maximally spinning value is 4.83. The file does not edit that prose; it states the numbers as theorems so whoever owns the prose can correct it. Another range in the library, 9.6 to 10.39 for the diameter, does contain every pole-on value.",
+        "confidence": 82,
+        "breaks": "The two Kerr orbit constants and the rule that a viewer on the axis sees a circle of radius \u221a(\u03b7 + a\u00b2) are cited from the literature, not derived from the Kerr metric (there is no geodesic layer in the library); the kernel only checks that the cited constants are consistent with the cited radial potential. Only the pole-on view is treated, while M87* is seen about 17\u00b0 off its axis. The ring that telescopes image is not the shadow edge itself.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"40\" r=\"30\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <circle cx=\"40\" cy=\"40\" r=\"27.9\" stroke=\"var(--amber)\" stroke-dasharray=\"2.5 2.5\"/>\n  <circle cx=\"40\" cy=\"40\" r=\"5\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"70\" y2=\"40\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"40\" y2=\"12.1\" stroke=\"var(--amber)\"/>\n  <text x=\"50\" y=\"37\" font-size=\"8\" fill=\"var(--green)\" stroke=\"none\">\u221a27</text>\n  <text x=\"43\" y=\"24\" font-size=\"8\" fill=\"var(--amber)\" stroke=\"none\">4.83</text>\n</svg>"
+      }
+    },
     "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean": {
       "plain": {
         "text": "Send a single neutron along two routes at once \u2014 one path slightly higher than the other in Earth's gravity \u2014 then recombine them, and they arrive subtly out of step: a wave-interference shift caused by gravity tugging on a quantum wave. This file records the famous COW measurement of that shift as a benchmark. The measured-over-predicted phase ratio (about 0.992) is proven to sit inside a narrow acceptance band around 1, with a built-in **falsifier** that fires if the equivalence principle failed for a quantum object by more than a few percent.",
         "confidence": 78,
         "breaks": "The interferometer rhombus shows one neutron split over two heights, but the picture cannot convey that this is the rare observable where Newton's G and Planck's h appear together.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"9\" cy=\"29\" r=\"2.8\" stroke=\"var(--text2)\"/>\n  <polyline points=\"9,29 40,16 70,29\" stroke=\"var(--text2)\"/>\n  <polyline points=\"9,29 40,42 70,29\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"16\" x2=\"40\" y2=\"42\" stroke=\"var(--text2)\" stroke-dasharray=\"2 2\"/>\n  <line x1=\"22\" y1=\"15\" x2=\"22\" y2=\"22\" stroke=\"var(--text2)\"/>\n  <polyline points=\"19.5,19.5 22,23 24.5,19.5\" stroke=\"var(--text2)\"/>\n  <circle cx=\"70\" cy=\"29\" r=\"3.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"14\" y1=\"62\" x2=\"70\" y2=\"62\" stroke=\"var(--text2)\"/>\n  <line x1=\"46\" y1=\"62\" x2=\"62\" y2=\"62\" stroke=\"var(--green)\" stroke-width=\"3.2\"/>\n  <circle cx=\"54\" cy=\"62\" r=\"2.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"16\" y1=\"62\" x2=\"30\" y2=\"62\" stroke=\"var(--red)\" stroke-width=\"3.2\"/>\n  <line x1=\"18\" y1=\"58\" x2=\"28\" y2=\"66\" stroke=\"var(--red)\"/>\n  <line x1=\"28\" y1=\"58\" x2=\"18\" y2=\"66\" stroke=\"var(--red)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "C. M. Will, \"The Confrontation between General Relativity and Experiment\", Living Rev. Relativ. 17, 4 (2014)",
+          "url": "https://doi.org/10.12942/lrr-2014-4",
+          "doi": "10.12942/lrr-2014-4",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "",
+          "urls": [
+            "https://doi.org/10.12942/lrr-2014-4"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "F. W. Dyson, A. S. Eddington, C. Davidson, \"A Determination of the Deflection of Light by the Sun's Gravitational Field, from Observations Made at the Total Eclipse of May 29, 1919\", Phil. Trans. R. Soc. Lond. A 220, 291-333 (1920)",
+          "url": "https://doi.org/10.1098/rsta.1920.0009",
+          "doi": "10.1098/rsta.1920.0009",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "",
+          "urls": [
+            "https://doi.org/10.1098/rsta.1920.0009"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "A. Einstein, \"Die Grundlage der allgemeinen Relativit\u00e4tstheorie\", Ann. Phys. 354 (7), 769-822 (1916)",
+          "url": "https://doi.org/10.1002/andp.19163540702",
+          "doi": "10.1002/andp.19163540702",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "",
+          "urls": [
+            "https://doi.org/10.1002/andp.19163540702"
+          ]
+        }
+      ],
+      "plain": {
+        "text": "A ray of starlight passing the Sun feels a tiny sideways pull at every point of its path. This file adds up all those pulls exactly. The sum along the whole straight line, for a ray passing at distance **b**, comes to 2/b times the strength of the pull, and the stretch after closest approach contributes exactly half of that. Gravity bends light through two channels: the slowing of clocks and the stretching of space. A number **\u03b3** measures the second channel, and the total bend is (1 + \u03b3) times the summed pull. With \u03b3 = 1, the value the Schwarzschild solution forces, this gives Einstein's 4GM/(c\u00b2b). With \u03b3 = 0 (clocks slowed, space not stretched) it gives half of that. Feeding in the Sun's mass parameter and radius already stored in the library gives 1.7512 arcseconds for a ray grazing the Sun's edge: the 1.75\u2033 that the 1919 eclipse expeditions set against the half value of 0.875\u2033. The Cassini radio measurement of \u03b3 pins the bend to within about two parts in a hundred thousand of Einstein's value.",
+        "confidence": 80,
+        "breaks": "The rule \"bend = (1 + \u03b3) \u00d7 summed pull\" is cited from the weak-field theory, not derived from the field equations here; the straight-line path and the point-mass potential are approximations. No measured deflection is encoded, so nothing here is compared with an eclipse or radio-interferometry measurement. The solar mass parameter's literal has a source note in ClassicalAndPTATest saying it was not re-checked.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"52\" r=\"10\" stroke=\"var(--amber)\" fill=\"var(--amber)\" fill-opacity=\"0.2\"/>\n  <line x1=\"4\" y1=\"34\" x2=\"76\" y2=\"34\" stroke=\"var(--text2)\" stroke-dasharray=\"2.5 2.5\"/>\n  <path d=\"M4 30 C 26 33, 34 35, 40 36 C 46 37, 56 41, 76 48\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"36\" x2=\"40\" y2=\"42\" stroke=\"var(--text2)\"/>\n  <text x=\"43\" y=\"41\" font-size=\"8\" fill=\"var(--text2)\" stroke=\"none\">b</text>\n  <text x=\"58\" y=\"30\" font-size=\"8\" fill=\"var(--green)\" stroke=\"none\">\u03b1</text>\n</svg>"
+      }
+    },
+    "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "C. H. Brans and R. H. Dicke, \"Mach's Principle and a Relativistic Theory of Gravitation\", Phys. Rev. 124, 925-935 (1961)",
+          "url": "https://doi.org/10.1103/PhysRev.124.925",
+          "doi": "10.1103/PhysRev.124.925",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "",
+          "urls": [
+            "https://doi.org/10.1103/PhysRev.124.925"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "B. Bertotti, L. Iess, P. Tortora, \"A test of general relativity using radio links with the Cassini spacecraft\", Nature 425, 374-376 (2003)",
+          "url": "https://doi.org/10.1038/nature01997",
+          "doi": "10.1038/nature01997",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "",
+          "urls": [
+            "https://doi.org/10.1038/nature01997"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "C. M. Will, \"The Confrontation between General Relativity and Experiment\", Living Rev. Relativ. 17, 4 (2014)",
+          "url": "https://doi.org/10.12942/lrr-2014-4",
+          "doi": "10.12942/lrr-2014-4",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "",
+          "urls": [
+            "https://doi.org/10.12942/lrr-2014-4"
+          ]
+        }
+      ],
+      "plain": {
+        "text": "Two numbers, **\u03b3** and **\u03b2**, summarize how gravity stretches space and slows clocks near the Sun. An earlier file in the library proved that the Schwarzschild exterior, rewritten in the coordinates the solar-system tests use, leaves room for exactly one value of each: \u03b3 = 1 and \u03b2 = 1. This file sets those forced values beside the measured windows the library already records, from the Cassini radio link (\u03b3) and from lunar laser ranging (\u03b2), and checks that both land inside. Then it takes a rival theory, Brans\u2013Dicke gravity, whose \u03b3 = (1 + \u03c9)/(2 + \u03c9) depends on a coupling knob \u03c9, and asks how large \u03c9 must be before the rival's \u03b3 fits the Cassini window. The exact answer, from the window's own numbers, is \u03c9 \u2265 499,998 for the one-standard-deviation window and \u03c9 \u2265 39,998 for two standard deviations. The bound usually quoted for Cassini, \u03c9 above about 40,000, is the two-standard-deviation one; the one-standard-deviation number is larger because the measured centre sits 2.1 \u00d7 10\u207b\u2075 above 1, so that window's lower edge is only 2 \u00d7 10\u207b\u2076 below 1. One surprise: the formula also lands in the window for very negative \u03c9 (below about \u221222,729), because there \u03b3 sits just above 1, so the clean threshold needs \u03c9 > \u22122, which every physically sensible Brans\u2013Dicke theory satisfies.",
+        "confidence": 80,
+        "breaks": "The Schwarzschild metric, the PPN reading of its expansion and the Brans\u2013Dicke formula for \u03b3 are cited, not derived. The windows are the library's encoded numbers (the \u03b2 number's published source is flagged as unidentified in PrecisionGRTest). A window that contains 1 does not single out general relativity: Brans\u2013Dicke with a large enough \u03c9 fits it too.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"6\" y=\"16\" width=\"70\" height=\"7\" stroke=\"var(--green)\" fill=\"var(--green)\" fill-opacity=\"0.15\"/>\n  <line x1=\"6\" y1=\"20\" x2=\"76\" y2=\"20\" stroke=\"var(--text2)\" stroke-dasharray=\"2.5 2.5\"/>\n  <path d=\"M8 72 C 18 34, 34 25, 74 21\" stroke=\"var(--amber)\"/>\n  <line x1=\"50\" y1=\"14\" x2=\"50\" y2=\"74\" stroke=\"var(--text2)\"/>\n  <circle cx=\"50\" cy=\"22.6\" r=\"2\" fill=\"var(--amber)\" stroke=\"var(--amber)\"/>\n  <text x=\"53\" y=\"72\" font-size=\"8\" fill=\"var(--text2)\" stroke=\"none\">\u03c9*</text>\n  <text x=\"8\" y=\"12\" font-size=\"8\" fill=\"var(--green)\" stroke=\"none\">\u03b3=1</text>\n</svg>"
+      }
+    },
+    "PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "P. C. Peters & J. Mathews, Phys. Rev. 131, 435 (1963)",
+          "url": "https://doi.org/10.1103/PhysRev.131.435",
+          "doi": "10.1103/PhysRev.131.435",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Cited for the instantaneous quadrupole luminosity of a Keplerian binary (their Eq. 15) and its orbit average with f(e) (their Eq. 16). The equation numbers are as quoted by Mead 2015, Eqs. 41-44; the original paper was not read in this session.",
+          "urls": [
+            "https://doi.org/10.1103/PhysRev.131.435"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "C. Mead, \"Gravitational Waves in G4v\", arXiv:1503.04866v1 (2015)",
+          "url": "https://arxiv.org/abs/1503.04866",
+          "doi": null,
+          "arxiv": "1503.04866",
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Secondary source only: quotes Peters & Mathews Eqs. 15 and 16 and the Kepler rate d\u03c8/dt = sqrt(G M a (1 - e\u00b2)) / r\u00b2 (its Eqs. 35, 36, 41, 42, 44). PDF fetched in session 1062, sha256 eee9a9eb3d8c125742e6812ddd46638832a517d69a900cc136164fd0363115f8. Its own G4v theory plays no role here.",
+          "urls": [
+            "https://arxiv.org/abs/1503.04866v1",
+            "https://arxiv.org/abs/1503.04866"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "J. M. Weisberg & Y. Huang, ApJ 829, 55 (2016)",
+          "url": "https://doi.org/10.3847/0004-637X/829/1/55",
+          "doi": "10.3847/0004-637X/829/1/55",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Eq. 22, the \u1e56_b formula encoded as petersMathewsPbdot in HulseTaylorPetersMathews.",
+          "urls": [
+            "https://doi.org/10.3847/0004-637X/829/1/55"
+          ]
+        }
+      ],
+      "plain": {
+        "text": "A pulsar on a stretched orbit sends out most of its gravitational waves while it whips past its\npartner, and very little while it drifts at the far end. To get the average output you cannot\nsimply average over the angle around the orbit, because the star does not spend equal time at\nevery angle: Kepler's second law says it sweeps equal areas in equal times, so it rushes through\nthe close passage. This file weights each angle by the time actually spent there and adds up the\noutput exactly. The famous eccentricity factor f(e) = (1 + 73/24 e\u00b2 + 37/96 e\u2074)/(1 \u2212 e\u00b2)^(7/2),\nwhich makes the Hulse\u2013Taylor pulsar radiate about twelve times more than a circular orbit with\nthe same period would, comes out of that sum. At the pulsar's eccentricity the polynomial alone\nis about 2.2; the power of (1 \u2212 e\u00b2) supplies the other factor of about 5.4. Averaging by angle\nalone gives a larger, wrong answer, and the file proves that too. Then the energy lost per orbit\nis turned into the rate at which the orbital period shrinks, using Kepler's rule linking the\nenergy of an orbit to its period.",
+        "confidence": 78,
+        "breaks": "The output formula, Kepler's laws and the energy-loss balance are cited, not derived here.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\">\n  <ellipse cx=\"46\" cy=\"40\" rx=\"30\" ry=\"18\" stroke=\"var(--text2)\"/>\n  <circle cx=\"22\" cy=\"40\" r=\"4\" stroke=\"var(--amber)\" fill=\"var(--amber)\" fill-opacity=\"0.3\"/>\n  <path d=\"M16 31 C 12 36, 12 44, 16 49\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <path d=\"M70 34 C 73 37, 73 43, 70 46\" stroke=\"var(--green)\" stroke-width=\"0.8\"/>\n  <text x=\"6\" y=\"66\" font-size=\"8\" fill=\"var(--text2)\" stroke=\"none\">fast, loud</text>\n  <text x=\"56\" y=\"66\" font-size=\"8\" fill=\"var(--text2)\" stroke=\"none\">slow</text>\n</svg>"
       }
     },
     "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean": {
@@ -22464,9 +22953,9 @@
           ]
         }
       ],
-      "narrative": "This module is generated. It registers every closed `TestablePrediction.isConsistent`\ntheorem in `PhysProof/Validation/` \u2014 250 of them, covering 263 of the 373\nbenchmark experiments in `data/experiment-benchmark.json` \u2014 as entries of\n`validationRegistry`, and proves `validation_omnibus_conj`, the explicit conjunction of\nall 250 consistency statements, by the tuple of the registered theorems. It also\nregisters the 88 closed refutations (`\u00ac m.consistentWith B`: a cited measurement\nproved to lie outside a rival theory's band) as `refutationRegistry`. The two length\ntheorems close by `rfl`, so the registry sizes are kernel facts, not prose. What the\nmodule does NOT do: it derives no bound, retires no axiom, and adds no experiment. It is\nan aggregation whose scientific content is entirely in the constituent files; what it\nadds is one object the owner can point at and a generator-enforced completeness contract.\nThe 110 benchmark rows it does not cover are measurements validated by bespoke\ntheorem shapes (band-membership, \u03c3-shift, disjointness) rather than a\n`TestablePrediction` instance; `data/validation-omnibus.json` lists each with its reason.",
+      "narrative": "This module is generated. It registers every closed `TestablePrediction.isConsistent`\ntheorem in `PhysProof/Validation/` \u2014 258 of them, covering 266 of the 373\nbenchmark experiments in `data/experiment-benchmark.json` \u2014 as entries of\n`validationRegistry`, and proves `validation_omnibus_conj`, the explicit conjunction of\nall 258 consistency statements, by the tuple of the registered theorems. It also\nregisters the 93 closed refutations (`\u00ac m.consistentWith B`: a cited measurement\nproved to lie outside a rival theory's band) as `refutationRegistry`. The two length\ntheorems close by `rfl`, so the registry sizes are kernel facts, not prose. What the\nmodule does NOT do: it derives no bound, retires no axiom, and adds no experiment. It is\nan aggregation whose scientific content is entirely in the constituent files; what it\nadds is one object the owner can point at and a generator-enforced completeness contract.\nThe 107 benchmark rows it does not cover are measurements validated by bespoke\ntheorem shapes (band-membership, \u03c3-shift, disjointness) rather than a\n`TestablePrediction` instance; `data/validation-omnibus.json` lists each with its reason.",
       "plain": {
-        "text": "Think of a **bound ledger** in which every page is a receipt already stamped by a\nnotary: each receipt says one measured number landed inside the window a theory\npredicted for it. This module does not stamp any new receipt. It binds the 250\nstamped pages into one volume and adds a cover sheet that says \"this volume holds\nexactly 250 pages, every one stamped\", with the page count checked by the same\nnotary. A second, thinner volume holds the 88 receipts that say a number landed\nOUTSIDE a rival theory's window, which is how a theory gets ruled out.\n\nobject also enforces completeness (the generator fails when a stamped page exists that\nthe volume omits), and \"stamped\" means a kernel-checked interval containment, which is\nnarrower than what a notary certifies.",
+        "text": "Think of a **bound ledger** in which every page is a receipt already stamped by a\nnotary: each receipt says one measured number landed inside the window a theory\npredicted for it. This module does not stamp any new receipt. It binds the 258\nstamped pages into one volume and adds a cover sheet that says \"this volume holds\nexactly 258 pages, every one stamped\", with the page count checked by the same\nnotary. A second, thinner volume holds the 93 receipts that say a number landed\nOUTSIDE a rival theory's window, which is how a theory gets ruled out.\n\nobject also enforces completeness (the generator fails when a stamped page exists that\nthe volume omits), and \"stamped\" means a kernel-checked interval containment, which is\nnarrower than what a notary certifies.",
         "confidence": 82,
         "breaks": "The ledger image suggests the binding adds nothing but convenience; the real",
         "svg": null
@@ -22554,6 +23043,15 @@
         "text": "A fraction depends on which group was counted. This bridge keeps the first\nselection and the final clock event visible, proves both have positive mass,\nand checks that the derived fringe reaches one quarter and three quarters.",
         "confidence": 88,
         "breaks": "These exact model values do not certify historical measurement uncertainties.",
+        "svg": null
+      }
+    },
+    "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean": {
+      "narrative": "The electron's anomalous magnetic moment is predicted by QED as a power series in\nx = \u03b1/\u03c0: a_e = x/2 \u2212 0.3285x\u00b2 + 1.1812x\u00b3 \u2212 1.9122x\u2074 + 6.737x\u2075 + (small terms from the\nmuon, the tau, hadrons and the weak force). Read backwards, the 2023 measurement of\na_e fixes \u03b1. This module solves the series for x inside the kernel. It proves once,\nfor any coefficients in stated bounds, that the series rises strictly on [0, 1/100];\nthe intermediate value theorem then gives exactly one root there. Each \u03b1\u207b\u00b9 window is\ntwo exact evaluations of the series at rational points, one each side of the root,\nover the whole 1\u03c3 range of the measurement. Truncating after one, two, three loops\ngives three different windows; the series with the cited four- and five-loop,\nmass-dependent and hadronic terms overlaps CODATA 2022 (at the lower edge of the\nmeasurement's 1\u03c3 interval), and dropping any one of those four pieces (the mass-dependent\nterms as a group, or the muon terms alone) moves the root off it again. The tau terms and\nthe electroweak term are too small to change that verdict.",
+      "plain": {
+        "text": "The strength of electromagnetism, the fine-structure constant, is read off from how\nstrongly an electron's spin responds to a magnetic field. Quantum electrodynamics gives\nthat response as a sum of ever-smaller corrections. Running the sum backwards from the\nmeasured response gives the constant. Stopping after the first correction gives the\nwrong answer in the fourth digit. Each further correction moves the answer. With the\nfour- and five-loop corrections, the loops of the heavier muon and the hadronic\ncontribution all included, the answer overlaps the official 2022 value, and leaving out\nany one of them moves it off. The tau loops and the weak-force contribution are too small\nto matter at this precision.",
+        "confidence": 80,
+        "breaks": "The four- and five-loop numbers and the hadronic and weak contributions are copied from the literature; the kernel checks the arithmetic of the inversion, not those calculations. The official 2022 value itself used this same measurement, so agreeing with it is a consistency check, not an independent test.",
         "svg": null
       }
     },
@@ -22784,6 +23282,14 @@
         "confidence": 80,
         "breaks": "The receipt-book image undersells the two derivations (the model-level LHV chains and the exact Tsirelson cap are theorems in and behind this file, not just thresholds); what remains cited context is WHY quantum mechanics itself tops out at 2*sqrt(2) for arbitrary observables \u2014 the abstract C*-algebra proof lives in TsirelsonBound.lean, instantiated here only through the Pauli operator.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"28\" y1=\"12\" x2=\"28\" y2=\"70\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <line x1=\"72\" y1=\"12\" x2=\"72\" y2=\"70\" stroke=\"var(--text2)\"/>\n  <line x1=\"39.7\" y1=\"20\" x2=\"60.9\" y2=\"20\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <circle cx=\"50.3\" cy=\"20\" r=\"2.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"42.8\" y1=\"34\" x2=\"52.4\" y2=\"34\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <circle cx=\"47.6\" cy=\"34\" r=\"2.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"41.8\" y1=\"48\" x2=\"52.4\" y2=\"48\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <circle cx=\"47.1\" cy=\"48\" r=\"2.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"31.5\" y1=\"62\" x2=\"33.2\" y2=\"62\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <circle cx=\"32.3\" cy=\"62\" r=\"2.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean": {
+      "plain": {
+        "text": "Think of the neutron as a clock that runs out after about 878 seconds. How fast it\nruns is fixed by a textbook formula with one entry of the quark-mixing table in it.\nThe previous step used that table entry to predict the clock. This step turns the\nformula around: start from the measured clock, timed with neutrons stored in bottles,\nand ask which table entry it implies. Pushing every input to the edge of its error\nbar, the answer stays between 0.9731 and 0.9757. The table entry from the global fit\nof all quark-mixing data, 0.97435, sits close to the middle of that range, and the\nvalue from nuclear beta decays alone, 0.97373, is also inside it. Use the beam\nexperiment's 887.7 seconds instead and the answer drops to about 0.969, below the\nrange.",
+        "confidence": 70,
+        "breaks": "This is the same formula read backwards, so it confirms the same single agreement as the forward prediction, not a second one. The phase-space number f and the 4% radiative correction are taken from theory papers, and three published values of that correction disagree by more than their error bars; the main band uses the dispersive value, and a second band covers the 2019 value too. The lifetime and \u03bb come from the 2024 data tables while the quark-mixing entry comes from the 2022 tables. The range is a worst case with every input pushed together, not a confidence interval.",
+        "svg": null
       }
     },
     "PhysProof/Validation/ParticlePhysics/CPTTest.lean": {
@@ -23354,6 +23860,15 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"14\" y1=\"66\" x2=\"14\" y2=\"12\" stroke=\"var(--text2)\"/>\n  <line x1=\"34\" y1=\"66\" x2=\"34\" y2=\"12\" stroke=\"var(--text2)\"/>\n  <line x1=\"14\" y1=\"62\" x2=\"34\" y2=\"62\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"14\" y1=\"40\" x2=\"34\" y2=\"40\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"14\" y1=\"30\" x2=\"34\" y2=\"30\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <line x1=\"14\" y1=\"25\" x2=\"34\" y2=\"25\" stroke=\"var(--green)\"/>\n  <line x1=\"14\" y1=\"22\" x2=\"34\" y2=\"22\" stroke=\"var(--green)\"/>\n  <line x1=\"48\" y1=\"62\" x2=\"70\" y2=\"62\" stroke=\"var(--text2)\" stroke-width=\"2.4\"/>\n  <line x1=\"48\" y1=\"40\" x2=\"70\" y2=\"40\" stroke=\"var(--text2)\" stroke-width=\"2.2\"/>\n  <line x1=\"48\" y1=\"30\" x2=\"70\" y2=\"30\" stroke=\"var(--text2)\" stroke-width=\"2\"/>\n  <line x1=\"48\" y1=\"25\" x2=\"70\" y2=\"25\" stroke=\"var(--text2)\"/>\n  <line x1=\"48\" y1=\"22\" x2=\"70\" y2=\"22\" stroke=\"var(--text2)\"/>\n  <path d=\"M36 51 L46 51\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <path d=\"M43 48 L46 51 L43 54\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n</svg>"
       }
     },
+    "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean": {
+      "narrative": "The in-tree Lamb-shift file builds the hydrogen 2S\u2081/\u2082\u20132P\u2081/\u2082 splitting from the\none-loop self-energy and Uehling terms and the \u03b1(Z\u03b1)\u2075 Baranger\u2013Bethe\u2013Feynman term,\nall for an infinitely heavy proton, and lands 1.5 MHz above the QED value. This module\nadds what an infinitely heavy proton leaves out at the next level of precision. The\nelectron really orbits the common centre of mass, so its wavefunction at the proton is\ndenser by (m_r/m_e)\u00b3 and the radiative shifts scale with it; the magnetic-moment term of\nthe 2P state scales with (m_r/m_e)\u00b2 instead, and the logarithm of the Bethe self-energy\nsees the reduced-mass Rydberg. Then comes the two-loop term B40 (two virtual photons at\norder \u03b1\u00b2(Z\u03b1)\u2074), whose closed form contains \u03c0\u00b2, ln 2 and \u03b6(3) and reuses the\nPetermann\u2013Sommerfield coefficient of the electron's g\u22122. Last, the proton is not a point:\nan S electron inside a charge cloud of radius r_p is bound less tightly by\n(2/3n\u00b3)(Z\u03b1)\u2074 m_r\u00b3 r_p\u00b2. With these, the kernel pins the derived splitting in\n(1057.927, 1057.928) MHz, 0.094 MHz above QED. Most of the residual is named: the\nSalpeter recoil term and the \u03b1(Z\u03b1)\u2076 self-energy are each about four times larger than it\nand nearly cancel, and with the \u03b1\u00b2(Z\u03b1)\u2075 two-loop term B50 and smaller named terms the\noutside-kernel budget nets \u22120.084 MHz. About 0.01 MHz is left that this budget does not\naccount for.",
+      "plain": {
+        "text": "A clock that assumes its pendulum swings from an immovable nail runs 1.5 ticks per\nthousand fast. Let the nail move a little with the swing (the proton recoils), add the\nsmall drag of a second layer of air (two virtual photons), and account for the bob not\nbeing a point (the proton has a size): the clock now runs 0.09 ticks fast. Most of the\nremaining error is the net of several further effects, two of them each about four times\nlarger than the error, pulling in opposite directions; a small part is not accounted for.",
+        "confidence": 70,
+        "breaks": "The clock hides that each correction is a cited QED formula, not derived here; the kernel only checks the arithmetic and the bookkeeping of which factor multiplies which term. The 0.09 agreement is not a guarantee that the omitted effects are small: they cancel.",
+        "svg": null
+      }
+    },
     "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean": {
       "references": [
         {
@@ -23419,6 +23934,14 @@
         "confidence": 77,
         "breaks": "Faithful to the interval-overlap and far-from-zero arithmetic the file proves, but hides the physical origin (electron self-energy + vacuum polarization) and draws the QED prediction as just another error bar though it is a cited external computation, not measured here.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"8\" y1=\"70\" x2=\"74\" y2=\"70\" stroke=\"var(--text2)\"/>\n  <line x1=\"14\" y1=\"66\" x2=\"14\" y2=\"74\" stroke=\"var(--red)\"/>\n  <line x1=\"11\" y1=\"60\" x2=\"17\" y2=\"66\" stroke=\"var(--red)\"/>\n  <line x1=\"17\" y1=\"60\" x2=\"11\" y2=\"66\" stroke=\"var(--red)\"/>\n  <line x1=\"16\" y1=\"52\" x2=\"42\" y2=\"52\" stroke=\"var(--text2)\"/>\n  <polyline points=\"38,49 42,52 38,55\" stroke=\"var(--text2)\"/>\n  <line x1=\"44\" y1=\"30\" x2=\"68\" y2=\"30\" stroke=\"var(--text2)\"/>\n  <line x1=\"44\" y1=\"26\" x2=\"44\" y2=\"34\" stroke=\"var(--text2)\"/>\n  <line x1=\"68\" y1=\"26\" x2=\"68\" y2=\"34\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"44\" x2=\"60\" y2=\"44\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"40\" y2=\"48\" stroke=\"var(--text2)\"/>\n  <line x1=\"60\" y1=\"40\" x2=\"60\" y2=\"48\" stroke=\"var(--text2)\"/>\n  <rect x=\"44\" y=\"26\" width=\"16\" height=\"22\" stroke=\"var(--green)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Validation/ParticlePhysics/MuonDecayRadiativeCorrection.lean": {
+      "plain": {
+        "text": "Think of reconciling a till receipt. The muon's measured lifetime, read with the\nsimplest formula, says the weak force is 0.44 % weaker (in the squared coupling)\nthan the textbook value. Two itemised deductions explain the shortfall. First,\nthe electron the muon decays into is not massless, which removes a little room\nfor the decay products: the rate drops by 0.019 %. Second, the electron can emit\nand reabsorb photons, which lowers the rate by another 0.42 %. Put both on the\nreceipt and the totals agree to six parts in a million.",
+        "confidence": 80,
+        "breaks": "The textbook value of the coupling was itself extracted from this same lifetime with this same formula and its higher-order terms, so agreement is expected; the check is that the encoded numbers are mutually consistent, not that the formula predicts the coupling from nothing.",
+        "svg": null
       }
     },
     "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean": {
@@ -23488,6 +24011,22 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"12\" y1=\"10\" x2=\"12\" y2=\"70\" stroke=\"var(--text2)\"/>\n  <line x1=\"32\" y1=\"46\" x2=\"32\" y2=\"62\" stroke=\"var(--text2)\"/>\n  <line x1=\"27\" y1=\"46\" x2=\"37\" y2=\"46\" stroke=\"var(--text2)\"/>\n  <line x1=\"27\" y1=\"62\" x2=\"37\" y2=\"62\" stroke=\"var(--text2)\"/>\n  <circle cx=\"32\" cy=\"54\" r=\"2.5\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"56\" y1=\"20\" x2=\"56\" y2=\"36\" stroke=\"var(--text2)\"/>\n  <line x1=\"51\" y1=\"20\" x2=\"61\" y2=\"20\" stroke=\"var(--text2)\"/>\n  <line x1=\"51\" y1=\"36\" x2=\"61\" y2=\"36\" stroke=\"var(--text2)\"/>\n  <circle cx=\"56\" cy=\"28\" r=\"2.5\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"38\" y1=\"36\" x2=\"62\" y2=\"36\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"38\" y1=\"46\" x2=\"62\" y2=\"46\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"50\" y1=\"37\" x2=\"50\" y2=\"45\" stroke=\"var(--green)\"/>\n  <polyline points=\"47,40 50,37 53,40\" stroke=\"var(--green)\"/>\n  <polyline points=\"47,42 50,45 53,42\" stroke=\"var(--green)\"/>\n</svg>"
       }
     },
+    "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean": {
+      "plain": {
+        "text": "A muon is an electron two hundred times heavier, so in muonic hydrogen it sits two\nhundred times closer to the proton and spends far more of its time inside it. Inside,\nthe pull is weaker than a point charge's, so the 2S level rises by an amount set by\nthe proton's size: about 5.2 meV for every square femtometre of radius. This module\ncomputes that 5.2 from the fine-structure constant, the muon and proton masses and\nthe exact SI values of h, c and e, then reads the proton's radius off the measured\nlevel splitting. The answer, 0.84087 fm, matches today's accepted value and sits\nseven standard deviations below the 2010 value from ordinary hydrogen and electron\nscattering. The computed\ncoefficient alone is not enough: the small corrections to it, which are quoted from\nthe 2013 theory paper, move the radius by 0.0024 fm, six times the error bar.",
+        "confidence": 80,
+        "breaks": "The 206.0336 meV QED term, the 0.03 meV/fm\u00b2 of corrections to the size coefficient and the 0.0332 meV two-photon term come from the 2013 theory paper. The two ingredients of the 1/12 (the shell's (2\u03c0/3) and the 2S density at the centre) are proved, but that the energy shift is the overlap of the dent with the density is first-order perturbation theory, taken as the definition, not proved from a Hilbert-space formalism, and the 1 % check uses a shell-shaped proton. Today's accepted radius already contains this measurement, so agreeing with it is a consistency check, not an independent test.",
+        "svg": null
+      }
+    },
+    "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean": {
+      "plain": {
+        "text": "A proton is not a thin shell of charge but a cloud. This module proves that whatever\nspherical shape the cloud has (with a finite mean-square radius and a charge density that is\nnowhere negative), once it is built from thin shells, the leading-order rise of the muon's 2S\nlevel per unit of mean-square radius is the one a single shell gives: the shells simply add.\nFor clouds that end inside about 1.14 fm the exact first-order rise is within 1 % of it; beyond\nthat leading order the shape can still matter, and nothing is proved here about the exact rise\nfor a cloud with an endless tail. A uniformly charged ball and the exponential cloud behind the \"dipole\" formula\nare worked out as examples. It also proves why the 2P level, the other end of the measured\ntransition, barely moves: the 2P wave is zero at the centre, so a small cloud dents it by an\namount that shrinks like the fourth power of its size instead of the square. For a uniformly\ncharged proton of the measured size that is below two millionths of a meV, about a thousand\ntimes smaller than the experiment's error bar.",
+        "confidence": 80,
+        "breaks": "That an energy shift is the overlap of the dent with the wave's density is first-order perturbation theory, taken as the definition. That a cloud's electric potential is the sum of its shells' potentials is the input, not derived from Gauss's law here. The 2P statements are non-relativistic; relativistic finite-size effects on P states are not modelled. The 1 % bracket needs the cloud to end inside about 1.14 fm, so it covers the uniform ball but not the exponential cloud, whose tail never ends. A cloud whose charge density changes sign somewhere is not covered: the shells are added with nonnegative weights.",
+        "svg": null
+      }
+    },
     "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean": {
       "references": [
         {
@@ -23541,6 +24080,67 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"8\" y=\"8\" width=\"64\" height=\"64\" rx=\"3\" stroke=\"var(--text2)\"/>\n  <rect x=\"14\" y=\"16\" width=\"52\" height=\"12\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <rect x=\"14\" y=\"34\" width=\"52\" height=\"12\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <rect x=\"14\" y=\"52\" width=\"52\" height=\"12\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <polyline points=\"18,22 20,24 24,19\" stroke=\"var(--green)\"/>\n  <polyline points=\"18,40 20,42 24,37\" stroke=\"var(--green)\"/>\n  <polyline points=\"18,58 20,60 24,55\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"22\" x2=\"62\" y2=\"22\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"40\" x2=\"62\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"58\" x2=\"56\" y2=\"58\" stroke=\"var(--text2)\"/>\n  <circle cx=\"45\" cy=\"22\" r=\"2.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"50\" cy=\"40\" r=\"2.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"48\" cy=\"58\" r=\"2.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"63\" cy=\"58\" r=\"2.2\" stroke=\"var(--amber)\"/>\n</svg>"
       }
     },
+    "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean": {
+      "plain": {
+        "text": "Think of a radioactive hourglass whose sand grains are neutrons. Two labs time it\ntwo ways. One counts how many neutrons are left in a bottle after a while; the\nother counts the protons that come out of a passing beam. The bottle says about\n878 seconds, the beam says about 888. Who is right? There is a third way that\nuses no stopwatch on neutrons at all: the decay rate is fixed by the strength of\nthe weak force (measured from muon decays), the electron's mass, one entry of the\nquark-mixing table, and a ratio measured from which way the electrons fly. Put\nthose into the textbook formula and the hourglass should run out in about 878.4\nto 878.8 seconds, depending on which theory group's 4% radiative correction you\nuse. Even when every input is pushed to the edge of its error bar, the answer\nstays between 876.4 and 880.9 seconds, on the bottle's side. The beam's 887.7 is\nmore than three of its own error bars away from all of those, but only just: with\nthe theorists' own correction pushed to the edge, the margin is a few hundredths of\na second.",
+        "confidence": 70,
+        "breaks": "The formula is not derived here: two of its factors, the phase-space number f and the 4% radiative correction, are taken from theory papers and only their stated values are used. Three published evaluations of that correction disagree by more than their error bars; the central number uses the one most favourable to the bottle (Seng et al.'s dispersive 0.03992). With Czarnecki, Marciano and Sirlin's own 2019 value 0.03947 pushed to its \u22121\u03c3 edge the box reaches 880.92 s and the beam gap is 3.02 error bars, a margin that disappears at the edge of their AdS value or if their printed master-formula constant 4906.4 s is used instead of the one recomputed here. The 0.04 s match with the bottle average is luck within a 2 s spread of the inputs, not precision. The verdict also leans on the quark-mixing entry being the global-fit value; with the direct value and the older radiative correction, the beam value is only about two error bars away.",
+        "svg": null
+      }
+    },
+    "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Czarnecki, Melnikov & Yelkhovsky, \"Positronium S state spectrum: analytic results at O(m\u03b1\u2076)\", Phys. Rev. A 59, 4316 (1999)",
+          "url": "https://arxiv.org/abs/hep-ph/9901394",
+          "doi": "10.1103/PhysRevA.59.4316",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Eqs. (91)-(93): E(J,n) = E_aver(n) + (1/4 \u2212 \u03b4_J0) E_hfs(n), with the m\u03b1\u2074 terms (m\u03b1\u2074/16n\u00b3)(11/4n \u2212 1) and (7/12)m\u03b1\u2074/n\u00b3; eq. (97): E(2\u00b3S\u2081) \u2212 E(1\u00b3S\u2081) = 1 233 607 222.18(58) MHz",
+          "urls": [
+            "https://arxiv.org/abs/hep-ph/9901394"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Fee, Chu, Mills, Chichester, Zuckerman, Shaw & Danzmann, \"Measurement of the positronium 1\u00b3S\u2081-2\u00b3S\u2081 interval by continuous-wave two-photon excitation\", Phys. Rev. Lett. 70, 1397 (1993)",
+          "url": "https://doi.org/10.1103/PhysRevLett.70.1397",
+          "doi": "10.1103/PhysRevLett.70.1397",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Positronium 1\u00b3S\u2081-2\u00b3S\u2081 interval 1 233 607 216.4(3.2) MHz (repo record positronium_1s_2s_fee1993)",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevLett.70.1397"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Fulton & Martin, \"Two-Body System in Quantum Electrodynamics. Energy Levels of Positronium\", Phys. Rev. 95, 811 (1954)",
+          "url": "https://doi.org/10.1103/PhysRev.95.811",
+          "doi": "10.1103/PhysRev.95.811",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Per its abstract: the \u03b1\u00b3Ry (order m\u03b1\u2075) contributions to the n = 2 levels. Listed because the work item named it; it is NOT the source of the O(m\u03b1\u2074) formula used here, and its full text was not read.",
+          "urls": [
+            "https://doi.org/10.1103/PhysRev.95.811"
+          ]
+        }
+      ],
+      "narrative": "Positronium is hydrogen with the proton replaced by a positron: the two particles have\nequal mass, so the reduced mass is exactly half the electron mass and the Bohr formula\ngives the 1S\u20132S interval as (3/8)R\u221ec with no new constant. HydrogenLikeLadderTest showed\nthat this misses the Fee 1993 measurement by 83.5 GHz, far outside the tolerance that the\nBohr formula earns in hydrogen. The reason is that at the next order, m\u03b1\u2074, positronium has\nthree effects of comparable size where hydrogen has one dominant one: the relativistic\nmotion of BOTH particles, the magnetic interaction of two equal magnetic moments, and an\neffect hydrogen does not have at all \u2014 the electron and positron can briefly annihilate\ninto a virtual photon and reappear. The closed form of the S-state levels at this order is\na standard result; this module takes it from Czarnecki, Melnikov and Yelkhovsky (1999),\nchecks it against an independent term-by-term evaluation of the Breit\u2013Pauli operators in\nexact Coulomb wavefunctions for n = 1 to 6 (outside the kernel), and lets the kernel do\nthe bookkeeping: the\ntwo quoted forms of the formula agree for every n, the six terms add up to it, the 1S\u21922S\ntriplet coefficient is \u2212719/3072, and with m\u03b1\u2074c\u00b2/h = 2R\u221ec\u03b1\u00b2 the shift is \u221282.0 GHz. The\ngap to the datum drops to \u22121.51 GHz, about 0.6 of the next order's natural size m\u03b1\u2075/h.\nThe kernel proves the datum lies inside a band of \u00b12 parts per million around the new\nprediction, and NOT inside \u00b11 ppm \u2014 the next order is visible. Removing the annihilation\nterm alone makes the prediction fail even the hydrogen tolerance. The cited full theory\n(through m\u03b1\u2076, plus the leading m\u03b1\u2077 ln\u00b2\u03b1 term) sits 5.8 MHz from the datum, 1.8 standard\nerrors.",
+      "plain": {
+        "text": "A tuning fork made of two identical prongs is harder to tune than one with a heavy prong\nand a light one, because both prongs wobble and they also tug on each other. The simple\npitch rule, borrowed from the lopsided fork, comes out 68 parts per million sharp. Adding\nthe three next-order effects \u2014 both prongs' extra wobble, their magnetic tug, and a brief\nmoment in which the two prongs merge into a flash of light and separate again \u2014 brings\nthe computed pitch to within about one part per million of the measured one. The file also\nproves the remaining one part per million is real: a band half that wide misses the\nmeasurement, so the effects at the following order are audible. Take away only the\nmerge-into-light effect and the computed pitch misses even the generous hydrogen band.",
+        "confidence": 70,
+        "breaks": "The fork hides that the three effects are a cited formula, not derived here; the kernel checks only the arithmetic and the bookkeeping of the terms. \"Merging into light\" is a virtual process, not an observed annihilation, and the analogy's single pitch stands for an energy difference of two levels.",
+        "svg": null
+      }
+    },
     "PhysProof/Validation/ParticlePhysics/QCDTest.lean": {
       "references": [
         {
@@ -23592,6 +24192,24 @@
         "confidence": 74,
         "breaks": "The drawing shows passing range-checks faithfully but cannot signal that the headline 'proton mass = manifestation of the Yang-Mills gap' is motivating prose, not a proved theorem, nor that the exact-8 dot is a group-theory fact dressed as a measurement.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"16\" y=\"9\" width=\"48\" height=\"62\" rx=\"3\" stroke=\"var(--text2)\"/>\n  <rect x=\"33\" y=\"6\" width=\"14\" height=\"6\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"22\" y1=\"26\" x2=\"58\" y2=\"26\" stroke=\"var(--text2)\"/>\n  <line x1=\"29\" y1=\"26\" x2=\"38\" y2=\"26\" stroke=\"var(--green)\" stroke-width=\"2.6\"/>\n  <line x1=\"22\" y1=\"40\" x2=\"58\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"35\" y1=\"40\" x2=\"45\" y2=\"40\" stroke=\"var(--green)\" stroke-width=\"2.6\"/>\n  <line x1=\"22\" y1=\"54\" x2=\"58\" y2=\"54\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"54\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <polyline points=\"50,18 53,21 59,14\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <circle cx=\"66\" cy=\"54\" r=\"2.4\" stroke=\"var(--amber)\"/>\n  <path d=\"M22 64 Q40 71 58 64\" stroke=\"var(--red)\" stroke-dasharray=\"3 3\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Validation/ParticlePhysics/QCDTwoLoopRunning.lean": {
+      "narrative": "The world-average strong coupling, quoted at the Z mass, is 0.1180 \u00b1 0.0009;\nhadronic \u03c4 decays give 0.314 \u00b1 0.014 at the \u03c4 mass. The world average already\ncontains the \u03c4 data, so linking the two by the renormalization group is a\nconsistency check. This module integrates the two-loop equation exactly instead of\nexpanding its solution: with a = \u03b1_s/4\u03c0 the equation separates, and the\nantiderivative G(a) = 1/(\u03b2\u2080a) + (\u03b2\u2081/\u03b2\u2080\u00b2)\u00b7ln(a/(\u03b2\u2080+\u03b2\u2081a)) turns the flow into the\nalgebraic statement G(a(\u03bc)) \u2212 G(a(\u03bc\u2080)) = ln(\u03bc\u00b2/\u03bc\u2080\u00b2). Because G decreases\nstrictly on a > 0, deciding where \u03b1_s(m_\u03c4) lies reduces to comparing G at a few\nrational points, which needs only bounds on logarithms of rationals. Those come\nfrom the Taylor series of log(1 \u2212 x) with Mathlib's tail estimate. Setting\n\u03b2\u2081 = 0 in the same function gives the one-loop law 1/(\u03b2\u2080a), so the one-loop\ntruncation is the same theorem with one coefficient removed: it lands at 0.279,\nbelow the \u03c4 window, while two loops land at 0.313, inside it.",
+      "plain": {
+        "text": "The strength of the force that holds quarks together changes with the energy\nat which you look. Its world average is quoted precisely at one energy (the Z\nparticle), and it is also measured at a lower one (the \u03c4 lepton), whose data feed\nthat average. The standard equation for how the strength changes, kept to its\nsecond term, carries the first value to\n0.313 at the lower energy, inside the measured 0.300 to 0.328. Keeping only the\nfirst term gives 0.279, outside. The computer checks every step, including the\nlogarithms, with exact fractions.",
+        "confidence": 80,
+        "breaks": "The check is for the equation cut off after its second term. The omitted third and fourth terms are expected to move the answer by about as much as the room left inside the measured range, and the world average used as input already contains \u03c4 data, so agreement is a consistency check, not an independent prediction.",
+        "svg": null
+      }
+    },
+    "PhysProof/Validation/ParticlePhysics/QEDThreeLoopClosedForm.lean": {
+      "narrative": "The three-loop coefficient of the electron anomalous magnetic moment is the number\n1.181241456587\u2026 multiplying (\u03b1/\u03c0)\u00b3. Laporta and Remiddi found it in closed form in\n1996, as a combination of a rational, \u03c0\u00b2, \u03c0\u00b2 ln 2, \u03b6(3), \u03c0\u2074, \u03c0\u00b2\u03b6(3), \u03b6(5) and\nLi\u2084(1/2) with ln\u20742 and \u03c0\u00b2 ln\u00b22. The g-2 test file carries it as a 10-digit decimal\nliteral. This module evaluates the closed form inside the kernel. The individual\nterms are as large as 226 and cancel to 1.18, so every constant needs a tight\ntrap. Mathlib supplies \u03c0 to 20 digits and ln 2 to 10\u207b\u00b9\u2070. \u03b6(3) is trapped by twenty\nexplicit terms and a telescoping tail (window 8\u00d710\u207b\u00b9\u2070). \u03b6(5) is trapped by ten\nexplicit terms and a new quartic telescoper 9/(36m\u00b2 + 48m + d), m = n(n+1), whose\nstep remainder is an exact rational function of fixed sign (window 1.4\u00d710\u207b\u00b9\u2070).\nLi\u2084(1/2) = \u03a3 1/(2\u1d4fk\u2074) is trapped by sixteen terms and a geometric tail. Exact\nrational interval arithmetic then puts the closed form in (1.18124140, 1.18124150).",
+      "plain": {
+        "text": "The number that sets the third correction to the electron's magnetism is now\ncomputed from its exact recipe rather than copied as a decimal. The recipe adds\nand subtracts eight pieces, some as large as 226, that nearly cancel down to 1.18,\nso each piece has to be pinned down to about a billionth. Three infinite sums in\nthe recipe are handled by adding their first terms exactly and trapping the rest\nbetween two quantities whose values are known exactly.",
+        "confidence": 85,
+        "breaks": "The recipe itself comes from evaluating 72 Feynman diagrams in 1996; that step is cited, and the kernel only checks the arithmetic of the recipe.",
+        "svg": null
       }
     },
     "PhysProof/Validation/ParticlePhysics/QEDTwoLoopClosedForm.lean": {
@@ -23814,6 +24432,14 @@
         "confidence": 77,
         "breaks": "The coin-on-a-scale image captures the interval comparisons but not why the W/Z ratio is physically meaningful \u2014 the Weinberg angle and SU(2)xU(1) breaking that make m_W over m_Z a Standard Model prediction rather than an arbitrary fraction.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"8\" y1=\"56\" x2=\"72\" y2=\"56\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"52\" x2=\"12\" y2=\"60\" stroke=\"var(--green)\"/>\n  <line x1=\"24\" y1=\"52\" x2=\"24\" y2=\"60\" stroke=\"var(--green)\"/>\n  <line x1=\"12\" y1=\"56\" x2=\"24\" y2=\"56\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <circle cx=\"18\" cy=\"56\" r=\"2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"56\" y1=\"52\" x2=\"56\" y2=\"60\" stroke=\"var(--green)\"/>\n  <line x1=\"68\" y1=\"52\" x2=\"68\" y2=\"60\" stroke=\"var(--green)\"/>\n  <line x1=\"56\" y1=\"56\" x2=\"68\" y2=\"56\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <circle cx=\"62\" cy=\"56\" r=\"2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <polyline points=\"24,61 24,67 24,64 56,64 56,67 56,61\" stroke=\"var(--text2)\"/>\n  <line x1=\"28\" y1=\"41\" x2=\"28\" y2=\"47\" stroke=\"var(--amber)\"/>\n  <line x1=\"34\" y1=\"41\" x2=\"34\" y2=\"47\" stroke=\"var(--amber)\"/>\n  <line x1=\"28\" y1=\"44\" x2=\"34\" y2=\"44\" stroke=\"var(--amber)\"/>\n  <line x1=\"29\" y1=\"42\" x2=\"33\" y2=\"46\" stroke=\"var(--red)\"/>\n  <line x1=\"33\" y1=\"42\" x2=\"29\" y2=\"46\" stroke=\"var(--red)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean": {
+      "plain": {
+        "text": "Think of the W mass as the reading on a dial whose setting is a single correction\nnumber, \u0394r. The muon lifetime, the fine-structure constant and the Z mass fix the\ndial; \u0394r says how much the quantum loops shift the reading. Turn \u0394r down to zero (no\nloops) and the needle points at 80.94 GeV, well above the 80.2 to 80.5 GeV band the\nproject uses for the Standard Model prediction. Because the dial only ever turns one\nway on the physical side, the band corresponds to exactly one stretch of settings,\n\u0394r from 0.0281 to 0.0459. Putting in the two famous loop pieces, the running of the\nelectric charge up to the Z mass and the top quark's contribution, simply added, lands\nthe needle at about 80.53 GeV: almost in the band, not quite. How close depends on how\nthe two pieces are combined: multiplied instead of added, as the standard resummed form\ndoes, they land just above the band's edge (within 10 MeV), and inside it if the top quark\nis one standard deviation lighter. The first correction to the top-quark piece, from the strong force,\nalso moves the needle inside, to about 80.47 GeV.",
+        "confidence": 75,
+        "breaks": "The dial image hides that \u0394r is computed in a specific (on-shell) scheme and that the two loop pieces used here are leading terms with cited inputs (the hadronic vacuum polarisation is measured, not computed); \"not quite\" is a statement about where the series is cut and how the two pieces are combined, not a failure of the Standard Model.",
+        "svg": null
       }
     },
     "PhysProof/Validation/ParticlePhysics/ZBosonWidthDerivation.lean": {
@@ -24489,6 +25115,15 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"40\" r=\"3.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"36.5\" x2=\"12\" y2=\"31\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"43.5\" x2=\"12\" y2=\"49\" stroke=\"var(--text2)\"/>\n  <line x1=\"9.5\" y1=\"37.5\" x2=\"6\" y2=\"34.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"9.5\" y1=\"42.5\" x2=\"6\" y2=\"45.5\" stroke=\"var(--text2)\"/>\n  <polyline points=\"17,32 26,27 35,37 44,27 53,37 62,32\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <polyline points=\"17,50 21,46 26,54 30,46 35,54 39,46 44,54 48,46 53,54 57,47 60,50\" stroke=\"var(--amber)\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"63\" y1=\"22\" x2=\"63\" y2=\"58\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <rect x=\"65\" y=\"34\" width=\"7\" height=\"12\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <circle cx=\"62\" cy=\"32\" r=\"2.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"60\" cy=\"50\" r=\"2.4\" fill=\"var(--amber)\" stroke=\"var(--amber)\"/>\n</svg>"
       }
     },
+    "PhysProof/Validation/QuantumGravity/MeissnerImmirziRoot.lean": {
+      "narrative": "Loop quantum gravity fixes its Barbero\u2013Immirzi parameter \u03b3 by asking that the\ncounted horizon microstates of a large black hole reproduce the\nBekenstein\u2013Hawking entropy A/4. Domagala and Lewandowski, and independently\nMeissner, reduced that requirement in 2004 to one equation: a sum over the spin\nlabels j = 1/2, 1, 3/2, \u2026 of the horizon punctures, \u03a3_j 2\u00b7exp(\u22122\u03c0\u03b3\u221a(j(j+1))) = 1.\nWriting k = 2j gives f(\u03b3) = \u03a3_{k\u22651} 2\u00b7exp(\u2212\u03c0\u03b3\u221a(k(k+2))) = 1. Its root, about\n0.237533, appears as a decimal literal in SpinNetworkTest, which records a root\nvalue checked outside Lean, and in ImmirziBarberoTest. This module builds f as a\nreal series and locates the root in the kernel. Every term falls strictly as \u03b3\ngrows, so f is strictly decreasing for \u03b3 > 0. Thirteen explicit terms already\npush f(0.2375) above 1. Fourteen explicit terms plus a geometric tail hold\nf(0.2376) below 1. Each term is pinned by a squared-decimal bracket for\n\u221a(k(k+2)), Mathlib's six-digit bounds on \u03c0, and a Taylor bracket for the\nexponential. Continuity and the intermediate value theorem then give exactly one\nroot, inside (0.2375, 0.2376). The first term alone is the 1998\nAshtekar\u2013Baez\u2013Corichi\u2013Krasnov equation. At its root ln 2/(\u03c0\u221a3) \u2248 0.1274 the full\nsum already exceeds 1, so counting the higher-spin punctures raises \u03b3.",
+      "plain": {
+        "text": "A black hole's entropy is set by its horizon area, and loop quantum gravity\ncounts that entropy by counting the ways the horizon can be pierced by threads\nof quantized area. One free dial, \u03b3, sets how much area each thread carries,\nand the count only comes out right if a certain infinite sum equals exactly 1.\nThis file bounds that sum with exact fractions, keeping enough terms to trap\nit above 1 at one dial setting and below 1 at a setting a ten-thousandth\nhigher. Since the sum falls steadily as the dial turns, exactly one setting in\nbetween balances it: \u03b3 \u2248 0.2375.",
+        "confidence": 80,
+        "breaks": "The picture hides that the counting equation itself is taken from the 2004 papers; the kernel checks where its root lies, not that black holes obey it.",
+        "svg": null
+      }
+    },
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean": {
       "references": [
         {
@@ -25010,6 +25645,15 @@
         "confidence": 87,
         "breaks": "The route analogy represents complex amplitudes, not hidden photon trajectories. The proof covers a finite lossless model and ideal detection. The classical bound requires conditional effective-phase moments; it is not universal over classical fields. The records' apparatus provenance remains separate.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"16\" y1=\"74\" x2=\"16\" y2=\"8\" stroke=\"var(--text2)\"/>\n  <line x1=\"10\" y1=\"9\" x2=\"74\" y2=\"9\" stroke=\"var(--text2)\" stroke-dasharray=\"2 3\"/>\n  <line x1=\"10\" y1=\"42\" x2=\"74\" y2=\"42\" stroke=\"var(--red)\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"36\" y1=\"18\" x2=\"36\" y2=\"24\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"31\" y1=\"18\" x2=\"41\" y2=\"18\" stroke=\"var(--green)\"/>\n  <line x1=\"31\" y1=\"24\" x2=\"41\" y2=\"24\" stroke=\"var(--green)\"/>\n  <circle cx=\"36\" cy=\"21\" r=\"1.8\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"56\" y1=\"9\" x2=\"56\" y2=\"14\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"51\" y1=\"9\" x2=\"61\" y2=\"9\" stroke=\"var(--green)\"/>\n  <line x1=\"51\" y1=\"14\" x2=\"61\" y2=\"14\" stroke=\"var(--green)\"/>\n  <circle cx=\"56\" cy=\"11.5\" r=\"1.8\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean": {
+      "narrative": "Magic-state distillation turns many noisy copies of a non-Clifford resource state\ninto fewer, cleaner copies. In the Bravyi\u2013Kitaev 15-to-1 protocol, fifteen copies\nthat each carry a phase error with probability \u03b5 go through the 15-qubit\nReed\u2013Muller code; the round is kept only if the error pattern is a codeword of the\n15-bit Hamming code, and the kept output is wrong exactly when that codeword has\nodd weight (their analysis of the code, taken as given here). Bravyi and Kitaev turn this into the rational map of their eq. (36) and\nsolve epsOut(\u03b5) = \u03b5 numerically, quoting 0.141. This module counts the Hamming\ncode's weight distribution in the kernel (1, 35, 105, 168, 280, 435, 435, 280, 168,\n105, 35, 1 at weights 0, 3, 4, \u2026, 12 and 15), rederives eq. (36) from it, and then studies the\nmap exactly. The difference epsOut(\u03b5) \u2212 \u03b5 factors as y(1 \u2212 y\u00b2)q(y\u00b2) over a positive\ndenominator, with y = 1 \u2212 2\u03b5 and q a palindromic sextic. Dividing q(z) by z\u00b3 leaves\na cubic in w = z + 1/z, w\u00b3 + w\u00b2 \u2212 2w \u2212 16, which increases for w \u2265 1, while z + 1/z\ndecreases on (0, 1]. So q has one root in (0, 1), the map has one fixed point in\n(0, 1/2), and the sign of epsOut(\u03b5) \u2212 \u03b5 changes there and nowhere else. The\nintermediate value theorem on exact rational endpoints brackets the fixed point in\n[0.1414802, 0.1414803], and Cardano's formula gives it in radicals. Iterating the map\nsends every error rate below the threshold to 0 and every rate above it to 1/2,\nthe maximally mixed value, which is the convergence dichotomy Bravyi and Kitaev\nstate in words. Set against the benchmark node, the comparison has one sharp\nresult: the literal 0.1415 rounds the threshold correctly but is not itself a\ndistilling error rate.",
+      "plain": {
+        "text": "Picture a water filter that takes fifteen glasses of slightly dirty water and pours\nout one glass. If the input is clean enough, the output is cleaner than any input,\nand running the filter again and again makes it as clean as you like. If the input\nis too dirty, every pass makes things worse. The break-even dirtiness is a single\nnumber. The paper found it by trial on a computer, about 0.141. Here the exact\nrecipe is turned into one polynomial equation whose root is that break-even point.\nThe root is trapped between 0.1414802 and 0.1414803 using exact fractions, written out\nwith cube roots and square roots, and shown to be the only break-even point. The\nproject's stored number 0.1415 is the right rounding, but it sits a hair on the\ndirty side: at exactly 0.1415, one pass makes the water slightly worse.",
+        "confidence": 82,
+        "breaks": "The filter image treats each pass as always producing a glass; the real protocol throws away failed rounds and needs fresh inputs for each one. It also hides that the recipe itself (which error patterns the code catches) is the paper's quantum-circuit analysis, taken as given here.",
+        "svg": null
       }
     },
     "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean": {
@@ -25685,6 +26329,59 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"8\" y1=\"66\" x2=\"74\" y2=\"66\" stroke=\"var(--text3)\"/>\n  <line x1=\"8\" y1=\"66\" x2=\"8\" y2=\"12\" stroke=\"var(--text3)\"/>\n  <path d=\"M10 60 C 22 58, 30 50, 36 28 C 40 16, 44 16, 48 30 C 54 48, 62 56, 72 60\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <line x1=\"42\" y1=\"66\" x2=\"42\" y2=\"14\" stroke=\"var(--red)\" stroke-dasharray=\"2 2\"/>\n  <circle cx=\"42\" cy=\"20\" r=\"2.2\" fill=\"var(--red)\" stroke=\"var(--red)\"/>\n  <rect x=\"58\" y=\"22\" width=\"12\" height=\"6\" stroke=\"var(--green)\" fill=\"none\"/>\n  <text x=\"59\" y=\"27\" font-size=\"4.5\" fill=\"var(--green)\" stroke=\"none\">\u2264 8.5%</text>\n  <text x=\"10\" y=\"76\" font-size=\"5.5\" fill=\"var(--text3)\" stroke=\"none\">easy</text>\n  <text x=\"36\" y=\"76\" font-size=\"5.5\" fill=\"var(--red)\" stroke=\"none\">hard</text>\n  <text x=\"62\" y=\"76\" font-size=\"5.5\" fill=\"var(--text3)\" stroke=\"none\">easy</text>\n  <text x=\"3\" y=\"10\" font-size=\"5\" fill=\"var(--text3)\" stroke=\"none\">cost</text>\n</svg>"
       }
     },
+    "PhysProof/Validation/SATPopperCellBinomial.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Franco, J., Paull, M. \u2014 \"Probabilistic analysis of the Davis Putnam procedure for solving the satisfiability problem\" (1983)",
+          "url": "https://doi.org/10.1016/0166-218X(83)90017-3",
+          "doi": "10.1016/0166-218X(83)90017-3",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The first-moment argument whose with-replacement form RandomSAT.satProb_le formalizes; this module turns that single-formula ceiling into probability statements about a sample of 200 formulas.",
+          "urls": [
+            "https://doi.org/10.1016/0166-218X(83)90017-3"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Popper, K. \u2014 \"The Logic of Scientific Discovery\" (1959)",
+          "url": "https://doi.org/10.4324/9780203994627",
+          "doi": "10.4324/9780203994627",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Falsifiability as the mark of an empirical claim; the \u03b1 = 7 band is a region that a single satisfiable instance would exit, and this module proves the probability of that exit under the model.",
+          "urls": [
+            "https://doi.org/10.4324/9780203994627"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "PhysProof \u2014 \"scripts/sat-hardness.py, seed 20260910, .sat-hardness.json (session 904)\" (2026)",
+          "url": "https://physproof.thisness.us/p-vs-np",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The instrument whose model-W sampler (one seeded random.Random stream per instance, three randrange variables with fair-coin signs per clause) is assumed, not proved, to realize iid uniform sampling of RandomSAT.Formula 60 m.",
+          "urls": [
+            "https://physproof.thisness.us/p-vs-np"
+          ]
+        }
+      ],
+      "narrative": "The Popper cell of the session-904 experiment is the one cell built to fail. At\nn = 60 variables and \u03b1 = 7 clauses per variable, the with-replacement model W of\n`Foundations/Complexity/RandomSAT.lean` makes satisfiable formulas so rare that\n200 sampled instances should contain none; the experiment found none. The\nin-tree support for \"should\" was a number and a citation: the first-moment\nceiling on the expected count, 200 \u00b7 2^60 (7/8)^420 < 10\u207b\u00b3\n(`sat3_expected_count_tiny`), and Markov's inequality, cited, to turn an\nexpectation into a probability (`sat3_markov_falsifier`).\n\nTHE STEP, BY COUNTING. Sampling 200 formulas independently and uniformly is the\nsame thing as sampling one uniform element of `Fin 200 \u2192 Formula 60 420`. Every\nprobability about the sample is then a ratio of two finite cardinalities, and\nthe kernel can count. The tuples that miss a set S form a product box, the\n`Fintype.piFinset` of N copies of S\u1d9c, with (|A| \u2212 |S|)^N elements\n(`missTuples_card`); the tuples that hit S are its complement\n(`hitTuples_card`). So the hit fraction is exactly 1 \u2212 (1 \u2212 |S|/|A|)^N\n(`hitFraction_eq`), for every finite type, every S and every N, including\nthe empty type, where both sides are 0 under \u211a's convention x/0 = 0.\nBernoulli's inequality (`one_sub_one_sub_pow_le`, from Mathlib's\n`one_add_mul_le_pow`) bounds that by N\u00b7|S|/|A| (`hitFraction_le`).\n\nTHE TAIL. For \"at least k hits\", cover the event by the C(N,k) boxes \"positions\nI all hit\", one per k-subset I of the N positions; each box has\n|S|^k\u00b7|A|^(N\u2212k) elements (`card_piFinset_ite`), so the event has at most\nC(N,k)\u00b7|S|^k\u00b7|A|^(N\u2212k) elements (`tailTuples_card_le`) and probability at most\nC(N,k)\u00b7(|S|/|A|)^k (`tailFraction_le`). At k = 1 the event is the hit event\n(`tailTuples_one`) and the bound is the Bernoulli bound again.\n\nTHE CELL. With S = `RandomSAT.satisfiable 60 420`, the ratio |S|/|A| is\n`RandomSAT.satProb 60 420` by definition (`satProb_eq_ratio`), so\nP(some sampled formula is satisfiable) = 1 \u2212 (1 \u2212 satProb 60 420)^200\n(`popper_hitFraction_eq`) \u2264 200 \u00b7 satProb 60 420 \u2264 200 \u00b7 2^60 (7/8)^420 < 10\u207b\u00b3\n(`popper_hitFraction_lt`). For every k \u2265 1, C(200,k) \u2264 200^k turns the tail\nbound into P(count \u2265 k) \u2264 E^k with E = 200 \u00b7 2^60 (7/8)^420\n(`popper_tail_le_pow`), and since E < 10\u207b\u00b3 that is below E/k\n(`popper_tail_le_markov_form`), the inequality `sat3_markov_falsifier` used.\nIt is proved here as a union bound. Markov's inequality is formalized in Mathlib\n(`MeasureTheory.mul_meas_ge_le_lintegral\u2080`, a measure-theoretic statement), but\nit is not invoked here: this finite counting model is not connected to Mathlib's\nmeasure theory, and for this cell the union bound replaces the Markov step.\nE is the first-moment ceiling,\nnot the exact expected count 200 \u00b7 satProb 60 420, which no theorem here\nevaluates.\n\nTHE BANDS. `Sat3PopperCellTest` registers the \u03b1 = 7 count row\n(`sat3_sat_count_n60_a70`, 0 \u00b1 0) against [0, 0.999], the row's own band. A\nnatural-number count lies in [0, 0.999] exactly when it is 0\n(`count_mem_popper_band_iff`), so the band is exited exactly when some sampled\nformula is satisfiable (`popper_band_exit_iff`), and under model W that has\nprobability below 10\u207b\u00b3 (`popper_band_exit_fraction_lt`): the band is a 99.9 %\nprediction region, proved. At \u03b1 = 5.5 the first-moment ceiling on satProb is\nabout 0.084, too large for the k = 1 bound to say anything (200 \u00b7 0.085 = 17).\nFrom the expectation ceiling 16.81, Markov's inequality gives only\nP(count \u2265 17) \u2264 16.81/17 \u2248 0.99, a tail bound at a useless level, and no band\n[0, K] with K < 200 at 10\u207b\u00b3 (16.81/k \u2265 0.084 for k \u2264 200), so that row's\nexpectation band [0, 16.81] is not a prediction interval and is not\nregistered here. The tail bound does give one: P(count \u2265 45) \u2264 C(200,45)\u00b70.085^45\n< 10\u207b\u00b3 (`a55_tailFraction_lt`), and `Sat3TailBandN60A55Test` registers the \u03b1 = 5.5\ncount row (0 \u00b1 0) against [0, 44]. It is a weak test, since a count of 45 would be\nfar outside anything the experiment saw, but it is the one this route can\ncertify at 10\u207b\u00b3 with the constant 0.085: no band [0, K] with K \u2264 43 is\ncertified (`tail_bands_le_43_not_certified`, every case evaluated; the k = 44\ncase alone is `tail_band_43_not_certified`).\n\nWHAT THE LAB SUPPLIES, SAID PLAINLY. The theorems are about model W and iid\nsampling. That `scripts/sat-hardness.py` realizes it \u2014 one\n`random.Random(f\"{seed}|W|{n}|{m}|{i}\")` stream per instance, three\n`randrange(1, n + 1)` variables with `random() < 0.5` signs per clause, m = 420\nclauses \u2014 is an empirical assumption: seeded pseudo-random streams are treated\nas independent uniform draws. That the recorded count is the number of\nsatisfiable instances assumes the script's DPLL solver is correct (it is\nself-tested against brute force on 300 small instances, which is evidence, not\nproof). A satisfiable instance at \u03b1 = 7 would refute, at the 10\u207b\u00b3 level, the\nconjunction \"the sampler draws iid model W, the solver is correct\"; it would\nnot touch the theorems.\n\nSCOPE. Self-measurement rows only (domain information_theory); nothing here\nbears on P vs NP, for the reasons `satHardnessAnchoringScope` records. The\nprobabilities are ceilings: the true chance that 200 formulas at \u03b1 = 7 contain\na satisfiable one may be far smaller, and nothing here computes it.",
+      "plain": {
+        "text": "Imagine a factory that prints puzzles, each one a list of 420 rules about 60\non-off switches, every rule saying \"at least one of these three switches must be\nset my way\". With seven rules per switch, a solvable puzzle is a freak: at most\nabout one puzzle in two million has any switch setting that obeys every rule.\nThe experiment printed 200 puzzles and found no solvable one. This file\nworks out exactly how surprised we should have been had it found one. Printing\n200 puzzles at random is the same as picking one entry from a giant catalogue of\nall possible stacks of 200 puzzles, so \"the chance of a solvable puzzle in the\nstack\" is just the share of catalogue entries that contain one. The file counts\nthat share exactly, then shows it is at most 200 times the single-puzzle chance,\nwhich comes to about one in ten thousand and is proved to be below one in a\nthousand. The same counting gives a bound for \"k or more solvable\npuzzles\", and that closes a step the earlier file had only quoted from a\ntextbook.",
+        "confidence": 80,
+        "breaks": "\"Printing at random\" means a perfectly fair, independent printer; the real experiment used a seeded pseudo-random number generator, and treating it as fair is an assumption, not something checked here. \"Found no solvable one\" also trusts the solving program. And \"about one in ten thousand\" is a ceiling: the true chance may be much smaller, and the file does not compute it.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"8\" y=\"10\" width=\"64\" height=\"44\" stroke=\"var(--text3)\"/>\n  <rect x=\"8\" y=\"10\" width=\"54\" height=\"34\" stroke=\"var(--green)\" fill=\"none\"/>\n  <text x=\"12\" y=\"30\" font-size=\"6\" fill=\"var(--green)\" stroke=\"none\">miss box</text>\n  <text x=\"12\" y=\"38\" font-size=\"5\" fill=\"var(--green)\" stroke=\"none\">(|A|\u2212|S|)^N</text>\n  <path d=\"M62 10 L72 10 L72 54 L8 54 L8 44 L62 44 Z\" stroke=\"var(--red)\" fill=\"none\" stroke-dasharray=\"2 1.5\"/>\n  <text x=\"44\" y=\"51\" font-size=\"5\" fill=\"var(--red)\" stroke=\"none\">hit \u2264 N\u00b7p</text>\n  <text x=\"8\" y=\"66\" font-size=\"6\" fill=\"var(--text3)\" stroke=\"none\">1 \u2212 (1 \u2212 p)^200 &lt; 10\u207b\u00b3</text>\n  <text x=\"8\" y=\"75\" font-size=\"5\" fill=\"var(--text3)\" stroke=\"none\">\u03b1 = 7, n = 60, 200 draws</text>\n</svg>"
+      }
+    },
     "PhysProof/Validation/SolarComputeTest.lean": {
       "narrative": "This validation file anchors the Sun-vs-biosphere capacity numbers to cite-able\nmeasurements with a falsification channel. Six rational-literal Measurement\nstructures \u2014 the Sun's Landauer compute ceiling (~6.9 \u00d7 10\u2074\u2075 ops/s) and Bekenstein\ninformation capacity (~3.6 \u00d7 10\u2078\u00b2 bits), the biosphere's neuronal rate (~10\u00b2\u2076\nops/s) and information content (~10\u00b3\u2078 bits), the megawatt surpass-energy, and the\nsolar luminosity \u2014 feed ordering theorems showing the biosphere sits 19\u201344 orders\nof magnitude below the Sun on both axes and the surpass-energy is a rounding error\non L\u2609. A TestablePrediction instance witnesses the biosphere neuronal rate inside\n[0, Sun-ceiling], and a Popper-style falsifier shows the biosphere's measured\ninterval cannot reach the Sun's ceiling \u2014 refuting it would require measuring\nterrestrial life at stellar compute scale. Pairs the SolarComputeSubstrate\nFoundations inequalities with Validation-level measurements, the way\nUltimateLaptopTest pairs with UltimateLaptop. Zero sorrys, zero new axioms; all\nnumeric facts close by norm_num.",
       "plain": {
@@ -26102,13 +26799,13 @@
     }
   },
   "stats": {
-    "files_with_references": 322,
-    "files_with_narratives": 414,
-    "files_with_plain": 574,
-    "total_entries": 1481,
+    "files_with_references": 334,
+    "files_with_narratives": 426,
+    "files_with_plain": 603,
+    "total_entries": 1512,
     "by_type": {
-      "PAPER": 1257,
-      "TEXTBOOK": 214,
+      "PAPER": 1283,
+      "TEXTBOOK": 219,
       "EXPERIMENT": 3,
       "OPEN": 7
     }

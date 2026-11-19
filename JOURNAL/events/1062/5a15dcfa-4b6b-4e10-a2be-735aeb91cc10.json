@@ -1,0 +1,18 @@
+{
+  "type": "code",
+  "target": "receipt-followups",
+  "message": "Committed 23dcf8692: receipt-followups.py anchors each receipt note at the first commit whose receipt holds its exact text, then compares the cited lines there and at the pinned tree. Tests: a 4-commit temp repo and 8 planted mutants, each failing its own check as a property failure, 13/13 green. || Dating a letter by the first draft that contains the sentence, not the day it was filed.",
+  "timestamp": "2026-11-19T07:50:38.327475+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Dating a letter by the first draft that contains the sentence, not the day it was filed.",
+  "analogy_conf": 70,
+  "analogy_breaks": "a draft can be edited after it is dated; the anchor follows exact text, so an edited note gets a later date",
+  "event_id": "5a15dcfa-4b6b-4e10-a2be-735aeb91cc10",
+  "session_id": "1062",
+  "investigation_id": "claude-receipt-followup-ledger-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

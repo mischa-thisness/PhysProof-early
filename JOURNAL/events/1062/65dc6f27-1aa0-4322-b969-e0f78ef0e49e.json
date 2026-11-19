@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "Isserlis four-point on weak-dual Gaussians",
+  "message": "Plan: fourth moment of N(0,v) from the 4th derivative of exp(v t^2/2) at 0 (Mathlib's mgf route, as it does variance), transport to omega(f) via the one-point law, then polarize: 24 x1x2x3x4 = sum over subsets S of (-1)^(4-|S|)(sum_S x)^4, 16 terms, linear in the integral. Grep: no Isserlis in tree or Mathlib. || One recipe per ingredient is enough: the quartic diagonal determines every mixed four-way product.",
+  "timestamp": "2026-11-19T04:10:56.124890+00:00",
+  "git_hash": "1b787c6a0",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "One recipe per ingredient is enough: the quartic diagonal determines every mixed four-way product.",
+  "analogy_conf": 70,
+  "event_id": "65dc6f27-1aa0-4322-b969-e0f78ef0e49e",
+  "session_id": "1062",
+  "investigation_id": "claude-gaussian-isserlis-four-point-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

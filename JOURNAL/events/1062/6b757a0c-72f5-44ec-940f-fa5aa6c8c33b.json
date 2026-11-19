@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "census-source-fingerprints",
+  "message": "Falsifier not met: all 35 census versions since 2026-11-01 carry binding_sha256. Checkout pair recomputes; its 1302-file inventory pins 7 source-identical commits and gives the observatory fingerprint directly. Gap: the tracked census at base lost its preimage (gitignored sibling overwritten), so by names alone it pairs with 9 commits over 26 h. || A receipt's checksum survives; the receipt was shredded.",
+  "timestamp": "2026-11-19T07:32:36.376113+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A receipt's checksum survives; the receipt was shredded.",
+  "analogy_conf": 80,
+  "event_id": "6b757a0c-72f5-44ec-940f-fa5aa6c8c33b",
+  "session_id": "1062",
+  "investigation_id": "claude-w4-answered-decisions-dossier-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

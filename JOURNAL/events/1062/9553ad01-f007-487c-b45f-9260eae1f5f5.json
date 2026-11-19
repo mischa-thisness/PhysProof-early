@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "zeta_limit_aux1_series_form_fails",
+  "message": "Correction to my termTSumR_eq_termTSum event: Mathlib's zeta_limit_aux1 does NOT hold on 0<σ. It is stated with the series ∑' 1/(n+1)^σ, which diverges for σ≤1; Lean's tsum of a divergent series is 0, so that literal form is false on all of (0,1] (now kernel-checked: zeta_limit_aux1_series_form_fails). What extends past σ=1 is the ζ form, riemannZeta_ofReal_eq. || The recipe carries over to the finished cake (ζ), not to an oven timer that never stops (the divergent sum).",
+  "timestamp": "2026-11-19T05:15:40.212570+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The recipe carries over to the finished cake (ζ), not to an oven timer that never stops (the divergent sum).",
+  "analogy_conf": 70,
+  "event_id": "9553ad01-f007-487c-b45f-9260eae1f5f5",
+  "session_id": "1062",
+  "investigation_id": "claude-zeta-negative-critical-interval-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

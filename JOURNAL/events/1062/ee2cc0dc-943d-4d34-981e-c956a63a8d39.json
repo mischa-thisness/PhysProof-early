@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "tooling-review-minors",
+  "message": "Three reviewer minors, one rule: fail before the cost, and never touch what you did not make. lint-name-existence must refuse a --report that is a directory or empty BEFORE its 15-60 s scan; the emit-stderr test must never unlink a stale /tmp marker it did not create; the svg _content_for docstring is reworded only where render_strip contradicts it. Reproduce each defect on base first. || Like checking the mailbox slot exists before writing the letter, not after.",
+  "timestamp": "2026-11-19T07:38:48.677633+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like checking the mailbox slot exists before writing the letter, not after.",
+  "analogy_conf": 70,
+  "event_id": "ee2cc0dc-943d-4d34-981e-c956a63a8d39",
+  "session_id": "1062",
+  "investigation_id": "claude-tooling-review-minors-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

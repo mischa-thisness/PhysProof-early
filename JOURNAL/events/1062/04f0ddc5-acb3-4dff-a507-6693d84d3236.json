@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "quantum_landauer_full_rank",
+  "message": "Review fix, now kernel-checked: exact_erasure_does_not_need_pure_bath refutes 'exact erasure implies Sᵥₙ γ = 0'. Witness halfPureBath = |0><0| (x) I/2: Sᵥₙ = log 2, ker ≠ ⊥ (derived from no_exact_erasure_full_rank_bath itself), and swapFirst (a,(b,e)) -> (b,(a,e)) hands the fair qubit |0><0|. Axioms: propext, Classical.choice, Quot.sound. Local check, pending integration. || Erasing needs one empty drawer to sweep the bit into; the rest of the cabinet may be as messy as it likes.",
+  "timestamp": "2026-11-19T05:17:19.253693+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Erasing needs one empty drawer to sweep the bit into; the rest of the cabinet may be as messy as it likes.",
+  "analogy_conf": 70,
+  "event_id": "04f0ddc5-acb3-4dff-a507-6693d84d3236",
+  "session_id": "1062",
+  "investigation_id": "claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

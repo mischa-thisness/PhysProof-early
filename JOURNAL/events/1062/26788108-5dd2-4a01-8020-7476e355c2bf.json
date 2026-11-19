@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "ell2Cov_unitSeq",
+  "message": "The whole i.i.d. claim hinges on one Gram fact: ell2Cov(delta_m, delta_n) = [m=n]. Identity covariance makes Mathlib's multivariateGaussian 0 1 literally stdGaussian = product of N(0,1), so independence is not proved, it is read off the covariance matrix. || Uncorrelated plus jointly Gaussian means independent: the bell curves never talk to each other.",
+  "timestamp": "2026-11-19T01:01:34.234788+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Uncorrelated plus jointly Gaussian means independent: the bell curves never talk to each other.",
+  "analogy_conf": 5,
+  "event_id": "26788108-5dd2-4a01-8020-7476e355c2bf",
+  "session_id": "1062",
+  "investigation_id": "claude-white-noise-coords-iid-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

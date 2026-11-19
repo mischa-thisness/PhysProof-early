@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "JentzschPowerIteration",
+  "message": "First check: 16 of 18 declarations elaborated; 2 errors, both in two-point controls. norm_num turned 'normalized (e0-e1) is positive at point 1' into ||e0-e1|| < 0, and linarith had inv-nonneg but not norm-nonneg; and ||e0||^2 = 1 gave a disjunction ||e0|| = +-1. Fix: not_lt of norm_nonneg; resolve_right. || A ruler that reads -1 m: the arithmetic was right, the reminder that lengths are nonnegative was missing.",
+  "timestamp": "2026-11-19T06:59:16.700971+00:00",
+  "git_hash": "c7db9809b",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "A ruler that reads -1 m: the arithmetic was right, the reminder that lengths are nonnegative was missing.",
+  "analogy_conf": 70,
+  "event_id": "f22f6f26-8c05-4874-a922-e0cd0f797725",
+  "session_id": "1062",
+  "investigation_id": "claude-jentzsch-power-iteration-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

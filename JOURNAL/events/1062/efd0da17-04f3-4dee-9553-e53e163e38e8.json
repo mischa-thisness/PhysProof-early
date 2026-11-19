@@ -1,0 +1,18 @@
+{
+  "type": "pattern",
+  "target": "advisory_before_durable_write",
+  "message": "Reusable lesson: a diagnostic placed before a durable write takes on its channel's failure modes. My test checked what the warning SAYS on a live stderr, never what the WRITE does on a dead one, so 'stored bytes unchanged' was tested only where it held. Before claiming an advisory is side-effect free, run it with its channel broken (closed pipe, full disk) and check the record, not the message. || Testing a doorbell by pressing it, never by cutting its wire to see whether the door still opens.",
+  "timestamp": "2026-11-19T02:38:13.828256+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Testing a doorbell by pressing it, never by cutting its wire to see whether the door still opens.",
+  "analogy_conf": 70,
+  "analogy_breaks": "a doorbell is not on the door's circuit; a shell's stderr write is in the same process as the archive step",
+  "event_id": "efd0da17-04f3-4dee-9553-e53e163e38e8",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-truncation-stderr-warning-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

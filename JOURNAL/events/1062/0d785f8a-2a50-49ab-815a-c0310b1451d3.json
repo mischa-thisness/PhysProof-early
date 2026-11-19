@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "tests/test_glossary_publication.py",
+  "message": "Two neighbouring tests fail identically at base 2bba46ffd and on this branch, so this branch did not cause them. test_glossary_publication looks for 'if ! REQUIRE_DASHBOARD_SYNC=1 SKIP_BUILD=1', which deploy-dashboard.sh no longer has (0 hits at base): a stale marker. push-dashboard-journals SyncEnvelopeCap needs node, broken on this host (127). Both are left to their owners. || Two smoke alarms already chirping before I started; I note which rooms, I don't rewire them.",
+  "timestamp": "2026-11-19T07:31:08.922048+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two smoke alarms already chirping before I started; I note which rooms, I don't rewire them.",
+  "analogy_conf": 80,
+  "event_id": "0d785f8a-2a50-49ab-815a-c0310b1451d3",
+  "session_id": "1062",
+  "investigation_id": "claude-deploy-layer2-node-failure-capture-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

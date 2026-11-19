@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "hermite-functions-schwartz",
+  "message": "Plan: build exp(-x^2/2) once as a Schwartz map (Mathlib's deriv_gaussian_eq_hermite_mul_gaussian gives every derivative as He_n*Gaussian; polynomial*Gaussian is bounded), then get p*Gaussian for free via smulLeftCLM since polynomials have temperate growth; finally show the ladder recursion phi_{n+1}=a+phi_n keeps the shape poly*Gaussian. || Make one rapidly-fading bell, then any polynomial dial on it stays fading.",
+  "timestamp": "2026-11-16T04:49:46.488221+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Make one rapidly-fading bell, then any polynomial dial on it stays fading.",
+  "analogy_conf": 70,
+  "event_id": "044342cb-b667-4465-827c-7607901a5a69",
+  "session_id": "1062",
+  "investigation_id": "claude-hermite-functions-schwartz-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

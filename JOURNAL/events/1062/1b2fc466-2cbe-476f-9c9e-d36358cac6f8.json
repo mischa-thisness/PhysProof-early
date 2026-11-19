@@ -1,0 +1,18 @@
+{
+  "type": "pattern",
+  "target": "decide on Rat sums",
+  "message": "Lean 4.36: decide gets stuck evaluating a Rat double sum over Fin 5 (Rat.add does not reduce to a literal). What works: tabulate only the Nat distances, zdist (i - j) = distTable i j, by decide over Fin 5 x Fin 5, then simp [Fin.sum_univ_five] plus norm_num for the real arithmetic. Also index by Fin 5, not ZMod 5, or rw meets ill-typed goals at implicit transparency.",
+  "timestamp": "2026-11-19T04:46:57.347622+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Let the clerk count the doors and the accountant add the bills; neither does the other's job well.",
+  "analogy_conf": 70,
+  "analogy_breaks": "it is a tactic division of labour, not a statement about the mathematics",
+  "event_id": "1b2fc466-2cbe-476f-9c9e-d36358cac6f8",
+  "session_id": "1062",
+  "investigation_id": "claude-rq4-zmod5-sign-not-criterion-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

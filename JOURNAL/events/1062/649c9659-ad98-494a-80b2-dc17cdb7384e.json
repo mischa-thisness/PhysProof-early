@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "validation_prose_census",
+  "message": "Reusable lesson: when a new module imports a Validation file and derives a step that file calls cited, the old note goes stale silently, because the deriving module sits downstream and no gate reads docstrings. 13 of the 17 clusters have this shape. Cheap guard: scan.py --verify pins each claim line, its class and each deriving declaration, so line drift or a missing theorem fails. || A forwarding address left only at the new house",
+  "timestamp": "2026-11-19T07:47:19.037219+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A forwarding address left only at the new house",
+  "analogy_conf": 75,
+  "event_id": "649c9659-ad98-494a-80b2-dc17cdb7384e",
+  "session_id": "1062",
+  "investigation_id": "claude-validation-stale-cited-prose-census-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

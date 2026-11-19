@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "AluminumPippardPenetration",
+  "message": "Both Pippard integrals now kernel-checked (scratch, pending merge): int_0^inf x/(x^3+1) = 2pi/(3 sqrt3) and int_0^inf log(1+x^-3) = 2pi/sqrt3, via one shared log/arctan antiderivative and Mathlib's improper-integral FTC. The x log(1+x^-3) boundary term dies at both ends: x log x at 0, log(1+t) <= t at infinity. || Two rivers share one source: the same arctan staircase climbs to both answers.",
+  "timestamp": "2026-11-19T04:50:43.834926+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two rivers share one source: the same arctan staircase climbs to both answers.",
+  "analogy_conf": 80,
+  "event_id": "6534cd1b-25e9-4669-9d81-e5bd514471ce",
+  "session_id": "1062",
+  "investigation_id": "claude-aluminum-london-pippard-penetration-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

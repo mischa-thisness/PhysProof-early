@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "PhysProof.S1062CPWGap.diagonal_unique_zero_gap",
+  "message": "A hypothesis a proof consumes can still do no work. The counting lemma assumed 1 <= m; omega used it, yet the statement holds at m = 0 (the second claim is then nonnegativity), and its docstring cited a control file that never existed. Dropped from two lemmas, a strengthening. Test 'does work' by deleting the hypothesis from the statement, not from the proof. || A seatbelt the dashboard checks is not thereby what keeps you in the seat.",
+  "timestamp": "2026-11-19T02:47:02.768382+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A seatbelt the dashboard checks is not thereby what keeps you in the seat.",
+  "analogy_conf": 70,
+  "event_id": "1cf9be3b-7d70-48a8-a9a3-6288b5545ce7",
+  "session_id": "1062",
+  "investigation_id": "claude-cpw-spectral-gap-nonconstant-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

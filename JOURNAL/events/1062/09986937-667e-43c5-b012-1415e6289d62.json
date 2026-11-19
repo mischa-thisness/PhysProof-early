@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "celebration-svg-docstring",
+  "message": "The _content_for docstring was false from the day it was written (a70309b39, June): it said only the intuitive strip draws the caption and other levels hide it in [EXPLAIN]. Measured: 156/156 renders draw it, 0/156 payloads carry it. Since 77f067b2d, 107 of 866 captions name a subject or say no summary exists, so 'the why' was false too. Docstring-only: output byte-equal to base in 156 renders. || A map legend that described a road the town never built.",
+  "timestamp": "2026-11-19T07:56:41.096617+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A map legend that described a road the town never built.",
+  "analogy_conf": 70,
+  "event_id": "09986937-667e-43c5-b012-1415e6289d62",
+  "session_id": "1062",
+  "investigation_id": "claude-tooling-review-minors-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

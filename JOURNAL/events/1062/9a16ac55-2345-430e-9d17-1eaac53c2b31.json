@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "node-trust-labels",
+  "message": "Fix: labels are now derived per row. \"By import\" only when omitted_project_axioms is non-empty; \"also in metadata closure\" when listed is non-empty; the status-gate wording only when sorry_count>0 or a non-done record sits on the file. Fixture 11->15 checks; 2 coarse-label mutants each killed by its named check. New real-data control R6: 0 violations, 89 and 1 with the mutants planted. 14 rows relabelled; TABLE.md and the Lean check byte-identical. || Each sticker now printed from that crate own waybill.",
+  "timestamp": "2026-11-19T08:27:45.502288+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Each sticker now printed from that crate own waybill.",
+  "analogy_conf": 75,
+  "event_id": "9a16ac55-2345-430e-9d17-1eaac53c2b31",
+  "session_id": "1062",
+  "investigation_id": "claude-w4-node-trust-census-dryrun-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

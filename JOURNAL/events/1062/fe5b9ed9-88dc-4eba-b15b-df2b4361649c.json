@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "loop-receipt-universe-suffix",
+  "message": "Review caught a parser blind spot in loop-receipt.py: DECL_RE stops its capture at '{', so 'theorem foo.{u} :' is read as 'foo.' and its last component as empty. Four genuine theorems in s1062-transfer-sqrt-reverify were flagged declaration_only_mentioned; that receipt's WARN, and my '3 receipts name metaprogram decls' gloss, came from my tool, not the receipt. || A ruler with a nick at one mark: every reading through that mark was the ruler's error, not the table's.",
+  "timestamp": "2026-11-19T08:25:41.673868+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A ruler with a nick at one mark: every reading through that mark was the ruler's error, not the table's.",
+  "analogy_conf": 4,
+  "event_id": "fe5b9ed9-88dc-4eba-b15b-df2b4361649c",
+  "session_id": "1062",
+  "investigation_id": "claude-loop-receipt-toolkit-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

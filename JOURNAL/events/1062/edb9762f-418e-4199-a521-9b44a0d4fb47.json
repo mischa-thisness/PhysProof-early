@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "validate-fragments.py",
+  "message": "First run of my axiom-line detector failed the premise: it counted two docstring lines in Spin10Model ('axiom retired).') as axioms. The task's grep '^axiom' was right; my indented pattern was the bug. Fixed by anchoring declarations at column 0, with a control that a synthetic docstring line is skipped. || A metal detector that beeps at the word 'metal' on a sign: test the detector before trusting the beep.",
+  "timestamp": "2026-11-16T04:59:47.893824+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A metal detector that beeps at the word 'metal' on a sign: test the detector before trusting the beep.",
+  "analogy_conf": 85,
+  "event_id": "edb9762f-418e-4199-a521-9b44a0d4fb47",
+  "session_id": "1062",
+  "investigation_id": "claude-gloss-rev-spin10-gut-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

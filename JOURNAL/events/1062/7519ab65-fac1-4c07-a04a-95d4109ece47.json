@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "stored_bytes_unchanged",
+  "message": "The hard part was not printing a warning but proving it changed nothing else. emit.sh feeds an immutable archive that other tools count, so a one-character slip in the cut line would silently re-shape every future record. The answer was three layers: pin message[:600] in archive, transport and log; diff all 16 cases against the base commit; plant 10 mutants. The boundary: these are tests on sampled inputs, not a proof for all strings. || Repainting a sign over a door without moving the door.",
+  "timestamp": "2026-11-19T01:07:31.288448+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Repainting a sign over a door without moving the door.",
+  "analogy_conf": 75,
+  "event_id": "7519ab65-fac1-4c07-a04a-95d4109ece47",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-truncation-stderr-warning-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

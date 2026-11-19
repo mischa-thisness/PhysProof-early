@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-11-15T20:26:47-07:00 -->
+<!-- Last updated: 2026-11-19T12:01:12-07:00 -->
 
 ## Current Project State
 
@@ -50,14 +50,19 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       1061 sessions
+       1062 sessions
 
 ### Next Priority
-From `JOURNAL/session-1061.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-1062.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-1. Mischa's decisions informed this session, in order of leverage: `s919-degenerate-restatement-queue` now has kernel-checked witnesses that the OS-reconstruction axiom and the Clay existence axiom are degenerate as typed, and a proof that RQ-4 needs a PSD hypothesis; `s1060-hasmassgap-yes1-yes2` (Yes 1 landed, Yes 2 open; dated follow-up recorded); the tautology-detector patch (`META/integrity-wave1-adjudication-2026-11-15/`).
+1. Mischa's decisions:
+   - `s919-degenerate-restatement-queue`: new evidence for RQ-1 and RQ-3 through RQ-7 (wave 3 adds RQ-1, RQ-4 and RQ-5), plus the CPT package.
+   - `s920-ostheory-test-function-restatement`: the Wick package.
+   - `s918-node-trust-kernel-census`: the census.
+   - Yes 2 of `s1060-hasmassgap-yes1-yes2`.
+   - The tautology-detector patch (`META/integrity-wave1-adjudication-2026-11-15/`, proposed id `s1061-integrity-wave1-detectors`).
+   - The Jentzsch dedupe, proposal `prop-2026-11-19-001` (Level 2).
 - …(truncated — see the journal)
 
-Open decisions recorded for session 1061 (`JOURNAL/continuity/`):
-- `s1061-loop-wave2` (open, Claude Code loop integrator (Opus 5.5)): Which second-wave bricks, now importable from main, extend this session's operator chain without changing a statement? Candidates: prove positivity improvement and compactness for the temporal-gauge slice operator (WilsonTemporalTransfer) or the L2 transfer matrix (TransferMatrixL2) and compose…
-57 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
+No open decision is recorded for session 1062 in `JOURNAL/continuity/`.
+58 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

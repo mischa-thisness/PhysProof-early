@@ -1,0 +1,16 @@
+{
+  "type": "pattern",
+  "target": "tests/test-module-header-file-mode.py",
+  "message": "Mutation control with a crash guard: each of 5 planted mutants must run cleanly and fail only its own property (partial write, --file write, wrong class, full run not written, root compared as a string). A crash counts as a failed control, so a mutant cannot pass by type error. || A smoke alarm test must use smoke, not a hammer: breaking the alarm proves nothing about detecting fire.",
+  "timestamp": "2026-11-19T04:37:37.658434+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A smoke alarm test must use smoke, not a hammer: breaking the alarm proves nothing about detecting fire.",
+  "event_id": "ac12c07f-e64e-497b-b3cd-de4735b749ed",
+  "session_id": "1062",
+  "investigation_id": "claude-module-header-file-mode-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

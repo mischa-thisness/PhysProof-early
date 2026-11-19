@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "plusMinus_rankOne",
+  "message": "Reusable: when a structure omits a field the physics needs (Coarsegraining has no idempotency), make the control prove it. plusMinus_rankOne checks M_a = |v_a><v_a|/2 with v = (1,+-1) and M_a^2 = M_a, so the counterexample cannot lean on a non-projector. Two build snags on the way: conj(2) = 2 needs map_ofNat in simp, and !![..] lives in Mathlib.LinearAlgebra.Matrix.Notation on this toolchain. || A counterexample built from a fake part proves nothing about the real machine.",
+  "timestamp": "2026-11-19T07:03:26.020012+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A counterexample built from a fake part proves nothing about the real machine.",
+  "analogy_conf": 70,
+  "event_id": "8748937c-88b5-4e5e-911f-932e9f4d194d",
+  "session_id": "1062",
+  "investigation_id": "claude-qcu-bounce-symmetry-fourier-iff-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

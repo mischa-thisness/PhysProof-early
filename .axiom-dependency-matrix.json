@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-14T04:03:53.342855+00:00",
+  "generated": "2026-11-19T18:52:12.317024+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -3000,6 +3000,32 @@
       "nonkernel_axiom_closure": []
     },
     {
+      "name": "muonic_hydrogen_lamb_shift_2013",
+      "display_name": "Muonic hydrogen 2S-2P Lamb shift (CREMA, Antognini et al. 2013)",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "measured",
+      "witnesses": [
+        "PhysProof.muonicLambShiftCodata2022Test_consistent",
+        "PhysProof.muonic_lamb_shift_refutes_codata2010_radius",
+        "PhysProof.muonic_lamb_shift_refutes_leading_order_theory"
+      ],
+      "nonkernel_axiom_closure": []
+    },
+    {
+      "name": "proton_charge_radius_codata2010",
+      "display_name": "Proton charge radius (CODATA 2010, electronic data)",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "pass": false,
+      "axioms_required": [],
+      "status": "measured",
+      "witnesses": [
+        "PhysProof.proton_radius_codata2010_outside_muonic_band"
+      ],
+      "nonkernel_axiom_closure": []
+    },
+    {
       "name": "neutrino_mass_katrin",
       "display_name": "Neutrino mass upper bound (KATRIN 2025, 259 days)",
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
@@ -3036,6 +3062,20 @@
         "PhysProof.neutrinoGenerationTest_consistent",
         "PhysProof.not_four_generations",
         "PhysProof.three_generations"
+      ],
+      "nonkernel_axiom_closure": []
+    },
+    {
+      "name": "positronium_1s_2s_fee1993_order_alpha4",
+      "display_name": "Positronium 1\u00b3S\u2081-2\u00b3S\u2081 interval (Fee 1993) vs the O(m\u03b1\u2074) prediction",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "measured",
+      "witnesses": [
+        "PhysProof.positroniumOrderAlpha4Test_consistent",
+        "PhysProof.positronium_alpha4_consistent_at_hydrogen_tolerance",
+        "PhysProof.positronium_alpha4_not_consistent_at_1e6"
       ],
       "nonkernel_axiom_closure": []
     },
@@ -5215,7 +5255,7 @@
   },
   "stats": {
     "total_axioms": 91,
-    "total_experiments": 373,
+    "total_experiments": 376,
     "axioms_with_experiment_coverage": 0,
     "coverage_pct": 0.0,
     "axioms_with_any_usage": 32,
@@ -5242,13 +5282,17 @@
     },
     "coverage_basis": "measured Lean axiom closures of registered validation witnesses; checked receipt reuse permitted",
     "coverage_scope": "registered witnesses only; proof dependence is not experimental confirmation",
-    "experiments_with_witness": 267,
+    "experiments_with_witness": 270,
     "experiments_without_witness": 106,
-    "registered_witnesses_measured": 399,
+    "registered_witnesses_measured": 413,
     "evidence_status": "current"
   },
   "witness_nonkernel_axiom_closures": {
+    "PhysProof.CKMVudNeutron.ckmVudNeutronTest_consistent": [],
     "PhysProof.Holography.hawkingRadiatedEnergyTest_consistent": [],
+    "PhysProof.NeutronLifetimeMasterFormula.neutronLifetimeMasterFormulaTest_consistent": [],
+    "PhysProof.SatPopperCell.sat3PopperCellTest_consistent": [],
+    "PhysProof.SatPopperCell.sat3TailBandN60A55Test_consistent": [],
     "PhysProof.above_lloyd_ceiling_falsified": [],
     "PhysProof.aharonovBohmTest_consistent": [],
     "PhysProof.aharonov_bohm_no_effect_falsified": [],
@@ -5457,8 +5501,11 @@
     "PhysProof.ladder_ratio_not_consistent_at_1e6": [],
     "PhysProof.lamasLinaresCloningTest_consistent": [],
     "PhysProof.lambShiftQedPredictionTest_consistent": [],
+    "PhysProof.lambShiftRecoilTwoLoopQedTest_consistent": [],
+    "PhysProof.lambShiftRecoilTwoLoopTest_consistent": [],
     "PhysProof.lambShiftTest_consistent": [],
     "PhysProof.lamb_1s_falsifies_dirac": [],
+    "PhysProof.lamb_infinite_mass_two_term_band_refuted": [],
     "PhysProof.lamb_shift_falsifies_dirac": [],
     "PhysProof.lamb_shift_in_qed_window": [],
     "PhysProof.lamb_shift_qed_in_window": [],
@@ -5521,6 +5568,9 @@
     "PhysProof.muon_amu_sm_consistent_with_qed_band": [],
     "PhysProof.muon_lifetime_consistent": [],
     "PhysProof.muon_mass_consistent": [],
+    "PhysProof.muonicLambShiftCodata2022Test_consistent": [],
+    "PhysProof.muonic_lamb_shift_refutes_codata2010_radius": [],
+    "PhysProof.muonic_lamb_shift_refutes_leading_order_theory": [],
     "PhysProof.muoniumReducedMassTest_consistent": [],
     "PhysProof.muonium_infiniteMass_bohr_falsified": [],
     "PhysProof.nadlinger2022CHSHTest_consistent": [],
@@ -5555,6 +5605,9 @@
     "PhysProof.pion_neutral_consistent": [],
     "PhysProof.planckLengthTest_consistent": [],
     "PhysProof.positroniumBohrTest_consistent": [],
+    "PhysProof.positroniumOrderAlpha4Test_consistent": [],
+    "PhysProof.positronium_alpha4_consistent_at_hydrogen_tolerance": [],
+    "PhysProof.positronium_alpha4_not_consistent_at_1e6": [],
     "PhysProof.positronium_naive_not_consistent_at_3e5": [],
     "PhysProof.ppnBetaTest_consistent": [],
     "PhysProof.ppnGammaTest_consistent": [],
@@ -5563,6 +5616,7 @@
     "PhysProof.proton_charge_radius_consistent": [],
     "PhysProof.proton_mass_consistent": [],
     "PhysProof.proton_mass_supports_gap": [],
+    "PhysProof.proton_radius_codata2010_outside_muonic_band": [],
     "PhysProof.proton_unit_mutant_rejected": [],
     "PhysProof.qdPhotonicObjectivityTestA_consistent": [],
     "PhysProof.qdPhotonicObjectivityTestB_consistent": [],
@@ -5649,8 +5703,8 @@
     "PhysProof.zooZBosonMassTest_consistent": []
   },
   "measured_build": [
-    1794628452.0839286,
-    1794628714.3039799
+    1795113974.164064,
+    1795114047.7212481
   ],
-  "inputs_fingerprint": "6c4603504e85f98c183c3d7406e64bd70a0544a5535dbf5cf159ef034ab18840"
+  "inputs_fingerprint": "068cfc3e17c31d774d85b6c8b445ab2102b8f377cdc57de3b839445a63c2c892"
 }

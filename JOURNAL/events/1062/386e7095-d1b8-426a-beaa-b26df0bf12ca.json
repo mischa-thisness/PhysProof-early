@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "TermCheck.lean",
+  "message": "Review caught a fail-open gate: Lean keeps elaborating after a failed command, so my control gate logged an error and the measurement still printed every row; reconcile.py then wrote a report from a broken classifier (255 'absent', 224 rejected certs). Fix: checkControls is the measurement's first step and throws before any row; report refuses output with an error line or no 'controls pass: 4'. Full-file mutants AcceptAll and GateFlip now print zero rows. || A fire alarm that rang while the line kept running.",
+  "timestamp": "2026-11-19T08:44:29.587428+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A fire alarm that rang while the line kept running.",
+  "analogy_conf": 85,
+  "event_id": "386e7095-d1b8-426a-beaa-b26df0bf12ca",
+  "session_id": "1062",
+  "investigation_id": "claude-unused-hypothesis-reconcile-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

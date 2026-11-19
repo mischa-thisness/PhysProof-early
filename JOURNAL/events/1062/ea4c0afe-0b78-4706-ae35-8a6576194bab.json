@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "petersMathews_angle_integral",
+  "message": "Scratch check green: ∫₀^{2π}(1+e cos φ)²(12(1+e cos φ)²+e² sin²φ)dφ = 2π(12+73/2 e²+37/8 e⁴) for every real e, by sin²=1−cos² and the moments ∫cos^k = 0, π, 0, 3π/4 (Mathlib's reduction formula). The 73 is 2+71: the sin² term and the cos² moment. || The famous 73/24 is just bookkeeping of how often cos φ squared shows up per lap.",
+  "timestamp": "2026-11-19T06:57:50.871942+00:00",
+  "git_hash": "c7db9809b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The famous 73/24 is just bookkeeping of how often cos φ squared shows up per lap.",
+  "analogy_conf": 75,
+  "event_id": "ea4c0afe-0b78-4706-ae35-8a6576194bab",
+  "session_id": "1062",
+  "investigation_id": "claude-peters-mathews-orbit-average-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

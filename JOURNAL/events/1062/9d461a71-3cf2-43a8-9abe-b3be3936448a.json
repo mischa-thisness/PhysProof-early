@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "keplerTimeWeight_integral",
+  "message": "Scratch-green: ∫₀^{2π} r²/h dφ = 2π√(a³/GM), so the Kepler weight sums to the period and the orbit average is an average. Key step: ∫dφ/(1+e cos φ)² = 2π/(1−e²)^{3/2}, via a primitive with arctan(β sin φ/(1+β cos φ)), β = e/(1+√(1−e²)). Since |β|<1 it is smooth on all of ℝ; tan(φ/2) would jump at φ=π. || The clock built from Kepler's second law ticks exactly once per lap.",
+  "timestamp": "2026-11-19T07:07:29.656396+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The clock built from Kepler's second law ticks exactly once per lap.",
+  "analogy_conf": 70,
+  "event_id": "9d461a71-3cf2-43a8-9abe-b3be3936448a",
+  "session_id": "1062",
+  "investigation_id": "claude-peters-mathews-orbit-average-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

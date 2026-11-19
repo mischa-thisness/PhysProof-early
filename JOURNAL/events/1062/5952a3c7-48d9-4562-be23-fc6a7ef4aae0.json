@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "PetersMathewsOrbitAverage",
+  "message": "Plan: turn f(e)=1+73/24e²+37/96e⁴ from a transcribed constant into an orbit average. Kepler's 2nd law turns dt into r²dφ/h, which cancels two powers of (1+e cos φ); what is left is a quartic in cos φ, integrated by the cos^k moments over a full turn. Then differentiate Kepler's E(P_b) to get Ṗ_b. || Like averaging a car's speed over a lap by weighting each bend by the time spent in it, not by its length.",
+  "timestamp": "2026-11-19T06:52:48.752057+00:00",
+  "git_hash": "c7db9809b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like averaging a car's speed over a lap by weighting each bend by the time spent in it, not by its length.",
+  "analogy_conf": 70,
+  "event_id": "5952a3c7-48d9-4562-be23-fc6a7ef4aae0",
+  "session_id": "1062",
+  "investigation_id": "claude-peters-mathews-orbit-average-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

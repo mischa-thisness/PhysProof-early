@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "loop-receipt.py",
+  "message": "check now re-derives each receipt field from git at the receipt's own commit and sorts findings by severity: fail when a field is falsified (sha256, wc -l, toolchain, base ancestry, absent declaration, wrong root import), warn for consistency gaps (event count matches no convention, axioms key outside declarations), note for disclosures. 25 planted variants, 8 mutants. || A notary who stamps 'copy matches original' only after laying the copy on that day's original, not today's.",
+  "timestamp": "2026-11-19T07:34:18.782294+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A notary who stamps 'copy matches original' only after laying the copy on that day's original, not today's.",
+  "analogy_conf": 70,
+  "event_id": "a1e7c4e8-4683-4c2f-aefe-113172f6d157",
+  "session_id": "1062",
+  "investigation_id": "claude-loop-receipt-toolkit-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

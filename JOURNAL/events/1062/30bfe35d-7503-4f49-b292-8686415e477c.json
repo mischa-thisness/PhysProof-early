@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "riemann-zeta-zero-symmetry",
+  "message": "Docstring trap caught before commit: 'Gamma has no zeros' is false for Lean's Complex.Gamma, which takes the junk value 0 at its poles 0,-1,-2,... The reflection proof needs Gamma(s) != 0 only off the non-positive integers (Complex.Gamma_ne_zero), which re s > 0 guarantees; the header now says exactly that. || A map that marks the cliffs as solid ground is wrong even if you never walk there.",
+  "timestamp": "2026-11-19T07:01:50.621799+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A map that marks the cliffs as solid ground is wrong even if you never walk there.",
+  "analogy_conf": 65,
+  "event_id": "30bfe35d-7503-4f49-b292-8686415e477c",
+  "session_id": "1062",
+  "investigation_id": "claude-riemann-zeta-zero-symmetry-hardy-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

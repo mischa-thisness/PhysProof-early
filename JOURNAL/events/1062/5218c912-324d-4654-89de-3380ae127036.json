@@ -1,0 +1,18 @@
+{
+  "type": "struggle",
+  "target": "lean-check-worktree",
+  "message": "Struggle: the locks were easy; showing the tests can see a broken lock was not. Of 11 deliberately broken copies of the script, 3 first failed for the wrong reason: an inverted lock guard, and two writers whose cleanup step refused before the race could show. A test that fails for another reason proves nothing about the claim, so each mutant must now fail with its own message. || A fire drill that ends because the door was locked has not tested the alarm.",
+  "timestamp": "2026-11-19T07:47:25.129554+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A fire drill that ends because the door was locked has not tested the alarm.",
+  "analogy_conf": 75,
+  "analogy_breaks": "a drill is planned; a race is not",
+  "event_id": "5218c912-324d-4654-89de-3380ae127036",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-worktree-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

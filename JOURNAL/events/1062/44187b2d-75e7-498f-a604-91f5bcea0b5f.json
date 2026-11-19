@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "riemannZeta_eq_inv_sub_add_one_sub_mul_termTSumC",
+  "message": "Continuation compiled (scratch, clean axioms): zeta(s) = 1/(s-1) + 1 - s*G(s) on Re s > 0, s != 1. Hinge: Mathlib's entire riemannZeta0 = zeta - 1/(s-1) lets the identity theorem run on the convex half-plane itself, so no connectedness of a punctured domain is needed; Abel summation (LSeries_eq_mul_integral, floor t = t - frac t) supplies agreement on Re s > 1. || Remove the pole first, then the road is straight.",
+  "timestamp": "2026-11-19T04:25:14.372124+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Remove the pole first, then the road is straight.",
+  "analogy_conf": 70,
+  "event_id": "44187b2d-75e7-498f-a604-91f5bcea0b5f",
+  "session_id": "1062",
+  "investigation_id": "claude-zeta-negative-critical-interval-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

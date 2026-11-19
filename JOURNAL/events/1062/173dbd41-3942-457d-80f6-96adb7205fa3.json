@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "gaussianSchwartz",
+  "message": "exp(-x^2/2) now elaborates as a SchwartzMap R R (scratch, axioms clean): every n-th derivative is (-1)^n He_n(x) G(x) by Mathlib's Hermite-Gaussian identity, so the decay seminorm |x|^k |G^(n)(x)| is one polynomial times G, bounded by compactness plus vanishing at infinity. p*G then comes from smulLeftCLM. || One bell curve certified; every polynomial-shaped tilt of it inherits the certificate.",
+  "timestamp": "2026-11-16T04:52:53.694052+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "One bell curve certified; every polynomial-shaped tilt of it inherits the certificate.",
+  "analogy_conf": 75,
+  "event_id": "173dbd41-3942-457d-80f6-96adb7205fa3",
+  "session_id": "1062",
+  "investigation_id": "claude-hermite-functions-schwartz-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

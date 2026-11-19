@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "lean-check-file.sh",
+  "message": "Pattern from this repair: a number written in prose has no test. The review caught two (four-of-six defaults, each refusal covered), and I made a third while fixing them (7 untested paths, really 12). Each correct number came from a command: the Lean source for the defaults, a grep of die() sites for the paths. The repaired receipt takes its counts from commands || read the meter, do not estimate it from memory",
+  "timestamp": "2026-11-19T02:39:30.458935+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "read the meter, do not estimate it from memory",
+  "analogy_conf": 80,
+  "event_id": "9a11a7a9-c853-42bc-8a1d-3c2c1e73d9a4",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-file-lakefile-options-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

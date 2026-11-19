@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "check-test-wiring --walk",
+  "message": "Review fix: --walk entered other checkouts. On main the verifier saw worktree copies of the Makefile and scripts wire tests here: 105,998 scripts read, 16 of 189 statuses wrong. Now a dir with its own .git entry, .claude/worktrees, .worktrees and virtualenvs are pruned, and git mode drops them too. Walk on main: 810 scripts in 4.7 s, 188 of 189 statuses match git; the last is an ignored dashboard/dist bundle, documented. || Auditing your shelf without counting the neighbours' copies of the same books.",
+  "timestamp": "2026-11-19T08:49:42.605872+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Auditing your shelf without counting the neighbours' copies of the same books.",
+  "analogy_conf": 70,
+  "event_id": "e8b0f15e-c01c-4456-9fca-967f2eaad6a5",
+  "session_id": "1062",
+  "investigation_id": "claude-test-wiring-census-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

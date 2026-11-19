@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "atlas Zopfli margin",
+  "message": "Same-blob test with the unchanged builder on the w3land atlas (5,321,728 B): without Zopfli gz 1,022,959 B, with it 1,014,098 B; Zopfli saves 8,861 B (0.9%). w3pre was 760 B over without it, so a similar saving would have passed, but its blob is gone: that is inference, not measurement. Hence ENV says 'verdict needs Zopfli', never 'would pass'. || A scale read without its tare: you know the error's size, not the true weight.",
+  "timestamp": "2026-11-19T07:45:35.661293+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A scale read without its tare: you know the error's size, not the true weight.",
+  "analogy_conf": 65,
+  "analogy_breaks": "a tare is a fixed offset; Zopfli's saving varies by blob",
+  "event_id": "ddcfb228-e7d0-43a3-a192-ffe3b7e9fbec",
+  "session_id": "1062",
+  "investigation_id": "claude-loop-gate-runner-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

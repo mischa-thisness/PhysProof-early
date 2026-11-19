@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "check-test-wiring.py resolve()",
+  "message": "First real run missed tests/js-source.mjs: argon-decode.mjs imports it as './js-source.mjs', and the resolver stripped './' and matched from the repo root. Fix: resolve ./ and ../ from the caller's directory first, then from the root. js-source.mjs moved from comment-only to script-import, and 2 more modules followed. || Reading a return address without knowing which building the letter came from.",
+  "timestamp": "2026-11-19T07:52:41.552137+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "Reading a return address without knowing which building the letter came from.",
+  "analogy_conf": 70,
+  "event_id": "677f6678-9a4c-41c4-b282-354fbeede7c2",
+  "session_id": "1062",
+  "investigation_id": "claude-test-wiring-census-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

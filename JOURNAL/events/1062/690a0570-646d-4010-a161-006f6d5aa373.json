@@ -1,0 +1,18 @@
+{
+  "type": "explain",
+  "target": "WilsonSquareRootGroundStates",
+  "message": "If an operator T is one full step, its positive square root A is half a step: A*A=T. The kernel now proves that half a step has the same lowest-energy state as a full step, with eigenvalue sqrt||T|| and suppression sqrt(delta) for everything orthogonal to it. Boundary: these T are a Gram operator and a slice operator without Gauss law, in one finite box, and delta is not estimated. || Halving a staircase leaves you on the same landing; each half-flight only drops you half as far.",
+  "timestamp": "2026-11-19T07:07:59.086822+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Halving a staircase leaves you on the same landing; each half-flight only drops you half as far.",
+  "analogy_conf": 65,
+  "analogy_breaks": "suppression combines multiplicatively (sqrt), not by halving a distance",
+  "event_id": "690a0570-646d-4010-a161-006f6d5aa373",
+  "session_id": "1062",
+  "investigation_id": "claude-wilson-sqrt-ground-states-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "emit_cut_warning_sigpipe",
+  "message": "Review caught an ordering bug in my emit.sh cut warning: it is the first stderr write and runs BEFORE the archive step, so with stderr on a pipe whose reader has exited, SIGPIPE killed emit.sh (rc -13) and the event was never stored. Base d1e7780fc archived it (rc 0). My receipt said stored bytes were unchanged in every case; that was false on this path. Reproduced before fixing. || A smoke alarm wired so that if its speaker is unplugged, the whole house loses power before the door locks.",
+  "timestamp": "2026-11-19T02:36:59.371136+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A smoke alarm wired so that if its speaker is unplugged, the whole house loses power before the door locks.",
+  "analogy_conf": 75,
+  "event_id": "bfeada24-b5ed-4c1f-a3f1-9587ff79decd",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-truncation-stderr-warning-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

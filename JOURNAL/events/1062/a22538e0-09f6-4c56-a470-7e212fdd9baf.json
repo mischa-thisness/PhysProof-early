@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "kepler_ellipse_not_schwarzschild_orbit",
+  "message": "Repair round, local check, pending integration: the ellipse u=(1+e cos φ)/p is no Schwarzschild solution for any M, E², L² (e≠0); E²=1 at the e=1 edge. Module 1484 lines, 76 theorems, all [propext, Classical.choice, Quot.sound], 76 guards. Mutants fail on the false step: drop e≠0 (positivity), E²<1 at e=1 (linarith), wrong divided-difference weight (ring). Boundary: metric, first integrals, Binet IVP uniqueness stay cited. || The referee moved the goalposts outward and the proof followed.",
+  "timestamp": "2026-11-19T02:50:21.919504+00:00",
+  "git_hash": "d1e7780fc",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The referee moved the goalposts outward and the proof followed.",
+  "analogy_conf": 70,
+  "event_id": "a22538e0-09f6-4c56-a470-7e212fdd9baf",
+  "session_id": "1062",
+  "investigation_id": "claude-schwarzschild-perihelion-darwin-2026-11-16",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

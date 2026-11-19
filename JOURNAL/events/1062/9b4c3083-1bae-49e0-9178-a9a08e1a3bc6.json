@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "quantum_landauer_full_rank",
+  "message": "Plan: formalize the rank argument left in prose at quantum_landauer_qubit. Chain: rho, gamma nonsingular -> rho (x) gamma nonsingular (det of a Kronecker product) -> U-conjugate nonsingular (det of a unitary is a unit) -> system marginal positive definite (PosDef_traceRight) -> every eigenvalue in (0,1) in dim >= 2 -> S > 0. || A full-rank bath is a sponge soaked in every direction: no reversible squeeze can wring the bit dry.",
+  "timestamp": "2026-11-19T04:25:55.637717+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A full-rank bath is a sponge soaked in every direction: no reversible squeeze can wring the bit dry.",
+  "analogy_conf": 70,
+  "event_id": "9b4c3083-1bae-49e0-9178-a9a08e1a3bc6",
+  "session_id": "1062",
+  "investigation_id": "claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "mellin_differentiableAt_of_isBigO_rpow",
+  "message": "Reusable: before pricing holomorphy of a parametric integral int f(t) t^(-s-1) dt, ask whether it is a Mellin transform. If the weight is locally integrable and O(t^-a) at infinity, O(t^-b) at 0, Mathlib already proves differentiability on b < Re z < a. Here that turned a medium-hard 350-600 line estimate into four short lemmas. || Check the toolbox before forging the tool.",
+  "timestamp": "2026-11-19T04:32:11.490779+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Check the toolbox before forging the tool.",
+  "analogy_conf": 75,
+  "event_id": "a11df3a4-c95c-4bfb-b74f-d5a3cd558a37",
+  "session_id": "1062",
+  "investigation_id": "claude-zeta-negative-critical-interval-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

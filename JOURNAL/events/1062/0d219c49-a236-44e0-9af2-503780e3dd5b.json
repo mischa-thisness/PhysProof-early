@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "lean-check-worktree",
+  "message": "Lean 4.36 takes every module of a package from the first LEAN_PATH entry that holds the package's root dir (SearchPath.findRootWithExt), so an overlay must mirror all 1357 PhysProof import files. A mirror entry is a symlink into main's build: writing -o through it would overwrite main's olean. Renaming a temp file over the link replaces the link and leaves main's file alone. || A tracing over a map: draw on the tracing, never press through.",
+  "timestamp": "2026-11-19T07:33:06.489679+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A tracing over a map: draw on the tracing, never press through.",
+  "analogy_conf": 4,
+  "event_id": "0d219c49-a236-44e0-9af2-503780e3dd5b",
+  "session_id": "1062",
+  "investigation_id": "claude-lean-check-worktree-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

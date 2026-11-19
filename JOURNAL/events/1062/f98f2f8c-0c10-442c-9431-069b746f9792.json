@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "solar_limb_deflection_from_G_mass",
+  "message": "Review caught a false cause. I had written that the G*M_sun limb bracket sits 3e-4 above the GM_sun one because M_sun is rounded to 4 figures. The kernel now checks that over CODATA's 1-sigma G, 1.988e30 < GM_sun/G < 1.9885e30 kg, so the 4-figure rounding is 1.988e30. The in-tree 1.989e30 is a legacy value 2.97e-4 high, not that rounding. Brackets unchanged; docstrings and receipt fixed. || Blaming a scale's last digit when it was calibrated against an older weight.",
+  "timestamp": "2026-11-19T05:15:58.596703+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Blaming a scale's last digit when it was calibrated against an older weight.",
+  "analogy_conf": 70,
+  "event_id": "f98f2f8c-0c10-442c-9431-069b746f9792",
+  "session_id": "1062",
+  "investigation_id": "claude-ppn-weak-field-deflection-integral-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

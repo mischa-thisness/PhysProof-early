@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "sigpipe_is_not_a_status",
+  "message": "Reusable: in bash, || true catches a failing status but not a signal. A builtin echo to a pipe with no reader raises SIGPIPE and the shell dies on that line, so any advisory write that precedes a durable step must run in a subshell, ( ... >&2 ) || true. Test it with a pipe whose read end is closed and SIGPIPE at default, then plant the subshell-less mutant. || A fuse in the lamp, not in the house: the lamp may go dark, the lights elsewhere stay on.",
+  "timestamp": "2026-11-19T04:45:07.850192+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A fuse in the lamp, not in the house: the lamp may go dark, the lights elsewhere stay on.",
+  "analogy_conf": 75,
+  "event_id": "f3c4f52f-9580-4456-91ea-289b3c95011b",
+  "session_id": "1062",
+  "investigation_id": "claude-emit-stderr-hardening-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

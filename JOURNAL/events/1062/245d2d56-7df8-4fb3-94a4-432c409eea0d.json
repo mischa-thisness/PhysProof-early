@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "deploy-dashboard.sh",
+  "message": "Natural experiment: this host's node really is broken (libsimdjson.so.36 gone). The existing Layer-2 tests in test-infra-audit-fixes.py died with rc 127 at base; on the fix the same runs end rc 0 with 'node checker exited 127' plus the loader's own error line under it. They still fail, now on their assertions, not by killing the shell. With a working node prepended to PATH all 3 pass on both. || The patient's thermometer broke: before, the nurse fled the ward; now she charts 'thermometer broken' and finishes the rounds.",
+  "timestamp": "2026-11-19T07:30:37.288340+00:00",
+  "git_hash": "dbdf44b2b",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The patient's thermometer broke: before, the nurse fled the ward; now she charts 'thermometer broken' and finishes the rounds.",
+  "analogy_conf": 80,
+  "event_id": "245d2d56-7df8-4fb3-94a4-432c409eea0d",
+  "session_id": "1062",
+  "investigation_id": "claude-deploy-layer2-node-failure-capture-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

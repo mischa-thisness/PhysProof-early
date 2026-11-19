@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "mutation-control.py",
+  "message": "Mutants killed for the stated reason, not a crash: M1 (no --json branch) dies on 'stdout is not JSON'; M2 (--report ignored) on the tracked-report fingerprint; M3 (exit forced 0) on '0 != 1 with 158 critical'; M0 (identity in the same symlink mirror) passes. M2b seeds the report so the rewrite is byte-identical: sha256 and size stay equal, only inode+mtime catch it. || A forger who copies the page exactly is still caught by a new sheet of paper. Breaks down where: a filesystem that reuses inodes and coarse mtimes could hide it.",
+  "timestamp": "2026-11-19T04:39:19.172288+00:00",
+  "git_hash": "32349eeb4",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A forger who copies the page exactly is still caught by a new sheet of paper. Breaks down where: a filesystem that reuses inodes and coarse mtimes could hide it.",
+  "analogy_conf": 70,
+  "event_id": "e2d84220-2597-4543-b994-554445ff5078",
+  "session_id": "1062",
+  "investigation_id": "claude-name-existence-json-scan-mode-2026-11-19",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}
