@@ -81,3 +81,87 @@ theorem mutantD :
   norm_num
 
 end PhysProof
+
+-- ===== repair round (session 1062): .scratch-work/Mut14.lean =====
+import PhysProof.Validation.CosmologyGravity.SchwarzschildPerihelionDarwin
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace PhysProof.SchwarzschildDarwin
+
+open Real
+
+-- Mutant E: kepler_ellipse_not_schwarzschild_orbit with `he : e ≠ 0` dropped
+-- (false: circle_satisfies_first_integral). Same script otherwise.
+theorem mutE {p e : ℝ} (hp : p ≠ 0) (M E2 L2 : ℝ) :
+    ¬ ∀ φ : ℝ, deriv (darwinU p e) φ ^ 2 = orbitRHS M E2 L2 (darwinU p e φ) := by
+  intro h
+  have hd : ∀ φ : ℝ, deriv (darwinU p e) φ ^ 2 = e ^ 2 * (1 - cos φ ^ 2) * p⁻¹ ^ 2 := by
+    intro φ
+    rw [(hasDerivAt_darwinU p e φ).deriv]
+    have hs : sin φ ^ 2 = 1 - cos φ ^ 2 := by rw [← sin_sq_add_cos_sq φ]; ring
+    rw [div_pow, neg_sq, mul_pow, hs]
+    ring
+  have hu : ∀ φ : ℝ, darwinU p e φ = (1 + e * cos φ) * p⁻¹ := fun φ => by
+    unfold darwinU; ring
+  by_cases hL : L2 = 0
+  · have h1 := h (π / 2)
+    rw [hd, orbitRHS, hL, div_zero, cos_pi_div_two] at h1
+    have : e ^ 2 * p⁻¹ ^ 2 ≠ 0 := by positivity
+    apply this
+    linear_combination h1
+  · have key : ∀ φ : ℝ, e ^ 2 * (1 - cos φ ^ 2) * p⁻¹ ^ 2 * L2 =
+        E2 - (1 - 2 * M * ((1 + e * cos φ) * p⁻¹)) *
+          (1 + L2 * ((1 + e * cos φ) * p⁻¹) ^ 2) := by
+      intro φ
+      have := h φ
+      rw [hd, hu, orbitRHS, eq_div_iff hL] at this
+      exact this
+    have k0 := key 0
+    have k1 := key π
+    have k2 := key (π / 2)
+    have k3 := key (π / 3)
+    rw [cos_zero] at k0
+    rw [cos_pi] at k1
+    rw [cos_pi_div_two] at k2
+    rw [cos_pi_div_three] at k3
+    have h3 : 2 * M * L2 * e ^ 3 * p⁻¹ ^ 3 = 0 := by
+      linear_combination (-1 : ℝ) * k0 + (1 / 3 : ℝ) * k1 + (-2 : ℝ) * k2 + (8 / 3 : ℝ) * k3
+    have hpi : p⁻¹ ≠ 0 := inv_ne_zero hp
+    by_cases hM : M = 0
+    · subst hM
+      have h1 : 2 * L2 * e * p⁻¹ ^ 2 = 0 := by
+        linear_combination (1 / 2 : ℝ) * k0 + (-1 / 2 : ℝ) * k1
+      have : 2 * L2 * e * p⁻¹ ^ 2 ≠ 0 := by positivity
+      exact this h1
+    · have : 2 * M * L2 * e ^ 3 * p⁻¹ ^ 3 ≠ 0 := by positivity
+      exact this h3
+
+-- Mutant F: E² < 1 at the parabolic edge e = 1 (false: darwinE2_eq_one_of_parabolic),
+-- with darwinE2_lt_one's script.
+theorem mutF {M p : ℝ} (hM : 0 < M) (hp : (6 + 2 * 1) * M < p) : darwinE2 M p 1 < 1 := by
+  have hq := darwin_q_pos hM zero_le_one le_rfl hp
+  have hp0 : 0 < p := by nlinarith
+  unfold darwinE2
+  rw [div_lt_one (mul_pos hp0 hq)]
+  have h1 : 0 < 1 - (1 : ℝ) ^ 2 := by nlinarith
+  have h2 : 0 < p - 4 * M := by nlinarith
+  nlinarith [mul_pos h1 h2]
+
+-- Mutant G: the divided-difference weights changed (8/3 -> 3): the cos^3
+-- coefficient no longer comes out, so the linear combination must fail.
+example {p e M E2 L2 : ℝ}
+    (k0 : e ^ 2 * (1 - 1 ^ 2) * p⁻¹ ^ 2 * L2 =
+        E2 - (1 - 2 * M * ((1 + e * 1) * p⁻¹)) * (1 + L2 * ((1 + e * 1) * p⁻¹) ^ 2))
+    (k1 : e ^ 2 * (1 - (-1) ^ 2) * p⁻¹ ^ 2 * L2 =
+        E2 - (1 - 2 * M * ((1 + e * -1) * p⁻¹)) * (1 + L2 * ((1 + e * -1) * p⁻¹) ^ 2))
+    (k2 : e ^ 2 * (1 - 0 ^ 2) * p⁻¹ ^ 2 * L2 =
+        E2 - (1 - 2 * M * ((1 + e * 0) * p⁻¹)) * (1 + L2 * ((1 + e * 0) * p⁻¹) ^ 2))
+    (k3 : e ^ 2 * (1 - (1 / 2) ^ 2) * p⁻¹ ^ 2 * L2 =
+        E2 - (1 - 2 * M * ((1 + e * (1 / 2)) * p⁻¹)) * (1 + L2 * ((1 + e * (1 / 2)) * p⁻¹) ^ 2)) :
+    2 * M * L2 * e ^ 3 * p⁻¹ ^ 3 = 0 := by
+  linear_combination (-1 : ℝ) * k0 + (1 / 3 : ℝ) * k1 + (-2 : ℝ) * k2 + (3 : ℝ) * k3
+
+end PhysProof.SchwarzschildDarwin

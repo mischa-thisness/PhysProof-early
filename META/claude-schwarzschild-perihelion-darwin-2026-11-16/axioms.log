@@ -6,6 +6,8 @@
 'PhysProof.SchwarzschildDarwin.darwinL2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.SchwarzschildDarwin.darwinE2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.SchwarzschildDarwin.darwinE2_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchwarzschildDarwin.darwinE2_eq_one_of_parabolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SchwarzschildDarwin.darwinU_parabolic_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.SchwarzschildDarwin.darwin_semi_major_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.SchwarzschildDarwin.darwin_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.SchwarzschildDarwin.hasDerivAt_darwinU' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -66,6 +68,12 @@
 'PhysProof.SchwarzschildDarwin.darwinAdvance_div_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.SchwarzschildDarwin.darwinAdvance_zero_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.SchwarzschildDarwin.kepler_ellipse_not_schwarzschild_orbit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchwarzschildDarwin.kepler_rate_fails_darwin_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SchwarzschildDarwin.circle_satisfies_first_integral' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'PhysProof.SchwarzschildDarwin.inv_sqrt_upper_bound_fails_outside_window' depends on axioms: [propext,

@@ -8,23 +8,23 @@
  "files": [
   {
    "path": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
-   "sha256": "dd70402c15f3abb64f21b57a78a0ba41ca89c91a4f0d7b1b53174374b91663c0",
-   "lines": 1342
+   "sha256": "498b5f1e8ddbbf7b20238a36020283942838348a1c747e4694d878a670925ddb",
+   "lines": 1484
   },
   {
    "path": "META/claude-schwarzschild-perihelion-darwin-2026-11-16/axioms.log",
-   "sha256": "205c3808da870a0257e35268cb28625cba7d5d37aacf6b374405d8cf707e9d48",
-   "lines": 88
+   "sha256": "d2db6d32e1ce68cd37851ccdeb124bf18bca1800add08c3f3ea6580677978fcd",
+   "lines": 96
   },
   {
    "path": "META/claude-schwarzschild-perihelion-darwin-2026-11-16/mutants.log",
-   "sha256": "47e761cde129aee233bdacf1c44ec6290d00a7305b097d1f9b057caeede01734",
-   "lines": 48
+   "sha256": "ac3c9ee165d8ed76065c3cedfc04167c620ee6315fd801fc7701fe5b8e71794d",
+   "lines": 80
   },
   {
    "path": "META/claude-schwarzschild-perihelion-darwin-2026-11-16/mutants.lean.txt",
-   "sha256": "b04a8605c51b27420a9036761b8e10566edb2fb4f291d4890dce4ca91189acab",
-   "lines": 83
+   "sha256": "3940f19c734fcd4fa3afc88cd3c79e1c0fa23bd9d490c35b5fcafb546760ee93",
+   "lines": 167
   }
  ],
  "checks": [
@@ -42,6 +42,21 @@
    "command": "lean-check.sh <worktree> .scratch-work/Mut9.lean  (four mutants; source copied to META/claude-schwarzschild-perihelion-darwin-2026-11-16/mutants.lean.txt, output to META/claude-schwarzschild-perihelion-darwin-2026-11-16/mutants.log)",
    "exit_code": 1,
    "output_tail": "4 errors, one per mutant, each on the false step: linarith failed (A), ring unsolved goals (B, C), norm_num leaves False (D); no type or name errors"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-schwarzschild-perihelion-darwin-2026-11-16 PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean --olean  (repair round, final source)",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; output is the #check lines only, last: PhysProof.mercuryDarwin_exceeds_first_order : ↑mercuryGRPrecession_arcsec_per_century * (1 + 1 / 10 ^ 7) < mercuryDarwinAdvance_arcsec_per_century"
+  },
+  {
+   "command": "lean-check.sh <worktree> .scratch-work/Axioms13.lean  (repair round: #print axioms for every assert_pure_kernel name in the module, 76 = every theorem; output copied to META/claude-schwarzschild-perihelion-darwin-2026-11-16/axioms.log)",
+   "exit_code": 0,
+   "output_tail": "76 of 76 theorems: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "lean-check.sh <worktree> .scratch-work/Mut14.lean  (repair round: mutants E, F, G; source appended to mutants.lean.txt, output appended to mutants.log)",
+   "exit_code": 1,
+   "output_tail": "5 errors: positivity nonzeroness x3 (E, one per branch), linarith failed on 1 - 1^2 <= 0 (F), ring failed (G); no type or name errors"
   }
  ],
  "axioms": {
@@ -71,6 +86,16 @@
    "Quot.sound"
   ],
   "PhysProof.SchwarzschildDarwin.darwinE2_lt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinE2_eq_one_of_parabolic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinU_parabolic_pi": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -335,6 +360,16 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "PhysProof.SchwarzschildDarwin.kepler_rate_fails_darwin_identity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.circle_satisfies_first_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "PhysProof.SchwarzschildDarwin.inv_sqrt_upper_bound_fails_outside_window": [
    "propext",
    "Classical.choice",
@@ -415,9 +450,9 @@
   },
   {
    "name": "kepler_ellipse_not_schwarzschild_orbit",
-   "kind": "counterexample to naive variant (theorem)",
-   "expected": "closed ellipse phi = chi fails Darwin's identity at chi = pi/2 for M > 0, e != 0",
-   "observed": "proved, pure kernel; also instantiated at M=1, p=100, e=1/2"
+   "kind": "counterexample to naive variant (theorem; strengthened in the repair round)",
+   "expected": "for e != 0, p != 0 the closed ellipse u(phi) = (1 + e cos phi)/p satisfies u'(phi)^2 = F(u(phi)) for all phi for NO choice of M, E^2, L^2 (the u^3 term of F, isolated by the third divided difference at cos phi = 1, -1, 0, 1/2; the cos phi term at M = 0; Lean's x/0 = 0 at L^2 = 0)",
+   "observed": "proved, pure kernel; instantiated at p = 100, e = 1/2, M = 1 as an example over all E^2, L^2"
   },
   {
    "name": "constant_perihelion_spurious",
@@ -446,8 +481,8 @@
   {
    "name": "darwinOrbit_two_pi_not_perihelion",
    "kind": "precession visible (theorem)",
-   "expected": "u(2pi) < (1+e)/p for M > 0, 0 < e",
-   "observed": "proved, pure kernel"
+   "expected": "u(2pi) < (1+e)/p for M > 0, 0 < e <= 1, p >= (12+4e)M; at M = 0 it fails (u(2pi) = (1+e)/p, an in-file example)",
+   "observed": "proved, pure kernel; the M = 0 failure is an in-file example"
   },
   {
    "name": "mutantA (window y<1 in place of y<=1/2, script of inv_sqrt_le_one_add_half_add_sq)",
@@ -472,6 +507,42 @@
    "kind": "failing mutant",
    "expected": "norm_num refutes",
    "observed": "Mut9.lean:67:69 unsolved goals: False after norm_num"
+  },
+  {
+   "name": "kepler_rate_fails_darwin_identity",
+   "kind": "counterexample to naive variant (theorem; renamed from the previous kepler_ellipse_not_schwarzschild_orbit)",
+   "expected": "with Darwin's E^2, L^2 (constants fixed by the turning points (1 +- e)/p, so p > (3+e^2)M) and rate 1, Darwin's identity fails at chi = pi/2 for M > 0, e != 0",
+   "observed": "proved, pure kernel; instantiated at M=1, p=100, e=1/2"
+  },
+  {
+   "name": "circle_satisfies_first_integral",
+   "kind": "hypothesis does work (theorem)",
+   "expected": "at e = 0 the circle u = 1/p satisfies u'^2 = F(u) for suitable E^2, L^2, so e != 0 in kepler_ellipse_not_schwarzschild_orbit is needed",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "darwinE2_eq_one_of_parabolic",
+   "kind": "edge of the orbit window (theorem)",
+   "expected": "at e = 1, Darwin's E^2 = 1 exactly (marginally bound); with darwinU_parabolic_pi (u = 0 at chi = pi) this is why the perihelion reading is physical only for e < 1",
+   "observed": "proved, pure kernel; instantiated at M = 1, p = 10"
+  },
+  {
+   "name": "mutantE (kepler_ellipse_not_schwarzschild_orbit with e != 0 dropped, same script)",
+   "kind": "failing mutant",
+   "expected": "fails where e = 0 breaks the argument",
+   "observed": "Mut14.lean:27:37, 52:44, 54:52: positivity 'failed to prove nonzeroness' of e^2 p^-2, 2 L2 e p^-2 and 2 M L2 e^3 p^-3 (the three branches); the mutant statement is false by circle_satisfies_first_integral"
+  },
+  {
+   "name": "mutantF (E^2 < 1 at e = 1, script of darwinE2_lt_one)",
+   "kind": "failing mutant",
+   "expected": "fails on 0 < 1 - e^2",
+   "observed": "Mut14.lean:64:38 linarith failed to find a contradiction, hypothesis 1 - 1^2 <= 0; the mutant statement is false by darwinE2_eq_one_of_parabolic"
+  },
+  {
+   "name": "mutantG (divided-difference weight 8/3 replaced by 3)",
+   "kind": "failing mutant",
+   "expected": "linear_combination no longer isolates the cos^3 coefficient",
+   "observed": "Mut14.lean:80:2 ring failed, ring expressions not equal; residual -1/3 + ... + E2*(1/3) = 0"
   }
  ],
  "declarations": [
@@ -563,7 +634,11 @@
   "PhysProof.mercuryDarwin_second_order_terms",
   "PhysProof.mercuryDarwin_second_order_window",
   "PhysProof.mercuryDarwin_second_order_arcsec",
-  "PhysProof.mercuryDarwin_exceeds_first_order"
+  "PhysProof.mercuryDarwin_exceeds_first_order",
+  "PhysProof.SchwarzschildDarwin.kepler_rate_fails_darwin_identity",
+  "PhysProof.SchwarzschildDarwin.circle_satisfies_first_integral",
+  "PhysProof.SchwarzschildDarwin.darwinE2_eq_one_of_parabolic",
+  "PhysProof.SchwarzschildDarwin.darwinU_parabolic_pi"
  ],
  "root_import": "PhysProof.Validation.CosmologyGravity.SchwarzschildPerihelionDarwin",
  "limitations": [
@@ -573,9 +648,21 @@
   "Per-century conversion uses 648000/pi and 36525/T with the sidereal period, as mercuryGRPrecession_arcsec_per_century does; the anomalistic period differs by order 1e-6 relative when the full observed precession is counted (estimate, not a theorem). The theorems are exact for the stated conversion.",
   "Test particle in the Schwarzschild exterior: Mercury's mass, solar J2, Lense-Thirring and planetary perturbations not modelled.",
   "The second-order Mercury window (delta in [1.2009, 1.2010]e-7) is a statement about the Schwarzschild integral at the in-file p; it is of the same order as the coordinate and period-convention ambiguities above, so it is not presented as an observable correction.",
-  "Bounds need p >= (12+4e)M (y <= 1/2); the Binet/orbit theorems need the window M > 0, 0 <= e <= 1, p > (6+2e)M. Hyperbolic orbits (e > 1) are not covered.",
-  "Chandrasekhar and MTW references were not fetched in session 1062; Darwin's bibliographic record was checked against Crossref only."
+  "Chandrasekhar and MTW references were not fetched in session 1062; Darwin's bibliographic record was checked against Crossref only.",
+  "Bounds need p >= (12+4e)M (y <= 1/2); the Binet/orbit theorems need the orbit window M > 0, 0 <= e <= 1, p > (6+2e)M. The window includes the parabolic edge e = 1, where E^2 = 1 (darwinE2_eq_one_of_parabolic) and the curve reaches u = 0, r = infinity, at chi = pi (darwinU_parabolic_pi): there the theorems hold for the Binet solution but the periodic/perihelion reading is not physical; it is physical for e < 1. Hyperbolic orbits (e > 1) are not covered.",
+  "Cited, not proved: that a physical orbit obeys the second-order Binet equation (from the geodesic equation) and that Binet's initial-value problem has a unique solution (Picard-Lindelof; polynomial right-hand side). Together they make any orbit with u(0) = (1+e)/p, u'(0) = 0 equal to darwinOrbit, which is what lets Delta-phi be read as the advance of the orbit with these turning points rather than of this one solution.",
+  "kepler_ellipse_not_schwarzschild_orbit covers the ellipse with perihelion at phi = 0; rotated ellipses follow from the rotation invariance of the equation, which is not stated as a theorem here.",
+  "Feed: the session-1062 explain event's '180 times thinner ... measured' was wrong on two counts (computed, not measured; ratio about 174); a correction event was emitted in the repair round. Two repair-round events (discovery, insight) were emitted with --plg-conf 0.85 / 0.8, which emit.sh's schema reads as a missing 0-100 confidence rating (SCHEMA_WARN); the events landed without a rating."
  ],
- "uncertainty": "Low for the kernel statements (72 theorems, pure kernel, mutants fail on the false step). Moderate for the physical reading of the second-order term, which is coordinate- and convention-dependent at its own order of magnitude; the docstring says so.",
- "events_emitted": 10
+ "uncertainty": "Low for the kernel statements (76 theorems, pure kernel, mutants fail on the false step). Moderate for the physical reading of the second-order term, which is coordinate- and convention-dependent at its own order of magnitude; the docstring says so. The perihelion-advance reading of Delta-phi rests on cited ODE uniqueness and holds physically for e < 1 only.",
+ "events_emitted": 14,
+ "repair_round": {
+  "reviewed_commit": "578a48a894ab1edb57aad333c449d4145e0725bd",
+  "issues_fixed": [
+   "'bound-orbit window' docstrings renamed 'orbit window'; module note says e = 1 is the parabolic edge (E^2 = 1 and u = 0 at chi = pi, both now theorems) and the perihelion reading is physical only for e < 1",
+   "kepler_ellipse_not_schwarzschild_orbit now proves the general claim (no M, E^2, L^2 work); the old narrower theorem is kept as kepler_rate_fails_darwin_identity with its constants stated; header bullets restore M > 0 (two_pi_not_perihelion, with an M = 0 example showing it fails) and p > (3+e^2)M",
+   "Binet IVP uniqueness (and Binet from the geodesic equation) added to 'What is cited, not derived'",
+   "feed correction emitted (computed, ratio about 174); the frontier fallback text in the auto figure is tooling outside the owned paths, left to the integrator"
+  ]
+ }
 }

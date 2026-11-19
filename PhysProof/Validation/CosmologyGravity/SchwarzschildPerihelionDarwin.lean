@@ -47,11 +47,17 @@ swept from one perihelion to the next is `∫₀^{2π} (1 − y)^(−1/2) dχ`. 
 and `∫₀^{2π} cos χ dχ = 0` removes the eccentricity from the linear term, so the
 advance is `6πM/p` plus at most `2π((6 + 2e)M/p)²`.
 
-## What is proved (pure kernel, no `sorry`)
+## What is proved (pure kernel, every proof complete)
 
 Call `M > 0`, `0 ≤ e ≤ 1`, `p > (6 + 2e)M` the orbit window. For `e < 1` the
 condition `p > (6 + 2e)M` is the cited one separating bound orbits with two
-turning points from plunging ones (Chandrasekhar, Chapter 3).
+turning points from plunging ones (Chandrasekhar, Chapter 3). The window
+includes the parabolic edge `e = 1`, which is not a bound orbit: there
+`E² = 1` (`darwinE2_eq_one_of_parabolic`) and Darwin's curve reaches `u = 0`
+(`r = ∞`) at `χ = π` (`darwinU_parabolic_pi`). The theorems below hold at
+`e = 1` as statements about the solution of Binet's equation, but the reading
+of `darwinOrbit` as a periodic orbit with perihelia, and of `Δφ` as an advance
+per radial period, is physical only for `e < 1`.
 
 * `orbitRHS_darwin_factor`, `darwinL2_pos`, `darwinE2_pos`, `darwinE2_lt_one`:
   the cubic factorisation, `L² > 0` and `E² > 0` on the orbit window, and
@@ -72,9 +78,14 @@ turning points from plunging ones (Chandrasekhar, Chapter 3).
 * `darwinOrbit_add_period`, `darwinOrbit_eq_perihelion_iff`: on the orbit
   window `u(φ + 2π + Δφ) = u(φ)`, and for `0 < e` the maximum `(1 + e)/p` (the
   perihelion) is attained exactly at `φ ∈ (2π + Δφ)ℤ`. So `darwinAdvance` is
-  the perihelion advance per radial period, not just a name.
-  `darwinOrbit_two_pi_not_perihelion`: for `0 < e` and `p ≥ (12 + 4e)M`,
-  `u(2π) < (1 + e)/p`; after one full turn the orbit is not back at perihelion.
+  the perihelion advance per radial period of this solution (for `e < 1`, see
+  above), not just a name. That it is the advance of every orbit with these
+  turning points uses uniqueness for Binet's initial-value problem, which is
+  cited (see below).
+  `darwinOrbit_two_pi_not_perihelion`: for `M > 0`, `0 < e ≤ 1` and
+  `p ≥ (12 + 4e)M`, `u(2π) < (1 + e)/p`; after one full turn the orbit is not
+  back at perihelion. At `M = 0` it fails: `u(2π) = (1 + e)/p` (an `example`
+  below, from `darwinAdvance_zero_mass` and `darwinOrbit_eq_perihelion_iff`).
 * `darwinAdvance_bounds` (the item's second target): for `M ≥ 0`, `p > 0`,
   `0 ≤ e ≤ 1` and `p ≥ (12 + 4e)M` (so `y ≤ 1/2`),
   `6πM/p ≤ Δφ ≤ 6πM/p + 2π((6 + 2e)M/p)²`. The lower bound is strict when
@@ -102,8 +113,17 @@ turning points from plunging ones (Chandrasekhar, Chapter 3).
 
 * `darwinAdvance_zero_mass`: `M = 0` gives `Δφ = 0`; the advance is not built
   into the definitions.
-* `kepler_ellipse_not_schwarzschild_orbit`: the closed ellipse `φ = χ` fails
-  Darwin's identity at `χ = π/2` whenever `M > 0` and `e ≠ 0`.
+* `kepler_ellipse_not_schwarzschild_orbit`: for `e ≠ 0` and `p ≠ 0` the closed
+  ellipse `u(φ) = (1 + e cos φ)/p` (perihelion at `φ = 0`) does not satisfy
+  `u′(φ)² = F(u(φ))` at every `φ`, for any `M`, `E²` and `L²`. For `M ≠ 0`
+  the obstruction is the `u³` term of `F` (`2Me³/p³` as the `cos³ φ`
+  coefficient), which a quadratic in `cos φ` cannot match; the proof
+  compares the two sides at `cos φ = 1, −1, 0, 1/2`.
+  `circle_satisfies_first_integral` shows `e ≠ 0` does work: the circle
+  `e = 0` satisfies the first integral for suitable `E²`, `L²`.
+  `kepler_rate_fails_darwin_identity` is the narrower check that motivated
+  it: with Darwin's own `E²`, `L²` (so `p > (3 + e²)M`) and rate `φ′ = 1`,
+  Darwin's identity fails at `χ = π/2` whenever `M > 0` and `e ≠ 0`.
 * `inv_sqrt_upper_bound_fails_outside_window`: at `y = 9/10` the upper bound
   `1 + y/2 + y²` is false, so the window hypothesis does work.
 * `mercuryDarwin_exceeds_first_order`: the exact Mercury value is strictly
@@ -115,6 +135,13 @@ turning points from plunging ones (Chandrasekhar, Chapter 3).
 * The Schwarzschild metric and the geodesic first integrals that give
   `(du/dφ)² = F(u)`. There is no Lorentzian-manifold layer here. `orbitRHS` is
   a definition, and the theorems are about its solutions.
+* That a physical orbit obeys the second-order Binet equation
+  `u″ + u = M/L² + 3Mu²` (it follows from the geodesic equation), and that
+  Binet's initial-value problem has a unique solution (Picard–Lindelöf; the
+  right-hand side is a polynomial in `u`). Together they make any orbit with
+  `u(0) = (1 + e)/p`, `u′(0) = 0` equal to `darwinOrbit`, which is what lets
+  `Δφ` be read as the advance of the orbit with these turning points rather
+  than of this one solution. Neither step is proved here.
 * The identification of the Schwarzschild-coordinate `p` with the ephemeris
   `a(1 − e²)`. Here `a` is defined as the mean of the two turning radii in
   Schwarzschild coordinates, which gives `p = a(1 − e²)` exactly
@@ -181,11 +208,11 @@ def orbitRHS (M E2 L2 u : ℝ) : ℝ := (E2 - (1 - 2 * M * u) * (1 + L2 * u ^ 2)
     plus `u`. The second-order orbit equation reads `u″ + u = binetRHS`. -/
 def binetRHS (M L2 u : ℝ) : ℝ := M / L2 + 3 * M * u ^ 2
 
-/-- The squared angular momentum of the bound orbit with semi-latus rectum `p`
+/-- The squared angular momentum of the orbit with semi-latus rectum `p`
     and eccentricity `e`: `L² = Mp²/(p − (3 + e²)M)`. -/
 def darwinL2 (M p e : ℝ) : ℝ := M * p ^ 2 / (p - (3 + e ^ 2) * M)
 
-/-- The squared energy of the bound orbit with semi-latus rectum `p` and
+/-- The squared energy of the orbit with semi-latus rectum `p` and
     eccentricity `e`: `E² = ((p − 2M)² − 4e²M²)/(p(p − (3 + e²)M))`. -/
 def darwinE2 (M p e : ℝ) : ℝ :=
   ((p - 2 * M) ^ 2 - 4 * e ^ 2 * M ^ 2) / (p * (p - (3 + e ^ 2) * M))
@@ -207,10 +234,12 @@ def darwinW (M p e χ : ℝ) : ℝ := -(e * sin χ / p) * √(1 - darwinY M p e 
 def darwinAzimuth (M p e χ : ℝ) : ℝ := ∫ s in (0 : ℝ)..χ, darwinRate M p e s
 
 /-- The perihelion advance per radial period, `Δφ = φ(2π) − 2π`
-    (`darwinOrbit_eq_perihelion_iff` shows the perihelia sit at `(2π + Δφ)ℤ`). -/
+    (`darwinOrbit_eq_perihelion_iff` shows the perihelia sit at `(2π + Δφ)ℤ`).
+    The periodic reading is physical for `e < 1`; at `e = 1` the curve reaches
+    `u = 0` at `χ = π` (`darwinU_parabolic_pi`). -/
 def darwinAdvance (M p e : ℝ) : ℝ := darwinAzimuth M p e (2 * π) - 2 * π
 
-/-! ## The cubic and the bound-orbit constants -/
+/-! ## The cubic and the orbit constants -/
 
 /-- **Cubic factorisation.** With Darwin's `E²` and `L²`, the orbit cubic has
     the roots `u₁ = (1 − e)/p`, `u₂ = (1 + e)/p` and `u₃ = 1/(2M) − 2/p`. -/
@@ -233,12 +262,12 @@ theorem orbitRHS_darwin_turning_points (M p e : ℝ) (hM : M ≠ 0) (hp : p ≠ 
   rw [orbitRHS_darwin_factor M p e _ hM hp hq, orbitRHS_darwin_factor M p e _ hM hp hq]
   constructor <;> ring
 
-/-- `p − (3 + e²)M > 0` on the bound-orbit window `p > (6 + 2e)M`, `0 ≤ e ≤ 1`. -/
+/-- `p − (3 + e²)M > 0` on the orbit window `p > (6 + 2e)M`, `0 ≤ e ≤ 1`. -/
 theorem darwin_q_pos {M p e : ℝ} (hM : 0 < M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
     (hp : (6 + 2 * e) * M < p) : 0 < p - (3 + e ^ 2) * M := by
   nlinarith [mul_le_mul_of_nonneg_right (by nlinarith : e ^ 2 ≤ 3 + 2 * e) hM.le]
 
-/-- `L² > 0` on the bound-orbit window. -/
+/-- `L² > 0` on the orbit window. -/
 theorem darwinL2_pos {M p e : ℝ} (hM : 0 < M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
     (hp : (6 + 2 * e) * M < p) : 0 < darwinL2 M p e := by
   have hq := darwin_q_pos hM he0 he1 hp
@@ -246,7 +275,7 @@ theorem darwinL2_pos {M p e : ℝ} (hM : 0 < M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
   unfold darwinL2
   positivity
 
-/-- `E² > 0` on the bound-orbit window. -/
+/-- `E² > 0` on the orbit window. -/
 theorem darwinE2_pos {M p e : ℝ} (hM : 0 < M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
     (hp : (6 + 2 * e) * M < p) : 0 < darwinE2 M p e := by
   have hq := darwin_q_pos hM he0 he1 hp
@@ -267,6 +296,19 @@ theorem darwinE2_lt_one {M p e : ℝ} (hM : 0 < M) (he0 : 0 ≤ e) (he1 : e < 1)
   have h1 : 0 < 1 - e ^ 2 := by nlinarith
   have h2 : 0 < p - 4 * M := by nlinarith
   nlinarith [mul_pos h1 h2]
+
+/-- **The parabolic edge is not bound.** At `e = 1`, Darwin's `E²` is exactly
+    `1`: `((p − 2M)² − 4M²)/(p(p − 4M)) = 1`. So the orbit window's edge
+    `e = 1` is the marginally bound (parabolic) orbit. -/
+theorem darwinE2_eq_one_of_parabolic {M p : ℝ} (hp : p ≠ 0) (hq : p - 4 * M ≠ 0) :
+    darwinE2 M p 1 = 1 := by
+  unfold darwinE2
+  rw [div_eq_one_iff_eq (mul_ne_zero hp (by convert hq using 1; ring))]
+  ring
+
+/-- At `e = 1` Darwin's curve reaches `u = 0` (`r = ∞`) at `χ = π`. -/
+theorem darwinU_parabolic_pi (p : ℝ) : darwinU p 1 π = 0 := by
+  simp [darwinU]
 
 /-- The semi-major axis as the mean of the two turning radii `p/(1 + e)` and
     `p/(1 − e)` (Schwarzschild coordinates) is `p/(1 − e²)`, i.e.
@@ -397,7 +439,7 @@ theorem darwinY_le {M p e : ℝ} (hM : 0 ≤ M) (hp : 0 < p) (he0 : 0 ≤ e)
   rw [div_le_div_iff_of_pos_right hp]
   nlinarith [cos_le_one χ, mul_le_mul_of_nonneg_left (cos_le_one χ) he0]
 
-/-- On the bound-orbit window `p > (6 + 2e)M` the integrand is finite everywhere. -/
+/-- On the orbit window `p > (6 + 2e)M` the integrand is finite everywhere. -/
 theorem darwinY_lt_one {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e)
     (hp : (6 + 2 * e) * M < p) (χ : ℝ) : darwinY M p e χ < 1 := by
   have hp0 : 0 < p := by nlinarith
@@ -584,7 +626,7 @@ theorem hasDerivAt_darwinOrbitSlope {M p e : ℝ} (hM : 0 < M) (he0 : 0 ≤ e) (
   unfold darwinOrbit
   field_simp
 
-/-- **Binet's equation.** On the bound-orbit window, the orbit `u(φ)` satisfies
+/-- **Binet's equation.** On the orbit window, the orbit `u(φ)` satisfies
     `u″(φ) + u(φ) = M/L² + 3M u(φ)²` at every azimuth. -/
 theorem darwinOrbit_binet_equation {M p e : ℝ} (hM : 0 < M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
     (hp : (6 + 2 * e) * M < p) (φ : ℝ) :
@@ -635,8 +677,10 @@ theorem darwinOrbit_le_perihelion {M p e : ℝ} (hp0 : 0 < p) (he0 : 0 ≤ e) (�
     mul_le_mul_of_nonneg_left (cos_le_one (darwinChi M p e φ)) he0]
 
 /-- **The perihelia sit exactly at `(2π + Δφ)ℤ`.** For `0 < e` on the
-    bound-orbit window, `u(φ)` attains its maximum `(1 + e)/p` exactly when
-    `φ = n(2π + Δφ)` for an integer `n`. -/
+    orbit window, `u(φ)` attains its maximum `(1 + e)/p` exactly when
+    `φ = n(2π + Δφ)` for an integer `n`. As a statement about perihelia of a
+    bound orbit it is physical for `e < 1`; at the parabolic edge `e = 1`
+    (`E² = 1`) the solution passes through `u = 0`, i.e. `r = ∞`. -/
 theorem darwinOrbit_eq_perihelion_iff {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 < e) (he1 : e ≤ 1)
     (hp : (6 + 2 * e) * M < p) (φ : ℝ) :
     darwinOrbit M p e φ = (1 + e) / p ↔
@@ -932,11 +976,13 @@ theorem darwinAdvance_zero_mass (p e : ℝ) : darwinAdvance 0 p e = 0 := by
   rw [h]
   simp
 
-/-- **The closed Kepler ellipse is not a Schwarzschild orbit.** With `φ = χ`
-    (rate `1`, no advance), Darwin's identity fails at `χ = π/2` whenever
-    `M > 0`, `e ≠ 0` and `p > (3 + e²)M`: there `u′² = e²/p²` but
-    `F(u) = (e²/p²)(1 − 6M/p)`. -/
-theorem kepler_ellipse_not_schwarzschild_orbit {M p e : ℝ} (hM : 0 < M) (he : e ≠ 0)
+/-- **Darwin's constants with rate `1` fail.** With the constants fixed by the
+    turning points `(1 ± e)/p` (Darwin's `E²`, `L²`, so `p > (3 + e²)M`) and
+    `φ = χ` (rate `1`, no advance), Darwin's identity fails at `χ = π/2`
+    whenever `M > 0` and `e ≠ 0`: there `u′² = e²/p²` but
+    `F(u) = (e²/p²)(1 − 6M/p)`. This fixes `E²` and `L²`;
+    `kepler_ellipse_not_schwarzschild_orbit` removes that restriction. -/
+theorem kepler_rate_fails_darwin_identity {M p e : ℝ} (hM : 0 < M) (he : e ≠ 0)
     (hq : 0 < p - (3 + e ^ 2) * M) (hp : 0 < p) :
     (-(e * sin (π / 2)) / p) ^ 2 ≠
       orbitRHS M (darwinE2 M p e) (darwinL2 M p e) (darwinU p e (π / 2)) * 1 ^ 2 := by
@@ -949,6 +995,77 @@ theorem kepler_ellipse_not_schwarzschild_orbit {M p e : ℝ} (hM : 0 < M) (he : 
   field_simp at h
   have he2 : 0 < e ^ 2 := by positivity
   nlinarith [mul_pos (mul_pos he2 hM) hp]
+
+/-- **The closed Kepler ellipse is not a Schwarzschild orbit, for any
+    constants.** For `e ≠ 0` and `p ≠ 0`, the ellipse `u(φ) = (1 + e cos φ)/p`
+    (perihelion at `φ = 0`, no advance) does not satisfy
+    `u′(φ)² = F(u(φ))` at every `φ`, whatever `M`, `E²` and `L²` are. Every
+    equatorial timelike Schwarzschild geodesic obeys `u′² = F(u)` for its own
+    `E`, `L` (the cited first integrals), so the ellipse is not one.
+    Mechanism: `u′² = e²(1 − cos²φ)/p²` is quadratic in `cos φ`, while for
+    `M ≠ 0` and `L² ≠ 0` the cubic `F` contributes `2Me³/p³ · cos³φ`; the
+    third divided difference at `cos φ = 1, −1, 0, 1/2` isolates that
+    coefficient. At `M = 0` the `cos φ` coefficient `−2e/p²` is the
+    obstruction instead (a conic is not a straight line), and at `L² = 0`
+    Lean's `x/0 = 0` makes `F ≡ 0` while `u′(π/2)² = e²/p² ≠ 0`. -/
+theorem kepler_ellipse_not_schwarzschild_orbit {p e : ℝ} (he : e ≠ 0) (hp : p ≠ 0)
+    (M E2 L2 : ℝ) :
+    ¬ ∀ φ : ℝ, deriv (darwinU p e) φ ^ 2 = orbitRHS M E2 L2 (darwinU p e φ) := by
+  intro h
+  have hd : ∀ φ : ℝ, deriv (darwinU p e) φ ^ 2 = e ^ 2 * (1 - cos φ ^ 2) * p⁻¹ ^ 2 := by
+    intro φ
+    rw [(hasDerivAt_darwinU p e φ).deriv]
+    have hs : sin φ ^ 2 = 1 - cos φ ^ 2 := by rw [← sin_sq_add_cos_sq φ]; ring
+    rw [div_pow, neg_sq, mul_pow, hs]
+    ring
+  have hu : ∀ φ : ℝ, darwinU p e φ = (1 + e * cos φ) * p⁻¹ := fun φ => by
+    unfold darwinU; ring
+  by_cases hL : L2 = 0
+  · -- radial `L² = 0`: `orbitRHS` is `x / 0 = 0`, but `u′(π/2)² = e²/p² ≠ 0`
+    have h1 := h (π / 2)
+    rw [hd, orbitRHS, hL, div_zero, cos_pi_div_two] at h1
+    have : e ^ 2 * p⁻¹ ^ 2 ≠ 0 := by positivity
+    apply this
+    linear_combination h1
+  · have key : ∀ φ : ℝ, e ^ 2 * (1 - cos φ ^ 2) * p⁻¹ ^ 2 * L2 =
+        E2 - (1 - 2 * M * ((1 + e * cos φ) * p⁻¹)) *
+          (1 + L2 * ((1 + e * cos φ) * p⁻¹) ^ 2) := by
+      intro φ
+      have := h φ
+      rw [hd, hu, orbitRHS, eq_div_iff hL] at this
+      exact this
+    have k0 := key 0
+    have k1 := key π
+    have k2 := key (π / 2)
+    have k3 := key (π / 3)
+    rw [cos_zero] at k0
+    rw [cos_pi] at k1
+    rw [cos_pi_div_two] at k2
+    rw [cos_pi_div_three] at k3
+    -- third divided difference at the nodes `1, −1, 0, 1/2`: the `cos³` coefficient
+    have h3 : 2 * M * L2 * e ^ 3 * p⁻¹ ^ 3 = 0 := by
+      linear_combination (-1 : ℝ) * k0 + (1 / 3 : ℝ) * k1 + (-2 : ℝ) * k2 + (8 / 3 : ℝ) * k3
+    have hpi : p⁻¹ ≠ 0 := inv_ne_zero hp
+    by_cases hM : M = 0
+    · -- flat case: the `cos` coefficient must vanish
+      subst hM
+      have h1 : 2 * L2 * e * p⁻¹ ^ 2 = 0 := by
+        linear_combination (1 / 2 : ℝ) * k0 + (-1 / 2 : ℝ) * k1
+      have : 2 * L2 * e * p⁻¹ ^ 2 ≠ 0 := by positivity
+      exact this h1
+    · have : 2 * M * L2 * e ^ 3 * p⁻¹ ^ 3 ≠ 0 := by positivity
+      exact this h3
+
+/-- **The hypothesis `e ≠ 0` does work.** The circle `e = 0`, `u ≡ 1/p`,
+    satisfies `u′² = F(u)` for suitable `E²`, `L²` (here `L² = 1` and `E²`
+    chosen to make `F(1/p) = 0`), at every `M` and `p`. -/
+theorem circle_satisfies_first_integral (M p : ℝ) :
+    ∃ E2 L2 : ℝ, ∀ φ : ℝ, deriv (darwinU p 0) φ ^ 2 = orbitRHS M E2 L2 (darwinU p 0 φ) := by
+  refine ⟨(1 - 2 * M * (1 / p)) * (1 + 1 * (1 / p) ^ 2), 1, fun φ => ?_⟩
+  have hc : darwinU p 0 = fun _ => 1 / p := funext fun χ => by simp [darwinU]
+  rw [hc, deriv_const]
+  unfold orbitRHS
+  ring
 
 /-- The `y ≤ 1/2` window is needed for the upper bound: at `y = 9/10`,
     `(1 − y)^(−1/2) > 1 + y/2 + y²`. -/
@@ -1236,11 +1353,29 @@ example : 6 * π * 1 / 100 ≤ darwinAdvance 1 100 (1 / 2) ∧
 /-- Flat space: no advance. -/
 example : darwinAdvance 0 1 (1 / 2) = 0 := darwinAdvance_zero_mass 1 (1 / 2)
 
-/-- The Kepler-ellipse mutant fails at `M = 1`, `p = 100`, `e = 1/2`. -/
+/-- `M > 0` does work in `darwinOrbit_two_pi_not_perihelion`: at `M = 0`,
+    `p > 0`, `0 < e ≤ 1` the orbit is back at perihelion after `2π`. -/
+example {p e : ℝ} (hp : 0 < p) (he0 : 0 < e) (he1 : e ≤ 1) :
+    darwinOrbit 0 p e (2 * π) = (1 + e) / p :=
+  (darwinOrbit_eq_perihelion_iff le_rfl he0 he1 (by simpa using hp) _).2
+    ⟨1, by rw [darwinAdvance_zero_mass]; push_cast; ring⟩
+
+/-- The Kepler-ellipse mutant fails at `M = 1`, `p = 100`, `e = 1/2` with
+    Darwin's constants. -/
 example : (-((1 / 2 : ℝ) * sin (π / 2)) / 100) ^ 2 ≠
     orbitRHS 1 (darwinE2 1 100 (1 / 2)) (darwinL2 1 100 (1 / 2)) (darwinU 100 (1 / 2) (π / 2)) *
       1 ^ 2 :=
-  kepler_ellipse_not_schwarzschild_orbit (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  kepler_rate_fails_darwin_identity (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- The ellipse `u = (1 + cos φ/2)/100` solves the orbit equation for no
+    choice of `E²`, `L²` at `M = 1`. -/
+example : ¬ ∃ E2 L2 : ℝ, ∀ φ : ℝ,
+    deriv (darwinU 100 (1 / 2)) φ ^ 2 = orbitRHS 1 E2 L2 (darwinU 100 (1 / 2) φ) := by
+  rintro ⟨E2, L2, h⟩
+  exact kepler_ellipse_not_schwarzschild_orbit (by norm_num) (by norm_num) 1 E2 L2 h
+
+/-- The parabolic edge at `M = 1`, `p = 10`: `E² = 1`. -/
+example : darwinE2 1 10 1 = 1 := darwinE2_eq_one_of_parabolic (by norm_num) (by norm_num)
 
 #check @orbitRHS_darwin_factor
 #check @darwin_identity
@@ -1257,6 +1392,9 @@ example : (-((1 / 2 : ℝ) * sin (π / 2)) / 100) ^ 2 ≠
 #check @darwinOrbit_two_pi_not_perihelion
 #check @constant_perihelion_spurious
 #check @kepler_ellipse_not_schwarzschild_orbit
+#check @kepler_rate_fails_darwin_identity
+#check @circle_satisfies_first_integral
+#check @darwinE2_eq_one_of_parabolic
 #check @inv_sqrt_upper_bound_fails_outside_window
 #check mercuryDarwin_mem_window
 #check mercuryDarwin_in_node_band
@@ -1272,6 +1410,8 @@ assert_pure_kernel darwin_q_pos
 assert_pure_kernel darwinL2_pos
 assert_pure_kernel darwinE2_pos
 assert_pure_kernel darwinE2_lt_one
+assert_pure_kernel darwinE2_eq_one_of_parabolic
+assert_pure_kernel darwinU_parabolic_pi
 assert_pure_kernel darwin_semi_major_axis
 assert_pure_kernel darwin_identity
 assert_pure_kernel hasDerivAt_darwinU
@@ -1324,6 +1464,8 @@ assert_pure_kernel darwinAdvance_second_order
 assert_pure_kernel darwinAdvance_div_tendsto
 assert_pure_kernel darwinAdvance_zero_mass
 assert_pure_kernel kepler_ellipse_not_schwarzschild_orbit
+assert_pure_kernel kepler_rate_fails_darwin_identity
+assert_pure_kernel circle_satisfies_first_integral
 assert_pure_kernel inv_sqrt_upper_bound_fails_outside_window
 assert_pure_kernel darwinOrbit_two_pi_not_perihelion
 assert_pure_kernel constant_perihelion_spurious
