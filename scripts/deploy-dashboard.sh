@@ -1201,7 +1201,7 @@ LAYER2_NODE_JS
 ) || JS_NODE_RC=$?
         if [ "$JS_NODE_RC" -ne 0 ]; then
             echo "  ❌ Layer 2 (JS syntax): node checker exited ${JS_NODE_RC} (missing node, a kill or a crash); its output is not a verdict, so the client JS is unverified"
-            { printf '%s\n' "$JS_CHECK" | tail -n 5 | sed 's/^/     node: /'; } || true
+            { printf '%s\n' "$JS_CHECK" | tail -n 5 | sed 's/^/     /'; } || true
             LAYER2_OK=false
             PROD_OK=false
         else

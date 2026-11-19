@@ -216,7 +216,7 @@ class NodeDiesInLayer2(Sandbox):
     def test_sigkilled_node_is_137_and_recorded(self):
         r = self.layer2(mode="sigkill")
         self.assert_recorded(r, 137)
-        self.assertIn("     node: checking inline[0]", r.stdout)
+        self.assertIn("\n     checking inline[0]\n", r.stdout)
 
     def test_pass_then_exit_1_is_not_a_pass(self):
         r = self.layer2(mode="pass-then-1")
