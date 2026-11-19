@@ -1,0 +1,146 @@
+{
+ "id": "fourier-transform",
+ "entry": {
+  "id": "fourier-transform",
+  "title": "Fourier transform (2π convention) and Fourier series",
+  "category": {
+   "id": "sec-math",
+   "title": "Mathematical foundations"
+  },
+  "aliases": [
+   "Fourier analysis",
+   "Fourier coefficients",
+   "Fourier integral",
+   "inverse Fourier transform"
+  ],
+  "match_terms": [
+   "Fourier transform",
+   "Fourier transforms",
+   "Fourier series",
+   "Riemann–Lebesgue lemma"
+  ],
+  "code_terms": [
+   "fourierIntegral",
+   "fourierInv",
+   "fourierCoeff"
+  ],
+  "html": "<p class=\"entry-definition\">The <strong>Fourier transform</strong> splits a function into plane waves. Mathlib’s version, which PhysProof uses, is $\\hat f(\\xi)=\\int f(x)\\,e^{-2\\pi i\\langle x,\\xi\\rangle}dx$, with $e^{+2\\pi i\\langle x,\\xi\\rangle}$ in the inverse and no prefactors, so $\\xi$ counts cycles per unit; angular conventions put $\\omega=2\\pi\\xi$. A <strong>Fourier series</strong> is the periodic analogue, with coefficients $\\int_0^1e^{-2\\pi ikt}f(t)\\,dt$ at period one. The <strong>Riemann–Lebesgue lemma</strong> says $\\hat f(\\xi)\\to0$ as $|\\xi|\\to\\infty$ for integrable $f$, with no rate.</p>\n<p class=\"entry-scope\">This sets mass units. On the free scalar’s mass shell a time shift by $t$ multiplies the inverse transform of a test function by $e^{2\\pi it\\omega_p}$ (<code>massShellRestrictionFn_timeTranslation</code>), so one-particle energy is $2\\pi\\omega_p\\ge2\\pi m$. The allowed gap and commutation-clustering rates are exactly $0&lt;\\Delta\\le2\\pi m$ (<code>freeWightman_hasMassGap_iff</code>, <code>hasCommutationClustering_iff</code>), and a gap $M$ needs $m=M/2\\pi$. Likewise <code>momentumOperator</code>, built from Mathlib’s $L^2$ Fourier isometry, is momentum with $\\hbar=1/2\\pi$.</p>\n<p class=\"entry-scope\">The factor shows in <code>kernel_fourier</code>: a Gaussian of variance $2\\varepsilon$ transforms to $e^{-4\\pi^2\\varepsilon\\xi^2}$, not the angular $e^{-\\varepsilon\\xi^2}$ (<code>kernel_fourier_angular</code>). <code>coefficient_eq_fourierCoeff</code> identifies unit-interval and Mathlib circle coefficients; <code>tendsto_inner_phaseL2_atTop</code> applies Riemann–Lebesgue to phase multipliers.</p>\n<!--P:fourier-transform--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A chord heard as separate notes: the transform says how much of each pure tone is present. Measuring pitch in cycles per second instead of radians per second is the 2π convention, so any rate read off a phase gains a factor 2π when it is converted into the angular units of a Hamiltonian. The picture leaves out convergence, the L² extension and the choice of sign. Fidelity: 80/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>ScalarMassShell.lean</code>, <code>WightmanFreeRealization.lean</code>, <code>Commutation.lean</code>, <code>MomentumOperatorSpectrum.lean</code>, <code>GaussianTimeLocalization.lean</code>, <code>UniformStripFourierExtension.lean</code>, <code>WeightedPhaseWeakMixing.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/FourierTransform.lean\" target=\"_blank\" rel=\"noopener\">Mathlib FourierTransform.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Fourier_transform\" target=\"_blank\" rel=\"noopener\">Fourier transform</a>.</p><p>Related: <a href=\"#schwartz-space\">Schwartz space</a> · <a href=\"#characteristic-function\">characteristic function</a> · <a href=\"#mass-gap\">mass gap</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+   "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+   "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+   "PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean",
+   "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+   "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+   "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-19",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+  },
+  "review": {
+   "date": "2026-11-19",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+   "sources": [
+    "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+    "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+    "PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean",
+    "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+    "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+    "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/FourierTransform.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/RiemannLebesgueLemma.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/AddCircle.lean",
+    "https://en.wikipedia.org/wiki/Fourier_transform",
+    "https://en.wikipedia.org/wiki/Riemann%E2%80%93Lebesgue_lemma"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-19 (UTC) for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+    "sha256_if_local": "1c39a5f948ca097d8fa9492544a12603f25eb24dfe3bd3ba10d851065f0675e1",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; massShellMeasure (line 153); massShellRestrictionFn (line 297); massShellRestrictionFn_timeTranslation (line 493)",
+    "supports": "massShellRestrictionFn is FourierTransform.fourierInv of the complexified test function on the forward shell (docstring: kernel e^{+2 pi i <x,xi>}); a time shift by t multiplies it by exp(i * 2 pi t omega_p) (statement); the docstring derives the generator 2 pi omega_p >= 2 pi m and says 'with Mathlib's 2 pi normalisation the one-particle energy is 2 pi omega_p, so the sharp mass gap of the intended model is 2 pi m'."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+    "sha256_if_local": "7a46b2829fbab6d103f845b97a68fbd26d4b72845d5bae0dac636357d92ff0a4",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; freeWightman (line 48); freeWightman_hasMassGap_iff (line 126)",
+    "supports": "(freeWightman m hm).hasMassGap Delta <-> 0 < Delta and Delta <= 2 * Real.pi * m (statement); #print axioms line present for it, not replayed here."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+    "sha256_if_local": "e0fb262da5aa55a30e324f9266eda831c5e7b49052e05d3c8cb1681f02f8b025",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; HasCommutationClustering (line 18); hasCommutationClustering_iff (line 164)",
+    "supports": "HasCommutationClustering (theory m hm) Delta <-> 0 < Delta and Delta <= 2 * Real.pi * m for the free net (statement)."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean",
+    "sha256_if_local": "69cb7b96bd487a1dc2c94d84c510649d0d3853598288e0e9a4c780510b604189",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; momentumOperator (line 105)",
+    "supports": "momentumOperator := conjugate (Lp.fourierTransformₗᵢ ℝ ℂ).symm positionOperator; header honesty note: under Mathlib's e^{-2 pi i x xi} convention it is the physicist's momentum with hbar = 1/(2 pi); the derivative characterization is not proved there."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+    "sha256_if_local": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; kernel (line 25); kernel_fourier_angular (line 288); kernel_fourier (line 313)",
+    "supports": "kernel eps = gaussianPDFReal 0 (2 eps) (variance 2 eps); its integral against exp(i xi s) is exp(-eps xi^2) and against exp(i (-2 pi xi) s) is exp(-4 pi^2 eps xi^2); docstring: 'Mathlib's Fourier frequency is multiplied by 2 pi, including the minus sign'."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+    "sha256_if_local": "d696dcf2dfed2a7f0e85e15bd3a29a5efc22eeca9ef6054294e8a36b22cef1c6",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; character (line 25); character_real (line 28); coefficient (line 51); coefficient_eq_fourierCoeff (line 119)",
+    "supports": "character k z = exp(2 pi i k z) agrees with Mathlib's fourier k on the unit circle; the unit-interval coefficient int_0^1 character(-k) t * F t equals fourierCoeff g k."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean",
+    "sha256_if_local": "f8079162680a53f56ecf16806cb887f573e70ffb67bbed085d84eab22bad51e1",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; tendsto_inner_phaseL2_atTop (line 69); intervalPacket_zero_frequency_not_mixing (line 119)",
+    "supports": "For e != 0 the matrix coefficient <f, phaseL2 (2 pi <p,e>) t g> tends to 0 as t -> infinity, via Mathlib's tendsto_integral_exp_inner_smul_cocompact (Riemann-Lebesgue); zero frequency does not mix."
+   },
+   {
+    "path_or_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/FourierTransform.lean",
+    "revision_or_access_date": "Accessed 2026-11-19 UTC (fetched in this review)",
+    "lines_or_sections": "module docstring (Real.fourierChar = fun x => exp((2 * pi * x) * I)); instFourierTransform; fourier_eq'; fourierInv_eq'",
+    "supports": "Mathlib's 𝓕 f w = ∫ exp(-2 pi i <v,w>) f v (volume measure, no prefactor) and 𝓕⁻ with +2 pi i; same text as the local Mathlib checkout at the lake-manifest revision."
+   },
+   {
+    "path_or_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/RiemannLebesgueLemma.lean",
+    "revision_or_access_date": "Accessed 2026-11-19 UTC (fetched in this review)",
+    "lines_or_sections": "module docstring; Real.zero_at_infty_fourier; tendsto_integral_exp_inner_smul_cocompact",
+    "supports": "Riemann-Lebesgue lemma in Mathlib for finite-dimensional real spaces, same 2 pi convention; 'only interesting for L¹ functions'."
+   },
+   {
+    "path_or_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/AddCircle.lean",
+    "revision_or_access_date": "Accessed 2026-11-19 UTC (fetched in this review)",
+    "lines_or_sections": "module docstring: fourier n = exp(2 pi i n x / T); haarAddCircle total measure 1; fourierBasis; hasSum_fourier_series_L2",
+    "supports": "Fourier series convention on AddCircle T with probability Haar measure."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Fourier_transform",
+    "revision_or_access_date": "Accessed 2026-11-19 UTC (fetched in this review)",
+    "lines_or_sections": "definition (Eq. 1); angular-frequency conventions; Plancherel and unitarity; Riemann-Lebesgue lemma",
+    "supports": "Ordinary-frequency convention with e^{-i 2 pi xi x}, conventions with omega = 2 pi xi, unitarity on L² without renormalizing the measure, decay of the transform of an integrable function."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Riemann%E2%80%93Lebesgue_lemma",
+    "revision_or_access_date": "Accessed 2026-11-19 UTC (fetched in this review)",
+    "lines_or_sections": "statement; interval version for Fourier coefficients",
+    "supports": "f in L¹ implies f-hat continuous and vanishing at infinity; the page states only the limit, no rate."
+   }
+  ],
+  "findings": "New entry. The convention is quoted from pinned Mathlib (fourier_eq', fourierInv_eq') and checked against the local checkout. Every '2 pi m' claim is the literal statement of the cited declaration (freeWightman_hasMassGap_iff, hasCommutationClustering_iff) or the massShellRestrictionFn_timeTranslation phase; the generator reading 2 pi omega_p >= 2 pi m is the docstring's derivation and is consistent with the gap theorem. 'A gap M needs m = M/2 pi' is arithmetic on the sharp gap 2 pi m. A third 2 pi m instance, the matching Euclidean Yukawa mass (FreeScalarSchwartzTie.yukawaDispersion_two_pi_mul), was cut from the page for popup length and is not part of this review's bound sources. momentumOperator's hbar = 1/(2 pi) reading is its own header's honesty note. Rejected wording: an earlier draft said 'no L² Fourier transform is used in PhysProof'; grep found MomentumOperatorSpectrum and FreeKineticCore using Lp.fourierTransformₗᵢ, so the clause was replaced by the momentumOperator sentence. Rejected wording: 'in angular units the gap is m' is false; the Stone generator is already angular and its gap is 2 pi m.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}
