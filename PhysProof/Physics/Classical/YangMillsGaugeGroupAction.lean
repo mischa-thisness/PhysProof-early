@@ -6,9 +6,9 @@ phase: 2
 difficulty: medium
 blocks:
 blockedBy: ym_matrix_gauge_covariance
-desc: For the unitary gauge transformation A' = g A g^dagger - (dg) g^dagger of a flat-space GaugeField, transforming by g1 and then g2 equals transforming by g2 g1 (only g1 unitary is used), the constant gauge 1 acts as the identity, g^dagger undoes g, -g acts like g, anti-Hermitian (u(n)) fields stay anti-Hermitian, an analytic unitary-valued g maps solutions of the in-tree Yang-Mills equation sum_mu D_mu F_{mu nu} = 0 to solutions and back, and a fundamental matter field psi with D_mu psi = d_mu psi + A_mu psi transforms as D_{A'}(g psi) = g D_A psi. Kernel-checked controls show that the order of composition matters, that unitarity of g1 is needed for the group law and of g for the inverse law, that pure gauges are nonzero solutions, and that the constant su(2) field of the covariance module is not a solution.
-relevance: The covariance module proved F' = g F g^dagger but left out the group-action law, preservation of u(n), the Yang-Mills equations and matter fields. This module adds them for the same GaugeField, fieldStrength, covariantDerivative and isYangMillsSolution definitions; until now isYangMillsSolution had no theorem in the tree.
-diffRationale: One product rule, the identity g g^dagger = 1 and its derivative, the field-strength covariance law from the covariance module, a finite sum conjugated by an invertible g, and the product rule for a continuous bilinear map (Matrix.mulVec).
+desc: For the unitary gauge transformation A' = g A g^dagger - (dg) g^dagger of a flat-space GaugeField with analytic g, transforming by g1 and then g2 equals transforming by g2 g1 (only g1 unitary is used), the constant gauge 1 acts as the identity, g^dagger undoes g for unitary-valued g, -g acts like g, anti-Hermitian (u(n)) fields stay anti-Hermitian under unitary-valued g, anti-Hermitian traceless (su(n)) fields stay in su(n) under SU(n)-valued g, a unitary-valued g maps solutions of the in-tree Yang-Mills equation sum_mu D_mu F_{mu nu} = 0 to solutions and back, and a fundamental matter field psi differentiable at x with D_mu psi = d_mu psi + A_mu psi transforms as D_{A'}(g psi) = g D_A psi at x. Kernel-checked controls show that the order of composition matters, that unitarity is needed for the group, inverse, u(n) and matter laws and det g = 1 for the trace law, that pure gauges are nonzero solutions, and that the constant su(2) field of the covariance module is not a solution.
+relevance: The covariance module proved F' = g F g^dagger but left out the group-action law, preservation of u(n), the Yang-Mills equations and matter fields. This module adds them for the same GaugeField, fieldStrength, covariantDerivative and isYangMillsSolution definitions; before this module a grep of the tree found no theorem about isYangMillsSolution.
+diffRationale: One product rule, the identity g g^dagger = 1 and its derivative, the field-strength covariance law from the covariance module, a finite sum conjugated by an invertible g, the product rule for a continuous bilinear map (Matrix.mulVec), and the in-tree Liouville determinant formula for su(n).
 ref: C. N. Yang, R. L. Mills, Phys. Rev. 96, 191 (1954); M. E. Peskin, D. V. Schroeder, An Introduction to Quantum Field Theory (1995), Sec. 15.1-15.2
 links:
   - Yang-Mills theory (Wikipedia) | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory | wiki
@@ -17,9 +17,9 @@ links:
 -/
 
 /- PLAIN
-A gauge transformation re-labels the internal directions of a field differently at every point, by a unitary matrix g(x). This file proves four things about those re-labellings. Doing one re-labelling and then another is the same as doing their product once, so the re-labellings form a group acting on fields, and undoing one gives back the field you started with. Fields that live in the Lie algebra u(n) (anti-Hermitian matrices) stay there. A field that solves the Yang-Mills equations still solves them after any smooth re-labelling, and only then. Matter fields that carry the defining (vector) representation, like a quark's colour vector, are rotated along with the field and their covariant derivative is rotated the same way. Explicit counterexamples show that the order of re-labellings matters, that the laws fail for non-unitary g, and that the test field of the earlier module is not a Yang-Mills solution.
+A gauge transformation re-labels the internal directions of a field differently at every point, by a unitary matrix g(x). This file proves four things about those re-labellings. Doing one re-labelling and then another is the same as doing their product once, so the re-labellings form a group acting on fields, and undoing one gives back the field you started with. Fields that live in the Lie algebra u(n) (anti-Hermitian matrices) stay there, and fields in su(n) (also traceless) stay there when g has determinant 1. A field that solves the Yang-Mills equations still solves them after any analytic unitary re-labelling, and only then. Matter fields that carry the defining (vector) representation, like a quark's colour vector, are rotated along with the field and their covariant derivative is rotated the same way. Explicit counterexamples show that the order of re-labellings matters, that the group, inverse, u(n) and matter laws fail for particular non-unitary g, that tracelessness can fail for a unitary g whose determinant varies, and that the test field of the earlier module is not a Yang-Mills solution.
 confidence: 80
-breaks: The picture hides that g must be analytic (the in-tree GaugeField asks for ContDiff of order omega), that space is flat R^4 in one global frame, and that the in-tree Yang-Mills equation sums the index mu without a Minkowski metric. Preservation of su(n) (tracelessness) for SU(n)-valued g is not proved here.
+breaks: The picture hides that g must be analytic (the in-tree GaugeField asks for ContDiff of order omega), that space is flat R^4 in one global frame, and that the in-tree Yang-Mills equation sums the index mu without a Minkowski metric.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <rect x="8" y="30" width="18" height="18" rx="2" stroke="var(--text2)"/>
   <rect x="54" y="30" width="18" height="18" rx="2" stroke="var(--text2)"/>
@@ -59,9 +59,9 @@ import PhysProof.Util.AssertPureKernel
 One-line answer: for the unitary gauge transformation
 `A' = g A g† − (∂g) g†` of `YangMillsMatrixGaugeCovariance.lean`, transforming by `g₁` and
 then by `g₂` is transforming by `x ↦ g₂ x * g₁ x`; anti-Hermitian fields stay
-anti-Hermitian; an analytic unitary-valued `g` maps solutions of the in-tree Yang–Mills
-equation to solutions and back; and fundamental matter transforms as
-`D_{A'}(g ψ) = g (D_A ψ)`.
+anti-Hermitian, and `su(n)` fields stay in `su(n)` under `SU(n)` gauges; an analytic
+unitary-valued `g` maps solutions of the in-tree Yang–Mills equation to solutions and
+back; and fundamental matter transforms as `D_{A'}(g ψ) = g (D_A ψ)`.
 
 The objects are the in-tree ones: `GaugeField`, `fieldStrength`, `covariantDerivative` and
 `isYangMillsSolution` from `YangMillsClassical.lean`, with the commutator bracket
@@ -78,11 +78,15 @@ All kernel-checked; every declaration is guarded by `assert_pure_kernel` (axioms
    `x ↦ g₂ x * g₁ x`. Only `g₁ g₁† = 1` is used; `g₂` may be any analytic function.
    `unitaryGaugeTransform_one`: the constant gauge `1` acts as the identity.
    `unitaryGaugeTransform_star_comp` / `unitaryGaugeTransform_comp_star`: `g†` undoes `g`,
-   in both orders, for unitary-valued `g`. `unitaryGaugeTransform_neg`: `−g` acts like `g`
-   (no hypothesis on `g`), so the action factors through `g ↦ ±g`.
-2. **`u(n)` is preserved.** `unitaryGaugeTransform_skewAdjoint`: if `A_μ(x)† = −A_μ(x)`
-   for every `x, μ` and `g` is unitary-valued, the same holds for `A'`. Matrix form:
-   `matrixGaugeTransform_skewAdjoint`.
+   in both orders, for unitary-valued `g`. `unitaryGaugeTransform_neg`: for every analytic
+   `g` (unitary or not), `−g` acts exactly like `g`.
+2. **`u(n)` and `su(n)` are preserved.** `unitaryGaugeTransform_skewAdjoint`: if
+   `A_μ(x)† = −A_μ(x)` for every `x, μ` and `g` is unitary-valued, the same holds for `A'`
+   (matrix form `matrixGaugeTransform_skewAdjoint`). `trace_fderiv_mul_star_eq_zero`: for
+   analytic `SU(n)`-valued `g`, `tr((∂_v g) g†) = 0`, obtained from the in-tree Liouville
+   formula `MatrixDeterminantDerivative.hasDerivAt_det_of_mulLeft` along `τ ↦ g(x + τ v)`.
+   Hence `matrixGaugeTransform_trace` (`tr A'_μ = tr A_μ`) and
+   `matrixGaugeTransform_mem_su` (anti-Hermitian and traceless components stay so).
 3. **Yang–Mills equations.** `isYangMillsSolution_unitaryGaugeTransform_iff` and
    `isYangMillsSolution_matrixGaugeTransform_iff`: for analytic unitary-valued `g`,
    `A'` solves `∑_μ D_μ F_{μν} = 0` (the in-tree `isYangMillsSolution`) iff `A` does. The
@@ -103,20 +107,33 @@ All kernel-checked; every declaration is guarded by `assert_pure_kernel` (axioms
   **Premise correction.** The assignment proposed the gauges `iσ_x` and `iσ_z` for this
   control. That control cannot work: `iσ_z iσ_x = −(iσ_x iσ_z)`, and `−g` acts like `g`
   (`unitaryGaugeTransform_neg`), so both orders give the same field for every `A`
-  (`isx_isz_orders_agree`). Every `SU(2)` matrix with Gaussian-integer entries is one of
-  `±1, ±iσ_x, ±iσ_y, ±iσ_z`, whose conjugation actions commute, hence the rational
+  (`isx_isz_orders_agree`). More generally (an elementary remark, not kernel-checked
+  here) every `SU(2)` matrix with Gaussian-integer entries is one of
+  `±1, ±iσ_x, ±iσ_y, ±iσ_z`, and their conjugation actions commute, hence the rational
   rotation `rz`.
 * `mul_fails_without_unitarity`: with the non-unitary `g₁ = 2·1` and the `x`-dependent
   `g₂ = rotFrame`, the group law fails at `A = 0`: entry `(0,0)` of the `μ = 0`
   component at `x = 0` is `−i` for the two-step transform and `−4i` for the one-step one.
 * `inverse_fails_without_unitarity`: for `g = 2·1` (with `g† = g`), transforming `su2Field`
-  by `g` then `g†` multiplies it by `16`, so the inverse law needs unitarity.
+  by `g` then `g†` does not return it: entry `(0,0)` of the `A_0` component becomes `16i`
+  instead of `i` (`inverse_without_unitarity_value`).
+* `skewAdjoint_fails_without_unitarity`: the non-unitary analytic gauge `(1 + x₀)·1` sends
+  the zero field to a field whose `μ = 0` component at `x = 0` is `−1`
+  (`linScale_transform_value`), which is not anti-Hermitian.
+* `trace_ne_zero_for_U2_phase`: the phase frame `e^{ix₀}·1`, which is `U(2)`-valued but
+  not `SU(2)`-valued (`phaseFrame_not_mem_specialUnitaryGroup`), sends the zero field to a
+  field with `tr A'_0(0) = −2i`
+  (`trace_fails_for_U2_phase`), so the trace law needs `det g = 1`.
+* `fundamental_not_covariant_without_unitarity`: for `g = 2·1`, `su2Field` and
+  `ψ = (1, 0)`, entry `0` of `D_{A'}(g ψ)(0)_0` is `8i` and of `g (D_A ψ)(0)_0` is `2i`
+  (`fundamental_fails_without_unitarity`).
 * `pureGauge_fieldStrength`, `pureGauge_isYangMillsSolution`: the pure gauge
   `−(∂g) g†` has zero field strength and solves the Yang–Mills equation, for every analytic
   unitary-valued `g`; `pureGauge_rotFrame_ne_zero` shows that at the `x`-dependent
-  `rotFrame` it is a nonzero field.
+  `rotFrame` it is a nonzero field (`μ = 0` component `−iσ_z` at `x = 0`,
+  `pureGauge_rotFrame_value`).
 * `su2Field_not_isYangMillsSolution`: the constant `su(2)` field `A_0 = iσ_z`, `A_1 = iσ_x`
-  of the covariance module is not a solution (`∑_μ D_μ F_{μ1} = −4 iσ_x`,
+  of the covariance module is not a solution (`∑_μ D_μ F_{μ1}(x) = −4 iσ_x`,
   `su2Field_yangMillsCurrent`), so the Yang–Mills equation is not satisfied by every field
   and the `iff` is not between two always-true statements.
 
@@ -142,9 +159,11 @@ composition law (pullback along a bundle map), with no inhomogeneous term.
   metric (a Euclidean index sum), as defined in `YangMillsClassical.lean`; this module
   proves its gauge covariance and says nothing about a Minkowski-signature version or about
   existence of solutions beyond the pure gauges.
-* **`su(n)` is not treated.** Preservation of tracelessness for `SU(n)`-valued `g` needs
-  `tr((∂g) g†) = 0` (Jacobi's formula for the derivative of `det`), which is not proved
-  here.
+* **`su(n)` needs `SU(n)`.** The trace law uses `det g ≡ 1`; for merely `U(n)`-valued `g`
+  it fails (`trace_ne_zero_for_U2_phase`). It is proved for matrices only, not for a
+  generic normed star-algebra.
+* **No semantic mutant for the Yang–Mills `iff` without unitarity** is included; the
+  related inverse-law and group-law mutants are.
 * **Matter in one representation at a time.** `repCovariantDerivative_gauge` takes the
   representation as a continuous bilinear map with the multiplicativity hypothesis; the
   fundamental case is `Matrix.mulVec`. No matter action or Dirac operator is defined.
@@ -672,21 +691,34 @@ theorem mul_fails_without_unitarity :
   have h2 := h1.1
   norm_num [Complex.ext_iff] at h2
 
+/-- The value behind `inverse_fails_without_unitarity`: for `g = 2·1`, entry `(0,0)` of
+the `A_0` component of `su2Field` transformed by `g` and then `g†` is `16i` (it is `i`
+for `su2Field` itself). -/
+theorem inverse_without_unitarity_value :
+    (unitaryGaugeTransform (fun x => star ((fun _ : Fin 4 → ℝ => twoId) x))
+        (contDiff_star_comp contDiff_const)
+        (unitaryGaugeTransform (fun _ => twoId) contDiff_const su2Field)).toFun 0 0 0 0 =
+      16 * Complex.I ∧ su2Field.toFun 0 0 0 0 = Complex.I := by
+  simp only [unitaryGaugeTransform_const_toFun, star_twoId]
+  have h1 : su2Field.toFun 0 0 = isz := rfl
+  rw [h1]
+  refine ⟨?_, by simp [isz]⟩
+  rw [twoId, isz, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two,
+    Matrix.mul_fin_two]
+  simp
+  ring
+
 /-- **Mutant: drop unitarity in the inverse law.** For the non-unitary constant
-`g = 2·1`, transforming `su2Field` by `g` and then by `g†` does not return `su2Field`
-(the `A_0` component becomes `16 iσ_z`). -/
+`g = 2·1`, transforming `su2Field` by `g` and then by `g†` does not return `su2Field`. -/
 theorem inverse_fails_without_unitarity :
     unitaryGaugeTransform (fun x => star ((fun _ : Fin 4 → ℝ => twoId) x))
         (contDiff_star_comp contDiff_const)
         (unitaryGaugeTransform (fun _ => twoId) contDiff_const su2Field) ≠ su2Field := by
   intro h
-  have h1 : (unitaryGaugeTransform (fun x => star ((fun _ : Fin 4 → ℝ => twoId) x))
-        (contDiff_star_comp contDiff_const)
-        (unitaryGaugeTransform (fun _ => twoId) contDiff_const su2Field)).toFun 0 0 0 0 =
-      su2Field.toFun 0 0 0 0 := by rw [h]
-  simp only [unitaryGaugeTransform_const_toFun, star_twoId] at h1
-  simp [su2Field, constGaugeField, twoId, isz, Matrix.mul_apply, Fin.sum_univ_two] at h1
-  norm_num [Complex.ext_iff] at h1
+  have h1 := inverse_without_unitarity_value
+  rw [h, h1.2] at h1
+  have h2 := h1.1
+  norm_num [Complex.ext_iff] at h2
 
 /-- The non-unitary analytic gauge `g(x) = (1 + x₀) · 1`. -/
 def linScale (x : Fin 4 → ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
@@ -704,17 +736,24 @@ theorem fderiv_linScale_zero : fderiv ℝ linScale 0 (Pi.single 0 1) = 1 := by
     from rfl, h.fderiv]
   simp
 
+/-- The transform of the zero field by `(1 + x₀)·1` has `μ = 0` component `−1` at
+`x = 0`. -/
+theorem linScale_transform_value :
+    (matrixGaugeTransform linScale linScale_contDiff (constGaugeField 0)).toFun 0 0 = -1 := by
+  rw [matrixGaugeTransform_toFun, fderiv_linScale_zero]
+  simp [linScale, constGaugeField]
+
 /-- **Mutant: drop unitarity in the `u(n)` law.** The zero field is anti-Hermitian, but
 its transform by the non-unitary analytic gauge `(1 + x₀)·1` has `μ = 0` component `−1`
-at `x = 0`, which is not anti-Hermitian. -/
+at `x = 0` (`linScale_transform_value`), which is not anti-Hermitian. -/
 theorem skewAdjoint_fails_without_unitarity :
     star ((matrixGaugeTransform linScale linScale_contDiff (constGaugeField 0)).toFun 0 0) ≠
       -(matrixGaugeTransform linScale linScale_contDiff (constGaugeField 0)).toFun 0 0 := by
-  rw [matrixGaugeTransform_toFun, fderiv_linScale_zero]
+  rw [linScale_transform_value]
   intro h
   have h00 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 0) h
-  simp [linScale, constGaugeField, Matrix.star_apply] at h00
-  norm_num [Complex.ext_iff] at h00
+  simp at h00
+  norm_num at h00
 
 /-! ### The Yang–Mills equation is not trivial -/
 
@@ -737,14 +776,20 @@ theorem su2Field_not_isYangMillsSolution : ¬ isYangMillsSolution ringBracket su
   have h01 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 1) h1
   norm_num [Complex.ext_iff] at h01
 
+/-- The pure gauge of `rotFrame` has `μ = 0` component `−iσ_z` at `x = 0`. -/
+theorem pureGauge_rotFrame_value : (pureGauge rotFrame rotFrame_contDiff).toFun 0 0 = -isz := by
+  rw [pureGauge_toFun, rotFrame_zero, fderiv_rotFrame_zero]
+  simp
+
 /-- **Control: the pure gauge of `rotFrame` is a nonzero field** (its `μ = 0` component at
-`x = 0` is `−iσ_z`), so `pureGauge_isYangMillsSolution` is not about the zero field only. -/
+`x = 0` is `−iσ_z`, `pureGauge_rotFrame_value`), so `pureGauge_isYangMillsSolution` is not
+about the zero field only. -/
 theorem pureGauge_rotFrame_ne_zero :
     pureGauge rotFrame rotFrame_contDiff ≠ constGaugeField 0 := by
   intro h
   have h1 : (pureGauge rotFrame rotFrame_contDiff).toFun 0 0 =
       (constGaugeField (0 : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)).toFun 0 0 := by rw [h]
-  rw [pureGauge_toFun, rotFrame_zero, fderiv_rotFrame_zero] at h1
+  rw [pureGauge_rotFrame_value] at h1
   have h00 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 0) h1
   simp [constGaugeField, isz] at h00
 
@@ -753,8 +798,9 @@ theorem pureGauge_rotFrame_ne_zero :
 /-- `i · 1` in `2 × 2` matrices. -/
 def iId : Matrix (Fin 2) (Fin 2) ℂ := !![Complex.I, 0; 0, Complex.I]
 
-/-- The `U(2)` phase frame `g(x) = cos x₀ · 1 + sin x₀ · (i·1) = e^{ix₀} · 1`
-(determinant `e^{2ix₀}`, so not `SU(2)`-valued). -/
+/-- The `U(2)` phase frame `g(x) = cos x₀ · 1 + sin x₀ · (i·1) = e^{ix₀} · 1`. It is
+`U(2)`-valued (`phaseFrame_mem_unitaryGroup`) but not `SU(2)`-valued
+(`phaseFrame_not_mem_specialUnitaryGroup`: its determinant is `−1` at `x₀ = π/2`). -/
 def phaseFrame (x : Fin 4 → ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   Real.cos (x 0) • (1 : Matrix (Fin 2) (Fin 2) ℂ) + Real.sin (x 0) • iId
 
@@ -774,6 +820,15 @@ theorem phaseFrame_mem_unitaryGroup (x : Fin 4 → ℝ) :
   fin_cases i <;> fin_cases j <;>
     simp [iId, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, Complex.ext_iff]
   all_goals exact ⟨by linear_combination h, by ring⟩
+
+/-- At `x₀ = π/2` the phase frame is `i·1`, with determinant `−1`, so it is not in
+`SU(2)`. -/
+theorem phaseFrame_not_mem_specialUnitaryGroup :
+    phaseFrame (fun _ => Real.pi / 2) ∉ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+  rw [Matrix.mem_specialUnitaryGroup_iff]
+  rintro ⟨-, hdet⟩
+  simp [phaseFrame, iId, Matrix.det_fin_two] at hdet
+  norm_num [Complex.ext_iff] at hdet
 
 theorem phaseFrame_zero : phaseFrame 0 = 1 := by
   simp [phaseFrame]
@@ -812,9 +867,9 @@ theorem trace_ne_zero_for_U2_phase :
 
 /-! ### Matter: unitarity is load-bearing -/
 
-/-- **Mutant: drop unitarity in the matter law.** For the non-unitary constant `g = 2·1`,
-`su2Field` and the constant `ψ = (1, 0)`, entry `0` of `D_{A'}(g ψ)(0)_0` is `8i` while
-entry `0` of `g (D_A ψ)(0)_0` is `2i`. -/
+/-- The values behind `fundamental_not_covariant_without_unitarity`: for the non-unitary
+constant `g = 2·1`, `su2Field` and the constant `ψ = (1, 0)`, entry `0` of
+`D_{A'}(g ψ)(0)_0` is `8i` while entry `0` of `g (D_A ψ)(0)_0` is `2i`. -/
 theorem fundamental_fails_without_unitarity :
     fundamentalCovariantDerivative (matrixGaugeTransform (fun _ => twoId) contDiff_const su2Field)
         (fun _ => twoId *ᵥ ![1, 0]) 0 0 0 = 8 * Complex.I ∧
@@ -829,6 +884,261 @@ theorem fundamental_fails_without_unitarity :
     ring
   · simp [twoId, isz, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
+/-- **Mutant: drop unitarity in the matter law.** For `g = 2·1`, `su2Field` and
+`ψ = (1, 0)`, `D_{A'}(g ψ)(0)_0 ≠ g (D_A ψ)(0)_0`. -/
+theorem fundamental_not_covariant_without_unitarity :
+    fundamentalCovariantDerivative (matrixGaugeTransform (fun _ => twoId) contDiff_const su2Field)
+        (fun _ => twoId *ᵥ ![1, 0]) 0 0 ≠
+      twoId *ᵥ fundamentalCovariantDerivative su2Field (fun _ => ![1, 0]) 0 0 := by
+  intro h
+  have h0 := congrArg (fun v : Fin 2 → ℂ => v 0) h
+  simp only [fundamental_fails_without_unitarity.1, fundamental_fails_without_unitarity.2] at h0
+  norm_num [Complex.ext_iff] at h0
+
 end Controls
+
+/-! ## Instantiation checks -/
+
+section Checks
+
+open scoped Matrix Matrix.Norms.L2Operator
+
+/-- The components of `su2Field` lie in `su(2)` (anti-Hermitian and traceless). -/
+theorem su2Field_mem_su (x : Fin 4 → ℝ) (μ : Fin 4) :
+    (su2Field.toFun x μ)ᴴ = -su2Field.toFun x μ ∧ Matrix.trace (su2Field.toFun x μ) = 0 := by
+  obtain ⟨h1, h2, h3, h4⟩ := isx_isz_mem_su2
+  rw [← Matrix.star_eq_conjTranspose]
+  fin_cases μ <;> simp [su2Field, constGaugeField, h1, h2, h3, h4]
+
+/-- The group law with the `x`-dependent `rotFrame` after the constant gauge `iσ_x`:
+`iσ_x` then `rotFrame` is `rotFrame · iσ_x`. -/
+example (A : GaugeField (Matrix (Fin 2) (Fin 2) ℂ)) :
+    matrixGaugeTransform rotFrame rotFrame_contDiff
+        (matrixGaugeTransform (fun _ => isx) contDiff_const A) =
+      matrixGaugeTransform (fun x => rotFrame x * isx) (rotFrame_contDiff.mul contDiff_const) A :=
+  matrixGaugeTransform_mul contDiff_const rotFrame_contDiff (fun _ => isx_mem_unitaryGroup) A
+
+/-- The two-step transform of `gauge_order_matters` is the one-step transform by
+`rz · iσ_x`. -/
+example :
+    matrixGaugeTransform (fun _ => rz) contDiff_const
+        (matrixGaugeTransform (fun _ => isx) contDiff_const su2Field) =
+      matrixGaugeTransform (fun _ => rz * isx) (contDiff_const.mul contDiff_const) su2Field :=
+  matrixGaugeTransform_mul contDiff_const contDiff_const (fun _ => isx_mem_unitaryGroup) _
+
+/-- The inverse law at the `x`-dependent `rotFrame`, for every field. -/
+example (A : GaugeField (Matrix (Fin 2) (Fin 2) ℂ)) :
+    unitaryGaugeTransform (fun x => star (rotFrame x)) (contDiff_star_comp rotFrame_contDiff)
+        (matrixGaugeTransform rotFrame rotFrame_contDiff A) = A :=
+  unitaryGaugeTransform_star_comp rotFrame_contDiff rotFrame_mem_unitaryGroup A
+
+/-- `su(2)` preservation instantiated: the `rotFrame` transform of `su2Field` has
+anti-Hermitian, traceless components (its inhomogeneous term `−(∂g) g†` is the nonzero
+`pureGauge rotFrame`, `pureGauge_rotFrame_value`). -/
+example (x : Fin 4 → ℝ) (μ : Fin 4) :
+    ((matrixGaugeTransform rotFrame rotFrame_contDiff su2Field).toFun x μ)ᴴ =
+        -(matrixGaugeTransform rotFrame rotFrame_contDiff su2Field).toFun x μ ∧
+      Matrix.trace ((matrixGaugeTransform rotFrame rotFrame_contDiff su2Field).toFun x μ) = 0 :=
+  matrixGaugeTransform_mem_su rotFrame_contDiff rotFrame_mem_specialUnitaryGroup su2Field_mem_su
+    x μ
+
+/-- The `iff` used in the direction "not a solution": the `rotFrame` transform of
+`su2Field` is not a Yang–Mills solution. -/
+example : ¬ isYangMillsSolution ringBracket
+    (matrixGaugeTransform rotFrame rotFrame_contDiff su2Field) := fun h =>
+  su2Field_not_isYangMillsSolution
+    ((isYangMillsSolution_matrixGaugeTransform_iff rotFrame_contDiff rotFrame_mem_unitaryGroup
+      su2Field).1 h)
+
+/-- The pure gauge of the `x`-dependent `rotFrame` solves the Yang–Mills equation (and is
+nonzero, `pureGauge_rotFrame_ne_zero`). -/
+example : isYangMillsSolution ringBracket (pureGauge rotFrame rotFrame_contDiff) :=
+  pureGauge_isYangMillsSolution rotFrame_contDiff rotFrame_mem_unitaryGroup
+
+/-- Fundamental matter at the `x`-dependent `rotFrame`, for the constant `ψ = (1, 0)` (the
+rotated field `g ψ = (e^{ix₀}, 0)` varies with `x₀`; that description is not itself
+kernel-checked here). -/
+example (A : GaugeField (Matrix (Fin 2) (Fin 2) ℂ)) (x : Fin 4 → ℝ) (μ : Fin 4) :
+    fundamentalCovariantDerivative (matrixGaugeTransform rotFrame rotFrame_contDiff A)
+        (fun y => rotFrame y *ᵥ ![1, 0]) x μ =
+      rotFrame x *ᵥ fundamentalCovariantDerivative A (fun _ => ![1, 0]) x μ :=
+  fundamentalCovariantDerivative_gauge rotFrame_contDiff rotFrame_mem_unitaryGroup A
+    (differentiableAt_const _) μ
+
+/-- The generic matter law instantiated at left multiplication of `𝔸` on itself (for a
+matrix algebra `𝔸`, each column of a matrix-valued `ψ` is a fundamental matter field). -/
+example {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [StarRing 𝔸] [StarModule ℝ 𝔸]
+    [ContinuousStar 𝔸] {g : (Fin 4 → ℝ) → 𝔸} (hg : ContDiff ℝ ⊤ g)
+    (hu : ∀ x, g x ∈ unitary 𝔸) (A : GaugeField 𝔸) {ψ : (Fin 4 → ℝ) → 𝔸}
+    {x : Fin 4 → ℝ} (hψ : DifferentiableAt ℝ ψ x) (μ : Fin 4) :
+    repCovariantDerivative (ContinuousLinearMap.mul ℝ 𝔸) (unitaryGaugeTransform g hg A)
+        (fun y => g y * ψ y) x μ =
+      g x * repCovariantDerivative (ContinuousLinearMap.mul ℝ 𝔸) A ψ x μ :=
+  repCovariantDerivative_gauge (ContinuousLinearMap.mul ℝ 𝔸) (fun a b v => mul_assoc a b v)
+    hg hu A hψ μ
+
+end Checks
+
+#check @unitaryGaugeTransform_mul
+#check @unitaryGaugeTransform_one
+#check @unitaryGaugeTransform_star_comp
+#check @unitaryGaugeTransform_comp_star
+#check @unitaryGaugeTransform_neg
+#check @unitaryGaugeTransform_skewAdjoint
+#check @yangMillsCurrent_unitaryGaugeTransform
+#check @isYangMillsSolution_unitaryGaugeTransform_iff
+#check @isYangMillsSolution_matrixGaugeTransform_iff
+#check @repCovariantDerivative_gauge
+#check @fundamentalCovariantDerivative_gauge
+#check @trace_fderiv_mul_star_eq_zero
+#check @matrixGaugeTransform_mem_su
+#check @pureGauge_isYangMillsSolution
+#check @gauge_order_matters
+#check @isx_isz_orders_agree
+#check @mul_fails_without_unitarity
+#check @inverse_fails_without_unitarity
+#check @skewAdjoint_fails_without_unitarity
+#check @trace_ne_zero_for_U2_phase
+#check @fundamental_fails_without_unitarity
+#check @su2Field_not_isYangMillsSolution
+#check @fundamental_not_covariant_without_unitarity
+
+assert_no_sorry gaugeField_ext
+assert_no_sorry contDiff_star_comp
+assert_no_sorry unitaryGaugeTransform_congr
+assert_no_sorry unitaryGaugeTransform_mul
+assert_no_sorry unitaryGaugeTransform_one
+assert_no_sorry unitaryGaugeTransform_star_comp
+assert_no_sorry unitaryGaugeTransform_comp_star
+assert_no_sorry unitaryGaugeTransform_neg
+assert_no_sorry unitaryGaugeTransform_skewAdjoint
+assert_no_sorry unitary_conj_eq_zero_iff
+assert_no_sorry contDiff_fieldStrength
+assert_no_sorry yangMillsCurrent_unitaryGaugeTransform
+assert_no_sorry isYangMillsSolution_unitaryGaugeTransform_iff
+assert_no_sorry repCovariantDerivative
+assert_no_sorry fderiv_rep_apply
+assert_no_sorry repCovariantDerivative_gauge
+assert_no_sorry matrixGaugeTransform_mul
+assert_no_sorry matrixGaugeTransform_skewAdjoint
+assert_no_sorry isYangMillsSolution_matrixGaugeTransform_iff
+assert_no_sorry trace_fderiv_mul_star_eq_zero
+assert_no_sorry matrixGaugeTransform_trace
+assert_no_sorry matrixGaugeTransform_mem_su
+assert_no_sorry mulVecCLM
+assert_no_sorry mulVecCLM_apply
+assert_no_sorry fundamentalCovariantDerivative
+assert_no_sorry fundamentalCovariantDerivative_gauge
+assert_no_sorry unitaryGaugeTransform_const_toFun
+assert_no_sorry pureGauge
+assert_no_sorry pureGauge_toFun
+assert_no_sorry fieldStrength_zeroField
+assert_no_sorry isYangMillsSolution_zeroField
+assert_no_sorry pureGauge_fieldStrength
+assert_no_sorry pureGauge_isYangMillsSolution
+assert_no_sorry isz_mul_isx
+assert_no_sorry isx_isz_orders_agree
+assert_no_sorry rzc
+assert_no_sorry rz
+assert_no_sorry star_rz
+assert_no_sorry star_isx_eq
+assert_no_sorry rz_mem_specialUnitaryGroup
+assert_no_sorry rz_mem_unitaryGroup
+assert_no_sorry gauge_order_values
+assert_no_sorry gauge_order_matters
+assert_no_sorry mul_without_unitarity_values
+assert_no_sorry mul_fails_without_unitarity
+assert_no_sorry inverse_without_unitarity_value
+assert_no_sorry inverse_fails_without_unitarity
+assert_no_sorry linScale
+assert_no_sorry linScale_contDiff
+assert_no_sorry fderiv_linScale_zero
+assert_no_sorry linScale_transform_value
+assert_no_sorry skewAdjoint_fails_without_unitarity
+assert_no_sorry su2Field_yangMillsCurrent
+assert_no_sorry su2Field_not_isYangMillsSolution
+assert_no_sorry pureGauge_rotFrame_value
+assert_no_sorry pureGauge_rotFrame_ne_zero
+assert_no_sorry iId
+assert_no_sorry phaseFrame
+assert_no_sorry phaseFrame_contDiff
+assert_no_sorry phaseFrame_mem_unitaryGroup
+assert_no_sorry phaseFrame_not_mem_specialUnitaryGroup
+assert_no_sorry phaseFrame_zero
+assert_no_sorry fderiv_phaseFrame_zero
+assert_no_sorry trace_fails_for_U2_phase
+assert_no_sorry trace_ne_zero_for_U2_phase
+assert_no_sorry fundamental_fails_without_unitarity
+assert_no_sorry fundamental_not_covariant_without_unitarity
+assert_no_sorry su2Field_mem_su
+
+assert_pure_kernel gaugeField_ext
+assert_pure_kernel contDiff_star_comp
+assert_pure_kernel unitaryGaugeTransform_congr
+assert_pure_kernel unitaryGaugeTransform_mul
+assert_pure_kernel unitaryGaugeTransform_one
+assert_pure_kernel unitaryGaugeTransform_star_comp
+assert_pure_kernel unitaryGaugeTransform_comp_star
+assert_pure_kernel unitaryGaugeTransform_neg
+assert_pure_kernel unitaryGaugeTransform_skewAdjoint
+assert_pure_kernel unitary_conj_eq_zero_iff
+assert_pure_kernel contDiff_fieldStrength
+assert_pure_kernel yangMillsCurrent_unitaryGaugeTransform
+assert_pure_kernel isYangMillsSolution_unitaryGaugeTransform_iff
+assert_pure_kernel repCovariantDerivative
+assert_pure_kernel fderiv_rep_apply
+assert_pure_kernel repCovariantDerivative_gauge
+assert_pure_kernel matrixGaugeTransform_mul
+assert_pure_kernel matrixGaugeTransform_skewAdjoint
+assert_pure_kernel isYangMillsSolution_matrixGaugeTransform_iff
+assert_pure_kernel trace_fderiv_mul_star_eq_zero
+assert_pure_kernel matrixGaugeTransform_trace
+assert_pure_kernel matrixGaugeTransform_mem_su
+assert_pure_kernel mulVecCLM
+assert_pure_kernel mulVecCLM_apply
+assert_pure_kernel fundamentalCovariantDerivative
+assert_pure_kernel fundamentalCovariantDerivative_gauge
+assert_pure_kernel unitaryGaugeTransform_const_toFun
+assert_pure_kernel pureGauge
+assert_pure_kernel pureGauge_toFun
+assert_pure_kernel fieldStrength_zeroField
+assert_pure_kernel isYangMillsSolution_zeroField
+assert_pure_kernel pureGauge_fieldStrength
+assert_pure_kernel pureGauge_isYangMillsSolution
+assert_pure_kernel isz_mul_isx
+assert_pure_kernel isx_isz_orders_agree
+assert_pure_kernel rzc
+assert_pure_kernel rz
+assert_pure_kernel star_rz
+assert_pure_kernel star_isx_eq
+assert_pure_kernel rz_mem_specialUnitaryGroup
+assert_pure_kernel rz_mem_unitaryGroup
+assert_pure_kernel gauge_order_values
+assert_pure_kernel gauge_order_matters
+assert_pure_kernel mul_without_unitarity_values
+assert_pure_kernel mul_fails_without_unitarity
+assert_pure_kernel inverse_without_unitarity_value
+assert_pure_kernel inverse_fails_without_unitarity
+assert_pure_kernel linScale
+assert_pure_kernel linScale_contDiff
+assert_pure_kernel fderiv_linScale_zero
+assert_pure_kernel linScale_transform_value
+assert_pure_kernel skewAdjoint_fails_without_unitarity
+assert_pure_kernel su2Field_yangMillsCurrent
+assert_pure_kernel su2Field_not_isYangMillsSolution
+assert_pure_kernel pureGauge_rotFrame_value
+assert_pure_kernel pureGauge_rotFrame_ne_zero
+assert_pure_kernel iId
+assert_pure_kernel phaseFrame
+assert_pure_kernel phaseFrame_contDiff
+assert_pure_kernel phaseFrame_mem_unitaryGroup
+assert_pure_kernel phaseFrame_not_mem_specialUnitaryGroup
+assert_pure_kernel phaseFrame_zero
+assert_pure_kernel fderiv_phaseFrame_zero
+assert_pure_kernel trace_fails_for_U2_phase
+assert_pure_kernel trace_ne_zero_for_U2_phase
+assert_pure_kernel fundamental_fails_without_unitarity
+assert_pure_kernel fundamental_not_covariant_without_unitarity
+assert_pure_kernel su2Field_mem_su
 
 end PhysProof.YangMillsGaugeGroupAction
