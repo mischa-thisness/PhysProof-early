@@ -1,0 +1,56 @@
+import PhysProof.Physics.QFT.Constructive.WilsonTemporalSideOne
+
+/-! Mutant controls for WilsonTemporalSideOne (scratch, not committed as Lean source). -/
+
+namespace PhysProof.MutantCheck
+
+open MeasureTheory WilsonConfiguration WilsonGibbs LatticeRectangle WilsonPlaquetteGraph
+open WilsonTorusSymmetry WilsonTemporalTransfer WilsonTemporalGroundState
+open WilsonTemporalGaugeCovariance PhysProof.WilsonTemporalSideOne
+
+-- M1 (must fail): the commutator is the identity (commuting pair). Same tactic as the real proof.
+example : ((dElt * jElt * dElt⁻¹ * jElt⁻¹ : GaugeGroup 2) : Matrix (Fin 2) (Fin 2) ℂ) = 1 := by
+  rw [commutator_dElt_jElt]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp
+
+-- M1 refuted in the kernel.
+example : ((dElt * jElt * dElt⁻¹ * jElt⁻¹ : GaugeGroup 2) : Matrix (Fin 2) (Fin 2) ℂ) ≠ 1 := by
+  rw [commutator_dElt_jElt]
+  intro h
+  have := congrFun (congrFun h 0) 0
+  norm_num at this
+
+-- M2 (must fail): the diagonal (flipTwo) slice has positive action on the one-site torus.
+example : 0 < spatialAction
+    (fun _ => WilsonTransferL2Strict.flipTwo (by norm_num) : Slice 3 2 1) := by
+  unfold spatialAction
+  refine WilsonTransferL2Strict.wilsonGibbsAction_pos_of_mem _ _
+    (plaqTuple (WilsonFiniteTorusSign.originPlaquette (L := 1) (le_refl 2)))
+    (WilsonTransferL2Strict.plaqTuple_mem_torusPlaquettes _) ?_
+  unfold plaqAction plaqObservable
+  rw [plaqHolonomy_side_one, mul_inv_cancel_right, mul_inv_cancel]
+  norm_num [Matrix.trace_one]
+
+-- M3 (must fail): drop `β ≠ 0` from the side-one decision, at β = 0.
+example : (∃ r : ℝ, realTemporalTransfer 2 2 1 0 (realOne 2 2 1) = r • realOne 2 2 1) ↔
+    2 < 2 :=
+  realOne_eigen_iff_of_ne_zero (by norm_num) (by norm_num)
+
+-- M4 (must fail): drop `2 ≤ N` from non-degeneracy, at N = 1.
+example : ¬ ∃ v : RealSliceState 1 2 1, ∀ w : RealSliceState 1 2 1, ∃ a : ℝ, w = a • v :=
+  realSliceState_not_line_of_two_le (by norm_num)
+
+-- M5 (must fail): every slice on the one-site torus has zero action (SU(3), ds = 2).
+example : ∀ U : Slice 3 2 1, spatialAction U = 0 := fun U =>
+  spatialAction_side_one_eq_zero_of_commute (by norm_num) U fun e e' => by
+    rw [Commute, SemiconjBy]
+    simp
+
+-- M5 refuted in the kernel.
+example : ¬ ∀ U : Slice 3 2 1, spatialAction U = 0 := fun h => by
+  obtain ⟨U₀, hU₀⟩ := exists_spatialAction_pos_side_one (N := 3) (ds := 2) (by norm_num) le_rfl
+  rw [h U₀] at hU₀
+  exact lt_irrefl 0 hU₀
+
+end PhysProof.MutantCheck

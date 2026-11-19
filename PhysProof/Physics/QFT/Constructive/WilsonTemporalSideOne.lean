@@ -15,8 +15,9 @@ One-line answer: for the temporal-gauge slice operators of `WilsonTemporalTransf
 that were proved only for side `L ≥ 2`, or only for `SU(2)`, now hold for every side `L ≠ 0`
 (the one-site torus `L = 1` included) and every `SU(N)` with `N ≥ 2`: with plaquettes
 (`2 ≤ ds`) and `β ≠ 0` the constant state is not an eigenvector, so it is not the ground state;
-real `L²` of the slice space is not a line, so the gap clause of the ground-state theorem has
-content; and the gauge-invariant (group-level Gauss-law) subspace is proper (`0 < ds`).
+real `L²` of the slice space is not a line (`ds ≠ 0`), so the gap clause of the ground-state
+theorem has content; and the gauge-invariant (group-level Gauss-law) subspace is proper
+(`0 < ds`).
 
 ## The mechanism
 
@@ -26,15 +27,17 @@ plaquette. At `L = 1` no link occurs once: every shift returns to the only site
 (`WilsonFiniteTorusSign.side_one_repeated_links`), and the plaquette in the `(μ, ν)` plane has
 holonomy `U_μ U_ν U_μ⁻¹ U_ν⁻¹`, a group commutator (`plaqHolonomy_side_one`). So the witness
 here is non-commutative and translation invariant: every link in direction `0` is `a`, every
-other link is `b`. Then every plaquette in the `(0, 1)` plane has holonomy `a b a⁻¹ b⁻¹`, on
-every side `L`. With `a`, `b` the block embeddings into `SU(N)` (`embedTwo`, built from
-`SpecialUnitaryBlock.embed`) of `diag(i, -i)` and `[[0, 1], [-1, 0]]`, whose `SU(2)` commutator
-is `-1` (`commutator_dElt_jElt`), the commutator has real trace `N - 4`
-(`exists_normalizedTrace_commutator`), so the plaquette contributes `4 / N > 0`.
+other link is `b`. Then the origin plaquette of the `(0, 1)` plane has holonomy `a b a⁻¹ b⁻¹`
+on every side `L`, since its links in directions `0` and `1` are `a` and `b` wherever they sit
+(the proof uses only this one plaquette). With `a`, `b` the block embeddings into `SU(N)`
+(`embedTwo`, built from `SpecialUnitaryBlock.embed`) of `diag(i, -i)` and `[[0, 1], [-1, 0]]`,
+whose `SU(2)` commutator is `-1` (`commutator_dElt_jElt`), the commutator has normalized real
+trace `(N - 4) / N` (`exists_normalizedTrace_commutator`), so the plaquette contributes
+`4 / N > 0`.
 
-The same pair gives a gauge-variant state on every side: a constant gauge `b` conjugates every
-link by `b`, and the continuous state `F(U) = ntr(a · U_e)` reads `1` at the slice `U ≡ a⁻¹` and
-`(N - 4) / N` after the gauge.
+The same pair gives a gauge-variant state on every side (`0 < ds`): a constant gauge `b`
+conjugates every link by `b`, and the continuous state `F(U) = ntr(a · U_e)` on the link
+`e = (0, 0)` reads `1` at the slice `U ≡ a⁻¹` and `(N - 4) / N` after the gauge.
 
 ## Main results
 
@@ -45,11 +48,13 @@ link by `b`, and the continuous state `F(U) = ntr(a · U_e)` reads `1` at the sl
    every `β ≠ 0`), `groundState_ne_realOne_of_ne_zero` (`2 ≤ ds`, every `β ≠ 0`),
    `temporalTransfer_unitState_eigen_iff_of_ne_zero` and its eigenvector form
    `temporalTransfer_hasEigenvector_unitState_iff_of_ne_zero` (complex operator, `0 < β`). In
-   each, the constant state is an eigenvector, or the ground state, exactly when `ds < 2`. They
-   combine `exists_spatialAction_pos_of_ne_zero` with
-   `WilsonTemporalVacuum.realTemporalTransfer_realOne_ne_smul` and
-   `WilsonTemporalConstantState.temporalTransfer_unitState_ne_smul`, which need only some slice
-   with positive action. These extend `WilsonTemporalVacuum.realOne_eigen_iff`,
+   the iff statements the constant state is an eigenvector, or equals a given unit,
+   almost-everywhere positive eigenvector for `‖T‖`, exactly when `ds < 2`. They combine
+   `exists_spatialAction_pos_of_ne_zero` with
+   `WilsonTemporalVacuum.realTemporalTransfer_realOne_ne_smul` (`0 < N`, `β ≠ 0`) and
+   `WilsonTemporalConstantState.temporalTransfer_unitState_ne_smul` (`0 < N`, `0 < β`), which
+   need, besides these, only some slice with positive action and no condition on `L`. These
+   extend `WilsonTemporalVacuum.realOne_eigen_iff`,
    `groundState_eq_realOne_iff`, `groundState_ne_realOne` and
    `WilsonTemporalConstantState.temporalTransfer_unitState_eigen_iff` from `2 ≤ L`.
 3. **Non-degeneracy for every `SU(N)`, `N ≥ 2`** (`ds ≠ 0`, every `L ≠ 0`):
@@ -63,15 +68,17 @@ link by `b`, and the continuous state `F(U) = ntr(a · U_e)` reads `1` at the sl
    `2 ≤ N`, `0 < ds`, every `L ≠ 0`), extending
    `WilsonTemporalGaugeCovariance.gaugeInvariantSubspace_ne_top` (`2 ≤ L`) and
    `gaugeInvariantSubspace_two_ne_top` (`N = 2`). With
-   `WilsonTemporalVacuum.exists_gaugeInvariant_groundState`, the gauge-invariant ground state
-   lies in this proper subspace (`vacuum_gaugeInvariance_nonvacuous_of_two_le`, every real `β`).
+   `WilsonTemporalVacuum.exists_gaugeInvariant_groundState`, a unit, almost-everywhere
+   positive ground state of the real operator, included in complex `L²`, lies in this proper
+   subspace (`vacuum_gaugeInvariance_nonvacuous_of_two_le`, every real `β`).
 
 ## Controls
 
 * **Non-commutativity is needed at `L = 1`**: a slice whose links pairwise commute has zero
   spatial action on the one-site torus (`spatialAction_side_one_eq_zero_of_commute`, `N ≠ 0`).
-  This covers every diagonal slice and every slice built from `1` and `flipTwo`, in particular
-  the isolated-link witness of `WilsonTemporalConstantState`.
+  This covers every diagonal slice and every slice whose links are `1` or `flipTwo`, such as
+  the identity slice with one link set to `flipTwo` (the shape of the `L ≥ 2` witness of
+  `WilsonTemporalConstantState.exists_spatialAction_pos`).
 * **`β ≠ 0` is needed** at `L = 1`: at `β = 0`, `N = ds = 2` the constant state is an eigenvector
   (`realOne_eigen_iff_fails_at_zero_coupling_side_one`); the complex operator fixes it there
   (example).
@@ -80,7 +87,7 @@ link by `b`, and the continuous state `F(U) = ntr(a · U_e)` reads `1` at the sl
   `L²` is a line (`realSliceState_line_of_subsingleton`), and the gauge-invariant subspace is
   everything (`WilsonTemporalGaugeCovariance.gaugeInvariantSubspace_N_one`, example).
 * **A negative gap bound is impossible** for every `SU(N)`, `N ≥ 2`, `ds ≠ 0`
-  (`not_negative_gapBound_of_two_le`); it holds in the one-point model `ds = 0`
+  (`not_negative_gapBound_of_two_le`); the same mutant is true in the one-point model `ds = 0`
   (`WilsonTemporalGroundState.negative_gapBound_of_ds_zero`).
 * **`2 ≤ ds` is needed** in result 1: at `ds = 1`, `L = 1` no slice has positive action (example).
 
@@ -94,10 +101,11 @@ link by `b`, and the continuous state `F(U) = ntr(a · U_e)` reads `1` at the sl
   in `L`, `N` or `β`.
 * **At `2 ≤ ds` the ground state is not identified** beyond "not the constant state", and the
   spatial action of the witness is not optimized: only positivity is used.
-* **Finite volume, one slice.** At `L = 1` the torus has one site and `ds` links; the spatial
-  action is then a sum over planes of `1 - ntr` of link commutators. *Motivation, not a theorem
-  here:* this is the form of a single-site reduced (Eguchi–Kawai type) action; no statement
-  below concerns that model, large `N`, or volume independence.
+* **Finite volume, one slice.** At `L = 1` the torus has one site and `ds` links, and by
+  `plaqHolonomy_side_one` each plaquette term of the spatial action is `1 - ntr` of a
+  commutator of two links. *Motivation, not a theorem here:* this is the form of a single-site
+  reduced (Eguchi–Kawai type) action; no statement below concerns that model, large `N`, or
+  volume independence.
 * The complex statements need `0 < β` (the complex operator `temporalTransfer` is defined for
   `0 ≤ β`, and `β = 0` is excluded by the control); the real statements hold at every `β ≠ 0`.
 * `exists_normalizedTrace_commutator` records only the trace of the commutator; in its proof the
@@ -205,8 +213,8 @@ theorem plaqHolonomy_side_one (U : Slice N ds 1) (p : TorusPlaq ds 1) :
 
 /-- **Some slice has positive spatial action, on every side `L ≠ 0`** (`2 ≤ N`, `2 ≤ ds`). The
 witness is translation invariant: every link in direction `0` is `a`, every other link is `b`,
-for the pair `a, b` of `exists_normalizedTrace_commutator`. Every plaquette in the `(0, 1)` plane
-then has the holonomy `a b a⁻¹ b⁻¹`, whatever `L` is, and contributes `4 / N`. At `L = 1` the
+for the pair `a, b` of `exists_normalizedTrace_commutator`. The origin plaquette of the `(0, 1)`
+plane then has the holonomy `a b a⁻¹ b⁻¹`, whatever `L` is, and contributes `4 / N`. At `L = 1` the
 isolated-link witness of `WilsonTemporalConstantState.exists_spatialAction_pos` is not available
 (`WilsonFiniteTorusSign.side_one_repeated_links`); this one needs no isolated link. -/
 theorem exists_spatialAction_pos_of_ne_zero (hN : 2 ≤ N) (hds : 2 ≤ ds) :
@@ -484,9 +492,9 @@ theorem gaugeInvariantSubspace_ne_top_of_two_le (hN : 2 ≤ N) (hds : 0 < ds) :
 `0 < ds`, every `L ≠ 0`, every real `β`): the unit, almost-everywhere positive ground state `v₀`
 of the real operator, included in complex `L²`, is gauge invariant
 (`WilsonTemporalVacuum.exists_gaugeInvariant_groundState`), and the gauge-invariant subspace is
-not everything. Extends `WilsonTemporalVacuum.vacuum_gaugeInvariance_nonvacuous` (`2 ≤ L`) to
-`L = 1`; the witness gauge of that theorem is replaced by the constant gauge of
-`gaugeInvariantSubspace_ne_top_of_two_le`. -/
+not everything. This is the every-side counterpart of the subspace clauses of
+`WilsonTemporalVacuum.vacuum_gaugeInvariance_nonvacuous` (which needs `2 ≤ L`); that theorem's
+clauses about its witness gauge operator `originFlipGauge` are not restated. -/
 theorem vacuum_gaugeInvariance_nonvacuous_of_two_le (hN : 2 ≤ N) (hds : 0 < ds) (β : ℝ) :
     ∃ v₀ : RealSliceState N ds L, ‖v₀‖ = 1 ∧
       realTemporalTransfer N ds L β v₀ = ‖realTemporalTransfer N ds L β‖ • v₀ ∧
@@ -626,7 +634,11 @@ assert_pure_kernel vacuum_gaugeInvariance_nonvacuous_of_two_le
 assert_pure_kernel realOne_eigen_iff_fails_at_zero_coupling_side_one
 assert_pure_kernel realOne_eigen_iff_fails_at_N_one_side_one
 
+#print axioms embedTwo
+#print axioms trace_embedTwo
+#print axioms commutator_dElt_jElt
 #print axioms exists_normalizedTrace_commutator
+#print axioms plaqHolonomy_side_one
 #print axioms exists_spatialAction_pos_of_ne_zero
 #print axioms exists_spatialAction_pos_side_one
 #print axioms spatialAction_side_one_eq_zero_of_commute
@@ -636,6 +648,7 @@ assert_pure_kernel realOne_eigen_iff_fails_at_N_one_side_one
 #print axioms temporalTransfer_unitState_eigen_iff_of_ne_zero
 #print axioms temporalTransfer_hasEigenvector_unitState_iff_of_ne_zero
 #print axioms realSliceState_not_line_of_two_le
+#print axioms exists_ne_zero_inner_eq_zero_of_two_le
 #print axioms temporalSlice_groundState_gap_nonvacuous_of_two_le
 #print axioms not_negative_gapBound_of_two_le
 #print axioms realSliceState_line_of_subsingleton
