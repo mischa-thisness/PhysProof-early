@@ -23,8 +23,9 @@ every field printed here.
 * The upward edges computed from the `.olean` headers of every loaded module (`import PhysProof`
   loads all of them) equal the 16 edges of `.architecture-layers-baseline.json`, in both
   directions. A mutant baseline with one edge dropped is rejected (control below).
-* The per-edge summary and the `RegionCapacity → DirichletBox` detail equal the text pinned in
-  the `#guard_msgs` blocks below.
+* The per-edge summary, the `RegionCapacity → DirichletBox` detail, and what `RegionCapacity`
+  still names from above its layer under each heal's layer assignment (§4b) equal the text
+  pinned in the `#guard_msgs` blocks below.
 * Deletion trials (`heal-trial.py`, results in `trials.json`): for every trial that failed,
   every unknown name the elaborator reported is classified against the census, and no name is
   `crossing-not-in-terms` (a source-level dependency inside a declaration that the kernel scan
@@ -260,6 +261,64 @@ run_cmd liftCoreM do
       (importers: {s ", " ((sortedStrings importers).toList.map fun x => short x.toName)})",
      s!"RegionCapacity's other upward uses: {s ", " otherNamed.toList |>.replace "PhysProof." ""} \
       ({s ", " otherMods.toList})"])
+
+/-! ### 4b. What RegionCapacity still names from above its layer after each heal (pinned)
+
+`moduleReport` and `upwardEdges` re-run on the same import graph with the layer each heal would
+assign: `DirichletBox` at L2 (sink) or `RegionCapacity` at L3 (lift). Module names and import
+lines are unchanged, so this models a move by its layer only, not a checked refactor. The
+push-down is not modelled: it moves the 8 declarations of the move set above, which contain the
+4 that `RegionCapacity` names, so `RegionCapacity`'s residual after it is the sink's. `E12` is
+`ObjectivityBound → BekensteinBound`, which no heal of E13 moves. -/
+
+/--
+info: base (gate layers): RegionCapacity at L2 names above L2:
+  DirichletEigenmode, DirichletEigenmode.freq_ge, bekensteinBound,
+  sinMode, sinMode_abs_k
+  move set 9/219; upward edges 16
+  removed: none; added: none; E12 still upward: yes
+sink DirichletBox to L2: RegionCapacity at L2 names above L2:
+  bekensteinBound
+  move set 1/16; upward edges 15
+  removed: RegionCapacity -> DirichletBox; added: none; E12 still upward: yes
+lift RegionCapacity to L3: RegionCapacity at L3 names above L3:
+  none
+  move set 0/0; upward edges 15
+  removed: RegionCapacity -> DirichletBox; added: none; E12 still upward: yes
+-/
+#guard_msgs in
+run_cmd liftCoreM do
+  let g := importGraph (← getEnv)
+  let a := `PhysProof.Foundations.QuantumDarwinism.RegionCapacity
+  let b := `PhysProof.Physics.Quantum.DirichletBox
+  let e12 := (`PhysProof.Foundations.QuantumDarwinism.ObjectivityBound,
+    `PhysProof.Physics.Quantum.BekensteinBound)
+  let short (s : String) : String := ((s.replace "PhysProof." "").replace
+    "Foundations.QuantumDarwinism." "").replace "Physics.Quantum." ""
+  let edge (e : Name × Name) : String := s!"{short (toString e.1)} -> {short (toString e.2)}"
+  let list (xs : List String) : String :=
+    if xs.isEmpty then "none" else String.intercalate ", " xs
+  let sinkL : Name → Option Nat := fun m => if m == b then some 2 else gateLayer m
+  let liftL : Name → Option Nat := fun m => if m == a then some 3 else gateLayer m
+  let base := upwardEdges g gateLayer
+  let mut lines : Array String := #[]
+  for (label, layer) in [("base (gate layers)", gateLayer), ("sink DirichletBox to L2", sinkL),
+      ("lift RegionCapacity to L3", liftL)] do
+    let la := (layer a).getD 0
+    let r ← moduleReport layer a
+    let named := ((r.getObjValAs? (Array String) "namedAbove").toOption).getD #[]
+    let named := named.toList.map short
+    let mv := (r.getObjVal? "moveSet").toOption.getD Json.null
+    let nat (k : String) : Nat := ((mv.getObjValAs? Nat k).toOption).getD 0
+    let es := upwardEdges g layer
+    lines := lines.push s!"{label}: RegionCapacity at L{la} names above L{la}:"
+    lines := lines.push s!"  {list (named.take 3)}{if named.length > 3 then "," else ""}"
+    unless named.length ≤ 3 do lines := lines.push s!"  {list (named.drop 3)}"
+    lines := lines.push s!"  move set {nat "declCount"}/{nat "lines"}; upward edges {es.size}"
+    lines := lines.push (s!"  removed: {list ((base.filter (!es.contains ·)).toList.map edge)}; " ++
+      s!"added: {list ((es.filter (!base.contains ·)).toList.map edge)}; " ++
+      s!"E12 still upward: {if es.contains e12 then "yes" else "no"}")
+  logInfo (String.intercalate "\n" lines.toList)
 
 /-! ## 5. Deletion trials against the census (enforced and pinned)
 

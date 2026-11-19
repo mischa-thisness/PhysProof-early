@@ -20,8 +20,8 @@
   },
   {
    "path": "META/s1062-w4-upward-edge-census/UpwardEdgeCensus.lean",
-   "sha256": "7f8cf1fcdf3868992db1d3257951884261d323b3bc87ec40b2e7362b360d8b4e",
-   "lines": 302
+   "sha256": "25151ac9337170614b5a98f149c9c9acaa1791efd710fc52335cfbd3c1cbb0aa",
+   "lines": 361
   },
   {
    "path": "META/s1062-w4-upward-edge-census/controls/CtrlTop.lean",
@@ -55,8 +55,8 @@
   },
   {
    "path": "META/s1062-w4-upward-edge-census/README.md",
-   "sha256": "e2515fc13df210b63b92a852dfc3ede68c826362bec2f6a29c99db6cf05ca275",
-   "lines": 216
+   "sha256": "e28f098a8214ffe3b41437c0744b8adeba6b336dae1e974b689c101a2e68c706",
+   "lines": 259
   },
   {
    "path": "META/s1062-w4-upward-edge-census/trials/T0a-harness-unmodified-copy.out",
@@ -203,7 +203,7 @@
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-upward-edge-healing-census-2026-11-19 META/s1062-w4-upward-edge-census/UpwardEdgeCensus.lean > META/s1062-w4-upward-edge-census/census.out",
    "exit_code": 0,
-   "output_tail": "first lines: LAYERS-MATCH 16 top directories\nEDGES-MATCH 16 upward edges, olean headers = baseline\nEDGE-CENSUS {\"crossingConstCount\":0,\"crossingDecls\":[],\"declsOfTargetNamed ... (42 data lines: 16 EDGE-CENSUS, 14 MODULE-CENSUS, 12 TRIAL-CHECK; no warning or error line; all #guard_msgs blocks matched)"
+   "output_tail": "first lines: LAYERS-MATCH 16 top directories\nEDGES-MATCH 16 upward edges, olean headers = baseline\nEDGE-CENSUS {\"crossingConstCount\":0,\"crossingDecls\":[],\"declsOfTargetNamed ... (42 data lines: 16 EDGE-CENSUS, 14 MODULE-CENSUS, 12 TRIAL-CHECK; no warning or error line; all #guard_msgs blocks matched, including the repair round's new section 4b). Repair round: re-run against main at dbdf44b2b (git diff 2bba46ffd dbdf44b2b -- PhysProof PhysProof.lean is empty); stderr empty; census.out byte-identical to the committed one."
   },
   {
    "command": "python3 META/s1062-w4-upward-edge-census/heal-trial.py (from the worktree root; each trial = lean-check of a copy under .scratch-work/trials/)",
@@ -283,6 +283,12 @@
    "kind": "cross-validation (UpwardEdgeCensus.lean section 5, enforced + pinned)",
    "expected": "no unknown name of a failed trial is crossing-not-in-terms or unresolved",
    "observed": "12 failed trials: classes crossing, command-level (T1, T7, T8), cascade, namespace (T10: open PhysProof.Awareness) only"
+  },
+  {
+   "name": "mutant pin (repair round): census claims bekensteinBound stays above RegionCapacity's layer under the lift",
+   "kind": "negative control (scratch copy .scratch-work/MutantCensusLiftResidual.lean of UpwardEdgeCensus.lean with section 4b's lift lines replaced by the earlier unqualified claim)",
+   "expected": "#guard_msgs fails on exactly the two replaced lines",
+   "observed": "exit 1; one error, MutantCensusLiftResidual.lean:289:0 'Docstring on `#guard_msgs` does not match generated message'; diff '-   bekensteinBound' / '-   move set 1/16; upward edges 15' / '+   none' / '+   move set 0/0; upward edges 15'; every other line of the block matched"
   }
  ],
  "declarations": [
@@ -298,8 +304,9 @@
  "results": {
   "edges_verified": "16 live upward edges from the .olean headers = the 16 of .architecture-layers-baseline.json, both directions (enforced); layer table = the gate script's LAYERS (enforced)",
   "verdicts": "1 redundant (E06, bookkeeping only: PredictionEquivalence still names landauerBound/landauerBound_pos through BekensteinBound); 3 whose source module compiles without the import line (trials T3, T5c, T6 for E07, E08, E09; importers not recompiled, and neither scan finds an importer naming anything removed); 3 commands-only (E01: 3 assertion lines, E14: one example, E15: one #check; trials with those lines deleted compile); 9 carry declarations, move sets 2/14 (E02), 2/17 (E03), 2/20 (E16), 2/25 (E12), 4/45 (E05), 9/203 (E11), 8/203 (E13), 18/432 (E10), 22/484 (E04; 26/610 with NeuralGapDetection's needs)",
-  "s917_edge": "RegionCapacity names DirichletEigenmode (12 users), DirichletEigenmode.freq_ge (3), sinMode (7), sinMode_abs_k (4); move set 8 of DirichletBox's 9 declarations (203 of 207 declaration lines), only DirichletEigenmode.quantized left behind; sink DirichletBox: 0 blockers (imports Mathlib and Util only; importers PhysProof.lean and RegionCapacity); lift RegionCapacity: 0 blockers (only the root imports it); RegionCapacity also names bekensteinBound via ObjectivityBound (E12), so no heal of E13 alone removes its Physics dependence (full: 9 declarations / 219 lines)",
-  "side_observation": "BornRuleFromBits' module docstring says it depends on HilbertSpaceQM for QM infrastructure; no HilbertSpaceQM declaration crosses and it compiles without the import (T5c). Not acted on."
+  "s917_edge": "RegionCapacity names DirichletEigenmode (12 users), DirichletEigenmode.freq_ge (3), sinMode (7), sinMode_abs_k (4); move set 8 of DirichletBox's 9 declarations (203 of 207 declaration lines), only DirichletEigenmode.quantized left behind; sink DirichletBox: 0 blockers (imports Mathlib and PhysProof.Util.AssertPureKernel only; importers PhysProof.lean and RegionCapacity); lift RegionCapacity: 0 blockers (only the root imports it); push down the 8 declarations: no blocker either. RegionCapacity also names bekensteinBound (Physics.Quantum.BekensteinBound, L3), reached via ObjectivityBound (E12). Base total above L2: 9 declarations / 219 lines (the 8 plus bekensteinBound).",
+  "side_observation": "BornRuleFromBits' module docstring says it depends on HilbertSpaceQM for QM infrastructure; no HilbertSpaceQM declaration crosses and it compiles without the import (T5c). Not acted on.",
+  "s917_residual_after_heal": "Pinned in UpwardEdgeCensus.lean section 4b by re-running moduleReport and upwardEdges with each heal's layer assignment on the unchanged import graph: sink (DirichletBox at L2): RegionCapacity at L2 still names bekensteinBound above its layer, residual 1 declaration / 16 lines; lift (RegionCapacity at L3): it names nothing above L3 (bekensteinBound is lateral), move set 0/0; both: upward edges 16 -> 15, E13 removed, none added, E12 ObjectivityBound -> BekensteinBound still registered. Push-down not modelled (it creates a module); its residual for RegionCapacity equals the sink's because the 8 moved declarations contain the 4 RegionCapacity names."
  },
  "limitations": [
   "Kernel terms and .ilean references do not see `open` of a namespace only the target provides (T10 shows one), notation/macros expanding to nothing from the target, options or attributes.",
@@ -308,15 +315,40 @@
   "rootDecl groups auxiliary constants by name prefix and declaration ranges; auxiliary lemmas generated in the source module for a target declaration (e.g. PhysProof.sinMode.congr_simp) count as users.",
   "Trials T1b, T7b, T8b delete body lines by base line numbers; heal-trial.py refuses to run if those lines changed.",
   "Layer conventions beyond the gate (docs/ARCHITECTURE.md, dashboard ids, atlas paths, references to module paths outside Lean) are not measured; whether a resonator ODE belongs in Analysis or Foundations is not addressed.",
-  "Where the commands of E01/E14/E15 should live if removed (the E01 assertions guard a Targets theorem) is not measured."
+  "Where the commands of E01/E14/E15 should live if removed (the E01 assertions guard a Targets theorem) is not measured.",
+  "Section 4b models a heal by reassigning one module's layer on the unchanged import graph; it renames no module, rewrites no import, and does not model the push-down (a new module)."
  ],
  "uncertainty": [
   "The .ilean files are read from main's build (via the search path); they were produced by the same build as the .oleans, and main's PhysProof sources equal the base (git diff 2bba46ffd HEAD -- PhysProof PhysProof.lean is empty on main).",
   "The E08 verdict 'retarget-only' is the kernel scan's; the trial shows the stronger fact that the import is deletable as written. The scan's crossing set can overstate necessity when instance resolution has substitutes.",
   "The first two live-feed events were emitted with --plg-conf 4 (the flag is 0-100); their analogies were meant at about 70. The 'struggle' type is deprecated (emit.sh warned) but was requested.",
-  "A first live-feed 'surprise' event miscounted the PredictionEquivalence edges; a follow-up 'discovery' event corrected it."
+  "Live-feed event 9b3054b3 (surprise) double-counted a PredictionEquivalence edge among the 5 'no constant crosses' edges; event f00883f1 (discovery) corrected it.",
+  "Live-feed event 7a3fbf15 (first-pass discovery) said '6 edges carry real upward constants'; the first-pass output (.scratch-work/census1.out) and the final census.out both have 9 upward-constants-cross edges, so the event's categories summed to 13, not 16 (9 + 1 redundant + 1 Mathlib-only + 5 with no crossing constant). Corrected by repair event d0bbacff and in README 'Corrections'.",
+  "Live-feed event 13b2345d (insight) said the .ilean instrument 'predicted' the three commands-only edges. It was added after T7 and T8 had run and failed (scratch times: trial log 00:21, first census with .ilean references 00:32, UTC-7; T1's failure was predicted from reading the source), so it was a classification after the fact. Its '9 failed trials' are the 9 failed trials that are not commands-only (T9-T17; the classifier covered all 12), and one unknown name among them is outside the crossing set: T10's open PhysProof.Awareness (class namespace). Corrected by repair event d0bbacff.",
+  "Live-feed event 990c5561 (explain) said DirichletBox imports only Mathlib; it imports Mathlib and PhysProof.Util.AssertPureKernel (L0). The gate conclusion (no import above L2) is unchanged; README and pinned section 4 were already right.",
+  "Live-feed event d3241c44 (pattern) called E08's crossing constants 'C*-module instances'; they are two classes (CStarModule, CommCStarAlgebra) and two instances (WithCStarModule.instCStarModuleComplex, instCommCStarAlgebraComplex).",
+  "Live-feed event bd40cbf2 (calibration) listed RegionCapacity's bekensteinBound use next to the three heals without saying which heals it survives, and the first README/receipt said no heal of E13 removes it, with 9/219 to make RegionCapacity free of upward dependencies. That holds for the sink and the push-down only (residual 1 declaration / 16 lines; 9/219 is the pre-heal total); under the lift the use is lateral. Fixed in README, results and pinned section 4b.",
+  "Commit 0ab23d655's message says four of the 16 lines 'carry nothing (one redundant, three whose deletion compiles)'. E08's line carries 4 Mathlib C*-module constants into the kernel terms; elaboration finds substitutes without it (T5c). The commit is pushed and is not rewritten; README's E08 row is precise.",
+  "README's E14 row said the forwarding example names '5 Targets constants'; 3 are in Targets.ItFromBitBridge and 2 (FiniteSpectrum, FiniteSpectrumHasGap) in Foundations.ItFromBit, all reached only through this import (T7 fails on all 5). Fixed."
  ],
  "process_notes": "Scratch files under .scratch-work/ (untracked): throwaway text parser of imports (premise check), census drafts, trial copies, mutant pins. Commit message and README name the decision id; no in-tree file was touched.",
- "events_emitted": 10,
- "events_note": "Counted in the main checkout's JOURNAL/events/1062/ by investigation_id claude-w4-upward-edge-healing-census-2026-11-19 (strategy, discovery, surprise, insight, discovery, pattern, connection, explain, struggle, calibration)."
+ "events_emitted": 13,
+ "events_note": "Counted in the main checkout's JOURNAL/events/1062/ by investigation_id claude-w4-upward-edge-healing-census-2026-11-19: first round 10 (strategy, discovery, surprise, insight, discovery, pattern, explain, connection, struggle, calibration); repair round 3 (strategy f418a2bc, discovery 2d1cc991, discovery d0bbacff).",
+ "repair_round": {
+  "findings": 5,
+  "fixed": [
+   "claims/minor event 7a3fbf15 count: receipt uncertainty entry, README Corrections, correction event d0bbacff",
+   "claims/minor event 13b2345d retrodiction and T10 namespace exception: receipt uncertainty entry, README Corrections, correction event d0bbacff",
+   "claims/minor README E14 row: reworded to 5 constants reached only through this import (3 Targets, 2 Foundations.ItFromBit), checked against census.out sourceRefsInCommandsOnly and trial T7",
+   "claims/minor s917 residual framing: README bullet and receipt results qualified per heal, and the qualification is now computed and pinned (UpwardEdgeCensus.lean section 4b) with a negative control (mutant pin of the old claim fails on exactly the two lines)",
+   "claims/minor event 990c5561 and commit 0ab23d655 wording: receipt uncertainty entries and README Corrections"
+  ],
+  "changed_files": [
+   "META/s1062-w4-upward-edge-census/UpwardEdgeCensus.lean",
+   "META/s1062-w4-upward-edge-census/README.md",
+   "META/s1062-w4-upward-edge-census/receipt.json"
+  ],
+  "declarations_added": 0,
+  "note": "Section 4b is a #guard_msgs-pinned run_cmd, not a declaration; declarations_count stays 44. census.out regenerated byte-identical."
+ }
 }

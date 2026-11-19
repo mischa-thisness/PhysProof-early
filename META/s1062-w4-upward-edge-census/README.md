@@ -25,7 +25,9 @@ is the import line needed at all, and how much would have to move, and where, fo
   with one edge dropped is rejected).
 * The scanner's layer table equals the gate script's `LAYERS` (enforced: read from the script).
 * Main's build matches the base: `git diff 2bba46ffd HEAD -- PhysProof PhysProof.lean` is
-  empty on main, and the root `.olean` was built after the base commit.
+  empty on main, and the root `.olean` was built after the base commit. The repair round
+  re-ran `UpwardEdgeCensus.lean` against main at `dbdf44b2b` (the same diff is empty there);
+  `census.out` came out byte-identical.
 
 ## Instruments
 
@@ -69,7 +71,7 @@ moving `A` up to `B`'s layer; `sink` = blockers for moving `B` down to `A`'s lay
 | E11 | Foundations.QuantumDarwinism.NonlocalRealism (L2) → Physics.Quantum.BellTheorem (L3) | `LocalHiddenVariableModel` (+ `.correlation`), `bells_theorem`, `quantumCorrelation_singlet` | T15 fails | 9 / 203 | 0 | 0 (Bell has 9 importers) |
 | E12 | Foundations.QuantumDarwinism.ObjectivityBound (L2) → Physics.Quantum.BekensteinBound (L3) | `bekensteinBound`, `bekensteinMaxStates`; `ObjectivitySharpness` and `RegionCapacity` name `bekensteinBound` through this edge | T16 fails | 2 / 25 | 5 | 1 |
 | E13 | **Foundations.QuantumDarwinism.RegionCapacity (L2) → Physics.Quantum.DirichletBox (L3)** | `DirichletEigenmode`, `DirichletEigenmode.freq_ge`, `sinMode`, `sinMode_abs_k` | T9 fails | 8 / 203 (of DirichletBox's 9 / 207) | 0 | 0 |
-| E14 | Physics.CondensedMatter.BandGap (L3) → Targets.ItFromBitBridge (L4) | no declaration; one forwarding `example` (lines 1187-1202) names 5 Targets constants | T7 fails on exactly those; T7b (example deleted) compiles | 0 | 0 | 0 |
+| E14 | Physics.CondensedMatter.BandGap (L3) → Targets.ItFromBitBridge (L4) | no declaration; one forwarding `example` (lines 1187-1202) names 5 constants reached only through this import (3 in Targets.ItFromBitBridge, 2 in Foundations.ItFromBit: `FiniteSpectrum`, `FiniteSpectrumHasGap`) | T7 fails on exactly those 5; T7b (example deleted) compiles | 0 | 0 | 0 |
 | E15 | Physics.GUT.Spin10Model (L3) → Targets.YangMillsMassGap (L4) | no declaration; one `#check @yang_mills_existence_and_mass_gap Spin10` (line 399) | T8 fails on exactly that; T8b compiles | 0 | 0 | 1 |
 | E16 | Physics.Quantum.BekensteinBound (L3) → Targets.DigitalPhysicsBootstrap (L4) | `landauerBound`, `landauerBound_pos` | T17 fails | 2 / 20 | 3 | 0 |
 
@@ -138,10 +140,20 @@ that would make it free of upward dependencies altogether:
     changes;
   * **lift RegionCapacity** to Physics: its only importer is the root;
   * **push down** the 8 declarations into a new lower module (the sink, minus one theorem).
-* What none of them removes: `RegionCapacity` also names `bekensteinBound`
-  (`Physics.Quantum.BekensteinBound`), reached through `ObjectivityBound`'s own registered edge
-  (E12). After any heal of E13 RegionCapacity's content still rests on a Physics declaration;
-  making it free of upward dependencies takes 9 declarations / 219 lines.
+* What remains after each heal (pinned in `UpwardEdgeCensus.lean` §4b, by re-running the module
+  census and the edge set with the layer each heal assigns). `RegionCapacity` also names
+  `bekensteinBound` (`Physics.Quantum.BekensteinBound`, L3), which it reaches through
+  `ObjectivityBound`'s own registered edge (E12). Whether that use stays upward depends on the
+  heal:
+  * **sink** and **push-down**: `RegionCapacity` stays in Foundations (L2), so this one use stays
+    upward. The residual is 1 declaration / 16 lines (`bekensteinBound`). The module table's
+    9 / 219 is the total before any heal (the 8 DirichletBox declarations plus this one).
+  * **lift**: `RegionCapacity` sits at L3 beside `BekensteinBound`, the use is lateral, and
+    `RegionCapacity` names nothing above its layer (move set 0).
+  * Under the sink and the lift the gate's upward-edge count goes from 16 to 15 (E13 removed, no
+    edge added), and E12 stays registered under both. The push-down is not modelled (it creates
+    a module); its residual for `RegionCapacity` is the sink's, because the 8 declarations it
+    moves contain the 4 that `RegionCapacity` names.
 * Not measured: references to the module path outside Lean (dashboard ids, docs, the atlas),
   and whether a resonator ODE belongs in `Analysis` or `Foundations` for reasons other than the
   gate.
@@ -156,7 +168,9 @@ that would make it free of upward dependencies altogether:
 * **Mutant pins** (run in scratch, recorded in the receipt): replacing the control's pinned
   kernel crossing by the types-only answer, and the census's pinned RegionCapacity move set by
   the naive "only the 4 named declarations" (49 lines), each fails `#guard_msgs` on exactly that
-  line.
+  line. A third (repair round) replaces §4b's lift result by the earlier unqualified claim
+  (`bekensteinBound` still above `RegionCapacity`'s layer, move 1/16): it fails on exactly those
+  two lines (`none` and `move set 0/0` generated).
 * **Mutant baseline:** dropping one edge from the baseline list makes the edge comparison throw
   (pinned error).
 * **Trial harness:** T0a (unmodified copy of RegionCapacity) compiles; T0b (a false `example`
@@ -172,8 +186,8 @@ that would make it free of upward dependencies altogether:
 * **Elaborator and kernel:** that each trial copy compiles or fails (one file each, at the base
   sources against main's build).
 * **`#guard_msgs` / `throwError` (enforced):** the layer table, the edge set, the per-edge
-  summary, the RegionCapacity detail, the synthetic control and its mutants, and the trial
-  classification.
+  summary, the RegionCapacity detail and its residual under each heal's layer assignment (§4b),
+  the synthetic control and its mutants, and the trial classification.
 * **This META code as written (trust base, not the kernel):** the closures, move sets, roots,
   line counts and the trial classifier.
 * **Axioms:** the only theorems are the three toy `rfl` theorems of the controls (`upFact`,
@@ -195,6 +209,35 @@ that would make it free of upward dependencies altogether:
 * The trials' body-line deletions (T1b, T7b, T8b) are tied to base line numbers; the script
   refuses to run if those lines changed.
 * Layering conventions beyond the gate (docs/ARCHITECTURE.md, dashboard paths) are not measured.
+* §4b models a heal by reassigning one module's layer on the unchanged import graph; it does not
+  rename modules or rewrite imports, and it does not model the push-down (a new module).
+
+## Corrections to the live feed and the first commit message
+
+Live-feed events and pushed commit messages are not rewritten; this list and the receipt's
+`uncertainty` field correct them. The README and the pinned Lean output above were already right
+except where the E14 row and the "what remains after each heal" bullet now say otherwise.
+
+* Event `7a3fbf15` (first-pass discovery) said 6 edges carry real upward constants. The
+  first-pass output had 9 (`upward-constants-cross`), so its categories summed to 13, not 16:
+  9 + 1 redundant + 1 Mathlib-only + 5 with no crossing constant.
+* Event `9b3054b3` (surprise) double-counted a PredictionEquivalence edge; event `f00883f1`
+  corrected it.
+* Event `13b2345d` (insight) said the `.ilean` instrument "predicted" the three commands-only
+  edges. It was added after T7 and T8 had run and failed (T1's failure was predicted from reading
+  the source), so this was a classification after the fact (scratch-file times, UTC-7: trial log
+  00:21, first census with `.ilean` references 00:32). Its "9 failed trials" were the 9 failed
+  trials that are not commands-only (T9-T17); the classifier covered all 12. And one unknown name
+  of those 9 is outside the crossing set: T10's `open PhysProof.Awareness` (class `namespace`).
+* Event `990c5561` (explain) said DirichletBox imports only Mathlib. It imports Mathlib and
+  `PhysProof.Util.AssertPureKernel` (L0); the conclusion (no import above L2) stands.
+* Event `d3241c44` (pattern) called E08's crossing constants "C*-module instances": they are two
+  classes (`CStarModule`, `CommCStarAlgebra`) and two instances.
+* Event `bd40cbf2` (calibration) listed `bekensteinBound` as remaining after the three heals
+  without saying that under the lift the use is lateral (see §4b above).
+* Commit `0ab23d655` said four of the 16 lines "carry nothing (one redundant, three whose deletion
+  compiles)". E08's line does carry 4 Mathlib constants into the kernel terms; elaboration finds
+  substitutes without it (T5c). The E08 row above states it precisely.
 
 ## Side observation (not acted on)
 
