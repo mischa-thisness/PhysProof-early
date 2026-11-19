@@ -1,0 +1,86 @@
+import PhysProof.Validation.CondensedMatter.AluminumPippardPenetration
+
+namespace PhysProof.AluminumPippardPenetration
+
+/-- M1: the local London depth at the cited density is in the [30, 70] band (false). -/
+theorem mutant_local_london_in_band :
+    londonDepthNm aluminumElectronDensity ∈ Set.Icc (30 : ℝ) 70 := by
+  unfold londonDepthNm
+  rw [londonDepthSqNm_eq]
+  constructor
+  · refine ((Real.lt_sqrt (by norm_num)).2 ?_).le
+    unfold londonConstNm electronMassSI vacuumPermeabilitySI elementaryChargeSI
+      aluminumElectronDensity
+    norm_num
+  · rw [Real.sqrt_le_left (by norm_num)]
+    unfold londonConstNm electronMassSI vacuumPermeabilitySI elementaryChargeSI
+      aluminumElectronDensity
+    norm_num
+
+/-- M2: the diffuse Pippard depth reaches the 1σ interval, 45 ≤ λ (false). -/
+theorem mutant_diffuse_reaches_45 {ξ lam : ℝ} (hξ : ξ ∈ aluminum_coherence_length.interval)
+    (hrel : lam ^ 3 = pippardDiffuseCoeff * ξ * londonDepthSqNm aluminumElectronDensity) :
+    (45 : ℝ) ≤ lam := by
+  obtain ⟨hd1, hd2⟩ := pippardDiffuseCoeff_bracket
+  obtain ⟨hL1, hL2⟩ := londonDepthSqNm_bracket
+  exact (cube_bounds_of_product (c₀ := 27566 / 10 ^ 5) (c₁ := 27567 / 10 ^ 5)
+    (ξ₀ := 1500) (ξ₁ := 1700) (L₀ := 15636 / 100) (L₁ := 15637 / 100) (lo := 45) (hi := 42)
+    (by norm_num) (by norm_num) (by norm_num)
+    ⟨hd1.le, hd2.le⟩ (coherence_interval_bounds hξ) ⟨hL1.le, hL2.le⟩
+    (by norm_num) (by norm_num) hrel).1
+
+/-- M3: the scouting note's labelling, specular coefficient gives about 41 nm, 40 ≤ λ (false). -/
+theorem mutant_specular_is_41 {ξ lam : ℝ} (hξ : ξ ∈ aluminum_coherence_length.interval)
+    (hrel : lam ^ 3 = pippardSpecularCoeff * ξ * londonDepthSqNm aluminumElectronDensity) :
+    (40 : ℝ) ≤ lam := by
+  obtain ⟨hs1, hs2⟩ := pippardSpecularCoeff_bracket
+  obtain ⟨hL1, hL2⟩ := londonDepthSqNm_bracket
+  exact (cube_bounds_of_product (c₀ := (8 / 9) ^ 3 * (27566 / 10 ^ 5))
+    (c₁ := (8 / 9) ^ 3 * (27567 / 10 ^ 5))
+    (ξ₀ := 1500) (ξ₁ := 1700) (L₀ := 15636 / 100) (L₁ := 15637 / 100) (lo := 40) (hi := 373 / 10)
+    (by norm_num) (by norm_num) (by norm_num)
+    ⟨hs1.le, hs2.le⟩ (coherence_interval_bounds hξ) ⟨hL1.le, hL2.le⟩
+    (by norm_num) (by norm_num) hrel).1
+
+/-- M4: the density threshold lowered to 3.1e28 (false, see londonDepthNm_in_band_at_31). -/
+theorem mutant_threshold_31 (n : ℝ) (hn : 31 * 10 ^ 27 ≤ n) : londonDepthNm n < 30 := by
+  have hn0 : 0 < n := lt_of_lt_of_le (by norm_num) hn
+  unfold londonDepthNm
+  rw [Real.sqrt_lt' (by norm_num), londonDepthSqNm_eq, div_lt_iff₀ hn0]
+  have hK : londonConstNm < 30 ^ 2 * (31 * 10 ^ 27) := by
+    unfold londonConstNm electronMassSI vacuumPermeabilitySI elementaryChargeSI
+    norm_num
+  nlinarith
+
+/-- M5: coherence interval widened to [1500, 2000] while keeping λ ≤ 42 (false). -/
+theorem mutant_wider_coherence {ξ lam : ℝ} (hξ : 1500 ≤ ξ ∧ ξ ≤ 2000)
+    (hrel : lam ^ 3 = pippardDiffuseCoeff * ξ * londonDepthSqNm aluminumElectronDensity) :
+    lam ≤ 42 := by
+  obtain ⟨hd1, hd2⟩ := pippardDiffuseCoeff_bracket
+  obtain ⟨hL1, hL2⟩ := londonDepthSqNm_bracket
+  exact (cube_bounds_of_product (c₀ := 27566 / 10 ^ 5) (c₁ := 27567 / 10 ^ 5)
+    (ξ₀ := 1500) (ξ₁ := 2000) (L₀ := 15636 / 100) (L₁ := 15637 / 100) (lo := 40) (hi := 42)
+    (by norm_num) (by norm_num) (by norm_num)
+    ⟨hd1.le, hd2.le⟩ hξ ⟨hL1.le, hL2.le⟩
+    (by norm_num) (by norm_num) hrel).2
+
+open Filter Topology MeasureTheory Set in
+/-- M6: the specular integral with the diffuse constant, 2π/√3 instead of 2π/(3√3) (false). -/
+theorem mutant_specular_integral_wrong_constant :
+    ∫ x in Ioi (0 : ℝ), x / (x ^ 3 + 1) = 2 * Real.pi / Real.sqrt 3 := by
+  have hderiv : ∀ x ∈ Ici (0 : ℝ), HasDerivAt specAnti (x / (x ^ 3 + 1)) x :=
+    fun x hx => specAnti_hasDerivAt x hx
+  have hpos : ∀ x ∈ Ioi (0 : ℝ), 0 ≤ x / (x ^ 3 + 1) := by
+    intro x hx
+    have : (0 : ℝ) < x := hx
+    positivity
+  have hlim : Tendsto specAnti atTop (𝓝 (0 / 6 + Real.pi / 2 / Real.sqrt 3)) :=
+    (logPart_tendsto.div_const 6).add (atanPart_tendsto.div_const (Real.sqrt 3))
+  rw [integral_Ioi_of_hasDerivAt_of_nonneg' hderiv hpos hlim]
+  unfold specAnti
+  rw [logPart_zero, atanPart_zero]
+  have hs0 := sqrt3_pos
+  field_simp
+  ring
+
+end PhysProof.AluminumPippardPenetration

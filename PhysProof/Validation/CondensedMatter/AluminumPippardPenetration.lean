@@ -7,7 +7,7 @@ difficulty: medium
 blocks:
 blockedBy: superconductor_test, condensed_matter_classics_test
 desc: Evaluates the local London penetration depth λ_L² = m_e/(μ₀ n e²) of free-electron aluminium exactly (CODATA 2022 m_e and μ₀, SI-exact e, n = 18.06×10²⁸ m⁻³ from Ashcroft–Mermin Table 1.1) and proves λ_L lies in (12.504, 12.505) nm, below the cited [30, 70] nm band of LondonPenetrationAlTest and below the recorded 50 ± 5 nm. The miss holds for every electron density of at least 3.2×10²⁸ m⁻³ and fails at 3.1×10²⁸ m⁻³. Pippard's extreme-anomalous cube law λ³ = c·ξ₀·λ_L² is then stated for every ξ₀ in the coherence-length interval [1500, 1700] nm and every coefficient c between the specular value (8/9)³·√3/(2π) and the diffuse value √3/(2π): every real λ solving it lies in [35.6, 42] nm, inside [30, 70] and below 45 nm. Such a λ exists and is unique. The two coefficients are derived, not quoted: the improper integrals ∫₀^∞ x/(x³+1) dx = 2π/(3√3) and ∫₀^∞ ln(1+x⁻³) dx = 2π/√3 are proved, so the cited Reuter–Sondheimer specular and diffuse depth formulas, applied to the cited large-q Pippard kernel tail 3π/(4ξ₀λ_L²q), give exactly these cube laws.
-relevance: The [30, 70] nm band of LondonPenetrationAlTest is cited and the aluminium coherence length had been used only beside a literal λ_L = 16 nm. This module shows that the local free-electron formula cannot supply the band. Pippard's nonlocal correction, fed the in-tree coherence-length measurement, does land in it. Nonlocality is load-bearing for the band claim. The prediction stays below the recorded 1σ interval [45, 55] nm, and theorems below show that this residual depends on the coefficient and on the λ_L input.
+relevance: The [30, 70] nm band of LondonPenetrationAlTest is cited, and the aluminium coherence length had been combined with a penetration depth only through the literal λ_L = 16 nm of cm_classics_s989_type_i_gl_kappa_and_free_electron_exclusion_matches_derived. This module shows that the local free-electron formula cannot supply the band. Pippard's nonlocal correction, fed the in-tree coherence-length measurement, does land in it. Nonlocality is load-bearing for the band claim. The prediction stays below the recorded 1σ interval [45, 55] nm, and theorems below show that this residual depends on the coefficient and on the λ_L input.
 diffRationale: Exact rational arithmetic on cited inputs; √3 and π enter through rational brackets (Mathlib's six-digit π bounds); cube roots are avoided by stating every Pippard result on the cube and using the strict monotonicity of x ↦ x³. The two integral constants come from one shared log/arctan antiderivative and Mathlib's improper-integral fundamental theorem, plus the scaling substitution q = kx.
 ref: A. B. Pippard, Proc. R. Soc. Lond. A 216, 547 (1953), doi:10.1098/rspa.1953.0040; N. W. Ashcroft & N. D. Mermin, Solid State Physics (1976), Table 1.1; G. E. H. Reuter & E. H. Sondheimer, Proc. R. Soc. Lond. A 195, 336 (1948); J. Gao, The Physics of Superconducting Microwave Resonators, PhD thesis, California Institute of Technology (2008)
 -/
@@ -68,14 +68,14 @@ the recorded 1σ interval `[45, 55] nm`.
     `integral_x_div_cube_add_one`) this gives `c = (8/9)³ · √3/(2π)`
     (`pippardSpecularCoeff`; proved: `specularDepth_pippardTail_cube`).
   The diffuse value `(√3/(2π))^{1/3} = (3/(4π²))^{1/6}` is the coefficient that Arovas's
-  notes attribute to Pippard (1953), and Gao's Eq. 2.44 is the same diffuse result.
+  notes attribute to Pippard (1953). Gao's Eq. 2.44 states the diffuse result as
+  `λ = (√3/2) K∞^{-1/3}`, which is the same law written with the tail constant.
 
 **Correction to the scouting note.** The work item called `√3/(2π)` the specular
 coefficient and said diffuse scattering multiplies the depth by `9/8`, giving about 46 nm.
 The formulas above give the reverse. `√3/(2π)` is the diffuse coefficient and specular
 reflection multiplies the depth by `8/9` (`specularDepth_eq_eight_ninths_diffuseDepth`,
-proved from the two depth formulas). The 46 nm
-figure applies the `9/8` twice. `ninthEighths_variant_enters_measurement` records where
+proved from the two depth formulas). The 46 nm figure applies the `9/8` twice. `ninthEighths_variant_enters_measurement` records where
 that variant would land.
 
 ## Inputs (cited)

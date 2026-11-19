@@ -1,0 +1,544 @@
+{
+ "task": "claude-aluminum-london-pippard-penetration-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/aluminum-london-pippard-penetration-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean",
+   "sha256": "41964f29e5a4193a1b767bf4935fcb0dc802158d1312c0f0d42dcd5179775d7f",
+   "lines": 1173
+  },
+  {
+   "path": "META/claude-aluminum-london-pippard-penetration-2026-11-19/numeric_checks.py",
+   "sha256": "13e4a53464eb069efb791f47d7c67b2a79e8b0174b7952ca7d0d1a90855a288d",
+   "lines": 61
+  },
+  {
+   "path": "META/claude-aluminum-london-pippard-penetration-2026-11-19/numeric_checks.out",
+   "sha256": "421fe967dfa12621b6bcfd388c33e8ac0fa69ba872ad87188d50476e19e999de",
+   "lines": 14
+  },
+  {
+   "path": "META/claude-aluminum-london-pippard-penetration-2026-11-19/mutants.lean.txt",
+   "sha256": "124cb3d008024762e65552acb604b54997ff6ea824e173a15be7bd0cd25568b8",
+   "lines": 86
+  },
+  {
+   "path": "META/claude-aluminum-london-pippard-penetration-2026-11-19/mutants.out",
+   "sha256": "b4d5cfb992c42c856011291ba689d7db03fe06bcc32a418febf3221b0a2ae62c",
+   "lines": 47
+  },
+  {
+   "path": "META/claude-aluminum-london-pippard-penetration-2026-11-19/axiom_report.lean.txt",
+   "sha256": "6f6e20a7eba2130b5b272298e8ba52b230551eca6dc62c62109d2fdf49307030",
+   "lines": 61
+  },
+  {
+   "path": "META/claude-aluminum-london-pippard-penetration-2026-11-19/axioms.out",
+   "sha256": "59de71d651cc4970a22527527c1288e3bf3eebb76232cb3022d044378c16ad96",
+   "lines": 108
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-aluminum-london-pippard-penetration-2026-11-19 PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; output is only the #check echoes. Last lines:\n    356 / 10 ≤ aluminumSpecularDepth ξ ∧\n      aluminumSpecularDepth ξ ≤ 373 / 10 ∧\n        aluminumSpecularDepth ξ ∈ TestablePrediction.theoreticalBound LondonPenetrationAlTest ∧\n          aluminumSpecularDepth ξ ∉ london_penetration_al.interval"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-aluminum-london-pippard-penetration-2026-11-19 PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean --olean",
+   "exit_code": 0,
+   "output_tail": "olean written to the worker overlay so the scratch axiom report and mutants can import the module"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-aluminum-london-pippard-penetration-2026-11-19 .scratch-work/AxiomReport.lean  (copy: META/claude-aluminum-london-pippard-penetration-2026-11-19/axiom_report.lean.txt; output: META/claude-aluminum-london-pippard-penetration-2026-11-19/axioms.out)",
+   "exit_code": 0,
+   "output_tail": "60 declarations, each 'depends on axioms: [propext, Classical.choice, Quot.sound]'. Last line:\n'PhysProof.AluminumPippardPenetration.specularDepth_eq_eight_ninths_diffuseDepth' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-aluminum-london-pippard-penetration-2026-11-19 .scratch-work/Mutants.lean  (copy: META/claude-aluminum-london-pippard-penetration-2026-11-19/mutants.lean.txt; output: META/claude-aluminum-london-pippard-penetration-2026-11-19/mutants.out)",
+   "exit_code": 1,
+   "output_tail": "expected failure: six mutants, six errors (five end in '⊢ False' from norm_num, M6 ends in '⊢ Real.pi * 8 = Real.pi * 24'). Tail:\nhlim : Tendsto specAnti atTop (𝓝 (0 / 6 + Real.pi / 2 / √3))\nhs0 : 0 < √3\n⊢ Real.pi * 8 = Real.pi * 24"
+  },
+  {
+   "command": "python3 META/claude-aluminum-london-pippard-penetration-2026-11-19/numeric_checks.py",
+   "exit_code": 0,
+   "output_tail": "int x/(x^3+1)   = 1.2091995761551404  2pi/(3sqrt3) = 1.2091995761561452\nint ln(1+x^-3)  = 3.6276631980388303  2pi/sqrt3    = 3.6275987284684357\ndiffuse/specular depth ratio (K = 1/q): 1.12498000689167  9/8 = 1.125\n  q=1.0: numeric 0.856144  closed 0.856194  3pi/(4q) 2.356194\n  q=50.0: numeric 0.045893  closed 0.045943  3pi/(4q) 0.047124\n  q=400.0: numeric 0.005822  closed 0.005872  3pi/(4q) 0.005890"
+  }
+ ],
+ "axioms": {
+  "londonDepthSqNm_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "londonDepthSqNm_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "londonDepthNm_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "londonDepthNm_lt_30": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "londonDepthNm_misses": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "aluminumLondonDepth_misses": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "londonDepthNm_in_band_at_31": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "londonDepthNm_density_threshold_needed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrt3_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rat_lt_pi": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pi_lt_rat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippardDiffuseCoeff_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippardSpecularCoeff_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippardSpecularCoeff_le_diffuse": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "cube_bounds_of_product": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "coherence_interval_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippard_depth_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippardDiffuse_depth_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippardSpecular_depth_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippard_in_band_below_measurement": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippardDepth_cube": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "cube_eq_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippard_exists_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "specular_eq_eight_ninths_diffuse": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippard_enhancement": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippard_regime_selfconsistent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diffuse_cube_law": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "specular_cube_law": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippard_coherence_hypothesis_needed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ninthEighths_variant_enters_measurement": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pippard_with_literal_16nm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quad_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrt3_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrt3_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "atanPart_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "logPart_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "atanPart_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "logPart_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_logLin": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_logQuad": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_atanPart": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "atan_deriv_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "specAnti_hasDerivAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_x_div_cube_add_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diffG_hasDerivAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diffAnti_hasDerivAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diffAnti_continuousWithinAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "xlog_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_log_one_add_inv_cube": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_specular_tail": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_diffuse_tail": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "specularDepth_tail": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diffuseDepth_tail": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tail_cube_root": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "specularDepth_pippardTail_cube": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "diffuseDepth_pippardTail_cube": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "londonDepthSqNm_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "aluminumDiffuseDepth_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "aluminumSpecularDepth_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "specularDepth_eq_eight_ninths_diffuseDepth": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "londonDepthNm_in_band_at_31",
+   "kind": "proved control (in module)",
+   "expected": "local London depth at n = 3.1e28 m^-3 lies in [30, 70]",
+   "observed": "proved; pure kernel"
+  },
+  {
+   "name": "londonDepthNm_density_threshold_needed",
+   "kind": "proved control (in module)",
+   "expected": "the density hypothesis 3.2e28 <= n cannot be lowered to 3.1e28",
+   "observed": "proved; pure kernel"
+  },
+  {
+   "name": "pippard_coherence_hypothesis_needed",
+   "kind": "proved control (in module)",
+   "expected": "without xi0 in [1500,1700] the bound lam <= 42 fails (counterexample at xi0 = 2000)",
+   "observed": "proved; pure kernel"
+  },
+  {
+   "name": "ninthEighths_variant_enters_measurement",
+   "kind": "proved sensitivity control (in module)",
+   "expected": "with coefficient (9/8)^3 sqrt3/(2pi) every solution lies in [45, 47.1], inside the 1-sigma interval",
+   "observed": "proved; pure kernel"
+  },
+  {
+   "name": "pippard_with_literal_16nm",
+   "kind": "proved sensitivity control (in module)",
+   "expected": "with the in-tree literal lambda_L = 16 nm the diffuse solution lies in [47, 49.4] (inside [45,55]) and the specular in [42, 43.9]",
+   "observed": "proved; pure kernel"
+  },
+  {
+   "name": "M1 mutant_local_london_in_band",
+   "kind": "mutant must fail",
+   "expected": "claim lambda_L(cited density) in [30,70] fails on the false numerical inequality",
+   "observed": "Mutants.lean:11:2: error: unsolved goals ... ⊢ False"
+  },
+  {
+   "name": "M2 mutant_diffuse_reaches_45",
+   "kind": "mutant must fail",
+   "expected": "claim 45 <= diffuse Pippard depth fails at the cube lower bound",
+   "observed": "Mutants.lean:30:5: error: unsolved goals ... ⊢ False"
+  },
+  {
+   "name": "M3 mutant_specular_is_41",
+   "kind": "mutant must fail",
+   "expected": "the work item's labelling (specular coefficient gives ~41 nm, 40 <= lam) fails",
+   "observed": "Mutants.lean:43:5: error: unsolved goals ... ⊢ False"
+  },
+  {
+   "name": "M4 mutant_threshold_31",
+   "kind": "mutant must fail",
+   "expected": "lambda_L < 30 for every n >= 3.1e28 fails at the constant bound",
+   "observed": "Mutants.lean:50:55: error: unsolved goals ... ⊢ False"
+  },
+  {
+   "name": "M5 mutant_wider_coherence",
+   "kind": "mutant must fail",
+   "expected": "lam <= 42 with xi0 up to 2000 fails at the cube upper bound",
+   "observed": "Mutants.lean:65:19: error: unsolved goals ... ⊢ False"
+  },
+  {
+   "name": "M6 mutant_specular_integral_wrong_constant",
+   "kind": "mutant must fail",
+   "expected": "int_0^inf x/(x^3+1) = 2pi/sqrt3 (the diffuse constant) fails after the same antiderivative proof",
+   "observed": "Mutants.lean:70:71: error: unsolved goals ... ⊢ Real.pi * 8 = Real.pi * 24"
+  }
+ ],
+ "declarations": [
+  "PhysProof.AluminumPippardPenetration.londonDepthSq",
+  "PhysProof.AluminumPippardPenetration.electronMassSI",
+  "PhysProof.AluminumPippardPenetration.vacuumPermeabilitySI",
+  "PhysProof.AluminumPippardPenetration.elementaryChargeSI",
+  "PhysProof.AluminumPippardPenetration.aluminumElectronDensity",
+  "PhysProof.AluminumPippardPenetration.londonDepthSqNm",
+  "PhysProof.AluminumPippardPenetration.londonDepthNm",
+  "PhysProof.AluminumPippardPenetration.londonConstNm",
+  "PhysProof.AluminumPippardPenetration.pippardDiffuseCoeff",
+  "PhysProof.AluminumPippardPenetration.pippardSpecularCoeff",
+  "PhysProof.AluminumPippardPenetration.pippardDepth",
+  "PhysProof.AluminumPippardPenetration.atanPart",
+  "PhysProof.AluminumPippardPenetration.logPart",
+  "PhysProof.AluminumPippardPenetration.specAnti",
+  "PhysProof.AluminumPippardPenetration.diffG",
+  "PhysProof.AluminumPippardPenetration.diffAnti",
+  "PhysProof.AluminumPippardPenetration.specularDepth",
+  "PhysProof.AluminumPippardPenetration.diffuseDepth",
+  "PhysProof.AluminumPippardPenetration.pippardTail",
+  "PhysProof.AluminumPippardPenetration.aluminumDiffuseDepth",
+  "PhysProof.AluminumPippardPenetration.aluminumSpecularDepth",
+  "PhysProof.AluminumPippardPenetration.londonDepthSqNm_eq",
+  "PhysProof.AluminumPippardPenetration.londonDepthSqNm_bracket",
+  "PhysProof.AluminumPippardPenetration.londonDepthNm_bracket",
+  "PhysProof.AluminumPippardPenetration.londonDepthNm_lt_30",
+  "PhysProof.AluminumPippardPenetration.londonDepthNm_misses",
+  "PhysProof.AluminumPippardPenetration.aluminumLondonDepth_misses",
+  "PhysProof.AluminumPippardPenetration.londonDepthNm_in_band_at_31",
+  "PhysProof.AluminumPippardPenetration.londonDepthNm_density_threshold_needed",
+  "PhysProof.AluminumPippardPenetration.sqrt3_bracket",
+  "PhysProof.AluminumPippardPenetration.rat_lt_pi",
+  "PhysProof.AluminumPippardPenetration.pi_lt_rat",
+  "PhysProof.AluminumPippardPenetration.pippardDiffuseCoeff_bracket",
+  "PhysProof.AluminumPippardPenetration.pippardSpecularCoeff_bracket",
+  "PhysProof.AluminumPippardPenetration.pippardSpecularCoeff_le_diffuse",
+  "PhysProof.AluminumPippardPenetration.cube_bounds_of_product",
+  "PhysProof.AluminumPippardPenetration.coherence_interval_bounds",
+  "PhysProof.AluminumPippardPenetration.pippard_depth_mem",
+  "PhysProof.AluminumPippardPenetration.pippardDiffuse_depth_mem",
+  "PhysProof.AluminumPippardPenetration.pippardSpecular_depth_mem",
+  "PhysProof.AluminumPippardPenetration.pippard_in_band_below_measurement",
+  "PhysProof.AluminumPippardPenetration.pippardDepth_cube",
+  "PhysProof.AluminumPippardPenetration.cube_eq_unique",
+  "PhysProof.AluminumPippardPenetration.pippard_exists_unique",
+  "PhysProof.AluminumPippardPenetration.specular_eq_eight_ninths_diffuse",
+  "PhysProof.AluminumPippardPenetration.pippard_enhancement",
+  "PhysProof.AluminumPippardPenetration.pippard_regime_selfconsistent",
+  "PhysProof.AluminumPippardPenetration.diffuse_cube_law",
+  "PhysProof.AluminumPippardPenetration.specular_cube_law",
+  "PhysProof.AluminumPippardPenetration.quad_pos",
+  "PhysProof.AluminumPippardPenetration.sqrt3_sq",
+  "PhysProof.AluminumPippardPenetration.sqrt3_pos",
+  "PhysProof.AluminumPippardPenetration.atanPart_zero",
+  "PhysProof.AluminumPippardPenetration.logPart_zero",
+  "PhysProof.AluminumPippardPenetration.atanPart_tendsto",
+  "PhysProof.AluminumPippardPenetration.logPart_tendsto",
+  "PhysProof.AluminumPippardPenetration.hasDerivAt_logLin",
+  "PhysProof.AluminumPippardPenetration.hasDerivAt_logQuad",
+  "PhysProof.AluminumPippardPenetration.hasDerivAt_atanPart",
+  "PhysProof.AluminumPippardPenetration.atan_deriv_eq",
+  "PhysProof.AluminumPippardPenetration.specAnti_hasDerivAt",
+  "PhysProof.AluminumPippardPenetration.integral_x_div_cube_add_one",
+  "PhysProof.AluminumPippardPenetration.diffG_hasDerivAt",
+  "PhysProof.AluminumPippardPenetration.diffAnti_hasDerivAt",
+  "PhysProof.AluminumPippardPenetration.diffAnti_continuousWithinAt",
+  "PhysProof.AluminumPippardPenetration.xlog_tendsto",
+  "PhysProof.AluminumPippardPenetration.integral_log_one_add_inv_cube",
+  "PhysProof.AluminumPippardPenetration.integral_specular_tail",
+  "PhysProof.AluminumPippardPenetration.integral_diffuse_tail",
+  "PhysProof.AluminumPippardPenetration.specularDepth_tail",
+  "PhysProof.AluminumPippardPenetration.diffuseDepth_tail",
+  "PhysProof.AluminumPippardPenetration.tail_cube_root",
+  "PhysProof.AluminumPippardPenetration.specularDepth_pippardTail_cube",
+  "PhysProof.AluminumPippardPenetration.diffuseDepth_pippardTail_cube",
+  "PhysProof.AluminumPippardPenetration.londonDepthSqNm_pos",
+  "PhysProof.AluminumPippardPenetration.aluminumDiffuseDepth_mem",
+  "PhysProof.AluminumPippardPenetration.aluminumSpecularDepth_mem",
+  "PhysProof.AluminumPippardPenetration.specularDepth_eq_eight_ninths_diffuseDepth",
+  "PhysProof.AluminumPippardPenetration.pippard_coherence_hypothesis_needed",
+  "PhysProof.AluminumPippardPenetration.ninthEighths_variant_enters_measurement",
+  "PhysProof.AluminumPippardPenetration.pippard_with_literal_16nm"
+ ],
+ "root_import": "PhysProof.Validation.CondensedMatter.AluminumPippardPenetration",
+ "targets": {
+  "SuperconductorTest.london_penetration_al / LondonPenetrationAlTest [30,70] band": "local free-electron London depth proved to miss (12.504-12.505 nm; every n >= 3.2e28 m^-3); Pippard extreme-anomalous depth proved inside the band for every xi0 in [1500,1700] nm, both surface conventions, and below the 1-sigma interval [45,55]",
+  "CondensedMatterClassicsTest.aluminum_coherence_length": "its measurement interval is now the input of the Pippard depth theorems (pippard_depth_mem, aluminumDiffuseDepth_mem, aluminumSpecularDepth_mem)"
+ },
+ "premise_corrections": [
+  "The work item called sqrt3/(2pi) the specular coefficient and said diffuse scattering multiplies the depth by 9/8 (about 46 nm). With the Reuter-Sondheimer depth formulas (Gao 2008 Eqs. 2.35, 2.36, 2.39) and Pippard's large-q tail 3pi/(4 xi0 lambda_L^2 q), sqrt3/(2pi) is the diffuse coefficient and specular is 8/9 of the diffuse depth; proved here as diffuseDepth_pippardTail_cube, specularDepth_pippardTail_cube and specularDepth_eq_eight_ninths_diffuseDepth. The 46 nm variant counts 9/8 twice; ninthEighths_variant_enters_measurement records where it would land.",
+  "The item's lambda_L^2 bracket [155.5, 156.6] nm^2 is correct but loose; the module proves (156.36, 156.37)."
+ ],
+ "limitations": [
+  "Cited, not derived: the London formula; Pippard's kernel and its large-q tail K_inf = 3pi/(4 xi0 lambda_L^2) (numerically checked in this run, numeric_checks.out); the Reuter-Sondheimer specular and diffuse depth formulas, which specularDepth and diffuseDepth take as definitions; the extreme-anomalous replacement of the full kernel by its tail at every q. The depth of the full Pippard kernel is not computed.",
+  "Pippard 1953 (doi:10.1098/rspa.1953.0040) returned HTTP 403 and was not read. The coefficient is attributed to it through Arovas's UCSD Physics 239 notes (2014), Eq. 1.35 and the following text; the diffuse/specular assignment rests on Gao (2008), Eqs. 2.35-2.44, which cite Reuter & Sondheimer (1948) and Hook (1976).",
+  "Inputs are cited literals without uncertainty propagation: CODATA 2022 m_e and mu0 (read from NIST pages this run), exact e, n(Al) = 18.06e28 m^-3 (Ashcroft-Mermin Table 1.1, not opened; HyperPhysics quotes 18.1e28 from the same table), xi0 = 1600 +- 100 nm (Tinkham, in-tree). The London miss holds for every n >= 3.2e28 m^-3, so it does not rest on the density digits.",
+  "Partially specular surfaces are not treated; pippard_depth_mem covers every coefficient between the two pure conventions, but no theorem says a partially specular surface yields such a coefficient.",
+  "Finite temperature, band structure (effective mass or Fermi-surface average in lambda_L) and finite-xi0/lambda corrections to the extreme limit are not analysed. The gap between the prediction (36-42 nm) and the recorded 50 +- 5 nm is not explained; pippard_with_literal_16nm shows that it is sensitive to the lambda_L input.",
+  "No @experiment entry or TestablePrediction instance is added; SuperconductorTest and CondensedMatterClassicsTest are unchanged."
+ ],
+ "uncertainty": "Kernel-checked statements are exact. Physical uncertainty sits in the cited formulas (London, Pippard tail, Reuter-Sondheimer boundary formulas) and in the inputs. The convention correction (diffuse vs specular) rests on the depth formulas as quoted in Gao (2008) and on the kernel normalization in Arovas's notes, both secondary sources; the primary Pippard paper was not readable. The pippard_regime_selfconsistent check (lam/xi0 < 0.03) supports using the extreme limit but is not an error bound.",
+ "events_emitted": 10
+}

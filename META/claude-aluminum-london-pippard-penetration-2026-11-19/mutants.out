@@ -1,0 +1,47 @@
+.scratch-work/Mutants.lean:11:2: error: unsolved goals
+case left
+⊢ False
+.scratch-work/Mutants.lean:30:5: error: unsolved goals
+ξ lam : ℝ
+hξ : ξ ∈ aluminum_coherence_length.interval
+hrel : lam ^ 3 = pippardDiffuseCoeff * ξ * londonDepthSqNm aluminumElectronDensity
+hd1 : 27566 / 10 ^ 5 < pippardDiffuseCoeff
+hd2 : pippardDiffuseCoeff < 27567 / 10 ^ 5
+hL1 : 15636 / 100 < londonDepthSqNm aluminumElectronDensity
+hL2 : londonDepthSqNm aluminumElectronDensity < 15637 / 100
+⊢ False
+.scratch-work/Mutants.lean:43:5: error: unsolved goals
+ξ lam : ℝ
+hξ : ξ ∈ aluminum_coherence_length.interval
+hrel : lam ^ 3 = pippardSpecularCoeff * ξ * londonDepthSqNm aluminumElectronDensity
+hs1 : (8 / 9) ^ 3 * (27566 / 10 ^ 5) < pippardSpecularCoeff
+hs2 : pippardSpecularCoeff < (8 / 9) ^ 3 * (27567 / 10 ^ 5)
+hL1 : 15636 / 100 < londonDepthSqNm aluminumElectronDensity
+hL2 : londonDepthSqNm aluminumElectronDensity < 15637 / 100
+⊢ False
+.scratch-work/Mutants.lean:50:55: error: unsolved goals
+n : ℝ
+hn : 31 * 10 ^ 27 ≤ n
+hn0 : 0 < n
+⊢ False
+.scratch-work/Mutants.lean:65:19: error: unsolved goals
+ξ lam : ℝ
+hξ : 1500 ≤ ξ ∧ ξ ≤ 2000
+hrel : lam ^ 3 = pippardDiffuseCoeff * ξ * londonDepthSqNm aluminumElectronDensity
+hd1 : 27566 / 10 ^ 5 < pippardDiffuseCoeff
+hd2 : pippardDiffuseCoeff < 27567 / 10 ^ 5
+hL1 : 15636 / 100 < londonDepthSqNm aluminumElectronDensity
+hL2 : londonDepthSqNm aluminumElectronDensity < 15637 / 100
+⊢ False
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+.scratch-work/Mutants.lean:70:71: error: unsolved goals
+hderiv : ∀ x ∈ Ici 0, HasDerivAt specAnti (x / (x ^ 3 + 1)) x
+hpos : ∀ x ∈ Ioi 0, 0 ≤ x / (x ^ 3 + 1)
+hlim : Tendsto specAnti atTop (𝓝 (0 / 6 + Real.pi / 2 / √3))
+hs0 : 0 < √3
+⊢ Real.pi * 8 = Real.pi * 24
