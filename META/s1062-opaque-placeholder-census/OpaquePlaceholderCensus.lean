@@ -65,6 +65,8 @@ unparsable or empty JSON, an empty ledger, a size difference or any name in one 
 not the other stops the file. Finally it measures the base of the meta-level argument below
 (`CENSUS-BASE`): every axiom of the environment outside the project, with its module and
 whether it is `unsafe`, and the project declarations whose value names `sorryAx` directly.
+A second pass (`CENSUS-BASE-SORRY`) measures the base's own dependence on `sorryAx`:
+`collectAxioms` for every safe axiom other than `sorryAx`, and for every project constant.
 
 ## What is checked, and by what
 
@@ -90,20 +92,31 @@ its constructor edge is load-bearing, and C1 runs `classify` on five mutants. En
 (the file fails on a wrong outcome): the locality check (no axiom outside the 68 re-proved
 ones, among the project axioms, the 32 `native_decide` auxiliaries and the safe non-project
 axioms other than `sorryAx`, has a reinterpreted opaque in its dependency closure); the
-cross-checks; the absence of any `unsafe` project axiom; controls C1, C4 and C5. Printed,
-not enforced: the classification counts, item 3's observer lists, the field and
-default-function lists, the user counts and the rest of the `CENSUS-BASE` measurement.
+cross-checks; the absence of any `unsafe` project axiom; in `CENSUS-BASE-SORRY` (with
+Lean's `collectAxioms`), that no project axiom or `native_decide` auxiliary has `sorryAx`
+in its closure, that no project constant names directly a non-project constant whose
+closure contains `sorryAx`, and that no project constant depends on a safe axiom outside T
+(defined below); controls C1, C4 and C5. Printed, not enforced: the classification counts,
+item 3's observer lists, the field and default-function lists, the user counts and the
+rest of the `CENSUS-BASE` and `CENSUS-BASE-SORRY` measurements.
 
 ## What is argued, not checked
 
 Argued at the meta level in `README.md`, resting on the standard reading of Lean's kernel
 (an opaque constant is a typed atom: no typing rule uses its value, so a model may read it
-as any element of its type). Let T be the safe axioms of the environment other than
-`sorryAx`: the 91 project axioms, the 32 `native_decide` auxiliaries, `propext`,
-`Classical.choice`, `Quot.sound` and the non-project axiom `sandwichedRenyiEntropy_DPI_ax`
-(quantumInfo dependency), as `CENSUS-BASE` measures. The unsafe compiler axioms of
+as any element of its type). Let T be the safe axioms of the environment whose
+`collectAxioms` does not contain `sorryAx`: the 91 project axioms, the 32 `native_decide`
+auxiliaries, `propext`, `Classical.choice` and `Quot.sound`, as `CENSUS-BASE` and
+`CENSUS-BASE-SORRY` measure. Two safe axioms are excluded. One is `sorryAx` itself. The
+other is the non-project axiom `sandwichedRenyiEntropy_DPI_ax` (quantumInfo dependency):
+its statement depends on `sorryAx` through `SandwichedRelRentropy`, and its
+`#print axioms` lists `sorryAx`. quantumInfo's own source records the same
+(`QuantumInfo/Finite/Entropy/DPI.lean`, `#guard_msgs` on `#print axioms`). No project
+declaration depends on it, or names directly any non-project constant whose closure
+contains `sorryAx` (`CENSUS-BASE-SORRY`, enforced). The unsafe compiler axioms of
 `Init.Prelude` (`lcProof`, `lcCast`, `lcUnreachable`, ...) cannot occur in a safe
-declaration and are not in T. Let T₀ be T without the 68 re-proved axioms.
+declaration and are not in T. Let T₀ be T without the 68 re-proved axioms: the 23
+remaining project axioms, the 32 auxiliaries and the standard three.
 
 * relative consistency of the AXIOMS: if T₀ has such a model, so does T (read every
   class-(i) opaque as `True`, `GribovAdmissibleTopology` and `AgreesWithLean4Lean` as
@@ -111,8 +124,8 @@ declaration and are not in T. Let T₀ be T without the 68 re-proved axioms.
   `LieAlgValued1FormIsSmooth.placeholder`, which holds under that reading by its own model
   theorem, so soundness carries every re-proof into the new model). This is not a claim
   about the library: the 40 project declarations whose values name `sorryAx` directly, and
-  everything built on them, are not consequences of T, and 3 of them have statements that
-  reach a reinterpreted opaque (`CENSUS-BASE`);
+  everything built on them (11 more, `CENSUS-BASE-SORRY`), are not consequences of T, and 3
+  of the 40 have statements that reach a reinterpreted opaque (`CENSUS-BASE`);
 * conservativity: if a statement's dependency closure contains none of the 65
   reinterpreted opaques and it is derivable with axioms in T (so without `sorryAx`), it
   holds in every such model of T₀;
@@ -645,9 +658,12 @@ run_cmd liftTermElabM do
     let cl := depClosure env w.type.getUsedConstants
     let hit := R.filter cl.contains
     unless hit.isEmpty do leaks := leaks.push s!"{m} sees {hit}"
-  -- The safe non-project axioms other than `sorryAx` belong to the base T₀ as well. Their
-  -- modules do not import PhysProof, so this scan only checks the constants their types
-  -- name directly (no project constant can occur among them).
+  -- The safe non-project axioms other than `sorryAx` are scanned too. Three of them
+  -- (`propext`, `Classical.choice`, `Quot.sound`) are in T₀; `sandwichedRenyiEntropy_DPI_ax`
+  -- is outside T and T₀, because its own closure contains `sorryAx` (`CENSUS-BASE-SORRY`
+  -- below), and scanning it as well is harmless. Their modules do not import PhysProof, so
+  -- this scan only checks the constants their types name directly (no project constant can
+  -- occur among them).
   let baseNonProject := safeNonProject.filter (· != ``sorryAx)
   for m in baseNonProject do
     let some ci := env.find? m | continue
@@ -671,7 +687,7 @@ run_cmd liftTermElabM do
     ("reinterpretedOpaques", toJson R.size), ("reprovedAxioms", toJson Q.size),
     ("remainingAxiomsIncludingNative", toJson rest.size),
     ("remainingProjectAxioms", jstrs (rest.filter (!·.components.contains `_native))),
-    ("safeNonProjectAxiomsInBase", jstrs baseNonProject),
+    ("safeNonProjectAxiomsScanned", jstrs baseNonProject),
     ("remainingThatSeeAReinterpretedOpaque", toJson leaks)]).compress)
   IO.println ("CENSUS-BASE " ++ (Json.mkObj [
     ("nonProjectAxioms", toJson (nonProject.qsort (fun a b => a.compress < b.compress))),
@@ -685,6 +701,101 @@ run_cmd liftTermElabM do
   unless leaks.isEmpty do throwError "locality check failed: {leaks}"
   unless unsafeProjectAxioms.isEmpty do
     throwError "an unsafe project axiom breaks the base description: {unsafeProjectAxioms}"
+
+/-! ## The base's own dependence on `sorryAx`, measured (`CENSUS-BASE-SORRY`)
+
+T is meant to exclude `sorryAx`, and an axiom can depend on `sorryAx` through its own
+statement. So T is not assumed sorry-free; it is measured here with `collectAxioms` (what
+`#print axioms` reports). -/
+
+open PhysProofMeta.OpaquePlaceholderCensus in
+set_option maxHeartbeats 0 in
+run_cmd liftTermElabM do
+  let env ← getEnv
+  -- (e) `collectAxioms` for every safe axiom other than `sorryAx`: the 91 project axioms,
+  -- the 32 `native_decide` auxiliaries and the safe non-project axioms. An axiom whose
+  -- closure contains `sorryAx` is outside T; for each such axiom the constants of its type
+  -- whose own closure contains `sorryAx` are listed. Enforced: no project axiom (and no
+  -- `native_decide` auxiliary) is outside T this way.
+  let projAx := (projectAxioms env ++ projectAxioms env (native := true)).map (·.1)
+  let mut safeNonProject : Array Name := #[]
+  for (n, ci) in env.constants.toList do
+    if let .axiomInfo v := ci then
+      if (projModule? env n).isNone && !v.isUnsafe && n != ``sorryAx then
+        safeNonProject := safeNonProject.push n
+  safeNonProject := safeNonProject.qsort (fun a b => a.toString < b.toString)
+  let mut closures : Array Json := #[]
+  for n in safeNonProject do
+    closures := closures.push (Json.mkObj [("axiom", toString n),
+      ("collectAxioms", jstrs (← collectAxioms n))])
+  let mut excluded : Array Name := #[]
+  let mut excludedVia : Array Json := #[]
+  for n in projAx ++ safeNonProject do
+    unless (← collectAxioms n).contains ``sorryAx do continue
+    excluded := excluded.push n
+    let some ci := env.find? n | continue
+    let mut via : Array Name := #[]
+    for c in ci.type.getUsedConstants do
+      if (← collectAxioms c).contains ``sorryAx then via := via.push c
+    excludedVia := excludedVia.push (Json.mkObj [("axiom", toString n),
+      ("typeConstantsWhoseClosureHasSorryAx", jstrs via)])
+  let excludedProject := excluded.filter projAx.contains
+  let tNonProject := safeNonProject.filter (!excluded.contains ·)
+  -- (f) Project declarations that depend on `sorryAx`. For each project constant,
+  -- `collectAxioms`. Those whose closure contains `sorryAx` are split into the ones that
+  -- name `sorryAx` directly (in the type or value edges `collectAxioms` follows) and the
+  -- rest. For each, the non-project constants it names directly are checked: does any of
+  -- them have `sorryAx` in its closure? Separately, does any project constant have an
+  -- axiom outside T (other than `sorryAx`) in its closure? Both lists are enforced empty.
+  let edges (ci : ConstantInfo) : Array Name :=
+    match ci with
+    | .defnInfo v => v.type.getUsedConstants ++ v.value.getUsedConstants
+    | .thmInfo v => v.type.getUsedConstants ++ v.value.getUsedConstants
+    | .opaqueInfo v => v.type.getUsedConstants ++ v.value.getUsedConstants
+    | .inductInfo v => v.type.getUsedConstants ++ v.ctors.toArray
+    | _ => ci.type.getUsedConstants
+  let mut sorryDependent : Array Name := #[]
+  let mut directNamers : Array Name := #[]
+  let mut usesExcluded : Array Json := #[]
+  let mut viaNonProject : Array Json := #[]
+  for (n, ci) in env.constants.toList do
+    if (projModule? env n).isNone then continue
+    let axs ← collectAxioms n
+    let ex := excluded.filter axs.contains
+    unless ex.isEmpty do
+      usesExcluded := usesExcluded.push (Json.mkObj [("decl", toString n), ("axioms", jstrs ex)])
+    unless axs.contains ``sorryAx do continue
+    sorryDependent := sorryDependent.push n
+    let es := edges ci
+    if es.contains ``sorryAx then directNamers := directNamers.push n
+    let mut bad : Array Name := #[]
+    for d in es do
+      if d == ``sorryAx || (projModule? env d).isSome then continue
+      if (← collectAxioms d).contains ``sorryAx then bad := bad.push d
+    unless bad.isEmpty do
+      viaNonProject := viaNonProject.push (Json.mkObj [("decl", toString n),
+        ("nonProjectConstants", jstrs bad)])
+  let builtOn := sorryDependent.filter (!directNamers.contains ·)
+  let srt (xs : Array Name) := xs.qsort (fun a b => a.toString < b.toString)
+  IO.println ("CENSUS-BASE-SORRY " ++ (Json.mkObj [
+    ("safeAxiomsOtherThanSorryAxChecked", toJson (projAx.size + safeNonProject.size)),
+    ("safeNonProjectAxiomClosures", toJson closures),
+    ("closureContainsSorryAx", toJson excludedVia),
+    ("projectAxiomsWithSorryAxInClosure", jstrs excludedProject),
+    ("T_projectAxiomsIncludingNative", toJson (projAx.size - excludedProject.size)),
+    ("T_nonProjectAxioms", jstrs tNonProject),
+    ("projectDeclsWithSorryAxInClosure", toJson sorryDependent.size),
+    ("projectDeclsNamingSorryAxInTypeOrValue", toJson directNamers.size),
+    ("projectDeclsBuiltOnThem", toJson builtOn.size),
+    ("projectDeclsBuiltOnThemList", jstrs (srt builtOn)),
+    ("projectDeclsUsingASorryDependentNonProjectConstant", toJson viaNonProject),
+    ("projectDeclsDependingOnAnAxiomOutsideT", toJson usesExcluded)]).compress)
+  unless excludedProject.isEmpty do
+    throwError "a project axiom depends on sorryAx, so T is not as described: {excludedProject}"
+  unless viaNonProject.isEmpty do
+    throwError "a project declaration uses a sorry-dependent non-project constant: {viaNonProject.map (·.compress)}"
+  unless usesExcluded.isEmpty do
+    throwError "a project declaration depends on an axiom outside T: {usesExcluded.map (·.compress)}"
 
 /-! ## Controls (each must behave as stated, or the file fails) -/
 

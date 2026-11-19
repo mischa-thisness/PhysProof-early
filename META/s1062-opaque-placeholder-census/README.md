@@ -125,9 +125,11 @@ For each of the 63 class-(i) axioms and the one class-(i') axiom `A : ∀ xs, C 
    non-project axioms other than `sorryAx` (`propext`, `Classical.choice`, `Quot.sound`,
    `sandwichedRenyiEntropy_DPI_ax`) has a member of R in its dependency closure
    (`CENSUS-LOCALITY`). For the non-project four this is automatic, since their modules do
-   not import PhysProof; the scan only confirms it.
-6. **The base, measured** (MetaM scan; printed, except that an `unsafe` project axiom
-   would stop the file). `CENSUS-BASE` lists every axiom in the environment after
+   not import PhysProof; the scan only confirms it. The last of the four,
+   `sandwichedRenyiEntropy_DPI_ax`, is outside T and T₀ (item 6); scanning it as well is
+   harmless.
+6. **The base, measured** (MetaM scan and Lean's `collectAxioms`; printed, except for the
+   enforced checks named below). `CENSUS-BASE` lists every axiom in the environment after
    `import PhysProof` that is not a project axiom:
    * safe: `propext`, `Classical.choice`, `Quot.sound`, `sorryAx`, and
      `sandwichedRenyiEntropy_DPI_ax` (module `QuantumInfo.Finite.Entropy.DPI`, from the
@@ -137,21 +139,48 @@ For each of the 63 class-(i) axioms and the one class-(i') axiom `A : ∀ xs, C 
      proposition, but the kernel refuses an unsafe constant inside a safe declaration, so
      none of them can occur in a theorem.
 
-   No project axiom is unsafe. 40 project declarations name `sorryAx` directly in their
-   value. For 3 of them the statement's dependency closure reaches a member of R:
+   No project axiom is unsafe (enforced). 40 project declarations name `sorryAx` directly
+   in their value. For 3 of them the statement's dependency closure reaches a member of R:
    `horizontalLift_exists_unconditional` and `horizontalLift_unique` (through
    `LieAlgValued1FormIsSmooth`), and `LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional`
    (through `IsGloballyHyperbolicP`, `HasCauchySurfaceP`, `CausallyConvexM` and
    `PreservesOrientationM`).
 
+   A safe axiom can still depend on `sorryAx` through its own statement, so the base's
+   dependence on `sorryAx` is measured too, not assumed. `CENSUS-BASE-SORRY` runs Lean's
+   `collectAxioms` (what `#print axioms` reports) on all 127 safe axioms other than
+   `sorryAx` (91 project, 32 `native_decide` auxiliaries, 4 non-project) and on every
+   project constant:
+   * exactly one of the 127 has `sorryAx` in its closure: `sandwichedRenyiEntropy_DPI_ax`.
+     Its statement mentions `SandwichedRelRentropy`, the one constant of its type whose
+     closure contains `sorryAx`, and its `collectAxioms` is `propext`,
+     `sandwichedRenyiEntropy_DPI_ax`, `sorryAx`, `Classical.choice`, `Quot.sound`.
+     quantumInfo's own source records the same: a `#guard_msgs` on
+     `#print axioms sandwichedRenyiEntropy_DPI_ax` in
+     `QuantumInfo/Finite/Entropy/DPI.lean`. The axiom restates the sorried theorem
+     `sandwichedRenyiEntropy_DPI` (`type_of%`);
+   * no project axiom and no `native_decide` auxiliary has `sorryAx` in its closure
+     (enforced);
+   * no project declaration depends on `sandwichedRenyiEntropy_DPI_ax` (enforced), and none
+     names directly a non-project constant whose closure contains `sorryAx` (enforced);
+   * 51 project declarations have `sorryAx` in their closure: the 40 above, which name it
+     directly, and 11 built on them (`holonomy`, `holonomyGroup`, `parallelTransport` and
+     their lemmas, `massGap_equivalence`, `wick_rotation_wightman_to_schwinger`; the full
+     list is in `census.out`). By the previous point, every one of the 11 reaches
+     `sorryAx` through one of the 40.
+
 ## What follows at the meta level (not checked by any machine)
 
 This part rests on the standard reading of Lean's kernel: an `opaque` is a typed atom, no
 typing rule uses its stored value, so a model may interpret it as any element of its type.
-Let T be the safe axioms other than `sorryAx`: the 91 project axioms, the 32
-`native_decide` auxiliaries, `propext`, `Classical.choice`, `Quot.sound` and
-`sandwichedRenyiEntropy_DPI_ax` (item 6). Let T₀ be T without the 68 re-proved axioms:
-the 23 remaining project axioms, the 32 auxiliaries and those four non-project axioms.
+Let T be the safe axioms whose closure does not contain `sorryAx`: the 91 project axioms,
+the 32 `native_decide` auxiliaries, `propext`, `Classical.choice` and `Quot.sound`
+(item 6). Two safe axioms are excluded: `sorryAx` itself, and
+`sandwichedRenyiEntropy_DPI_ax`, whose statement depends on `sorryAx` through
+`SandwichedRelRentropy`. No project declaration uses the latter, so apart from `sorryAx`
+every axiom that a project declaration depends on is in T (item 6). Let T₀ be T without
+the 68 re-proved axioms: the 23 remaining project axioms, the 32 auxiliaries and the
+standard three.
 
 * **Consistency of the axioms, relative to T₀.** Take any model M of T₀, with opaques read
   freely. Let M' reread every class-(i) opaque as the constant `True` family, and
@@ -163,8 +192,8 @@ the 23 remaining project axioms, the 32 auxiliaries and those four non-project a
   point). Each re-proof's statement is its axiom with the axiom's own reinterpreted opaques
   replaced by the values M' gives them, so all 68 re-proved axioms hold in M'. Hence T has a model if T₀ does.
   This is a statement about the axioms, not about the library. The 40 declarations that
-  name `sorryAx`, and everything built on them, are not consequences of T, and the
-  argument says nothing about them. In particular it says nothing about whether the
+  name `sorryAx`, and everything built on them (11 more, item 6), are not consequences of
+  T, and the argument says nothing about them. In particular it says nothing about whether the
   statements of the 3 sorried declarations of item 6, which reach reinterpreted opaques,
   are consistent with the placeholders. This census does not touch the consistency of T₀
   itself; for several of the 23, see the s919 DIGEST.
@@ -362,27 +391,31 @@ because the script can never succeed.
   over all arguments; a real definition (continuity for `LieGroupRepIsSmooth`, perfect
   tensors for `IsPerfectHaPPY`, ...) may fail on some of them. Not examined here.
 * Consistency of T₀: the 23 remaining project axioms, the 32 `native_decide` auxiliaries
-  and the non-project axioms `propext`, `Classical.choice`, `Quot.sound` and
-  `sandwichedRenyiEntropy_DPI_ax`. The relative-consistency argument starts from a model
-  of them.
-* `sorryAx` and the 40 project declarations that name it, with everything built on them.
+  and the non-project axioms `propext`, `Classical.choice` and `Quot.sound`. The
+  relative-consistency argument starts from a model of them.
+* `sorryAx` and the 40 project declarations that name it, with the 11 built on them.
   The argument is about the axioms T, and those declarations are not consequences of T.
   Three of them have statements that reach a reinterpreted opaque
   (`horizontalLift_exists_unconditional`, `horizontalLift_unique`,
   `LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional`). Whether those statements are
-  consistent with the placeholders is not examined. The unsafe compiler axioms of
-  `Init.Prelude` are also outside T, since no safe declaration can use them.
+  consistent with the placeholders is not examined. `sandwichedRenyiEntropy_DPI_ax` is
+  outside T as well, because its statement depends on `sorryAx`; no project declaration
+  uses it (item 6). The unsafe compiler axioms of `Init.Prelude` are also outside T, since
+  no safe declaration can use them.
 * The meta-level arguments above are not formalized. The kernel checks are the per-axiom
   rejections, the 64 model theorems, the 5 joint models and controls C2b/C2d. The
   classification, the reader and locality scans, the cross-checks and controls C1, C4 and
   C5 are computed by this file's MetaM code, whose trust base is that code as written.
+  `CENSUS-BASE-SORRY` calls Lean's own `collectAxioms` (the `#print axioms`
+  implementation, which reads the axiom lists stored in the imported `.olean` files),
+  driven by this file's code.
 * The reader scan is a syntactic dependency closure over the elaborated environment at
   base `d1e7780fc`. It is not a semantic dependence analysis. It over-approximates (it
   follows every definition body), and its one blind spot by design is opaque and theorem
   values (justified above).
 * Universe arguments are not compared in the class-(i) test; only the term arguments are.
 
-## Corrections from the review round
+## Corrections from the first review round
 
 Independent verifiers checked the first submission (`417873ec5`). Their findings, and what
 changed:
@@ -433,6 +466,43 @@ The "proved" event `20afb870` triggered the feed's default caption about pushing
 boundary of what is rigorously proved, which over-states a META census. This round uses no
 "proved" event.
 
+## Corrections from the second review round
+
+Independent verifiers checked the repaired submission (`2a581ef8f`). Two minor claims
+findings remained:
+
+* **T contained an axiom that depends on `sorryAx`.** The repaired text defined T as "the
+  safe axioms other than `sorryAx`" and put `sandwichedRenyiEntropy_DPI_ax` in T and T₀,
+  then said a derivation "with axioms in T" was "so without `sorryAx`". That was false for
+  any derivation using the DPI axiom: its statement mentions `SandwichedRelRentropy`, whose
+  closure contains `sorryAx`, and its `#print axioms` lists `sorryAx`. A model of T₀ as
+  described would also have had to interpret the sorried propositions inside
+  `SandwichedRelRentropy`. `CENSUS-BASE` could not see this: `depClosure` expands only
+  project constants, and the non-project locality scan reads only the constants a type
+  names directly. Fix: the census now measures the base's dependence on `sorryAx` with
+  `collectAxioms` (`CENSUS-BASE-SORRY`, item 6). T is now the safe axioms whose closure
+  does not contain `sorryAx`: the 91 project axioms, the 32 auxiliaries and the standard
+  three. `sandwichedRenyiEntropy_DPI_ax` is excluded alongside `sorryAx`, and the census
+  enforces that no project declaration depends on it or names directly any non-project
+  constant that depends on `sorryAx`. The impact on project content is nil. The
+  verifiers' probe and this census agree: 51 project declarations depend on `sorryAx`,
+  the 40 that name it and 11 built on them, so "the 40 and everything built on them" was
+  already complete.
+* **Event `2223235a` said of the mass-gap chain that "its trust question is the 23, not
+  the 91".** That left out the chain's open sorries. The placeholders do not touch the
+  chain, but its trust question is the 23 remaining axioms plus open sorries such as
+  `Wightman_massGap_implies_OS_massGap` (`Reconstruction.lean`, the file's one sorry) and
+  `latticeGapSurvivesContinuumLimit_unconditional`. Both are among the 40 sorried
+  declarations, and `massGap_equivalence` is among the 11 built on them. Event `1d1eef8d`
+  (type `explain`) corrects this and the DPI point. The earlier precision events
+  (`1c26a383`, `785c772c`, `47ef774e`) did not correct this phrase.
+
+The pushed commit `2a581ef8f` is not rewritten. Its title says "base measured, sorry
+outside it", and its body says "the axiom set T (no sorryAx)". At that commit, T contained
+`sandwichedRenyiEntropy_DPI_ax`, whose own closure contains `sorryAx`, so `sorryAx` was not
+wholly outside the base. The correct statement is the one above: T excludes both
+`sorryAx` and `sandwichedRenyiEntropy_DPI_ax`, as measured by `CENSUS-BASE-SORRY`.
+
 ## Reproduce
 
 From the worktree root (the census reads `.axiom-stratification.json` from the current
@@ -445,7 +515,7 @@ python3 META/s1062-opaque-placeholder-census/gen_examples.py META/s1062-opaque-p
 /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> META/s1062-opaque-placeholder-census/controls/MutantTransparentTwin.lean   # must exit 1
 ```
 
-The census takes about 90 s (one pass over every constant per scan); the examples file
+The census takes about 100 s (one pass over every constant per scan); the examples file
 about 5 s. Control C5b reads `controls/empty-stratification.json`, a fixture in this
 directory. Both import `PhysProof` whole, which brings in `AxiomCarriers` and
 `AssertNativeCount` transitively. That is harmless for META files outside the build, and
@@ -456,7 +526,7 @@ neither file imports them directly.
 | File | What it is |
 |---|---|
 | `OpaquePlaceholderCensus.lean` | the instrument, joint models, locality check, base measurement, controls C1-C5 |
-| `census.out` | its full output (`CENSUS-AXIOM`, `CENSUS-FIELD`, `CENSUS-DEFAULTFN`, `CENSUS-I`, `CENSUS-SUMMARY`, `JOINT`, `CENSUS-LOCALITY`, `CENSUS-BASE`, `CONTROL` lines) |
+| `census.out` | its full output (`CENSUS-AXIOM`, `CENSUS-FIELD`, `CENSUS-DEFAULTFN`, `CENSUS-I`, `CENSUS-SUMMARY`, `JOINT`, `CENSUS-LOCALITY`, `CENSUS-BASE`, `CENSUS-BASE-SORRY`, `CONTROL` lines) |
 | `gen_examples.py` | writes the examples file from `census.out` |
 | `OpaquePlaceholderExamples.lean` | Part 1: 63 literal `fail_if_success` examples; Part 2: defaulted fields on concrete inputs |
 | `controls/MutantTransparentTwin.lean` | the negative control, which must fail |
