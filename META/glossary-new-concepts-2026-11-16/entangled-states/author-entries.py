@@ -487,7 +487,9 @@ ENTRIES.append(dict(
               "obstruction is stated with its Hermitian-total hypothesis. The validator recomputes, for the "
               "four-qubit active part, that the cluster vector and its partner have equal one- and two-site "
               "reduced states (consistent with the in-tree obstruction) and, as a negative control, different "
-              "three-site reduced states (consistent with the three-site parent separating them). None of these "
+              "reduced states on the two three-site sets containing both F and G (FGH, FGK); the partner is Z_F "
+              "applied to the cluster vector, so sets missing F or G agree. This is consistent with the in-tree "
+              "three-site parent, whose F/G-sourced terms are supported in FGH, separating them. None of these "
               "statements bears on UniformAreaLaw, which the page says remains open."),
 ))
 
