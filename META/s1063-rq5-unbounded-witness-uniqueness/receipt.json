@@ -1,0 +1,270 @@
+{
+ "task": "claude-rq5-unbounded-witness-uniqueness-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/rq5-unbounded-witness-uniqueness-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "META evidence",
+ "informs_decision": "s919-degenerate-restatement-queue (RQ-5); the candidate is a worker proposal from META/s1062-rq5-forward-tube-tie, not Mischa's RQ-5 text",
+ "corrects": "META/s1062-rq5-forward-tube-tie/README.md:89-92 (uniqueness of unbounded witnesses listed as not proved); the correction is in this package's README, the merged s1062 directory is unchanged",
+ "builds_on": [
+  "PhysProof.FreeScalarLocalityDomainExtension.eqOn_closedFutureTube_of_real (PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean:272; in the tree since d0b9d7d88, root-imported since 873f94ee9)",
+  "PhysProof.FreeScalarLocalityDomainExtension.closedFutureTube_subset_closure (:248)",
+  "PhysProof.RealCenteredBallGluing.upper_boundary_unique, PhysProof.RealAxisGluing.analyticOnNhd_glue (used through the theorem above)",
+  "META/s1062-rq5-forward-tube-tie/ForwardTubeTieFreeField.lean (TieWitness, cptTube, zeroField, closure_cptTube_subset, correlation_analyticOn, correlation_continuousOn, correlation_norm_le, free_connectedTwoPoint_eq, negative_energy_wave_control), imported through the byte-identical copy upstream/ForwardTubeTieFreeField.lean"
+ ],
+ "upstream_copy": {
+  "copy": "META/s1063-rq5-unbounded-witness-uniqueness/upstream/ForwardTubeTieFreeField.lean",
+  "source": "META/s1062-rq5-forward-tube-tie/ForwardTubeTieFreeField.lean at 1b787c6a0",
+  "sha256_source_in_s1062_receipt": "448468b6a68f5acea8455e53f01900990411121118d63d604a2bbe701cc879a6",
+  "sha256_copy": "448468b6a68f5acea8455e53f01900990411121118d63d604a2bbe701cc879a6",
+  "identical": true,
+  "why": "the worker worktree is sparse (no META/s1062-*) and lean-check.sh imports only files inside the worktree, so the s1062 module is compiled from an identical copy with --olean and imported as META.«s1063-rq5-unbounded-witness-uniqueness».upstream.ForwardTubeTieFreeField; all definitions are the s1062 ones in namespace PhysProof.ForwardTubeTie"
+ },
+ "files": [
+  {
+   "path": "META/s1063-rq5-unbounded-witness-uniqueness/ForwardTubeEdgeUniqueness.lean",
+   "sha256": "c214f975d36b58d17d190c93fc1af7d25f2f979e2d02434d9c928460765c580c",
+   "lines": 476
+  },
+  {
+   "path": "META/s1063-rq5-unbounded-witness-uniqueness/upstream/ForwardTubeTieFreeField.lean",
+   "sha256": "448468b6a68f5acea8455e53f01900990411121118d63d604a2bbe701cc879a6",
+   "lines": 821
+  },
+  {
+   "path": "META/s1063-rq5-unbounded-witness-uniqueness/controls/MutantDropClosure.lean",
+   "sha256": "ec3ce5db438855c84e3eb61fb69aafbb86744fa9d3d776c6f0edb38bc0210033",
+   "lines": 32
+  },
+  {
+   "path": "META/s1063-rq5-unbounded-witness-uniqueness/controls/MutantOnePointDefect.lean",
+   "sha256": "5685e1c194ac496921c9c35d3f0c7d182fa2301d7cf2ffc4fe506ab66ba4fc70",
+   "lines": 58
+  },
+  {
+   "path": "META/s1063-rq5-unbounded-witness-uniqueness/controls/MutantTwins.lean",
+   "sha256": "b5a1a6ea44b1a1345d932e419eba90a60988354e79ed71e3ab32884f40ecfa0f",
+   "lines": 70
+  },
+  {
+   "path": "META/s1063-rq5-unbounded-witness-uniqueness/README.md",
+   "sha256": "d0ddaed3d91cb44c935ed0c91ddb1934073727346121acd6995db09c054476dc",
+   "lines": 118
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq5-unbounded-witness-uniqueness-2026-11-19 META/s1063-rq5-unbounded-witness-uniqueness/upstream/ForwardTubeTieFreeField.lean --olean",
+   "exit_code": 0,
+   "expected_exit_code": 0,
+   "output_tail": "@ForwardTubeTieCandidate : {FI : Type u_1} →\n  [inst : Fintype FI] →\n    [inst_1 : DecidableEq FI] →\n      {H : Type u_2} →\n        [inst_2 : NormedAddCommGroup H] →\n          [inst_3 : InnerProductSpace ℂ H] → [inst_4 : CompleteSpace H] → WightmanTheory FI H → Prop\n@ForwardTubeTieBounded : {FI : Type u_1} →\n  [inst : Fintype FI] →\n    [inst_1 : DecidableEq FI] →\n      {H : Type u_2} →\n        [inst_2 : NormedAddCommGroup H] →\n          [inst_3 : InnerProductSpace ℂ H] → [inst_4 : CompleteSpace H] → WightmanTheory FI H → Prop\nfreeScalarField_tie : ∀ (m : ℝ) (hm : 0 < m), ForwardTubeTieCandidate (freeScalarField m hm)\n@TieWitness.eqOn_of_bounded : ∀ {FI : Type u_1} [inst : Fintype FI] [inst_1 : DecidableEq FI] {H : Type u_2}\n  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H] [inst_4 : CompleteSpace H]\n  {qft : WightmanTheory FI H} {α β : FI} {f g : SchwartzSpace4} {F₁ F₂ : (Fin 4 → ℂ) → ℂ},\n  TieWitness qft α β f g F₁ →\n    TieWitness qft α β f g F₂ →\n      ∀ {M₁ M₂ : ℝ},\n        (∀ z ∈ closure cptTube, ‖F₁ z‖ ≤ M₁) → (∀ z ∈ closure cptTube, ‖F₂ z‖ ≤ M₂) → EqOn F₁ F₂ (closure cptTube)\n'PhysProof.ForwardTubeTie.correlation_analyticOn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.freeScalarField_tie' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.freeScalarField_tieBounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.eqOn_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.eqOn_needs_boundary_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.free_bounded_witness_eq_correlation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ForwardTubeTie.free_connected_not_constant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.s919_constant_separates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.tie_without_closure_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.negative_energy_wave_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.zeroField_bounded_witness_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.zeroField_s919_constant_fails' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq5-unbounded-witness-uniqueness-2026-11-19 META/s1063-rq5-unbounded-witness-uniqueness/ForwardTubeEdgeUniqueness.lean --olean",
+   "exit_code": 0,
+   "expected_exit_code": 0,
+   "output_tail": "      ContinuousOn F₁ (closure cptTube) →\n        ContinuousOn F₂ (closure cptTube) →\n          (∀ (x : MinkowskiSpace), F₁ (realPoint x) = F₂ (realPoint x)) → EqOn F₁ F₂ (closure cptTube)\n@TieWitness.eqOn_unbounded : ∀ {FI : Type u_1} [inst : Fintype FI] [inst_1 : DecidableEq FI] {H : Type u_2}\n  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H] [inst_4 : CompleteSpace H]\n  {qft : WightmanTheory FI H} {α β : FI} {f g : SchwartzSpace4} {F₁ F₂ : (Fin 4 → ℂ) → ℂ},\n  TieWitness qft α β f g F₁ → TieWitness qft α β f g F₂ → EqOn F₁ F₂ (closure cptTube)\n@zeroField_witness_zero : ∀ {FI : Type u_1} [inst : Fintype FI] [inst_1 : DecidableEq FI] {H : Type u_2}\n  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H] [inst_4 : CompleteSpace H]\n  (qft : WightmanTheory FI H) {α β : FI} {f g : SchwartzSpace4} {F : (Fin 4 → ℂ) → ℂ},\n  TieWitness (zeroField qft) α β f g F → ∀ z ∈ closure cptTube, F z = 0\nfree_witness_eq_correlation : ∀ (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4) {F : (Fin 4 → ℂ) → ℂ},\n  TieWitness (freeScalarField m hm) () () f g F →\n    EqOn F\n      (FreeScalarFutureTubeCorrelation.correlation m hm (smearedVacuum (freeScalarField m hm) () f)\n        (smearedVacuum (freeScalarField m hm) () g))\n      (closure cptTube)\n'PhysProof.ForwardTubeTie.cptTube_eq_futureTube' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.closure_cptTube_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.eqOn_closure_of_real_of_differentiableOn' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ForwardTubeTie.eqOn_closure_of_real_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.eq_at_real_of_eq_off_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.eqOn_closure_of_real_off_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.TieWitness.eqOn_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.zeroField_witness_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.zeroField_witness_ne_s919_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.negative_energy_wave_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.negative_energy_no_bounded_continuation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ForwardTubeTie.positive_energy_wave_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.unbounded_uniqueness_needs_closure_continuity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ForwardTubeTie.one_point_defect_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.free_witness_eq_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.free_witness_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.freeScalarField_tie_unique' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq5-unbounded-witness-uniqueness-2026-11-19 META/s1063-rq5-unbounded-witness-uniqueness/controls/MutantTwins.lean",
+   "exit_code": 0,
+   "expected_exit_code": 0,
+   "output_tail": "'PhysProof.ForwardTubeTie.twin_uniqueness_with_closure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.mutant_one_point_goals_false' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq5-unbounded-witness-uniqueness-2026-11-19 META/s1063-rq5-unbounded-witness-uniqueness/controls/MutantDropClosure.lean",
+   "exit_code": 1,
+   "expected_exit_code": 1,
+   "output_tail": "META/s1063-rq5-unbounded-witness-uniqueness/controls/MutantDropClosure.lean:29:36: error: unsolved goals\ncase refine_1\nF₁ F₂ : (Fin 4 → ℂ) → ℂ\nha₁ : AnalyticOn ℂ F₁ cptTube\nha₂ : AnalyticOn ℂ F₂ cptTube\nhc₁ : ContinuousOn F₁ cptTube\nhc₂ : ContinuousOn F₂ cptTube\nhb : ∀ (x : MinkowskiSpace), F₁ (realPoint x) = F₂ (realPoint x)\n⊢ ContinuousOn F₁ (closure cptTube)\n\ncase refine_2\nF₁ F₂ : (Fin 4 → ℂ) → ℂ\nha₁ : AnalyticOn ℂ F₁ cptTube\nha₂ : AnalyticOn ℂ F₂ cptTube\nhc₁ : ContinuousOn F₁ cptTube\nhc₂ : ContinuousOn F₂ cptTube\nhb : ∀ (x : MinkowskiSpace), F₁ (realPoint x) = F₂ (realPoint x)\n⊢ ContinuousOn F₂ (closure cptTube)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq5-unbounded-witness-uniqueness-2026-11-19 META/s1063-rq5-unbounded-witness-uniqueness/controls/MutantOnePointDefect.lean",
+   "exit_code": 1,
+   "expected_exit_code": 1,
+   "output_tail": "META/s1063-rq5-unbounded-witness-uniqueness/controls/MutantOnePointDefect.lean:52:4: error: unsolved goals\ncase pos\nx✝ : DecidableEq (Fin 4 → ℂ) := Classical.decEq (Fin 4 → ℂ)\nha : AnalyticOn ℂ bumped cptTube\nhoff : ∀ (x : MinkowskiSpace), x ≠ 0 → 0 = bumped (realPoint x)\n⊢ 0 = 1\nMETA/s1063-rq5-unbounded-witness-uniqueness/controls/MutantOnePointDefect.lean:36:98: error: unsolved goals\nx✝ : DecidableEq (Fin 4 → ℂ) := Classical.decEq (Fin 4 → ℂ)\nha : AnalyticOn ℂ bumped cptTube\nhoff : ∀ (x : MinkowskiSpace), x ≠ 0 → 0 = bumped (realPoint x)\nhb : ∀ (x : MinkowskiSpace), 0 = bumped (realPoint x)\n⊢ ContinuousOn bumped (closure cptTube)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.ForwardTubeTie.cptTube_eq_futureTube": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.closure_cptTube_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.eqOn_closure_of_real_of_differentiableOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.eqOn_closure_of_real_unbounded": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.eq_at_real_of_eq_off_point": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.eqOn_closure_of_real_off_point": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.TieWitness.eqOn_unbounded": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.zeroField_witness_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.zeroField_witness_ne_s919_value": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.negative_energy_wave_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.negative_energy_no_bounded_continuation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.positive_energy_wave_bounded": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.unbounded_uniqueness_needs_closure_continuity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.one_point_defect_control": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.free_witness_eq_correlation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.free_witness_norm_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.freeScalarField_tie_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.twin_uniqueness_with_closure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.mutant_one_point_goals_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "negative_energy_wave_unique",
+   "kind": "proved theorem (uniqueness must not be over-read)",
+   "expected": "exp(-i z0) is nonzero everywhere, and every F analytic on cptTube, continuous on its closure, with F(realPoint x) = exp(-i x0) equals it on closure cptTube",
+   "observed": "elaborates; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "negative_energy_no_bounded_continuation",
+   "kind": "proved negation",
+   "expected": "no F analytic on cptTube, continuous and bounded on its closure, has boundary values exp(-i x0) (it would equal the unbounded exp(-i z0))",
+   "observed": "elaborates; axioms clean"
+  },
+  {
+   "name": "positive_energy_wave_bounded",
+   "kind": "proved theorem (contrast)",
+   "expected": "exp(i z0) is analytic on cptTube, continuous, of modulus 1 at real points and at most 1 on closure cptTube",
+   "observed": "elaborates; axioms clean"
+  },
+  {
+   "name": "unbounded_uniqueness_needs_closure_continuity",
+   "kind": "proved negation (drop-closure mutant is false)",
+   "expected": "with ContinuousOn only on the open tube, uniqueness fails: constant 1 vs (1 if Im z0 = 0 else 0) differ at timeI",
+   "observed": "elaborates; axioms clean"
+  },
+  {
+   "name": "one_point_defect_control",
+   "kind": "proved theorem (one-point boundary change)",
+   "expected": "for F analytic on cptTube and continuous on its closure, F updated by +1 at realPoint x0 is analytic on cptTube, agrees with F at other real points, differs at x0, is not ContinuousOn the closure, and is not EqOn F there",
+   "observed": "elaborates; axioms clean"
+  },
+  {
+   "name": "controls/MutantDropClosure.lean",
+   "kind": "must fail",
+   "expected": "exit 1 with exactly the dropped clauses ContinuousOn F1 (closure cptTube) and ContinuousOn F2 (closure cptTube) unsolved",
+   "observed": "exit 1; 'unsolved goals' case refine_1 ⊢ ContinuousOn F₁ (closure cptTube), case refine_2 ⊢ ContinuousOn F₂ (closure cptTube)"
+  },
+  {
+   "name": "controls/MutantOnePointDefect.lean",
+   "kind": "must fail",
+   "expected": "exit 1 with exactly the false goals 0 = 1 (boundary equation at x = 0) and ContinuousOn bumped (closure cptTube) unsolved",
+   "observed": "exit 1; 'unsolved goals' case pos ⊢ 0 = 1, and ⊢ ContinuousOn bumped (closure cptTube). An earlier run failed on a DecidableEq instance mismatch inside Function.update (wrong reason); the recorded version pins Classical.decEq and fails only on the false goals"
+  },
+  {
+   "name": "controls/MutantTwins.lean",
+   "kind": "must pass",
+   "expected": "exit 0: twin_uniqueness_with_closure closes the drop-closure proof with the clauses restored; mutant_one_point_goals_false proves bumped (realPoint 0) = 1, not ContinuousOn bumped (closure cptTube), not EqOn 0 bumped (closure cptTube)",
+   "observed": "exit 0; axioms [propext, Classical.choice, Quot.sound] for both theorems"
+  }
+ ],
+ "declarations": [
+  "PhysProof.ForwardTubeTie.cptTube_eq_futureTube",
+  "PhysProof.ForwardTubeTie.closure_cptTube_eq",
+  "PhysProof.ForwardTubeTie.eqOn_closure_of_real_of_differentiableOn",
+  "PhysProof.ForwardTubeTie.eqOn_closure_of_real_unbounded",
+  "PhysProof.ForwardTubeTie.eq_at_real_of_eq_off_point",
+  "PhysProof.ForwardTubeTie.eqOn_closure_of_real_off_point",
+  "PhysProof.ForwardTubeTie.TieWitness.eqOn_unbounded",
+  "PhysProof.ForwardTubeTie.zeroField_witness_zero",
+  "PhysProof.ForwardTubeTie.zeroField_witness_ne_s919_value",
+  "PhysProof.ForwardTubeTie.negative_energy_wave_unique",
+  "PhysProof.ForwardTubeTie.negative_energy_no_bounded_continuation",
+  "PhysProof.ForwardTubeTie.positive_energy_wave_bounded",
+  "PhysProof.ForwardTubeTie.unbounded_uniqueness_needs_closure_continuity",
+  "PhysProof.ForwardTubeTie.one_point_defect_control",
+  "PhysProof.ForwardTubeTie.free_witness_eq_correlation",
+  "PhysProof.ForwardTubeTie.free_witness_norm_le",
+  "PhysProof.ForwardTubeTie.freeScalarField_tie_unique",
+  "PhysProof.ForwardTubeTie.twin_uniqueness_with_closure (controls/MutantTwins.lean)",
+  "PhysProof.ForwardTubeTie.bumped (controls/MutantTwins.lean; same text in controls/MutantOnePointDefect.lean)",
+  "PhysProof.ForwardTubeTie.mutant_one_point_goals_false (controls/MutantTwins.lean)"
+ ],
+ "root_import": null,
+ "limitations": [
+  "The candidate ForwardTubeTieCandidate / TieWitness is the s1062 worker proposal, not Mischa's RQ-5 text (which asks for distributional boundary values equal to smearedWightmanFunction 2 ![f, g] in the difference variable).",
+  "TieWitness.eqOn_unbounded is uniqueness only. A witness is proved to exist only for freeScalarField m hm and zeroField qft (s1062); existence for a general WightmanTheory still needs U(x,1) = ∫ exp(i q·x) dE(q), which the tree lacks.",
+  "Uniqueness does not give boundedness or encode the sign of the energy (negative_energy_wave_unique, negative_energy_no_bounded_continuation). free_witness_norm_le gives the bound on the free field only, because the free correlation is bounded.",
+  "No tempered distributions, n-point functions or smearedWightmanFunction. The zero-field theory is trivial (s1062 zeroField_not_isNontrivial).",
+  "No change to WightmanForwardTubeProperty, wightman_forward_tube_analyticity_axiom or their consumers; no axiom retired or relabelled; no public count moves.",
+  "upstream/ForwardTubeTieFreeField.lean duplicates the merged s1062 file byte for byte (sha256 recorded) so the sparse worktree can import it; its module docstring still names its original location.",
+  "Local single-file checks against main at 1b787c6a0; integration pending. No root import proposed: building this would first need the s1062 module in the build."
+ ],
+ "uncertainty": "Low for the kernel-checked statements (local check, axioms clean, mutants fail on the false goals, twins pass). The analytic content is the in-tree eqOn_closedFutureTube_of_real; this package adds the tube identification and the transport. Whether the owner adopts this candidate, its bounded variant, or the distributional RQ-5 shape is Mischa's decision.",
+ "events_emitted": 9
+}
