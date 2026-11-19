@@ -1,0 +1,358 @@
+{
+ "task": "claude-white-noise-coords-iid-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/white-noise-coords-iid-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean",
+   "sha256": "0fd1d830c636958f50a51b4016f187cc18e8511b6eca0eddbcee4d8c27a1f4dd",
+   "lines": 626
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-white-noise-coords-iid-2026-11-16 PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings; 40 assert_pure_kernel guards and 2 assert_no_sorry pass; tail:\n Classical.choice,\n Quot.sound]\n'PhysProof.RapidDecreaseWhiteNoise.dirac_zero_coords_ne_infinitePi' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.RapidDecreaseWhiteNoise.whiteNoise_weighted_law_ne_dirac' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-white-noise-coords-iid-2026-11-16 .scratch-work/AllAxioms.lean  (module copy + #print axioms for all 40 declarations; untracked scratch)",
+   "exit_code": 0,
+   "output_tail": "40/40 declarations depend only on [propext, Classical.choice, Quot.sound] (parsed into the axioms field)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-white-noise-coords-iid-2026-11-16 PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean  (first run, on the inherited untracked draft, before this run's fixes)",
+   "exit_code": 1,
+   "output_tail": "3 errors (lines 308, 317, 346): Type mismatch at `refine ae_of_ae_map hf ?_` (motive not inferred), so whiteNoise_scaled_ae_memℓp_iff, whiteNoise_scaled_law_eq_dirac, whiteNoise_weighted_ae_memℓp carried sorryAx and their assert_pure_kernel guards failed. Fixed by stating the a.e. fact on ν.map first."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-white-noise-coords-iid-2026-11-16 .scratch-work/MutantVarTwo.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantVarTwo.lean:198:43: error: Type mismatch\n  rfl\nhas type\n  ?m.223 = ?m.223\nbut is expected to have type\n  (gaussianReal 0 1) (t ↑(e x✝)) = (gaussianReal 0 2) (t ↑(e x✝))"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-white-noise-coords-iid-2026-11-16 .scratch-work/MutantNoInj.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantNoInj.lean:119:54: error: unsolved goals\nk : ℕ\ne : Fin k → ℕ\ni j : Fin k\n⊢ (if e i = e j then 1 else 0) = if i = j then 1 else 0"
+  }
+ ],
+ "axioms": {
+  "PhysProof.RapidDecreaseWhiteNoise.ell2Cov_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.bilinGram_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.bilinGram_unitSeq_const_ne_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.gaussianVec_one_eq_pi": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.isProbabilityMeasure_of_extends": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.measurable_coords": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.map_evalAt_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_coords_map_eq_infinitePi": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_coord_map": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_coords_iIndepFun": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_coords_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.not_summable_const_one_nnreal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_coords_ae_not_memℓp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_undamped_toEll2_eq_dirac": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.scaledVar": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.coe_scaledVar": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.summable_scaledVar_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.measurable_scaledCoords": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_coords_map": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_ae_memℓp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_ae_not_memℓp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_ae_memℓp_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_law_eq_dirac": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_law": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_gaussianCharFunctionHolds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.dampedVar": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.coe_dampedVar": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.scaledVar_damped": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.summable_damped_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.summable_dampedVar": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_damped_coords_map": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_weighted_ae_memℓp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_weighted_law": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.hasSum_dampedVar": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_weighted_meanEnergy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.gaussianReal_zero_one_ne_dirac_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.dirac_zero_coords_ne_infinitePi": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_coords_map_ne_infinitePi_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_damped_coords_map_ne_unsquared": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_weighted_law_ne_dirac": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "dirac_zero_coords_ne_infinitePi",
+   "kind": "drop hypothesis (Extends), proved negation in module",
+   "expected": "the Dirac mass at the zero functional (a probability measure without Extends) has coordinate law ≠ infinitePi N(0,1)",
+   "observed": "theorem compiles, assert_pure_kernel passes"
+  },
+  {
+   "name": "whiteNoise_coords_map_ne_infinitePi_two",
+   "kind": "wrong constant (variance 2), proved negation in module",
+   "expected": "coordinate law ≠ infinitePi N(0,2) for every ν extending gaussian ell2Cov",
+   "observed": "theorem compiles, assert_pure_kernel passes"
+  },
+  {
+   "name": "bilinGram_unitSeq_const_ne_one",
+   "kind": "drop hypothesis (injectivity), proved negation in module",
+   "expected": "Gram matrix of (δ₀, δ₀) ≠ identity",
+   "observed": "theorem compiles, assert_pure_kernel passes"
+  },
+  {
+   "name": "whiteNoise_damped_coords_map_ne_unsquared",
+   "kind": "wrong power (variances (n+1)⁻¹ instead of (n+1)⁻²), proved negation in module",
+   "expected": "damped coordinate law ≠ productGaussian (n ↦ (n+1)⁻¹)",
+   "observed": "theorem compiles, assert_pure_kernel passes"
+  },
+  {
+   "name": "whiteNoise_undamped_toEll2_eq_dirac",
+   "kind": "drop the damping, proved in module",
+   "expected": "the undamped ℓ² image is the point mass at 0 (degenerate)",
+   "observed": "theorem compiles, assert_pure_kernel passes"
+  },
+  {
+   "name": "whiteNoise_weighted_law_ne_dirac",
+   "kind": "non-degeneracy, proved negation in module",
+   "expected": "the damped ℓ² law is not the point mass at 0",
+   "observed": "theorem compiles, assert_pure_kernel passes"
+  },
+  {
+   "name": "MutantVarTwo",
+   "kind": "mutant run: main theorem restated with gaussianReal 0 2, same proof",
+   "expected": "fails at the false claim: the box factor N(0,1)(t) vs N(0,2)(t)",
+   "observed": "exit 1: Type mismatch: rfl expected to have type (gaussianReal 0 1) (t ↑(e x✝)) = (gaussianReal 0 2) (t ↑(e x✝))"
+  },
+  {
+   "name": "MutantNoInj",
+   "kind": "mutant run: bilinGram_unitSeq without the injectivity hypothesis, same simp call minus he.eq_iff",
+   "expected": "fails at the false claim: the Gram entry is [e i = e j], not [i = j]",
+   "observed": "exit 1: unsolved goals ⊢ (if e i = e j then 1 else 0) = if i = j then 1 else 0"
+  }
+ ],
+ "declarations": [
+  "PhysProof.RapidDecreaseWhiteNoise.ell2Cov_unitSeq",
+  "PhysProof.RapidDecreaseWhiteNoise.bilinGram_unitSeq",
+  "PhysProof.RapidDecreaseWhiteNoise.bilinGram_unitSeq_const_ne_one",
+  "PhysProof.RapidDecreaseWhiteNoise.gaussianVec_one_eq_pi",
+  "PhysProof.RapidDecreaseWhiteNoise.isProbabilityMeasure_of_extends",
+  "PhysProof.RapidDecreaseWhiteNoise.measurable_coords",
+  "PhysProof.RapidDecreaseWhiteNoise.map_evalAt_unitSeq",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_coords_map_eq_infinitePi",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_coord_map",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_coords_iIndepFun",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_coords_exists",
+  "PhysProof.RapidDecreaseWhiteNoise.not_summable_const_one_nnreal",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_coords_ae_not_memℓp",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_undamped_toEll2_eq_dirac",
+  "PhysProof.RapidDecreaseWhiteNoise.scaledVar",
+  "PhysProof.RapidDecreaseWhiteNoise.coe_scaledVar",
+  "PhysProof.RapidDecreaseWhiteNoise.summable_scaledVar_iff",
+  "PhysProof.RapidDecreaseWhiteNoise.measurable_scaledCoords",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_coords_map",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_ae_memℓp",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_ae_not_memℓp",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_ae_memℓp_iff",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_law_eq_dirac",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_law",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_scaled_gaussianCharFunctionHolds",
+  "PhysProof.RapidDecreaseWhiteNoise.dampedVar",
+  "PhysProof.RapidDecreaseWhiteNoise.coe_dampedVar",
+  "PhysProof.RapidDecreaseWhiteNoise.scaledVar_damped",
+  "PhysProof.RapidDecreaseWhiteNoise.summable_damped_sq",
+  "PhysProof.RapidDecreaseWhiteNoise.summable_dampedVar",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_damped_coords_map",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_weighted_ae_memℓp",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_weighted_law",
+  "PhysProof.RapidDecreaseWhiteNoise.hasSum_dampedVar",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_weighted_meanEnergy",
+  "PhysProof.RapidDecreaseWhiteNoise.gaussianReal_zero_one_ne_dirac_zero",
+  "PhysProof.RapidDecreaseWhiteNoise.dirac_zero_coords_ne_infinitePi",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_coords_map_ne_infinitePi_two",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_damped_coords_map_ne_unsquared",
+  "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_weighted_law_ne_dirac"
+ ],
+ "root_import": "PhysProof.Analysis.Measure.RapidDecreaseWhiteNoiseCoordinates",
+ "targets": {
+  "ell2Cov_unitSeq": "proved (plus bilinGram_unitSeq: Gram matrix of injectively indexed unit sequences = 1)",
+  "whiteNoise_coords_map_eq_infinitePi": "proved, for every ν with Extends ν (gaussian ell2Cov ...)",
+  "whiteNoise_coords_iIndepFun": "proved",
+  "whiteNoise_coords_ae_not_memℓp": "proved",
+  "whiteNoise_weighted_law": "proved: ν.map (ω ↦ toEll2 ((n+1)⁻¹ ω(δₙ))) = ell2Gaussian dampedVar, dampedVar n = ((n+1)²)⁻¹"
+ },
+ "limitations": [
+  "Not continuum white noise on 𝒮'(ℝ): the Hermite isomorphism 𝒮(ℝ) ≅ s is not in the tree; nothing here concerns Schwartz space, a free field or Yang–Mills.",
+  "Cylinder σ-algebra of the weak dual and the countable coordinate family ω(δₙ) only; that ω is determined by its coordinates (ω f = ∑ fₙ ω(δₙ)) is not proved and not used.",
+  "The tree proves only a.e. measurability of EllTwoGaussian.toEll2 (under a summable-variance product law); the ℓ² laws are push-forwards along it. Total measurability is neither used nor proved.",
+  "ℓ² results are for diagonal weights in the unit-sequence basis only.",
+  "Names are added to the existing namespace PhysProof.RapidDecreaseWhiteNoise; isProbabilityMeasure_of_extends is stated for any E but lives in that namespace (integrator may relocate).",
+  "The commit hook's sorry-db guard printed WARN (a new .lean file staged, .sorry-db not staged). .sorry-db is outside the owned paths and was not touched; the module contains no sorry."
+ ],
+ "uncertainty": [
+  "Provenance: at the start of this run the module file already existed UNTRACKED in this worktree (mtime 2026-11-15 22:09) with a scratch file .scratch-work/A.lean, apparently from an earlier uncommitted run of this same claim. This run did not trust it: compiled it (3 errors, 3 sorryAx-tainted declarations), fixed the errors, removed an idle hypothesis from whiteNoise_scaled_law (true without Summable, both sides δ₀), split the a.s. statements so the iff docstring claims only what the iff says, reworded a scope note that implied toEll2 is non-measurable, added the non-degeneracy control whiteNoise_weighted_law_ne_dirac and guards on all 40 declarations, then re-verified.",
+  "lean-check elaborates against main's .lake build at base d1e7780fc; the result is sound only while main's oleans match that base. The check is fast (about 2 s wall on this host); the failing first run and the two mutants show it elaborates proof bodies.",
+  "Live feed: the first two events (strategy, insight) carry --plg-conf 4 and 5, typed on a 0-10 scale by mistake; the scale is 0-100 (a later discovery event says so)."
+ ],
+ "events_emitted": 9
+}
