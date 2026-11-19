@@ -5,7 +5,7 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: asymptotic_freedom_test, qcd_test, quark_mass_test
-desc: Runs the measured strong coupling α_s(M_Z) = 0.1180 down to the τ mass with the two-loop renormalization-group equation da/d ln μ² = −β₀a² − β₁a³ (a = α_s/4π, MS-bar coefficients β₀ = 11 − 2n_f/3, β₁ = 102 − 38n_f/3), five flavours down to m_b and four below, with the coupling continuous at μ = m_b. The equation is integrated exactly: G(a) = 1/(β₀a) + (β₁/β₀²) ln(a/(β₀ + β₁a)) has G′ = −1/(a²(β₀ + β₁a)), every positive solution satisfies G(a(μ)) = G(a(μ₀)) + ln(μ²/μ₀²), and G is strictly decreasing, so brackets come from signs of G at rational points. The kernel shows the two-loop value lies in (0.313, 0.314), inside the PDG τ value 0.314 ± 0.014, for the central input, and inside that 1σ window for every input in α_s(M_Z)'s own 1σ interval; the one-loop truncation (β₁ = 0) gives (0.279, 0.280) and stays below 0.300 on the whole input interval.
+desc: Runs the measured strong coupling α_s(M_Z) = 0.1180 down to the τ mass with the two-loop renormalization-group equation da/d ln μ² = −β₀a² − β₁a³ (a = α_s/4π, MS-bar coefficients β₀ = 11 − 2n_f/3, β₁ = 102 − 38n_f/3), five flavours down to m_b and four below, with the coupling continuous at μ = m_b. The equation is integrated exactly: G(a) = 1/(β₀a) + (β₁/β₀²) ln(a/(β₀ + β₁a)) has G′ = −1/(a²(β₀ + β₁a)), every positive solution satisfies G(a(μ)) = G(a(μ₀)) + ln(μ²/μ₀²), and G is strictly decreasing, so brackets come from signs of G at rational points. The kernel shows the two-loop value lies in (0.313, 0.314), inside the PDG τ value 0.314 ± 0.014, for the central input, and inside that 1σ window for every input in α_s(M_Z)'s own 1σ interval; the one-loop truncation (β₁ = 0) gives (0.279, 0.280) and stays below 0.300 on the whole input interval. With a charm threshold and three active flavours at m_τ, the convention of τ-decay determinations, the same split holds: two loops (0.3079, 0.3085) at the central input and inside the window on the whole input interval, one loop (0.2762, 0.2772) and below 0.300.
 relevance: Asymptotic freedom is checked elsewhere in the tree as an ordering of measured couplings and as a one-loop slope. This module makes the running itself quantitative between two independent scales: the two-loop beta function, whose coefficients QCDTest derives from the SU(3) Casimirs, carries the Z-pole coupling to the τ-pole value within its quoted error, and the one-loop truncation does not.
 ref: Caswell, Phys. Rev. Lett. 33, 244 (1974); Jones, Nucl. Phys. B 75, 531 (1974); Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024), QCD review Sec. 9.4.1
 -/
@@ -58,7 +58,10 @@ with the two-loop MS-bar beta function, `n_f = 5` above `m_b = 4.183 GeV` and `n
 below it, gives `α_s(m_τ) ∈ (0.313, 0.314)`, inside the PDG τ value `0.314 ± 0.014`;
 the one-loop truncation gives `α_s(m_τ) ∈ (0.279, 0.280)`, outside it. Over the whole
 1σ input interval `α_s(M_Z) ∈ [0.1171, 0.1189]` the two-loop value stays inside the τ
-window and the one-loop value stays below `0.300`.
+window and the one-loop value stays below `0.300`. With a charm threshold at
+`m̄_c(m̄_c) = 1.273 GeV` and `n_f = 3` at `m_τ`, the two-loop value is `(0.3079, 0.3085)` at
+the central input and inside the window on the whole input interval; the one-loop value is
+`(0.2762, 0.2772)` and below `0.300` on the whole interval.
 
 ## Conventions
 
@@ -66,12 +69,14 @@ window and the one-loop value stays below `0.300`.
   `da/dt = −β₀ a² − β₁ a³` with `β₀ = qcd_w9_beta0 3 n_f = 11 − 2n_f/3` and
   `β₁ = qcd_w23_twoLoopBeta1 3 n_f = 102 − 38n_f/3` (both from `QCDTest`).
 * Flavour thresholds: `n_f = 5` on `[m_b, M_Z]`, `n_f = 4` on `[m_τ, m_b]`, with the
-  coupling continuous at `μ = m_b = m̄_b(m̄_b)` (`bottom_quark_mass`). This is the
-  standard matching for two-loop running; the `O(α_s²)` decoupling constant belongs to
-  three-loop running and is not included.
+  coupling continuous at `μ = m_b = m̄_b(m̄_b)` (`bottom_quark_mass`). The three-flavour
+  chain instead runs `n_f = 4` down to `m̄_c(m̄_c)` (`charm_quark_mass`) and `n_f = 3` back
+  up to `m_τ`, continuous at both thresholds. Continuous matching at `μ = m̄_h(m̄_h)` is the
+  standard choice for two-loop running; the `O(α_s²)` decoupling constants belong to
+  three-loop running and are not included.
 * Inputs: `alpha_s_mz`, `alpha_s_tau` (`AsymptoticFreedomTest`), `z_boson_mass`,
   `tau_lepton_mass` (`ParticleZooTest`, the latter converted from MeV to GeV) and
-  `bottom_quark_mass` (`QuarkMassTest`). No literal is changed.
+  `bottom_quark_mass`, `charm_quark_mass` (`QuarkMassTest`). No literal is changed.
 * The one-loop truncation is the same construction with `β₁ = 0`
   (`twoLoopG_zero_b1`: `G(a) = 1/(β₀ a)`).
 
@@ -83,6 +88,8 @@ window and the one-loop value stays below `0.300`.
 * `TauChain c5 c4 a₀ ab aτ` — the two-step run `M_Z → m_b` (`n_f = 5`, `β₁ = c5`) then
   `m_b → m_τ` (`n_f = 4`, `β₁ = c4`), continuous at `m_b`; `TwoLoopTauChain` uses the
   two-loop `β₁`, `OneLoopTauChain` uses `β₁ = 0`.
+* `TauChain3`, `TwoLoopTauChain3`, `OneLoopTauChain3` — the three-step run
+  `M_Z → m_b → m_c → m_τ` with `n_f = 5, 4, 3`.
 
 ## Main results
 
@@ -91,9 +98,9 @@ window and the one-loop value stays below `0.300`.
 * `twoLoopG_strictAntiOn` — `G` is strictly decreasing on `a > 0` when `b0 > 0`, `b1 ≥ 0`.
 * `twoLoopG_comp_eq_of_hasDerivAt`, `runsTo_of_ode` — every solution of the truncated
   equation that stays positive on `[t₀, t₁]` satisfies `G(a(t₁)) = G(a(t₀)) + (t₁ − t₀)`.
-* `RunsTo.unique`, `chain_bracket`, `chain_exists` — uniqueness, bracket propagation
-  through a two-step chain from sign checks of `G` at rationals, and existence by the
-  intermediate value theorem.
+* `RunsTo.unique`, `step_bracket`, `step_exists`, `chain_bracket`, `chain_exists` —
+  uniqueness, bracket propagation through one step or a two-step chain from sign checks
+  of `G` at rationals, and existence by the intermediate value theorem.
 * `exists_flow_solution` — the differential equation has a positive differentiable
   solution through any `a₀ > 0` on any `t`-interval the `G`-range allows (inverse of `G`).
 * `twoLoop_tau_central` — central input: `α_s(m_b) ∈ (0.2235, 0.2236)`,
@@ -107,15 +114,24 @@ window and the one-loop value stays below `0.300`.
   shows such functions exist for every input in the band.
 * `tau_two_loop_inside_one_loop_outside` — the headline conjunction, with existence of
   both chains so neither universal statement is vacuous.
+* `twoLoop_tau3_central`, `oneLoop_tau3_central`, `twoLoop_tau3_band`, `oneLoop_tau3_band`,
+  `tau3_two_loop_inside_one_loop_outside` — the same results for the three-flavour chain:
+  `(0.3079, 0.3085)` and `(0.2762, 0.2772)` at the central input, inside and below the
+  window on the whole input interval.
 
 ## Where it breaks
 
-* Truncation: the claim is about the two-loop equation only. Three- and four-loop
-  terms shift `α_s(m_τ)` by an amount comparable to the remaining margin (about 0.013
-  below and 0.015 above the central two-loop value); they are not formalized.
-* Scheme: τ-decay determinations quote `α_s(m_τ)` in the three-flavour theory; this
-  module compares the four-flavour coupling at `m_τ` (charm active, since
-  `m̄_c(m̄_c) = 1.273 GeV < m_τ`). The three-flavour comparison is not proved here.
+* Truncation: the claim is about the two-loop equation only. Three- and four-loop terms
+  are not formalized; the work item's risk note puts their effect at about the size of
+  the remaining margin (the central four-flavour value sits at least 0.013 inside each
+  edge of the window), so nothing here speaks for the full perturbative series.
+* Scheme: τ-decay determinations quote `α_s(m_τ)` in the three-flavour theory. Both the
+  four-flavour coupling (`TauChain`) and the three-flavour coupling (`TauChain3`) are
+  compared; the three-flavour chain passes through `α_s(m_c) ≈ 0.37`, where a two-loop
+  truncation is less trustworthy, and its smallest value over the input interval is
+  about `0.3017` (floating-point estimate, not a kernel statement), close to the window's
+  lower edge `0.300`. The differential-equation form is stated for the four-flavour chain
+  only.
 * Circularity: the PDG `α_s(M_Z)` world average includes the τ determination among
   its inputs, so the agreement is a consistency check, not an independent prediction.
 * The differential-equation form needs the solution to stay positive on each interval;
@@ -388,6 +404,24 @@ theorem step_bracket {b0 c L A1 A2 B1 B2 a0 a : ℝ} (hb0 : 0 < b0) (hc : 0 ≤ 
     linarith
 
 
+/-- **One-step existence.** Under the sign checks of `step_bracket` and `B1 ≤ B2`, some
+`a ∈ [B1, B2]` has `G(a) = G(a₀) + L` (intermediate value theorem). -/
+theorem step_exists {b0 c L A1 A2 B1 B2 a0 : ℝ} (hb0 : 0 < b0) (hc : 0 ≤ c)
+    (hA1 : 0 < A1) (hB1 : 0 < B1) (hB12 : B1 ≤ B2) (hA1a : A1 ≤ a0) (haA2 : a0 ≤ A2)
+    (n1 : twoLoopG b0 c A1 + L < twoLoopG b0 c B1)
+    (n2 : twoLoopG b0 c B2 < twoLoopG b0 c A2 + L) :
+    ∃ a : ℝ, (0 < a ∧ twoLoopG b0 c a = twoLoopG b0 c a0 + L) ∧ B1 ≤ a ∧ a ≤ B2 := by
+  have S := (twoLoopG_strictAntiOn hb0 hc).antitoneOn
+  have ha0 : (0 : ℝ) < a0 := lt_of_lt_of_le hA1 hA1a
+  have hA2 : (0 : ℝ) < A2 := lt_of_lt_of_le ha0 haA2
+  have g0lo : twoLoopG b0 c A2 ≤ twoLoopG b0 c a0 :=
+    S (Set.mem_Ioi.mpr ha0) (Set.mem_Ioi.mpr hA2) haA2
+  have g0hi : twoLoopG b0 c a0 ≤ twoLoopG b0 c A1 :=
+    S (Set.mem_Ioi.mpr hA1) (Set.mem_Ioi.mpr ha0) hA1a
+  obtain ⟨a, ha, hGa⟩ := exists_twoLoopG_eq hb0 hc hB1 hB12
+    (c := twoLoopG b0 c a0 + L) (by linarith) (by linarith)
+  exact ⟨a, ⟨lt_of_lt_of_le hB1 ha.1, hGa⟩, ha.1, ha.2⟩
+
 /-- **Bracket propagation.** For a two-step chain `a₀ → ab → aτ` with
 `G₅(ab) = G₅(a₀) + L1` and `G₄(aτ) = G₄(ab) + L2`, four sign checks of `G` at the bracket
 end points (`n1`–`n4`) and `a₀ ∈ [A1, A2]` give `ab ∈ (B1, B2)` and `aτ ∈ (T1, T2)`.
@@ -418,25 +452,9 @@ theorem chain_exists {b05 c5 b04 c4 L1 L2 A1 A2 B1 B2 T1 T2 a0 : ℝ}
     (n4 : twoLoopG b04 c4 T2 < twoLoopG b04 c4 B2 + L2) :
     ∃ ab aτ : ℝ, (0 < ab ∧ twoLoopG b05 c5 ab = twoLoopG b05 c5 a0 + L1) ∧
       (0 < aτ ∧ twoLoopG b04 c4 aτ = twoLoopG b04 c4 ab + L2) := by
-  have S5 := (twoLoopG_strictAntiOn hb05 hc5).antitoneOn
-  have S4 := (twoLoopG_strictAntiOn hb04 hc4).antitoneOn
-  have ha0 : (0 : ℝ) < a0 := lt_of_lt_of_le hA1 hA1a
-  have hA2 : (0 : ℝ) < A2 := lt_of_lt_of_le ha0 haA2
-  have g0lo : twoLoopG b05 c5 A2 ≤ twoLoopG b05 c5 a0 :=
-    S5 (Set.mem_Ioi.mpr ha0) (Set.mem_Ioi.mpr hA2) haA2
-  have g0hi : twoLoopG b05 c5 a0 ≤ twoLoopG b05 c5 A1 :=
-    S5 (Set.mem_Ioi.mpr hA1) (Set.mem_Ioi.mpr ha0) hA1a
-  obtain ⟨ab, hab, hGab⟩ := exists_twoLoopG_eq hb05 hc5 hB1 hB12
-    (c := twoLoopG b05 c5 a0 + L1) (by linarith) (by linarith)
-  have hab0 : 0 < ab := lt_of_lt_of_le hB1 hab.1
-  have hB2 : 0 < B2 := lt_of_lt_of_le hB1 hB12
-  have g4lo : twoLoopG b04 c4 B2 ≤ twoLoopG b04 c4 ab :=
-    S4 (Set.mem_Ioi.mpr hab0) (Set.mem_Ioi.mpr hB2) hab.2
-  have g4hi : twoLoopG b04 c4 ab ≤ twoLoopG b04 c4 B1 :=
-    S4 (Set.mem_Ioi.mpr hB1) (Set.mem_Ioi.mpr hab0) hab.1
-  obtain ⟨aτ, haτ, hGaτ⟩ := exists_twoLoopG_eq hb04 hc4 hT1 hT12
-    (c := twoLoopG b04 c4 ab + L2) (by linarith) (by linarith)
-  exact ⟨ab, aτ, ⟨hab0, hGab⟩, ⟨lt_of_lt_of_le hT1 haτ.1, hGaτ⟩⟩
+  obtain ⟨ab, hab, hb1, hb2⟩ := step_exists hb05 hc5 hA1 hB1 hB12 hA1a haA2 n1 n2
+  obtain ⟨aτ, haτ, -, -⟩ := step_exists hb04 hc4 hB1 hT1 hT12 hb1 hb2 n3 n4
+  exact ⟨ab, aτ, hab, haτ⟩
 
 /-! ## Logarithms of rationals -/
 
@@ -469,11 +487,12 @@ theorem log_bounds_of_series {q x ax lo hi : ℝ} (k n : ℕ) (hax : |x| = ax) (
 
 /-! ### Brackets for the logarithms that occur
 
-`L1 = ln(m_b²/M_Z²)` and `L2 = ln(m_τ²/m_b²) = 2 ln(m_τ/m_b)` are the scale logarithms. The
-others are `ln(a/(β₀ + β₁ a))` at the bracket end points: prefixes `tlc` (two loops,
-central input), `tlb` (two loops, 1σ input band); suffix `A` for `a(M_Z)`, `B…f`/`B…r`
-for `a(m_b)` under `n_f = 5`/`n_f = 4` coefficients, `T` for `a(m_τ)`. Every bound is
-checked by exact rational arithmetic; widths are below `10⁻⁶`. -/
+`L1 = ln(m_b²/M_Z²)`, `L2 = ln(m_τ²/m_b²) = 2 ln(m_τ/m_b)`, `L3 = ln(m_c²/m_b²)` and
+`L4 = ln(m_τ²/m_c²) = −2 ln(m_c/m_τ)` are the scale logarithms. The others are
+`ln(a/(β₀ + β₁ a))` at bracket end points: prefixes `tlc` (two loops, central input),
+`tlb` (two loops, 1σ input band) and `f3tc`, `f3tb` (three-flavour chains); suffix `A` for
+the incoming coupling, `B`/`T` for the outgoing one. Every bound is checked by exact
+rational arithmetic; widths are below `10⁻⁶`. -/
 
 /-- `log` bracket for `L1`: `q = (1 - x)/2^9` with `|x| ≈ 0.077`, 5 series terms. -/
 theorem log_L1_bounds :
@@ -601,13 +620,140 @@ theorem log_tlb_T2_bounds :
     (abs_of_pos (by norm_num)) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
 
+/-- `log` bracket for `L3h`: `q = (1 - x)/2^2` with `|x| ≈ 0.217`, 10 series terms. -/
+theorem log_L3h_bounds :
+    (-475861 / 400000 : ℝ) ≤ Real.log (1273 / 4183 : ℝ) ∧ Real.log (1273 / 4183 : ℝ) ≤ (-11896523 / 10000000 : ℝ) :=
+  log_bounds_of_series (x := (-909 / 4183 : ℝ)) (ax := (909 / 4183 : ℝ)) 2 10
+    (by rw [abs_of_neg (by norm_num)]; norm_num) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `L4h`: `q = (1 - x)/2^0` with `|x| ≈ 0.284`, 12 series terms. -/
+theorem log_L4h_bounds :
+    (-333511 / 1000000 : ℝ) ≤ Real.log (127300 / 177693 : ℝ) ∧ Real.log (127300 / 177693 : ℝ) ≤ (-3335107 / 10000000 : ℝ) :=
+  log_bounds_of_series (x := (50393 / 177693 : ℝ)) (ax := (50393 / 177693 : ℝ)) 0 12
+    (abs_of_pos (by norm_num)) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tc_s2_B1`: `q = (1 - x)/2^8` with `|x| ≈ 0.228`, 10 series terms. -/
+theorem log_f3tc_s2_B1_bounds :
+    (-58040003 / 10000000 : ℝ) ≤ Real.log (297311 / 98595298 : ℝ) ∧ Real.log (297311 / 98595298 : ℝ) ≤ (-58039999 / 10000000 : ℝ) :=
+  log_bounds_of_series (x := (11241841 / 49297649 : ℝ)) (ax := (11241841 / 49297649 : ℝ)) 8 10
+    (abs_of_pos (by norm_num)) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tc_s2_B2`: `q = (1 - x)/2^8` with `|x| ≈ 0.227`, 10 series terms. -/
+theorem log_f3tc_s2_B2_bounds :
+    (-11606239 / 2000000 : ℝ) ≤ Real.log (892863 / 295833634 : ℝ) ∧ Real.log (892863 / 295833634 : ℝ) ≤ (-7253899 / 1250000 : ℝ) :=
+  log_bounds_of_series (x := (33630353 / 147916817 : ℝ)) (ax := (33630353 / 147916817 : ℝ)) 8 10
+    (abs_of_pos (by norm_num)) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tc_s3_A1`: `q = (1 - x)/2^8` with `|x| ≈ 0.302`, 12 series terms. -/
+theorem log_f3tc_s3_A1_bounds :
+    (-59045807 / 10000000 : ℝ) ≤ Real.log (297311 / 109027904 : ℝ) ∧ Real.log (297311 / 109027904 : ℝ) ≤ (-59045801 / 10000000 : ℝ) :=
+  log_bounds_of_series (x := (514317 / 1703561 : ℝ)) (ax := (514317 / 1703561 : ℝ)) 8 12
+    (abs_of_pos (by norm_num)) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tc_s3_B1`: `q = (1 - x)/2^9` with `|x| ≈ 0.187`, 9 series terms. -/
+theorem log_f3tc_s3_B1_bounds :
+    (-12133353 / 2000000 : ℝ) ≤ Real.log (61267 / 26421088 : ℝ) ∧ Real.log (61267 / 26421088 : ℝ) ≤ (-60666763 / 10000000 : ℝ) :=
+  log_bounds_of_series (x := (-154613 / 825659 : ℝ)) (ax := (154613 / 825659 : ℝ)) 9 9
+    (by rw [abs_of_neg (by norm_num)]; norm_num) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tc_s3_B2`: `q = (1 - x)/2^9` with `|x| ≈ 0.189`, 9 series terms. -/
+theorem log_f3tc_s3_B2_bounds :
+    (-6065267 / 1000000 : ℝ) ≤ Real.log (122737 / 52855168 : ℝ) ∧ Real.log (122737 / 52855168 : ℝ) ≤ (-15163167 / 2500000 : ℝ) :=
+  log_bounds_of_series (x := (-78017 / 412931 : ℝ)) (ax := (78017 / 412931 : ℝ)) 9 9
+    (by rw [abs_of_neg (by norm_num)]; norm_num) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tc_s3_A2`: `q = (1 - x)/2^8` with `|x| ≈ 0.301`, 12 series terms. -/
+theorem log_f3tc_s3_A2_bounds :
+    (-11807441 / 2000000 : ℝ) ≤ Real.log (33069 / 12116416 : ℝ) ∧ Real.log (33069 / 12116416 : ℝ) ≤ (-59037199 / 10000000 : ℝ) :=
+  log_bounds_of_series (x := (57043 / 189319 : ℝ)) (ax := (57043 / 189319 : ℝ)) 8 12
+    (abs_of_pos (by norm_num)) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tb_s1_B1`: `q = (1 - x)/2^9` with `|x| ≈ 0.075`, 5 series terms. -/
+theorem log_f3tb_s1_B1_bounds :
+    (-61661253 / 10000000 : ℝ) ≤ Real.log (52551 / 25031972 : ℝ) ∧ Real.log (52551 / 25031972 : ℝ) ≤ (-963457 / 156250 : ℝ) :=
+  log_bounds_of_series (x := (-468535 / 6257993 : ℝ)) (ax := (468535 / 6257993 : ℝ)) 9 5
+    (by rw [abs_of_neg (by norm_num)]; norm_num) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tb_s1_B2`: `q = (1 - x)/2^9` with `|x| ≈ 0.106`, 6 series terms. -/
+theorem log_f3tb_s1_B2_bounds :
+    (-30689843 / 5000000 : ℝ) ≤ Real.log (135471 / 62738212 : ℝ) ∧ Real.log (135471 / 62738212 : ℝ) ≤ (-30689841 / 5000000 : ℝ) :=
+  log_bounds_of_series (x := (-1655735 / 15684553 : ℝ)) (ax := (1655735 / 15684553 : ℝ)) 9 6
+    (by rw [abs_of_neg (by norm_num)]; norm_num) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tb_s2_A1`: `q = (1 - x)/2^9` with `|x| ≈ 0.029`, 4 series terms. -/
+theorem log_f3tb_s2_A1_bounds :
+    (-7834147 / 1250000 : ℝ) ≤ Real.log (52551 / 27697618 : ℝ) ∧ Real.log (52551 / 27697618 : ℝ) ≤ (-2506927 / 400000 : ℝ) :=
+  log_bounds_of_series (x := (395753 / 13848809 : ℝ)) (ax := (395753 / 13848809 : ℝ)) 9 4
+    (abs_of_pos (by norm_num)) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tb_s2_B1`: `q = (1 - x)/2^8` with `|x| ≈ 0.245`, 11 series terms. -/
+theorem log_f3tb_s2_B1_bounds :
+    (-11653707 / 2000000 : ℝ) ≤ Real.log (217047 / 73641746 : ℝ) ∧ Real.log (217047 / 73641746 : ℝ) ≤ (-58268533 / 10000000 : ℝ) :=
+  log_bounds_of_series (x := (9038857 / 36820873 : ℝ)) (ax := (9038857 / 36820873 : ℝ)) 8 11
+    (abs_of_pos (by norm_num)) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tb_s2_B2`: `q = (1 - x)/2^8` with `|x| ≈ 0.209`, 9 series terms. -/
+theorem log_f3tb_s2_B2_bounds :
+    (-57801533 / 10000000 : ℝ) ≤ Real.log (458757 / 148549526 : ℝ) ∧ Real.log (458757 / 148549526 : ℝ) ≤ (-7225191 / 1250000 : ℝ) :=
+  log_bounds_of_series (x := (15553867 / 74274763 : ℝ)) (ax := (15553867 / 74274763 : ℝ)) 8 9
+    (abs_of_pos (by norm_num)) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tb_s2_A2`: `q = (1 - x)/2^9` with `|x| ≈ 0.001`, 2 series terms. -/
+theorem log_f3tb_s2_A2_bounds :
+    (-1247933 / 200000 : ℝ) ≤ Real.log (135471 / 69454178 : ℝ) ∧ Real.log (135471 / 69454178 : ℝ) ≤ (-62396649 / 10000000 : ℝ) :=
+  log_bounds_of_series (x := (46513 / 34727089 : ℝ)) (ax := (46513 / 34727089 : ℝ)) 9 2
+    (abs_of_pos (by norm_num)) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tb_s3_A1`: `q = (1 - x)/2^8` with `|x| ≈ 0.317`, 13 series terms. -/
+theorem log_f3tb_s3_A1_bounds :
+    (-7408633 / 1250000 : ℝ) ≤ Real.log (72349 / 27130336 : ℝ) ∧ Real.log (72349 / 27130336 : ℝ) ≤ (-59269059 / 10000000 : ℝ) :=
+  log_bounds_of_series (x := (269031 / 847823 : ℝ)) (ax := (269031 / 847823 : ℝ)) 8 13
+    (abs_of_pos (by norm_num)) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tb_s3_B1`: `q = (1 - x)/2^9` with `|x| ≈ 0.166`, 8 series terms. -/
+theorem log_f3tb_s3_B1_bounds :
+    (-60851441 / 10000000 : ℝ) ≤ Real.log (239819 / 105348416 : ℝ) ∧ Real.log (239819 / 105348416 : ℝ) ≤ (-30425719 / 5000000 : ℝ) :=
+  log_bounds_of_series (x := (-272483 / 1646069 : ℝ)) (ax := (272483 / 1646069 : ℝ)) 9 8
+    (by rw [abs_of_neg (by norm_num)]; norm_num) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tb_s3_B2`: `q = (1 - x)/2^9` with `|x| ≈ 0.211`, 9 series terms. -/
+theorem log_f3tb_s3_B2_bounds :
+    (-6046839 / 1000000 : ℝ) ≤ Real.log (41809 / 17675776 : ℝ) ∧ Real.log (41809 / 17675776 : ℝ) ≤ (-12093677 / 2000000 : ℝ) :=
+  log_bounds_of_series (x := (-7286 / 34523 : ℝ)) (ax := (7286 / 34523 : ℝ)) 9 9
+    (by rw [abs_of_neg (by norm_num)]; norm_num) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
+/-- `log` bracket for `f3tb_s3_A2`: `q = (1 - x)/2^8` with `|x| ≈ 0.285`, 12 series terms. -/
+theorem log_f3tb_s3_A2_bounds :
+    (-58812967 / 10000000 : ℝ) ≤ Real.log (16991 / 6087424 : ℝ) ∧ Real.log (16991 / 6087424 : ℝ) ≤ (-58812963 / 10000000 : ℝ) :=
+  log_bounds_of_series (x := (6788 / 23779 : ℝ)) (ax := (6788 / 23779 : ℝ)) 8 12
+    (abs_of_pos (by norm_num)) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+
 /-! ### Sign checks of `G` at the bracket end points
 
-`n1`–`n4` are the four hypotheses of `chain_bracket` for each configuration: `tlc`
-(two loops, central input `a(M_Z) ∈ [0.0093901, 0.0093902]`, brackets `a(m_b) ∈
-(0.017786, 0.017791)`, `a(m_τ) ∈ (0.024908, 0.024987)`), `tlb` (two loops, input band
-`a(M_Z) ∈ [0.009318, 0.009462]`, `a(m_τ) ∈ (0.023874, 0.026101)`), `olc` and `olb` (one
-loop, `β₁ = 0`, central and band). -/
+`n1`–`n4` are the four hypotheses of `chain_bracket` for each four-flavour configuration:
+`tlc` (two loops, central input `a(M_Z) ∈ [0.0093901, 0.0093902]`, brackets
+`a(m_b) ∈ (0.017786, 0.017791)`, `a(m_τ) ∈ (0.024908, 0.024987)`), `tlb` (two loops, input
+band `a(M_Z) ∈ [0.009318, 0.009462]`, `a(m_τ) ∈ (0.023874, 0.026101)`), `olc` and `olb`
+(one loop, `β₁ = 0`, central and band). `f3…_s…_n1`/`n2` are the two hypotheses of
+`step_bracket` for each step of the three-flavour chains. -/
 
 theorem tlc_n1 :
     twoLoopG (23 / 3) (116 / 3) (93901 / 10000000) + Real.log (17497489 / 8315251344 : ℝ) < twoLoopG (23 / 3) (116 / 3) (8893 / 500000) := by
@@ -736,6 +882,150 @@ theorem olb_n4 :
   have eB : twoLoopG (25 / 3) (0) (173 / 10000) = (1200 / 173 : ℝ) := by
     rw [twoLoopG_zero_b1]; norm_num
   linarith [eT, eB, log_L2h_bounds.1]
+
+theorem f3tc_s2_n1 :
+    twoLoopG (25 / 3) (154 / 3) (8893 / 500000) + 2 * Real.log (1273 / 4183 : ℝ) < twoLoopG (25 / 3) (154 / 3) (297311 / 10000000) := by
+  have eA : twoLoopG (25 / 3) (154 / 3) (8893 / 500000) = (60000 / 8893 : ℝ) + (462 / 625 : ℝ) * Real.log (8893 / 4623174 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  have eB : twoLoopG (25 / 3) (154 / 3) (297311 / 10000000) = (1200000 / 297311 : ℝ) + (462 / 625 : ℝ) * Real.log (297311 / 98595298 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  linarith [eA, eB, log_L3h_bounds.1, log_L3h_bounds.2, log_tlc_B1r_bounds.1, log_tlc_B1r_bounds.2, log_f3tc_s2_B1_bounds.1, log_f3tc_s2_B1_bounds.2]
+
+theorem f3tc_s2_n2 :
+    twoLoopG (25 / 3) (154 / 3) (297621 / 10000000) < twoLoopG (25 / 3) (154 / 3) (17791 / 1000000) + 2 * Real.log (1273 / 4183 : ℝ) := by
+  have eB : twoLoopG (25 / 3) (154 / 3) (297621 / 10000000) = (400000 / 99207 : ℝ) + (462 / 625 : ℝ) * Real.log (892863 / 295833634 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  have eA : twoLoopG (25 / 3) (154 / 3) (17791 / 1000000) = (120000 / 17791 : ℝ) + (462 / 625 : ℝ) * Real.log (53373 / 27739814 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  linarith [eA, eB, log_L3h_bounds.1, log_L3h_bounds.2, log_f3tc_s2_B2_bounds.1, log_f3tc_s2_B2_bounds.2, log_tlc_B2r_bounds.1, log_tlc_B2r_bounds.2]
+
+theorem f3tc_s3_n1 :
+    twoLoopG (9) (64) (297311 / 10000000) + -2 * Real.log (127300 / 177693 : ℝ) < twoLoopG (9) (64) (61267 / 2500000) := by
+  have eA : twoLoopG (9) (64) (297311 / 10000000) = (10000000 / 2675799 : ℝ) + (64 / 81 : ℝ) * Real.log (297311 / 109027904 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  have eB : twoLoopG (9) (64) (61267 / 2500000) = (2500000 / 551403 : ℝ) + (64 / 81 : ℝ) * Real.log (61267 / 26421088 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  linarith [eA, eB, log_L4h_bounds.1, log_L4h_bounds.2, log_f3tc_s3_A1_bounds.1, log_f3tc_s3_A1_bounds.2, log_f3tc_s3_B1_bounds.1, log_f3tc_s3_B1_bounds.2]
+
+theorem f3tc_s3_n2 :
+    twoLoopG (9) (64) (122737 / 5000000) < twoLoopG (9) (64) (297621 / 10000000) + -2 * Real.log (127300 / 177693 : ℝ) := by
+  have eB : twoLoopG (9) (64) (122737 / 5000000) = (5000000 / 1104633 : ℝ) + (64 / 81 : ℝ) * Real.log (122737 / 52855168 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  have eA : twoLoopG (9) (64) (297621 / 10000000) = (10000000 / 2678589 : ℝ) + (64 / 81 : ℝ) * Real.log (33069 / 12116416 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  linarith [eA, eB, log_L4h_bounds.1, log_L4h_bounds.2, log_f3tc_s3_B2_bounds.1, log_f3tc_s3_B2_bounds.2, log_f3tc_s3_A2_bounds.1, log_f3tc_s3_A2_bounds.2]
+
+theorem f3tb_s1_n1 :
+    twoLoopG (23 / 3) (116 / 3) (4659 / 500000) + Real.log (17497489 / 8315251344 : ℝ) < twoLoopG (23 / 3) (116 / 3) (17517 / 1000000) := by
+  have eA : twoLoopG (23 / 3) (116 / 3) (4659 / 500000) = (500000 / 35719 : ℝ) + (348 / 529 : ℝ) * Real.log (13977 / 12040444 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  have eB : twoLoopG (23 / 3) (116 / 3) (17517 / 1000000) = (1000000 / 134297 : ℝ) + (348 / 529 : ℝ) * Real.log (52551 / 25031972 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  linarith [eA, eB, log_L1_bounds.1, log_L1_bounds.2, log_tlb_A1_bounds.1, log_tlb_A1_bounds.2, log_f3tb_s1_B1_bounds.1, log_f3tb_s1_B1_bounds.2]
+
+theorem f3tb_s1_n2 :
+    twoLoopG (23 / 3) (116 / 3) (45157 / 2500000) < twoLoopG (23 / 3) (116 / 3) (4731 / 500000) + Real.log (17497489 / 8315251344 : ℝ) := by
+  have eB : twoLoopG (23 / 3) (116 / 3) (45157 / 2500000) = (7500000 / 1038611 : ℝ) + (348 / 529 : ℝ) * Real.log (135471 / 62738212 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  have eA : twoLoopG (23 / 3) (116 / 3) (4731 / 500000) = (500000 / 36271 : ℝ) + (348 / 529 : ℝ) * Real.log (14193 / 12048796 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  linarith [eA, eB, log_L1_bounds.1, log_L1_bounds.2, log_f3tb_s1_B2_bounds.1, log_f3tb_s1_B2_bounds.2, log_tlb_A2_bounds.1, log_tlb_A2_bounds.2]
+
+theorem f3tb_s2_n1 :
+    twoLoopG (25 / 3) (154 / 3) (17517 / 1000000) + 2 * Real.log (1273 / 4183 : ℝ) < twoLoopG (25 / 3) (154 / 3) (72349 / 2500000) := by
+  have eA : twoLoopG (25 / 3) (154 / 3) (17517 / 1000000) = (40000 / 5839 : ℝ) + (462 / 625 : ℝ) * Real.log (52551 / 27697618 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  have eB : twoLoopG (25 / 3) (154 / 3) (72349 / 2500000) = (300000 / 72349 : ℝ) + (462 / 625 : ℝ) * Real.log (217047 / 73641746 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  linarith [eA, eB, log_L3h_bounds.1, log_L3h_bounds.2, log_f3tb_s2_A1_bounds.1, log_f3tb_s2_A1_bounds.2, log_f3tb_s2_B1_bounds.1, log_f3tb_s2_B1_bounds.2]
+
+theorem f3tb_s2_n2 :
+    twoLoopG (25 / 3) (154 / 3) (152919 / 5000000) < twoLoopG (25 / 3) (154 / 3) (45157 / 2500000) + 2 * Real.log (1273 / 4183 : ℝ) := by
+  have eB : twoLoopG (25 / 3) (154 / 3) (152919 / 5000000) = (200000 / 50973 : ℝ) + (462 / 625 : ℝ) * Real.log (458757 / 148549526 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  have eA : twoLoopG (25 / 3) (154 / 3) (45157 / 2500000) = (300000 / 45157 : ℝ) + (462 / 625 : ℝ) * Real.log (135471 / 69454178 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  linarith [eA, eB, log_L3h_bounds.1, log_L3h_bounds.2, log_f3tb_s2_B2_bounds.1, log_f3tb_s2_B2_bounds.2, log_f3tb_s2_A2_bounds.1, log_f3tb_s2_A2_bounds.2]
+
+theorem f3tb_s3_n1 :
+    twoLoopG (9) (64) (72349 / 2500000) + -2 * Real.log (127300 / 177693 : ℝ) < twoLoopG (9) (64) (239819 / 10000000) := by
+  have eA : twoLoopG (9) (64) (72349 / 2500000) = (2500000 / 651141 : ℝ) + (64 / 81 : ℝ) * Real.log (72349 / 27130336 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  have eB : twoLoopG (9) (64) (239819 / 10000000) = (10000000 / 2158371 : ℝ) + (64 / 81 : ℝ) * Real.log (239819 / 105348416 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  linarith [eA, eB, log_L4h_bounds.1, log_L4h_bounds.2, log_f3tb_s3_A1_bounds.1, log_f3tb_s3_A1_bounds.2, log_f3tb_s3_B1_bounds.1, log_f3tb_s3_B1_bounds.2]
+
+theorem f3tb_s3_n2 :
+    twoLoopG (9) (64) (125427 / 5000000) < twoLoopG (9) (64) (152919 / 5000000) + -2 * Real.log (127300 / 177693 : ℝ) := by
+  have eB : twoLoopG (9) (64) (125427 / 5000000) = (5000000 / 1128843 : ℝ) + (64 / 81 : ℝ) * Real.log (41809 / 17675776 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  have eA : twoLoopG (9) (64) (152919 / 5000000) = (5000000 / 1376271 : ℝ) + (64 / 81 : ℝ) * Real.log (16991 / 6087424 : ℝ) :=
+    twoLoopG_eval (by norm_num) (by norm_num) (by norm_num)
+  linarith [eA, eB, log_L4h_bounds.1, log_L4h_bounds.2, log_f3tb_s3_B2_bounds.1, log_f3tb_s3_B2_bounds.2, log_f3tb_s3_A2_bounds.1, log_f3tb_s3_A2_bounds.2]
+
+theorem f3oc_s2_n1 :
+    twoLoopG (25 / 3) (0) (1687 / 100000) + 2 * Real.log (1273 / 4183 : ℝ) < twoLoopG (25 / 3) (0) (25341 / 1000000) := by
+  have eA : twoLoopG (25 / 3) (0) (1687 / 100000) = (12000 / 1687 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  have eB : twoLoopG (25 / 3) (0) (25341 / 1000000) = (40000 / 8447 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  linarith [eA, eB, log_L3h_bounds.1, log_L3h_bounds.2]
+
+theorem f3oc_s2_n2 :
+    twoLoopG (25 / 3) (0) (127011 / 5000000) < twoLoopG (25 / 3) (0) (1689 / 100000) + 2 * Real.log (1273 / 4183 : ℝ) := by
+  have eB : twoLoopG (25 / 3) (0) (127011 / 5000000) = (200000 / 42337 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  have eA : twoLoopG (25 / 3) (0) (1689 / 100000) = (4000 / 563 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  linarith [eA, eB, log_L3h_bounds.1, log_L3h_bounds.2]
+
+theorem f3oc_s3_n1 :
+    twoLoopG (9) (0) (25341 / 1000000) + -2 * Real.log (127300 / 177693 : ℝ) < twoLoopG (9) (0) (219849 / 10000000) := by
+  have eA : twoLoopG (9) (0) (25341 / 1000000) = (1000000 / 228069 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  have eB : twoLoopG (9) (0) (219849 / 10000000) = (10000000 / 1978641 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  linarith [eA, eB, log_L4h_bounds.1, log_L4h_bounds.2]
+
+theorem f3oc_s3_n2 :
+    twoLoopG (9) (0) (220511 / 10000000) < twoLoopG (9) (0) (127011 / 5000000) + -2 * Real.log (127300 / 177693 : ℝ) := by
+  have eB : twoLoopG (9) (0) (220511 / 10000000) = (10000000 / 1984599 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  have eA : twoLoopG (9) (0) (127011 / 5000000) = (5000000 / 1143099 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  linarith [eA, eB, log_L4h_bounds.1, log_L4h_bounds.2]
+
+theorem f3ob_s2_n1 :
+    twoLoopG (25 / 3) (0) (33 / 2000) + 2 * Real.log (1273 / 4183 : ℝ) < twoLoopG (25 / 3) (0) (245147 / 10000000) := by
+  have eA : twoLoopG (25 / 3) (0) (33 / 2000) = (80 / 11 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  have eB : twoLoopG (25 / 3) (0) (245147 / 10000000) = (1200000 / 245147 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  linarith [eA, eB, log_L3h_bounds.1, log_L3h_bounds.2]
+
+theorem f3ob_s2_n2 :
+    twoLoopG (25 / 3) (0) (52681 / 2000000) < twoLoopG (25 / 3) (0) (173 / 10000) + 2 * Real.log (1273 / 4183 : ℝ) := by
+  have eB : twoLoopG (25 / 3) (0) (52681 / 2000000) = (240000 / 52681 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  have eA : twoLoopG (25 / 3) (0) (173 / 10000) = (1200 / 173 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  linarith [eA, eB, log_L3h_bounds.1, log_L3h_bounds.2]
+
+theorem f3ob_s3_n1 :
+    twoLoopG (9) (0) (245147 / 10000000) + -2 * Real.log (127300 / 177693 : ℝ) < twoLoopG (9) (0) (213597 / 10000000) := by
+  have eA : twoLoopG (9) (0) (245147 / 10000000) = (10000000 / 2206323 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  have eB : twoLoopG (9) (0) (213597 / 10000000) = (10000000 / 1922373 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  linarith [eA, eB, log_L4h_bounds.1, log_L4h_bounds.2]
+
+theorem f3ob_s3_n2 :
+    twoLoopG (9) (0) (227541 / 10000000) < twoLoopG (9) (0) (52681 / 2000000) + -2 * Real.log (127300 / 177693 : ℝ) := by
+  have eB : twoLoopG (9) (0) (227541 / 10000000) = (10000000 / 2047869 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  have eA : twoLoopG (9) (0) (52681 / 2000000) = (2000000 / 474129 : ℝ) := by
+    rw [twoLoopG_zero_b1]; norm_num
+  linarith [eA, eB, log_L4h_bounds.1, log_L4h_bounds.2]
 
 /-! ## Inputs: scales, coefficients, measured couplings -/
 
@@ -993,6 +1283,192 @@ theorem tau_two_loop_inside_one_loop_outside :
     fun _ hα0 _ _ h => twoLoop_tau_band hα0 h,
     fun _ hα0 _ _ h => (oneLoop_tau_band hα0 h).2⟩
 
+/-! ## Three-flavour comparison
+
+τ-decay determinations quote `α_s(m_τ)` in the three-flavour theory. The chains below add a
+charm threshold: `n_f = 5` from `M_Z` to `m_b`, `n_f = 4` from `m_b` down to
+`m̄_c(m̄_c) = 1.273 GeV` (`charm_quark_mass`), then `n_f = 3` from `m_c` up to `m_τ`, with
+the coupling continuous at both thresholds. At `m_c` the coupling is about `0.37`, where the
+truncation is less trustworthy than at `m_b`; the statements are about the truncated
+equations only. -/
+
+/-- `m̄_c(m̄_c)` in GeV, from `charm_quark_mass` (PDG 2024: 1.273 GeV). -/
+noncomputable def mC : ℝ := (charm_quark_mass.value : ℝ)
+
+theorem mC_eq : mC = 1273 / 1000 := by norm_num [mC, charm_quark_mass]
+
+/-- `β₀(n_f = 3) = 9`. -/
+theorem beta0_three : qcd_w9_beta0 3 3 = 9 := by
+  unfold qcd_w9_beta0 qcd_w5_casimirAdj; norm_num
+
+/-- `β₁(n_f = 3) = 64`. -/
+theorem beta1_three : qcd_w23_twoLoopBeta1 3 3 = 64 := by
+  unfold qcd_w23_twoLoopBeta1 qcd_w5_casimirAdj qcd_w5_casimirFund; norm_num
+
+/-- The scale logarithm `ln(m_c²/m_b²) = 2 ln(1273/4183)`. -/
+theorem logL3_eq : Real.log (mC ^ 2 / mB ^ 2) = 2 * Real.log (1273 / 4183 : ℝ) := by
+  rw [mC_eq, mB_eq,
+    show ((1273 : ℝ) / 1000) ^ 2 / (4183 / 1000) ^ 2 = (1273 / 4183) ^ 2 by norm_num,
+    Real.log_pow]
+  norm_num
+
+/-- The scale logarithm `ln(m_τ²/m_c²) = −2 ln(127300/177693)` (positive: running up). -/
+theorem logL4_eq : Real.log (mTau ^ 2 / mC ^ 2) = -2 * Real.log (127300 / 177693 : ℝ) := by
+  rw [mTau_eq, mC_eq,
+    show ((177693 : ℝ) / 100000) ^ 2 / (1273 / 1000) ^ 2 = ((127300 / 177693) ^ 2)⁻¹ by norm_num,
+    Real.log_inv, Real.log_pow]
+  push_cast
+  ring
+
+/-- **The three-flavour τ chain.** `M_Z → m_b` (`n_f = 5`, `β₁ = c5`), `m_b → m_c`
+(`n_f = 4`, `β₁ = c4`), `m_c → m_τ` (`n_f = 3`, `β₁ = c3`), each step starting from the
+previous end point. -/
+def TauChain3 (c5 c4 c3 a0 ab ac aτ : ℝ) : Prop :=
+  RunsTo (qcd_w9_beta0 3 5) c5 mZ a0 mB ab ∧ RunsTo (qcd_w9_beta0 3 4) c4 mB ab mC ac ∧
+    RunsTo (qcd_w9_beta0 3 3) c3 mC ac mTau aτ
+
+/-- The two-loop three-flavour chain. -/
+def TwoLoopTauChain3 (a0 ab ac aτ : ℝ) : Prop :=
+  TauChain3 (qcd_w23_twoLoopBeta1 3 5) (qcd_w23_twoLoopBeta1 3 4) (qcd_w23_twoLoopBeta1 3 3)
+    a0 ab ac aτ
+
+/-- The one-loop three-flavour chain (`β₁ = 0`). -/
+def OneLoopTauChain3 (a0 ab ac aτ : ℝ) : Prop :=
+  TauChain3 0 0 0 a0 ab ac aτ
+
+theorem twoLoopTauChain3_iff {a0 ab ac aτ : ℝ} :
+    TwoLoopTauChain3 a0 ab ac aτ ↔
+      (0 < ab ∧ twoLoopG (23 / 3) (116 / 3) ab =
+        twoLoopG (23 / 3) (116 / 3) a0 + Real.log (17497489 / 8315251344 : ℝ)) ∧
+      (0 < ac ∧ twoLoopG (25 / 3) (154 / 3) ac =
+        twoLoopG (25 / 3) (154 / 3) ab + 2 * Real.log (1273 / 4183 : ℝ)) ∧
+      (0 < aτ ∧ twoLoopG 9 64 aτ =
+        twoLoopG 9 64 ac + -2 * Real.log (127300 / 177693 : ℝ)) := by
+  unfold TwoLoopTauChain3 TauChain3 RunsTo
+  rw [beta0_five, beta0_four, beta0_three, beta1_five, beta1_four, beta1_three, logL1_eq,
+    logL3_eq, logL4_eq]
+
+theorem oneLoopTauChain3_iff {a0 ab ac aτ : ℝ} :
+    OneLoopTauChain3 a0 ab ac aτ ↔
+      (0 < ab ∧ twoLoopG (23 / 3) 0 ab =
+        twoLoopG (23 / 3) 0 a0 + Real.log (17497489 / 8315251344 : ℝ)) ∧
+      (0 < ac ∧ twoLoopG (25 / 3) 0 ac =
+        twoLoopG (25 / 3) 0 ab + 2 * Real.log (1273 / 4183 : ℝ)) ∧
+      (0 < aτ ∧ twoLoopG 9 0 aτ =
+        twoLoopG 9 0 ac + -2 * Real.log (127300 / 177693 : ℝ)) := by
+  unfold OneLoopTauChain3 TauChain3 RunsTo
+  rw [beta0_five, beta0_four, beta0_three, logL1_eq, logL3_eq, logL4_eq]
+
+/-- **Three flavours, two loops, central input: `α_s^{(3)}(m_τ) ∈ (0.3079, 0.3085)`.** -/
+theorem twoLoop_tau3_central {ab ac aτ : ℝ}
+    (h : TwoLoopTauChain3 ((alpha_s_mz.value : ℝ) / (4 * Real.pi)) ab ac aτ) :
+    3079 / 10000 < 4 * Real.pi * aτ ∧ 4 * Real.pi * aτ < 3085 / 10000 := by
+  rw [twoLoopTauChain3_iff] at h
+  obtain ⟨⟨hab, h1⟩, ⟨hac, h2⟩, ⟨haτ, h3⟩⟩ := h
+  obtain ⟨hA1, hA2⟩ := aZ_central_bounds
+  obtain ⟨hb1, hb2⟩ := step_bracket (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) hA1 hA2 tlc_n1 tlc_n2 hab h1
+  obtain ⟨hc1, hc2⟩ := step_bracket (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) hb1.le hb2.le f3tc_s2_n1 f3tc_s2_n2 hac h2
+  obtain ⟨ht1, ht2⟩ := step_bracket (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) hc1.le hc2.le f3tc_s3_n1 f3tc_s3_n2 haτ h3
+  have hπ1 := Real.pi_gt_d6
+  have hπ2 := Real.pi_lt_d6
+  constructor <;> nlinarith
+
+/-- **Three flavours, one loop, central input: `α_s^{(3)}(m_τ) ∈ (0.2762, 0.2772)`.** -/
+theorem oneLoop_tau3_central {ab ac aτ : ℝ}
+    (h : OneLoopTauChain3 ((alpha_s_mz.value : ℝ) / (4 * Real.pi)) ab ac aτ) :
+    2762 / 10000 < 4 * Real.pi * aτ ∧ 4 * Real.pi * aτ < 2772 / 10000 := by
+  rw [oneLoopTauChain3_iff] at h
+  obtain ⟨⟨hab, h1⟩, ⟨hac, h2⟩, ⟨haτ, h3⟩⟩ := h
+  obtain ⟨hA1, hA2⟩ := aZ_central_bounds
+  obtain ⟨hb1, hb2⟩ := step_bracket (by norm_num) le_rfl (by norm_num) (by norm_num)
+    (by norm_num) hA1 hA2 olc_n1 olc_n2 hab h1
+  obtain ⟨hc1, hc2⟩ := step_bracket (by norm_num) le_rfl (by norm_num) (by norm_num)
+    (by norm_num) hb1.le hb2.le f3oc_s2_n1 f3oc_s2_n2 hac h2
+  obtain ⟨ht1, ht2⟩ := step_bracket (by norm_num) le_rfl (by norm_num) (by norm_num)
+    (by norm_num) hc1.le hc2.le f3oc_s3_n1 f3oc_s3_n2 haτ h3
+  have hπ1 := Real.pi_gt_d6
+  have hπ2 := Real.pi_lt_d6
+  constructor <;> nlinarith
+
+/-- **Three flavours, two loops: inside the τ window for the whole input interval.** -/
+theorem twoLoop_tau3_band {α0 ab ac aτ : ℝ} (hα0 : α0 ∈ alpha_s_mz.interval)
+    (h : TwoLoopTauChain3 (α0 / (4 * Real.pi)) ab ac aτ) :
+    4 * Real.pi * aτ ∈ alpha_s_tau.interval := by
+  rw [twoLoopTauChain3_iff] at h
+  obtain ⟨⟨hab, h1⟩, ⟨hac, h2⟩, ⟨haτ, h3⟩⟩ := h
+  obtain ⟨hA1, hA2⟩ := a0_band_bounds hα0
+  obtain ⟨hb1, hb2⟩ := step_bracket (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) hA1 hA2 f3tb_s1_n1 f3tb_s1_n2 hab h1
+  obtain ⟨hc1, hc2⟩ := step_bracket (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) hb1.le hb2.le f3tb_s2_n1 f3tb_s2_n2 hac h2
+  obtain ⟨ht1, ht2⟩ := step_bracket (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) hc1.le hc2.le f3tb_s3_n1 f3tb_s3_n2 haτ h3
+  rw [alpha_s_tau_interval_eq, Set.mem_Icc]
+  have hπ1 := Real.pi_gt_d6
+  have hπ2 := Real.pi_lt_d6
+  constructor <;> nlinarith
+
+/-- **Three flavours, one loop: below `0.300` for the whole input interval.** -/
+theorem oneLoop_tau3_band {α0 ab ac aτ : ℝ} (hα0 : α0 ∈ alpha_s_mz.interval)
+    (h : OneLoopTauChain3 (α0 / (4 * Real.pi)) ab ac aτ) :
+    4 * Real.pi * aτ < 3 / 10 ∧ 4 * Real.pi * aτ ∉ alpha_s_tau.interval := by
+  rw [oneLoopTauChain3_iff] at h
+  obtain ⟨⟨hab, h1⟩, ⟨hac, h2⟩, ⟨haτ, h3⟩⟩ := h
+  obtain ⟨hA1, hA2⟩ := a0_band_bounds hα0
+  obtain ⟨hb1, hb2⟩ := step_bracket (by norm_num) le_rfl (by norm_num) (by norm_num)
+    (by norm_num) hA1 hA2 olb_n1 olb_n2 hab h1
+  obtain ⟨hc1, hc2⟩ := step_bracket (by norm_num) le_rfl (by norm_num) (by norm_num)
+    (by norm_num) hb1.le hb2.le f3ob_s2_n1 f3ob_s2_n2 hac h2
+  obtain ⟨-, ht2⟩ := step_bracket (by norm_num) le_rfl (by norm_num) (by norm_num)
+    (by norm_num) hc1.le hc2.le f3ob_s3_n1 f3ob_s3_n2 haτ h3
+  have hπ2 := Real.pi_lt_d6
+  have hlt : 4 * Real.pi * aτ < 3 / 10 := by nlinarith
+  refine ⟨hlt, ?_⟩
+  rw [alpha_s_tau_interval_eq, Set.mem_Icc]
+  intro hmem
+  linarith [hmem.1]
+
+/-- A two-loop three-flavour chain exists from every input in the 1σ interval. -/
+theorem twoLoop_tau3_band_exists {α0 : ℝ} (hα0 : α0 ∈ alpha_s_mz.interval) :
+    ∃ ab ac aτ : ℝ, TwoLoopTauChain3 (α0 / (4 * Real.pi)) ab ac aτ := by
+  obtain ⟨hA1, hA2⟩ := a0_band_bounds hα0
+  obtain ⟨ab, hab, hb1, hb2⟩ := step_exists (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) hA1 hA2 f3tb_s1_n1 f3tb_s1_n2
+  obtain ⟨ac, hac, hc1, hc2⟩ := step_exists (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) hb1 hb2 f3tb_s2_n1 f3tb_s2_n2
+  obtain ⟨aτ, haτ, -, -⟩ := step_exists (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) hc1 hc2 f3tb_s3_n1 f3tb_s3_n2
+  exact ⟨ab, ac, aτ, twoLoopTauChain3_iff.mpr ⟨hab, hac, haτ⟩⟩
+
+/-- A one-loop three-flavour chain exists from every input in the 1σ interval. -/
+theorem oneLoop_tau3_band_exists {α0 : ℝ} (hα0 : α0 ∈ alpha_s_mz.interval) :
+    ∃ ab ac aτ : ℝ, OneLoopTauChain3 (α0 / (4 * Real.pi)) ab ac aτ := by
+  obtain ⟨hA1, hA2⟩ := a0_band_bounds hα0
+  obtain ⟨ab, hab, hb1, hb2⟩ := step_exists (by norm_num) le_rfl (by norm_num)
+    (by norm_num) (by norm_num) hA1 hA2 olb_n1 olb_n2
+  obtain ⟨ac, hac, hc1, hc2⟩ := step_exists (by norm_num) le_rfl (by norm_num)
+    (by norm_num) (by norm_num) hb1 hb2 f3ob_s2_n1 f3ob_s2_n2
+  obtain ⟨aτ, haτ, -, -⟩ := step_exists (by norm_num) le_rfl (by norm_num)
+    (by norm_num) (by norm_num) hc1 hc2 f3ob_s3_n1 f3ob_s3_n2
+  exact ⟨ab, ac, aτ, oneLoopTauChain3_iff.mpr ⟨hab, hac, haτ⟩⟩
+
+/-- **Three-flavour headline.** For every `α_s(M_Z)` in its 1σ interval, both
+three-flavour chains exist, the two-loop `α_s(m_τ)` lies in the τ 1σ interval and the
+one-loop one does not. -/
+theorem tau3_two_loop_inside_one_loop_outside :
+    ∀ α0 ∈ alpha_s_mz.interval,
+      (∃ ab ac aτ : ℝ, TwoLoopTauChain3 (α0 / (4 * Real.pi)) ab ac aτ) ∧
+      (∃ ab ac aτ : ℝ, OneLoopTauChain3 (α0 / (4 * Real.pi)) ab ac aτ) ∧
+      (∀ ab ac aτ : ℝ, TwoLoopTauChain3 (α0 / (4 * Real.pi)) ab ac aτ →
+        4 * Real.pi * aτ ∈ alpha_s_tau.interval) ∧
+      (∀ ab ac aτ : ℝ, OneLoopTauChain3 (α0 / (4 * Real.pi)) ab ac aτ →
+        4 * Real.pi * aτ ∉ alpha_s_tau.interval) := fun _ hα0 =>
+  ⟨twoLoop_tau3_band_exists hα0, oneLoop_tau3_band_exists hα0,
+    fun _ _ _ h => twoLoop_tau3_band hα0 h, fun _ _ _ h => (oneLoop_tau3_band hα0 h).2⟩
+
 /-! ## The same conclusion for solutions of the differential equation -/
 
 /-- **ODE form.** Let `a5` solve `da/dt = −β₀(5) a² − β₁(5) a³` on `t ∈ [ln m_b², ln M_Z²]`
@@ -1123,6 +1599,10 @@ theorem twoLoop_ode_solution_exists {α0 : ℝ} (hα0 : α0 ∈ alpha_s_mz.inter
 #check @oneLoop_tau_band
 #check tau_two_loop_inside_one_loop_outside
 #check @twoLoop_ode_tau_in_window
+#check @twoLoop_tau3_central
+#check @twoLoop_tau3_band
+#check @oneLoop_tau3_band
+#check tau3_two_loop_inside_one_loop_outside
 #check @twoLoop_ode_solution_exists
 #check @exists_flow_solution
 
@@ -1215,6 +1695,20 @@ assert_pure_kernel twoLoop_ode_solution_exists
 assert_pure_kernel exists_flow_solution
 assert_pure_kernel step_bracket
 
+assert_pure_kernel mC_eq
+assert_pure_kernel beta0_three
+assert_pure_kernel beta1_three
+assert_pure_kernel logL3_eq
+assert_pure_kernel logL4_eq
+assert_pure_kernel twoLoopTauChain3_iff
+assert_pure_kernel oneLoopTauChain3_iff
+assert_pure_kernel twoLoop_tau3_central
+assert_pure_kernel oneLoop_tau3_central
+assert_pure_kernel twoLoop_tau3_band
+assert_pure_kernel oneLoop_tau3_band
+assert_pure_kernel twoLoop_tau3_band_exists
+assert_pure_kernel oneLoop_tau3_band_exists
+assert_pure_kernel tau3_two_loop_inside_one_loop_outside
 assert_pure_kernel log_L1_bounds
 assert_pure_kernel log_L2h_bounds
 assert_pure_kernel log_tlc_A1_bounds
@@ -1233,6 +1727,24 @@ assert_pure_kernel log_tlb_B1r_bounds
 assert_pure_kernel log_tlb_T1_bounds
 assert_pure_kernel log_tlb_B2r_bounds
 assert_pure_kernel log_tlb_T2_bounds
+assert_pure_kernel log_L3h_bounds
+assert_pure_kernel log_L4h_bounds
+assert_pure_kernel log_f3tc_s2_B1_bounds
+assert_pure_kernel log_f3tc_s2_B2_bounds
+assert_pure_kernel log_f3tc_s3_A1_bounds
+assert_pure_kernel log_f3tc_s3_B1_bounds
+assert_pure_kernel log_f3tc_s3_B2_bounds
+assert_pure_kernel log_f3tc_s3_A2_bounds
+assert_pure_kernel log_f3tb_s1_B1_bounds
+assert_pure_kernel log_f3tb_s1_B2_bounds
+assert_pure_kernel log_f3tb_s2_A1_bounds
+assert_pure_kernel log_f3tb_s2_B1_bounds
+assert_pure_kernel log_f3tb_s2_B2_bounds
+assert_pure_kernel log_f3tb_s2_A2_bounds
+assert_pure_kernel log_f3tb_s3_A1_bounds
+assert_pure_kernel log_f3tb_s3_B1_bounds
+assert_pure_kernel log_f3tb_s3_B2_bounds
+assert_pure_kernel log_f3tb_s3_A2_bounds
 assert_pure_kernel tlc_n1
 assert_pure_kernel tlc_n2
 assert_pure_kernel tlc_n3
@@ -1249,5 +1761,23 @@ assert_pure_kernel olb_n1
 assert_pure_kernel olb_n2
 assert_pure_kernel olb_n3
 assert_pure_kernel olb_n4
+assert_pure_kernel f3tc_s2_n1
+assert_pure_kernel f3tc_s2_n2
+assert_pure_kernel f3tc_s3_n1
+assert_pure_kernel f3tc_s3_n2
+assert_pure_kernel f3tb_s1_n1
+assert_pure_kernel f3tb_s1_n2
+assert_pure_kernel f3tb_s2_n1
+assert_pure_kernel f3tb_s2_n2
+assert_pure_kernel f3tb_s3_n1
+assert_pure_kernel f3tb_s3_n2
+assert_pure_kernel f3oc_s2_n1
+assert_pure_kernel f3oc_s2_n2
+assert_pure_kernel f3oc_s3_n1
+assert_pure_kernel f3oc_s3_n2
+assert_pure_kernel f3ob_s2_n1
+assert_pure_kernel f3ob_s2_n2
+assert_pure_kernel f3ob_s3_n1
+assert_pure_kernel f3ob_s3_n2
 
 end PhysProof.QCDTwoLoopRunning
