@@ -5,11 +5,11 @@ domain: condensed_matter
 phase: 10
 difficulty: medium
 blocks:
-blockedBy: helium_ideal_bose_miss, condensed_matter_classics_test, qed_two_loop_closed_form, cmb_test, bbn_deuterium_test
+blockedBy: helium_ideal_bose_miss, condensed_matter_classics_test, qed_two_loop_closed_form, cmb_test, bbn_deuterium_test, fundamental_constants_test, particle_zoo_test
 desc: Proves in the kernel that the Mellin transform of the Bose–Einstein occupation 1/(eᵗ − 1) is Γ(s)ζ(s) for every complex s with Re s > 1, and that the Mellin transform of eᵗ/(eᵗ − 1)² is Γ(s)ζ(s − 1) for Re s > 2, both through Mathlib's hasSum_mellin. Specialisations: ∫ √t/(eᵗ − 1) = (√π/2)·ζ(3/2) (the ζ(3/2) of the Bose condensation temperature), ∫ t²/(eᵗ − 1) = 2ζ(3), ∫ t³/(eᵗ − 1) = π⁴/15 (Planck), ∫ t⁴eᵗ/(eᵗ − 1)² = 4π⁴/15 (Debye), so 9× the Debye integral is 12π⁴/5, the prefactor behind cm_classics_w5_debyeT3Factor's 12/5. With SI-exact h, k_B, c the photon number density (2ζ(3)/π²)(k_B T/ħc)³ lies in [410.4, 411.1] cm⁻³ over the cited CMB interval [2.7249, 2.7261] K, and σ = 2π⁵k_B⁴/(15h³c²) lies in (5.670374419, 5.670374420)×10⁻⁸ W m⁻² K⁻⁴. The η₁₀ coefficient 10¹⁰ρ_crit/(m_p n_γ) at 2.7255 K lies in (273.41, 273.42), 0.17–0.18 % below the 273.9 that bbnEta10 cites.
-relevance: Four constants the tree cites (ζ(3/2) in n λ³ = ζ(3/2), the Debye 12/5, the blackbody π⁴/15 and the CMB photon density) become values of one integral identity proved in the kernel. The density of states and the sum-to-integral thermodynamic limit stay cited.
+relevance: Two constants the tree cites (ζ(3/2) in n λ³ = ζ(3/2) in HeliumIdealBoseMiss, and the Debye 12/5 of cm_classics_w5_debyeT3Factor, given the cited Debye factor 9) and two textbook constants not previously stated in the tree (the blackbody π⁴/15 and the CMB photon density, which bbnEta10's cited 273.9 uses only implicitly) become values of one integral identity proved in the kernel. The density of states and the sum-to-integral thermodynamic limit stay cited.
 diffRationale: The integral identity is Mathlib's hasSum_mellin applied to the geometric series 1/(eᵗ − 1) = Σ e^{−(n+1)t} and to its derivative series eᵗ/(eᵗ − 1)² = Σ n e^{−nt}; ζ values come from Mathlib (riemannZeta_four) and from in-tree brackets for ζ(3/2) and ζ(3); the SI evaluations are exact rational arithmetic with Mathlib's π bounds.
-ref: S. N. Bose, Z. Phys. 26, 178 (1924); A. Einstein, Sitzungsber. Preuss. Akad. Wiss. (1925) 3; P. Debye, Ann. Phys. (Leipzig) 39, 789 (1912); D. J. Fixsen, ApJ 707, 916 (2009), doi:10.1088/0004-637X/707/2/916; E. Tiesinga et al. (CODATA 2018), Rev. Mod. Phys. 93, 025010 (2021); IAU 2012 Resolution B2 (au); IAU 2015 Resolution B2 (states the parsec as 648000/π au)
+ref: S. N. Bose, Z. Phys. 26, 178 (1924); A. Einstein, Sitzungsber. Preuss. Akad. Wiss. (1925) 3; P. Debye, Ann. Phys. (Leipzig) 39, 789 (1912); D. J. Fixsen, ApJ 707, 916 (2009), doi:10.1088/0004-637X/707/2/916; P. J. Mohr, D. B. Newell, B. N. Taylor and E. Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025), doi:10.1103/RevModPhys.97.025002 (the source of the in-tree G and m_p records); IAU 2012 Resolution B2 (au); IAU 2015 Resolution B2 (states the parsec as 648000/π au)
 -/
 
 /- PLAIN
@@ -33,6 +33,8 @@ import PhysProof.Validation.CondensedMatter.CondensedMatterClassicsTest
 import PhysProof.Validation.ParticlePhysics.QEDTwoLoopClosedForm
 import PhysProof.Validation.CosmologyGravity.CMBTest
 import PhysProof.Validation.CosmologyGravity.BBNDeuteriumTest
+import PhysProof.Validation.FundamentalConstantsTest
+import PhysProof.Validation.ParticleZooTest
 import PhysProof.Util.AssertPureKernel
 import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
 import Mathlib.NumberTheory.LSeries.RiemannZeta
@@ -83,7 +85,7 @@ and `Σ n/n^s = ζ(s − 1)`.
   `debye_lowT_prefactor`: `9 × ∫ t⁴eᵗ/(eᵗ − 1)² = 12π⁴/5`;
   `debye_lowT_matches_debyeT3Factor`: for all rationals `T`, `Θ_D`,
   `9 (∫ …) (T/Θ_D)³ = π⁴ · cm_classics_w5_debyeT3Factor T Θ_D`, so the stated `12/5` in
-  `CondensedMatterClassicsTest` is `9 · (4π⁴/15)/π⁴`.
+  `CondensedMatterClassicsTest` is `9 · (4π⁴/15)/π⁴`, with the Debye factor `9` cited.
 * `photonNumberDensity_eq`: `(1/π²)(k_B T/ħc)³ ∫ t²/(eᵗ − 1) = 16π ζ(3) (k_B T/(hc))³`, for
   every `T`, with `ħ = h/2π`; `photonNumberDensity_cmb_bracket`: for every `T` in
   `cmb_temperature.interval = [2.7249, 2.7261] K`, `n_γ(T)` lies in `[410.4, 411.1] cm⁻³`;
@@ -96,6 +98,9 @@ and `Σ n/n^s = ζ(s − 1)`.
   in `(273.41, 273.42)`; `eta10Coefficient_cmb_bracket`: over the whole CMB interval it lies
   in `[273.2, 273.6]`; `eta10Coefficient_gap_to_bbnEta10`: the cited `bbnEta10 1 = 273.9`
   exceeds it by between `0.17 %` and `0.18 %` of `273.9`. `bbnEta10` is not edited.
+* `gravitationalConstant_eq_record`, `protonMass_matches_record`: the `G` and `m_p` literals
+  used here agree with the in-tree CODATA 2022 records `gravitational_constant_scaled`
+  (exactly) and `proton_mass_mev` (to `10⁻⁸ MeV`, about `0.03 σ`).
 
 ## Controls (proved, so the conclusions above are not automatic)
 
@@ -123,8 +128,11 @@ and `Σ n/n^s = ζ(s − 1)`.
 * The η₁₀ coefficient uses `m_p` as the mass per baryon and the Friedmann critical density
   `3H²/(8πG)`, both cited conventions. The `0.17–0.18 %` gap to `273.9` is reported, not
   explained (the cited value may rest on a different mass per baryon or temperature).
-* `G` (CODATA 2018 `6.67430×10⁻¹¹`) and `m_p` (CODATA 2018 `1.67262192369×10⁻²⁷ kg`) are
-  cited central values, used without their uncertainties.
+* `G` (`6.67430×10⁻¹¹`) and `m_p` (`1.67262192595×10⁻²⁷ kg`) are cited CODATA 2022 central
+  values, used without their uncertainties. They are tied to the tree's own records rather
+  than standing alone: `gravitationalConstant_eq_record` (exact equality with
+  `gravitational_constant_scaled.value × 10⁻¹¹`) and `protonMass_matches_record` (within
+  `10⁻⁸ MeV` of `proton_mass_mev.value` after the exact SI conversion).
 
 This module adds no `@experiment` entry, no `Measurement`, and no `TestablePrediction`
 instance, and it edits no existing declaration.
@@ -195,7 +203,10 @@ theorem boseIntegral_eq {s : ℂ} (hs : 1 < s.re) :
 
 /-! ## Real arguments -/
 
-/-- `ζ(σ) = Σ_{n ≥ 0} 1/(n+1)^σ` as a real series, for real `σ`. -/
+/-- The real series `Σ_{n ≥ 0} 1/(n+1)^σ`. It equals `ζ(σ)` for real `σ > 1`
+(`riemannZeta_ofReal_eq`). For `σ ≤ 1` the series diverges and the `tsum` is `0` by
+convention, which is not `ζ(σ)` (for example `ζ(0) = −1/2`); every use below assumes
+`1 < σ`. -/
 noncomputable def realZeta (σ : ℝ) : ℝ := ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ σ
 
 theorem realZeta_summable {σ : ℝ} (hσ : 1 < σ) :
@@ -485,7 +496,8 @@ theorem debye_lowT_prefactor :
   rw [debyeIntegral]
   ring
 
-/-- **The `12/5` of `cm_classics_w5_debyeT3Factor` is derived:** for all rationals `T`, `Θ_D`,
+/-- **The `12/5` of `cm_classics_w5_debyeT3Factor` follows from the integral, given the cited
+Debye factor `9`:** for all rationals `T`, `Θ_D`,
 `9 · (∫ t⁴eᵗ/(eᵗ − 1)²) · (T/Θ_D)³ = π⁴ · cm_classics_w5_debyeT3Factor T Θ_D`, i.e. the stated
 literal `12/5` in `C_V/(N k_B π⁴) = (12/5)(T/Θ_D)³` equals `9 · (4π⁴/15)/π⁴`. -/
 theorem debye_lowT_matches_debyeT3Factor (T thetaD : ℚ) :
@@ -646,12 +658,37 @@ theorem stefanBoltzmann_bracket :
 
 /-! ## The η₁₀ coefficient -/
 
-/-- Newtonian constant `G = 6.67430×10⁻¹¹ m³ kg⁻¹ s⁻²` (CODATA 2018 central value; cited,
-uncertainty not propagated). -/
+/-- Newtonian constant `G = 6.67430×10⁻¹¹ m³ kg⁻¹ s⁻²` (CODATA 2022 central value; cited,
+uncertainty `0.00015×10⁻¹¹` not propagated). It is the in-tree record
+`gravitational_constant_scaled` rescaled by `10⁻¹¹` (`gravitationalConstant_eq_record`). -/
 noncomputable def gravitationalConstant : ℝ := 667430 / 10 ^ 16
 
-/-- Proton mass `m_p = 1.67262192369×10⁻²⁷ kg` (CODATA 2018 central value; cited). -/
-noncomputable def protonMass : ℝ := 167262192369 / 10 ^ 38
+/-- Proton mass `m_p = 1.67262192595×10⁻²⁷ kg` (CODATA 2022 central value; cited, uncertainty not
+propagated). It is the same CODATA 2022 edition as the in-tree record `proton_mass_mev`
+(`protonMass_matches_record`). -/
+noncomputable def protonMass : ℝ := 167262192595 / 10 ^ 38
+
+/-- **`G` is the tree's own record:** `gravitationalConstant` equals
+`gravitational_constant_scaled.value × 10⁻¹¹` exactly (`FundamentalConstantsTest`, CODATA 2022
+`6.67430`). A change to either literal breaks this equality. -/
+theorem gravitationalConstant_eq_record :
+    gravitationalConstant = (gravitational_constant_scaled.value : ℝ) / 10 ^ 11 := by
+  unfold gravitationalConstant
+  norm_num [gravitational_constant_scaled]
+
+/-- **`m_p` agrees with the tree's own record:** converting `protonMass` to MeV with the exact
+2019-SI `c` and `e = 1.602176634×10⁻¹⁹ C` (the value of the in-tree
+`MuonicHydrogenProtonRadius.elementaryChargeSI`) lands within `10⁻⁸ MeV` of
+`proton_mass_mev.value = 938.27208943 MeV` (`ParticleZooTest`, CODATA 2022), about `0.03 σ` of
+that record's `±0.00000029 MeV`. The exact residual is `−1.74×10⁻⁹ MeV`, from the rounding of the
+two printed values. The CODATA 2018 kg value `1.67262192369×10⁻²⁷` misses this window by
+`1.27×10⁻⁶ MeV` (`4.4 σ`), so the theorem pins the edition. -/
+theorem protonMass_matches_record :
+    |protonMass * speedOfLight ^ 2 / (1602176634 / 10 ^ 28 * 10 ^ 6) -
+        (proton_mass_mev.value : ℝ)| < 1 / 10 ^ 8 := by
+  unfold protonMass speedOfLight
+  rw [abs_lt]
+  constructor <;> norm_num [proton_mass_mev]
 
 /-- Astronomical unit `149597870700 m`, exact by IAU 2012 Resolution B2. -/
 noncomputable def astronomicalUnit : ℝ := 149597870700
@@ -854,6 +891,8 @@ theorem boseIntegral_three_halves_mutant_fails :
 #check photonNumberDensity_cmb_bracket
 #check stefanBoltzmann_bracket
 #check eta10Coefficient_gap_to_bbnEta10
+#check gravitationalConstant_eq_record
+#check protonMass_matches_record
 
 /-- Instance of `boseIntegral_eq` at `s = 2`: `∫ t/(eᵗ − 1) = Γ(2) ζ(2) = π²/6`. -/
 example : mellin (fun t : ℝ => ((1 / (Real.exp t - 1) : ℝ) : ℂ)) 2 = (Real.pi : ℂ) ^ 2 / 6 := by
@@ -916,6 +955,8 @@ assert_pure_kernel eta10Coefficient_eq
 assert_pure_kernel eta10Coefficient_central_bracket
 assert_pure_kernel eta10Coefficient_cmb_bracket
 assert_pure_kernel eta10Coefficient_gap_to_bbnEta10
+assert_pure_kernel gravitationalConstant_eq_record
+assert_pure_kernel protonMass_matches_record
 assert_pure_kernel boseOccupation_ge_inv
 assert_pure_kernel boseIntegrand_one_not_integrableOn
 assert_pure_kernel boseIntegral_at_one
