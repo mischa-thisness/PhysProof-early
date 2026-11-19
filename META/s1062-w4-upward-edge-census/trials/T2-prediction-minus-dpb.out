@@ -1,0 +1,76 @@
+.scratch-work/trials/T2_prediction_minus_dpb.lean:121:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+.scratch-work/trials/T2_prediction_minus_dpb.lean:272:19: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+.scratch-work/trials/T2_prediction_minus_dpb.lean:362:13: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PhysProof.PhysicalPrediction : Type
+PhysProof.physical_predictions_are_computable (pred : PhysicalPrediction) :
+  ∃ gap n, gap = pred.hamiltonian.computableSpectralGap ⋯ ∧ |gap.toReal - ↑(gap.approx n)| ≤ ↑pred.precision
+PhysProof.digital_physics_prediction_bootstrap (_pred : PhysicalPrediction) :
+  ∃ steps, ∃ (_ : 0 < steps), ∃ T, ∃ (hT : 0 < T), 0 < landauerBound steps T hT
+PhysProof.bekenstein_limits_prediction_precision (R E : ℝ) (hR : 0 < R) (hE : 0 < E) :
+  0 < bekensteinBound R E ∧ 0 < bekensteinMaxStates R E
+PhysProof.computable_physics_complete_bridge (n : ℕ) (hn : 2 ≤ n) (H : RatHermitian n) (scale : ℕ) :
+  ∃ spec,
+    spec = H.toFiniteSpectrum scale ∧
+      List.length spec = n ∧
+        ∀ (i : Fin n), ∃ (hi : ↑i < List.length spec), spec[↑i] = (H.entries i i * ↑scale).floor.toNat
+PhysProof.it_from_bit_for_predictions :
+  (∃ pred gap n, gap = pred.hamiltonian.computableSpectralGap ⋯ ∧ |gap.toReal - ↑(gap.approx n)| ≤ ↑pred.precision) ∧
+    (∀ (steps : ℕ) (T : ℝ) (hT : 0 < T), 0 < steps → 0 < landauerBound steps T hT) ∧
+      ∀ (R E : ℝ), 0 < R → 0 < E → 0 < bekensteinBound R E
+.scratch-work/trials/T2_prediction_minus_dpb.lean:8:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T2_prediction_minus_dpb.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T2_prediction_minus_dpb.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T2_prediction_minus_dpb.lean:75:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T2_prediction_minus_dpb.lean:77:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T2_prediction_minus_dpb.lean:78:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T2_prediction_minus_dpb.lean:99:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T2_prediction_minus_dpb.lean:101:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T2_prediction_minus_dpb.lean:105:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T2_prediction_minus_dpb.lean:107:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T2_prediction_minus_dpb.lean:111:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

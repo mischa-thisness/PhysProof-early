@@ -1,0 +1,354 @@
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:104:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:138:18: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:166:15: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:176:0: error: certifiedNeuralApprox_nonempty contains sorry
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:177:0: error: assert_pure_kernel failed: 'PhysProof.certifiedNeuralApprox_nonempty' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:263:4: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:266:4: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:267:9: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:283:4: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:286:4: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:287:9: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:311:9: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:326:6: error(lean.unknownIdentifier): Unknown identifier `universal_approximation_scalar_unconditional`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:325:11: error: Tactic `rcases` failed: `property✝ : ∀ ε > 0, ∃ i, ∀ j ≥ i, |m_new j - m_new i| < ε` is not an inductive datatype
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:345:8: warning: declaration uses `sorry`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:346:37: warning: Variable name `hf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:348:13: warning: Variable name `hε` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hε
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:348:26: warning: Variable name `hK_ne` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK_ne
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:394:2: warning: Unused tactic linter: `rw [hxeq] at happ'` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:395:2: warning: Unused tactic linter: `change |reluMLP W₁ b₁ W₂ b₂ x i - f x i| ≤ ε` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:396:2: warning: Unused tactic linter: `have hfeq : F (x 0) i = f x i :=
+  by
+  change f (fun _ => x 0) i = f x i
+  rw [hxeq]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:399:2: warning: Unused tactic linter: `rw [hfeq] at happ'` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:400:2: warning: Unused tactic linter: `exact happ'` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:395:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:396:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:399:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:400:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:710:23: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:722:8: warning: declaration uses `sorry`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:719:8: warning: declaration uses `sorry`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:737:15: warning: declaration uses `sorry`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:726:8: warning: declaration uses `sorry`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:755:15: warning: declaration uses `sorry`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:748:8: warning: declaration uses `sorry`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:795:4: error(lean.unknownIdentifier): Unknown identifier `universal_approximation_scalar_unconditional`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:794:9: error: Tactic `rcases` failed: `x✝ : ?m.196` is not an inductive datatype
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:912:28: error(lean.unknownIdentifier): Unknown constant `Real.pi_gt_three`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:912:15: error: unsolved goals
+n : ℕ
+K : Set (Fin n → ℝ)
+x y : ↑K
+hxy : x ≠ y
+hne : ↑x ≠ ↑y
+i : Fin n
+hi : ↑x i ≠ ↑y i
+d : ℝ := ↑x i - ↑y i
+hd : d = ↑x i - ↑y i
+hd0 : d ≠ 0
+p : (Fin n → ℝ) × ℝ := (Pi.single i (1 / d), Real.pi / 2 - ↑y i / d)
+hsum : ∀ (z : ↑K), ∑ l, p.1 l * ↑z l = 1 / d * ↑z i
+hx : 1 / d * ↑x i + p.2 = 1 + Real.pi / 2
+hy : 1 / d * ↑y i + p.2 = Real.pi / 2
+⊢ 1 < ?m.280
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:884:67: error: unsolved goals
+n : ℕ
+K : Set (Fin n → ℝ)
+x y : ↑K
+hxy : x ≠ y
+hne : ↑x ≠ ↑y
+i : Fin n
+hi : ↑x i ≠ ↑y i
+d : ℝ := ↑x i - ↑y i
+hd : d = ↑x i - ↑y i
+hd0 : d ≠ 0
+p : (Fin n → ℝ) × ℝ := (Pi.single i (1 / d), Real.pi / 2 - ↑y i / d)
+hsum : ∀ (z : ↑K), ∑ l, p.1 l * ↑z l = 1 / d * ↑z i
+hx : 1 / d * ↑x i + p.2 = 1 + Real.pi / 2
+hy : 1 / d * ↑y i + p.2 = Real.pi / 2
+⊢ -Real.sin 1 ≠ 0
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:941:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:985:30: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1051:9: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1088:10: error(lean.unknownIdentifier): Unknown identifier `reluMLP_concat_last`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1101:10: error(lean.unknownIdentifier): Unknown identifier `reluMLP_concat_castSucc`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1115:9: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1134:9: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1138:8: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1138:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1139:8: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1139:17: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1140:2: error: linarith failed to find a contradiction
+n k : ℕ
+K : Set (Fin n → ℝ)
+_hK : IsCompact K
+ε : ℝ
+hε : 0 < ε
+x : Fin n → ℝ
+a✝¹ : x ∈ K
+i : Fin k
+a✝ : ε < |sorry ()|
+⊢ False
+failed
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1154:9: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1194:34: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1194:43: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1195:9: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1249:4: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1252:9: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1334:9: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1375:9: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1438:6: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1438:19: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1438:40: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1446:12: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1446:26: error(lean.unknownIdentifier): Unknown identifier `relu_eq_of_pos`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1447:12: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1447:34: error(lean.unknownIdentifier): Unknown identifier `relu_eq_zero_of_neg`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1448:12: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1448:32: error(lean.unknownIdentifier): Unknown identifier `relu_eq_zero_of_neg`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1457:12: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1457:26: error(lean.unknownIdentifier): Unknown identifier `relu_eq_of_pos`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1458:12: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1458:40: error(lean.unknownIdentifier): Unknown identifier `relu_eq_of_pos`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1459:12: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1459:32: error(lean.unknownIdentifier): Unknown identifier `relu_eq_zero_of_neg`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1550:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1558:41: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1559:4: error(lean.unknownIdentifier): Unknown identifier `relu_continuous.const_mul`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1560:41: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1561:5: error(lean.unknownIdentifier): Unknown identifier `relu_continuous.comp`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1562:41: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1563:5: error(lean.unknownIdentifier): Unknown identifier `relu_continuous.comp`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1623:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1626:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1731:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1762:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1783:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:1801:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2107:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2153:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2177:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2272:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2283:8: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2286:8: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2447:14: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+
+Note: It is not possible to treat `reluMLP` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2448:15: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2472:2: error(lean.unknownIdentifier): Unknown identifier `reluMLP`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2476:8: warning: declaration uses `sorry`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2572:52: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2589:6: warning: declaration uses `sorry`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2594:6: warning: declaration uses `sorry`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2603:34: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2615:24: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2615:53: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2616:24: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2631:24: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2631:53: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2632:24: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2632:53: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2633:24: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2633:53: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2634:24: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2681:16: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2682:11: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2684:27: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2684:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2706:7: error(lean.unknownIdentifier): Unknown identifier `relu_continuous.comp`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2723:55: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2728:18: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2729:13: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2747:9: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2757:9: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2770:9: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2783:9: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2796:9: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2809:9: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2821:9: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2827:9: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2833:9: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2839:9: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2875:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2876:18: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2877:13: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2881:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2882:18: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2883:13: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:2912:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:3009:23: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:3010:13: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:3031:21: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:3032:13: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:3077:16: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:3078:13: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:3079:16: error: maximum number of errors (100; from option `maxErrors`) reached, exiting

@@ -1,0 +1,83 @@
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:201:11: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:210:8: error(lean.unknownIdentifier): Unknown identifier `relu_continuous.comp`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:218:35: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:229:4: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:229:19: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:230:13: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:236:4: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:236:19: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:237:13: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:242:49: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:242:64: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:242:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddGroup ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:243:13: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:264:4: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:264:31: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:271:2: error: No goals to be solved
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:270:13: warning: declaration uses `sorry`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:270:23: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [reluRamp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:275:26: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:275:51: error(lean.unknownIdentifier): Unknown identifier `relu`
+
+Note: It is not possible to treat `relu` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:322:4: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:322:37: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:325:18: error(lean.unknownIdentifier): Unknown identifier `relu`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:350:12: error(lean.unknownIdentifier): Unknown identifier `abs_relu_succ_sub_relu_le_one`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:450:0: error: PhysProof.CybenkoLemma1.relu_discriminatory_axiom contains sorry
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:451:0: error: PhysProof.CybenkoLemma1.jordan_parts_eq_on_halfspace contains sorry
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:453:0: error: assert_pure_kernel failed: 'PhysProof.CybenkoLemma1.relu_discriminatory_axiom' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:454:0: error: assert_pure_kernel failed: 'PhysProof.CybenkoLemma1.jordan_parts_eq_on_halfspace' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:14:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:15:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:16:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:38:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:40:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:41:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T11_cybenko_minus_neuralverification.lean:48:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

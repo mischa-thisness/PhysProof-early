@@ -1,0 +1,294 @@
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:174:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:180:5: warning: Ambiguous namespace `InformationTheory`: it is interpreted as `_root_.PhysProof.InformationTheory` because this `open` occurs inside `namespace PhysProof.QuantumDarwinism`, while `_root_.InformationTheory` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.PhysProof.InformationTheory`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:203:55: error(lean.unknownIdentifier): Unknown identifier `DirichletEigenmode`
+
+Note: It is not possible to treat `DirichletEigenmode` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:211:6: error(lean.unknownIdentifier): Unknown identifier `DirichletEigenmode`
+
+Note: It is not possible to treat `DirichletEigenmode` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:214:18: warning: declaration uses `sorry`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:222:8: warning: declaration uses `sorry`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:231:6: error(lean.unknownIdentifier): Unknown identifier `DirichletEigenmode`
+
+Note: It is not possible to treat `DirichletEigenmode` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:233:6: error(lean.unknownIdentifier): Unknown identifier `DirichletEigenmode`
+
+Note: It is not possible to treat `DirichletEigenmode` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:239:44: error(lean.unknownIdentifier): Unknown identifier `DualRail`
+
+Note: It is not possible to treat `DualRail` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:245:40: error(lean.unknownIdentifier): Unknown identifier `DualRail`
+
+Note: It is not possible to treat `DualRail` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:256:44: error(lean.unknownIdentifier): Unknown identifier `DualRail`
+
+Note: It is not possible to treat `DualRail` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:298:74: error(lean.unknownIdentifier): Unknown identifier `DualRail`
+
+Note: It is not possible to treat `DualRail` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:324:64: error(lean.unknownIdentifier): Unknown identifier `DualRail`
+
+Note: It is not possible to treat `DualRail` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:326:69: error: unsolved goals
+N : ℕ
+R : ℝ
+hR : 0 < R
+c : Fin N → sorry
+ρ : Fin N → DensityOperator (EuclideanSpace ℂ (Fin 2))
+⊢ ↑N * Real.log 2 ≤ bekensteinBound R (dualRailEnergy ρ c)
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:342:72: error(lean.unknownIdentifier): Unknown identifier `DualRail`
+
+Note: It is not possible to treat `DualRail` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:373:2: error: linarith failed to find a contradiction
+N : ℕ
+R : ℝ
+hR : 0 < R
+c : Fin N → sorry
+ρ : Fin N → DensityOperator (EuclideanSpace ℂ (Fin 2))
+hk : ∀ (k : Fin N), 23 / 24 * (Real.pi / (2 * R)) ≤ energyExp (ρ k) sorry - Real.pi / (24 * sorry)
+hsum : ↑N * (23 / 24 * (Real.pi / (2 * R))) ≤ ∑ x, energyExp (ρ x) sorry - ↑N * (Real.pi / (24 * sorry))
+hkey : 2 * Real.pi * R * (↑N * (23 / 24 * (Real.pi / (2 * R)))) = 23 / 24 * Real.pi ^ 2 * ↑N
+hN : 0 ≤ ↑N
+hm : Real.log 2 ≤ 23 / 24 * Real.pi ^ 2
+h2 : ↑N * Real.log 2 ≤ 23 / 24 * Real.pi ^ 2 * ↑N
+h3 :
+  2 * Real.pi * R * (↑N * (23 / 24 * (Real.pi / (2 * R)))) ≤
+    2 * Real.pi * R * (∑ x, energyExp (ρ x) sorry - ↑N * (Real.pi / (24 * sorry)))
+a✝ : 2 * Real.pi * R * (∑ k, energyExp (ρ k) sorry - ∑ k, Real.pi / (24 * sorry)) < ↑N * Real.log 2
+⊢ False
+failed
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:471:74: error(lean.unknownIdentifier): Unknown identifier `DualRail`
+
+Note: It is not possible to treat `DualRail` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:478:13: error(lean.unknownIdentifier): Unknown identifier `hBek_dualRail`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:474:52: error: unsolved goals
+N : ℕ
+hN : 1 ≤ N
+p : FinDist (Fin 2)
+hH : 0 < H p
+δ : ℝ
+hδ0 : 0 ≤ δ
+hδ1 : δ < 1
+R : ℝ
+hR : 0 < R
+c : Fin N → sorry
+ρ : Fin N → DensityOperator (EuclideanSpace ℂ (Fin 2))
+⊢ ↑N * H p ≤ bekensteinBound R (dualRailEnergy ρ c)
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:486:74: error(lean.unknownIdentifier): Unknown identifier `DualRail`
+
+Note: It is not possible to treat `DualRail` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:489:2: error(lean.unknownIdentifier): Unknown identifier `dualRail_objectivity`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:638:34: error(lean.unknownIdentifier): Unknown identifier `sinMode`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:642:51: error(lean.unknownIdentifier): Unknown identifier `DualRail`
+
+Note: It is not possible to treat `DualRail` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:657:11: error(lean.unknownIdentifier): Unknown identifier `sinMode`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:658:6: error(lean.unknownIdentifier): Unknown identifier `sinMode_abs_k`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:656:83: error: unsolved goals
+R : ℝ
+hR : 0 < R
+⊢ |sorry| = Real.pi / R
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:668:37: error(lean.unknownIdentifier): Unknown identifier `sinMode`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:673:11: error(lean.unknownIdentifier): Unknown identifier `sinMode`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:674:6: error(lean.unknownIdentifier): Unknown identifier `sinMode_abs_k`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:672:51: error: unsolved goals
+R : ℝ
+hR : 0 < R
+⊢ |sorry| = Real.pi / (2 * R)
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:682:9: error: don't know how to synthesize implicit argument `R`
+  @dualRailEnergy 3 (?m.57 R hR) (fun x ↦ mixedQubit) fun x ↦ chordDual R hR
+context:
+R : ℝ
+hR : 0 < R
+⊢ ℝ
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:683:14: error(lean.unknownIdentifier): Unknown identifier `dualRail_objectivity`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:785:9: error: don't know how to synthesize implicit argument `R`
+  @dualRailEnergy N (?m.51 N hN R hR) (fun x ↦ diagonalDensityOperator (diluteDist 40 ⋯)) fun x ↦ chordDual R hR
+context:
+N : ℕ
+hN : 1 ≤ N
+R : ℝ
+hR : 0 < R
+⊢ ℝ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:787:2: error(lean.unknownIdentifier): Unknown identifier `dualRail_objectivity`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:800:26: error(lean.unknownIdentifier): Unknown identifier `sinMode`
+
+Note: It is not possible to treat `sinMode` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:801:26: error(lean.unknownIdentifier): Unknown identifier `sinMode`
+
+Note: It is not possible to treat `sinMode` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:804:49: error(lean.unknownIdentifier): Unknown identifier `sinMode_abs_k`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:857:60: error(lean.unknownIdentifier): Unknown identifier `DualRail`
+
+Note: It is not possible to treat `DualRail` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:860:13: error(lean.unknownIdentifier): Unknown identifier `hBek_dualRail`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:859:78: error: unsolved goals
+N : ℕ
+hN : 1 ≤ N
+p : FinDist (Fin 2)
+δ : ℝ
+hδ0 : 0 ≤ δ
+R : ℝ
+hR : 0 < R
+c : Fin N → sorry
+ρ : Fin N → DensityOperator (EuclideanSpace ℂ (Fin 2))
+⊢ ↑N * ((1 - δ) * H p) < 2 * bekensteinBound R (dualRailEnergy ρ c)
+@Resonator.floor : ∀ {R : ℝ} (r : Resonator R) (m : sorry), Real.pi / (2 * R) ≤ |sorry|
+@DualRail.energy_ge : ∀ {R : ℝ} (c : sorry) (ρ : DensityOperator (EuclideanSpace ℂ (Fin 2))),
+  Real.pi / (2 * R) ≤ energyExp ρ sorry
+@singleRailEnergy_eq : ∀ {N : ℕ} {R : ℝ} (p : FinDist (Fin 2)) (c : Fin N → SingleRail R),
+  singleRailEnergy p c = p.prob 1 * ∑ k, (c k).ω
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:928:8: error(lean.unknownIdentifier): Unknown identifier `hBek_dualRail`
+@hBek_dualRail_casimir : ∀ {N : ℕ} (R : ℝ) (hR : 0 < R) (c : Fin N → sorry)
+  (ρ : Fin N → DensityOperator (EuclideanSpace ℂ (Fin 2))),
+  ↑N * Real.log 2 ≤ bekensteinBound R (dualRailEnergy ρ c - ∑ k, Real.pi / (24 * sorry))
+@hBek_singleRail_uniform_casimir : ∀ {N : ℕ} (R : ℝ),
+  0 < R →
+    ∀ (c : Fin N → SingleRail R),
+      ↑N * H uniformTwo ≤ bekensteinBound R (singleRailEnergy uniformTwo c - ∑ k, Real.pi / (24 * (c k).ℓ))
+@hBek_singleRail : ∀ {N : ℕ} (R : ℝ),
+  0 < R →
+    ∀ (c : Fin N → SingleRail R) (p : FinDist (Fin 2)),
+      H p ≤ Real.pi ^ 2 * p.prob 1 → ↑N * H p ≤ bekensteinBound R (singleRailEnergy p c)
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:932:8: error(lean.unknownIdentifier): Unknown identifier `dualRail_objectivity`
+singleRail_objectivity : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (p : FinDist (Fin 2)),
+      0 < H p →
+        H p ≤ Real.pi ^ 2 * p.prob 1 →
+          ∀ (δ : ℝ),
+            0 ≤ δ →
+              δ < 1 →
+                ∀ (R : ℝ),
+                  0 < R →
+                    ∀ (c : Fin N → SingleRail R),
+                      redundancy (casBroadcastSetupH N p) δ * ((1 - δ) * (casBroadcastSetupH N p).system_entropy) ≤
+                        2 * bekensteinBound R (singleRailEnergy p c)
+singleRail_objectivity_uniform : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (δ : ℝ),
+      0 ≤ δ →
+        δ < 1 →
+          ∀ (R : ℝ),
+            0 < R →
+              ∀ (c : Fin N → SingleRail R),
+                redundancy (casBroadcastSetupH N uniformTwo) δ *
+                    ((1 - δ) * (casBroadcastSetupH N uniformTwo).system_entropy) ≤
+                  2 * bekensteinBound R (singleRailEnergy uniformTwo c)
+@hBek_singleRail_gibbs : ∀ {N : ℕ} (R : ℝ),
+  0 < R →
+    ∀ (c : Fin N → SingleRail R) (p : FinDist (Fin 2)),
+      ↑N * H p ≤ bekensteinBound R (singleRailEnergy p c) + ↑N * Real.log (1 + Real.exp (-Real.pi ^ 2))
+singleRail_objectivity_corrected : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (p : FinDist (Fin 2)),
+      0 < H p →
+        ∀ (δ : ℝ),
+          0 ≤ δ →
+            δ < 1 →
+              ∀ (R : ℝ),
+                0 < R →
+                  ∀ (c : Fin N → SingleRail R),
+                    redundancy (casBroadcastSetupH N p) δ * ((1 - δ) * (casBroadcastSetupH N p).system_entropy) ≤
+                      2 * (bekensteinBound R (singleRailEnergy p c) + ↑N * Real.log (1 + Real.exp (-Real.pi ^ 2)))
+chordDual : (R : ℝ) → 0 < R → sorry
+singleRail_dilute_breaks : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (R : ℝ) (hR : 0 < R),
+      ¬redundancy (casBroadcastSetupH N (diluteDist 40 ⋯)) 0 *
+            ((1 - 0) * (casBroadcastSetupH N (diluteDist 40 ⋯)).system_entropy) ≤
+          2 * bekensteinBound R (singleRailEnergy (diluteDist 40 ⋯) fun x ↦ chordSingle R hR)
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:939:8: error(lean.unknownIdentifier): Unknown identifier `dualRail_dilute_holds`
+dualRail_leak_breaks : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (R : ℝ),
+      0 < R →
+        ¬redundancy (casBroadcastSetupH N uniformTwo) 0 * ((1 - 0) * (casBroadcastSetupH N uniformTwo).system_entropy) ≤
+            2 *
+              bekensteinBound R (∑ _k, energyExp (diagonalDensityOperator uniformTwo) (diagRealOp ![|sorry|, |sorry|]))
+singleRail_leak_breaks : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (R : ℝ) (hR : 0 < R),
+      ¬redundancy (casBroadcastSetupH N uniformTwo) 0 * ((1 - 0) * (casBroadcastSetupH N uniformTwo).system_entropy) ≤
+          2 * bekensteinBound R (singleRailEnergy uniformTwo fun x ↦ chordSingle (40 * R) ⋯)
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:942:8: error(lean.unknownIdentifier): Unknown identifier `dualRail_geometry_not_binding`
+singleRail_uniform_geometry_not_binding : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (δ : ℝ),
+      0 ≤ δ →
+        ∀ (R : ℝ),
+          0 < R →
+            ∀ (c : Fin N → SingleRail R),
+              ↑N * ((1 - δ) * H uniformTwo) < 2 * bekensteinBound R (singleRailEnergy uniformTwo c)
+singleRail_hBek_all_iff_regime : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (R : ℝ),
+      0 < R →
+        ∀ (p : FinDist (Fin 2)),
+          (∀ (c : Fin N → SingleRail R), ↑N * H p ≤ bekensteinBound R (singleRailEnergy p c)) ↔
+            H p ≤ Real.pi ^ 2 * p.prob 1
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:953:0: error: QuantumDarwinism.Resonator.floor contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:954:0: error: QuantumDarwinism.DualRail.energy_ge contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:955:0: error: QuantumDarwinism.singleRailEnergy_eq contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:956:16: error(lean.unknownIdentifier): Unknown constant `QuantumDarwinism.hBek_dualRail`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:957:0: error: QuantumDarwinism.hBek_dualRail_casimir contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:958:0: error: QuantumDarwinism.hBek_singleRail_uniform_casimir contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:959:0: error: QuantumDarwinism.hBek_singleRail contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:960:16: error(lean.unknownIdentifier): Unknown constant `QuantumDarwinism.dualRail_objectivity`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:961:16: error(lean.unknownIdentifier): Unknown constant `QuantumDarwinism.dualRail_objectivity_record`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:962:0: error: QuantumDarwinism.singleRail_objectivity contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:963:0: error: QuantumDarwinism.singleRail_objectivity_uniform contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:964:0: error: QuantumDarwinism.hBek_singleRail_gibbs contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:965:0: error: QuantumDarwinism.singleRail_objectivity_corrected contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:966:0: error: QuantumDarwinism.chordDual contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:967:0: error: QuantumDarwinism.singleRail_dilute_breaks contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:968:16: error(lean.unknownIdentifier): Unknown constant `QuantumDarwinism.dualRail_dilute_holds`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:969:0: error: QuantumDarwinism.dualRail_leak_breaks contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:970:0: error: QuantumDarwinism.singleRail_leak_breaks contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:971:16: error(lean.unknownIdentifier): Unknown constant `QuantumDarwinism.dualRail_geometry_not_binding`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:972:0: error: QuantumDarwinism.singleRail_uniform_geometry_not_binding contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:973:0: error: QuantumDarwinism.singleRail_hBek_all_iff_regime contains sorry
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:984:0: error: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.Resonator.floor' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:985:19: error(lean.unknownIdentifier): Unknown constant `hBek_dualRail`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:986:0: error: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.hBek_dualRail_casimir' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:987:0: error: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.hBek_singleRail_uniform_casimir' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:988:0: error: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.hBek_singleRail' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:989:19: error(lean.unknownIdentifier): Unknown constant `dualRail_objectivity`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:990:0: error: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_objectivity' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:991:0: error: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_objectivity_uniform' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:992:0: error: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_objectivity_corrected' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:993:0: error: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_dilute_breaks' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:994:19: error(lean.unknownIdentifier): Unknown constant `dualRail_dilute_holds`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:995:0: error: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.dualRail_leak_breaks' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:996:0: error: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_leak_breaks' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:997:19: error(lean.unknownIdentifier): Unknown constant `dualRail_geometry_not_binding`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:998:0: error: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_uniform_geometry_not_binding' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:999:0: error: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_hBek_all_iff_regime' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:7:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:11:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:12:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:13:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

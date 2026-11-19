@@ -1,0 +1,33 @@
+.scratch-work/trials/T8_spin10_minus_yangmills.lean:129:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `noncomputable section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+'PhysProof.Spin10.instGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Spin10.isTopologicalGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Spin10.exists_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Spin10.instCompactSimpleLieGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.instCompactSimpleLieGroupSpin10' depends on axioms: [propext, Classical.choice, Quot.sound]
+.scratch-work/trials/T8_spin10_minus_yangmills.lean:398:8: error(lean.unknownIdentifier): Unknown identifier `yang_mills_existence_and_mass_gap`
+PhysProof.baez_huerta_commutative :
+  inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp PatiSalamHyperchargeCandidate.betaPlus
+PhysProof.baez_huerta_legacy_inclSM_PS_ne : inclSU5_Spin10.comp inclSM ≠ inclPS_Spin10.comp inclSM_PS
+PhysProof.inclSU5_Spin10 : SU5 →* Spin10
+PhysProof.inclSU5_Spin10_injective : Function.Injective ⇑inclSU5_Spin10
+PhysProof.inclPS_Spin10 : PatiSalamGroup →* Spin10
+PhysProof.inclPS_Spin10_ker : inclPS_Spin10.ker = PatiSalamSpin10Construction.signSubgroup
+'PhysProof.inclSU5_Spin10_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.inclPS_Spin10_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.baez_huerta_commutative' depends on axioms: [propext, Classical.choice, Quot.sound]
+.scratch-work/trials/T8_spin10_minus_yangmills.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T8_spin10_minus_yangmills.lean:108:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T8_spin10_minus_yangmills.lean:109:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

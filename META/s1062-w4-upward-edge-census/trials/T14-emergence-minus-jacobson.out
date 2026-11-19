@@ -1,0 +1,52 @@
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:86:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:113:9: error(lean.unknownIdentifier): Unknown identifier `Jacobson.JacobsonData`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:116:14: error(lean.unknownIdentifier): Unknown identifier `Jacobson.ClausiusOnAllHorizons`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:124:43: error(lean.unknownIdentifier): Unknown identifier `ClassicalityToGravityChain`
+
+Note: It is not possible to treat `ClassicalityToGravityChain` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:132:43: error(lean.unknownIdentifier): Unknown identifier `ClassicalityToGravityChain`
+
+Note: It is not possible to treat `ClassicalityToGravityChain` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:136:14: error(lean.unknownIdentifier): Unknown identifier `Jacobson.minkowskiMetric.toFun`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:137:2: error(lean.unknownIdentifier): Unknown identifier `Jacobson.jacobson_einstein_from_thermodynamics`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:145:9: error(lean.unknownIdentifier): Unknown identifier `ClassicalityToGravityChain`
+
+Note: It is not possible to treat `ClassicalityToGravityChain` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:150:16: error(lean.unknownIdentifier): Unknown identifier `Jacobson.minkowskiMetric.toFun`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:151:3: error(lean.unknownIdentifier): Unknown identifier `chain_has_objectivity`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:160:29: error(lean.unknownIdentifier): Unknown identifier `Jacobson.SymBilinForm`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:167:35: error(lean.unknownIdentifier): Unknown identifier `Jacobson.JacobsonData`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:175:4: error(lean.unknownIdentifier): Unknown identifier `Jacobson.ClausiusOnAllHorizons`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:176:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ sorry
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:184:35: error(lean.unknownIdentifier): Unknown identifier `ClassicalityToGravityChain`
+
+Note: It is not possible to treat `ClassicalityToGravityChain` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:197:12: error(lean.unknownIdentifier): Unknown identifier `Jacobson.minkowskiMetric.toFun`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:201:8: error(lean.unknownIdentifier): Unknown identifier `ClassicalityToGravityChain`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:202:8: error(lean.unknownIdentifier): Unknown identifier `chain_has_objectivity`
+@chain_yields_einstein : ∀ {N : ℕ} (c : sorry),
+  ∃ f, ∀ (u v : Fin 4 → ℝ), sorry = 8 * Real.pi * sorry * sorry + f * sorry
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:204:8: error(lean.unknownIdentifier): Unknown identifier `classicality_and_gravity`
+flatChainProbe : sorry
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:214:16: error(lean.unknownIdentifier): Unknown constant `QuantumDarwinism.chain_has_objectivity`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:215:0: error: QuantumDarwinism.chain_yields_einstein contains sorry
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:216:16: error(lean.unknownIdentifier): Unknown constant `QuantumDarwinism.classicality_and_gravity`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:226:0: error: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.chain_yields_einstein' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:227:19: error(lean.unknownIdentifier): Unknown constant `classicality_and_gravity`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:8:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T14_emergence_minus_jacobson.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

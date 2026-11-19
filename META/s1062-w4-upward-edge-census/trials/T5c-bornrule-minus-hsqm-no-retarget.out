@@ -1,0 +1,129 @@
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:167:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:192:0: warning: automatically included section variable(s) unused in theorem `PhysProof.bornProbability_nonneg`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:198:0: warning: automatically included section variable(s) unused in theorem `PhysProof.bornProbability_self`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:203:0: warning: automatically included section variable(s) unused in theorem `PhysProof.bornProbability_orthogonal`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:215:0: warning: automatically included section variable(s) unused in theorem `PhysProof.bornProbability_zero_right`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:252:0: warning: automatically included section variable(s) unused in theorem `PhysProof.sorkin_third_order_vanishes`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:378:0: warning: automatically included section variable(s) unused in theorem `PhysProof.born_probability_consistent_with_QM`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:379:15: warning: Variable name `hφ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hφ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:408:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+@bornProbability : {H : Type u_2} → [inst : NormedAddCommGroup H] → [InnerProductSpace ℂ H] → H → H → ℝ
+@bornProbability_nonneg : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [CompleteSpace H] (φ ψ : H), 0 ≤ bornProbability φ ψ
+@bornProbability_orthogonal : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [CompleteSpace H] (φ ψ : H), inner ℂ φ ψ = 0 → bornProbability φ ψ = 0
+@bornProbability_zero_right : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [CompleteSpace H] (φ : H), bornProbability φ 0 = 0
+sq_norm_add_add_third_order : ∀ (x y z : ℂ),
+  ‖x + y + z‖ ^ 2 - ‖x + y‖ ^ 2 - ‖x + z‖ ^ 2 - ‖y + z‖ ^ 2 + ‖x‖ ^ 2 + ‖y‖ ^ 2 + ‖z‖ ^ 2 = 0
+@sorkin_third_order_vanishes : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [CompleteSpace H] (φ ψA ψB ψC : H),
+  bornProbability φ (ψA + ψB + ψC) - bornProbability φ (ψA + ψB) - bornProbability φ (ψA + ψC) -
+            bornProbability φ (ψB + ψC) +
+          bornProbability φ ψA +
+        bornProbability φ ψB +
+      bornProbability φ ψC =
+    0
+EnvariancePrinciple : (n : ℕ) → (Fin n → ℂ) → Prop
+born_rule_from_algorithmic_probability : ∀ (U : PrefixFreeInterpreter) (n : ℕ) (amplitudes : Fin n → ℂ)
+  (encode : Fin n → List UInt8) (μ : ComputableMeasure U),
+  (∀ (i : Fin n), μ.prob (encode i) = Complex.normSq (amplitudes i)) →
+    ∃ C, 0 < C ∧ ∀ (i : Fin n), Complex.normSq (amplitudes i) ≤ C * solomonoffPrior U (encode i)
+@born_probability_consistent_with_QM : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [CompleteSpace H] (φ ψ : H), ‖φ‖ = 1 → bornProbability φ ψ = ‖inner ℂ φ ψ‖ ^ 2
+solomonoff_bounds_born_probability : ∀ (U : PrefixFreeInterpreter) (n : ℕ) (amplitudes : Fin n → ℂ)
+  (encode : Fin n → List UInt8) (μ : ComputableMeasure U),
+  (∀ (i : Fin n), μ.prob (encode i) = Complex.normSq (amplitudes i)) →
+    ∀ (i : Fin n), 0 < Complex.normSq (amplitudes i) → 0 < solomonoffPrior U (encode i)
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:8:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:112:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:114:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:115:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:139:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:144:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:148:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:154:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:159:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T5c_bornrule_minus_hsqm_no_retarget.lean:164:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

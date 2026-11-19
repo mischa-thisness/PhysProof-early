@@ -1,0 +1,2843 @@
+{
+ "T0a-harness-unmodified-copy": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "harness control: no deletion",
+  "deleted_body_lines": [],
+  "deleted_imports": [],
+  "error_count": 0,
+  "errors": [],
+  "exit_code": 0,
+  "first_errors": [],
+  "id": "T0a-harness-unmodified-copy",
+  "observed": "pass",
+  "predicted": "pass",
+  "seconds": 4,
+  "source": "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
+  "unknown_names": []
+ },
+ "T0b-harness-tail-error": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "\nexample : (1 : Nat) = 2 := rfl\n",
+  "basis": "harness control: a false example appended after the last line",
+  "deleted_body_lines": [],
+  "deleted_imports": [],
+  "error_count": 1,
+  "errors": [
+   {
+    "copy_line": 1459,
+    "kind": "other",
+    "message": "Type mismatch",
+    "name": null,
+    "orig_line": null
+   }
+  ],
+  "exit_code": 1,
+  "first_errors": [
+   ".scratch-work/trials/T0b_harness_tail_error.lean:1459:27: error: Type mismatch"
+  ],
+  "id": "T0b-harness-tail-error",
+  "observed": "fail",
+  "predicted": "fail",
+  "seconds": 6,
+  "source": "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+  "unknown_names": []
+ },
+ "T1-pvm-audit-minus-rh": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "the module declares no constant, so the scan is vacuous; its command `assert_not_axiom_matching RiemannHypothesis.\u2026` names a Targets constant",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Targets.RiemannHypothesis"
+  ],
+  "error_count": 3,
+  "errors": [
+   {
+    "copy_line": 282,
+    "kind": "constant",
+    "message": "Unknown constant `RiemannHypothesis.diagonalBKSpectralMeasure_representsC`",
+    "name": "RiemannHypothesis.diagonalBKSpectralMeasure_representsC",
+    "orig_line": 283
+   },
+   {
+    "copy_line": 307,
+    "kind": "constant",
+    "message": "Unknown constant `RiemannHypothesis.diagonalBKSpectralMeasure_representsC`",
+    "name": "RiemannHypothesis.diagonalBKSpectralMeasure_representsC",
+    "orig_line": 308
+   },
+   {
+    "copy_line": 309,
+    "kind": "constant",
+    "message": "Unknown constant `RiemannHypothesis.diagonalBKSpectralMeasure_representsC`",
+    "name": "RiemannHypothesis.diagonalBKSpectralMeasure_representsC",
+    "orig_line": 310
+   }
+  ],
+  "exit_code": 1,
+  "first_errors": [
+   ".scratch-work/trials/T1_pvm_audit_minus_rh.lean:282:26: error(lean.unknownIdentifier): Unknown constant `RiemannHypothesis.diagonalBKSpectralMeasure_representsC`",
+   ".scratch-work/trials/T1_pvm_audit_minus_rh.lean:307:26: error(lean.unknownIdentifier): Unknown constant `RiemannHypothesis.diagonalBKSpectralMeasure_representsC`",
+   ".scratch-work/trials/T1_pvm_audit_minus_rh.lean:309:19: error(lean.unknownIdentifier): Unknown constant `RiemannHypothesis.diagonalBKSpectralMeasure_representsC`"
+  ],
+  "id": "T1-pvm-audit-minus-rh",
+  "observed": "fail",
+  "predicted": "fail",
+  "seconds": 1,
+  "source": "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
+  "unknown_names": [
+   "RiemannHypothesis.diagonalBKSpectralMeasure_representsC"
+  ]
+ },
+ "T10-cech-minus-awareness-core": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "ProofKind crosses",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Foundations.Awareness.Core"
+  ],
+  "error_count": 20,
+  "errors": [
+   {
+    "copy_line": 106,
+    "kind": "namespace",
+    "message": "unknown namespace `PhysProof.Awareness`",
+    "name": "PhysProof.Awareness",
+    "orig_line": 107
+   },
+   {
+    "copy_line": 387,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind`",
+    "name": "ProofKind",
+    "orig_line": 388
+   },
+   {
+    "copy_line": 389,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind.genuine`",
+    "name": "ProofKind.genuine",
+    "orig_line": 390
+   },
+   {
+    "copy_line": 390,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind.specified`",
+    "name": "ProofKind.specified",
+    "orig_line": 391
+   },
+   {
+    "copy_line": 405,
+    "kind": "other",
+    "message": "unsolved goals",
+    "name": null,
+    "orig_line": 406
+   },
+   {
+    "copy_line": 414,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind`",
+    "name": "ProofKind",
+    "orig_line": 415
+   },
+   {
+    "copy_line": 548,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind`",
+    "name": "ProofKind",
+    "orig_line": 549
+   },
+   {
+    "copy_line": 549,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind.genuine`",
+    "name": "ProofKind.genuine",
+    "orig_line": 550
+   },
+   {
+    "copy_line": 549,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind.specified`",
+    "name": "ProofKind.specified",
+    "orig_line": 550
+   },
+   {
+    "copy_line": 554,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind.genuine`",
+    "name": "ProofKind.genuine",
+    "orig_line": 555
+   },
+   {
+    "copy_line": 554,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind.specified`",
+    "name": "ProofKind.specified",
+    "orig_line": 555
+   },
+   {
+    "copy_line": 552,
+    "kind": "other",
+    "message": "unsolved goals",
+    "name": null,
+    "orig_line": 553
+   },
+   {
+    "copy_line": 560,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind`",
+    "name": "ProofKind",
+    "orig_line": 561
+   },
+   {
+    "copy_line": 571,
+    "kind": "other",
+    "message": "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+    "name": null,
+    "orig_line": 572
+   },
+   {
+    "copy_line": 612,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind`",
+    "name": "ProofKind",
+    "orig_line": 613
+   },
+   {
+    "copy_line": 859,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind`",
+    "name": "ProofKind",
+    "orig_line": 860
+   },
+   {
+    "copy_line": 874,
+    "kind": "other",
+    "message": "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+    "name": null,
+    "orig_line": 875
+   },
+   {
+    "copy_line": 932,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind`",
+    "name": "ProofKind",
+    "orig_line": 933
+   },
+   {
+    "copy_line": 979,
+    "kind": "identifier",
+    "message": "Unknown identifier `ProofKind.genuine`",
+    "name": "ProofKind.genuine",
+    "orig_line": 980
+   },
+   {
+    "copy_line": 985,
+    "kind": "other",
+    "message": "typeclass instance problem is stuck",
+    "name": null,
+    "orig_line": 986
+   }
+  ],
+  "exit_code": 1,
+  "first_errors": [
+   ".scratch-work/trials/T10_cech_minus_awareness_core.lean:106:5: error: unknown namespace `PhysProof.Awareness`",
+   ".scratch-work/trials/T10_cech_minus_awareness_core.lean:387:55: error(lean.unknownIdentifier): Unknown identifier `ProofKind`",
+   ".scratch-work/trials/T10_cech_minus_awareness_core.lean:389:43: error(lean.unknownIdentifier): Unknown identifier `ProofKind.genuine`",
+   ".scratch-work/trials/T10_cech_minus_awareness_core.lean:390:31: error(lean.unknownIdentifier): Unknown identifier `ProofKind.specified`",
+   ".scratch-work/trials/T10_cech_minus_awareness_core.lean:405:49: error: unsolved goals",
+   ".scratch-work/trials/T10_cech_minus_awareness_core.lean:414:36: error(lean.unknownIdentifier): Unknown identifier `ProofKind`",
+   ".scratch-work/trials/T10_cech_minus_awareness_core.lean:548:23: error(lean.unknownIdentifier): Unknown identifier `ProofKind`",
+   ".scratch-work/trials/T10_cech_minus_awareness_core.lean:549:13: error(lean.unknownIdentifier): Unknown identifier `ProofKind.genuine`"
+  ],
+  "id": "T10-cech-minus-awareness-core",
+  "observed": "fail",
+  "predicted": "fail",
+  "seconds": 1,
+  "source": "PhysProof.CategoryTheory.CechSetCohomology",
+  "unknown_names": [
+   "PhysProof.Awareness",
+   "ProofKind",
+   "ProofKind.genuine",
+   "ProofKind.specified"
+  ]
+ },
+ "T11-cybenko-minus-neuralverification": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "relu, relu_continuous cross",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Targets.NeuralVerification"
+  ],
+  "error_count": 26,
+  "errors": [
+   {
+    "copy_line": 201,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 202
+   },
+   {
+    "copy_line": 210,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu_continuous.comp`",
+    "name": "relu_continuous.comp",
+    "orig_line": 211
+   },
+   {
+    "copy_line": 218,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 219
+   },
+   {
+    "copy_line": 229,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 230
+   },
+   {
+    "copy_line": 229,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 230
+   },
+   {
+    "copy_line": 230,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 231
+   },
+   {
+    "copy_line": 236,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 237
+   },
+   {
+    "copy_line": 236,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 237
+   },
+   {
+    "copy_line": 237,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 238
+   },
+   {
+    "copy_line": 242,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 243
+   },
+   {
+    "copy_line": 242,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 243
+   },
+   {
+    "copy_line": 242,
+    "kind": "other",
+    "message": "failed to synthesize instance of type class",
+    "name": null,
+    "orig_line": 243
+   },
+   {
+    "copy_line": 243,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 244
+   },
+   {
+    "copy_line": 264,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 265
+   },
+   {
+    "copy_line": 264,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 265
+   },
+   {
+    "copy_line": 271,
+    "kind": "other",
+    "message": "No goals to be solved",
+    "name": null,
+    "orig_line": 272
+   },
+   {
+    "copy_line": 275,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 276
+   },
+   {
+    "copy_line": 275,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 276
+   },
+   {
+    "copy_line": 322,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 323
+   },
+   {
+    "copy_line": 322,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 323
+   },
+   {
+    "copy_line": 325,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 326
+   },
+   {
+    "copy_line": 350,
+    "kind": "identifier",
+    "message": "Unknown identifier `abs_relu_succ_sub_relu_le_one`",
+    "name": "abs_relu_succ_sub_relu_le_one",
+    "orig_line": 351
+   },
+   {
+    "copy_line": 450,
+    "kind": "other",
+    "message": "PhysProof.CybenkoLemma1.relu_discriminatory_axiom contains sorry",
+    "name": null,
+    "orig_line": 451
+   },
+   {
+    "copy_line": 451,
+    "kind": "other",
+    "message": "PhysProof.CybenkoLemma1.jordan_parts_eq_on_halfspace contains sorry",
+    "name": null,
+    "orig_line": 452
+   },
+   {
+    "copy_line": 453,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.CybenkoLemma1.relu_discriminatory_axiom' depends on non-standard axiom(s) [sorryAx",
+    "name": null,
+    "orig_line": 454
+   },
+   {
+    "copy_line": 454,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.CybenkoLemma1.jordan_parts_eq_on_halfspace' depends on non-standard axiom(s) [sorr",
+    "name": null,
+    "orig_line": 455
+   }
+  ],
+  "exit_code": 1,
+  "first_errors": [
+   ".scratch-work/trials/T11_cybenko_minus_neuralverification.lean:201:11: error(lean.unknownIdentifier): Unknown identifier `relu`",
+   ".scratch-work/trials/T11_cybenko_minus_neuralverification.lean:210:8: error(lean.unknownIdentifier): Unknown identifier `relu_continuous.comp`",
+   ".scratch-work/trials/T11_cybenko_minus_neuralverification.lean:218:35: error(lean.unknownIdentifier): Unknown identifier `relu`",
+   ".scratch-work/trials/T11_cybenko_minus_neuralverification.lean:229:4: error(lean.unknownIdentifier): Unknown identifier `relu`",
+   ".scratch-work/trials/T11_cybenko_minus_neuralverification.lean:229:19: error(lean.unknownIdentifier): Unknown identifier `relu`",
+   ".scratch-work/trials/T11_cybenko_minus_neuralverification.lean:230:13: error(lean.unknownIdentifier): Unknown identifier `relu`",
+   ".scratch-work/trials/T11_cybenko_minus_neuralverification.lean:236:4: error(lean.unknownIdentifier): Unknown identifier `relu`",
+   ".scratch-work/trials/T11_cybenko_minus_neuralverification.lean:236:19: error(lean.unknownIdentifier): Unknown identifier `relu`"
+  ],
+  "id": "T11-cybenko-minus-neuralverification",
+  "observed": "fail",
+  "predicted": "fail",
+  "seconds": 2,
+  "source": "PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1",
+  "unknown_names": [
+   "abs_relu_succ_sub_relu_le_one",
+   "relu",
+   "relu_continuous.comp"
+  ]
+ },
+ "T12-neuralapprox-minus-neuralverification": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "relu, reluMLP and 4 more cross",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Targets.NeuralVerification"
+  ],
+  "error_count": 101,
+  "errors": [
+   {
+    "copy_line": 138,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 139
+   },
+   {
+    "copy_line": 166,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 167
+   },
+   {
+    "copy_line": 176,
+    "kind": "other",
+    "message": "certifiedNeuralApprox_nonempty contains sorry",
+    "name": null,
+    "orig_line": 177
+   },
+   {
+    "copy_line": 177,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.certifiedNeuralApprox_nonempty' depends on non-standard axiom(s) [sorryAx] (only p",
+    "name": null,
+    "orig_line": 178
+   },
+   {
+    "copy_line": 263,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 264
+   },
+   {
+    "copy_line": 266,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 267
+   },
+   {
+    "copy_line": 267,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 268
+   },
+   {
+    "copy_line": 283,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 284
+   },
+   {
+    "copy_line": 286,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 287
+   },
+   {
+    "copy_line": 287,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 288
+   },
+   {
+    "copy_line": 311,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 312
+   },
+   {
+    "copy_line": 326,
+    "kind": "identifier",
+    "message": "Unknown identifier `universal_approximation_scalar_unconditional`",
+    "name": "universal_approximation_scalar_unconditional",
+    "orig_line": 327
+   },
+   {
+    "copy_line": 325,
+    "kind": "other",
+    "message": "Tactic `rcases` failed: `property\u271d : \u2200 \u03b5 > 0, \u2203 i, \u2200 j \u2265 i, |m_new j - m_new i| < \u03b5` is not an inductive datatype",
+    "name": null,
+    "orig_line": 326
+   },
+   {
+    "copy_line": 710,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 711
+   },
+   {
+    "copy_line": 795,
+    "kind": "identifier",
+    "message": "Unknown identifier `universal_approximation_scalar_unconditional`",
+    "name": "universal_approximation_scalar_unconditional",
+    "orig_line": 796
+   },
+   {
+    "copy_line": 794,
+    "kind": "other",
+    "message": "Tactic `rcases` failed: `x\u271d : ?m.196` is not an inductive datatype",
+    "name": null,
+    "orig_line": 795
+   },
+   {
+    "copy_line": 912,
+    "kind": "constant",
+    "message": "Unknown constant `Real.pi_gt_three`",
+    "name": "Real.pi_gt_three",
+    "orig_line": 913
+   },
+   {
+    "copy_line": 912,
+    "kind": "other",
+    "message": "unsolved goals",
+    "name": null,
+    "orig_line": 913
+   },
+   {
+    "copy_line": 884,
+    "kind": "other",
+    "message": "unsolved goals",
+    "name": null,
+    "orig_line": 885
+   },
+   {
+    "copy_line": 985,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 986
+   },
+   {
+    "copy_line": 1051,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 1052
+   },
+   {
+    "copy_line": 1088,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP_concat_last`",
+    "name": "reluMLP_concat_last",
+    "orig_line": 1089
+   },
+   {
+    "copy_line": 1101,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP_concat_castSucc`",
+    "name": "reluMLP_concat_castSucc",
+    "orig_line": 1102
+   },
+   {
+    "copy_line": 1115,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 1116
+   },
+   {
+    "copy_line": 1134,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 1135
+   },
+   {
+    "copy_line": 1138,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 1139
+   },
+   {
+    "copy_line": 1139,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 1140
+   },
+   {
+    "copy_line": 1139,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1140
+   },
+   {
+    "copy_line": 1140,
+    "kind": "other",
+    "message": "linarith failed to find a contradiction",
+    "name": null,
+    "orig_line": 1141
+   },
+   {
+    "copy_line": 1154,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 1155
+   },
+   {
+    "copy_line": 1194,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1195
+   },
+   {
+    "copy_line": 1194,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1195
+   },
+   {
+    "copy_line": 1195,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1196
+   },
+   {
+    "copy_line": 1249,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 1250
+   },
+   {
+    "copy_line": 1252,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 1253
+   },
+   {
+    "copy_line": 1334,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 1335
+   },
+   {
+    "copy_line": 1375,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 1376
+   },
+   {
+    "copy_line": 1438,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1439
+   },
+   {
+    "copy_line": 1438,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1439
+   },
+   {
+    "copy_line": 1438,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1439
+   },
+   {
+    "copy_line": 1446,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1447
+   },
+   {
+    "copy_line": 1446,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu_eq_of_pos`",
+    "name": "relu_eq_of_pos",
+    "orig_line": 1447
+   },
+   {
+    "copy_line": 1447,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1448
+   },
+   {
+    "copy_line": 1447,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu_eq_zero_of_neg`",
+    "name": "relu_eq_zero_of_neg",
+    "orig_line": 1448
+   },
+   {
+    "copy_line": 1448,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1449
+   },
+   {
+    "copy_line": 1448,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu_eq_zero_of_neg`",
+    "name": "relu_eq_zero_of_neg",
+    "orig_line": 1449
+   },
+   {
+    "copy_line": 1457,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1458
+   },
+   {
+    "copy_line": 1457,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu_eq_of_pos`",
+    "name": "relu_eq_of_pos",
+    "orig_line": 1458
+   },
+   {
+    "copy_line": 1458,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1459
+   },
+   {
+    "copy_line": 1458,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu_eq_of_pos`",
+    "name": "relu_eq_of_pos",
+    "orig_line": 1459
+   },
+   {
+    "copy_line": 1459,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1460
+   },
+   {
+    "copy_line": 1459,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu_eq_zero_of_neg`",
+    "name": "relu_eq_zero_of_neg",
+    "orig_line": 1460
+   },
+   {
+    "copy_line": 1558,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1559
+   },
+   {
+    "copy_line": 1559,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu_continuous.const_mul`",
+    "name": "relu_continuous.const_mul",
+    "orig_line": 1560
+   },
+   {
+    "copy_line": 1560,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1561
+   },
+   {
+    "copy_line": 1561,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu_continuous.comp`",
+    "name": "relu_continuous.comp",
+    "orig_line": 1562
+   },
+   {
+    "copy_line": 1562,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 1563
+   },
+   {
+    "copy_line": 1563,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu_continuous.comp`",
+    "name": "relu_continuous.comp",
+    "orig_line": 1564
+   },
+   {
+    "copy_line": 2447,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 2448
+   },
+   {
+    "copy_line": 2448,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 2449
+   },
+   {
+    "copy_line": 2472,
+    "kind": "identifier",
+    "message": "Unknown identifier `reluMLP`",
+    "name": "reluMLP",
+    "orig_line": 2473
+   },
+   {
+    "copy_line": 2572,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2573
+   },
+   {
+    "copy_line": 2603,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2604
+   },
+   {
+    "copy_line": 2615,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2616
+   },
+   {
+    "copy_line": 2615,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2616
+   },
+   {
+    "copy_line": 2616,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2617
+   },
+   {
+    "copy_line": 2631,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2632
+   },
+   {
+    "copy_line": 2631,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2632
+   },
+   {
+    "copy_line": 2632,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2633
+   },
+   {
+    "copy_line": 2632,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2633
+   },
+   {
+    "copy_line": 2633,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2634
+   },
+   {
+    "copy_line": 2633,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2634
+   },
+   {
+    "copy_line": 2634,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2635
+   },
+   {
+    "copy_line": 2681,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2682
+   },
+   {
+    "copy_line": 2682,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2683
+   },
+   {
+    "copy_line": 2684,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2685
+   },
+   {
+    "copy_line": 2706,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu_continuous.comp`",
+    "name": "relu_continuous.comp",
+    "orig_line": 2707
+   },
+   {
+    "copy_line": 2723,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2724
+   },
+   {
+    "copy_line": 2728,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2729
+   },
+   {
+    "copy_line": 2729,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2730
+   },
+   {
+    "copy_line": 2747,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2748
+   },
+   {
+    "copy_line": 2757,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2758
+   },
+   {
+    "copy_line": 2770,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2771
+   },
+   {
+    "copy_line": 2783,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2784
+   },
+   {
+    "copy_line": 2796,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2797
+   },
+   {
+    "copy_line": 2809,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2810
+   },
+   {
+    "copy_line": 2821,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2822
+   },
+   {
+    "copy_line": 2827,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2828
+   },
+   {
+    "copy_line": 2833,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2834
+   },
+   {
+    "copy_line": 2839,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2840
+   },
+   {
+    "copy_line": 2876,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2877
+   },
+   {
+    "copy_line": 2877,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2878
+   },
+   {
+    "copy_line": 2882,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2883
+   },
+   {
+    "copy_line": 2883,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 2884
+   },
+   {
+    "copy_line": 3009,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 3010
+   },
+   {
+    "copy_line": 3010,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 3011
+   },
+   {
+    "copy_line": 3031,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 3032
+   },
+   {
+    "copy_line": 3032,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 3033
+   },
+   {
+    "copy_line": 3077,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 3078
+   },
+   {
+    "copy_line": 3078,
+    "kind": "identifier",
+    "message": "Unknown identifier `relu`",
+    "name": "relu",
+    "orig_line": 3079
+   },
+   {
+    "copy_line": 3079,
+    "kind": "other",
+    "message": "maximum number of errors (100; from option `maxErrors`) reached, exiting",
+    "name": null,
+    "orig_line": 3080
+   }
+  ],
+  "exit_code": 1,
+  "first_errors": [
+   ".scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:138:18: error(lean.unknownIdentifier): Unknown identifier `reluMLP`",
+   ".scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:166:15: error(lean.unknownIdentifier): Unknown identifier `reluMLP`",
+   ".scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:176:0: error: certifiedNeuralApprox_nonempty contains sorry",
+   ".scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:177:0: error: assert_pure_kernel failed: 'PhysProof.certifiedNeuralApprox_nonempty' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+   ".scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:263:4: error(lean.unknownIdentifier): Unknown identifier `reluMLP`",
+   ".scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:266:4: error(lean.unknownIdentifier): Unknown identifier `reluMLP`",
+   ".scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:267:9: error(lean.unknownIdentifier): Unknown identifier `reluMLP`",
+   ".scratch-work/trials/T12_neuralapprox_minus_neuralverification.lean:283:4: error(lean.unknownIdentifier): Unknown identifier `reluMLP`"
+  ],
+  "id": "T12-neuralapprox-minus-neuralverification",
+  "observed": "fail",
+  "predicted": "fail",
+  "seconds": 4,
+  "source": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+  "unknown_names": [
+   "Real.pi_gt_three",
+   "relu",
+   "reluMLP",
+   "reluMLP_concat_castSucc",
+   "reluMLP_concat_last",
+   "relu_continuous.comp",
+   "relu_continuous.const_mul",
+   "relu_eq_of_pos",
+   "relu_eq_zero_of_neg",
+   "universal_approximation_scalar_unconditional"
+  ]
+ },
+ "T13-prediction-minus-bekenstein": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "bekensteinBound, bekensteinMaxStates and their positivity lemmas cross",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Physics.Quantum.BekensteinBound"
+  ],
+  "error_count": 6,
+  "errors": [
+   {
+    "copy_line": 295,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinBound`",
+    "name": "bekensteinBound",
+    "orig_line": 296
+   },
+   {
+    "copy_line": 295,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinMaxStates`",
+    "name": "bekensteinMaxStates",
+    "orig_line": 296
+   },
+   {
+    "copy_line": 296,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinBound_pos`",
+    "name": "bekensteinBound_pos",
+    "orig_line": 297
+   },
+   {
+    "copy_line": 296,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinMaxStates_pos`",
+    "name": "bekensteinMaxStates_pos",
+    "orig_line": 297
+   },
+   {
+    "copy_line": 439,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinBound`",
+    "name": "bekensteinBound",
+    "orig_line": 440
+   },
+   {
+    "copy_line": 441,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinBound_pos`",
+    "name": "bekensteinBound_pos",
+    "orig_line": 442
+   }
+  ],
+  "exit_code": 1,
+  "first_errors": [
+   ".scratch-work/trials/T13_prediction_minus_bekenstein.lean:295:8: error(lean.unknownIdentifier): Unknown identifier `bekensteinBound`",
+   ".scratch-work/trials/T13_prediction_minus_bekenstein.lean:295:34: error(lean.unknownIdentifier): Unknown identifier `bekensteinMaxStates`",
+   ".scratch-work/trials/T13_prediction_minus_bekenstein.lean:296:3: error(lean.unknownIdentifier): Unknown identifier `bekensteinBound_pos`",
+   ".scratch-work/trials/T13_prediction_minus_bekenstein.lean:296:34: error(lean.unknownIdentifier): Unknown identifier `bekensteinMaxStates_pos`",
+   ".scratch-work/trials/T13_prediction_minus_bekenstein.lean:439:38: error(lean.unknownIdentifier): Unknown identifier `bekensteinBound`",
+   ".scratch-work/trials/T13_prediction_minus_bekenstein.lean:441:27: error(lean.unknownIdentifier): Unknown identifier `bekensteinBound_pos`"
+  ],
+  "id": "T13-prediction-minus-bekenstein",
+  "observed": "fail",
+  "predicted": "fail",
+  "seconds": 2,
+  "source": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+  "unknown_names": [
+   "bekensteinBound",
+   "bekensteinBound_pos",
+   "bekensteinMaxStates",
+   "bekensteinMaxStates_pos"
+  ]
+ },
+ "T14-emergence-minus-jacobson": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "seven Jacobson declarations cross",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Physics.Quantum.JacobsonDerivation"
+  ],
+  "error_count": 23,
+  "errors": [
+   {
+    "copy_line": 113,
+    "kind": "identifier",
+    "message": "Unknown identifier `Jacobson.JacobsonData`",
+    "name": "Jacobson.JacobsonData",
+    "orig_line": 114
+   },
+   {
+    "copy_line": 116,
+    "kind": "identifier",
+    "message": "Unknown identifier `Jacobson.ClausiusOnAllHorizons`",
+    "name": "Jacobson.ClausiusOnAllHorizons",
+    "orig_line": 117
+   },
+   {
+    "copy_line": 124,
+    "kind": "identifier",
+    "message": "Unknown identifier `ClassicalityToGravityChain`",
+    "name": "ClassicalityToGravityChain",
+    "orig_line": 125
+   },
+   {
+    "copy_line": 132,
+    "kind": "identifier",
+    "message": "Unknown identifier `ClassicalityToGravityChain`",
+    "name": "ClassicalityToGravityChain",
+    "orig_line": 133
+   },
+   {
+    "copy_line": 136,
+    "kind": "identifier",
+    "message": "Unknown identifier `Jacobson.minkowskiMetric.toFun`",
+    "name": "Jacobson.minkowskiMetric.toFun",
+    "orig_line": 137
+   },
+   {
+    "copy_line": 137,
+    "kind": "identifier",
+    "message": "Unknown identifier `Jacobson.jacobson_einstein_from_thermodynamics`",
+    "name": "Jacobson.jacobson_einstein_from_thermodynamics",
+    "orig_line": 138
+   },
+   {
+    "copy_line": 145,
+    "kind": "identifier",
+    "message": "Unknown identifier `ClassicalityToGravityChain`",
+    "name": "ClassicalityToGravityChain",
+    "orig_line": 146
+   },
+   {
+    "copy_line": 150,
+    "kind": "identifier",
+    "message": "Unknown identifier `Jacobson.minkowskiMetric.toFun`",
+    "name": "Jacobson.minkowskiMetric.toFun",
+    "orig_line": 151
+   },
+   {
+    "copy_line": 151,
+    "kind": "identifier",
+    "message": "Unknown identifier `chain_has_objectivity`",
+    "name": "chain_has_objectivity",
+    "orig_line": 152
+   },
+   {
+    "copy_line": 160,
+    "kind": "identifier",
+    "message": "Unknown identifier `Jacobson.SymBilinForm`",
+    "name": "Jacobson.SymBilinForm",
+    "orig_line": 161
+   },
+   {
+    "copy_line": 167,
+    "kind": "identifier",
+    "message": "Unknown identifier `Jacobson.JacobsonData`",
+    "name": "Jacobson.JacobsonData",
+    "orig_line": 168
+   },
+   {
+    "copy_line": 175,
+    "kind": "identifier",
+    "message": "Unknown identifier `Jacobson.ClausiusOnAllHorizons`",
+    "name": "Jacobson.ClausiusOnAllHorizons",
+    "orig_line": 176
+   },
+   {
+    "copy_line": 176,
+    "kind": "other",
+    "message": "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+    "name": null,
+    "orig_line": 177
+   },
+   {
+    "copy_line": 184,
+    "kind": "identifier",
+    "message": "Unknown identifier `ClassicalityToGravityChain`",
+    "name": "ClassicalityToGravityChain",
+    "orig_line": 185
+   },
+   {
+    "copy_line": 197,
+    "kind": "identifier",
+    "message": "Unknown identifier `Jacobson.minkowskiMetric.toFun`",
+    "name": "Jacobson.minkowskiMetric.toFun",
+    "orig_line": 198
+   },
+   {
+    "copy_line": 201,
+    "kind": "identifier",
+    "message": "Unknown identifier `ClassicalityToGravityChain`",
+    "name": "ClassicalityToGravityChain",
+    "orig_line": 202
+   },
+   {
+    "copy_line": 202,
+    "kind": "identifier",
+    "message": "Unknown identifier `chain_has_objectivity`",
+    "name": "chain_has_objectivity",
+    "orig_line": 203
+   },
+   {
+    "copy_line": 204,
+    "kind": "identifier",
+    "message": "Unknown identifier `classicality_and_gravity`",
+    "name": "classicality_and_gravity",
+    "orig_line": 205
+   },
+   {
+    "copy_line": 214,
+    "kind": "constant",
+    "message": "Unknown constant `QuantumDarwinism.chain_has_objectivity`",
+    "name": "QuantumDarwinism.chain_has_objectivity",
+    "orig_line": 215
+   },
+   {
+    "copy_line": 215,
+    "kind": "other",
+    "message": "QuantumDarwinism.chain_yields_einstein contains sorry",
+    "name": null,
+    "orig_line": 216
+   },
+   {
+    "copy_line": 216,
+    "kind": "constant",
+    "message": "Unknown constant `QuantumDarwinism.classicality_and_gravity`",
+    "name": "QuantumDarwinism.classicality_and_gravity",
+    "orig_line": 217
+   },
+   {
+    "copy_line": 226,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.chain_yields_einstein' depends on non-standard axiom(s) [sorryAx]",
+    "name": null,
+    "orig_line": 227
+   },
+   {
+    "copy_line": 227,
+    "kind": "constant",
+    "message": "Unknown constant `classicality_and_gravity`",
+    "name": "classicality_and_gravity",
+    "orig_line": 228
+   }
+  ],
+  "exit_code": 1,
+  "first_errors": [
+   ".scratch-work/trials/T14_emergence_minus_jacobson.lean:113:9: error(lean.unknownIdentifier): Unknown identifier `Jacobson.JacobsonData`",
+   ".scratch-work/trials/T14_emergence_minus_jacobson.lean:116:14: error(lean.unknownIdentifier): Unknown identifier `Jacobson.ClausiusOnAllHorizons`",
+   ".scratch-work/trials/T14_emergence_minus_jacobson.lean:124:43: error(lean.unknownIdentifier): Unknown identifier `ClassicalityToGravityChain`",
+   ".scratch-work/trials/T14_emergence_minus_jacobson.lean:132:43: error(lean.unknownIdentifier): Unknown identifier `ClassicalityToGravityChain`",
+   ".scratch-work/trials/T14_emergence_minus_jacobson.lean:136:14: error(lean.unknownIdentifier): Unknown identifier `Jacobson.minkowskiMetric.toFun`",
+   ".scratch-work/trials/T14_emergence_minus_jacobson.lean:137:2: error(lean.unknownIdentifier): Unknown identifier `Jacobson.jacobson_einstein_from_thermodynamics`",
+   ".scratch-work/trials/T14_emergence_minus_jacobson.lean:145:9: error(lean.unknownIdentifier): Unknown identifier `ClassicalityToGravityChain`",
+   ".scratch-work/trials/T14_emergence_minus_jacobson.lean:150:16: error(lean.unknownIdentifier): Unknown identifier `Jacobson.minkowskiMetric.toFun`"
+  ],
+  "id": "T14-emergence-minus-jacobson",
+  "observed": "fail",
+  "predicted": "fail",
+  "seconds": 2,
+  "source": "PhysProof.Foundations.QuantumDarwinism.EmergenceChain",
+  "unknown_names": [
+   "ClassicalityToGravityChain",
+   "Jacobson.ClausiusOnAllHorizons",
+   "Jacobson.JacobsonData",
+   "Jacobson.SymBilinForm",
+   "Jacobson.jacobson_einstein_from_thermodynamics",
+   "Jacobson.minkowskiMetric.toFun",
+   "QuantumDarwinism.chain_has_objectivity",
+   "QuantumDarwinism.classicality_and_gravity",
+   "chain_has_objectivity",
+   "classicality_and_gravity"
+  ]
+ },
+ "T15-nonlocal-minus-bell": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "LocalHiddenVariableModel, bells_theorem and two more cross",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Physics.Quantum.BellTheorem"
+  ],
+  "error_count": 30,
+  "errors": [
+   {
+    "copy_line": 156,
+    "kind": "identifier",
+    "message": "Unknown identifier `LocalHiddenVariableModel`",
+    "name": "LocalHiddenVariableModel",
+    "orig_line": 157
+   },
+   {
+    "copy_line": 157,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 158
+   },
+   {
+    "copy_line": 158,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 159
+   },
+   {
+    "copy_line": 160,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 161
+   },
+   {
+    "copy_line": 162,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 163
+   },
+   {
+    "copy_line": 164,
+    "kind": "identifier",
+    "message": "Unknown identifier `bells_theorem`",
+    "name": "bells_theorem",
+    "orig_line": 165
+   },
+   {
+    "copy_line": 210,
+    "kind": "identifier",
+    "message": "Unknown identifier `LocalHiddenVariableModel`",
+    "name": "LocalHiddenVariableModel",
+    "orig_line": 211
+   },
+   {
+    "copy_line": 211,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 212
+   },
+   {
+    "copy_line": 212,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 213
+   },
+   {
+    "copy_line": 213,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 214
+   },
+   {
+    "copy_line": 214,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 215
+   },
+   {
+    "copy_line": 239,
+    "kind": "identifier",
+    "message": "Unknown identifier `QuantumToClassicalChain`",
+    "name": "QuantumToClassicalChain",
+    "orig_line": 240
+   },
+   {
+    "copy_line": 242,
+    "kind": "identifier",
+    "message": "Unknown identifier `LocalHiddenVariableModel`",
+    "name": "LocalHiddenVariableModel",
+    "orig_line": 243
+   },
+   {
+    "copy_line": 243,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 244
+   },
+   {
+    "copy_line": 244,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 245
+   },
+   {
+    "copy_line": 245,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 246
+   },
+   {
+    "copy_line": 246,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 247
+   },
+   {
+    "copy_line": 267,
+    "kind": "identifier",
+    "message": "Unknown identifier `QuantumToClassicalChain`",
+    "name": "QuantumToClassicalChain",
+    "orig_line": 268
+   },
+   {
+    "copy_line": 267,
+    "kind": "other",
+    "message": "`sorryAx` is not a structure",
+    "name": null,
+    "orig_line": 268
+   },
+   {
+    "copy_line": 289,
+    "kind": "identifier",
+    "message": "Unknown identifier `ObjectiveQuantumToClassicalChain`",
+    "name": "ObjectiveQuantumToClassicalChain",
+    "orig_line": 290
+   },
+   {
+    "copy_line": 311,
+    "kind": "identifier",
+    "message": "Unknown identifier `LocalHiddenVariableModel`",
+    "name": "LocalHiddenVariableModel",
+    "orig_line": 312
+   },
+   {
+    "copy_line": 312,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 313
+   },
+   {
+    "copy_line": 314,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 315
+   },
+   {
+    "copy_line": 316,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 317
+   },
+   {
+    "copy_line": 318,
+    "kind": "identifier",
+    "message": "Unknown identifier `quantumCorrelation_singlet`",
+    "name": "quantumCorrelation_singlet",
+    "orig_line": 319
+   },
+   {
+    "copy_line": 319,
+    "kind": "identifier",
+    "message": "Unknown identifier `bells_theorem`",
+    "name": "bells_theorem",
+    "orig_line": 320
+   },
+   {
+    "copy_line": 322,
+    "kind": "constant",
+    "message": "Unknown constant `wheeler_bit_not_hidden_variable`",
+    "name": "wheeler_bit_not_hidden_variable",
+    "orig_line": 323
+   },
+   {
+    "copy_line": 323,
+    "kind": "constant",
+    "message": "Unknown constant `quantum_classical_without_LHV`",
+    "name": "quantum_classical_without_LHV",
+    "orig_line": 324
+   },
+   {
+    "copy_line": 324,
+    "kind": "constant",
+    "message": "Unknown constant `wheeler_survives_bell`",
+    "name": "wheeler_survives_bell",
+    "orig_line": 325
+   },
+   {
+    "copy_line": 326,
+    "kind": "constant",
+    "message": "Unknown constant `ObjectiveQuantumToClassicalChain.redundancy_ge_two`",
+    "name": "ObjectiveQuantumToClassicalChain.redundancy_ge_two",
+    "orig_line": 327
+   }
+  ],
+  "exit_code": 1,
+  "first_errors": [
+   ".scratch-work/trials/T15_nonlocal_minus_bell.lean:156:20: error(lean.unknownIdentifier): Unknown identifier `LocalHiddenVariableModel`",
+   ".scratch-work/trials/T15_nonlocal_minus_bell.lean:157:32: error(lean.unknownIdentifier): Unknown identifier `quantumCorrelation_singlet`",
+   ".scratch-work/trials/T15_nonlocal_minus_bell.lean:158:32: error(lean.unknownIdentifier): Unknown identifier `quantumCorrelation_singlet`",
+   ".scratch-work/trials/T15_nonlocal_minus_bell.lean:160:10: error(lean.unknownIdentifier): Unknown identifier `quantumCorrelation_singlet`",
+   ".scratch-work/trials/T15_nonlocal_minus_bell.lean:162:10: error(lean.unknownIdentifier): Unknown identifier `quantumCorrelation_singlet`",
+   ".scratch-work/trials/T15_nonlocal_minus_bell.lean:164:2: error(lean.unknownIdentifier): Unknown identifier `bells_theorem`",
+   ".scratch-work/trials/T15_nonlocal_minus_bell.lean:210:17: error(lean.unknownIdentifier): Unknown identifier `LocalHiddenVariableModel`",
+   ".scratch-work/trials/T15_nonlocal_minus_bell.lean:211:30: error(lean.unknownIdentifier): Unknown identifier `quantumCorrelation_singlet`"
+  ],
+  "id": "T15-nonlocal-minus-bell",
+  "observed": "fail",
+  "predicted": "fail",
+  "seconds": 3,
+  "source": "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism",
+  "unknown_names": [
+   "LocalHiddenVariableModel",
+   "ObjectiveQuantumToClassicalChain",
+   "ObjectiveQuantumToClassicalChain.redundancy_ge_two",
+   "QuantumToClassicalChain",
+   "bells_theorem",
+   "quantumCorrelation_singlet",
+   "quantum_classical_without_LHV",
+   "wheeler_bit_not_hidden_variable",
+   "wheeler_survives_bell"
+  ]
+ },
+ "T16-objectivity-minus-bekenstein": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "bekensteinBound, bekensteinMaxStates cross",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Physics.Quantum.BekensteinBound"
+  ],
+  "error_count": 16,
+  "errors": [
+   {
+    "copy_line": 127,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinMaxStates`",
+    "name": "bekensteinMaxStates",
+    "orig_line": 128
+   },
+   {
+    "copy_line": 128,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinBound`",
+    "name": "bekensteinBound",
+    "orig_line": 129
+   },
+   {
+    "copy_line": 369,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinBound`",
+    "name": "bekensteinBound",
+    "orig_line": 370
+   },
+   {
+    "copy_line": 371,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinBound`",
+    "name": "bekensteinBound",
+    "orig_line": 372
+   },
+   {
+    "copy_line": 394,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinBound`",
+    "name": "bekensteinBound",
+    "orig_line": 395
+   },
+   {
+    "copy_line": 401,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinBound`",
+    "name": "bekensteinBound",
+    "orig_line": 402
+   },
+   {
+    "copy_line": 402,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinBound`",
+    "name": "bekensteinBound",
+    "orig_line": 403
+   },
+   {
+    "copy_line": 665,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinBound`",
+    "name": "bekensteinBound",
+    "orig_line": 666
+   },
+   {
+    "copy_line": 670,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinMaxStates`",
+    "name": "bekensteinMaxStates",
+    "orig_line": 671
+   },
+   {
+    "copy_line": 672,
+    "kind": "identifier",
+    "message": "Unknown identifier `bekensteinMaxStates`",
+    "name": "bekensteinMaxStates",
+    "orig_line": 673
+   },
+   {
+    "copy_line": 741,
+    "kind": "other",
+    "message": "QuantumDarwinism.system_entropy_le_bekenstein contains sorry",
+    "name": null,
+    "orig_line": 742
+   },
+   {
+    "copy_line": 747,
+    "kind": "other",
+    "message": "QuantumDarwinism.objectivity_geometrically_bounded contains sorry",
+    "name": null,
+    "orig_line": 748
+   },
+   {
+    "copy_line": 748,
+    "kind": "other",
+    "message": "QuantumDarwinism.objectivity_finite_in_bounded_region contains sorry",
+    "name": null,
+    "orig_line": 749
+   },
+   {
+    "copy_line": 775,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.system_entropy_le_bekenstein' depends on non-standard axiom(s) [s",
+    "name": null,
+    "orig_line": 776
+   },
+   {
+    "copy_line": 777,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.objectivity_geometrically_bounded' depends on non-standard axiom(",
+    "name": null,
+    "orig_line": 778
+   },
+   {
+    "copy_line": 778,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.objectivity_finite_in_bounded_region' depends on non-standard axi",
+    "name": null,
+    "orig_line": 779
+   }
+  ],
+  "exit_code": 1,
+  "first_errors": [
+   ".scratch-work/trials/T16_objectivity_minus_bekenstein.lean:127:48: error(lean.unknownIdentifier): Unknown identifier `bekensteinMaxStates`",
+   ".scratch-work/trials/T16_objectivity_minus_bekenstein.lean:128:27: error(lean.unknownIdentifier): Unknown identifier `bekensteinBound`",
+   ".scratch-work/trials/T16_objectivity_minus_bekenstein.lean:369:26: error(lean.unknownIdentifier): Unknown identifier `bekensteinBound`",
+   ".scratch-work/trials/T16_objectivity_minus_bekenstein.lean:371:10: error(lean.unknownIdentifier): Unknown identifier `bekensteinBound`",
+   ".scratch-work/trials/T16_objectivity_minus_bekenstein.lean:394:26: error(lean.unknownIdentifier): Unknown identifier `bekensteinBound`",
+   ".scratch-work/trials/T16_objectivity_minus_bekenstein.lean:401:21: error(lean.unknownIdentifier): Unknown identifier `bekensteinBound`",
+   ".scratch-work/trials/T16_objectivity_minus_bekenstein.lean:402:11: error(lean.unknownIdentifier): Unknown identifier `bekensteinBound`",
+   ".scratch-work/trials/T16_objectivity_minus_bekenstein.lean:665:47: error(lean.unknownIdentifier): Unknown identifier `bekensteinBound`"
+  ],
+  "id": "T16-objectivity-minus-bekenstein",
+  "observed": "fail",
+  "predicted": "fail",
+  "seconds": 3,
+  "source": "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound",
+  "unknown_names": [
+   "bekensteinBound",
+   "bekensteinMaxStates"
+  ]
+ },
+ "T17-bekenstein-minus-dpb": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "landauerBound, landauerBound_pos cross",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Targets.DigitalPhysicsBootstrap"
+  ],
+  "error_count": 3,
+  "errors": [
+   {
+    "copy_line": 371,
+    "kind": "identifier",
+    "message": "Unknown identifier `landauerBound`",
+    "name": "landauerBound",
+    "orig_line": 372
+   },
+   {
+    "copy_line": 377,
+    "kind": "identifier",
+    "message": "Unknown identifier `landauerBound_pos`",
+    "name": "landauerBound_pos",
+    "orig_line": 378
+   },
+   {
+    "copy_line": 378,
+    "kind": "identifier",
+    "message": "Unknown identifier `landauerBound_pos`",
+    "name": "landauerBound_pos",
+    "orig_line": 379
+   }
+  ],
+  "exit_code": 1,
+  "first_errors": [
+   ".scratch-work/trials/T17_bekenstein_minus_dpb.lean:371:22: error(lean.unknownIdentifier): Unknown identifier `landauerBound`",
+   ".scratch-work/trials/T17_bekenstein_minus_dpb.lean:377:10: error(lean.unknownIdentifier): Unknown identifier `landauerBound_pos`",
+   ".scratch-work/trials/T17_bekenstein_minus_dpb.lean:378:38: error(lean.unknownIdentifier): Unknown identifier `landauerBound_pos`"
+  ],
+  "id": "T17-bekenstein-minus-dpb",
+  "observed": "fail",
+  "predicted": "fail",
+  "seconds": 2,
+  "source": "PhysProof.Physics.Quantum.BekensteinBound",
+  "unknown_names": [
+   "landauerBound",
+   "landauerBound_pos"
+  ]
+ },
+ "T1b-pvm-audit-minus-rh-and-3-asserts": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "the RH constant appears only in two assert_not_axiom_matching and one assert_pure_kernel",
+  "deleted_body_lines": [
+   [
+    283,
+    284
+   ],
+   [
+    308,
+    310
+   ]
+  ],
+  "deleted_imports": [
+   "PhysProof.Targets.RiemannHypothesis"
+  ],
+  "error_count": 0,
+  "errors": [],
+  "exit_code": 0,
+  "first_errors": [],
+  "id": "T1b-pvm-audit-minus-rh-and-3-asserts",
+  "observed": "pass",
+  "predicted": "pass",
+  "seconds": 1,
+  "source": "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
+  "unknown_names": []
+ },
+ "T2-prediction-minus-dpb": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "redundant: no module is exclusive to the import",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Targets.DigitalPhysicsBootstrap"
+  ],
+  "error_count": 0,
+  "errors": [],
+  "exit_code": 0,
+  "first_errors": [],
+  "id": "T2-prediction-minus-dpb",
+  "observed": "pass",
+  "predicted": "pass",
+  "seconds": 2,
+  "source": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+  "unknown_names": []
+ },
+ "T3-prediction-minus-itfrombitbridge": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "no constant crosses (9 declarations scanned)",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Targets.ItFromBitBridge"
+  ],
+  "error_count": 0,
+  "errors": [],
+  "exit_code": 0,
+  "first_errors": [],
+  "id": "T3-prediction-minus-itfrombitbridge",
+  "observed": "pass",
+  "predicted": "pass",
+  "seconds": 2,
+  "source": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+  "unknown_names": []
+ },
+ "T4-prediction-minus-both-targets": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "T2 and T3 together",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "PhysProof.Targets.ItFromBitBridge"
+  ],
+  "error_count": 0,
+  "errors": [],
+  "exit_code": 0,
+  "first_errors": [],
+  "id": "T4-prediction-minus-both-targets",
+  "observed": "pass",
+  "predicted": "pass",
+  "seconds": 2,
+  "source": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+  "unknown_names": []
+ },
+ "T5-bornrule-retarget": {
+  "added_imports": [
+   "Mathlib.Analysis.CStarAlgebra.Classes",
+   "Mathlib.Analysis.CStarAlgebra.Module.Constructions",
+   "Mathlib.Analysis.CStarAlgebra.Module.Defs"
+  ],
+  "agrees": true,
+  "appended": "",
+  "basis": "only Mathlib constants cross; import their declaring modules instead",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Physics.Quantum.HilbertSpaceQM"
+  ],
+  "error_count": 0,
+  "errors": [],
+  "exit_code": 0,
+  "first_errors": [],
+  "id": "T5-bornrule-retarget",
+  "observed": "pass",
+  "predicted": "pass",
+  "seconds": 2,
+  "source": "PhysProof.Foundations.Probability.BornRuleFromBits",
+  "unknown_names": []
+ },
+ "T5c-bornrule-minus-hsqm-no-retarget": {
+  "added_imports": [],
+  "agrees": false,
+  "appended": "",
+  "basis": "control for T5: the Mathlib constants CStarModule & co. are lost",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Physics.Quantum.HilbertSpaceQM"
+  ],
+  "error_count": 0,
+  "errors": [],
+  "exit_code": 0,
+  "first_errors": [],
+  "id": "T5c-bornrule-minus-hsqm-no-retarget",
+  "observed": "pass",
+  "predicted": "fail",
+  "seconds": 1,
+  "source": "PhysProof.Foundations.Probability.BornRuleFromBits",
+  "unknown_names": []
+ },
+ "T6-densityoperator-minus-hsqm": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "no constant crosses (42 declarations scanned)",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Physics.Quantum.HilbertSpaceQM"
+  ],
+  "error_count": 0,
+  "errors": [],
+  "exit_code": 0,
+  "first_errors": [],
+  "id": "T6-densityoperator-minus-hsqm",
+  "observed": "pass",
+  "predicted": "pass",
+  "seconds": 6,
+  "source": "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+  "unknown_names": []
+ },
+ "T7-bandgap-minus-itfrombitbridge": {
+  "added_imports": [],
+  "agrees": false,
+  "appended": "",
+  "basis": "no constant crosses (44 declarations scanned)",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Targets.ItFromBitBridge"
+  ],
+  "error_count": 5,
+  "errors": [
+   {
+    "copy_line": 1194,
+    "kind": "identifier",
+    "message": "Unknown identifier `FiniteSpectrum`",
+    "name": "FiniteSpectrum",
+    "orig_line": 1195
+   },
+   {
+    "copy_line": 1195,
+    "kind": "identifier",
+    "message": "Unknown identifier `FiniteSpectrumEmbedsInSpectrum`",
+    "name": "FiniteSpectrumEmbedsInSpectrum",
+    "orig_line": 1196
+   },
+   {
+    "copy_line": 1199,
+    "kind": "identifier",
+    "message": "Unknown identifier `SpectralMeasureSupportsSpectrum`",
+    "name": "SpectralMeasureSupportsSpectrum",
+    "orig_line": 1200
+   },
+   {
+    "copy_line": 1200,
+    "kind": "identifier",
+    "message": "Unknown identifier `FiniteSpectrumHasGap`",
+    "name": "FiniteSpectrumHasGap",
+    "orig_line": 1201
+   },
+   {
+    "copy_line": 1201,
+    "kind": "identifier",
+    "message": "Unknown identifier `it_from_bit_bridge`",
+    "name": "it_from_bit_bridge",
+    "orig_line": 1202
+   }
+  ],
+  "exit_code": 1,
+  "first_errors": [
+   ".scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:1194:12: error(lean.unknownIdentifier): Unknown identifier `FiniteSpectrum`",
+   ".scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:1195:14: error(lean.unknownIdentifier): Unknown identifier `FiniteSpectrumEmbedsInSpectrum`",
+   ".scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:1199:18: error(lean.unknownIdentifier): Unknown identifier `SpectralMeasureSupportsSpectrum`",
+   ".scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:1200:19: error(lean.unknownIdentifier): Unknown identifier `FiniteSpectrumHasGap`",
+   ".scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:1201:2: error(lean.unknownIdentifier): Unknown identifier `it_from_bit_bridge`"
+  ],
+  "id": "T7-bandgap-minus-itfrombitbridge",
+  "observed": "fail",
+  "predicted": "pass",
+  "seconds": 6,
+  "source": "PhysProof.Physics.CondensedMatter.BandGap",
+  "unknown_names": [
+   "FiniteSpectrum",
+   "FiniteSpectrumEmbedsInSpectrum",
+   "FiniteSpectrumHasGap",
+   "SpectralMeasureSupportsSpectrum",
+   "it_from_bit_bridge"
+  ]
+ },
+ "T7b-bandgap-minus-itfrombitbridge-and-example": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "the Targets names appear only in one forwarding `example`",
+  "deleted_body_lines": [
+   [
+    1187,
+    1202
+   ]
+  ],
+  "deleted_imports": [
+   "PhysProof.Targets.ItFromBitBridge"
+  ],
+  "error_count": 0,
+  "errors": [],
+  "exit_code": 0,
+  "first_errors": [],
+  "id": "T7b-bandgap-minus-itfrombitbridge-and-example",
+  "observed": "pass",
+  "predicted": "pass",
+  "seconds": 6,
+  "source": "PhysProof.Physics.CondensedMatter.BandGap",
+  "unknown_names": []
+ },
+ "T8-spin10-minus-yangmills": {
+  "added_imports": [],
+  "agrees": false,
+  "appended": "",
+  "basis": "no constant crosses (25 declarations scanned)",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Targets.YangMillsMassGap"
+  ],
+  "error_count": 1,
+  "errors": [
+   {
+    "copy_line": 398,
+    "kind": "identifier",
+    "message": "Unknown identifier `yang_mills_existence_and_mass_gap`",
+    "name": "yang_mills_existence_and_mass_gap",
+    "orig_line": 399
+   }
+  ],
+  "exit_code": 1,
+  "first_errors": [
+   ".scratch-work/trials/T8_spin10_minus_yangmills.lean:398:8: error(lean.unknownIdentifier): Unknown identifier `yang_mills_existence_and_mass_gap`"
+  ],
+  "id": "T8-spin10-minus-yangmills",
+  "observed": "fail",
+  "predicted": "pass",
+  "seconds": 3,
+  "source": "PhysProof.Physics.GUT.Spin10Model",
+  "unknown_names": [
+   "yang_mills_existence_and_mass_gap"
+  ]
+ },
+ "T8b-spin10-minus-yangmills-and-check": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "the Targets name appears only in one `#check`",
+  "deleted_body_lines": [
+   [
+    399,
+    399
+   ]
+  ],
+  "deleted_imports": [
+   "PhysProof.Targets.YangMillsMassGap"
+  ],
+  "error_count": 0,
+  "errors": [],
+  "exit_code": 0,
+  "first_errors": [],
+  "id": "T8b-spin10-minus-yangmills-and-check",
+  "observed": "pass",
+  "predicted": "pass",
+  "seconds": 3,
+  "source": "PhysProof.Physics.GUT.Spin10Model",
+  "unknown_names": []
+ },
+ "T9-regioncapacity-minus-dirichletbox": {
+  "added_imports": [],
+  "agrees": true,
+  "appended": "",
+  "basis": "negative control: DirichletEigenmode, sinMode and two lemmas cross",
+  "deleted_body_lines": [],
+  "deleted_imports": [
+   "PhysProof.Physics.Quantum.DirichletBox"
+  ],
+  "error_count": 77,
+  "errors": [
+   {
+    "copy_line": 203,
+    "kind": "identifier",
+    "message": "Unknown identifier `DirichletEigenmode`",
+    "name": "DirichletEigenmode",
+    "orig_line": 204
+   },
+   {
+    "copy_line": 211,
+    "kind": "identifier",
+    "message": "Unknown identifier `DirichletEigenmode`",
+    "name": "DirichletEigenmode",
+    "orig_line": 212
+   },
+   {
+    "copy_line": 231,
+    "kind": "identifier",
+    "message": "Unknown identifier `DirichletEigenmode`",
+    "name": "DirichletEigenmode",
+    "orig_line": 232
+   },
+   {
+    "copy_line": 233,
+    "kind": "identifier",
+    "message": "Unknown identifier `DirichletEigenmode`",
+    "name": "DirichletEigenmode",
+    "orig_line": 234
+   },
+   {
+    "copy_line": 239,
+    "kind": "identifier",
+    "message": "Unknown identifier `DualRail`",
+    "name": "DualRail",
+    "orig_line": 240
+   },
+   {
+    "copy_line": 245,
+    "kind": "identifier",
+    "message": "Unknown identifier `DualRail`",
+    "name": "DualRail",
+    "orig_line": 246
+   },
+   {
+    "copy_line": 256,
+    "kind": "identifier",
+    "message": "Unknown identifier `DualRail`",
+    "name": "DualRail",
+    "orig_line": 257
+   },
+   {
+    "copy_line": 298,
+    "kind": "identifier",
+    "message": "Unknown identifier `DualRail`",
+    "name": "DualRail",
+    "orig_line": 299
+   },
+   {
+    "copy_line": 324,
+    "kind": "identifier",
+    "message": "Unknown identifier `DualRail`",
+    "name": "DualRail",
+    "orig_line": 325
+   },
+   {
+    "copy_line": 326,
+    "kind": "other",
+    "message": "unsolved goals",
+    "name": null,
+    "orig_line": 327
+   },
+   {
+    "copy_line": 342,
+    "kind": "identifier",
+    "message": "Unknown identifier `DualRail`",
+    "name": "DualRail",
+    "orig_line": 343
+   },
+   {
+    "copy_line": 373,
+    "kind": "other",
+    "message": "linarith failed to find a contradiction",
+    "name": null,
+    "orig_line": 374
+   },
+   {
+    "copy_line": 471,
+    "kind": "identifier",
+    "message": "Unknown identifier `DualRail`",
+    "name": "DualRail",
+    "orig_line": 472
+   },
+   {
+    "copy_line": 478,
+    "kind": "identifier",
+    "message": "Unknown identifier `hBek_dualRail`",
+    "name": "hBek_dualRail",
+    "orig_line": 479
+   },
+   {
+    "copy_line": 474,
+    "kind": "other",
+    "message": "unsolved goals",
+    "name": null,
+    "orig_line": 475
+   },
+   {
+    "copy_line": 486,
+    "kind": "identifier",
+    "message": "Unknown identifier `DualRail`",
+    "name": "DualRail",
+    "orig_line": 487
+   },
+   {
+    "copy_line": 489,
+    "kind": "identifier",
+    "message": "Unknown identifier `dualRail_objectivity`",
+    "name": "dualRail_objectivity",
+    "orig_line": 490
+   },
+   {
+    "copy_line": 638,
+    "kind": "identifier",
+    "message": "Unknown identifier `sinMode`",
+    "name": "sinMode",
+    "orig_line": 639
+   },
+   {
+    "copy_line": 642,
+    "kind": "identifier",
+    "message": "Unknown identifier `DualRail`",
+    "name": "DualRail",
+    "orig_line": 643
+   },
+   {
+    "copy_line": 657,
+    "kind": "identifier",
+    "message": "Unknown identifier `sinMode`",
+    "name": "sinMode",
+    "orig_line": 658
+   },
+   {
+    "copy_line": 658,
+    "kind": "identifier",
+    "message": "Unknown identifier `sinMode_abs_k`",
+    "name": "sinMode_abs_k",
+    "orig_line": 659
+   },
+   {
+    "copy_line": 656,
+    "kind": "other",
+    "message": "unsolved goals",
+    "name": null,
+    "orig_line": 657
+   },
+   {
+    "copy_line": 668,
+    "kind": "identifier",
+    "message": "Unknown identifier `sinMode`",
+    "name": "sinMode",
+    "orig_line": 669
+   },
+   {
+    "copy_line": 673,
+    "kind": "identifier",
+    "message": "Unknown identifier `sinMode`",
+    "name": "sinMode",
+    "orig_line": 674
+   },
+   {
+    "copy_line": 674,
+    "kind": "identifier",
+    "message": "Unknown identifier `sinMode_abs_k`",
+    "name": "sinMode_abs_k",
+    "orig_line": 675
+   },
+   {
+    "copy_line": 672,
+    "kind": "other",
+    "message": "unsolved goals",
+    "name": null,
+    "orig_line": 673
+   },
+   {
+    "copy_line": 682,
+    "kind": "other",
+    "message": "don't know how to synthesize implicit argument `R`",
+    "name": null,
+    "orig_line": 683
+   },
+   {
+    "copy_line": 683,
+    "kind": "identifier",
+    "message": "Unknown identifier `dualRail_objectivity`",
+    "name": "dualRail_objectivity",
+    "orig_line": 684
+   },
+   {
+    "copy_line": 785,
+    "kind": "other",
+    "message": "don't know how to synthesize implicit argument `R`",
+    "name": null,
+    "orig_line": 786
+   },
+   {
+    "copy_line": 787,
+    "kind": "identifier",
+    "message": "Unknown identifier `dualRail_objectivity`",
+    "name": "dualRail_objectivity",
+    "orig_line": 788
+   },
+   {
+    "copy_line": 800,
+    "kind": "identifier",
+    "message": "Unknown identifier `sinMode`",
+    "name": "sinMode",
+    "orig_line": 801
+   },
+   {
+    "copy_line": 801,
+    "kind": "identifier",
+    "message": "Unknown identifier `sinMode`",
+    "name": "sinMode",
+    "orig_line": 802
+   },
+   {
+    "copy_line": 804,
+    "kind": "identifier",
+    "message": "Unknown identifier `sinMode_abs_k`",
+    "name": "sinMode_abs_k",
+    "orig_line": 805
+   },
+   {
+    "copy_line": 857,
+    "kind": "identifier",
+    "message": "Unknown identifier `DualRail`",
+    "name": "DualRail",
+    "orig_line": 858
+   },
+   {
+    "copy_line": 860,
+    "kind": "identifier",
+    "message": "Unknown identifier `hBek_dualRail`",
+    "name": "hBek_dualRail",
+    "orig_line": 861
+   },
+   {
+    "copy_line": 859,
+    "kind": "other",
+    "message": "unsolved goals",
+    "name": null,
+    "orig_line": 860
+   },
+   {
+    "copy_line": 928,
+    "kind": "identifier",
+    "message": "Unknown identifier `hBek_dualRail`",
+    "name": "hBek_dualRail",
+    "orig_line": 929
+   },
+   {
+    "copy_line": 932,
+    "kind": "identifier",
+    "message": "Unknown identifier `dualRail_objectivity`",
+    "name": "dualRail_objectivity",
+    "orig_line": 933
+   },
+   {
+    "copy_line": 939,
+    "kind": "identifier",
+    "message": "Unknown identifier `dualRail_dilute_holds`",
+    "name": "dualRail_dilute_holds",
+    "orig_line": 940
+   },
+   {
+    "copy_line": 942,
+    "kind": "identifier",
+    "message": "Unknown identifier `dualRail_geometry_not_binding`",
+    "name": "dualRail_geometry_not_binding",
+    "orig_line": 943
+   },
+   {
+    "copy_line": 953,
+    "kind": "other",
+    "message": "QuantumDarwinism.Resonator.floor contains sorry",
+    "name": null,
+    "orig_line": 954
+   },
+   {
+    "copy_line": 954,
+    "kind": "other",
+    "message": "QuantumDarwinism.DualRail.energy_ge contains sorry",
+    "name": null,
+    "orig_line": 955
+   },
+   {
+    "copy_line": 955,
+    "kind": "other",
+    "message": "QuantumDarwinism.singleRailEnergy_eq contains sorry",
+    "name": null,
+    "orig_line": 956
+   },
+   {
+    "copy_line": 956,
+    "kind": "constant",
+    "message": "Unknown constant `QuantumDarwinism.hBek_dualRail`",
+    "name": "QuantumDarwinism.hBek_dualRail",
+    "orig_line": 957
+   },
+   {
+    "copy_line": 957,
+    "kind": "other",
+    "message": "QuantumDarwinism.hBek_dualRail_casimir contains sorry",
+    "name": null,
+    "orig_line": 958
+   },
+   {
+    "copy_line": 958,
+    "kind": "other",
+    "message": "QuantumDarwinism.hBek_singleRail_uniform_casimir contains sorry",
+    "name": null,
+    "orig_line": 959
+   },
+   {
+    "copy_line": 959,
+    "kind": "other",
+    "message": "QuantumDarwinism.hBek_singleRail contains sorry",
+    "name": null,
+    "orig_line": 960
+   },
+   {
+    "copy_line": 960,
+    "kind": "constant",
+    "message": "Unknown constant `QuantumDarwinism.dualRail_objectivity`",
+    "name": "QuantumDarwinism.dualRail_objectivity",
+    "orig_line": 961
+   },
+   {
+    "copy_line": 961,
+    "kind": "constant",
+    "message": "Unknown constant `QuantumDarwinism.dualRail_objectivity_record`",
+    "name": "QuantumDarwinism.dualRail_objectivity_record",
+    "orig_line": 962
+   },
+   {
+    "copy_line": 962,
+    "kind": "other",
+    "message": "QuantumDarwinism.singleRail_objectivity contains sorry",
+    "name": null,
+    "orig_line": 963
+   },
+   {
+    "copy_line": 963,
+    "kind": "other",
+    "message": "QuantumDarwinism.singleRail_objectivity_uniform contains sorry",
+    "name": null,
+    "orig_line": 964
+   },
+   {
+    "copy_line": 964,
+    "kind": "other",
+    "message": "QuantumDarwinism.hBek_singleRail_gibbs contains sorry",
+    "name": null,
+    "orig_line": 965
+   },
+   {
+    "copy_line": 965,
+    "kind": "other",
+    "message": "QuantumDarwinism.singleRail_objectivity_corrected contains sorry",
+    "name": null,
+    "orig_line": 966
+   },
+   {
+    "copy_line": 966,
+    "kind": "other",
+    "message": "QuantumDarwinism.chordDual contains sorry",
+    "name": null,
+    "orig_line": 967
+   },
+   {
+    "copy_line": 967,
+    "kind": "other",
+    "message": "QuantumDarwinism.singleRail_dilute_breaks contains sorry",
+    "name": null,
+    "orig_line": 968
+   },
+   {
+    "copy_line": 968,
+    "kind": "constant",
+    "message": "Unknown constant `QuantumDarwinism.dualRail_dilute_holds`",
+    "name": "QuantumDarwinism.dualRail_dilute_holds",
+    "orig_line": 969
+   },
+   {
+    "copy_line": 969,
+    "kind": "other",
+    "message": "QuantumDarwinism.dualRail_leak_breaks contains sorry",
+    "name": null,
+    "orig_line": 970
+   },
+   {
+    "copy_line": 970,
+    "kind": "other",
+    "message": "QuantumDarwinism.singleRail_leak_breaks contains sorry",
+    "name": null,
+    "orig_line": 971
+   },
+   {
+    "copy_line": 971,
+    "kind": "constant",
+    "message": "Unknown constant `QuantumDarwinism.dualRail_geometry_not_binding`",
+    "name": "QuantumDarwinism.dualRail_geometry_not_binding",
+    "orig_line": 972
+   },
+   {
+    "copy_line": 972,
+    "kind": "other",
+    "message": "QuantumDarwinism.singleRail_uniform_geometry_not_binding contains sorry",
+    "name": null,
+    "orig_line": 973
+   },
+   {
+    "copy_line": 973,
+    "kind": "other",
+    "message": "QuantumDarwinism.singleRail_hBek_all_iff_regime contains sorry",
+    "name": null,
+    "orig_line": 974
+   },
+   {
+    "copy_line": 984,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.Resonator.floor' depends on non-standard axiom(s) [sorryAx] (only",
+    "name": null,
+    "orig_line": 985
+   },
+   {
+    "copy_line": 985,
+    "kind": "constant",
+    "message": "Unknown constant `hBek_dualRail`",
+    "name": "hBek_dualRail",
+    "orig_line": 986
+   },
+   {
+    "copy_line": 986,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.hBek_dualRail_casimir' depends on non-standard axiom(s) [sorryAx]",
+    "name": null,
+    "orig_line": 987
+   },
+   {
+    "copy_line": 987,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.hBek_singleRail_uniform_casimir' depends on non-standard axiom(s)",
+    "name": null,
+    "orig_line": 988
+   },
+   {
+    "copy_line": 988,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.hBek_singleRail' depends on non-standard axiom(s) [sorryAx] (only",
+    "name": null,
+    "orig_line": 989
+   },
+   {
+    "copy_line": 989,
+    "kind": "constant",
+    "message": "Unknown constant `dualRail_objectivity`",
+    "name": "dualRail_objectivity",
+    "orig_line": 990
+   },
+   {
+    "copy_line": 990,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_objectivity' depends on non-standard axiom(s) [sorryAx",
+    "name": null,
+    "orig_line": 991
+   },
+   {
+    "copy_line": 991,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_objectivity_uniform' depends on non-standard axiom(s) ",
+    "name": null,
+    "orig_line": 992
+   },
+   {
+    "copy_line": 992,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_objectivity_corrected' depends on non-standard axiom(s",
+    "name": null,
+    "orig_line": 993
+   },
+   {
+    "copy_line": 993,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_dilute_breaks' depends on non-standard axiom(s) [sorry",
+    "name": null,
+    "orig_line": 994
+   },
+   {
+    "copy_line": 994,
+    "kind": "constant",
+    "message": "Unknown constant `dualRail_dilute_holds`",
+    "name": "dualRail_dilute_holds",
+    "orig_line": 995
+   },
+   {
+    "copy_line": 995,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.dualRail_leak_breaks' depends on non-standard axiom(s) [sorryAx] ",
+    "name": null,
+    "orig_line": 996
+   },
+   {
+    "copy_line": 996,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_leak_breaks' depends on non-standard axiom(s) [sorryAx",
+    "name": null,
+    "orig_line": 997
+   },
+   {
+    "copy_line": 997,
+    "kind": "constant",
+    "message": "Unknown constant `dualRail_geometry_not_binding`",
+    "name": "dualRail_geometry_not_binding",
+    "orig_line": 998
+   },
+   {
+    "copy_line": 998,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_uniform_geometry_not_binding' depends on non-standard ",
+    "name": null,
+    "orig_line": 999
+   },
+   {
+    "copy_line": 999,
+    "kind": "other",
+    "message": "assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.singleRail_hBek_all_iff_regime' depends on non-standard axiom(s) ",
+    "name": null,
+    "orig_line": 1000
+   }
+  ],
+  "exit_code": 1,
+  "first_errors": [
+   ".scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:203:55: error(lean.unknownIdentifier): Unknown identifier `DirichletEigenmode`",
+   ".scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:211:6: error(lean.unknownIdentifier): Unknown identifier `DirichletEigenmode`",
+   ".scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:231:6: error(lean.unknownIdentifier): Unknown identifier `DirichletEigenmode`",
+   ".scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:233:6: error(lean.unknownIdentifier): Unknown identifier `DirichletEigenmode`",
+   ".scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:239:44: error(lean.unknownIdentifier): Unknown identifier `DualRail`",
+   ".scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:245:40: error(lean.unknownIdentifier): Unknown identifier `DualRail`",
+   ".scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:256:44: error(lean.unknownIdentifier): Unknown identifier `DualRail`",
+   ".scratch-work/trials/T9_regioncapacity_minus_dirichletbox.lean:298:74: error(lean.unknownIdentifier): Unknown identifier `DualRail`"
+  ],
+  "id": "T9-regioncapacity-minus-dirichletbox",
+  "observed": "fail",
+  "predicted": "fail",
+  "seconds": 5,
+  "source": "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
+  "unknown_names": [
+   "DirichletEigenmode",
+   "DualRail",
+   "QuantumDarwinism.dualRail_dilute_holds",
+   "QuantumDarwinism.dualRail_geometry_not_binding",
+   "QuantumDarwinism.dualRail_objectivity",
+   "QuantumDarwinism.dualRail_objectivity_record",
+   "QuantumDarwinism.hBek_dualRail",
+   "dualRail_dilute_holds",
+   "dualRail_geometry_not_binding",
+   "dualRail_objectivity",
+   "hBek_dualRail",
+   "sinMode",
+   "sinMode_abs_k"
+  ]
+ }
+}

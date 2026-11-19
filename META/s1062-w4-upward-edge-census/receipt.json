@@ -1,0 +1,354 @@
+{
+ "task": "claude-w4-upward-edge-healing-census-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/w4-upward-edge-healing-census-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "META evidence (not in the build, not a gate); no in-tree statement, import, baseline entry, label or count changes",
+ "informs_decision": "s917-regioncapacity-import-edge (JOURNAL/continuity/ae266b8a-2865-4b2f-961d-b10a6cd7068a.json; wording corrected by 6d97c8a0-a653-4551-8576-3e5cca1cc688.json)",
+ "files": [
+  {
+   "path": "META/s1062-w4-upward-edge-census/EdgeScanner.lean",
+   "sha256": "d5bbf649457624a30c2a5c4186e8458464bbda1b0cbef6953b73016cbc736db2",
+   "lines": 577
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/ControlPair.lean",
+   "sha256": "7278989027bd3d7705f3e4d814f7a1f1e0fdb681c3364e8ae7d90b89ce38ebd3",
+   "lines": 105
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/UpwardEdgeCensus.lean",
+   "sha256": "25151ac9337170614b5a98f149c9c9acaa1791efd710fc52335cfbd3c1cbb0aa",
+   "lines": 361
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/controls/CtrlTop.lean",
+   "sha256": "c610d0da7193468c1672acac6b93441a8192704d4a7a610e8579bc07d7d8c699",
+   "lines": 20
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/controls/CtrlUpper.lean",
+   "sha256": "770326d8363b633cbd57ff3cb43312daf81a7fab9988181057c8650c9455f8bb",
+   "lines": 30
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/controls/CtrlLower.lean",
+   "sha256": "82a0ccd7210c5b73dfa098f6cc62318c7600598c9bf7cd20497870db45bcb1cb",
+   "lines": 33
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/heal-trial.py",
+   "sha256": "6c29309ecc43c02ee515ce4b9bc200686b108246f5fd29fd8e5d87cdf741b783",
+   "lines": 233
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials.json",
+   "sha256": "9593146254fb65c49719796e84c59ff295a4792c587266a8b0a24e1fbdc253b1",
+   "lines": 2843
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/census.out",
+   "sha256": "3a17fb29ddbb618146dbe5267c4d618afa45399f33abc834e0b3ba231f56a39f",
+   "lines": 44
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/README.md",
+   "sha256": "e28f098a8214ffe3b41437c0744b8adeba6b336dae1e974b689c101a2e68c706",
+   "lines": 259
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T0a-harness-unmodified-copy.out",
+   "sha256": "d43ce9a5a0785993e21474e236af3fcf7421ef3869fc861d60bb90c10f7e127e",
+   "lines": 150
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T0b-harness-tail-error.out",
+   "sha256": "69da57c5d89730194ef53fb187f247511d4d5998a71d6774f531c353795a7a10",
+   "lines": 184
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T1-pvm-audit-minus-rh.out",
+   "sha256": "e29b4e1a8265563cec5ff8e8f61f75f6e1ff97e72706918ee260f4134320e2ca",
+   "lines": 28
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T10-cech-minus-awareness-core.out",
+   "sha256": "b9640035dead782a58d87bfabb81d69523b3d336bf84e84e7e33437cc26aa01d",
+   "lines": 252
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T11-cybenko-minus-neuralverification.out",
+   "sha256": "328324edc7d56f838e2a36c26179faac205404f4e035973627aed657e8dd3793",
+   "lines": 83
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T12-neuralapprox-minus-neuralverification.out",
+   "sha256": "960e309b5e10ddc5c8f18f1c7442b21b8ba45ab6543c3594dd3d2387091182d6",
+   "lines": 354
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T13-prediction-minus-bekenstein.out",
+   "sha256": "fd507eb6d6f5589f63b06b2386425876eff1c02211fad19abda544eec4c6de97",
+   "lines": 87
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T14-emergence-minus-jacobson.out",
+   "sha256": "b26905c61ff546f82cfc8a3615a05e6532fd4e655b20af2f8040a0465a9280bb",
+   "lines": 52
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T15-nonlocal-minus-bell.out",
+   "sha256": "74da531da8e245cc83823f092d8826b61bc02c5833f329fbee1365948673acb7",
+   "lines": 102
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T16-objectivity-minus-bekenstein.out",
+   "sha256": "f89eb1f2e4b5bee81f81046a708f93c95f4970f7a3653c0b736ab41d18627d47",
+   "lines": 222
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T17-bekenstein-minus-dpb.out",
+   "sha256": "48c101fd5b0c38a7c883f33c73f4135e0bdf06543dda63c6617474a3d18f3d2e",
+   "lines": 84
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T1b-pvm-audit-minus-rh-and-3-asserts.out",
+   "sha256": "5b112b56bbd9cab6385c7af9d0d41cda04281c843865dffc6731cf031fbc71d1",
+   "lines": 25
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T2-prediction-minus-dpb.out",
+   "sha256": "60b619d7d45c9af15a3f3edfe5718cdc74e78f0d75744bcb525dae2f3edb3eb1",
+   "lines": 76
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T3-prediction-minus-itfrombitbridge.out",
+   "sha256": "2d018445e0619b8dc61851fda2fc21d0054d10c5346eda6e191d1ed506a98b0b",
+   "lines": 76
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T4-prediction-minus-both-targets.out",
+   "sha256": "5716404b40e6257cfdad31cd5cdeb4c697c63df0acc559984e539909a1c6adbc",
+   "lines": 76
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T5-bornrule-retarget.out",
+   "sha256": "af1036224946c7dd45d183bbccc9dc21242b635be26c5bb5afd00a787dc10817",
+   "lines": 129
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T5c-bornrule-minus-hsqm-no-retarget.out",
+   "sha256": "a66c49564beb364eb929d73620541be9a9e8a1c73c5a42882eef21d5a6e0c219",
+   "lines": 129
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T6-densityoperator-minus-hsqm.out",
+   "sha256": "4d0b98aeaa7c5e290b0bcd4a91603e306d5cdbc772d045cefabef16dbdd6ab39",
+   "lines": 178
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T7-bandgap-minus-itfrombitbridge.out",
+   "sha256": "a325f07864d1ac4338ce5ad9ff846346fb5bfda4d867ddec9f9317f69f082ae0",
+   "lines": 151
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T7b-bandgap-minus-itfrombitbridge-and-example.out",
+   "sha256": "e6671b975822f30812e5ef8e228554146a03c6b7d628a9120e72efd9c2fa7c75",
+   "lines": 138
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T8-spin10-minus-yangmills.out",
+   "sha256": "745942680e5443cdf92490c4adbab169e116d3b74e2e9c94038cb6b12a97f97e",
+   "lines": 33
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T8b-spin10-minus-yangmills-and-check.out",
+   "sha256": "b1c51d48b2d83cdd0606eddbf28e5405f892a09ebe3ff5330b8769ab2c791b06",
+   "lines": 32
+  },
+  {
+   "path": "META/s1062-w4-upward-edge-census/trials/T9-regioncapacity-minus-dirichletbox.out",
+   "sha256": "fc66efcc069e4d6eaeab24b4c35f4aac366338d859737df70eead94bc10f83fb",
+   "lines": 294
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-upward-edge-healing-census-2026-11-19 META/s1062-w4-upward-edge-census/EdgeScanner.lean --olean",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-upward-edge-healing-census-2026-11-19 META/s1062-w4-upward-edge-census/controls/CtrlTop.lean --olean",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-upward-edge-healing-census-2026-11-19 META/s1062-w4-upward-edge-census/controls/CtrlUpper.lean --olean",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-upward-edge-healing-census-2026-11-19 META/s1062-w4-upward-edge-census/controls/CtrlLower.lean --olean",
+   "exit_code": 0,
+   "output_tail": "PhysProofMeta.UpwardEdgeCensus.Ctrl.topUnused : Nat\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-upward-edge-healing-census-2026-11-19 META/s1062-w4-upward-edge-census/ControlPair.lean",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-upward-edge-healing-census-2026-11-19 META/s1062-w4-upward-edge-census/UpwardEdgeCensus.lean > META/s1062-w4-upward-edge-census/census.out",
+   "exit_code": 0,
+   "output_tail": "first lines: LAYERS-MATCH 16 top directories\nEDGES-MATCH 16 upward edges, olean headers = baseline\nEDGE-CENSUS {\"crossingConstCount\":0,\"crossingDecls\":[],\"declsOfTargetNamed ... (42 data lines: 16 EDGE-CENSUS, 14 MODULE-CENSUS, 12 TRIAL-CHECK; no warning or error line; all #guard_msgs blocks matched, including the repair round's new section 4b). Repair round: re-run against main at dbdf44b2b (git diff 2bba46ffd dbdf44b2b -- PhysProof PhysProof.lean is empty); stderr empty; census.out byte-identical to the committed one."
+  },
+  {
+   "command": "python3 META/s1062-w4-upward-edge-census/heal-trial.py (from the worktree root; each trial = lean-check of a copy under .scratch-work/trials/)",
+   "exit_code": 0,
+   "output_tail": "T0a-harness-unmodified-copy: predicted pass, observed pass (exit 0); T0b-harness-tail-error: predicted fail, observed fail (exit 1); T1-pvm-audit-minus-rh: predicted fail, observed fail (exit 1); T10-cech-minus-awareness-core: predicted fail, observed fail (exit 1); T11-cybenko-minus-neuralverification: predicted fail, observed fail (exit 1); T12-neuralapprox-minus-neuralverification: predicted fail, observed fail (exit 1); T13-prediction-minus-bekenstein: predicted fail, observed fail (exit 1); T14-emergence-minus-jacobson: predicted fail, observed fail (exit 1); T15-nonlocal-minus-bell: predicted fail, observed fail (exit 1); T16-objectivity-minus-bekenstein: predicted fail, observed fail (exit 1); T17-bekenstein-minus-dpb: predicted fail, observed fail (exit 1); T1b-pvm-audit-minus-rh-and-3-asserts: predicted pass, observed pass (exit 0); T2-prediction-minus-dpb: predicted pass, observed pass (exit 0); T3-prediction-minus-itfrombitbridge: predicted pass, observed pass (exit 0); T4-prediction-minus-both-targets: predicted pass, observed pass (exit 0); T5-bornrule-retarget: predicted pass, observed pass (exit 0); T5c-bornrule-minus-hsqm-no-retarget: predicted fail, observed pass (exit 0); T6-densityoperator-minus-hsqm: predicted pass, observed pass (exit 0); T7-bandgap-minus-itfrombitbridge: predicted pass, observed fail (exit 1); T7b-bandgap-minus-itfrombitbridge-and-example: predicted pass, observed pass (exit 0); T8-spin10-minus-yangmills: predicted pass, observed fail (exit 1); T8b-spin10-minus-yangmills-and-check: predicted pass, observed pass (exit 0); T9-regioncapacity-minus-dirichletbox: predicted fail, observed fail (exit 1)"
+  }
+ ],
+ "axioms": {
+  "PhysProofMeta.UpwardEdgeCensus.Ctrl.upFact": [],
+  "PhysProofMeta.UpwardEdgeCensus.Ctrl.lowA": [],
+  "PhysProofMeta.UpwardEdgeCensus.Ctrl.lowB": []
+ },
+ "axioms_note": "The only theorems are three toy rfl theorems in the synthetic controls; #print axioms reports none (pinned) and assert_pure_kernel guards them. Everything else is MetaM code and commands.",
+ "controls": [
+  {
+   "name": "synthetic pair, full instrument",
+   "kind": "positive control (ControlPair.lean, pinned #guard_msgs)",
+   "expected": "removed modules CtrlTop, CtrlUpper; kernel crossing topConst, upDep, upFact, upPred; source refs in commands only topUnused [check], upUnused [example]; move set topConst, upDep, upFact, upHelper, upPred (5 declarations, 10 lines)",
+   "observed": "identical (ControlPair.lean exit 0)"
+  },
+  {
+   "name": "M1 mutant instrument: types only",
+   "kind": "mutant instrument (pinned)",
+   "expected": "misses upFact (proof-only use) and topConst (body-only use)",
+   "observed": "kernel crossing: upDep, upPred"
+  },
+  {
+   "name": "M2 mutant instrument: constants declared in the target module only",
+   "kind": "mutant instrument (pinned)",
+   "expected": "misses topConst, which crosses without being declared in CtrlUpper",
+   "observed": "kernel crossing: upDep, upFact, upPred"
+  },
+  {
+   "name": "M3 mutant instrument: no dependency closure",
+   "kind": "mutant instrument (pinned)",
+   "expected": "move set misses upHelper",
+   "observed": "move set: topConst, upDep, upFact, upPred"
+  },
+  {
+   "name": "mutant pin: control claims the types-only crossing set",
+   "kind": "negative control (scratch copy of ControlPair.lean with the pinned line replaced)",
+   "expected": "#guard_msgs fails on that line",
+   "observed": "exit 1; error: Docstring on `#guard_msgs` does not match generated message; diff '- kernel crossing: upDep, upPred' / '+ kernel crossing: topConst, upDep, upFact, upPred'"
+  },
+  {
+   "name": "mutant pin: census claims the s917 move set is only the 4 named declarations",
+   "kind": "negative control (scratch copy of UpwardEdgeCensus.lean with the pinned line replaced)",
+   "expected": "#guard_msgs fails on that line",
+   "observed": "exit 1; diff '- move set: 4 of DirichletBox's 9 declarations, 49 of its 207 declaration lines:' / '+ move set: 8 of DirichletBox's 9 declarations, 203 of its 207 declaration lines:'"
+  },
+  {
+   "name": "mutant baseline: one edge dropped",
+   "kind": "negative control (UpwardEdgeCensus.lean section 1, pinned error)",
+   "expected": "checkEdgesMatch throws naming the dropped edge",
+   "observed": "error: edge sets differ / only in the olean headers: PhysProof.Physics.Quantum.BekensteinBound -> PhysProof.Targets.DigitalPhysicsBootstrap / only in the baseline: (none)"
+  },
+  {
+   "name": "trial harness T0a: unmodified copy of RegionCapacity",
+   "kind": "harness control",
+   "expected": "pass",
+   "observed": "pass (exit 0)"
+  },
+  {
+   "name": "trial harness T0b: false example appended to a copy of DensityOperator",
+   "kind": "harness control",
+   "expected": "fail at the appended line",
+   "observed": "fail (exit 1), one error 'Type mismatch' at copy line 1459, the appended line"
+  },
+  {
+   "name": "trial predictions made before running (kernel-term scan only)",
+   "kind": "prediction record",
+   "expected": "T5c fail; T7 and T8 pass",
+   "observed": "T5c pass (instance substitution); T7 and T8 fail on command-level uses (one example, one #check). The .ilean instrument, added after, classifies T7/T8 correctly as commands-only; T1's 'fail' prediction came from reading the source (grep), not from the scan."
+  },
+  {
+   "name": "trials against the census",
+   "kind": "cross-validation (UpwardEdgeCensus.lean section 5, enforced + pinned)",
+   "expected": "no unknown name of a failed trial is crossing-not-in-terms or unresolved",
+   "observed": "12 failed trials: classes crossing, command-level (T1, T7, T8), cascade, namespace (T10: open PhysProof.Awareness) only"
+  },
+  {
+   "name": "mutant pin (repair round): census claims bekensteinBound stays above RegionCapacity's layer under the lift",
+   "kind": "negative control (scratch copy .scratch-work/MutantCensusLiftResidual.lean of UpwardEdgeCensus.lean with section 4b's lift lines replaced by the earlier unqualified claim)",
+   "expected": "#guard_msgs fails on exactly the two replaced lines",
+   "observed": "exit 1; one error, MutantCensusLiftResidual.lean:289:0 'Docstring on `#guard_msgs` does not match generated message'; diff '-   bekensteinBound' / '-   move set 1/16; upward edges 15' / '+   none' / '+   move set 0/0; upward edges 15'; every other line of the block matched"
+  }
+ ],
+ "declarations": [
+  "EdgeScanner.lean (31 defs/abbrev + 2 structures): gateLayers, gateLayer, ImportGraph, importGraph, importClosure, exclusiveModules, upwardEdges, moduleOf?, moduleConsts, usedConsts, rootDecl, declLines, sortedStrings, Crossing, crossings, moveClosure, roots, importerCone, layerJson, above, below, SourceRef, ileanRefs, sourceCrossing, sumLines, edgeReport, moduleReport, readBaselineEdges, checkEdgesMatch, lastComponentIndex, resolveWritten, trialCheck, trialChecks",
+  "controls/CtrlTop.lean: topConst, topUnused",
+  "controls/CtrlUpper.lean: upHelper, upDep, upPred, upFact (theorem), upUnused",
+  "controls/CtrlLower.lean: lowA (theorem), lowB (theorem), lowC, one example",
+  "ControlPair.lean, UpwardEdgeCensus.lean: no declarations (commands only)"
+ ],
+ "declarations_count": 44,
+ "declarations_note": "44 = 33 (EdgeScanner) + 10 control declarations + 1 example. All in META; none is imported by PhysProof.lean, so atlas nodes = 0 (the item's est_atlas_nodes). The item's targets carry no declaration cap.",
+ "root_import": null,
+ "results": {
+  "edges_verified": "16 live upward edges from the .olean headers = the 16 of .architecture-layers-baseline.json, both directions (enforced); layer table = the gate script's LAYERS (enforced)",
+  "verdicts": "1 redundant (E06, bookkeeping only: PredictionEquivalence still names landauerBound/landauerBound_pos through BekensteinBound); 3 whose source module compiles without the import line (trials T3, T5c, T6 for E07, E08, E09; importers not recompiled, and neither scan finds an importer naming anything removed); 3 commands-only (E01: 3 assertion lines, E14: one example, E15: one #check; trials with those lines deleted compile); 9 carry declarations, move sets 2/14 (E02), 2/17 (E03), 2/20 (E16), 2/25 (E12), 4/45 (E05), 9/203 (E11), 8/203 (E13), 18/432 (E10), 22/484 (E04; 26/610 with NeuralGapDetection's needs)",
+  "s917_edge": "RegionCapacity names DirichletEigenmode (12 users), DirichletEigenmode.freq_ge (3), sinMode (7), sinMode_abs_k (4); move set 8 of DirichletBox's 9 declarations (203 of 207 declaration lines), only DirichletEigenmode.quantized left behind; sink DirichletBox: 0 blockers (imports Mathlib and PhysProof.Util.AssertPureKernel only; importers PhysProof.lean and RegionCapacity); lift RegionCapacity: 0 blockers (only the root imports it); push down the 8 declarations: no blocker either. RegionCapacity also names bekensteinBound (Physics.Quantum.BekensteinBound, L3), reached via ObjectivityBound (E12). Base total above L2: 9 declarations / 219 lines (the 8 plus bekensteinBound).",
+  "side_observation": "BornRuleFromBits' module docstring says it depends on HilbertSpaceQM for QM infrastructure; no HilbertSpaceQM declaration crosses and it compiles without the import (T5c). Not acted on.",
+  "s917_residual_after_heal": "Pinned in UpwardEdgeCensus.lean section 4b by re-running moduleReport and upwardEdges with each heal's layer assignment on the unchanged import graph: sink (DirichletBox at L2): RegionCapacity at L2 still names bekensteinBound above its layer, residual 1 declaration / 16 lines; lift (RegionCapacity at L3): it names nothing above L3 (bekensteinBound is lateral), move set 0/0; both: upward edges 16 -> 15, E13 removed, none added, E12 ObjectivityBound -> BekensteinBound still registered. Push-down not modelled (it creates a module); its residual for RegionCapacity equals the sink's because the 8 moved declarations contain the 4 RegionCapacity names."
+ },
+ "limitations": [
+  "Kernel terms and .ilean references do not see `open` of a namespace only the target provides (T10 shows one), notation/macros expanding to nothing from the target, options or attributes.",
+  "Deletion trials check one file (the source module) at the base sources against main's build; importers are not recompiled. Downstream reliance is measured by the two scans only (E09: 26 downstream modules lose HilbertSpaceQM; none names it).",
+  "Move sets, roots, line counts and the trial classifier are this META code's computation (trust base: the code as written, not the kernel). A move set is a dependency closure, not a checked refactor; line counts are declaration source ranges including docstrings.",
+  "rootDecl groups auxiliary constants by name prefix and declaration ranges; auxiliary lemmas generated in the source module for a target declaration (e.g. PhysProof.sinMode.congr_simp) count as users.",
+  "Trials T1b, T7b, T8b delete body lines by base line numbers; heal-trial.py refuses to run if those lines changed.",
+  "Layer conventions beyond the gate (docs/ARCHITECTURE.md, dashboard ids, atlas paths, references to module paths outside Lean) are not measured; whether a resonator ODE belongs in Analysis or Foundations is not addressed.",
+  "Where the commands of E01/E14/E15 should live if removed (the E01 assertions guard a Targets theorem) is not measured.",
+  "Section 4b models a heal by reassigning one module's layer on the unchanged import graph; it renames no module, rewrites no import, and does not model the push-down (a new module)."
+ ],
+ "uncertainty": [
+  "The .ilean files are read from main's build (via the search path); they were produced by the same build as the .oleans, and main's PhysProof sources equal the base (git diff 2bba46ffd HEAD -- PhysProof PhysProof.lean is empty on main).",
+  "The E08 verdict 'retarget-only' is the kernel scan's; the trial shows the stronger fact that the import is deletable as written. The scan's crossing set can overstate necessity when instance resolution has substitutes.",
+  "The first two live-feed events were emitted with --plg-conf 4 (the flag is 0-100); their analogies were meant at about 70. The 'struggle' type is deprecated (emit.sh warned) but was requested.",
+  "Live-feed event 9b3054b3 (surprise) double-counted a PredictionEquivalence edge among the 5 'no constant crosses' edges; event f00883f1 (discovery) corrected it.",
+  "Live-feed event 7a3fbf15 (first-pass discovery) said '6 edges carry real upward constants'; the first-pass output (.scratch-work/census1.out) and the final census.out both have 9 upward-constants-cross edges, so the event's categories summed to 13, not 16 (9 + 1 redundant + 1 Mathlib-only + 5 with no crossing constant). Corrected by repair event d0bbacff and in README 'Corrections'.",
+  "Live-feed event 13b2345d (insight) said the .ilean instrument 'predicted' the three commands-only edges. It was added after T7 and T8 had run and failed (scratch times: trial log 00:21, first census with .ilean references 00:32, UTC-7; T1's failure was predicted from reading the source), so it was a classification after the fact. Its '9 failed trials' are the 9 failed trials that are not commands-only (T9-T17; the classifier covered all 12), and one unknown name among them is outside the crossing set: T10's open PhysProof.Awareness (class namespace). Corrected by repair event d0bbacff.",
+  "Live-feed event 990c5561 (explain) said DirichletBox imports only Mathlib; it imports Mathlib and PhysProof.Util.AssertPureKernel (L0). The gate conclusion (no import above L2) is unchanged; README and pinned section 4 were already right.",
+  "Live-feed event d3241c44 (pattern) called E08's crossing constants 'C*-module instances'; they are two classes (CStarModule, CommCStarAlgebra) and two instances (WithCStarModule.instCStarModuleComplex, instCommCStarAlgebraComplex).",
+  "Live-feed event bd40cbf2 (calibration) listed RegionCapacity's bekensteinBound use next to the three heals without saying which heals it survives, and the first README/receipt said no heal of E13 removes it, with 9/219 to make RegionCapacity free of upward dependencies. That holds for the sink and the push-down only (residual 1 declaration / 16 lines; 9/219 is the pre-heal total); under the lift the use is lateral. Fixed in README, results and pinned section 4b.",
+  "Commit 0ab23d655's message says four of the 16 lines 'carry nothing (one redundant, three whose deletion compiles)'. E08's line carries 4 Mathlib C*-module constants into the kernel terms; elaboration finds substitutes without it (T5c). The commit is pushed and is not rewritten; README's E08 row is precise.",
+  "README's E14 row said the forwarding example names '5 Targets constants'; 3 are in Targets.ItFromBitBridge and 2 (FiniteSpectrum, FiniteSpectrumHasGap) in Foundations.ItFromBit, all reached only through this import (T7 fails on all 5). Fixed."
+ ],
+ "process_notes": "Scratch files under .scratch-work/ (untracked): throwaway text parser of imports (premise check), census drafts, trial copies, mutant pins. Commit message and README name the decision id; no in-tree file was touched.",
+ "events_emitted": 13,
+ "events_note": "Counted in the main checkout's JOURNAL/events/1062/ by investigation_id claude-w4-upward-edge-healing-census-2026-11-19: first round 10 (strategy, discovery, surprise, insight, discovery, pattern, explain, connection, struggle, calibration); repair round 3 (strategy f418a2bc, discovery 2d1cc991, discovery d0bbacff).",
+ "repair_round": {
+  "findings": 5,
+  "fixed": [
+   "claims/minor event 7a3fbf15 count: receipt uncertainty entry, README Corrections, correction event d0bbacff",
+   "claims/minor event 13b2345d retrodiction and T10 namespace exception: receipt uncertainty entry, README Corrections, correction event d0bbacff",
+   "claims/minor README E14 row: reworded to 5 constants reached only through this import (3 Targets, 2 Foundations.ItFromBit), checked against census.out sourceRefsInCommandsOnly and trial T7",
+   "claims/minor s917 residual framing: README bullet and receipt results qualified per heal, and the qualification is now computed and pinned (UpwardEdgeCensus.lean section 4b) with a negative control (mutant pin of the old claim fails on exactly the two lines)",
+   "claims/minor event 990c5561 and commit 0ab23d655 wording: receipt uncertainty entries and README Corrections"
+  ],
+  "changed_files": [
+   "META/s1062-w4-upward-edge-census/UpwardEdgeCensus.lean",
+   "META/s1062-w4-upward-edge-census/README.md",
+   "META/s1062-w4-upward-edge-census/receipt.json"
+  ],
+  "declarations_added": 0,
+  "note": "Section 4b is a #guard_msgs-pinned run_cmd, not a declaration; declarations_count stays 44. census.out regenerated byte-identical."
+ }
+}
