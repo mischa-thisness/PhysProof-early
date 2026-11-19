@@ -14,8 +14,8 @@
   },
   {
    "path": "tests/test-module-header-file-mode.py",
-   "sha256": "6b662e3b2a3507c478674201077bc0721edde09ec5e18beec24857c9e76c7878",
-   "lines": 503
+   "sha256": "95b699627c3142101d58b8e3d6cf12aedc310808692f09d5598b87169d0773a8",
+   "lines": 504
   },
   {
    "path": "META/claude-module-header-file-mode-2026-11-19/compare_realtree.py",
@@ -29,8 +29,8 @@
   },
   {
    "path": "META/claude-module-header-file-mode-2026-11-19/make_receipt.py",
-   "sha256": "a2c282c53feca8987594c7ea65d02c0a16ab55082e1b6732040c0be8cf6e58fb",
-   "lines": 119
+   "sha256": "3d69cd72a6acb90155a3b758a33512674b4fa2098ddf516514120d2406b1b6a7",
+   "lines": 179
   }
  ],
  "checks": [
@@ -47,12 +47,12 @@
   {
    "command": "python3 tests/test-module-header-file-mode.py",
    "exit_code": 0,
-   "output_tail": "test_dir_json_matches_base (__main__.FileMode.test_dir_json_matches_base) ... ok\ntest_file_mode_classes_match_fixture_table_and_dir_scan (__main__.FileMode.test_file_mode_classes_match_fixture_table_and_dir_scan) ... ok\ntest_file_mode_conforming_and_nonconforming_direct (__main__.FileMode.test_file_mode_conforming_and_nonconforming_direct) ... ok\ntest_file_mode_gate_keeps_its_meaning (__main__.FileMode.test_file_mode_gate_keeps_its_meaning) ... ok\ntest_file_mode_refuses_dir_and_json (__main__.FileMode.test_file_mode_refuses_dir_and_json) ... ok\ntest_file_mode_unreadable_path_exits_2_and_still_reports_the_rest (__main__.FileMode.test_file_mode_unreadable_path_exits_2_and_still_reports_the_rest) ... ok\ntest_file_mode_writes_nothing (__main__.FileMode.test_file_mode_writes_nothing) ... ok\ntest_full_run_matches_base (__main__.FileMode.test_full_run_matches_base) ... ok\ntest_partial_dir_explicit_json_at_default_report_warns (__main__.FileMode.test_partial_dir_explicit_json_at_default_report_warns) ... ok\ntest_partial_dir_leaves_default_report (__main__.FileMode.test_partial_dir_leaves_default_report) ... ok\ntest_partial_dir_leaves_tracked_report_on_this_checkout (__main__.FileMode.test_partial_dir_leaves_tracked_report_on_this_checkout) ... ok\ntest_cross_matrix_is_as_pinned (__main__.MutationControl.test_cross_matrix_is_as_pinned)\nRun every mutant against every check and compare with CROSS_MATRIX, ... cross matrix: partial --dir writes the default report again -> file_mode_classes=pass, file_mode_writes_nothing=pass, partial_dir_leaves_report=property, full_run_matches_base=pass, dir_json_matches_base=pass\ncross matrix: --file writes the default report -> file_mode_classes=pass, file_mode_writes_nothing=property, partial_dir_leaves_report=pass, full_run_matches_base=pass, dir_json_matches_base=pass\ncross matrix: --file prints CONFORMING for every file -> file_mode_classes=property, file_mode_writes_nothing=property, partial_dir_leaves_report=pass, full_run_matches_base=pass, dir_json_matches_base=pass\ncross matrix: the full run stops writing the default report -> file_mode_classes=pass, file_mode_writes_nothing=pass, partial_dir_leaves_report=crash, full_run_matches_base=property, dir_json_matches_base=pass\ncross matrix: the population root is compared as a string, not a resolved path -> file_mode_classes=pass, file_mode_writes_nothing=pass, partial_dir_leaves_report=pass, full_run_matches_base=property, dir_json_matches_base=pass\nok\ntest_every_mutant_fails_its_property_without_crashing (__main__.MutationControl.test_every_mutant_fails_its_property_without_crashing) ... mutant killed: partial --dir writes the default report again -> partial --dir PhysProof/Sub rewrote the default report (rollup files now 2)\nmutant killed: --file writes the default report -> --file changed files under the root: ['.module-header-report.json']\nmutant killed: --file prints CONFORMING for every file -> --file classes differ from FIXTURES: {'/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/untitled-header.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/late-after-decl.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/docstring-only.lean': ('ABSENT', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/after-narrative.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/section-header-early.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/partial.lean': ('PRESENT_PARTIAL', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/absent.lean': ('ABSENT', 'CONFORMING')}\nmutant killed: the full run stops writing the default report -> new run () wrote no default report\nmutant killed: the population root is compared as a string, not a resolved path -> new run ('--dir', 'PhysProof') wrote no default report\nok\n\n----------------------------------------------------------------------\nRan 13 tests in 5.964s\n\nOK"
+   "output_tail": "test_dir_json_matches_base (__main__.FileMode.test_dir_json_matches_base) ... ok\ntest_file_mode_classes_match_fixture_table_and_dir_scan (__main__.FileMode.test_file_mode_classes_match_fixture_table_and_dir_scan) ... ok\ntest_file_mode_conforming_and_nonconforming_direct (__main__.FileMode.test_file_mode_conforming_and_nonconforming_direct) ... ok\ntest_file_mode_gate_keeps_its_meaning (__main__.FileMode.test_file_mode_gate_keeps_its_meaning) ... ok\ntest_file_mode_refuses_dir_and_json (__main__.FileMode.test_file_mode_refuses_dir_and_json) ... ok\ntest_file_mode_unreadable_path_exits_2_and_still_reports_the_rest (__main__.FileMode.test_file_mode_unreadable_path_exits_2_and_still_reports_the_rest) ... ok\ntest_file_mode_writes_nothing (__main__.FileMode.test_file_mode_writes_nothing) ... ok\ntest_full_run_matches_base (__main__.FileMode.test_full_run_matches_base) ... ok\ntest_partial_dir_explicit_json_at_default_report_warns (__main__.FileMode.test_partial_dir_explicit_json_at_default_report_warns) ... ok\ntest_partial_dir_leaves_default_report (__main__.FileMode.test_partial_dir_leaves_default_report) ... ok\ntest_partial_dir_leaves_tracked_report_on_this_checkout (__main__.FileMode.test_partial_dir_leaves_tracked_report_on_this_checkout) ... ok\ntest_cross_matrix_is_as_pinned (__main__.MutationControl.test_cross_matrix_is_as_pinned)\nRun every mutant against every check and compare with CROSS_MATRIX, ... cross matrix: partial --dir writes the default report again -> file_mode_classes=pass, file_mode_writes_nothing=pass, partial_dir_leaves_report=property, full_run_matches_base=pass, dir_json_matches_base=pass\ncross matrix: --file writes the default report -> file_mode_classes=pass, file_mode_writes_nothing=property, partial_dir_leaves_report=pass, full_run_matches_base=pass, dir_json_matches_base=pass\ncross matrix: --file prints CONFORMING for every file -> file_mode_classes=property, file_mode_writes_nothing=property, partial_dir_leaves_report=pass, full_run_matches_base=pass, dir_json_matches_base=pass\ncross matrix: the full run stops writing the default report -> file_mode_classes=pass, file_mode_writes_nothing=pass, partial_dir_leaves_report=crash, full_run_matches_base=property, dir_json_matches_base=pass\ncross matrix: the population root is compared as a string, not a resolved path -> file_mode_classes=pass, file_mode_writes_nothing=pass, partial_dir_leaves_report=pass, full_run_matches_base=property, dir_json_matches_base=pass\nok\ntest_every_mutant_fails_its_property_without_crashing (__main__.MutationControl.test_every_mutant_fails_its_property_without_crashing) ... mutant killed: partial --dir writes the default report again -> partial --dir PhysProof/Sub rewrote the default report (rollup files now 2)\nmutant killed: --file writes the default report -> --file changed files under the root: ['.module-header-report.json']\nmutant killed: --file prints CONFORMING for every file -> --file classes differ from FIXTURES: {'/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/after-narrative.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/partial.lean': ('PRESENT_PARTIAL', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/docstring-only.lean': ('ABSENT', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/absent.lean': ('ABSENT', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/untitled-header.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/late-after-decl.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/section-header-early.lean': ('PRESENT_LATE', 'CONFORMING')}\nmutant killed: the full run stops writing the default report -> new run () wrote no default report\nmutant killed: the population root is compared as a string, not a resolved path -> new run ('--dir', 'PhysProof') wrote no default report\nok\n\n----------------------------------------------------------------------\nRan 13 tests in 5.269s\n\nOK"
   },
   {
    "command": "PHYSPROOF_MODULE_HEADER_BASE=0000000000000000000000000000000000000000 python3 tests/test-module-header-file-mode.py 2>&1 | grep -E '^(Ran|FAILED|OK)'; exit ${PIPESTATUS[0]}",
    "exit_code": 1,
-   "output_tail": "Ran 13 tests in 2.467s\nFAILED (failures=9)"
+   "output_tail": "Ran 13 tests in 2.323s\nFAILED (failures=9)"
   },
   {
    "command": "python3 scripts/check-module-header.py --file tests/fixtures/module-header/conforming.lean tests/fixtures/module-header/partial.lean",
@@ -77,7 +77,7 @@
   {
    "command": "python3 META/claude-module-header-file-mode-2026-11-19/overclaim_matrix_control.py",
    "exit_code": 0,
-   "output_tail": "AssertionError: Tuples differ: ('property', 'property', 'pass', 'pass', 'pass') != ('property', 'pass', 'pass', 'pass', 'pass')\nRan 1 test in 3.245s\nFAILED (failures=1)\noverclaim pinned -> test exit 1; control held"
+   "output_tail": "AssertionError: Tuples differ: ('property', 'property', 'pass', 'pass', 'pass') != ('property', 'pass', 'pass', 'pass', 'pass')\nRan 1 test in 3.526s\nFAILED (failures=1)\noverclaim pinned -> test exit 1; control held"
   },
   {
    "command": "git status --short -- .module-header-report.json; echo tracked-report-clean=$([ -z \"$(git status --short -- .module-header-report.json)\" ] && echo yes || echo no)",
@@ -103,7 +103,7 @@
    "name": "mutant: --file prints CONFORMING for every file",
    "kind": "mutation (planted in a temp-root copy of the current script)",
    "expected": "the mutant fails its own check as a property failure (kind=property), not a crash; incidental trips of other checks are pinned in CROSS_MATRIX (see the cross-matrix controls)",
-   "observed": "killed: --file classes differ from FIXTURES: {'/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/untitled-header.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fi ..."
+   "observed": "killed: --file classes differ from FIXTURES: {'/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/after-narrative.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fi ..."
   },
   {
    "name": "mutant: the full run stops writing the default report",
@@ -151,7 +151,7 @@
    "name": "pinned overclaim in CROSS_MATRIX",
    "kind": "negative control on the matrix test",
    "expected": "pinning the reviewed overclaim (the wrong-class mutant fails only its own check) makes test_cross_matrix_is_as_pinned FAIL",
-   "observed": "AssertionError: Tuples differ: ('property', 'property', 'pass', 'pass', 'pass') != ('property', 'pass', 'pass', 'pass', 'pass'); Ran 1 test in 3.245s; FAILED (failures=1); overclaim pinned -> test exit 1; control held"
+   "observed": "AssertionError: Tuples differ: ('property', 'property', 'pass', 'pass', 'pass') != ('property', 'pass', 'pass', 'pass', 'pass'); Ran 1 test in 3.526s; FAILED (failures=1); overclaim pinned -> test exit 1; control held"
   },
   {
    "name": "base revision unavailable",
@@ -215,7 +215,77 @@
  "events_emitted": 11,
  "events": {
   "first_round": 8,
-  "repair_round": 3
+  "repair_round": 3,
+  "review_round_2": 0,
+  "measured_from": "JOURNAL/events/1062 (main checkout), investigation_id == claude-module-header-file-mode-2026-11-19; rounds split at the committer times of 14e85cfc5, c56b97de3",
+  "list": [
+   {
+    "timestamp": "2026-11-19T04:33:47.349668+00:00",
+    "type": "strategy",
+    "event_id": "81c4c46d-a242-482c-9990-90eddac90368",
+    "round": "first_round"
+   },
+   {
+    "timestamp": "2026-11-19T04:37:36.292149+00:00",
+    "type": "code",
+    "event_id": "6e0f4cb8-839d-44e6-b0b0-34eda978efb4",
+    "round": "first_round"
+   },
+   {
+    "timestamp": "2026-11-19T04:37:37.658434+00:00",
+    "type": "pattern",
+    "event_id": "ac12c07f-e64e-497b-b3cd-de4735b749ed",
+    "round": "first_round"
+   },
+   {
+    "timestamp": "2026-11-19T04:38:04.831834+00:00",
+    "type": "insight",
+    "event_id": "30cbafe3-cff6-4801-b347-76b81e7956fa",
+    "round": "first_round"
+   },
+   {
+    "timestamp": "2026-11-19T04:38:06.052934+00:00",
+    "type": "discovery",
+    "event_id": "2bbc76bd-655f-43f2-892d-1a9fbb14e0a7",
+    "round": "first_round"
+   },
+   {
+    "timestamp": "2026-11-19T04:38:25.570016+00:00",
+    "type": "explain",
+    "event_id": "0da71178-8e20-4f1f-9173-27dbf24bfef1",
+    "round": "first_round"
+   },
+   {
+    "timestamp": "2026-11-19T04:38:26.295593+00:00",
+    "type": "connection",
+    "event_id": "ae796f6c-b6fa-4ca5-9c2a-df483df87b0b",
+    "round": "first_round"
+   },
+   {
+    "timestamp": "2026-11-19T04:38:26.955950+00:00",
+    "type": "struggle",
+    "event_id": "435fe5a3-4dac-435f-a736-d698c2d0cfb5",
+    "round": "first_round"
+   },
+   {
+    "timestamp": "2026-11-19T05:14:48.825787+00:00",
+    "type": "discovery",
+    "event_id": "37bbd440-6806-49f3-be7c-35f824982069",
+    "round": "repair_round"
+   },
+   {
+    "timestamp": "2026-11-19T05:15:33.290433+00:00",
+    "type": "pattern",
+    "event_id": "96460b7b-1363-42c0-94a2-96293e4297a8",
+    "round": "repair_round"
+   },
+   {
+    "timestamp": "2026-11-19T05:15:34.107378+00:00",
+    "type": "explain",
+    "event_id": "3600a603-ced8-4db5-86c7-fccb969d7d59",
+    "round": "repair_round"
+   }
+  ]
  },
  "review_repairs": [
   {
@@ -230,5 +300,25 @@
    "finding": "claims/minor: live-feed event (activity.log 21:38:06 discovery) said 11 tests pass; the committed first-round file had 12",
    "fix": "stale count corrected here: 12 in the first round, 13 after this repair (the cross-matrix test). Correction emitted"
   }
- ]
+ ],
+ "review_round_2": {
+  "reviewed_head": "c56b97de3b8b2adf3d428ee29a778f1d671ab50b",
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "tests/test-module-header-file-mode.py:172-174, the comment opening the Checks section, still said without qualification that a mutant must fail with \"property\", never \"crash\"; CROSS_MATRIX at the same commit records \"crash\" for the 'full run stops writing the default report' mutant on check_partial_dir_leaves_report. The test, and the module docstring since c56b97de3, require \"property\" only on a mutant's own check",
+    "fix": "comment reworded to the reviewer's text: a mutant must fail its OWN check with \"property\", never \"crash\"; on other checks it may return any kind, as pinned in CROSS_MATRIX. Comment only; no assertion, check or CROSS_MATRIX row changed, and the test result is unchanged (13 cases, OK)"
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "make_receipt.py's docstring said it regenerates receipt.json from anywhere with no arguments, but EVENTS_REPAIR defaulted to 0, so a documented run wrote events_emitted 8 and repair_round 0 beside review_repairs saying 'Correction emitted'; the committed receipt (11 = 8 + 3) was right, only the regeneration path contradicted itself",
+    "fix": "the EVENTS_REPAIR variable is gone: make_receipt.py now measures every count from JOURNAL/events/1062 by investigation_id, splits rounds at the committer times of 14e85cfc5 and c56b97de3, records each event's timestamp, type and id, and exits non-zero without writing when the journal is absent or holds no matching event. The docstring says so. A run as documented now gives the same count as the journal. Checked by hand: run from /tmp with no arguments it writes events_emitted 11 (8 + 3 + 0); with PHYSPROOF_EVENTS_DIR=/nonexistent-dir it exits 1 and receipt.json's sha256 is unchanged"
+   }
+  ],
+  "lean_check": "not applicable: this task changes no .lean file (Python and JSON only), so lean-check.sh had nothing to check and there is no lean-check output, hence no warning lines",
+  "events_this_round": "none emitted: neither round-2 issue concerns a live-feed event",
+  "commit_messages": "neither round-2 issue concerns a pushed commit message; 14e85cfc5 and c56b97de3 stand as pushed"
+ }
 }

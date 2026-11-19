@@ -1,14 +1,60 @@
 """Regenerates receipt.json: reruns every check below and records it.
 Run from anywhere: python3 META/claude-module-header-file-mode-2026-11-19/make_receipt.py
+
+Live-feed event counts are measured, not typed in: every event in the
+session-1062 journal (JOURNAL/events/1062 in the main checkout, found through
+git's common dir; override with PHYSPROOF_EVENTS_DIR) whose investigation_id
+is this task, split into rounds by the committer times of the two pushed
+commits. If the journal is absent or holds no such event, the script exits
+non-zero and writes nothing.
 """
-import hashlib, json, os, re, subprocess, sys, tempfile, shutil
+import datetime, glob, hashlib, json, os, re, subprocess, sys, tempfile, shutil
 from pathlib import Path
 W = Path(__file__).resolve().parents[2]
 M = "META/claude-module-header-file-mode-2026-11-19"
+TASK = "claude-module-header-file-mode-2026-11-19"
 os.chdir(W)
 BASE = "1b787c6a04d9279f7cc454d5af729be79507563d"
-EVENTS_REPAIR = int(os.environ.get("EVENTS_REPAIR", "0"))
-EVENTS_TOTAL = 8 + EVENTS_REPAIR
+ROUND_COMMITS = [("first_round", "14e85cfc5"), ("repair_round", "c56b97de3")]
+
+
+def _git(*args):
+    return subprocess.run(["git", *args], cwd=str(W), capture_output=True,
+                          text=True, check=True).stdout.strip()
+
+
+def measure_events():
+    common = Path(_git("rev-parse", "--path-format=absolute", "--git-common-dir"))
+    d = Path(os.environ.get("PHYSPROOF_EVENTS_DIR", str(common.parent / "JOURNAL/events/1062")))
+    rows = []
+    for f in sorted(glob.glob(str(d / "*.json"))):
+        try:
+            e = json.load(open(f))
+        except (OSError, ValueError):
+            continue
+        if isinstance(e, dict) and e.get("investigation_id") == TASK:
+            rows.append(e)
+    if not rows:
+        sys.exit("make_receipt: no events with investigation_id %s under %s; "
+                 "refusing to write a receipt with an unmeasured count" % (TASK, d))
+    cuts = [(name, datetime.datetime.fromisoformat(_git("log", "-1", "--format=%cI", h)))
+            for name, h in ROUND_COMMITS]
+    counts = {name: 0 for name, _ in cuts}
+    counts["review_round_2"] = 0
+    listing = []
+    for e in sorted(rows, key=lambda x: x["timestamp"]):
+        t = datetime.datetime.fromisoformat(e["timestamp"])
+        rnd = next((name for name, c in cuts if t <= c), "review_round_2")
+        counts[rnd] += 1
+        listing.append({"timestamp": e["timestamp"], "type": e.get("type"),
+                        "event_id": e.get("event_id"), "round": rnd})
+    return {"total": len(rows), "by_round": counts, "list": listing,
+            "measured_from": "JOURNAL/events/1062 (main checkout), investigation_id == "
+                             + TASK + "; rounds split at the committer times of "
+                             + ", ".join(h for _, h in ROUND_COMMITS)}
+
+
+EVENTS = measure_events()
 checks = []
 def sh(cmd, tail=12, env=None):
     e = dict(os.environ); e["PYTHONDONTWRITEBYTECODE"] = "1"
@@ -103,8 +149,8 @@ receipt = {
     "Emission formatting: the first five live-feed events passed --plg-conf as a fraction (0.75-0.85) instead of a 0-100 integer, and emission-schema.py warned on two of them (insight, discovery); the 'struggle' type is flagged deprecated by the schema (the task asked for it). Repair-round events use integer --plg-conf values."
   ],
   "uncertainty": "Low. The change is confined to argument handling and the write decision; classification, rollup, crosscheck and baseline code are untouched, and the real-tree comparison shows identical output on 1331 files.",
-  "events_emitted": EVENTS_TOTAL,
-  "events": {"first_round": 8, "repair_round": EVENTS_REPAIR},
+  "events_emitted": EVENTS["total"],
+  "events": dict(EVENTS["by_round"], measured_from=EVENTS["measured_from"], list=EVENTS["list"]),
   "review_repairs": [
     {"finding": "claims/minor: the summary, live-feed event (activity.log 21:37:37 pattern) and the test docstring said each mutant fails only / exactly its own property; the test asserted only the own check, and 2 of 5 mutants trip another check",
      "fix": "the docstring now says each mutant must fail its own check as a property failure and may trip others; the whole mutant-by-check table is pinned in CROSS_MATRIX and asserted by test_cross_matrix_is_as_pinned; overclaim_matrix_control.py shows the test fails if the old claim is pinned. Correction emitted as a live-feed discovery event"},
@@ -112,7 +158,21 @@ receipt = {
      "fix": "the comparator is committed as META/claude-module-header-file-mode-2026-11-19/compare_realtree.py and check 7 calls it there; the receipt generator is committed beside it"},
     {"finding": "claims/minor: live-feed event (activity.log 21:38:06 discovery) said 11 tests pass; the committed first-round file had 12",
      "fix": "stale count corrected here: 12 in the first round, 13 after this repair (the cross-matrix test). Correction emitted"}
-  ]
+  ],
+  "review_round_2": {
+    "reviewed_head": "c56b97de3b8b2adf3d428ee29a778f1d671ab50b",
+    "issues": [
+      {"lens": "claims", "severity": "minor",
+       "issue": "tests/test-module-header-file-mode.py:172-174, the comment opening the Checks section, still said without qualification that a mutant must fail with \"property\", never \"crash\"; CROSS_MATRIX at the same commit records \"crash\" for the 'full run stops writing the default report' mutant on check_partial_dir_leaves_report. The test, and the module docstring since c56b97de3, require \"property\" only on a mutant's own check",
+       "fix": "comment reworded to the reviewer's text: a mutant must fail its OWN check with \"property\", never \"crash\"; on other checks it may return any kind, as pinned in CROSS_MATRIX. Comment only; no assertion, check or CROSS_MATRIX row changed, and the test result is unchanged (13 cases, OK)"},
+      {"lens": "claims", "severity": "minor",
+       "issue": "make_receipt.py's docstring said it regenerates receipt.json from anywhere with no arguments, but EVENTS_REPAIR defaulted to 0, so a documented run wrote events_emitted 8 and repair_round 0 beside review_repairs saying 'Correction emitted'; the committed receipt (11 = 8 + 3) was right, only the regeneration path contradicted itself",
+       "fix": "the EVENTS_REPAIR variable is gone: make_receipt.py now measures every count from JOURNAL/events/1062 by investigation_id, splits rounds at the committer times of 14e85cfc5 and c56b97de3, records each event's timestamp, type and id, and exits non-zero without writing when the journal is absent or holds no matching event. The docstring says so. A run as documented now gives the same count as the journal. Checked by hand: run from /tmp with no arguments it writes events_emitted 11 (8 + 3 + 0); with PHYSPROOF_EVENTS_DIR=/nonexistent-dir it exits 1 and receipt.json's sha256 is unchanged"}
+    ],
+    "lean_check": "not applicable: this task changes no .lean file (Python and JSON only), so lean-check.sh had nothing to check and there is no lean-check output, hence no warning lines",
+    "events_this_round": "none emitted: neither round-2 issue concerns a live-feed event",
+    "commit_messages": "neither round-2 issue concerns a pushed commit message; 14e85cfc5 and c56b97de3 stand as pushed"
+  }
 }
 out = W / "META/claude-module-header-file-mode-2026-11-19/receipt.json"
 out.write_text(json.dumps(receipt, indent=1) + "\n")

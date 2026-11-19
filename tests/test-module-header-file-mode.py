@@ -171,7 +171,8 @@ def fixture_table() -> dict:
 
 # ── Checks: each returns (kind, detail), kind in {"pass", "property", "crash"}.
 # "crash" means a process exited in a way a working script would not; a
-# mutant must fail with "property", never "crash".
+# mutant must fail its OWN check with "property", never "crash". On other
+# checks it may return any kind, as pinned in CROSS_MATRIX.
 
 def check_file_mode_classes(src: str):
     table = fixture_table()
