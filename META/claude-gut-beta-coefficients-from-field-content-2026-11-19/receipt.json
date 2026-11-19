@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Physics/GUT/BetaCoefficientsFromContent.lean",
-   "sha256": "6bd3e062fce7792abfbf388127eb93b9af1f5855ce102053c2d14fe9c9729128",
-   "lines": 497
+   "sha256": "95ac30dedc590429f495f746ca1335734cf4ff4273ee062bf8fdc8b02fb4cf66",
+   "lines": 533
   },
   {
    "path": "META/claude-gut-beta-coefficients-from-field-content-2026-11-19/BetaFromContentValidationTies.lean",
@@ -18,25 +18,35 @@
   },
   {
    "path": "META/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean",
-   "sha256": "b2d3b3c0b6ed9532d01d677ff21b34809493980e20f5d3e2f91a7cd8b213ee88",
-   "lines": 61
+   "sha256": "8ed50dfd64c92c71f6bdb89d2937b95cee58c1087e89296d7092f4cdf671bcdb",
+   "lines": 96
+  },
+  {
+   "path": "META/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_values.lean",
+   "sha256": "00babe2fcca285810c199ba3968bc0a3523418fafadc6200ebe91955c1b6a06c",
+   "lines": 82
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gut-beta-coefficients-from-field-content-2026-11-19 PhysProof/Physics/GUT/BetaCoefficientsFromContent.lean --olean",
    "exit_code": 0,
-   "output_tail": "0 errors, 0 warnings; 9 #print axioms all [propext, Classical.choice, Quot.sound]; 14/14 assert_pure_kernel pass; last lines:\n'PhysProof.BetaFromContent.smBetaFromContent_eq_betaCoeff_SM' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.BetaFromContent.mssmBetaFromContent_eq_betaCoeff_MSSM' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.BetaFromContent.b3_asymptoticallyFree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.BetaFromContent.beta_controls' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   "output_tail": "repair round: 0 errors, 0 warnings; 10 #print axioms all [propext, Classical.choice, Quot.sound]; 15/15 assert_pure_kernel pass; last lines:\n'PhysProof.BetaFromContent.weinbergAngle_running_eq_content' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.BetaFromContent.smBetaFromContent_eq_betaCoeff_SM' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.BetaFromContent.mssmBetaFromContent_eq_betaCoeff_MSSM' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.BetaFromContent.b3_asymptoticallyFree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.BetaFromContent.beta_controls' depends on axioms: [propext, Classical.choice, Quot.sound]\nexit=0\n"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gut-beta-coefficients-from-field-content-2026-11-19 META/claude-gut-beta-coefficients-from-field-content-2026-11-19/BetaFromContentValidationTies.lean",
    "exit_code": 0,
-   "output_tail": "0 errors, 0 warnings (against the module olean from the previous command); 3/3 assert_pure_kernel pass; last lines:\n'PhysProof.BetaFromContentTies.pureGauge_eq_betaCoefficient_SUN' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.BetaFromContentTies.content_unification_asymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   "output_tail": "repair round, against the new module olean: 0 errors, 0 warnings; 3/3 assert_pure_kernel pass; last lines:\n'PhysProof.BetaFromContentTies.b3_eq_qcd_w9_beta0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.BetaFromContentTies.pureGauge_eq_betaCoefficient_SUN' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.BetaFromContentTies.content_unification_asymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]\nexit=0\n"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gut-beta-coefficients-from-field-content-2026-11-19 META/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean",
    "exit_code": 1,
-   "output_tail": "expected failure: 7 errors, each `unsolved goals ... ⊢ False`, 0 warnings; first lines:\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:17:42: error: unsolved goals\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:23:84: error: unsolved goals\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:29:85: error: unsolved goals\ncase pos\na b : Fin 8\nh✝ : a = b"
+   "output_tail": "expected failure: 11 errors, each `unsolved goals ... ⊢ False`, 0 warnings. Error locations (line:col, one per mutant M1..M11): 17:42, 23:84, 29:85, 35:44, 42:60, 48:48, 56:76, 65:42, 73:71, 82:61, 91:61\nFull output:\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:17:42: error: unsolved goals\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:23:84: error: unsolved goals\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:29:85: error: unsolved goals\ncase pos\na b : Fin 8\nh✝ : a = b\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:35:44: error: unsolved goals\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:42:60: error: unsolved goals\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:48:48: error: unsolved goals\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:56:76: error: unsolved goals\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:65:42: error: unsolved goals\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:73:71: error: unsolved goals\nh1 : (smBetaFromContent 3 1).b1 = -(4 / 3) * ↑3 - 1 / 10 * ↑1\nh2 : (smBetaFromContent 3 1).b2 = 22 / 3 - 4 / 3 * ↑3 - 1 / 6 * ↑1\nh3 : (smBetaFromContent 3 1).b3 = 11 - 4 / 3 * ↑3\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:82:61: error: unsolved goals\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:91:61: error: unsolved goals\n⊢ False\nexit=1\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gut-beta-coefficients-from-field-content-2026-11-19 META/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_values.lean",
+   "exit_code": 0,
+   "output_tail": "no output: 0 errors, 0 warnings. Positive twins prove the value each mutant actually gives (M1 3, M2 -41/6, M4 -1, M5 -22/5, M6 1, M7 -1/2, M8 13/4, M9 (41/10, -19/6, -7), M10 29/6, M11 43/5)."
   }
  ],
  "axioms": {
@@ -46,6 +56,11 @@
    "Quot.sound"
   ],
   "PhysProof.BetaFromContent.su2Factors_from_generators": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BetaFromContent.higgs_hypercharge_from_content": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -107,6 +122,7 @@
    "su3Factors_from_generators",
    "su2Factors_from_generators",
    "content_dims",
+   "higgs_hypercharge_from_content",
    "generation_traces",
    "neutrinoR_contributes_nothing",
    "gut_normalization_and_weinberg",
@@ -129,43 +145,73 @@
    "name": "M1_dirac_weight_on_weyl_sums",
    "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
    "expected": "fails because the mutated claim is false: Dirac coefficient 4/3 applied to Weyl index sums claimed to give betaCoeff_SM.b3 = 7; it gives 3",
-   "observed": "error: unsolved goals; ⊢ False"
+   "observed": "error: unsolved goals; ⊢ False (mutant_controls.lean:17:42)"
   },
   {
    "name": "M2_drop_three_fifths",
    "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
    "expected": "fails because the mutated claim is false: b1 without the 3/5 claimed equal to betaCoeff_SM.b1 = -41/10; it is -41/6",
-   "observed": "error: unsolved goals; ⊢ False"
+   "observed": "error: unsolved goals; ⊢ False (mutant_controls.lean:23:84)"
   },
   {
    "name": "M3_trace_norm_t_equals_one",
    "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
    "expected": "fails because the mutated claim is false: tr(T_a T_b) = delta_ab (t = 1) claimed for colorGen; true value 1/2",
-   "observed": "error: unsolved goals; case pos | a b : Fin 8 | h✝ : a = b | ⊢ False"
+   "observed": "error: unsolved goals; case pos | a b : Fin 8 | h✝ : a = b | ⊢ False (mutant_controls.lean:29:85)"
   },
   {
    "name": "M4_nine_generations_af",
    "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
    "expected": "fails because the mutated claim is false: 0 < b3 claimed at nGen = 9; b3 = -1",
-   "observed": "error: unsolved goals; ⊢ False"
+   "observed": "error: unsolved goals; ⊢ False (mutant_controls.lean:35:44)"
   },
   {
    "name": "M5_higgs_Y_equals_one",
    "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
    "expected": "fails because the mutated claim is false: Higgs with Y = 1 (Y = 2(Q - T3) convention) while fermions keep Q = T3 + Y, claimed to give -41/10; gives -22/5",
-   "observed": "error: unsolved goals; ⊢ False"
+   "observed": "error: unsolved goals; ⊢ False (mutant_controls.lean:42:60)"
   },
   {
    "name": "M6_three_fifths_on_higgs",
    "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
    "expected": "fails because the mutated claim is false: sum T3^2 / sum Y^2 = 3/5 claimed on the Higgs doublet alone; it is 1",
-   "observed": "error: unsolved goals; ⊢ False"
+   "observed": "error: unsolved goals; ⊢ False (mutant_controls.lean:48:48)"
   },
   {
    "name": "M7_mssm_one_higgs_doublet",
    "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
    "expected": "fails because the mutated claim is false: MSSM b2 with one Higgs doublet claimed = -1; it is -1/2",
-   "observed": "NOT FOUND"
+   "observed": "error: unsolved goals; ⊢ False (mutant_controls.lean:56:76)"
+  },
+  {
+   "name": "M8_real_scalar_weight_on_complex_higgs",
+   "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
+   "expected": "fails because the mutated claim is false: the real-scalar weight 1/6 applied to the complex Higgs doublet's SU(2) index, claimed to give betaCoeff_SM.b2 = 19/6; it gives 13/4 (twin in mutant_values.lean)",
+   "observed": "error: unsolved goals; ⊢ False (mutant_controls.lean:65:42)"
+  },
+  {
+   "name": "M9_martin_sign_convention",
+   "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
+   "expected": "fails because the mutated claim is false: Martin's sign (b_Martin = -b_tree) applied to the content triple, claimed equal to betaCoeff_SM; it gives (41/10, -19/6, -7) (twin in mutant_values.lean)",
+   "observed": "error: unsolved goals; ⊢ False (mutant_controls.lean:73:71)"
+  },
+  {
+   "name": "M10_three_fifths_on_b2",
+   "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
+   "expected": "fails because the mutated claim is false: gutNormalization applied to the SU(2) index sums, claimed to give betaCoeff_SM.b2 = 19/6; it gives 29/6 (twin in mutant_values.lean)",
+   "observed": "error: unsolved goals; ⊢ False (mutant_controls.lean:82:61)"
+  },
+  {
+   "name": "M11_three_fifths_on_b3",
+   "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
+   "expected": "fails because the mutated claim is false: gutNormalization applied to the SU(3) index sums, claimed to give betaCoeff_SM.b3 = 7; it gives 43/5 (twin in mutant_values.lean)",
+   "observed": "error: unsolved goals; ⊢ False (mutant_controls.lean:91:61)"
+  },
+  {
+   "name": "mutant_values (positive twins)",
+   "kind": "companion file that must compile, META/.../mutant_values.lean",
+   "expected": "each mutant's quoted wrong value is proved with the same proof steps, so each mutant fails on its value and the docstring numbers are checked (M3's twin is su3_trace_normalization itself)",
+   "observed": "compiles: exit 0, no output, 0 warnings"
   },
   {
    "name": "beta_controls",
@@ -184,6 +230,12 @@
    "kind": "guard on the if-else index functions",
    "expected": "every SMFieldType has colour dim 1 or 3 and isospin dim 1 or 2",
    "observed": "proved by cases"
+  },
+  {
+   "name": "higgs_hypercharge_from_content",
+   "kind": "proved tie on a typed input",
+   "expected": "higgs.Y = Y(Q_L) - Y(d_R) = Y(u_R) - Y(Q_L) = Y(L) - Y(e_R) from the in-tree hypercharge; components carry Q = 1, 0",
+   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
   }
  ],
  "declarations": [
@@ -202,6 +254,7 @@
   "ySq",
   "qSq",
   "content_dims",
+  "higgs_hypercharge_from_content",
   "generation_traces",
   "neutrinoR_contributes_nothing",
   "gutNormalization",
@@ -217,7 +270,7 @@
   "b3_asymptoticallyFree_iff",
   "beta_controls"
  ],
- "declarations_count": 29,
+ "declarations_count": 30,
  "declaration_cap": 30,
  "meta_tie_declarations_not_in_build": [
   "b3_eq_qcd_w9_beta0",
@@ -232,26 +285,50 @@
   "sums over SMFieldType with nGen, nH": "smBetaFromContent, generation_traces, smBetaFromContent_formula (all nGen, nH)",
   "smBetaFromContent 3 1 = betaCoeff_SM; mssmBetaFromContent 3 = betaCoeff_MSSM; neutrinoR_contributes_nothing": "proved",
   "gutNormalization = 3/5; sin^2 = 3/8 = weinbergAngle_GUT": "gut_normalization_and_weinberg (+ 3/5 on the 5bar and 10 subsets), weinbergAngle_running_eq_content",
-  "controls": "beta_controls, b3_asymptoticallyFree_iff (all nGen, nH), 7 failing mutants",
+  "controls": "beta_controls, b3_asymptoticallyFree_iff (all nGen, nH), 11 failing mutants with 10 positive twins",
   "QCDTest and GUTTest ties in a compiled META file": "BetaFromContentValidationTies.lean: b3_eq_qcd_w9_beta0, pureGauge_eq_betaCoefficient_SUN, content_unification_asymmetry",
-  "hard cap 30 declarations": "29 declarations in the module (META tie file: 3 theorems, outside the build)"
+  "hard cap 30 declarations": "30 declarations in the module, at the cap (META files: 3 tie theorems, 11 failing mutants plus 2 helper defs, 10 positive twins, all outside the build)"
  },
  "limitations": [
   "The one-loop formula b = 11/3 C2 - 2/3 S_Weyl - 1/3 S_complex-scalar is cited (Gross-Wilczek, Politzer 1973; Machacek-Vaughn 1983), not derived; no loop integral, no renormalisation, no two-loop or threshold terms.",
   "T(adjoint) = C_A, used to count gauginos in the MSSM, is cited.",
   "gutNormalization = sum T3^2 / sum Y^2 rests on the cited equal-normalisation condition for generators of a simple group; weinbergFromContent = tr T3^2 / tr Q^2 is the cited Georgi-Glashow tree-level relation. No SU(5) representation is constructed; the 5bar and 10 subsets are named by SM fields.",
+  "The Higgs doublets are typed inputs, not SMFieldType constructors: higgs = (1, 2, 1/2) and the MSSM's H_d = (1, 2, -1/2) (a let inside mssmBetaFromContent). higgs_hypercharge_from_content checks the hypercharge 1/2 against the fermion hypercharges through the cited Yukawa invariance conditions; it is the value of YukawaFermionMasses.higgsHypercharge, which the module does not import (that module pulls in Validation tests). The Higgs dimensions (1, 2), the doublet count nH and the MSSM's second doublet are not derived from anything in the tree.",
   "su3Index and su2Index give T_F for dimension 3 (resp. 2) and 0 otherwise: the Dynkin index only for the dimensions in this content (content_dims); not a general Dynkin index.",
   "sum T3^2 is computed as the SU(2) index sum (tr T3^2 = T_F on a doublet, su2_trace_normalization 2 2), not from separately listed T3 eigenvalues; qSq does use explicit T3 = +-1/2 through electricCharge.",
   "The tie lemmas fix T_F and C_A from the generator matrices but do not prove irreducibility of the fundamental or adjoint representations.",
-  "CouplingUnification.lean is not edited: its notes at lines 337-338 and 430-431 that the beta-coefficients are not assembled from Dynkin/Casimir group theory become stale on integration; fixing them is the integrator's job.",
   "The META tie file is not in the build; landing it in QCDTest/GUTTest needs a claim on those paths.",
-  "References were cited from memory and not read in this run; journal volume/page given, no DOIs added."
+  "References were cited from memory and not read in this run; journal volume/page given, no DOIs added.",
+  "Prose for the integrator to update on landing (this worker does not edit these files): PhysProof/Physics/GUT/CouplingUnification.lean lines 337-338 and 430-431 (beta-coefficients 'not assembled from Dynkin/Casimir group theory'), and PhysProof/Validation/ParticlePhysics/GUTTest.lean lines 501-504 (beta-coefficients 'recorded experimental numerals'; its point that no end-to-end running of 3/8 to M_Z exists stays true). betaCoeff_SM and betaCoeff_MSSM remain typed literals; records should say they are proved equal to the content-assembled values, not that they stopped being literals."
  ],
  "uncertainty": "Low for the kernel content (exact rational arithmetic, pure-kernel axioms, reproduced literals). The physics premises (one-loop coefficients 11/3, 2/3, 1/3; the SUSY gaugino counting; the equal-normalisation and Georgi-Glashow relations) are standard and cross-checked only by reproducing the two independently recorded in-tree literal triples and by an independent Python Fraction recheck, not by reading the primary sources in this run.",
- "events_emitted": 10,
- "events_note": "counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation_id; one event used type error for mutant results (routed to the lifecycle channel); struggle is deprecated in emit.sh but was recorded",
+ "events_emitted": 15,
+ "events_note": "counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation_id after the last emit: 10 from the first round (one used type error for mutant results, routed to the lifecycle channel; struggle is deprecated in emit.sh but was recorded; one auto figure), and 5 in the repair round (discovery, code, insight, proved, plus the auto figure that follows proved). The first-round struggle event's claim about four mutant-pinned conventions is made true by M8-M11; the discovery event of the repair round records the correction.",
  "commits": [
+  "58d116a76285816fd377667b0b05eceee5c20f71 Receipt: SM and MSSM beta-coefficients assembled from the field content",
   "778dcf73e3d4a6a81b9541a4d40a197a3e4ed4d2 The 3/5 holds on each SU(5) multiplet; ties to QCDTest, GUTTest and pure-glue running",
   "d3f4b9d66c98688e7d8efeb81cde58cbb43997f6 Beta coefficients rebuilt from the field content: SM and MSSM literals reproduced"
+ ],
+ "repair_round": [
+  {
+   "finding": "live-feed struggle event claimed mutants for complex vs real scalars, the 3/5 on b2/b3, and Martin's sign that did not exist",
+   "fix": "added M8 (real-scalar weight 1/6 on the complex Higgs), M9 (Martin sign triple vs betaCoeff_SM), M10 (3/5 on b2), M11 (3/5 on b3), each failing at ⊢ False; the claim is now true. A discovery event records the correction."
+  },
+  {
+   "finding": "receipt controls[6] (M7) observed was 'NOT FOUND'",
+   "fix": "rerun; every mutant's observed field now carries its error location; M7 fails at mutant_controls.lean:56:76 with ⊢ False"
+  },
+  {
+   "finding": "header said the literals come from SMFieldType fields, but the Higgs doublets are typed multiplets",
+   "fix": "header and 'Where it breaks' now say the Higgs doublets are typed inputs; new theorem higgs_hypercharge_from_content ties higgs.Y to the in-tree hypercharge through the three Yukawa conditions and checks the charges (1, 0) (declaration 30 of 30)"
+  },
+  {
+   "finding": "'Why this matters' said the coefficients 'were typed literals'",
+   "fix": "reworded: betaCoeff_SM and betaCoeff_MSSM are typed literals and stay so; the module proves they equal the content-assembled values"
+  },
+  {
+   "finding": "stale-prose handoff omitted GUTTest.lean:501-504",
+   "fix": "added to the module's 'Where it breaks' and to limitations"
+  }
  ]
 }

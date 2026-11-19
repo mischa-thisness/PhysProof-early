@@ -10,11 +10,14 @@ import PhysProof.Util.AssertPureKernel
 # One-loop β-coefficients assembled from the Standard Model field content
 
 One-line answer: the typed literals `betaCoeff_SM = (-41/10, 19/6, 7)` and
-`betaCoeff_MSSM = (-33/5, -1, 3)` of `CouplingUnification` follow from one cited one-loop formula
-applied to the fields of `StandardModelGroup.SMFieldType`, with the group factors `C_A` and
-`T_F` pinned by the Gell-Mann and Pauli generators of `SU3ColorFactors`. The same fields give
-the hypercharge normalisation `3/5` and the unification-scale Weinberg angle `3/8`, through the
-cited equal-normalisation condition and the Georgi-Glashow trace relation.
+`betaCoeff_MSSM = (-33/5, -1, 3)` of `CouplingUnification` are proved equal to the values one
+cited one-loop formula gives on the fermions of `StandardModelGroup.SMFieldType` plus the Higgs
+doublets, with the group factors `C_A` and `T_F` pinned by the Gell-Mann and Pauli generators of
+`SU3ColorFactors`. The Higgs doublets are not `SMFieldType` constructors: they are typed here
+as multiplets `(1, 2, ±1/2)`, and only their hypercharge is checked against the fermion content
+(`higgs_hypercharge_from_content`). The same fermions give the hypercharge normalisation `3/5`
+and the unification-scale Weinberg angle `3/8`, through the cited equal-normalisation condition
+and the Georgi-Glashow trace relation.
 
 ## Sign convention
 
@@ -49,6 +52,9 @@ The tree's convention (`CouplingUnification`, lines 26 and 35): `d(1/αᵢ)/d(ln
   `b = 3 C₂ - ∑T_chiral` follows from the same one-loop formula, with each gaugino counted as
   an adjoint Weyl fermion (adjoint index `= C_A`, cited) and each chiral multiplet as one Weyl
   fermion plus one complex scalar.
+* `higgs_hypercharge_from_content`: the typed Higgs hypercharge `1/2` equals
+  `Y(Q_L) - Y(d_R) = Y(u_R) - Y(Q_L) = Y(L) - Y(e_R)`, read from the in-tree `hypercharge`,
+  and its components carry `Q = T₃ + Y = 1, 0`.
 * `generation_traces`: per generation the `SU(3)` index sum is `2`, the `SU(2)` index sum is
   `2`, `∑Y² = 10/3` and `∑Q² = 16/3`.
 * `smBetaFromContent_formula` (for every `nGen` and `nH`):
@@ -73,10 +79,12 @@ The tree's convention (`CouplingUnification`, lines 26 and 35): `d(1/αᵢ)/d(ln
 ## Why this matters
 
 `sm_couplings_do_not_unify` and the MSSM crossing theorems of `CouplingUnification` run on
-`betaCoeff_SM` and `betaCoeff_MSSM`, which were typed literals. Here the same numbers come out
-of the field content whose hypercharges cancel the anomalies (`AnomalyCancellation`), with
-the colour and isospin factors read off kernel-checked generator identities. The one-loop
-formula itself stays cited.
+`betaCoeff_SM` and `betaCoeff_MSSM`, which are typed literals and stay so: this module does not
+change what those theorems use. What it adds is a proof that the literals equal the values
+assembled from the field content whose hypercharges cancel the anomalies
+(`AnomalyCancellation`), with the colour and isospin factors read off kernel-checked generator
+identities (`smBetaFromContent_eq_betaCoeff_SM`, `mssmBetaFromContent_eq_betaCoeff_MSSM`). The
+one-loop formula itself stays cited.
 
 ## Where it breaks
 
@@ -89,6 +97,13 @@ formula itself stays cited.
   otherwise. That is the Dynkin index only for the dimensions that occur in this content
   (`content_dims`: colour `1` or `3`, isospin `1` or `2`); a sextet or octet would need
   its own index.
+* The Higgs doublets are typed inputs, not `SMFieldType` constructors: `higgs = (1, 2, 1/2)` and
+  the MSSM's `H_d = (1, 2, -1/2)` (a `let` inside `mssmBetaFromContent`) are written by hand.
+  `higgs_hypercharge_from_content` checks the hypercharge `1/2` against the fermion
+  hypercharges through the cited Yukawa invariance conditions, and it is the value of
+  `YukawaFermionMasses.higgsHypercharge`, which this module does not import. The colour and
+  isospin dimensions `(1, 2)` of the Higgs, the number of doublets `nH`, and the MSSM's second
+  doublet are not derived from anything in the tree.
 * `∑T₃²` is computed as the `SU(2)` index sum: for a doublet `tr(T₃²) = T_F`, which is
   `su2_trace_normalization 2 2` with `T₃ = su2Gen 2 = σ_z/2`.
 * `gutNormalization = ∑T₃²/∑Y²` rests on the cited condition that a simple group normalises all
@@ -97,9 +112,12 @@ formula itself stays cited.
   here, and no `SU(5)` representation is constructed: the `5̄` and `10` subsets are named by
   their SM fields only. The controls show the ratio is not `3/5` on the Higgs doublet or on the
   quark doublet alone.
-* `CouplingUnification.lean` is not edited. Its notes that the β-coefficients are not
-  assembled from Dynkin/Casimir group theory (lines 337-338 and 430-431) become stale once
-  this module lands.
+* `CouplingUnification.lean` and `GUTTest.lean` are not edited. The notes in
+  `CouplingUnification` that the β-coefficients are not assembled from Dynkin/Casimir group
+  theory (lines 337-338 and 430-431), and the note in
+  `Validation/ParticlePhysics/GUTTest.lean` (lines 501-504) that the β-coefficients are
+  recorded experimental numerals, become inaccurate once this module lands. GUTTest's point
+  that no end-to-end running of `3/8` down to `M_Z` exists stays true.
 
 ## References
 
@@ -239,7 +257,8 @@ structure Multiplet where
     multiplets; their conjugates have the same index and the same `Y²`. -/
 def ofField (f : SMFieldType) : Multiplet := ⟨colorDim f, weakIsospinDim f, hypercharge f⟩
 
-/-- The SM Higgs doublet `(1, 2, 1/2)`, a complex scalar. -/
+/-- The SM Higgs doublet `(1, 2, 1/2)`, a complex scalar. A typed input, not an `SMFieldType`
+    constructor; `higgs_hypercharge_from_content` checks its hypercharge. -/
 def higgs : Multiplet := ⟨1, 2, 1 / 2⟩
 
 /-- `SU(3)` index of a multiplet: `T_F` per colour triplet, times the isospin multiplicity.
@@ -267,6 +286,19 @@ def qSq (f : SMFieldType) : ℚ :=
 theorem content_dims (f : SMFieldType) :
     (colorDim f = 1 ∨ colorDim f = 3) ∧ (weakIsospinDim f = 1 ∨ weakIsospinDim f = 2) := by
   cases f <;> simp [colorDim, weakIsospinDim]
+
+/-- **The typed Higgs hypercharge matches the fermion content.** `higgs.Y = 1/2` equals
+    `Y(Q_L) - Y(d_R)`, `Y(u_R) - Y(Q_L)` and `Y(L) - Y(e_R)`, each read from the in-tree
+    `hypercharge`. These are the conditions (cited, not derived) for the Yukawa terms
+    `Q̄_L H d_R`, `Q̄_L H̃ u_R` and `L̄ H e_R` to be `U(1)_Y` invariant, with `H̃ = iσ₂H*` of
+    hypercharge `-1/2`. Under `Q = T₃ + Y` the upper and lower components have charges `1`
+    and `0`. Only the hypercharge is checked: the dimensions `(1, 2)` stay typed. -/
+theorem higgs_hypercharge_from_content :
+    higgs.Y = hypercharge .quarkDoubletL - hypercharge .downQuarkR ∧
+    higgs.Y = hypercharge .upQuarkR - hypercharge .quarkDoubletL ∧
+    higgs.Y = hypercharge .leptonDoubletL - hypercharge .electronR ∧
+    1 / 2 + higgs.Y = 1 ∧ -1 / 2 + higgs.Y = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [higgs, hypercharge] <;> norm_num
 
 /-- **Per-generation traces.** Summed over `SMFieldType` (which includes `ν_R`):
     `∑T(SU(3)) = 2`, `∑T(SU(2)) = 2`, `∑Y² = 10/3` and `∑Q² = 16/3`. -/
@@ -354,7 +386,8 @@ def smBetaFromContent (nGen nH : ℕ) : BetaCoefficients where
     (nH * su3Index higgs)
 
 /-- **MSSM one-loop coefficients from the content**: `nGen` generations of chiral multiplets and
-    the two Higgs doublets `H_u = (1, 2, 1/2)` and `H_d = (1, 2, -1/2)`. Each factor uses
+    the two Higgs doublets `H_u = (1, 2, 1/2)` and `H_d = (1, 2, -1/2)`, both typed inputs
+    (`H_d` is the local `hd`, with `Y = -higgs.Y`). Each factor uses
     `nonAbelianB C (C + S) S`: gauginos as adjoint Weyl fermions, chiral multiplets as one Weyl
     fermion and one complex scalar each (`nonAbelianB_supermultiplet`). -/
 def mssmBetaFromContent (nGen : ℕ) : BetaCoefficients :=
@@ -462,6 +495,7 @@ theorem beta_controls :
 #check @su3Factors_from_generators
 #check @su2Factors_from_generators
 #check @nonAbelianB_supermultiplet
+#check @higgs_hypercharge_from_content
 #check @generation_traces
 #check @smBetaFromContent_eq_betaCoeff_SM
 #check @mssmBetaFromContent_eq_betaCoeff_MSSM
@@ -473,6 +507,7 @@ assert_pure_kernel nonAbelianB_supermultiplet
 assert_pure_kernel su3Factors_from_generators
 assert_pure_kernel su2Factors_from_generators
 assert_pure_kernel content_dims
+assert_pure_kernel higgs_hypercharge_from_content
 assert_pure_kernel generation_traces
 assert_pure_kernel neutrinoR_contributes_nothing
 assert_pure_kernel gut_normalization_and_weinberg
@@ -486,6 +521,7 @@ assert_pure_kernel beta_controls
 
 #print axioms su3Factors_from_generators
 #print axioms su2Factors_from_generators
+#print axioms higgs_hypercharge_from_content
 #print axioms generation_traces
 #print axioms gut_normalization_and_weinberg
 #print axioms weinbergAngle_running_eq_content
