@@ -540,6 +540,12 @@ def render_lean(scanned: dict, cov: dict) -> str:
                 else:
                     lines.append("  ⟨" + ", ".join(p["theorem"] for p in schunk) + "⟩")
             lines.append("")
+    # The explicit conjunction is right-nested to the registry's length; past about
+    # 255 conjuncts its elaboration exceeds Lean's default maxRecDepth (512) while
+    # unifying the step lemmas' `R` with the remaining chain (first hit at 258
+    # entries, 2026-11-19). Raising the limit changes no statement and no proof term.
+    # `set_option ... in` must precede the doc comment.
+    lines.append("set_option maxRecDepth 4096 in")
     lines.append("/-- **THE OMNIBUS (explicit form).** The conjunction of every registered")
     lines.append("    consistency statement, written out so the type itself names each claim; the")
     lines.append("    proof is the tuple of the registered theorems. Aggregation, not derivation:")
