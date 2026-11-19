@@ -1,0 +1,574 @@
+{
+ "task": "claude-w-mass-delta-r-window-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/w-mass-delta-r-window-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean",
+   "sha256": "bb29895bf480f4fa498c8ca1a75156fcf49ba9bb8b8aee819a9a36d1005412db",
+   "lines": 1121
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w-mass-delta-r-window-2026-11-16 PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean",
+   "exit_code": 0,
+   "output_tail": "0 lines matching error|warning; last #check output:\n  1 / 10 ≤ αs →\n    αs ≤ 12 / 100 →\n      (∃ m ∈ Set.Ioo (804 / 10) (805 / 10), deltaR m = deltaRLeading deltaAlpha (deltaRhoTop * qcdRhoFactor αs) m) ∧\n        ∀ m ∈ physicalBranch zMass,\n          deltaR m = deltaRLeading deltaAlpha (deltaRhoTop * qcdRhoFactor αs) m → m ∈ Set.Ioo (804 / 10) (805 / 10)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w-mass-delta-r-window-2026-11-16 .scratch-work/AxiomsPrint.lean   (copy of the module + #print axioms for all 74 declarations; scratch, not committed)",
+   "exit_code": 0,
+   "output_tail": "74 declarations, every one: depends on axioms: [propext, Classical.choice, Quot.sound]; e.g.\n'PhysProof.WMassRadiativeWindow.w_mass_radiative_window_verdict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WMassRadiativeWindow.qcd_dressed_truncation_enters_band' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "axioms": {
+  "PhysProof.WMassRadiativeWindow.physicalBranch": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaRAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.onShellFactor_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaRAt_strictAntiOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.zMass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.zMass_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.alphaZero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.alphaInv_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaR": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.sirlinScale": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaR_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.sqrt_two_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.sirlinScale_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.sirlinScale_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaR_mem_of": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.zMass_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaR_strictAntiOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.mem_physicalBranch": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaR_not_antitone_below_branch": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaR_not_strictAntiOn_without_floor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaR_at_802": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaR_at_805": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaR_at_cms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.band_iff_deltaR_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.band_deltaR_window_numeric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.scout_edge_excludes_band_point": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaR_continuousOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.tree_level_alpha0": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaAlphaLepton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaAlphaHad5": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaAlpha": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaAlpha_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.alphaInvMZ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.alphaMZ_inverse_vs_KNT": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaRAt_effective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.tree_relation_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaRAt_alphaMZ_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.tree_level_alphaMZ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.tree_level_band_iff_coupling_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.coupling_window_numeric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.couplings_outside_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.veltmanDeltaRho": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaRhoTop": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaRhoTop_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.deltaRLeading": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.truncationGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.truncationGap_sub": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.upperBranch": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.truncationGap_strictAntiOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq_at_802": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq_at_805": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq_at_8055": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq_at_cms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.one_sub_ratio_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq_ge_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.truncationGap_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.truncation_misses_band_robust": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.truncation_misses_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.truncation_box_is_load_bearing": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.truncationGap_continuousOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.upperBranch_subset": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.truncation_roots_between": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.truncation_root": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.band_unreachable_without_remainder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.qcdRhoCoeff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.qcdRhoFactor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.qcdRhoCoeff_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.qcd_dressed_truncation_enters_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.qcd_dressed_truncation_at_alpha_s_mz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.remainder_at_cms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.remainder_across_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WMassRadiativeWindow.w_mass_radiative_window_verdict": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "assert_pure_kernel_guards": 56,
+ "controls": [
+  {
+   "name": "deltaR_not_antitone_below_branch",
+   "kind": "in-file kernel theorem (drop hypothesis)",
+   "expected": "Δr(50) < Δr(60): below M_Z/√2 the map increases, so the floor of physicalBranch does work",
+   "observed": "proved; assert_pure_kernel passes"
+  },
+  {
+   "name": "deltaR_not_strictAntiOn_without_floor",
+   "kind": "in-file kernel refutation of the naive variant",
+   "expected": "¬ StrictAntiOn deltaR {m | 0 < m ∧ m < M_Z}",
+   "observed": "proved; assert_pure_kernel passes"
+  },
+  {
+   "name": "scout_edge_excludes_band_point",
+   "kind": "in-file kernel theorem (wrong constant)",
+   "expected": "80.5 is in the band but Δr(80.5) < 0.0282, so a window starting at 0.0282 cuts off band points",
+   "observed": "proved; assert_pure_kernel passes"
+  },
+  {
+   "name": "truncation_box_is_load_bearing",
+   "kind": "in-file kernel theorem (box hypothesis)",
+   "expected": "at Δα = 0.061, Δρ = 0.0091 the truncation exceeds Δr at 80.5 GeV, so Δα ≤ 0.0597 in truncation_misses_band_robust does work",
+   "observed": "proved; assert_pure_kernel passes"
+  },
+  {
+   "name": "band_unreachable_without_remainder",
+   "kind": "in-file kernel refutation of three naive claims",
+   "expected": "no band mass solves Δr = 0, Δr = Δα, or the one-loop truncated equation",
+   "observed": "proved; assert_pure_kernel passes"
+  },
+  {
+   "name": "qcd_dressed_truncation_enters_band",
+   "kind": "in-file counterpoint (sharpness of the 'not quite')",
+   "expected": "with the first QCD factor on Δρ (any α_s in [0.10, 0.12]) the truncated root is inside the band, in (80.4, 80.5)",
+   "observed": "proved; assert_pure_kernel passes"
+  },
+  {
+   "name": "MutScoutEdge (scratch, not committed)",
+   "kind": "mutant: lower bound of deltaR_at_805 raised to the scouts' 0.0282",
+   "expected": "deltaR_at_805 fails: Δr(80.5) = 0.0281305 < 0.0282",
+   "observed": "exit 1: .scratch-work/MutScoutEdge.lean:306:31: error: unsolved goals ⊢ False (a side condition of deltaR_mem_of reduces to a false rational inequality); downstream only the verdict's stated type mismatches (line 983), as expected for a restated bound"
+  },
+  {
+   "name": "MutCriticEdge (scratch, not committed)",
+   "kind": "mutant: deltaR_at_802 restated as the critic's recheck value [0.04588, 0.04589]",
+   "expected": "deltaR_at_802 fails: Δr(80.2) = 0.0459123 at the tree's inputs",
+   "observed": "exit 1: .scratch-work/MutCriticEdge.lean:302:45: error: unsolved goals ⊢ False (deltaR_mem_of side condition false); downstream linarith failures in band_deltaR_window_numeric (342) and coupling_window_numeric (519)"
+  },
+  {
+   "name": "MutNoFloor (scratch, not committed)",
+   "kind": "mutant (drop hypothesis): physicalBranch floor M_Z² < 2 M_W² replaced by the vacuous 0 ≤ M_W²",
+   "expected": "deltaRAt_strictAntiOn fails at the sign of a² + b² − M_Z²",
+   "observed": "exit 1: .scratch-work/MutNoFloor.lean:181:6: error: linarith failed to find a contradiction ; negated goal: a✝ : a ^ 2 + b ^ 2 - MZ ^ 2 ≤ 0"
+  },
+  {
+   "name": "MutNoColour (scratch, not committed)",
+   "kind": "mutant: Veltman Δρ with N_c = 1 instead of 3",
+   "expected": "deltaRhoTop_mem fails (Δρ would be 0.00311)",
+   "observed": "exit 1: .scratch-work/MutNoColour.lean:566:41: error: linarith failed to find a contradiction ; negated goal: a✝ : 694704479933093 / 2000000000000000 < 2333 / 250000 * (8 * (√2 * Real.pi ^ 2))"
+  },
+  {
+   "name": "MutQCDSign (scratch, not committed)",
+   "kind": "mutant: QCD factor sign flipped to 1 + (2/3)(1 + π²/3)α_s/π, brackets moved to the flipped values (Δρ ∈ [0.0101, 0.0104])",
+   "expected": "qcd_dressed_truncation_enters_band fails at g2: the gap at 80.5 GeV stays positive, so no root in (80.4, 80.5)",
+   "observed": "exit 1: .scratch-work/MutQCDSign.lean:897:31: error: linarith failed to find a contradiction ; negated goal: a✝ : 0 ≤ deltaR (805 / 10) - 59108686 / 1000000000 + cosSqOverSinSq (805 / 10) * ρ"
+  },
+  {
+   "name": "MutOneLoopInBand (scratch, not committed)",
+   "kind": "mutant (naive claim): one-loop truncation root claimed in (80.2, 80.5), proved by the same locating lemma at the band endpoints",
+   "expected": "fails at g2: gap(80.5) < 0 is false (gap(80.5) ≈ +0.00198)",
+   "observed": "exit 1: .scratch-work/MutOneLoopInBand.lean:819:31: error: linarith failed to find a contradiction ; negated goal: a✝ : 0 ≤ deltaR (805 / 10) - 59108686 / 1000000000 + cosSqOverSinSq (805 / 10) * deltaRhoTop"
+  },
+  {
+   "name": "MutAlphaMZInBand (scratch, not committed)",
+   "kind": "mutant (naive claim): tree level with α(M_Z) claimed to have a root in (80.2, 80.5), by IVT on the band",
+   "expected": "fails at Δα < Δr(80.2): Δα = 0.0591 > Δr(80.2) ≤ 0.045913",
+   "observed": "exit 1: .scratch-work/MutAlphaMZInBand.lean:476:35: error: linarith failed to find a contradiction ; negated goal: a✝ : deltaR (802 / 10) ≤ 59108686 / 1000000000"
+  }
+ ],
+ "declarations": [
+  "PhysProof.WMassRadiativeWindow.physicalBranch",
+  "PhysProof.WMassRadiativeWindow.deltaRAt",
+  "PhysProof.WMassRadiativeWindow.onShellFactor_pos",
+  "PhysProof.WMassRadiativeWindow.deltaRAt_strictAntiOn",
+  "PhysProof.WMassRadiativeWindow.zMass",
+  "PhysProof.WMassRadiativeWindow.zMass_eq",
+  "PhysProof.WMassRadiativeWindow.alphaZero",
+  "PhysProof.WMassRadiativeWindow.alphaInv_eq",
+  "PhysProof.WMassRadiativeWindow.deltaR",
+  "PhysProof.WMassRadiativeWindow.sirlinScale",
+  "PhysProof.WMassRadiativeWindow.deltaR_eq",
+  "PhysProof.WMassRadiativeWindow.sqrt_two_bracket",
+  "PhysProof.WMassRadiativeWindow.sirlinScale_bracket",
+  "PhysProof.WMassRadiativeWindow.sirlinScale_pos",
+  "PhysProof.WMassRadiativeWindow.deltaR_mem_of",
+  "PhysProof.WMassRadiativeWindow.zMass_pos",
+  "PhysProof.WMassRadiativeWindow.deltaR_strictAntiOn",
+  "PhysProof.WMassRadiativeWindow.mem_physicalBranch",
+  "PhysProof.WMassRadiativeWindow.deltaR_not_antitone_below_branch",
+  "PhysProof.WMassRadiativeWindow.deltaR_not_strictAntiOn_without_floor",
+  "PhysProof.WMassRadiativeWindow.deltaR_at_802",
+  "PhysProof.WMassRadiativeWindow.deltaR_at_805",
+  "PhysProof.WMassRadiativeWindow.deltaR_at_cms",
+  "PhysProof.WMassRadiativeWindow.band_iff_deltaR_window",
+  "PhysProof.WMassRadiativeWindow.band_deltaR_window_numeric",
+  "PhysProof.WMassRadiativeWindow.scout_edge_excludes_band_point",
+  "PhysProof.WMassRadiativeWindow.deltaR_continuousOn",
+  "PhysProof.WMassRadiativeWindow.tree_level_alpha0",
+  "PhysProof.WMassRadiativeWindow.deltaAlphaLepton",
+  "PhysProof.WMassRadiativeWindow.deltaAlphaHad5",
+  "PhysProof.WMassRadiativeWindow.deltaAlpha",
+  "PhysProof.WMassRadiativeWindow.deltaAlpha_eq",
+  "PhysProof.WMassRadiativeWindow.alphaInvMZ",
+  "PhysProof.WMassRadiativeWindow.alphaMZ_inverse_vs_KNT",
+  "PhysProof.WMassRadiativeWindow.deltaRAt_effective",
+  "PhysProof.WMassRadiativeWindow.tree_relation_iff",
+  "PhysProof.WMassRadiativeWindow.deltaRAt_alphaMZ_eq_zero_iff",
+  "PhysProof.WMassRadiativeWindow.tree_level_alphaMZ",
+  "PhysProof.WMassRadiativeWindow.tree_level_band_iff_coupling_window",
+  "PhysProof.WMassRadiativeWindow.coupling_window_numeric",
+  "PhysProof.WMassRadiativeWindow.couplings_outside_window",
+  "PhysProof.WMassRadiativeWindow.veltmanDeltaRho",
+  "PhysProof.WMassRadiativeWindow.deltaRhoTop",
+  "PhysProof.WMassRadiativeWindow.deltaRhoTop_mem",
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq",
+  "PhysProof.WMassRadiativeWindow.deltaRLeading",
+  "PhysProof.WMassRadiativeWindow.truncationGap",
+  "PhysProof.WMassRadiativeWindow.truncationGap_sub",
+  "PhysProof.WMassRadiativeWindow.upperBranch",
+  "PhysProof.WMassRadiativeWindow.truncationGap_strictAntiOn",
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq_at_802",
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq_at_805",
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq_at_8055",
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq_at_cms",
+  "PhysProof.WMassRadiativeWindow.one_sub_ratio_pos",
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq_nonneg",
+  "PhysProof.WMassRadiativeWindow.cosSqOverSinSq_ge_three",
+  "PhysProof.WMassRadiativeWindow.truncationGap_eq",
+  "PhysProof.WMassRadiativeWindow.truncation_misses_band_robust",
+  "PhysProof.WMassRadiativeWindow.truncation_misses_band",
+  "PhysProof.WMassRadiativeWindow.truncation_box_is_load_bearing",
+  "PhysProof.WMassRadiativeWindow.truncationGap_continuousOn",
+  "PhysProof.WMassRadiativeWindow.upperBranch_subset",
+  "PhysProof.WMassRadiativeWindow.truncation_roots_between",
+  "PhysProof.WMassRadiativeWindow.truncation_root",
+  "PhysProof.WMassRadiativeWindow.band_unreachable_without_remainder",
+  "PhysProof.WMassRadiativeWindow.qcdRhoCoeff",
+  "PhysProof.WMassRadiativeWindow.qcdRhoFactor",
+  "PhysProof.WMassRadiativeWindow.qcdRhoCoeff_mem",
+  "PhysProof.WMassRadiativeWindow.qcd_dressed_truncation_enters_band",
+  "PhysProof.WMassRadiativeWindow.qcd_dressed_truncation_at_alpha_s_mz",
+  "PhysProof.WMassRadiativeWindow.remainder_at_cms",
+  "PhysProof.WMassRadiativeWindow.remainder_across_band",
+  "PhysProof.WMassRadiativeWindow.w_mass_radiative_window_verdict"
+ ],
+ "root_import": "PhysProof.Validation.ParticlePhysics.WMassRadiativeWindow",
+ "targets": {
+  "Δr(M_W) = 1 − πα/(√2 G_F M_W²(1 − M_W²/M_Z²)), monotone for M_W² > M_Z²/2": "deltaRAt, deltaR; deltaRAt_strictAntiOn (any α, G_F, M_Z > 0) and deltaR_strictAntiOn: strictly decreasing on M_Z/√2 < M_W < M_Z (physicalBranch). Note: monotone on that branch, not on all M_W² > M_Z²/2 (there is a pole at M_W = M_Z).",
+  "band [80.2, 80.5] ⟺ Δr ∈ [Δr(80.5), Δr(80.2)], endpoints exact": "band_iff_deltaR_window (iff for every physical-branch M_W), deltaR_at_805 ∈ [0.028130, 0.028131], deltaR_at_802 ∈ [0.045912, 0.045913], band_deltaR_window_numeric. The item's 0.0282 is refuted (scout_edge_excludes_band_point); the critic's 0.02810 / 0.04588 differ from the tree's inputs in the fourth significant digit (MutCriticEdge fails).",
+  "tree level with α(0) gives 80.94 and with α(M_Z) gives 79.83, both outside": "tree_level_alpha0: unique physical root in (80.93, 80.95). tree_level_alphaMZ: with the on-shell α(M_Z) = α/(1−Δα), Δα = Δα_lep + Δα_had^(5) (cited), unique root in (79.96, 79.97), not 79.83: the item's 79.83 corresponds to the MS-bar 1/α̂ ≈ 127.95. tree_level_band_iff_coupling_window + coupling_window_numeric + couplings_outside_window cover every effective coupling: in band iff 1/α_eff ∈ [130.744, 133.182].",
+  "Veltman Δρ = 3G_F m_t²/(8√2π²) ≈ 0.00933 derived": "deltaRhoTop_mem: evaluated at the tree's G_F and m_t, ∈ [0.009332, 0.009333]. The formula is cited (Veltman 1977), not derived from a loop integral.",
+  "leading top and running-α pieces almost but not quite suffice": "truncation_misses_band_robust (∀ Δα ≤ 0.0597, ∀ Δρ ≥ 0.0091, ∀ M_W in band: Δα − (c²/s²)Δρ < Δr), truncation_root (unique physical root in (80.50, 80.55)), remainder_at_cms ∈ [0.00988, 0.00990], remainder_across_band ⊂ [0.0019, 0.0187]. Counterpoint proved: qcd_dressed_truncation_enters_band (first QCD factor on Δρ moves the root into (80.4, 80.5))."
+ },
+ "limitations": [
+  "The on-shell relation (Sirlin 1980), the decomposition Δr = Δα − (c²/s²)Δρ + Δr_rem, Veltman's Δρ formula and the QCD coefficient −(2/3)(1 + π²/3)α_s/π (Djouadi & Verzegnassi 1987) are cited, not derived. Δr_rem is bracketed, never computed.",
+  "Δα_lep = 0.031497686 (Steinhauser 1998, three loops) and Δα_had^(5) = 0.027611 ± 0.000111 (KNT18) are cited literals new in this module; the top-quark contribution to the running of α (≈ −0.7e-4) is not included in Δα. That the 0.010 gap between our α(M_Z)^-1 = 128.936 and KNT's 128.946 is that top contribution is checked by arithmetic only.",
+  "Monotonicity is proved on M_Z/√2 < M_W < M_Z only; the item's 'monotone for M_W² > M_Z²/2' would be false across the pole at M_W = M_Z.",
+  "'Almost but not quite' holds for the strict one-loop truncation only: with the first QCD correction on Δρ the truncated root is inside the band (proved). The work item's headline is therefore true as stated for the one-loop truncation and fragile beyond it.",
+  "Central values are used except inside quantified boxes (truncation_misses_band_robust: Δα ≤ 0.0597, Δρ ≥ 0.0091; qcd_dressed_truncation_enters_band: α_s ∈ [0.10, 0.12]). That the box Δρ ≥ 0.0091 contains m_t at −3σ with the m_b correction is a numerical estimate outside the kernel. Errors of α, G_F, M_Z are not propagated.",
+  "No TestablePrediction instance or registry entry is added; the WBosonTest band, its EmpiricalDischarge certificate and every other file are untouched. Root import into PhysProof.lean is the integrator's job."
+ ],
+ "uncertainty": "Kernel-checked statements are exact. The physics reading depends on the cited formulas and inputs: Δα_had evaluations differ by ~1e-4 between groups (covered by the robust box), and whether the QCD-dressed or the strict one-loop truncation counts as 'the leading pieces' is a convention the module does not settle; it proves both outcomes.",
+ "events_emitted": 10
+}

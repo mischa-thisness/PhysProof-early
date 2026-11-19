@@ -7,7 +7,7 @@ difficulty: medium
 blocks:
 blockedBy: wboson_test, higgs_test, top_quark_test, fundamental_constants_test
 desc: Writes Sirlin's on-shell relation as Δr(M_W) = 1 − πα/(√2 G_F M_W²(1 − M_W²/M_Z²)) with α(0), G_F and M_Z from the tree, proves it strictly decreasing on the physical branch M_Z/√2 < M_W < M_Z, and so turns the [80.2, 80.5] GeV "SM prediction" band of the W-mass node into the exact window Δr ∈ [Δr(80.5), Δr(80.2)] ⊂ [0.028130, 0.045913]. Tree level (Δr = 0) puts M_W in (80.93, 80.95) GeV, above the band; the tree relation with the on-shell running coupling α(M_Z) (Δr = Δα) puts it in (79.96, 79.97) GeV, below. Adding Veltman's one-loop top-quark term, Δr ≈ Δα − (c²/s²)·3G_F m_t²/(8√2π²), gives exactly one solution on the physical branch, in (80.50, 80.55) GeV: it misses the band by less than 50 MeV. Dressing that top term with its first QCD correction, factor 1 − (2/3)(1 + π²/3)α_s/π for any α_s in [0.10, 0.12], moves the solution into (80.4, 80.5) GeV, inside the band.
-relevance: The node's band was a quoted interval. Here it becomes a statement about the loop correction: no M_W in the band is reachable at tree level with either α(0) or α(M_Z), and the band pins Δr to a window of width 0.018. The strict one-loop truncation lands 30 to 50 MeV above the band, and what it leaves out is 0.0099 in Δr at the CMS mass; the first QCD correction to the top term alone is enough to bring the truncation inside, so the near miss is a property of where the series is cut, not a statement about the Standard Model.
+relevance: The node's band was a quoted interval. Here it becomes a statement about the loop correction: no M_W in the band is reachable at tree level with either α(0) or α(M_Z), and the band pins Δr to a window of width 0.018. The strict one-loop truncation lands less than 50 MeV above the band (34 MeV at the central inputs, a numerical estimate), and what it leaves out is 0.0099 in Δr at the CMS mass; the first QCD correction to the top term alone is enough to bring the truncation inside, so the near miss is a property of where the series is cut, not a statement about the Standard Model.
 diffRationale: Strict monotonicity is an algebraic identity plus sign analysis; every number is exact rational arithmetic with π from Mathlib's 20-digit bounds and √2 from squared rational brackets; the root statements use the intermediate value theorem.
 ref: Sirlin, Phys. Rev. D 22, 971 (1980); Veltman, Nucl. Phys. B 123, 89 (1977); Steinhauser, Phys. Lett. B 429, 158 (1998); Keshavarzi, Nomura & Teubner, Phys. Rev. D 97, 114025 (2018); Djouadi & Verzegnassi, Phys. Lett. B 195, 265 (1987)
 -/
@@ -63,7 +63,8 @@ and the five-flavour hadronic running `Δα_had^(5)(M_Z²) = (276.11 ± 1.11)·1
 * `deltaRAt_strictAntiOn`: for any `α, G_F, M_Z > 0`, `Δr` is strictly decreasing in
   `M_W` on the physical branch `M_Z/√2 < M_W < M_Z` (`physicalBranch`, stated without
   square roots as `M_Z² < 2 M_W²`). `deltaR_not_antitone_below_branch` shows the lower
-  limit does work: `Δr(50) < Δr(60)`.
+  limit does work, `Δr(50) < Δr(60)`, and `deltaR_not_strictAntiOn_without_floor` refutes
+  the variant without it.
 * `band_iff_deltaR_window`: for every `M_W` on the physical branch,
   `M_W ∈ [80.2, 80.5] ↔ Δr(M_W) ∈ [Δr(80.5), Δr(80.2)]`, with
   `Δr(80.5) ∈ [0.028130, 0.028131]` and `Δr(80.2) ∈ [0.045912, 0.045913]`
@@ -93,6 +94,8 @@ and the five-flavour hadronic running `Δα_had^(5)(M_Z²) = (276.11 ± 1.11)·1
   `Δr(M_W) = Δα − (c²/s²)Δρ` has a solution in `(80.50, 80.55) GeV` and no other on the
   physical branch (`truncation_roots_between` is the general locating lemma). The
   one-loop leading pieces miss the band by less than 50 MeV.
+  `band_unreachable_without_remainder` collects the three negations: no band mass solves
+  the tree relation with `α(0)`, with `α(M_Z)`, or the one-loop truncated equation.
 * `qcd_dressed_truncation_enters_band` (counterpoint): with `Δρ` multiplied by the
   first QCD factor `1 − (2/3)(1 + π²/3) α_s/π`, for every `α_s ∈ [0.10, 0.12]`, the
   truncated equation has its unique physical-branch solution in `(80.4, 80.5) GeV`,
@@ -112,7 +115,8 @@ and the five-flavour hadronic running `Δα_had^(5)(M_Z²) = (276.11 ± 1.11)·1
   over measured `e⁺e⁻ → hadrons` data). The top-quark contribution to the running of
   `α` (about `−0.7·10⁻⁴`) is not included in `Δα`; it is part of what is called the
   remainder here. `alphaMZ_inverse_vs_KNT` shows the resulting `α(M_Z)⁻¹ = 128.936` is
-  within KNT's own `±0.015` of their `128.946`, which does include it.
+  within KNT's own `±0.015` of their `128.946`; the `0.010` difference matches the top
+  contribution (checked by arithmetic, not read from the paper).
 * `Δρ_top` is the one-loop, `m_b → 0` term. The box `Δρ ≥ 0.0091` of
   `truncation_misses_band_robust` contains, by an estimate made outside the kernel, the
   `m_b` correction (about −1 %) and `m_t` three standard deviations low. It does not
@@ -286,6 +290,16 @@ theorem deltaR_not_antitone_below_branch : deltaR 50 < deltaR 60 := by
     (by norm_num) (by norm_num) (by norm_num)
   linarith [h50.2, h60.1]
 
+/-- **Negative control, stated as a theorem: the naive variant is false.** Without the
+    floor `M_Z² < 2 M_W²`, `Δr` is not strictly decreasing on `0 < M_W < M_Z`. -/
+theorem deltaR_not_strictAntiOn_without_floor :
+    ¬ StrictAntiOn deltaR {m : ℝ | 0 < m ∧ m < zMass} := by
+  intro h
+  have h50 : (50 : ℝ) ∈ {m : ℝ | 0 < m ∧ m < zMass} := ⟨by norm_num, by rw [zMass_eq]; norm_num⟩
+  have h60 : (60 : ℝ) ∈ {m : ℝ | 0 < m ∧ m < zMass} := ⟨by norm_num, by rw [zMass_eq]; norm_num⟩
+  have := h h50 h60 (by norm_num)
+  linarith [deltaR_not_antitone_below_branch]
+
 /-- `Δr(80.2 GeV) ∈ [0.045912, 0.045913]` (central `0.0459123`). -/
 theorem deltaR_at_802 : deltaR (802 / 10) ∈ Set.Icc (45912 / 1000000 : ℝ) (45913 / 1000000) :=
   deltaR_mem_of (by norm_num) (by norm_num) (by norm_num)
@@ -406,8 +420,9 @@ theorem deltaAlpha_eq : deltaAlpha = 59108686 / 1000000000 := by
 noncomputable def alphaInvMZ : ℝ := (alpha_inverse_codata2022.value : ℝ) * (1 - deltaAlpha)
 
 /-- **Cross-check against KNT's own `α⁻¹(M_Z²) = 128.946 ± 0.015`.** Ours is
-    `128.936` (`[128.935, 128.937]`), `0.010` lower because the top-quark running is
-    left out; the difference is inside their quoted error. -/
+    `128.936` (`[128.935, 128.937]`), `0.010` lower, inside their quoted error. The size
+    of the difference matches the top-quark running `≈ −0.7·10⁻⁴` that `deltaAlpha` leaves
+    out; that attribution is arithmetic, not proved here. -/
 theorem alphaMZ_inverse_vs_KNT :
     alphaInvMZ ∈ Set.Icc (128935 / 1000 : ℝ) (128937 / 1000) ∧
       |alphaInvMZ - 128946 / 1000| < 15 / 1000 := by
@@ -677,9 +692,11 @@ theorem truncationGap_eq (Δα Δρ m : ℝ) :
 /-- **The leading truncation is never self-consistent inside the band, robustly.** For
     every `Δα ≤ 0.0597` and every `Δρ ≥ 0.0091` (no upper limit), and every
     `M_W ∈ [80.2, 80.5]`: `Δα − (c²/s²)Δρ < Δr(M_W)`. The cited inputs give
-    `Δα = 0.05911`, `Δρ = 0.00933`; the box also covers `Δα_had` up to `0.0282` (more
-    than five KNT standard deviations), `m_t` three standard deviations low, and the
-    roughly one-percent `m_b` correction to `Δρ`. -/
+    `Δα = 0.05911`, `Δρ = 0.00933`. The box covers `Δα_had` up to `0.0282` (more than
+    five KNT standard deviations) and, by estimates made outside the kernel, `m_t` three
+    standard deviations low together with the roughly one-percent `m_b` correction to
+    `Δρ`. It does not cover the first QCD correction to `Δρ`
+    (`qcd_dressed_truncation_enters_band`). -/
 theorem truncation_misses_band_robust {Δα Δρ : ℝ} (hα : Δα ≤ 597 / 10000)
     (hρ : 91 / 10000 ≤ Δρ) :
     ∀ m ∈ Set.Icc (802 / 10 : ℝ) (805 / 10), deltaRLeading Δα Δρ m < deltaR m := by
@@ -785,7 +802,7 @@ theorem truncation_roots_between {Δα Δρ a b : ℝ} (hα : Δα < 3094 / 1000
     inputs the truncated equation `Δr(M_W) = Δα − (c²/s²)Δρ_top` has a solution in
     `(80.50, 80.55) GeV` (central `80.534`) and no other solution on the physical
     branch. The two leading one-loop pieces miss the band by less than 50 MeV, against
-    0.44 GeV above for tree level with `α(0)` and 0.23 GeV below with `α(M_Z)`. This
+    about 0.44 GeV above for tree level with `α(0)` and 0.23 GeV below with `α(M_Z)`. This
     near miss does not survive the first QCD correction to `Δρ`:
     see `qcd_dressed_truncation_enters_band`. -/
 theorem truncation_root :
@@ -814,6 +831,25 @@ theorem truncation_root :
     ⟨by norm_num, (mem_physicalBranch (m := 8055 / 100) (by norm_num) (by norm_num)).2.2⟩
   exact truncation_roots_between (by rw [hα]; norm_num) hρ0 (by linarith) h805U h8055U
     (by norm_num) g1 g2
+
+/-- **Negative control: the naive claims are false.** No band mass solves the tree
+    relation with `α(0)`, none solves it with the on-shell `α(M_Z)`, and none solves the
+    one-loop truncated equation. -/
+theorem band_unreachable_without_remainder :
+    (¬ ∃ m ∈ Set.Icc (802 / 10 : ℝ) (805 / 10), deltaR m = 0) ∧
+    (¬ ∃ m ∈ Set.Icc (802 / 10 : ℝ) (805 / 10), deltaR m = deltaAlpha) ∧
+    (¬ ∃ m ∈ Set.Icc (802 / 10 : ℝ) (805 / 10),
+        deltaR m = deltaRLeading deltaAlpha deltaRhoTop m) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rintro ⟨m, hm, h⟩
+    have := (tree_level_alpha0.2 m (mem_physicalBranch (by linarith [hm.1]) (by linarith [hm.2])) h).1
+    linarith [hm.2]
+  · rintro ⟨m, hm, h⟩
+    have := (tree_level_alphaMZ.2 m (mem_physicalBranch (by linarith [hm.1]) (by linarith [hm.2])) h).2
+    linarith [hm.1]
+  · rintro ⟨m, hm, h⟩
+    have := truncation_misses_band m hm
+    linarith
 
 /-! ## Counterpoint: the first QCD correction to `Δρ` moves the root into the band -/
 
@@ -1038,6 +1074,7 @@ assert_pure_kernel zMass_pos
 assert_pure_kernel deltaR_strictAntiOn
 assert_pure_kernel mem_physicalBranch
 assert_pure_kernel deltaR_not_antitone_below_branch
+assert_pure_kernel deltaR_not_strictAntiOn_without_floor
 assert_pure_kernel deltaR_at_802
 assert_pure_kernel deltaR_at_805
 assert_pure_kernel deltaR_at_cms
@@ -1073,6 +1110,7 @@ assert_pure_kernel truncationGap_continuousOn
 assert_pure_kernel upperBranch_subset
 assert_pure_kernel truncation_roots_between
 assert_pure_kernel truncation_root
+assert_pure_kernel band_unreachable_without_remainder
 assert_pure_kernel qcdRhoCoeff_mem
 assert_pure_kernel qcd_dressed_truncation_enters_band
 assert_pure_kernel qcd_dressed_truncation_at_alpha_s_mz
