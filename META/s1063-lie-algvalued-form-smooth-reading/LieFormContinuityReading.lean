@@ -1,4 +1,6 @@
 import PhysProof.Geometry.FiberBundle.Curvature
+import PhysProof.Geometry.FiberBundle.CrossChartLift
+import PhysProof.Geometry.FiberBundle.HorizontalLiftGap
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Order
@@ -43,7 +45,7 @@ connection forms of a principal bundle or curvature forms, is not covered.
 
 ## What is proved
 
-All declarations below except the six listed under "uses the project axioms" are pure kernel
+All declarations below except the thirteen listed under "uses the project axioms" are pure kernel
 (`#print axioms` ⊆ `propext, Classical.choice, Quot.sound`) and carry an
 `assert_pure_kernel` guard.
 
@@ -103,6 +105,23 @@ All declarations below except the six listed under "uses the project axioms" are
   `PhysProof.LieAlgValued2FormIsSmooth.placeholder`. In the current environment the opaques do
   not entail continuity, and the in-tree structures have inhabitants with discontinuous
   coefficients.
+* **Part E (the in-tree curvature forms; uses `LieAlgValued2FormIsSmooth.placeholder`, through
+  the definitions only; pinned).** `curvatureForm_apply_eq_zero`,
+  `localFieldStrength_apply_eq_zero`: with the zero bracket placeholder, `CurvatureForm` and
+  `localFieldStrength` are identically zero (on and off `U`), so
+  `curvatureForm_coeff_continuous` and `localFieldStrength_coeff_continuous` hold for every
+  bundle, connection, set `U` and section. The "zero off `U`" shape of `localFieldStrength` is
+  therefore latent, not a live discontinuity, until a `dω` term or a non-zero bracket lands.
+* **Part F (a live in-tree instance; uses `LieAlgValued1FormIsSmooth.placeholder`, through the
+  definitions only; pinned).** Pure-kernel engine `ind_not_continuous_of_not_isClosed` (an
+  indicator of a non-closed set is not continuous) with `not_isClosed_Ioi_zero`.
+  `localGaugePotential_trivBundle_coeff_not_continuous`: for every topological group `G`, the
+  in-tree `ConnectionForm.localGaugePotential` of the in-tree
+  `HorizontalLiftGap.canonicalConnection` on the in-tree `CrossChartWitness.trivBundle`, in the
+  constant gauge `constSection` over the OPEN half-line `(0, ∞)`, has a coefficient (along the
+  tangent vector with all coordinates `1`) that equals `1_{(0,∞)}` and jumps at `0`; its
+  `smooth` field is the axiom. Twin: `localGaugePotential_trivBundle_univ_coeff_continuous`
+  (in the global gauge the coefficient is the constant `1`).
 
 ## What is NOT proved
 
@@ -119,10 +138,19 @@ All declarations below except the six listed under "uses the project axioms" are
   `LieAlgebraOf` carry no topology in the tree, so `Smooth (uncurry apply)` cannot even be
   stated; it is addressed through its consequence, continuity, for every pair of topologies in
   which the coordinate readout is continuous. `ContMDiff` is not stated.
+* Part F's patch `(0, ∞)` is open and its gauge `x ↦ (x, 1)` is the restriction of the global
+  section, so neither is wild; the jump comes from `localGaugePotential` extending by zero off
+  `U`, which is the in-tree definition. A textbook local gauge potential is a form on `U` only.
+  Part F is evidence about the in-tree definition, not a claim that a smooth gauge field in
+  physics jumps. A reading with content only for connection forms on `P` is not refuted by
+  Part F either, since `localGaugePotential` is a form on the base `M`, not a connection form.
 * Readings with content only for a restricted class of `apply` (connection forms with
   equivariance and reproduction of fundamental fields; curvature forms of a connection), or
-  only on discrete bases, are outside every theorem here. The in-tree `ConnectionForm` and
-  `CurvatureForm` structures are not instantiated.
+  only on discrete bases, are outside every theorem here. No in-tree `ConnectionForm` is
+  instantiated beyond `canonicalConnection` on `trivBundle` (Part F); Part E quantifies over all
+  of them but only uses that `CurvatureForm` ignores its connection. Part F exhibits one live
+  discontinuous `localGaugePotential`; it does not characterise which bundles, connections and
+  sections give one.
 * No in-tree statement, axiom, sorry or count changes.
 -/
 
@@ -647,6 +675,180 @@ theorem stepForm2_not_antisymm :
 
 end Twins
 
+/-! ## Part E: the in-tree curvature forms are identically zero (the indicator shape is latent)
+
+`localFieldStrength` (`Curvature.lean:474`) has the "pull back on `U`, `0` off `U`" shape of
+Parts A-C. While `LieAlgebraOf.bracket` (`Curvature.lean:327`) is the zero placeholder and
+`CurvatureForm` (`Curvature.lean:371`) carries only the bracket term (no `dω`), the value on
+`U` is also `0`, so `localFieldStrength` is the zero form and every coefficient is constant.
+The in-tree docstring of `CurvatureForm.is_horizontal` already says in prose that
+`CurvatureForm` is identically zero, and that theorem proves it under a verticality hypothesis
+it does not use. The statements below are the hypothesis-free versions.
+
+All four use `PhysProof.LieAlgValued2FormIsSmooth.placeholder` (disclosed, pinned by
+`#guard_msgs`). The axiom does no work in the proofs (each is `rfl`, a case split ending in
+`rfl`, or a rewrite by one of those); it enters because `CurvatureForm` and
+`localFieldStrength` fill their `smooth` fields with it, and `#print axioms` follows
+definitions. -/
+
+section InTree
+
+variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+variable {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
+
+/-- **Uses the project axiom `PhysProof.LieAlgValued2FormIsSmooth.placeholder` (disclosed;
+through the definition of `CurvatureForm`, not through the proof).** With the zero bracket
+placeholder, the in-tree curvature form is identically zero, for every principal bundle,
+connection form, point and pair of tangent vectors. -/
+theorem curvatureForm_apply_eq_zero (PB : PrincipalBundle G P M)
+    (ω : ConnectionForm G P M PB) (p : P) (u v : TangentData P) :
+    (CurvatureForm PB ω).apply p u v = LieAlgebraOf.zero G := rfl
+
+/-- **Uses the project axiom `PhysProof.LieAlgValued2FormIsSmooth.placeholder` (disclosed;
+through the definition).** Every coefficient of the in-tree curvature form along any families
+of tangent vectors is constant (`0`), hence continuous for the given topology on `P`. -/
+theorem curvatureForm_coeff_continuous (PB : PrincipalBundle G P M)
+    (ω : ConnectionForm G P M PB) (u v : P → TangentData P) (n : ℕ) :
+    Continuous (fun p => ((CurvatureForm PB ω).apply p (u p) (v p)).coords n) := by
+  simp only [curvatureForm_apply_eq_zero, LieAlgebraOf.zero]
+  exact continuous_const
+
+/-- **Uses the project axiom `PhysProof.LieAlgValued2FormIsSmooth.placeholder` (disclosed;
+through the definition of `localFieldStrength`).** The in-tree local field strength is
+identically zero, on `U` and off `U`, for every principal bundle, connection form, set `U` and
+local section over `U`: its "zero off `U`" branch has the indicator shape of Parts A-C, but its
+"on `U`" branch is the zero curvature form, so no jump occurs. -/
+theorem localFieldStrength_apply_eq_zero (PB : PrincipalBundle G P M)
+    (ω : ConnectionForm G P M PB) (U : Set M) (σ : PrincipalBundle.LocalSection PB U)
+    (x : M) (u v : TangentData M) :
+    (localFieldStrength PB ω U σ).apply x u v = LieAlgebraOf.zero G := by
+  unfold localFieldStrength
+  dsimp only
+  split <;> rfl
+
+/-- **Uses the project axiom `PhysProof.LieAlgValued2FormIsSmooth.placeholder` (disclosed;
+through the definition).** Every coefficient of the in-tree local field strength along any
+families of tangent vectors is continuous on `M`, whatever `U` is (open or not). So, while the
+bracket placeholder stands and no `dω` term exists, `localFieldStrength` is NOT a live instance
+of the discontinuity refuted in Parts A-C; it would become one only if its value on `U` stopped
+being `0`. -/
+theorem localFieldStrength_coeff_continuous (PB : PrincipalBundle G P M)
+    (ω : ConnectionForm G P M PB) (U : Set M) (σ : PrincipalBundle.LocalSection PB U)
+    (u v : M → TangentData M) (n : ℕ) :
+    Continuous (fun x => ((localFieldStrength PB ω U σ).apply x (u x) (v x)).coords n) := by
+  simp only [localFieldStrength_apply_eq_zero, LieAlgebraOf.zero]
+  exact continuous_const
+
+end InTree
+
+/-! ## Part F: the in-tree local gauge potential is a LIVE instance of the jump
+
+`ConnectionForm.localGaugePotential` (`Connection.lean:529-544`) is "pull the connection form
+back through the section on `U`, `0` off `U`". Unlike the curvature (Part E), the value on `U`
+is not zero in general. Built from three in-tree objects, the trivial bundle
+`CrossChartWitness.trivBundle : PrincipalBundle G (ℝ × G) ℝ` (`CrossChartLift.lean:645`), the
+connection `HorizontalLiftGap.canonicalConnection` (`HorizontalLiftGap.lean:136`), and the
+constant gauge `σ(x) = (x, 1)` over the OPEN half-line `U = (0, ∞)`, its coefficient along a
+unit-coordinate tangent vector is `1_{(0,∞)}`, which jumps at the boundary point `0`. The jump
+comes from the extension by zero at `∂U`, not from the connection or the gauge: over
+`U = univ` (the global gauge) the same coefficient is the constant `1`.
+
+The engine here is the closed-set dual of `ind_not_continuous`: an indicator of a set that is
+not CLOSED is not continuous (preimage of `(-∞, 1/2)` is `Uᶜ`). That is what makes an open
+patch suffice. -/
+
+section LiveGaugePotential
+
+variable {P : Type*}
+
+/-- The preimage of `(-∞, 1/2)` under `1_U` is the complement `Uᶜ`. -/
+theorem ind_preimage_Iio_half (U : Set P) : ind U ⁻¹' Set.Iio (1 / 2 : ℝ) = Uᶜ := by
+  ext p
+  by_cases hp : p ∈ U
+  · simp [ind, hp]; norm_num
+  · simp [ind, hp]
+
+/-- **Engine (closed-set dual).** If `U` is not closed, the indicator `1_U` is not continuous.
+This covers open patches with a boundary, such as `(0, ∞) ⊆ ℝ`. -/
+theorem ind_not_continuous_of_not_isClosed [TopologicalSpace P] (U : Set P)
+    (hU : ¬ IsClosed U) : ¬ Continuous (ind U) := by
+  intro h
+  apply hU
+  rw [← isOpen_compl_iff, ← ind_preimage_Iio_half U]
+  exact isOpen_Iio.preimage h
+
+/-- `(0, ∞)` is not closed in `ℝ`: it is open, nonempty and not everything, and `ℝ` is
+connected. -/
+theorem not_isClosed_Ioi_zero : ¬ IsClosed (Set.Ioi (0 : ℝ)) := by
+  intro h
+  have hc : IsClopen (Set.Ioi (0 : ℝ)) := ⟨h, isOpen_Ioi⟩
+  rcases isClopen_iff.mp hc with he | hu
+  · have h1 : (1 : ℝ) ∈ Set.Ioi (0 : ℝ) := Set.mem_Ioi.mpr one_pos
+    rw [he] at h1; exact h1
+  · have h0 : (0 : ℝ) ∈ Set.Ioi (0 : ℝ) := by rw [hu]; trivial
+    exact lt_irrefl (0 : ℝ) (Set.mem_Ioi.mp h0)
+
+open scoped PhysProof.CrossChartWitness
+
+variable (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+
+/-- The constant gauge `σ(x) = (x, 1)` over a set `U ⊆ ℝ` in the in-tree trivial bundle
+`CrossChartWitness.trivBundle`. The in-tree `LocalSection` asks only that `σ(x)` lie over `x`. -/
+def constSection (U : Set ℝ) :
+    PrincipalBundle.LocalSection (CrossChartWitness.trivBundle (G := G)) U where
+  toFun x _ := (x, 1)
+  in_fiber _ _ := rfl
+
+/-- **Uses the project axiom `PhysProof.LieAlgValued1FormIsSmooth.placeholder` (disclosed;
+through the definitions of `localGaugePotential` and `canonicalConnection`, not through the
+proof).** For every `U ⊆ ℝ`, the coefficient of the in-tree local gauge potential of the
+canonical connection on the trivial bundle, in the constant gauge over `U`, along the tangent
+vector with all coordinates `1`, is the indicator `1_U`. -/
+theorem localGaugePotential_trivBundle_coeff_eq (U : Set ℝ) (x : ℝ) :
+    ((ConnectionForm.localGaugePotential
+        (HorizontalLiftGap.canonicalConnection (CrossChartWitness.trivBundle (G := G)))
+        U (constSection G U)).apply x ⟨x, fun _ => 1⟩).coords 0 = ind U x := by
+  by_cases hx : x ∈ U
+  · simp [ConnectionForm.localGaugePotential, HorizontalLiftGap.canonicalConnection,
+      HorizontalLiftGap.canonicalForm, ind, hx]
+  · simp [ConnectionForm.localGaugePotential, ind, hx, LieAlgebraOf.zero]
+
+/-- **Uses the project axiom `PhysProof.LieAlgValued1FormIsSmooth.placeholder` (disclosed;
+through the definitions).** A live in-tree discontinuity, for every topological group `G`: the
+in-tree `localGaugePotential` of the in-tree canonical connection on the in-tree trivial bundle,
+in the constant gauge over the OPEN half-line `(0, ∞)`, has a coefficient that jumps at `0`. Its
+`smooth` field is supplied by the axiom. Under any reading of `LieAlgValued1FormIsSmooth` that
+entails this coefficient's continuity, the in-tree definition of `localGaugePotential` could not
+be completed for this input. -/
+theorem localGaugePotential_trivBundle_coeff_not_continuous :
+    ¬ Continuous (fun x : ℝ => ((ConnectionForm.localGaugePotential
+        (HorizontalLiftGap.canonicalConnection (CrossChartWitness.trivBundle (G := G)))
+        (Set.Ioi (0 : ℝ)) (constSection G (Set.Ioi (0 : ℝ)))).apply x
+          ⟨x, fun _ => 1⟩).coords 0) := by
+  rw [show (fun x : ℝ => ((ConnectionForm.localGaugePotential
+        (HorizontalLiftGap.canonicalConnection (CrossChartWitness.trivBundle (G := G)))
+        (Set.Ioi (0 : ℝ)) (constSection G (Set.Ioi (0 : ℝ)))).apply x
+          ⟨x, fun _ => 1⟩).coords 0) = ind (Set.Ioi (0 : ℝ)) from
+      funext (localGaugePotential_trivBundle_coeff_eq G _)]
+  exact ind_not_continuous_of_not_isClosed _ not_isClosed_Ioi_zero
+
+/-- **Uses the project axiom `PhysProof.LieAlgValued1FormIsSmooth.placeholder` (disclosed;
+through the definitions).** Twin of mutant M8: in the GLOBAL constant gauge (`U = univ`) the same
+coefficient is the constant `1`, so it is continuous. The jump of
+`localGaugePotential_trivBundle_coeff_not_continuous` comes from the boundary of the patch. -/
+theorem localGaugePotential_trivBundle_univ_coeff_continuous :
+    Continuous (fun x : ℝ => ((ConnectionForm.localGaugePotential
+        (HorizontalLiftGap.canonicalConnection (CrossChartWitness.trivBundle (G := G)))
+        Set.univ (constSection G Set.univ)).apply x ⟨x, fun _ => 1⟩).coords 0) := by
+  rw [show (fun x : ℝ => ((ConnectionForm.localGaugePotential
+        (HorizontalLiftGap.canonicalConnection (CrossChartWitness.trivBundle (G := G)))
+        Set.univ (constSection G Set.univ)).apply x ⟨x, fun _ => 1⟩).coords 0)
+        = ind (Set.univ : Set ℝ) from funext (localGaugePotential_trivBundle_coeff_eq G _)]
+  simp only [ind, Set.indicator_univ]
+  exact continuous_const
+
+end LiveGaugePotential
+
 end PhysProof.S1063LieFormSmooth
 
 end
@@ -658,6 +860,8 @@ end
 #check @PhysProof.S1063LieFormSmooth.opaque1_entailing_continuity_incompatible
 #check @PhysProof.S1063LieFormSmooth.opaque2_entailing_continuity_incompatible
 #check @PhysProof.LieAlgValued1FormIsSmooth.placeholder
+#check @PhysProof.S1063LieFormSmooth.localFieldStrength_coeff_continuous
+#check @PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_coeff_not_continuous
 #check @PhysProof.LieAlgValued2FormIsSmooth.placeholder
 
 /-- At the concrete topological group `Multiplicative ℝ` and the zero tangent vector at `0`. -/
@@ -772,6 +976,17 @@ example : (PhysProof.S1063LieFormSmooth.stepForm1 (Multiplicative ℝ) (-1) ⟨0
 #print axioms PhysProof.S1063LieFormSmooth.step_continuous_discrete_base
 #print axioms PhysProof.S1063LieFormSmooth.stepForm1_not_linear
 #print axioms PhysProof.S1063LieFormSmooth.stepForm2_not_antisymm
+#print axioms PhysProof.S1063LieFormSmooth.curvatureForm_apply_eq_zero
+#print axioms PhysProof.S1063LieFormSmooth.curvatureForm_coeff_continuous
+#print axioms PhysProof.S1063LieFormSmooth.localFieldStrength_apply_eq_zero
+#print axioms PhysProof.S1063LieFormSmooth.localFieldStrength_coeff_continuous
+#print axioms PhysProof.S1063LieFormSmooth.ind_preimage_Iio_half
+#print axioms PhysProof.S1063LieFormSmooth.ind_not_continuous_of_not_isClosed
+#print axioms PhysProof.S1063LieFormSmooth.not_isClosed_Ioi_zero
+#print axioms PhysProof.S1063LieFormSmooth.constSection
+#print axioms PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_coeff_eq
+#print axioms PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_coeff_not_continuous
+#print axioms PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_univ_coeff_continuous
 
 /-! ## Guards: pure kernel (fails the build if any project axiom or `sorry` enters) -/
 
@@ -832,8 +1047,12 @@ assert_pure_kernel PhysProof.S1063LieFormSmooth.step_continuous_indiscrete
 assert_pure_kernel PhysProof.S1063LieFormSmooth.step_continuous_discrete_base
 assert_pure_kernel PhysProof.S1063LieFormSmooth.stepForm1_not_linear
 assert_pure_kernel PhysProof.S1063LieFormSmooth.stepForm2_not_antisymm
+assert_pure_kernel PhysProof.S1063LieFormSmooth.ind_preimage_Iio_half
+assert_pure_kernel PhysProof.S1063LieFormSmooth.ind_not_continuous_of_not_isClosed
+assert_pure_kernel PhysProof.S1063LieFormSmooth.not_isClosed_Ioi_zero
+assert_pure_kernel PhysProof.S1063LieFormSmooth.constSection
 
-/-! ## Guards: the six declarations that use a project axiom, pinned exactly.
+/-! ## Guards: the thirteen declarations that use a project axiom, pinned exactly.
 If a further axiom entered, or the placeholder axiom left, these `#guard_msgs` would fail. -/
 
 /--
@@ -889,3 +1108,66 @@ info: 'PhysProof.S1063LieFormSmooth.lieAlgValued2Form_discontinuous_exists' depe
 -/
 #guard_msgs in
 #print axioms PhysProof.S1063LieFormSmooth.lieAlgValued2Form_discontinuous_exists
+
+/--
+info: 'PhysProof.S1063LieFormSmooth.curvatureForm_apply_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued2FormIsSmooth.placeholder]
+-/
+#guard_msgs in
+#print axioms PhysProof.S1063LieFormSmooth.curvatureForm_apply_eq_zero
+
+/--
+info: 'PhysProof.S1063LieFormSmooth.curvatureForm_coeff_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued2FormIsSmooth.placeholder]
+-/
+#guard_msgs in
+#print axioms PhysProof.S1063LieFormSmooth.curvatureForm_coeff_continuous
+
+/--
+info: 'PhysProof.S1063LieFormSmooth.localFieldStrength_apply_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued2FormIsSmooth.placeholder]
+-/
+#guard_msgs in
+#print axioms PhysProof.S1063LieFormSmooth.localFieldStrength_apply_eq_zero
+
+/--
+info: 'PhysProof.S1063LieFormSmooth.localFieldStrength_coeff_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued2FormIsSmooth.placeholder]
+-/
+#guard_msgs in
+#print axioms PhysProof.S1063LieFormSmooth.localFieldStrength_coeff_continuous
+
+/--
+info: 'PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_coeff_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued1FormIsSmooth.placeholder]
+-/
+#guard_msgs in
+#print axioms PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_coeff_eq
+
+/--
+info: 'PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_coeff_not_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued1FormIsSmooth.placeholder]
+-/
+#guard_msgs in
+#print axioms PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_coeff_not_continuous
+
+/--
+info: 'PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_univ_coeff_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued1FormIsSmooth.placeholder]
+-/
+#guard_msgs in
+#print axioms PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_univ_coeff_continuous
