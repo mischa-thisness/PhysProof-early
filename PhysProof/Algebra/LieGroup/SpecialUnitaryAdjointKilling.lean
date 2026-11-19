@@ -9,7 +9,94 @@ import PhysProof.Util.AssertPureKernel
 /-!
 # `Ad g` as a Lie algebra automorphism of `su(n)` preserving its Killing form
 
-DRAFT HEADER (rewritten after the proofs check).
+For `g` in the in-house special unitary group `SpecialUnitaryGroup n` and Mathlib's real
+Lie subalgebra `suLie n` of `Matrix (Fin n) (Fin n) ℂ` (the skew-Hermitian trace-zero
+matrices, bracket `XY - YX`, from `SpecialUnitaryRealKilling.lean`), this module defines
+
+  `adSuLie g : suLie n ≃ₗ⁅ℝ⁆ suLie n`,   `X ↦ g X g†`,   inverse `X ↦ g† X g`  (`adSuLie`),
+
+a Mathlib Lie algebra equivalence, and connects it to the in-house adjoint action
+`SpecialUnitaryAdjoint.Ad` and to Mathlib's Killing form `κ(X, Y) = tr_ℝ(ad X ∘ ad Y)`.
+
+The hinge has two halves. The bracket law of `adSuLie g` is the in-house
+`SpecialUnitaryAdjoint.Ad_bracket` read on matrices; it rests on
+`(g A g†)(g B g†) = g (A B) g†`, which uses `g† g = 1`. Once `Ad g` is a Mathlib
+`LieEquiv`, invariance of the Killing form is Mathlib's `killingForm_of_equiv_apply`
+(the trace of a conjugated endomorphism is unchanged), and that proof uses no formula
+for `κ`. A second, independent proof goes through `killingForm_suLie_eq_inHouse`
+(`κ = 2n · Re tr(XY)`) and the in-house trace-cyclicity proof
+`SpecialUnitaryAdjoint.killingForm_Ad`.
+
+## What is proved
+
+* Carriers: `ofLieAlg` (the inverse of `SpecialUnitaryRealKilling.toLieAlg`, same
+  matrix), `lie_val` (the bracket of `suLie n` is the commutator), and
+  `ad_eq_lieAlgebra_ad`: the in-house `SpecialUnitaryAdjoint.ad` is Mathlib's
+  `LieAlgebra.ad ℝ (suLie n)` read through `toLieAlg`. With it,
+  `inHouse_killingForm_eq_trace_ad` writes the in-house `2n · Re tr(XY)` as the real trace
+  of `ad X ∘ ad Y` (a restatement of `killingForm_suLie_eq_inHouse`).
+* The automorphism: `adSuLie g` with `adSuLie_toLieAlg` and `adSuLie_ofLieAlg`
+  (compatibility with `SpecialUnitaryAdjoint.Ad`), `adSuLie_symm` (the inverse is
+  `adSuLie g⁻¹`), `adSuLie_one` (`= 1`), `adSuLie_mul` (`adSuLie (g h)` is
+  `adSuLie h` followed by `adSuLie g`), and `lieAlgebra_ad_adSuLie`
+  (`ad (Ad g X) = Ad g ∘ ad X ∘ Ad g⁻¹` for Mathlib's `ad`).
+* Group packaging. The pinned Mathlib has no `Group` or `Monoid` instance on
+  `L ≃ₗ⁅R⁆ L` or on `L →ₗ⁅R⁆ L` (a text search of `Mathlib/` finds none, and instance
+  synthesis of `Mul` on both fails in this module's import closure). This module therefore
+  defines `lieAutSubgroup R L`, the bracket-preserving elements of Mathlib's group
+  `L ≃ₗ[R] L` of linear automorphisms. `mem_lieAutSubgroup_iff` says its elements are
+  exactly the linear equivalences underlying Lie equivalences `L ≃ₗ⁅R⁆ L`. Then
+  `adSuAut n : SpecialUnitaryGroup n →* lieAutSubgroup ℝ (suLie n)` is a group
+  homomorphism (`toLieEquiv_adSuAut` recovers `adSuLie g`), and
+  `adSuRep n : Representation ℝ (SpecialUnitaryGroup n) (suLie n)` is the corresponding
+  monoid hom into `ℝ`-linear endomorphisms, with `adSuRep_lie` (each `adSuRep n g`
+  preserves the bracket) and `adSuRep_suSubmoduleEquiv` (it is the in-house
+  `SpecialUnitaryAdjoint.adRep` transported along the identity-carrier linear equivalence
+  `suSubmoduleEquiv`).
+* Killing form: `killingForm_adSuLie`
+  (`κ(Ad g X, Ad g Y) = κ(X, Y)`, Mathlib route), `killingForm_adSuLie_via_inHouse`
+  (the same statement, in-house route), `killingForm_lieAut` (every element of
+  `lieAutSubgroup R L`, for a finite free `R`-module `L`, preserves `κ`; this is
+  `killingForm_of_equiv_apply` applied to `toLieEquiv e`) and `killingForm_adSuAut`.
+
+## Controls (SU(2), with the in-house `diagI = diag(-i, i)`, `-1` and generator `T₁`)
+
+* Non-triviality: `adSuLie diagI` sends `T₁` to `-T₁ ≠ T₁` (`adSuLie_diagI_T₁_ne`), so
+  `adSuLie_diagI_ne_one` and `adSuAut_ne_one`. `killingForm_adSuLie_diagI_T₁` evaluates
+  `κ(Ad diagI T₁, Ad diagI T₁) = -2` at a point that `Ad diagI` moves.
+* Non-injectivity: `adSuLie_negOne` (`Ad(-1) = 1`), hence `adSuAut_not_injective` and
+  `adSuRep_not_injective`.
+* The bracket law is load-bearing for Killing invariance: the real-linear automorphism
+  `scaleTwo : X ↦ 2X` of `su(2)` changes `κ(H, H)` from `-8` to `-32` at
+  `H = diag(i, -i)` (`scaleTwo_changes_killingForm`), so the claim "every real-linear
+  automorphism preserves `κ`" is false (`not_forall_linearEquiv_preserves_killingForm`) and
+  `scaleTwo ∉ lieAutSubgroup` (`scaleTwo_not_mem_lieAutSubgroup`).
+* The inverse needs `g⁻¹`: for the quarter turn `q = exp((π/2) T₃)`, `q² = diagI`
+  (`quarterTurn_mul_self`) and `(adSuLie q).symm ≠ adSuLie q` (`adSuLie_symm_ne_self`).
+  For `diagI` itself the two agree, because `diagI² = -1` acts trivially.
+* Degenerate model: on `SU(1)` every `adSuLie g` is `1` (`adSuLie_su_one`), because
+  `su(1) = 0`. Every general statement above also holds for an identity action there; the
+  SU(2) controls are what separate `adSuLie` from the identity.
+
+## What is not proved here
+
+* The kernel of `adSuAut 2` is shown to contain `-1`; that it is exactly `{±1}`, and that
+  the image is all of the Lie automorphism group of `su(2)` or is `SO(3)`, are not proved
+  here. The tree's double cover `SU2_double_covers_SO3` in `SpecialOrthogonalGroup.lean`
+  is stated through private declarations and is not linked to this module.
+* Whether `adSuAut n` is onto `lieAutSubgroup ℝ (suLie n)` is not addressed. (Classically
+  it is not onto for `n ≥ 3`, where `X ↦ X̄` is an outer automorphism; that statement is
+  cited, not proved here.)
+* No continuity or smoothness of `g ↦ adSuAut n g`, and no operator identity
+  `Ad(exp X) = exp(ad X)`; `lieAutSubgroup` carries no topology.
+* `lieAutSubgroup` is a stand-in defined here, not a Mathlib API.
+* The identity placeholders `PhysProof.adjointAction`, `PhysProof.adjointRep` and the
+  structure `PhysProof.AdjointRep` named in the header of `SpecialUnitaryAdjoint.lean` are
+  neither changed nor rewired. Nothing in the tree consumes this module yet.
+
+Instance note: as in `SpecialUnitaryRealKilling.lean`, this file enables Mathlib's
+non-global `LieRing.ofAssociativeRing` locally at priority 100. No global instance is
+added.
 -/
 
 noncomputable section
@@ -51,6 +138,14 @@ theorem ad_eq_lieAlgebra_ad (X Y : suLie n) :
   apply Subtype.ext
   rw [LieAlgebra.ad_apply, toLieAlg_val, lie_val, SpecialUnitaryAdjoint.ad_val, toLieAlg_val,
     toLieAlg_val]
+
+/-- With `ad_eq_lieAlgebra_ad`: the in-house `κ(X, Y) = 2n · Re tr(XY)` is the real trace of
+`ad X ∘ ad Y` on `suLie n`. This restates `killingForm_suLie_eq_inHouse` through Mathlib's
+`killingForm_apply_apply`. -/
+theorem inHouse_killingForm_eq_trace_ad (X Y : suLie n) :
+    SpecialUnitaryGroup.killingForm n (toLieAlg X) (toLieAlg Y) =
+      LinearMap.trace ℝ (suLie n) (LieAlgebra.ad ℝ (suLie n) X ∘ₗ LieAlgebra.ad ℝ (suLie n) Y) := by
+  rw [← killingForm_suLie_eq_inHouse, killingForm_apply_apply]
 
 /-! ## `Ad g` on `suLie n` -/
 
@@ -247,7 +342,8 @@ theorem adSuRep_suSubmoduleEquiv (g : SpecialUnitaryGroup n)
     adSuRep n g (suSubmoduleEquiv n M) =
       suSubmoduleEquiv n (SpecialUnitaryAdjoint.adRep n g M) := rfl
 
-/-- `Ad g` preserves the Killing form, read through the homomorphism `adSuAut`. -/
+/-- `Ad g` preserves the Killing form, read through the representation `adSuRep`; the proof
+is `killingForm_lieAut` at the group element `adSuAut n g`. -/
 theorem killingForm_adSuAut (g : SpecialUnitaryGroup n) (X Y : suLie n) :
     killingForm ℝ (suLie n) (adSuRep n g X) (adSuRep n g Y) = killingForm ℝ (suLie n) X Y :=
   killingForm_lieAut (adSuAut n g) X Y
@@ -414,6 +510,7 @@ assert_pure_kernel toLieAlg_ofLieAlg
 assert_pure_kernel ofLieAlg_toLieAlg
 assert_pure_kernel lie_val
 assert_pure_kernel ad_eq_lieAlgebra_ad
+assert_pure_kernel inHouse_killingForm_eq_trace_ad
 assert_pure_kernel adSuLinear
 assert_pure_kernel adSuLinear_val
 assert_pure_kernel adSuLinear_lie
@@ -472,6 +569,7 @@ assert_pure_kernel SU2Control.adSuLie_symm_ne_self
 #print axioms killingForm_adSuLie_via_inHouse
 #print axioms killingForm_adSuAut
 #print axioms ad_eq_lieAlgebra_ad
+#print axioms inHouse_killingForm_eq_trace_ad
 #print axioms lieAlgebra_ad_adSuLie
 #print axioms mem_lieAutSubgroup_iff
 #print axioms adSuRep_suSubmoduleEquiv
