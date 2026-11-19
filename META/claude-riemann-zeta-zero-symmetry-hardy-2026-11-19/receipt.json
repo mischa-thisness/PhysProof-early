@@ -1,0 +1,248 @@
+{
+ "task": "claude-riemann-zeta-zero-symmetry-hardy-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/riemann-zeta-zero-symmetry-hardy-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/ComplexAnalysis/ZetaZeroSymmetry.lean",
+   "sha256": "a1d8e83dee25219b4b0fafcab5ee4c5acbd166b40433b6c30a0155e56b77d90b",
+   "lines": 517
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-riemann-zeta-zero-symmetry-hardy-2026-11-19 PhysProof/Analysis/ComplexAnalysis/ZetaZeroSymmetry.lean --olean",
+   "exit_code": 0,
+   "output_tail": "Repair round, final check of the committed file. No warning or error lines (grep -ciE 'warning|error|sorry' = 0); 12 '#print axioms' outputs, all [propext, Classical.choice, Quot.sound]. Tail:\n Classical.choice,\n Quot.sound]\n'PhysProof.ZetaZeroSymmetry.riemannZeta_ofReal_lt_zero_of_mem_Ioo_neg_two_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ZetaZeroSymmetry.reflection_iff_needs_both_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZetaZeroSymmetry.negativity_fails_below_neg_two' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-riemann-zeta-zero-symmetry-hardy-2026-11-19 .scratch-work/RepairMutants.lean  (untracked scratch; imports the module via the --olean overlay)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/RepairMutants.lean:9:53: error: linarith failed to find a contradiction\ns : ℂ\nhs : s ∈ criticalZeros\nh : s.re = 1 / 2\n⊢ False\nfailed\n.scratch-work/RepairMutants.lean:15:20: error: unsolved goals\n⊢ riemannZeta (1 / 2 + 565389 / 40000 * I) = 0\n.scratch-work/RepairMutants.lean:21:53: error: unsolved goals\nt : ℝ\nht : riemannZeta (1 / 2 + ↑t * I) = 0\n⊢ 1 ≤ 2⁻¹\n(plus one header-style warning, since the scratch file has no module docstring)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-riemann-zeta-zero-symmetry-hardy-2026-11-19 .scratch-work/Mutants.lean  (first round; untracked scratch)",
+   "exit_code": 1,
+   "output_tail": "first round, unchanged: M1-M4 fail (linarith / unsolved goals); see controls"
+  },
+  {
+   "command": "python3 scripts/detect-unwitnessed-structure.py --summary  (worker tree, repair round; JSON restored with git checkout)",
+   "exit_code": 0,
+   "output_tail": "11 binder sites in 1 files structure NontrivialZetaZero (PhysProof/Targets/RiemannHypothesis.lean:219). Same row as the first round, which matched the base without the new file. Row unchanged."
+  },
+  {
+   "command": "grep -c NontrivialZetaZero PhysProof/Analysis/ComplexAnalysis/ZetaZeroSymmetry.lean",
+   "exit_code": 1,
+   "output_tail": "0 (no mention, binder, def, instance or abbrev of that structure; no import under PhysProof.Targets; riemann_hypothesis_axiom not used)"
+  }
+ ],
+ "axioms": {
+  "riemannZeta_one_sub_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "criticalZeros_inter_abs_im_le_finite": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "offLine_criticalZero_four_distinct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hardyZ_zero_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hardyZ_zero_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_zero_on_critical_line_iff_exists_hardyZ_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_zero_mem_Ioc_iff_exists_hardyZ_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "riemannZeta_neg_of_mem_Ioo_neg_two_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "riemannZeta_ofReal_lt_zero_of_mem_Ioo_neg_two_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "reflection_iff_needs_both_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "negativity_fails_below_neg_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "forall_nodup_iff_not_exists_zero_on_critical_line": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "assert_pure_kernel_guards": 25,
+ "controls": [
+  {
+   "name": "reflection_iff_needs_both_bounds",
+   "kind": "kernel-checked refutation of two mutants",
+   "expected": "the reflection iff is false with either strip bound dropped",
+   "observed": "proved: at s = -2 (re s < 1, 0 < re s fails) zeta(-2) = 0 but zeta(3) != 0; at s = 3 (0 < re s, re s < 1 fails) zeta(1-3) = zeta(-2) = 0 but zeta(3) != 0"
+  },
+  {
+   "name": "Mutants.lean M1: reflection iff with 0 < re s dropped",
+   "kind": "compile-fail mutant",
+   "expected": "fail: the missing bound 0 < re s cannot be supplied",
+   "observed": "error: linarith failed to find a contradiction (goal False from s.re <= 0, s.re < 1); the claim itself is refuted by reflection_iff_needs_both_bounds"
+  },
+  {
+   "name": "Mutants.lean M2: 0 <= hardyZ 0 (sign flipped)",
+   "kind": "compile-fail mutant",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction (from hardyZ 0 <= -1); hardyZ_zero_neg proves the negation"
+  },
+  {
+   "name": "Mutants.lean M3: re zeta(-3) < 0 via the (-2,0) theorem",
+   "kind": "compile-fail mutant",
+   "expected": "fail at the hypothesis -2 < -3",
+   "observed": "error: unsolved goals |- False (norm_num on -2 < -3); negativity_fails_below_neg_two proves the claim false (zeta(-3) = 1/120)"
+  },
+  {
+   "name": "Mutants.lean M4: four-distinct with re s != 1/2 dropped",
+   "kind": "compile-fail mutant (proof attempt only; not a refutation)",
+   "expected": "fail: offLine_criticalZero_four_distinct cannot be applied without re s != 1/2",
+   "observed": "error: linarith failed to find a contradiction (h : s.re = 1/2). This shows only that this proof attempt fails. Whether the weakened statement is false is decided by forall_nodup_iff_not_exists_zero_on_critical_line: it is false exactly when a critical-line zero exists, which is Hardy 1914 (cited, not derived). The first-round receipt and module header presented this as kernel-checked; the repair round corrected that."
+  },
+  {
+   "name": "not_nodup_of_re_eq_half / one_sub_conj_eq_self_iff",
+   "kind": "kernel-checked collapse control",
+   "expected": "on re s = 1/2 the quadruple collapses, for every such s, zero or not",
+   "observed": "proved: 1 - conj s = s iff re s = 1/2, so [s, conj s, 1-s, 1-conj s] is not Nodup on the line. This alone does not refute the weakened four-distinct statement (that needs a zero on the line)."
+  },
+  {
+   "name": "forall_nodup_iff_not_exists_zero_on_critical_line",
+   "kind": "kernel-checked equivalence; the refutation step is cited",
+   "expected": "dropping re s != 1/2 from offLine_criticalZero_four_distinct is equivalent to: no zero of zeta on the critical line",
+   "observed": "proved (pure kernel). The right side is false by Hardy 1914 (cited, not derived), so re s != 1/2 cannot be dropped, with that last step resting on the citation. The kernel does not refute the weakened statement on its own."
+  },
+  {
+   "name": "RepairMutants.lean M5: refute the weakened statement in-kernel with the cited first ordinate",
+   "kind": "compile-fail mutant (honesty control)",
+   "expected": "fail: the kernel cannot certify a critical-line zero",
+   "observed": "error: unsolved goals |- riemannZeta (1 / 2 + 565389 / 40000 * I) = 0 (norm_num cannot evaluate zeta at 1/2 + 14.134725 i)"
+  },
+  {
+   "name": "RepairMutants.lean M6: prove the weakened statement via 'no line zero' using non-vanishing on re >= 1",
+   "kind": "compile-fail mutant",
+   "expected": "fail: the non-vanishing theorem needs re s >= 1, and the line has re = 1/2",
+   "observed": "error: unsolved goals |- 1 <= 2^-1"
+  },
+  {
+   "name": "example at s = 1/4",
+   "kind": "kernel-checked control (zero hypothesis needed)",
+   "expected": "without the zero hypothesis a real point off the line gives a duplicate",
+   "observed": "proved: conj (1/4) = 1/4, list not Nodup"
+  },
+  {
+   "name": "negativity_fails_below_neg_two",
+   "kind": "kernel-checked refutation",
+   "expected": "-2 < sigma cannot be dropped",
+   "observed": "proved: zeta(-3) = 1/120 > 0 from Mathlib's riemannZeta_neg_nat_eq_bernoulli' and bernoulli'_four"
+  },
+  {
+   "name": "example zeta(-1) = -1/12",
+   "kind": "instance cross-check",
+   "expected": "Mathlib's Bernoulli value agrees in sign with the (-2,0) theorem at sigma = -1",
+   "observed": "proved: zeta(-1) = -1/12 and re zeta(-1) < 0"
+  }
+ ],
+ "declarations": [
+  "criticalZeros",
+  "mem_criticalZeros",
+  "ne_neg_natCast_of_re_pos",
+  "functionalEquation_factor_ne_zero",
+  "riemannZeta_one_sub_eq_zero_iff",
+  "one_sub_mem_iff",
+  "conj_mem_iff",
+  "one_sub_conj_mem_iff",
+  "criticalZeros_inter_abs_im_le_finite",
+  "one_sub_conj_eq_self_iff",
+  "offLine_criticalZero_four_distinct",
+  "not_nodup_of_re_eq_half",
+  "forall_nodup_iff_not_exists_zero_on_critical_line",
+  "example #1",
+  "forall_re_eq_half_iff_forall_re_le_half",
+  "hardyZ_zero_eq",
+  "hardyZ_zero_le_neg_one",
+  "hardyZ_zero_neg",
+  "exists_zero_of_hardyZ_nonneg",
+  "exists_zero_on_critical_line_iff_exists_hardyZ_nonneg",
+  "exists_zero_mem_Ioc_iff_exists_hardyZ_nonneg",
+  "mem_criticalZeros_of_hardyZ_eq_zero",
+  "riemannZeta_neg_of_mem_Ioo_neg_two_zero",
+  "riemannZeta_neg_of_mem_Ioo_neg_two_one",
+  "riemannZeta_ofReal_lt_zero_of_mem_Ioo_neg_two_one",
+  "reflection_iff_needs_both_bounds",
+  "negativity_fails_below_neg_two",
+  "example #2",
+  "example #3"
+ ],
+ "declarations_count": 29,
+ "declaration_cap": 30,
+ "root_import": "PhysProof.Analysis.ComplexAnalysis.ZetaZeroSymmetry",
+ "targets_status": {
+  "criticalZeros": "delivered (def)",
+  "riemannZeta_one_sub_eq_zero_iff": "delivered; prefactor lemma functionalEquation_factor_ne_zero",
+  "one_sub_mem / conj_mem / one_sub_conj_mem": "delivered as iffs: one_sub_mem_iff, conj_mem_iff, one_sub_conj_mem_iff",
+  "criticalZeros_inter_abs_im_le_finite": "delivered",
+  "offLine_criticalZero_four_distinct": "delivered (List.Nodup of the four points)",
+  "hardyZ_zero_neg": "delivered, via hardyZ_zero_eq (Z 0 = re zeta(1/2)) and hardyZ_zero_le_neg_one",
+  "exists_zero_on_critical_line_iff_exists_hardyZ_nonneg": "delivered, plus exists_zero_of_hardyZ_nonneg (zero at height in (0,|t|]) and the height-bounded exists_zero_mem_Ioc_iff_exists_hardyZ_nonneg",
+  "riemannZeta_neg_of_mem_Ioo_neg_two_zero": "delivered, plus the (-2,1) combination and its ComplexOrder form",
+  "controls": "delivered (strip bounds, collapse on re = 1/2, zero hypothesis, -2 < sigma); the re s != 1/2 control is an equivalence with 'no critical-line zero', whose falsity is cited (Hardy 1914)"
+ },
+ "limitations": [
+  "No zero of zeta is exhibited. The Hardy-Z criterion is an equivalence; Hardy's 1914 theorem (infinitely many zeros on the line) and the smallest positive ordinate ~14.1347 are cited, not derived.",
+  "Finiteness below each height carries no count; the Riemann-von Mangoldt asymptotic is not proved.",
+  "hardyZ_zero_eq / hardyZ_zero_le_neg_one / hardyZ_zero_neg are statements at t = 0 only. Z 0 <= -1 rests on the in-tree bound re zeta(1/2) <= -1 (ZetaRealAxisNegative); the true value ~ -1.4604 is cited, not derived.",
+  "forall_re_eq_half_iff_forall_re_le_half is a reformulation by the reflection; neither side is proved and nothing here is progress on the Riemann hypothesis.",
+  "Everything is stated over Mathlib's riemannZeta; the producer version over the target structure for nontrivial zeros was deferred by the scout critic and is not attempted (no binder or witness of it is added).",
+  "offLine_criticalZero_four_distinct may have no instances: no zero with re s != 1/2 is known, and under the Riemann hypothesis its hypotheses are never met. It records the shape such a zero would have to take.",
+  "That re s != 1/2 cannot be dropped from offLine_criticalZero_four_distinct is kernel-checked only as an equivalence with 'zeta has no critical-line zero' (forall_nodup_iff_not_exists_zero_on_critical_line); the falsity of that side is Hardy 1914, cited, not derived."
+ ],
+ "uncertainty": "Low for the Lean content: the file elaborates with no warnings against main (lean-check.sh against the current main build) and every public theorem's axioms are propext, Classical.choice, Quot.sound. Moderate for integration only in the usual sense: the check used main's build through lean-check.sh, not a full lake build of the merged tree. The ZetaRealAxisNegative scope line ('-2 < sigma < 0 NOT proved here') still reads true of that module; updating records that cite it is the integrator's call.",
+ "events_emitted": 15,
+ "events_note": "Counted in the main checkout's JOURNAL/events/1062/ by investigation_id. First round (11): strategy, insight, code, discovery, pattern, explain(d1), connection(d1), struggle(d1), proved, an automatic figure event after proved, and a discovery correcting the analogy-confidence scale (strategy and insight were rated 4 on a 1-5 scale instead of 0-100). Repair round (4): a discovery on the kernel-checked mislabel and its fix; a depth-1 discovery correcting the explain event 8d8a85ae (one reading Z t >= 0 certifies a zero at height <= |t|; certifying none up to T needs Z < 0 on all of [-T, T]); a depth-1 discovery correcting the connection event d0560744 (self-adjointness gives a real spectrum, which is RH itself, and does not give the gamma -> -gamma symmetry the conjugation symmetry requires); a pattern on controls that need an inhabited set.",
+ "axioms_note": "The axioms map lists the 12 #print axioms lines in the file. All 25 public declarations (every theorem and the def) also carry an assert_pure_kernel guard, which fails elaboration on any axiom outside propext, Classical.choice, Quot.sound; the file elaborates, so all 25 are pure kernel. The one private helper is used only by guarded theorems.",
+ "repair_round": {
+  "base_commit": "fedabdcaf6ac30660a12ac62508b69a658f13238",
+  "fixed": [
+   "major (claims): the header listed 're s != 1/2 cannot be dropped' under 'Controls (kernel-checked)', and not_nodup_of_re_eq_half's docstring said the same; the kernel only shows the collapse on the line. Fixed by adding forall_nodup_iff_not_exists_zero_on_critical_line (the weakened statement iff no critical-line zero, pure kernel), citing Hardy 1914 for the refutation step, and labelling each control as kernel-checked or citation-completed.",
+   "minor (claims): offLine_criticalZero_four_distinct's docstring and header entry now say that no off-line zero is known and that under RH the theorem has no instances.",
+   "minor (feed): explain event 8d8a85ae overstated the height-bounded criterion; corrected by a discovery event.",
+   "minor (feed): connection event d0560744 conflated a real spectrum with the conjugation symmetry; corrected by a discovery event."
+  ],
+  "declarations_added": 1,
+  "statements_weakened": 0
+ }
+}
