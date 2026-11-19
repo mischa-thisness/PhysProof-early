@@ -5,12 +5,12 @@
  "branch": "claude/sat3-popper-cell-binomial-2026-11-19",
  "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
  "toolchain": "leanprover/lean4:v4.36.0-rc2",
- "module_commit": "the repair-round commit that carries this receipt version (parent e6621cc6c); round-1 module commit c0168bebd",
+ "module_commit": "the review-round-2 commit that carries this receipt version (parent 80a95caf9); repair-round commit 80a95caf9; round-1 module commit c0168bebd",
  "files": [
   {
    "path": "PhysProof/Validation/SATPopperCellBinomial.lean",
-   "sha256": "24a4647759d7a335e456ec205f86d1f260efca252c9cbca97e2cc3247c1bef87",
-   "lines": 942
+   "sha256": "6d368cfe6e67ac2a27edf7b4d97e26f2bb8eba5d56420b34017b92de36e5a48c",
+   "lines": 949
   }
  ],
  "root_import": "PhysProof.Validation.SATPopperCellBinomial",
@@ -117,6 +117,21 @@
    "command": "lean-check.sh <worktree> .scratch-work/Mutants2.lean (repair round; three false variants)",
    "exit_code": 1,
    "output_tail": "Mutants2.lean:5:71: error: unsolved goals ⊢ False | 10:61: error: unsolved goals ⊢ False | 14:83: error: unsolved goals ⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sat3-popper-cell-binomial-2026-11-19 PhysProof/Validation/SATPopperCellBinomial.lean (review round 2; the check now applies weak.linter.mathlibStandardSet)",
+   "exit_code": 0,
+   "output_tail": "no warning lines and no error lines (grep -ci 'warning' = 0, grep -ci 'error' = 0). #print axioms lines: hitFraction_eq, tailFraction_le, popper_hitFraction_lt, popper_tail_le_markov_form, sat_popper_cell_binomial_verdict each depend on axioms: [propext, Classical.choice, Quot.sound]; last lines: 'count_mem_popper_band_iff : ∀ (c : ℕ), ↑c ∈ Set.Icc 0 (999 / 1000) ↔ c = 0' and 'tail_bands_le_43_not_certified : ∀ K ≤ 43, ¬↑(Nat.choose 200 (K + 1)) * (85 / 1000) ^ (K + 1) < 1 / 1000'; all 47 assert_no_sorry and 47 assert_pure_kernel guards pass silently"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sat3-popper-cell-binomial-2026-11-19 PhysProof/Validation/SATPopperCellBinomial.lean --olean && /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sat3-popper-cell-binomial-2026-11-19 .scratch-work/AxiomsDump3.lean (review round 2; imports the module, #print axioms for all 47 guarded declarations, plus #check @union_bound_strict_example)",
+   "exit_code": 0,
+   "output_tail": "olean run: no warning lines; dump run: no warning or error lines; 47 of 47 declarations depend on axioms [propext, Classical.choice, Quot.sound]; union_bound_strict_example : hitFraction {true} 2 = 3 / 4 ∧ hitFraction {true} 2 < ↑2 * (↑{true}.card / ↑(Fintype.card Bool)) (statement unchanged by the line break)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sat3-popper-cell-binomial-2026-11-19 .scratch-work/ll/NoLongLineSuppr.lean (scratch copy with `set_option linter.style.longLine false` deleted; measurement only, not committed)",
+   "exit_code": 0,
+   "output_tail": "13 longLine warnings, all at lines 3-147, i.e. inside the /- @dashboard -/, /- PLAIN -/ and /- REFERENCES -/ header blocks (one field per line, read by scripts; desc is one line of about 2.9k characters); no longLine warning at any line from the module docstring onward"
   }
  ],
  "axioms": {
@@ -345,12 +360,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "count_mem_popper_band_iff": [
+  "PhysProof.SatPopperCell.count_mem_popper_band_iff": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "tail_bands_le_43_not_certified": [
+  "PhysProof.SatPopperCell.tail_bands_le_43_not_certified": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -508,7 +523,7 @@
   "Not added to PhysProof.lean (integrator: root_import above); Omnibus.lean / data/validation-omnibus.json not regenerated (integrator); .sorry-db untouched (pre-commit sorry-db-guard WARN only)."
  ],
  "uncertainty": "Low for the kernel content: every declaration is closed, sorry-free and depends only on propext, Classical.choice and Quot.sound. The empirical reading (that the 200 sampled formulas were iid model W and the solver counted correctly) carries whatever uncertainty attaches to Python's seeded PRNG and the self-tested DPLL; the module states it and proves nothing about it.",
- "events_emitted": 12,
+ "events_emitted": 15,
  "events": [
   "strategy SATPopperCellBinomial",
   "insight SATPopperCellBinomial",
@@ -519,9 +534,12 @@
   "pattern SATPopperCellBinomial",
   "struggle SATPopperCellBinomial (depth 1; emit.sh printed SCHEMA_WARN 'struggle is deprecated', rc 0)",
   "proved sat_popper_cell_binomial_verdict (local check, pending integration)",
+  "figure celebration_sat_popper_cell_binomial_verdict (added by emit.sh after the proved event)",
   "discovery SATPopperCellBinomial (repair round: dangling count_mem_popper_band_iff promoted to a named guarded theorem)",
   "calibration SATPopperCellBinomial (repair round: correction, Mathlib formalizes Markov; this module does not invoke it)",
-  "proved tail_bands_le_43_not_certified (repair round; local check, pending integration)"
+  "proved tail_bands_le_43_not_certified (repair round; local check, pending integration)",
+  "figure celebration_tail_bands_le_43_not_certified (added by emit.sh after the proved event)",
+  "discovery SATPopperCellBinomial (review round 2, event e3f08154-a22d-4f61-8a88-a071ba97ca5d, 492 characters, --plg-conf 80: correction of the struggle event's 'a first moment gives no tail')"
  ],
  "module_commit_round1": "c0168bebd0ae24749684fdec9d4ede576f759b76",
  "repair_round": {
@@ -533,5 +551,31 @@
    "claims minor: 'narrowest band' was concluded from the k = 44 case alone. Strengthened rather than weakened: new theorem tail_bands_le_43_not_certified proves all 44 cases K ≤ 43; tail_band_43_not_certified's docstring now says it is the single case k = 44; NARRATIVE and desc point to the new theorem and scope the claim to the constant 0.085."
   ]
  },
- "declarations_note": "49 declarations: 47 guarded by assert_no_sorry and assert_pure_kernel (listed in axioms); the two empty inductive test types Sat3PopperCellTest and Sat3TailBandN60A55Test carry no guards and depend on no axioms."
+ "declarations_note": "49 declarations: 47 guarded by assert_no_sorry and assert_pure_kernel (listed in axioms); the two empty inductive test types Sat3PopperCellTest and Sat3TailBandN60A55Test carry no guards and depend on no axioms.",
+ "module_commit_repair_round": "80a95caf93a9218dbab8d1741e2fc01a472cb358",
+ "events_emitted_measurement": "15 JSON files in /home/mischa/projects/PhysProof/JOURNAL/events/1062 whose investigation_id is claude-sat3-popper-cell-binomial-2026-11-19: strategy 1, insight 1, discovery 3, code 1, explain 1, connection 1, pattern 1, struggle 1, proved 2, figure 2, calibration 1. The repair-round receipt said 12: it omitted the two figure events (celebration_sat_popper_cell_binomial_verdict, celebration_tail_bands_le_43_not_certified) that emit.sh adds after a proved event, and the review-round-2 correction did not exist yet.",
+ "review_round_2": {
+  "base_commit": "80a95caf93a9218dbab8d1741e2fc01a472cb358",
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "Dashboard desc (line 9) and the Sat3TailBandN60A55Test instance docstring said the [0, 16.81] expectation ceiling is something 'a first moment does not turn/convert into a tail bound'. Read literally that is false: Markov's inequality is exactly such a conversion, it only gives a useless level here. It also contradicted the popper_tail_le_markov_form docstring.",
+    "fix": "Both passages reworded, and the same clause added to the NARRATIVE THE BANDS paragraph: from the ceiling 16.81, Markov's inequality gives only P(count ≥ 17) ≤ 16.81/17 ≈ 0.99, a tail bound at a useless level, and at 10⁻³ no band [0, K] with K < 200, since 16.81/k ≥ 0.084 for every k ≤ 200. The desc marks this as arithmetic only (Markov is not invoked in the module). Numbers checked with exact fractions: 16.81/17 = 0.98882, 16.81/200 = 0.08405, the true ceiling 200·2^60·(7/8)^330 = 16.8069 < 16.81 (sat3_expected_count_n60_a55_lt). No theorem changed. The struggle event (95e0504c-79d7-40aa-b86c-24bb2c3c457f) carries the same wording and is append-only; the reviewer said it needs no action, but one discovery correction was emitted anyway (e3f08154-a22d-4f61-8a88-a071ba97ca5d, 492 characters), so the feed does not keep the false absolute uncorrected."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "receipt.json axioms map keyed count_mem_popper_band_iff and tail_bands_le_43_not_certified by bare names; the other 45 keys are fully qualified.",
+    "fix": "Renamed to PhysProof.SatPopperCell.count_mem_popper_band_iff and PhysProof.SatPopperCell.tail_bands_le_43_not_certified, values unchanged; all 47 keys now start with PhysProof.SatPopperCell. and match the #print axioms names of the AxiomsDump3 run."
+   }
+  ],
+  "check_warning_fixes": [
+   "The updated lean-check.sh (weak.linter.mathlibStandardSet) reported one warning on 80a95caf9: linter.style.header at line 153, the module docstring must come before the set_option lines. Fixed by moving the three set_option lines (autoImplicit, relaxedAutoImplicit, linter.style.longLine) to just after the module docstring, before the namespace. The check output on the committed file has no warning lines.",
+   "The file keeps `set_option linter.style.longLine false`, the idiom carried by 266 files under PhysProof/ including SATHardnessTest.lean. Measured with the suppression deleted in a scratch copy: all 13 longLine hits fall in the script-read header blocks (lines 3-147), which are one field per line. Three lines after the header ran past 100 characters (two module-docstring table rows and one statement line of union_bound_strict_example); they were shortened (table text) or broken (statement, whitespace only; #check shows the same type), so from the module docstring onward no line exceeds 100 characters."
+  ],
+  "commit_messages": "No issue concerned a commit message; pushed messages c0168bebd, e6621cc6c and 80a95caf9 stand as written.",
+  "events_count_correction": "The repair-round receipt recorded events_emitted 12; measured by investigation_id it was 14 at that point (two emit.sh figure events uncounted). Now 15 with the review-round-2 correction.",
+  "not_changed": "No theorem statement, proof, guard or declaration was added, removed or changed in meaning; no sorry; SATHardnessTest.lean and other non-owned paths untouched."
+ }
 }

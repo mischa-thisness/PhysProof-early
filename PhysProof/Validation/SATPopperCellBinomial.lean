@@ -6,7 +6,7 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: sat_hardness_test, random_sat_first_moment
-desc: The Popper cell of Validation/SATHardnessTest.lean (200 random 3-SAT formulas at n = 60, α = 7, none satisfiable) rested on a cited step, "Markov's inequality itself is cited, not formalized" (sat3_markov_falsifier). This module does that step by counting. Two hundred independent uniform draws from a finite type A are one uniform point of the function type Fin 200 → A, so the probability that the sample hits a set S is a ratio of finite cardinalities. Proved for every finite type A, every S ⊆ A and every N (no nonemptiness or size hypotheses) — (i) hitTuples_card and hitFraction_eq: exactly |A|^N − (|A| − |S|)^N tuples hit S, a fraction of exactly 1 − (1 − |S|/|A|)^N; (ii) one_sub_one_sub_pow_le: 1 − (1 − p)^N ≤ N·p for every p ≤ 2 (Bernoulli via Mathlib's one_add_mul_le_pow), so the hit fraction is at most N·|S|/|A|; (iii) tailTuples_card_le and tailFraction_le: at most C(N,k)·|S|^k·|A|^(N−k) tuples hit S at least k times (union over the k-subsets of positions). Specialized to model W (S = RandomSAT.satisfiable 60 420): popper_hitFraction_eq gives the exact 1 − (1 − satProb 60 420)^200, popper_hitFraction_lt bounds it below 10⁻³ through satProb_le and first_moment_n60_alpha7, and popper_tail_le_markov_form proves, for every k ≥ 1, the inequality P(count ≥ k) ≤ E/k that sat3_markov_falsifier used, with E = 200·2^60·(7/8)^420 the first-moment ceiling, as a union bound (P(count ≥ k) ≤ E^k), not through Markov's inequality (Mathlib's measure-theoretic MeasureTheory.mul_meas_ge_le_lintegral₀ is not invoked; this finite counting model is not connected to it). Sat3PopperCellTest registers the α = 7 count row against the band [0, 0.999], and popper_band_exit_fraction_lt proves that a count leaves that band exactly when some sampled formula is satisfiable, an event of probability below 10⁻³ under model W. At α = 5.5, a55_tailFraction_lt gives P(count ≥ 45) ≤ C(200,45)·0.085^45 < 10⁻³, and Sat3TailBandN60A55Test registers that count row against [0, 44], not against the row's expectation band [0, 16.81], which a first moment does not turn into a tail bound. Controls: the level 10⁻⁴ is not certified (the ceiling is 1.014·10⁻⁴), no band [0, K] with K ≤ 43 is certified at 10⁻³ with the constant satProb 60 330 ≤ 0.085 (tail_bands_le_43_not_certified, all 44 cases evaluated), Bernoulli fails without p ≤ 2 (p = 4, N = 3), and the union bound is not an equality in general (exact 3/4 against the bound 1 at |A| = 2, |S| = 1, N = 2). That the sampler scripts/sat-hardness.py draws iid model-W formulas, and that its DPLL solver reports satisfiability correctly, are empirical assumptions, not theorems. Zero sorrys, zero axioms.
+desc: The Popper cell of Validation/SATHardnessTest.lean (200 random 3-SAT formulas at n = 60, α = 7, none satisfiable) rested on a cited step, "Markov's inequality itself is cited, not formalized" (sat3_markov_falsifier). This module does that step by counting. Two hundred independent uniform draws from a finite type A are one uniform point of the function type Fin 200 → A, so the probability that the sample hits a set S is a ratio of finite cardinalities. Proved for every finite type A, every S ⊆ A and every N (no nonemptiness or size hypotheses) — (i) hitTuples_card and hitFraction_eq: exactly |A|^N − (|A| − |S|)^N tuples hit S, a fraction of exactly 1 − (1 − |S|/|A|)^N; (ii) one_sub_one_sub_pow_le: 1 − (1 − p)^N ≤ N·p for every p ≤ 2 (Bernoulli via Mathlib's one_add_mul_le_pow), so the hit fraction is at most N·|S|/|A|; (iii) tailTuples_card_le and tailFraction_le: at most C(N,k)·|S|^k·|A|^(N−k) tuples hit S at least k times (union over the k-subsets of positions). Specialized to model W (S = RandomSAT.satisfiable 60 420): popper_hitFraction_eq gives the exact 1 − (1 − satProb 60 420)^200, popper_hitFraction_lt bounds it below 10⁻³ through satProb_le and first_moment_n60_alpha7, and popper_tail_le_markov_form proves, for every k ≥ 1, the inequality P(count ≥ k) ≤ E/k that sat3_markov_falsifier used, with E = 200·2^60·(7/8)^420 the first-moment ceiling, as a union bound (P(count ≥ k) ≤ E^k), not through Markov's inequality (Mathlib's measure-theoretic MeasureTheory.mul_meas_ge_le_lintegral₀ is not invoked; this finite counting model is not connected to it). Sat3PopperCellTest registers the α = 7 count row against the band [0, 0.999], and popper_band_exit_fraction_lt proves that a count leaves that band exactly when some sampled formula is satisfiable, an event of probability below 10⁻³ under model W. At α = 5.5, a55_tailFraction_lt gives P(count ≥ 45) ≤ C(200,45)·0.085^45 < 10⁻³, and Sat3TailBandN60A55Test registers that count row against [0, 44], not against the row's expectation band [0, 16.81]: from that first-moment ceiling Markov's inequality gives only P(count ≥ 17) ≤ 16.81/17 ≈ 0.99, a tail bound at a useless level, and at 10⁻³ it certifies no band [0, K] with K < 200, since 16.81/k ≥ 0.084 for every k ≤ 200 (arithmetic only; Markov is not invoked here). Controls: the level 10⁻⁴ is not certified (the ceiling is 1.014·10⁻⁴), no band [0, K] with K ≤ 43 is certified at 10⁻³ with the constant satProb 60 330 ≤ 0.085 (tail_bands_le_43_not_certified, all 44 cases evaluated), Bernoulli fails without p ≤ 2 (p = 4, N = 3), and the union bound is not an equality in general (exact 3/4 against the bound 1 at |A| = 2, |S| = 1, N = 2). That the sampler scripts/sat-hardness.py draws iid model-W formulas, and that its DPLL solver reports satisfiability correctly, are empirical assumptions, not theorems. Zero sorrys, zero axioms.
 relevance: A falsification test is only as strong as the probability statement behind its band. Before this module the α = 7 cell's band was justified by an expected value plus a cited inequality; now the probability that the band is exited under the model is a kernel-checked rational inequality, and the only things the lab supplies are the count itself and the claim that the generator samples the model. The same counting lemma gives a tail band for any count row, which is the honest replacement for registering an expectation as if it were a prediction interval.
 diffRationale: Finite counting on a Pi type (Fintype.piFinset, Fintype.card_piFinset_const, Finset.card_compl, Finset.prod_ite, Finset.card_biUnion_le over Finset.powersetCard), Bernoulli from Mathlib's one_add_mul_le_pow, the binomial ceiling C(N,k) ≤ N^k (Nat.choose_le_pow), and exact rational arithmetic: C(200,45) is evaluated through Nat.choose_eq_descFactorial_div_factorial and norm_num's factorial extension. The model enters only through RandomSAT.satProb, satProb_le and the two in-tree numeric cells. Zero sorrys, zero axioms.
 ref: Franco & Paull, Discrete Appl. Math. 5, 77 (1983); Popper, The Logic of Scientific Discovery (1959); PhysProof scripts/sat-hardness.py (seed 20260910, session 904)
@@ -68,8 +68,11 @@ natural-number count lies in [0, 0.999] exactly when it is 0
 formula is satisfiable (`popper_band_exit_iff`), and under model W that has
 probability below 10⁻³ (`popper_band_exit_fraction_lt`): the band is a 99.9 %
 prediction region, proved. At α = 5.5 the first-moment ceiling on satProb is
-about 0.084, too large for the k = 1 bound to say anything (200 · 0.085 = 17), so
-that row's expectation band [0, 16.81] is not a prediction interval and is not
+about 0.084, too large for the k = 1 bound to say anything (200 · 0.085 = 17).
+From the expectation ceiling 16.81, Markov's inequality gives only
+P(count ≥ 17) ≤ 16.81/17 ≈ 0.99, a tail bound at a useless level, and no band
+[0, K] with K < 200 at 10⁻³ (16.81/k ≥ 0.084 for k ≤ 200), so that row's
+expectation band [0, 16.81] is not a prediction interval and is not
 registered here. The tail bound does give one: P(count ≥ 45) ≤ C(200,45)·0.085^45
 < 10⁻³ (`a55_tailFraction_lt`), and `Sat3TailBandN60A55Test` registers the α = 5.5
 count row (0 ± 0) against [0, 44]. It is a weak test, since a count of 45 would be
@@ -150,10 +153,6 @@ import Mathlib.Tactic.NormNum.NatFactorial
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 
-set_option autoImplicit false
-set_option relaxedAutoImplicit false
-set_option linter.style.longLine false
-
 /-!
 # PhysProof.Validation.SATPopperCellBinomial
 
@@ -185,11 +184,11 @@ iid uniform elements of `RandomSAT.Formula 60 m` (stated in the NARRATIVE).
 | `popper_hitFraction_eq` | `P(some of 200 is satisfiable) = 1 − (1 − satProb 60 420)^200` |
 | `popper_hitFraction_lt` | that probability is below `10⁻³` |
 | `popper_tail_le_markov_form` | `P(count ≥ k) ≤ E/k` for `k ≥ 1`, `E = 200·2^60·(7/8)^420` |
-| `popper_band_exit_fraction_lt` | the `[0, 0.999]` band is exited iff a sampled formula is satisfiable, probability `< 10⁻³` |
+| `popper_band_exit_fraction_lt` | `[0, 0.999]` exited iff some sample is satisfiable; `P < 10⁻³` |
 | `sat3PopperCellTest_consistent` | the α = 7 count (0 ± 0) lies in `[0, 0.999]` |
 | `a55_tailFraction_lt` | at α = 5.5, `P(count ≥ 45) < 10⁻³` |
 | `sat3TailBandN60A55Test_consistent` | the α = 5.5 count (0 ± 0) lies in `[0, 44]` |
-| `tail_bands_le_43_not_certified` | with `satProb 60 330 ≤ 0.085`, no band `[0, K]`, `K ≤ 43`, is certified at `10⁻³` |
+| `tail_bands_le_43_not_certified` | ceiling `0.085`: no `[0, K]`, `K ≤ 43`, certified at `10⁻³` |
 
 ## What is not claimed
 
@@ -202,6 +201,10 @@ about the pseudo-random generator or the DPLL solver of `scripts/sat-hardness.py
 The α = 5.5 expectation band `[0, 16.81]` of `SATHardnessTest` is not registered
 as a prediction here.
 -/
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
 
 namespace PhysProof.SatPopperCell
 
@@ -628,9 +631,12 @@ inductive Sat3TailBandN60A55Test : Type
     probability below `10⁻³` under model W with iid sampling
     (`a55_tail_band_exit_fraction_lt`). This band replaces nothing in
     `SATHardnessTest`: the row's YAML band `[0, 16.81]` is a ceiling on the
-    expected count, which a first moment does not convert into a tail bound, and
-    it is not registered. Measurement: `sat3_sat_count_n60_a55`, the exact count
-    `0 ± 0` (self-measurement, `doi := ""`). -/
+    expected count. From it Markov's inequality gives only
+    `P(count ≥ 17) ≤ 16.81/17 ≈ 0.99`, a tail bound at a useless level, and no band
+    `[0, K]` with `K < 200` at `10⁻³` (`16.81/k ≥ 0.084` for `k ≤ 200`), so it is
+    not a prediction interval and it is not registered. Measurement:
+    `sat3_sat_count_n60_a55`, the exact count `0 ± 0` (self-measurement,
+    `doi := ""`). -/
 noncomputable instance : TestablePrediction Sat3TailBandN60A55Test where
   theoreticalBound := Set.Icc (0 : ℝ) 44
   measurement := sat3_sat_count_n60_a55
@@ -681,7 +687,8 @@ theorem bernoulli_needs_hypothesis :
     `N·|S|/|A| = 1`. -/
 theorem union_bound_strict_example :
     hitFraction ({true} : Finset Bool) 2 = 3 / 4 ∧
-    hitFraction ({true} : Finset Bool) 2 < (2 : ℕ) * (({true} : Finset Bool).card / Fintype.card Bool : ℚ) := by
+    hitFraction ({true} : Finset Bool) 2 <
+      (2 : ℕ) * (({true} : Finset Bool).card / Fintype.card Bool : ℚ) := by
   have h : hitFraction ({true} : Finset Bool) 2 = 3 / 4 := by
     rw [hitFraction_eq]
     norm_num
