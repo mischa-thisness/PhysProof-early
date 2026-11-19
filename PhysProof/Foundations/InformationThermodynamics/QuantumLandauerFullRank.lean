@@ -5,7 +5,7 @@ domain: information_theory
 phase: 10
 difficulty: medium
 blockedBy: quantum_landauer_erasure_reeb_wolf
-desc: Formalizes the rank argument that QuantumLandauerErasure.lean left in the docstring of quantum_landauer_qubit. For finite-dimensional states, if the system state rho and the bath state gamma both have trivial kernel (full rank), then for every unitary U the joint state U (rho (x) gamma) U* and its system marginal rho'_S have trivial kernel. A full-rank state in dimension at least 2 has von Neumann entropy strictly above 0, so S(rho'_S) > 0 and the system marginal is never pure. For a fair qubit and a full-rank bath this gives log 2 - S(rho'_S) < log 2 for every U: the entropy drop that the quantum Reeb-Wolf bound charges is strictly below log 2, so the derived lower bound on beta*Q sits strictly below the kT ln 2 line (it does not say beta*Q itself is below log 2). A finite Gibbs bath at any real beta is full rank, and every full-rank state is the Gibbs state of H = -log gamma at beta = 1, so full rank coincides with being the beta = 1 Gibbs state of some Hamiltonian. Kernel-checked controls: a pure bath with the swap leaves the bit exactly pure, a two-qubit bath |0><0| (x) I/2 of entropy log 2 also lets a swap leave the bit exactly pure (so full rank, not positive bath entropy, is what forbids exact erasure; zero bath entropy is not necessary), a pure system with the identity unitary stays pure, entropy positivity fails in dimension 1, and no bath-independent gap exists (for every epsilon > 0, swapping the fair qubit with some full-rank qubit bath leaves S(rho'_S) < epsilon). Finite dimension only; the strictness is pointwise in U and the bath, not a uniform gap.
+desc: Formalizes the rank argument that QuantumLandauerErasure.lean left in the docstring of quantum_landauer_qubit. For finite-dimensional states, if the system state rho and the bath state gamma both have trivial kernel (full rank), then for every unitary U the joint state U (rho (x) gamma) U* and its system marginal rho'_S have trivial kernel. A full-rank state in dimension at least 2 has von Neumann entropy strictly above 0, so S(rho'_S) > 0 and the system marginal is never pure. For a fair qubit and a full-rank bath this gives log 2 - S(rho'_S) < log 2 for every U: the entropy drop that the quantum Reeb-Wolf bound charges is strictly below log 2, so the derived lower bound on beta*Q sits strictly below the kT ln 2 line (it does not say beta*Q itself is below log 2). A finite Gibbs bath at any real beta is full rank, and every full-rank state is the Gibbs state of H = -log gamma at beta = 1, so full rank coincides with being the beta = 1 Gibbs state of some Hamiltonian. Kernel-checked controls: a pure bath with the swap leaves the bit exactly pure, a two-qubit bath |0><0| (x) I/2 of entropy log 2, with two of its four eigenvalues zero, also lets a swap leave the bit exactly pure (so the proved obstruction is full rank, not positive bath entropy; zero bath entropy is not necessary), a pure system with the identity unitary stays pure, entropy positivity fails in dimension 1, and no bath-independent gap exists (for every epsilon > 0, swapping the fair qubit with some full-rank qubit bath leaves S(rho'_S) < epsilon). Finite dimension only; the strictness is pointwise in U and the bath, not a uniform gap. One direction only: a bath that is not full rank need not allow exact erasure, and the sharp condition for a fair qubit (rank gamma <= d_B/2, from a rank count) is not formalized.
 relevance: Quantum counterpart of LandauerErasure.exact_erasure_impossible_finite_bath (classical, full-support bit and finite Gibbs bath). It proves the rank argument that the relevance line of QuantumLandauerErasure.lean marks as not formalized; updating that line is an integration task outside this module. It does not formalize Reeb and Wolf's finite-size corrections, and it does not touch the experimental literals in Validation/LandauerTest.lean or their open s921 owner decision.
 ref: Reeb & Wolf, New J. Phys. 16, 103011 (2014)
 url: https://arxiv.org/abs/1306.4352
@@ -42,8 +42,8 @@ positivity: a positive definite joint matrix has a positive definite marginal
 the eigenvalues of a trace-one positive definite matrix are positive and sum
 to 1, so in dimension at least 2 one of them lies strictly inside (0, 1), and
 its -x log x term is positive. Controls mark each hypothesis: the pure bath
-with a swap erases exactly, a bath of entropy log 2 with a zero eigenvalue
-(|0><0| (x) I/2) erases exactly too, a pure system under the identity stays pure, a
+with a swap erases exactly, a bath of entropy log 2 with two zero eigenvalues
+out of four (|0><0| (x) I/2) erases exactly too, a pure system under the identity stays pure, a
 one-dimensional system has zero entropy, and full-rank qubit baths of small
 entropy show that the gap is not uniform.
 -/
@@ -364,7 +364,7 @@ theorem qubit_strict_needs_full_rank_bath :
   rw [swap_traceRight, Sᵥₙ_pureBath, sub_zero] at h1
   exact lt_irrefl _ h1
 
-/-! ## Control: a mixed bath with a zero eigenvalue also erases exactly
+/-! ## Control: a mixed bath with two zero eigenvalues also erases exactly
 
 The proved direction is "exact erasure ⇒ the bath is not full rank". A pure
 bath is enough (`pure_bath_swap_exact_erasure`), but zero bath entropy is not
