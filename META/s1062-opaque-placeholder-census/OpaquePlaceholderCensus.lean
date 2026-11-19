@@ -30,13 +30,15 @@ counted separately). Each project axiom's type is sorted into one class:
   term, function or predicate rather than asserting a fact.
 * **(iii) other**: every remaining proposition.
 
-For every class-(i) and (i') axiom `A : ∀ xs, C args` the file checks, and the file fails to
-compile if any check fails:
+For every class-(i) and (i') axiom `A : ∀ xs, C args` the file runs the checks below, and
+the file fails to compile if items 1 or 2 fail (item 3 is printed, not enforced; what checks
+what is listed under "What is checked, and by what"):
 
 1. **Not closed trivially.** The tactic script `intros; exact trivial` does not close the
-   goal `A`'s type, and the kernel rejects the term `fun xs => True.intro` at that type
-   with a type mismatch (`Environment.addDeclCore`, run without changing the
-   environment). This is evidence, not a proof, that `A` is unprovable without itself.
+   goal `A`'s type (an elaborator check), and the kernel rejects the term
+   `fun xs => True.intro` at that type with a type mismatch (`Environment.addDeclCore`, run
+   without changing the environment; a kernel check). This is evidence, not a proof, that
+   `A` is unprovable without itself.
 2. **Model.** Replace `C` by its own stored kernel value (`opaqueInfo.value`, universe
    instantiated) and beta-reduce. The same script closes the result, the kernel accepts
    `fun xs => True.intro` there, and the closed proof is added as the theorem
@@ -58,27 +60,62 @@ every own or inherited default-value function whose value uses a class-(i) axiom
 project constants whose value uses each class-(i) axiom directly; and the project
 constants with a binder (hypothesis) whose type is headed by a class-(i) opaque. It cross-checks the
 class-(i) set against `.axiom-stratification.json` (read from the working tree) and against
-the in-tree ledger `PhysProof.Axioms.allLiveAxiomItems`.
+the in-tree ledger `PhysProof.Axioms.allLiveAxiomItems`, failing closed: a missing,
+unparsable or empty JSON, an empty ledger, a size difference or any name in one list and
+not the other stops the file. Finally it measures the base of the meta-level argument below
+(`CENSUS-BASE`): every axiom of the environment outside the project, with its module and
+whether it is `unsafe`, and the project declarations whose value names `sorryAx` directly.
 
-## What is proved and what is not
+## What is checked, and by what
 
-Kernel-checked here: items 1-3 for each class-(i)/(i') axiom; two joint models (the
-private `gribov_no_global_gauge_axiom` with `GribovAdmissibleTopology := False`, and the
-four `*_through_adapter` axioms with `AgreesWithLean4Lean := False`); a locality check
-(no project axiom outside the 68 re-proved ones, and no `native_decide` auxiliary, has a
-reinterpreted opaque in its dependency closure); and the controls C1-C4.
+**Kernel-checked** (Lean's kernel accepts or rejects a declaration; the file fails if the
+outcome is not the expected one):
+* item 1's kernel half, for each of the 64 class-(i)/(i') axioms;
+* item 2: the 64 model theorems (added with `addDecl`) and the kernel's acceptance of
+  `fun xs => True.intro` at each substituted type;
+* the five joint-model theorems below: the private `gribov_no_global_gauge_axiom` with
+  `GribovAdmissibleTopology := False` (its axioms are the standard three plus
+  `LieAlgValued1FormIsSmooth.placeholder`, which enters through constants in its
+  statement), and the four `*_through_adapter` axioms with `AgreesWithLean4Lean := False`
+  (no axioms);
+* controls C2b and C2d.
 
-NOT kernel-checked, argued at the meta level in `README.md`, and resting on the standard
-reading of Lean's kernel (an opaque constant is a typed atom: no typing rule uses its
-value, so a model may read it as any element of its type):
+**Elaborator-checked** (a tactic run, not the kernel; enforced): item 1's script half,
+item 2's script, controls C2a, C2c and C3.
 
-* relative consistency: if the 23 remaining project axioms together with the 32
-  `native_decide` auxiliaries have such a model, then so do all 91 project axioms (read
-  every class-(i) opaque as `True`, `GribovAdmissibleTopology` and `AgreesWithLean4Lean`
-  as `False`; the re-proofs above do not inspect anything else);
-* conservativity: a statement whose dependency closure contains none of the 65
-  reinterpreted opaques holds in every such model of the 23 + 32 whenever it is provable
-  from the full environment;
+**Computed by this file's own MetaM code** (`classify`, `depClosure`, `shortName`, the
+field and default-function scans), so the trust base is that code as written, not the
+kernel. `depClosure` does not follow opaque or theorem values, by design; control C4 shows
+its constructor edge is load-bearing, and C1 runs `classify` on five mutants. Enforced
+(the file fails on a wrong outcome): the locality check (no axiom outside the 68 re-proved
+ones, among the project axioms, the 32 `native_decide` auxiliaries and the safe non-project
+axioms other than `sorryAx`, has a reinterpreted opaque in its dependency closure); the
+cross-checks; the absence of any `unsafe` project axiom; controls C1, C4 and C5. Printed,
+not enforced: the classification counts, item 3's observer lists, the field and
+default-function lists, the user counts and the rest of the `CENSUS-BASE` measurement.
+
+## What is argued, not checked
+
+Argued at the meta level in `README.md`, resting on the standard reading of Lean's kernel
+(an opaque constant is a typed atom: no typing rule uses its value, so a model may read it
+as any element of its type). Let T be the safe axioms of the environment other than
+`sorryAx`: the 91 project axioms, the 32 `native_decide` auxiliaries, `propext`,
+`Classical.choice`, `Quot.sound` and the non-project axiom `sandwichedRenyiEntropy_DPI_ax`
+(quantumInfo dependency), as `CENSUS-BASE` measures. The unsafe compiler axioms of
+`Init.Prelude` (`lcProof`, `lcCast`, `lcUnreachable`, ...) cannot occur in a safe
+declaration and are not in T. Let T₀ be T without the 68 re-proved axioms.
+
+* relative consistency of the AXIOMS: if T₀ has such a model, so does T (read every
+  class-(i) opaque as `True`, `GribovAdmissibleTopology` and `AgreesWithLean4Lean` as
+  `False`; each re-proof is a theorem from T₀ plus, for the Gribov one,
+  `LieAlgValued1FormIsSmooth.placeholder`, which holds under that reading by its own model
+  theorem, so soundness carries every re-proof into the new model). This is not a claim
+  about the library: the 40 project declarations whose values name `sorryAx` directly, and
+  everything built on them, are not consequences of T, and 3 of them have statements that
+  reach a reinterpreted opaque (`CENSUS-BASE`);
+* conservativity: if a statement's dependency closure contains none of the 65
+  reinterpreted opaques and it is derivable with axioms in T (so without `sorryAx`), it
+  holds in every such model of T₀;
 * non-provability without the axiom in general (the checks above try two closing scripts
   and one kernel term, not every proof).
 
@@ -255,6 +292,50 @@ def projectAxioms (env : Environment) (native : Bool := false) : Array (Name × 
     | _ => none
   all.toArray.qsort (fun a b => a.1.toString < b.1.toString)
 
+/-- The short names listed under `axioms` in a stratification JSON. Fails closed: throws
+when the file is missing or unparsable, has no `axioms` array, or lists no name. -/
+def readStratNames (path : System.FilePath) : IO (Array String) := do
+  let raw ← IO.FS.readFile path
+  let j ← match Json.parse raw with
+    | .ok j => pure j
+    | .error e => throw (IO.userError s!"{path}: not JSON ({e})")
+  let arr ← match (j.getObjValD "axioms").getArr? with
+    | .ok a => pure a
+    | .error e => throw (IO.userError s!"{path}: no axioms array ({e})")
+  let names := arr.filterMap fun a => (a.getObjValAs? String "name").toOption
+  if names.isEmpty then throw (IO.userError s!"{path}: lists no axiom")
+  return names
+
+/-- The cross-check mismatch lists between the environment's project-axiom short names,
+the class-(i) short names, the stratification JSON and the in-tree ledger. Every list must
+be empty. -/
+def crossCheckMismatches (envShort iShort stratNames ledger : Array String) :
+    List (String × Array String) :=
+  let stratPlaceholders := stratNames.filter (·.endsWith ".placeholder")
+  let envPlaceholders := envShort.filter (·.endsWith ".placeholder")
+  let sizeNote (k : String) (a b : Nat) : Array String :=
+    if a == b then #[] else #[s!"{k}: {a} vs {b}"]
+  -- (`id`: without it, a trailing `[` notation imported with PhysProof reads the list as
+  -- part of the `let` value above, and parsing fails)
+  id [("stratification_missing_in_env", stratNames.filter (fun s => !envShort.contains s)),
+   ("env_missing_in_stratification", envShort.filter (fun s => !stratNames.contains s)),
+   ("stratification_placeholders_not_class_i",
+      stratPlaceholders.filter (fun s => !iShort.contains s)),
+   ("placeholder_named_outside_class_i", envPlaceholders.filter (fun s => !iShort.contains s)),
+   ("ledger_missing_in_env", ledger.filter (fun s => !envShort.contains s)),
+   ("env_missing_in_ledger", envShort.filter (fun s => !ledger.contains s)),
+   ("size_mismatch", sizeNote "env/stratification" envShort.size stratNames.size ++
+      sizeNote "env/ledger" envShort.size ledger.size),
+   ("empty_input", (if envShort.isEmpty then #["env"] else #[]) ++
+      (if stratNames.isEmpty then #["stratification"] else #[]) ++
+      (if ledger.isEmpty then #["ledger"] else #[]))]
+
+/-- Throw unless every cross-check list is empty. -/
+def enforceCrossChecks (m : List (String × Array String)) : CoreM Unit := do
+  let bad := m.filter (fun (_, v) => !v.isEmpty)
+  unless bad.isEmpty do
+    throwError "opaque census: cross-check failed: {bad.map fun (k, v) => s!"{k}={v}"}"
+
 end PhysProofMeta.OpaquePlaceholderCensus
 
 -- The pass walks every constant of the environment once per scan; the command-wide
@@ -401,31 +482,25 @@ run_cmd liftTermElabM do
       ("binders", toJson (← forallTelescope v.type fun xs _ => pure xs.size)),
       ("hypothesisUsers", toJson hu.size), ("hypothesisUsersSample", jstrs (sample hu)),
       ("statementsMentioningOpaque", toJson tm.size)]).compress)
-  -- cross-check 1: .axiom-stratification.json in the working tree
-  let stratNames : Array String ← do
-    try
-      let raw ← IO.FS.readFile ".axiom-stratification.json"
-      match Json.parse raw with
-      | .ok j =>
-        match (j.getObjValD "axioms").getArr? with
-        | .ok arr => pure (arr.filterMap fun a => (a.getObjValAs? String "name").toOption)
-        | .error _ => pure #[]
-      | .error _ => pure #[]
-    catch _ => pure #[]
+  -- cross-check 1: .axiom-stratification.json in the working tree (fails closed: a
+  -- missing, unparsable or empty file throws here)
+  let stratNames ← readStratNames ".axiom-stratification.json"
   let envShort := shapes.map (fun (n, _, _) => shortName n)
   let stratPlaceholders := stratNames.filter (·.endsWith ".placeholder")
   let iShort := classI.map (fun (n, _, _) => shortName n)
   let iPlaceholders := iShort.filter (·.endsWith ".placeholder")
   let envPlaceholders := envShort.filter (·.endsWith ".placeholder")
-  let placeholdersOutsideI := envPlaceholders.filter (fun s => !iShort.contains s)
-  let stratMissingInEnv := stratNames.filter (fun s => !envShort.contains s)
-  let envMissingInStrat := envShort.filter (fun s => !stratNames.contains s)
-  let stratPhNotI := stratPlaceholders.filter (fun s => !iShort.contains s)
   let iNotPlaceholder := iShort.filter (fun s => !s.endsWith ".placeholder")
   -- cross-check 2: the in-tree ledger (a List String, compared, not used as the source)
   let ledger := PhysProof.Axioms.allLiveAxiomItems.toArray
-  let ledgerMissingInEnv := ledger.filter (fun s => !envShort.contains s)
-  let envMissingInLedger := envShort.filter (fun s => !ledger.contains s)
+  let mismatches := crossCheckMismatches envShort iShort stratNames ledger
+  let mm (k : String) : Array String := ((mismatches.lookup k).getD #[])
+  let placeholdersOutsideI := mm "placeholder_named_outside_class_i"
+  let stratMissingInEnv := mm "stratification_missing_in_env"
+  let envMissingInStrat := mm "env_missing_in_stratification"
+  let stratPhNotI := mm "stratification_placeholders_not_class_i"
+  let ledgerMissingInEnv := mm "ledger_missing_in_env"
+  let envMissingInLedger := mm "env_missing_in_ledger"
   let count (t : String) := (shapes.filter (fun (_, _, s) => s.tag == t)).size
   IO.println ("CENSUS-SUMMARY " ++ (Json.mkObj [
     ("projectAxioms", toJson axs.size), ("nativeDecideAuxiliaryAxioms", toJson nativeAxs.size),
@@ -450,9 +525,12 @@ run_cmd liftTermElabM do
     ("ledger_allLiveAxiomItems", toJson ledger.size),
     ("ledger_missing_in_env", toJson ledgerMissingInEnv),
     ("env_missing_in_ledger", toJson envMissingInLedger),
+    ("cross_check_size_mismatch", toJson (mm "size_mismatch")),
+    ("cross_check_empty_input", toJson (mm "empty_input")),
     ("check_failures", toJson failures)]).compress)
   unless failures.isEmpty do
     throwError "opaque census: checks failed for {failures}"
+  enforceCrossChecks mismatches
   logInfo m!"opaque census: {axs.size} project axioms, {classI.size} class (i), \
     {classIp.size} class (i'), {count "ii-data"} data, {count "iii-other"} other; \
     every class-(i)/(i') check passed"
@@ -460,8 +538,11 @@ run_cmd liftTermElabM do
 /-! ## Joint models for the observed opaques
 
 The census reports two opaques that a non-class-(i) axiom observes. For each, the
-observing axioms are restated with the opaques replaced as below, and the result is
-proved and kernel-checked with no axioms. -/
+observing axioms are restated with the opaques replaced as below, and each restatement is
+proved and kernel-checked. The four adapter models use no axioms. The Gribov model uses
+the standard three plus `LieAlgValued1FormIsSmooth.placeholder`, which enters through
+constants in its statement (the gauge-slice notion is built from connections whose
+smoothness field defaults to it); the Gribov axiom itself does not appear. -/
 
 namespace PhysProofMeta.OpaquePlaceholderCensus
 
@@ -498,9 +579,10 @@ run_cmd liftTermElabM do
   -- (a) `gribov_no_global_gauge_axiom` observes `LieAlgValued1FormIsSmooth` only through
   -- `ConnectionForm` (the opaque does not occur in the axiom's type itself). Joint model:
   -- `GribovAdmissibleTopology := False`. The closing proof is `intros; contradiction` on
-  -- the hypothesis `hτ : False`; it never inspects the connection type, so it goes through
-  -- whatever `LieAlgValued1FormIsSmooth` is read as (the README states this parametricity
-  -- argument; it is not itself a kernel statement).
+  -- the hypothesis `hτ : False`. The theorem keeps `LieAlgValued1FormIsSmooth` as it is
+  -- and depends on its placeholder axiom; under the joint reading that placeholder holds
+  -- by its own model theorem, so soundness carries this theorem over (README, meta level;
+  -- not itself a kernel statement).
   let direct := gribov.2.type.getUsedConstants.contains `PhysProof.LieAlgValued1FormIsSmooth
   let axG ← jointModel gribov.1
     [(`PhysProof.GribovAdmissibleTopology, ← falseFamily `PhysProof.GribovAdmissibleTopology)]
@@ -539,6 +621,22 @@ run_cmd liftTermElabM do
   let Q : Array Name := (shapes.filter fun (n, s) =>
       (s matches .opaqueOwnBinders _) || n == gribov.1 || adapterShorts.contains (shortName n))
     |>.map (·.1)
+  -- (d) The base of the meta-level argument, measured rather than assumed: every axiom of
+  -- the environment outside the project, with its module and whether it is `unsafe` (the
+  -- kernel refuses an unsafe constant inside a safe declaration).
+  let modOf (n : Name) : Name := match env.getModuleIdxFor? n with
+    | some idx => env.header.moduleNames[idx.toNat]!
+    | none => `_current_file
+  let mut nonProject : Array Json := #[]
+  let mut safeNonProject : Array Name := #[]
+  for (n, ci) in env.constants.toList do
+    if let .axiomInfo v := ci then
+      if (projModule? env n).isNone then
+        nonProject := nonProject.push (Json.mkObj [("axiom", toString n),
+          ("module", toString (modOf n)), ("unsafe", toJson v.isUnsafe)])
+        unless v.isUnsafe do safeNonProject := safeNonProject.push n
+  let unsafeProjectAxioms := (projectAxioms env ++ projectAxioms env (native := true)).filter
+    (·.2.isUnsafe) |>.map (·.1)
   let mut rest : Array Name := #[]
   let mut leaks : Array String := #[]
   for (m, w) in projectAxioms env ++ projectAxioms env (native := true) do
@@ -547,12 +645,46 @@ run_cmd liftTermElabM do
     let cl := depClosure env w.type.getUsedConstants
     let hit := R.filter cl.contains
     unless hit.isEmpty do leaks := leaks.push s!"{m} sees {hit}"
+  -- The safe non-project axioms other than `sorryAx` belong to the base T₀ as well. Their
+  -- modules do not import PhysProof, so this scan only checks the constants their types
+  -- name directly (no project constant can occur among them).
+  let baseNonProject := safeNonProject.filter (· != ``sorryAx)
+  for m in baseNonProject do
+    let some ci := env.find? m | continue
+    let hit := R.filter (depClosure env ci.type.getUsedConstants).contains
+    unless hit.isEmpty do leaks := leaks.push s!"{m} sees {hit}"
+  -- Project declarations whose value names `sorryAx` directly, and those among them whose
+  -- statement's dependency closure reaches a reinterpreted opaque. They are not
+  -- consequences of T; the meta-level argument says nothing about them.
+  let mut sorried : Array Name := #[]
+  let mut sorriedReach : Array Json := #[]
+  for (n, ci) in env.constants.toList do
+    if (projModule? env n).isNone then continue
+    let some val := ci.value? (allowOpaque := true) | continue
+    if val.getUsedConstants.contains ``sorryAx then
+      sorried := sorried.push n
+      let hit := R.filter (depClosure env ci.type.getUsedConstants).contains
+      unless hit.isEmpty do
+        sorriedReach := sorriedReach.push (Json.mkObj [("decl", toString n),
+          ("reaches", jstrs hit)])
   IO.println ("CENSUS-LOCALITY " ++ (Json.mkObj [
     ("reinterpretedOpaques", toJson R.size), ("reprovedAxioms", toJson Q.size),
     ("remainingAxiomsIncludingNative", toJson rest.size),
     ("remainingProjectAxioms", jstrs (rest.filter (!·.components.contains `_native))),
+    ("safeNonProjectAxiomsInBase", jstrs baseNonProject),
     ("remainingThatSeeAReinterpretedOpaque", toJson leaks)]).compress)
+  IO.println ("CENSUS-BASE " ++ (Json.mkObj [
+    ("nonProjectAxioms", toJson (nonProject.qsort (fun a b => a.compress < b.compress))),
+    ("safeNonProjectAxioms", jstrs (safeNonProject.qsort (fun a b => a.toString < b.toString))),
+    ("unsafeProjectAxioms", jstrs unsafeProjectAxioms),
+    ("projectDeclsNamingSorryAx", toJson sorried.size),
+    ("projectDeclsNamingSorryAxList",
+      jstrs (sorried.qsort (fun a b => a.toString < b.toString))),
+    ("sorriedWhoseStatementReachesR", toJson sorriedReach.size),
+    ("sorriedWhoseStatementReachesRList", toJson sorriedReach)]).compress)
   unless leaks.isEmpty do throwError "locality check failed: {leaks}"
+  unless unsafeProjectAxioms.isEmpty do
+    throwError "an unsafe project axiom breaks the base description: {unsafeProjectAxioms}"
 
 /-! ## Controls (each must behave as stated, or the file fails) -/
 
@@ -629,6 +761,31 @@ run_cmd liftTermElabM do
     `PhysProof.LCQFT.IsGloballyHyperbolicP
   expect "C4 constructor edge is load-bearing" (withCtors && !noCtors)
     s!"with ctor edges: {withCtors}; without: {noCtors}"
+  -- C5: the cross-checks fail closed. (a) a missing JSON and (b) a JSON listing no axiom
+  -- both throw in `readStratNames` (the old code read both as an empty list and went on);
+  -- (c) a ledger mutant (one real name dropped, one bogus name added) makes
+  -- `enforceCrossChecks` throw; (d) the unmutated inputs pass.
+  let throws (act : TermElabM Unit) : TermElabM (Bool × String) := do
+    try act; pure (false, "no error")
+    catch e => pure (true, (← e.toMessageData.toString).replace "\n" " ")
+  let (t5a, m5a) ← throws (do
+    let _ ← readStratNames "META/s1062-opaque-placeholder-census/controls/no-such-file.json")
+  expect "C5a missing stratification JSON throws" t5a m5a
+  let (t5b, m5b) ← throws (do
+    let _ ← readStratNames
+      "META/s1062-opaque-placeholder-census/controls/empty-stratification.json")
+  expect "C5b stratification JSON listing no axiom throws" t5b m5b
+  let envShort := (projectAxioms env).map (fun (n, _) => shortName n)
+  let realStrat ← readStratNames ".axiom-stratification.json"
+  let realLedger := PhysProof.Axioms.allLiveAxiomItems.toArray
+  let mutLedger := (realLedger.extract 1 realLedger.size).push "BogusOpaqueCensus.placeholder"
+  -- `iShort := envShort` here: C5 tests the name comparison, not the classification
+  let (t5c, m5c) ← throws (enforceCrossChecks
+    (crossCheckMismatches envShort envShort realStrat mutLedger))
+  expect "C5c ledger mutant makes the cross-check throw" t5c m5c
+  let (t5d, m5d) ← throws (enforceCrossChecks
+    (crossCheckMismatches envShort envShort realStrat realLedger))
+  expect "C5d unmutated inputs pass the name cross-check" (!t5d) m5d
 
 -- Literal kernel audits of a few generated theorems (all of them are audited in the pass).
 #print axioms PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder

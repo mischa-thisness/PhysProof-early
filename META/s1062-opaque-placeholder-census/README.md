@@ -35,7 +35,11 @@ counted apart. Each type is classified syntactically (`forallTelescope`, no redu
 | total project axioms | | **91** |
 | `native_decide` auxiliaries (not in the 91) | | 32 |
 
-Cross-checks, all exact (`CENSUS-SUMMARY` in `census.out`):
+Cross-checks (`CENSUS-SUMMARY` in `census.out`). They are enforced: the file throws if the
+JSON is missing, unparsable or lists no axiom, if the ledger is empty, if the sizes differ,
+or if any name is in one list and not the other (control C5 below). The first version
+printed a mismatch without throwing and read a missing JSON as an empty list; the
+verifiers caught this, and it is fixed.
 
 * The environment's 91 short names equal the 91 names of `.axiom-stratification.json`
   (base `d1e7780fc`, read from the working tree, identical to `git show HEAD:`) and the 91
@@ -59,28 +63,44 @@ Cross-checks, all exact (`CENSUS-SUMMARY` in `census.out`):
   (`OSHamiltonian_axiom`, `cubitt_perez_wolf_encoding`, `borchers_wightman_hk_net`).
   Classes (ii) and (iii) are outside this item and are only listed.
 
-## What is kernel-checked (the file fails to compile if any of it fails)
+## What is checked, and by what
+
+Three different things check the items below, and they are not equally strong:
+
+* **the kernel**: Lean's kernel accepts or rejects a declaration;
+* **the elaborator**: a tactic script runs or fails;
+* **this file's own MetaM code**: `classify`, `depClosure`, `shortName` and the field
+  scans compute a result. Here the trust base is that code as written, not the kernel.
+  `depClosure` does not follow opaque or theorem values, by design. Control C4 shows its
+  constructor edge is load-bearing, and C1 runs `classify` on five mutants.
+
+"Enforced" means the file fails to compile on a wrong outcome; "printed" means the result
+is only written to `census.out`.
 
 For each of the 63 class-(i) axioms and the one class-(i') axiom `A : ∀ xs, C args`:
 
-1. **Not closed trivially.** `intros; exact trivial` does not close `A`'s type, and the
-   kernel rejects `fun xs => True.intro` at that type with "declaration type mismatch".
-   `OpaquePlaceholderExamples.lean` repeats this literally, one `example` per class-(i)
-   axiom, with `fail_if_success (intros; exact trivial)` and
-   `fail_if_success (intros; exact True.intro)` and then `exact @A`. The goal is
-   `type_of% @A`, so nothing is retyped by hand.
-2. **Model.** With `C` replaced by its stored kernel value and beta-reduced, the same script
-   closes the goal and the kernel accepts `fun xs => True.intro`. The proof is added as
+1. **Not closed trivially** (elaborator and kernel; enforced). `intros; exact trivial`
+   does not close `A`'s type, and the kernel rejects `fun xs => True.intro` at that type
+   with "declaration type mismatch". `OpaquePlaceholderExamples.lean` repeats the script
+   half literally, one `example` per class-(i) axiom, with
+   `fail_if_success (intros; exact trivial)` and `fail_if_success (intros; exact True.intro)`
+   and then `exact @A`. The goal is `type_of% @A`, so nothing is retyped by hand.
+2. **Model** (kernel; enforced). With `C` replaced by its stored kernel value and
+   beta-reduced, the same script closes the goal and the kernel accepts
+   `fun xs => True.intro`. The proof is added with `addDecl` as
    `PhysProofMeta.OpaquePlaceholderCensus.model.<A>`. Its `collectAxioms` contains no
    project axiom. 57 of the 64 have no axioms at all. 7 (`KillingFormNegativeDefinite`,
    `LieAlgValued1Form/2FormIsSmooth`, `LieGroupRepIsSmooth`, `HauptvermutungHolds`,
    `MalamentTheoremHolds`, `WickTwoPointCompatible`) show the standard three, which come
-   from Mathlib structures named in the statement.
-3. **Readers.** For every other project axiom, and for the 32 `native_decide` auxiliaries,
-   the file computes the dependency closure of the axiom's type: the types of all
-   constants, the values of definitions, the constructors of inductive types, and the
-   inductive of a constructor or recursor. Opaque and theorem values are not followed.
-   Only project constants are expanded. The scan finds:
+   from Mathlib structures named in the statement. Each model theorem replaces only its
+   own opaque. Other opaques that occur in its statement (for example
+   `IsGloballyHyperbolicP` inside `GlobHypSpacetime` in the binders of
+   `CausallyConvexM.placeholder`) stay as they are.
+3. **Readers** (MetaM scan; printed). For every other project axiom, and for the 32
+   `native_decide` auxiliaries, the file computes the dependency closure of the axiom's
+   type: the types of all constants, the values of definitions, the constructors of
+   inductive types, and the inductive of a constructor or recursor. Opaque and theorem
+   values are not followed. Only project constants are expanded. The scan finds:
    * `IsGloballyHyperbolicP` and `HasCauchySurfaceP` are read by
      `CausallyConvexM.placeholder` and `PreservesOrientationM.placeholder`, through
      `GlobHypSpacetime` in their binders. Both readers are class (i) themselves.
@@ -90,7 +110,7 @@ For each of the 63 class-(i) axioms and the one class-(i') axiom `A : ∀ xs, C 
    * `AgreesWithLean4Lean`, the opaque of the class-(i') axiom, is read by the other three
      `*_through_adapter` axioms.
    * The other 60 class-(i) opaques are read by no other axiom.
-4. **Joint models for the two outside readings.**
+4. **Joint models for the two outside readings** (kernel; enforced).
    `joint.gribov_admissible_false`: the Gribov axiom with
    `GribovAdmissibleTopology := False` is proved by `intros; contradiction`. Its axioms are
    the standard three plus `LieAlgValued1FormIsSmooth.placeholder`. That placeholder comes
@@ -98,32 +118,63 @@ For each of the 63 class-(i) axioms and the one class-(i') axiom `A : ∀ xs, C 
    whose smoothness field defaults to it). The Gribov axiom itself is not among them.
    `joint.adapter_false.*`: all four adapter axioms with `AgreesWithLean4Lean := False`.
    No axioms at all, which reproduces s919's `adapterTheory_empty`.
-5. **Locality.** Let R be the 65 reinterpreted opaques (63 class-(i), plus
-   `GribovAdmissibleTopology` and `AgreesWithLean4Lean`). Let Q be the 68 axioms re-proved
-   under that reading (63 + Gribov + 4 adapters). None of the 23 remaining project axioms,
-   and none of the 32 `native_decide` auxiliaries, has a member of R in its dependency
-   closure (`CENSUS-LOCALITY`).
+5. **Locality** (MetaM scan; enforced). Let R be the 65 reinterpreted opaques (63
+   class-(i), plus `GribovAdmissibleTopology` and `AgreesWithLean4Lean`). Let Q be the 68
+   axioms re-proved under that reading (63 + Gribov + 4 adapters). None of the 23 remaining
+   project axioms, none of the 32 `native_decide` auxiliaries, and none of the four safe
+   non-project axioms other than `sorryAx` (`propext`, `Classical.choice`, `Quot.sound`,
+   `sandwichedRenyiEntropy_DPI_ax`) has a member of R in its dependency closure
+   (`CENSUS-LOCALITY`). For the non-project four this is automatic, since their modules do
+   not import PhysProof; the scan only confirms it.
+6. **The base, measured** (MetaM scan; printed, except that an `unsafe` project axiom
+   would stop the file). `CENSUS-BASE` lists every axiom in the environment after
+   `import PhysProof` that is not a project axiom:
+   * safe: `propext`, `Classical.choice`, `Quot.sound`, `sorryAx`, and
+     `sandwichedRenyiEntropy_DPI_ax` (module `QuantumInfo.Finite.Entropy.DPI`, from the
+     quantumInfo dependency);
+   * unsafe: the compiler axioms of `Init.Prelude` (`lcProof`, `lcCast`, `lcUnreachable`,
+     `lcAny`, `lcErased`, `lcVoid`, `isScalarObj`, `Quot.lcInv`). `lcProof` proves every
+     proposition, but the kernel refuses an unsafe constant inside a safe declaration, so
+     none of them can occur in a theorem.
 
-## What follows at the meta level (not kernel-checked)
+   No project axiom is unsafe. 40 project declarations name `sorryAx` directly in their
+   value. For 3 of them the statement's dependency closure reaches a member of R:
+   `horizontalLift_exists_unconditional` and `horizontalLift_unique` (through
+   `LieAlgValued1FormIsSmooth`), and `LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional`
+   (through `IsGloballyHyperbolicP`, `HasCauchySurfaceP`, `CausallyConvexM` and
+   `PreservesOrientationM`).
+
+## What follows at the meta level (not checked by any machine)
 
 This part rests on the standard reading of Lean's kernel: an `opaque` is a typed atom, no
 typing rule uses its stored value, so a model may interpret it as any element of its type.
+Let T be the safe axioms other than `sorryAx`: the 91 project axioms, the 32
+`native_decide` auxiliaries, `propext`, `Classical.choice`, `Quot.sound` and
+`sandwichedRenyiEntropy_DPI_ax` (item 6). Let T₀ be T without the 68 re-proved axioms:
+the 23 remaining project axioms, the 32 auxiliaries and those four non-project axioms.
 
-* **Consistency, relative to the rest.** Take any model of the 23 remaining project axioms
-  plus the 32 `native_decide` auxiliaries, with opaques read freely. Reread every class-(i)
-  opaque as the constant `True` family, and `GribovAdmissibleTopology` and
-  `AgreesWithLean4Lean` as `False`. By item 5, none of the 23 + 32 changes truth value. The
-  68 re-proved axioms become true: their conclusion is `True`, or a hypothesis is `False`.
-  Those re-proofs inspect nothing else, so they survive the change in meaning of
-  `GlobHypSpacetime`, `ConnectionForm` and the rest. So the full library is consistent if
-  the 23 + 32 are. This census does not touch the consistency of the 23; for several of
-  them, see the s919 DIGEST.
-* **No content as typed.** Let φ be a statement whose dependency closure avoids R. If φ is
-  provable from the full environment, then φ holds in every such model of the 23 + 32. In
-  this sense the 63 placeholders say nothing about anything except their own opaques.
-  Statements whose closure does reach a class-(i) opaque (anything about a
-  `GlobHypSpacetime` or a `LieGroupRep`, for example) are outside this argument. For those,
-  the census records only that the placeholder fills the field for every input.
+* **Consistency of the axioms, relative to T₀.** Take any model M of T₀, with opaques read
+  freely. Let M' reread every class-(i) opaque as the constant `True` family, and
+  `GribovAdmissibleTopology` and `AgreesWithLean4Lean` as `False`. By item 5, no axiom of
+  T₀ changes truth value, so M' is a model of T₀. Each re-proof is a theorem whose axioms
+  lie in T₀, plus `LieAlgValued1FormIsSmooth.placeholder` for the Gribov one. That
+  placeholder holds in M' by its own model theorem. So by soundness every re-proof holds
+  in M', whatever M' does to the other opaques its statement mentions (item 2's last
+  point). Each re-proof's statement is its axiom with the axiom's own reinterpreted opaques
+  replaced by the values M' gives them, so all 68 re-proved axioms hold in M'. Hence T has a model if T₀ does.
+  This is a statement about the axioms, not about the library. The 40 declarations that
+  name `sorryAx`, and everything built on them, are not consequences of T, and the
+  argument says nothing about them. In particular it says nothing about whether the
+  statements of the 3 sorried declarations of item 6, which reach reinterpreted opaques,
+  are consistent with the placeholders. This census does not touch the consistency of T₀
+  itself; for several of the 23, see the s919 DIGEST.
+* **No content as typed.** Let φ be a statement whose dependency closure avoids R, and
+  suppose φ is derivable with axioms in T, so without `sorryAx`. Then φ holds in every
+  model of T₀: it holds in M' by soundness, and M' agrees with M on φ. In this sense the 63
+  placeholders say nothing about anything except their own opaques. Statements whose
+  closure does reach a class-(i) opaque (anything about a `GlobHypSpacetime` or a
+  `LieGroupRep`, for example) are outside this argument. For those, the census records only
+  that the placeholder fills the field for every input.
 * **Not provable without itself.** Items 1 and 2 are evidence that `A` is unprovable
   without itself, not a proof. A proof would exhibit a model of the other axioms that
   refutes `A`, for instance by reading `C` as the constant-`False` family. That needs an
@@ -134,12 +185,11 @@ typing rule uses its stored value, so a model may interpret it as any element of
 
 63 of the 91 project axioms would count as "kernel impurity" in a closure-based trust
 recompute. Yet each becomes a theorem, with no project axiom, once its opaque is read as its
-own stored value (`True`). 62 of the 63 are read by no axiom outside class (i). The
-exception, `LieAlgValued1FormIsSmooth` (read by the Gribov axiom), has a checked joint
-model. Whether
-a recompute should weigh these 63 like the 28 others (for example as a separate tier) is the
-owner's decision. This census supplies the classification and does not move any count,
-label or tier.
+own stored value (`True`). By the reader scan (item 3), 62 of the 63 are read by no axiom
+outside class (i). The exception, `LieAlgValued1FormIsSmooth` (read by the Gribov axiom),
+has a kernel-checked joint model. Whether a recompute should weigh these 63 like the 28
+others (for example as a separate tier) is the owner's decision. This census supplies the
+classification and does not move any count, label or tier.
 
 ## The 63 class-(i) axioms
 
@@ -248,9 +298,12 @@ kind `_inherited_default`):
 - `LCQFT.LorentzianGlobHypSpacetime.hasCauchySurface._inherited_default` -> `LCQFT.HasCauchySurfaceP.placeholder`
 - `LCQFT.LorentzianGlobHypSpacetime.isGloballyHyperbolic._inherited_default` -> `LCQFT.IsGloballyHyperbolicP.placeholder`
 
-The five structures the scout named are all here: `GlobHypSpacetime`, `WickRotation`,
-`Constructor`, `LieGroupRep` and `LieAlgValued1Form/2Form`. The census adds
-`LocMorphism` (2 fields) and `HaPPYCode.isPerfect`. Part 2 of
+The four structures the scout named are all here: `GlobHypSpacetime`, `WickRotation`,
+`Constructor` and `LieGroupRep`. The census adds `LieAlgValued1Form/2Form` (2 fields; s919
+had checked them in `gauge-positive/GaugePlaceholders.lean`), `LocMorphism` (2 fields) and
+`HaPPYCode.isPerfect`. Of the 15 class-(i) axioms with binders, 10 feed one of these
+fields; `BondIsBekenstein`, `HauptvermutungHolds`, `KillingFormNegativeDefinite`,
+`KleitmanRothschildHolds` and `MalamentTheoremHolds` feed none. Part 2 of
 `OpaquePlaceholderExamples.lean` builds each defaulted structure on a degenerate input,
 leaves the field out, and runs `#print axioms`:
 
@@ -272,7 +325,8 @@ purpose: that dependence is the evidence. None is a claim about physics.
 ## Controls
 
 In `OpaquePlaceholderCensus.lean`, each control must come out as stated or the file fails
-(`CONTROL` lines in `census.out`):
+(`CONTROL` lines in `census.out`). What checks each one: C1, C4 and C5 this file's MetaM
+code; C2a, C2c and C3 the elaborator; C2b and C2d the kernel.
 
 | Control | Kind | Expected | Observed |
 |---|---|---|---|
@@ -286,6 +340,10 @@ In `OpaquePlaceholderCensus.lean`, each control must come out as stated or the f
 | C2c/d | the same on `IsGloballyHyperbolicP` with the same binders | fail / rejected for a type mismatch | fail / "declaration type mismatch" |
 | C3 | model step on an opaque storing `False` | no model | no model |
 | C4 | reader scan without the constructor edge | misses `IsGloballyHyperbolicP` behind `GlobHypSpacetime` | found with the edge, missed without |
+| C5a | cross-check input: a missing stratification JSON | throws | throws ("no such file or directory") |
+| C5b | cross-check input: `controls/empty-stratification.json`, which lists no axiom | throws | throws ("lists no axiom") |
+| C5c | ledger mutant: one real name dropped, `BogusOpaqueCensus.placeholder` added | cross-check throws | throws, naming both (`ledger_missing_in_env`, `env_missing_in_ledger`) |
+| C5d | the same comparison on the real inputs | passes | passes |
 
 The C2d check requires the kernel's message to be a type mismatch. A first draft passed
 C2d on a "declaration has metavariables" rejection, an unelaborated term rather than the
@@ -303,15 +361,77 @@ because the script can never succeed.
 * Whether an intended reading of an opaque would keep its axiom true. The axioms quantify
   over all arguments; a real definition (continuity for `LieGroupRepIsSmooth`, perfect
   tensors for `IsPerfectHaPPY`, ...) may fail on some of them. Not examined here.
-* Consistency of the 23 remaining project axioms and the 32 `native_decide` auxiliaries.
-  The relative-consistency argument starts from a model of them.
+* Consistency of T₀: the 23 remaining project axioms, the 32 `native_decide` auxiliaries
+  and the non-project axioms `propext`, `Classical.choice`, `Quot.sound` and
+  `sandwichedRenyiEntropy_DPI_ax`. The relative-consistency argument starts from a model
+  of them.
+* `sorryAx` and the 40 project declarations that name it, with everything built on them.
+  The argument is about the axioms T, and those declarations are not consequences of T.
+  Three of them have statements that reach a reinterpreted opaque
+  (`horizontalLift_exists_unconditional`, `horizontalLift_unique`,
+  `LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional`). Whether those statements are
+  consistent with the placeholders is not examined. The unsafe compiler axioms of
+  `Init.Prelude` are also outside T, since no safe declaration can use them.
 * The meta-level arguments above are not formalized. The kernel checks are the per-axiom
-  rejections, the model theorems, the joint models, the locality scan and the controls.
+  rejections, the 64 model theorems, the 5 joint models and controls C2b/C2d. The
+  classification, the reader and locality scans, the cross-checks and controls C1, C4 and
+  C5 are computed by this file's MetaM code, whose trust base is that code as written.
 * The reader scan is a syntactic dependency closure over the elaborated environment at
   base `d1e7780fc`. It is not a semantic dependence analysis. It over-approximates (it
   follows every definition body), and its one blind spot by design is opaque and theorem
   values (justified above).
 * Universe arguments are not compared in the class-(i) test; only the term arguments are.
+
+## Corrections from the review round
+
+Independent verifiers checked the first submission (`417873ec5`). Their findings, and what
+changed:
+
+* **Base of the meta-level argument (major).** The first version said "the full library is
+  consistent if the 23 + 32 are" and stated conservativity for anything "provable from the
+  full environment". Both left out `sorryAx` and `sandwichedRenyiEntropy_DPI_ax`, which are
+  in the environment after `import PhysProof`. With `sorryAx` the conservativity claim, as
+  worded, was false (`False` is "provable"). The claims are now about the axiom set T
+  above, the base is measured (item 6), and the sorried declarations are named as outside
+  the argument. Checking the same axis further found the unsafe compiler axioms of
+  `Init.Prelude`, which are listed and excluded for the reason given in item 6.
+* **"Kernel-checked" was stretched.** The first version used it for the reader and
+  locality scans and for controls C1 and C4, which are computed by this file's MetaM code.
+  The labels are now split three ways, as in "What is checked, and by what".
+* **Cross-checks failed open.** Now enforced, with control C5.
+* **The joint-model docstring** said every restatement used no axioms. The Gribov one uses
+  `LieAlgValued1FormIsSmooth.placeholder`; the docstring now says so.
+* **"Five structures the scout named"** was four; corrected above.
+* **The Gribov argument.** The first version argued that the Gribov joint model holds
+  "whatever `LieAlgValued1FormIsSmooth` is read as", from the shape of its proof. That is
+  not needed. Under the joint reading the placeholder holds by its own model theorem, so
+  soundness carries the Gribov theorem over. The meta-level section now argues it this way.
+
+Two phrases in earlier commit messages on this branch are inaccurate, and the history is
+not rewritten:
+
+* `f38b4bfcd` says the 68 axioms are "re-proved under one reading (kernel-checked,
+  parametric proofs)". No single kernel-checked artifact re-proves all 68 under the joint
+  reading. Each model theorem replaces only its own opaque. The Gribov joint model keeps
+  the original `LieAlgValued1FormIsSmooth` and depends on its placeholder. That they hold
+  together under the joint reading is the meta-level soundness argument above.
+* `f38b4bfcd` also says zero-binder placeholders are "restated by a same-named theorem (44
+  of 45 users)". It should say: by a theorem whose statement is exactly the opaque. The
+  names differ (for example `ContinuumLimitImpliesPoincareHolds` is restated by
+  `continuum_limit_implies_poincare`).
+* `a2248476c`, `f38b4bfcd` and `417873ec5` speak of consistency and conservativity
+  "relative to the 23 remaining axioms" without naming the rest of the base. The base is
+  T₀ as defined above, and `sorryAx` is excluded.
+
+Live-feed events from the first round over-stated two things. Event `61c37c7c` said the
+census added one field to the scout's list; it added three (`LocMorphism.causallyConvex`,
+`LocMorphism.preservesOrientation`, `HaPPYCode.isPerfect`). It also said the other 15
+axioms "feed 10 structure fields"; 10 of the 15 feed a field and 5 feed none. Event
+`2223235a` said the placeholders "provably" hold nothing outside their own fields. That is
+the meta-level argument, not a proof. A precision event in this round corrects all three.
+The "proved" event `20afb870` triggered the feed's default caption about pushing the
+boundary of what is rigorously proved, which over-states a META census. This round uses no
+"proved" event.
 
 ## Reproduce
 
@@ -325,8 +445,9 @@ python3 META/s1062-opaque-placeholder-census/gen_examples.py META/s1062-opaque-p
 /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> META/s1062-opaque-placeholder-census/controls/MutantTransparentTwin.lean   # must exit 1
 ```
 
-The census takes about 85 s (one pass over every constant per scan); the examples file
-about 5 s. Both import `PhysProof` whole, which brings in `AxiomCarriers` and
+The census takes about 90 s (one pass over every constant per scan); the examples file
+about 5 s. Control C5b reads `controls/empty-stratification.json`, a fixture in this
+directory. Both import `PhysProof` whole, which brings in `AxiomCarriers` and
 `AssertNativeCount` transitively. That is harmless for META files outside the build, and
 neither file imports them directly.
 
@@ -334,9 +455,10 @@ neither file imports them directly.
 
 | File | What it is |
 |---|---|
-| `OpaquePlaceholderCensus.lean` | the instrument, joint models, locality check, controls C1-C4 |
-| `census.out` | its full output (`CENSUS-AXIOM`, `CENSUS-FIELD`, `CENSUS-DEFAULTFN`, `CENSUS-I`, `CENSUS-SUMMARY`, `JOINT`, `CENSUS-LOCALITY`, `CONTROL` lines) |
+| `OpaquePlaceholderCensus.lean` | the instrument, joint models, locality check, base measurement, controls C1-C5 |
+| `census.out` | its full output (`CENSUS-AXIOM`, `CENSUS-FIELD`, `CENSUS-DEFAULTFN`, `CENSUS-I`, `CENSUS-SUMMARY`, `JOINT`, `CENSUS-LOCALITY`, `CENSUS-BASE`, `CONTROL` lines) |
 | `gen_examples.py` | writes the examples file from `census.out` |
 | `OpaquePlaceholderExamples.lean` | Part 1: 63 literal `fail_if_success` examples; Part 2: defaulted fields on concrete inputs |
 | `controls/MutantTransparentTwin.lean` | the negative control, which must fail |
+| `controls/empty-stratification.json` | fixture for control C5b: a stratification file listing no axiom |
 | `receipt.json` | checks, axioms, controls, limitations |
