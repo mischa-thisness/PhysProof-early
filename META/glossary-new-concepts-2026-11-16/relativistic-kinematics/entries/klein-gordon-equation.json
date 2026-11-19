@@ -1,0 +1,64 @@
+{
+ "id": "klein-gordon-equation",
+ "title": "Klein–Gordon equation",
+ "category": {
+  "id": "sec-physics",
+  "title": "Physics"
+ },
+ "aliases": [
+  "Klein-Gordon equation",
+  "relativistic scalar wave equation",
+  "massive wave equation",
+  "free scalar field equation"
+ ],
+ "match_terms": [
+  "Klein–Gordon equation",
+  "Klein–Gordon equations",
+  "Klein–Gordon operator",
+  "Klein–Gordon"
+ ],
+ "code_terms": [
+  "kleinGordon"
+ ],
+ "html": "<p class=\"entry-definition\">The <strong>Klein–Gordon equation</strong> $\\partial_t^2\\phi-\\nabla^2\\phi+m^2\\phi=0$, often written $(\\Box+m^2)\\phi=0$ with $\\Box=\\partial_t^2-\\nabla^2$ (units $\\hbar=c=1$; restored, $\\partial_t^2$ gains $1/c^2$ and $m^2$ becomes $m^2c^2/\\hbar^2$), is the relativistic wave equation of a free spin-0 field of mass $m$. A plane wave $e^{-i(Et-\\vec p\\cdot\\vec x)}$ solves it exactly when $E^2=|\\vec p|^2+m^2$, so the spacetime Fourier transform of a solution lies on the mass shell, with positive- and negative-frequency parts on its two sheets. For $m=0$ it is the ordinary wave equation.</p>\n<p class=\"entry-scope\">In Mathlib’s Fourier convention (phase $e^{2\\pi i\\langle x,\\xi\\rangle}$) the mass term becomes $(2\\pi m)^2$: <code>kleinGordon</code> is $\\partial_0^2-\\sum_i\\partial_i^2+(2\\pi m)^2$ on real Schwartz test functions. The equation is derived, not assumed: tests <code>kleinGordon</code> $f$ have zero Fourier restriction to the positive mass shell (<code>restriction_kleinGordon</code>), so the positive-frequency and Pauli–Jordan distributions annihilate them (<code>distribution_kleinGordon</code>), and the classical field built from a spatial Schwartz amplitude satisfies the pointwise equation with mass $2\\pi m$ (<code>classicalSolution_kleinGordon</code>). Solving the equation does not by itself give causal support; that needs Cauchy data and uniqueness.</p>\n<!--P:klein-gordon-equation--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A taut string obeys the wave equation. The mass term acts as if every point of the string were also tied to its rest position by a spring, so waves get a lowest frequency, set by m, and frequency and wavenumber obey E² = p² + m². The picture is classical: it leaves out that the quantum field is operator-valued and that negative-frequency solutions are reinterpreted rather than discarded. Fidelity: 76/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PauliJordanWaveEquation.lean</code>, <code>PauliJordanClassicalSolution.lean</code>, <code>ScalarMassShell.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Klein%E2%80%93Gordon_equation\" target=\"_blank\" rel=\"noopener\">Klein–Gordon equation</a>.</p><p>Related: <a href=\"#free-field\">free field</a> · <a href=\"#schrodinger-equation\">Schrödinger equation</a> · <a href=\"#distribution\">distribution theory</a> · <a href=\"#schwartz-space\">Schwartz space</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean",
+  "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean",
+  "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status, sign and 2-pi conventions, and collisions with existing vocabulary; formal results kept separate from the general concept and from textbook facts that the repository does not prove."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean",
+  "sources": [
+   "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean",
+   "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+   "https://en.wikipedia.org/wiki/Klein%E2%80%93Gordon_equation"
+  ],
+  "scope": "Direct inspection of the cited local definitions, structure fields, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "e59559b7ef49dc29cf8de29eea41f37c4b47c20b944faef6d26808ac81d09d5f",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/reviews/klein-gordon-equation.json",
+   "sha256": "07968952e2cf756a350abc27d2aeb3e96bc7de5a75f0ecd7f3907d428dba1af7"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean",
+    "sha256": "249ebd4561342c3c1d9fda50268b6216b797b4cb0b2156db151b2b2309e740d1"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean",
+    "sha256": "9427ef17396891440ff2b1b23c86cbde571a85300c5f8d4ea8578d0bb085ef27"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+    "sha256": "1c39a5f948ca097d8fa9492544a12603f25eb24dfe3bd3ba10d851065f0675e1"
+   }
+  ]
+ }
+}

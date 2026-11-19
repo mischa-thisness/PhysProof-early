@@ -1,0 +1,82 @@
+{
+ "id": "mass-shell",
+ "entry": {
+  "id": "mass-shell",
+  "title": "Mass shell (mass hyperboloid)",
+  "category": {
+   "id": "sec-phys-found",
+   "title": "Physical foundations"
+  },
+  "aliases": [
+   "mass hyperboloid",
+   "on-shell condition",
+   "positive-energy hyperboloid",
+   "Lorentz-invariant measure"
+  ],
+  "match_terms": [
+   "mass shell",
+   "mass shells",
+   "mass-shell",
+   "mass hyperboloid"
+  ],
+  "code_terms": [
+   "onShellEnergy",
+   "massShellEmbed",
+   "massShellMeasure"
+  ],
+  "html": "<p class=\"entry-definition\">The <strong>mass shell</strong> of a particle of mass $m&gt;0$ is the set of four-momenta with $p_0^2-|\\vec p|^2=m^2$ (units $c=1$; in signature $(-,+,+,+)$ it reads $\\langle p,p\\rangle=-m^2$), a two-sheeted hyperboloid. Its positive-energy sheet is the graph $p_0=\\omega(\\vec p)=\\sqrt{|\\vec p|^2+m^2}$ over 3-momentum; time-orientation-preserving Lorentz transformations map it to itself, and $d^3p/(2\\omega)$ is, up to normalization, the invariant measure on it. For $m=3$, the boost along $x^1$ with $\\cosh\\eta=5/3$ takes the rest momentum $(3,0,0,0)$ to $(5,4,0,0)$. Momenta of real particles are on shell; virtual particles are off shell.</p>\n<p class=\"entry-scope\">PhysProof charts the positive sheet by $\\vec p\\in\\mathbb R^3$: <code>onShellEnergy</code> is $\\omega$, with $\\omega^2=\\|\\vec p\\|^2+m^2$ (<code>onShellEnergy_sq</code>); <code>massShellEmbed</code> sends $\\vec p$ to $(\\omega,\\vec p)$, and <code>massShellMeasure</code> has density $1/(2\\omega)$; <code>OneParticleSpace</code> is $L^2$ of it. The set <code>massShell</code> is all of $\\mathbb R^3$, the chart domain. <code>shell_shellMap</code> proves that each restricted Lorentz matrix keeps $(\\omega(\\vec p),\\vec p)$ on the sheet and <code>measurePreserving_shellMap</code> that the induced map preserves $d^3p/(2\\omega)$ (both for $m&gt;0$). In Mathlib’s Fourier convention one-particle energies are $2\\pi\\omega$, so the particle threshold is $2\\pi m$ (<code>positive_sector_energy_gap</code>).</p>\n<!--P:mass-shell--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Picture energy as height above the plane of 3-momenta: a free particle’s allowed momenta lie on a bowl whose lowest point, the particle at rest, sits at height m. Boosts slide points along the bowl without leaving it, and the weight 1/(2ω) is the area element that slides with them. The bowl picture omits the lower sheet and the massless cone. Fidelity: 82/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>ScalarMassShell.lean</code>, <code>MassShellLorentz.lean</code>, <code>MassShellSpectrum.lean</code>; <a href=\"https://en.wikipedia.org/wiki/On_shell_and_off_shell\" target=\"_blank\" rel=\"noopener\">On shell and off shell</a>.</p><p>Related: <a href=\"#free-field\">free field</a> · <a href=\"#special-relativity\">special relativity</a> · <a href=\"#measure-theory\">measure theory</a> · <a href=\"#mass-gap\">mass gap</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+   "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+   "PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status, sign and 2-pi conventions, and collisions with existing vocabulary; formal results kept separate from the general concept and from textbook facts that the repository does not prove."
+  },
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+   "sources": [
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+    "PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean",
+    "https://en.wikipedia.org/wiki/On_shell_and_off_shell"
+   ],
+   "scope": "Direct inspection of the cited local definitions, structure fields, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+    "sha256_if_local": "1c39a5f948ca097d8fa9492544a12603f25eb24dfe3bd3ba10d851065f0675e1",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; massShell (line 61); onShellEnergy (line 65); onShellEnergy_sq (line 85); onShellEnergy_ge_mass (line 94); massShellMeasure (line 153); massShellEmbed (line 220); massShellRestrictionFn (line 297); OneParticleSpace (line 571)",
+    "supports": "Positive sheet charted by 3-momentum: onShellEnergy = sqrt(||p||^2 + m^2) with omega^2 = ||p||^2 + m^2 and omega >= m; massShellEmbed p = (omega, p) in R^4; massShellMeasure = Lebesgue with density 1/(2 omega); OneParticleSpace = L^2(massShellMeasure). The def massShell is Set.univ in R^3 (its docstring describes a subset of R^4, which the body does not build). The massShellRestrictionFn docstring records the inverse-Fourier (+2 pi i) sign and that one-particle energies are 2 pi omega."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+    "sha256_if_local": "996a585c99961262ab7850c55312158a272ea180991104273c173926028f5c50",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; energy (line 31); shell (line 47); shellMap (line 84); transformed_time_pos (line 137); shell_shellMap (line 166); measurePreserving_shellMap (line 329); rationalBoost (line 358); rationalBoost_rest (line 373)",
+    "supports": "Every RestrictedLorentzGroup matrix maps (energy m p, p) to a vector with positive time component on the same shell (shell_shellMap, m > 0), and the induced spatial map preserves the measure with density 1/(2 energy) (measurePreserving_shellMap, m > 0). The private control rationalBoost (cosh = 5/3, sinh = 4/3) sends the mass-3 rest vector to spatial momentum (4,0,0), i.e. four-momentum (5,4,0,0); checked by rationalBoost_rest."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean",
+    "sha256_if_local": "22029179d1b2acc5dcc5f702bb7db671003c81d39b03095f42debf228397a31b",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; totalMomentum (line 35); totalMomentum_mem_forwardLightCone (line 115); positive_sector_energy_gap (line 140)",
+    "supports": "totalMomentum carries the factor 2 pi; every nonempty sector has energy >= 2 pi m and every sector lies in forwardLightCone."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/On_shell_and_off_shell",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review through a summarizing fetch tool)",
+    "lines_or_sections": "lead (mass hyperboloid, sign conventions for both signatures); on-shell versus off-shell",
+    "supports": "Mass shell as the hyperboloid E^2 - |p|^2 c^2 = m^2 c^4, the (-,+,+,+) form p.p = -m^2, real particles on shell and virtual particles off shell. The page does not discuss the positive sheet or the invariant measure; those general statements rest on MassShellLorentz.lean, where they are proved."
+   }
+  ],
+  "findings": "New entry. The general definition is stated in both signature conventions, matching the fetched page; the Lorentz invariance of the positive sheet and of d^3p/(2 omega) is not taken from the web page but from MassShellLorentz.lean, where both are theorems for m > 0. The numerical example (m = 3, cosh 5/3) is the file's own control rationalBoost_rest, recomputed by hand: (5/3)(3) = 5, (4/3)(3) = 4, 5^2 - 4^2 = 9. The entry states that ScalarMassShell.massShell is Set.univ, the chart domain, because its docstring describes a subset of R^4. 'massShell' is deliberately not a code term: FockAntiunitary.lean also declares massShell, an antiunitary involution on Fock space, so a code popup would misfire there. 'on shell' and 'on-shell' are not match terms because the corpus also uses them for the electroweak on-shell renormalization scheme. The 2 pi threshold is stated as a convention consequence, with positive_sector_energy_gap.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}

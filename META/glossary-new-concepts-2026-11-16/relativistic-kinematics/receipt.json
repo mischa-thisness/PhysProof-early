@@ -1,0 +1,540 @@
+{
+ "task": "claude-gloss-new-relativistic-kinematics-2026-11-16",
+ "item": "gloss-new-relativistic-kinematics",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/gloss-new-relativistic-kinematics-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "glossary data review (JSON only; no Lean)",
+ "summary": {
+  "new_concepts": 4,
+  "entry_fragments": 4,
+  "v2_review_receipts": 4,
+  "match_terms_added": 14,
+  "code_terms_added": 9,
+  "local_source_files_reviewed": 13,
+  "external_pages_fetched": 5,
+  "validation_checks_passed": 18,
+  "validation_checks_total": 18,
+  "mutation_controls_rejected": 17,
+  "mutation_controls_total": 17,
+  "existing_entries_at_base": 637,
+  "entries_after_insertion": 641,
+  "popup_chars_new_entries": {
+   "mass-shell": 1478,
+   "spectrum-condition": 1625,
+   "poincare-cover": 1697,
+   "klein-gordon-equation": 1474
+  },
+  "popup_chars_base_catalogue": {
+   "median": 531,
+   "p99": 1500,
+   "max": 1720
+  },
+  "corpus_reach_lexical": {
+   "mass-shell": 44,
+   "spectrum-condition": 41,
+   "poincare-cover": 11,
+   "klein-gordon-equation": 6
+  }
+ },
+ "entries": [
+  {
+   "id": "mass-shell",
+   "title": "Mass shell (mass hyperboloid)",
+   "category": "sec-phys-found",
+   "match_terms": [
+    "mass shell",
+    "mass shells",
+    "mass-shell",
+    "mass hyperboloid"
+   ],
+   "code_terms": [
+    "onShellEnergy",
+    "massShellEmbed",
+    "massShellMeasure"
+   ],
+   "aliases": [
+    "mass hyperboloid",
+    "on-shell condition",
+    "positive-energy hyperboloid",
+    "Lorentz-invariant measure"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/mass-shell.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/reviews/mass-shell.json",
+   "review_receipt_sha256": "9c814d29a56121d81f0474de14d73fa78e17063175301529d04256a7523bc128",
+   "content_sha256": "cdb8417fac55e5b10428bd73655a75540d40348653360ea2e7a2a606540ef8bb",
+   "local_sources": [
+    "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+    "PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean"
+   ],
+   "external_sources": [
+    "https://en.wikipedia.org/wiki/On_shell_and_off_shell"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1478,
+   "links_to_existing_ids": [
+    "free-field",
+    "mass-gap",
+    "measure-theory",
+    "special-relativity"
+   ]
+  },
+  {
+   "id": "spectrum-condition",
+   "title": "Spectrum condition (positive energy)",
+   "category": "sec-physics",
+   "match_terms": [
+    "spectrum condition",
+    "spectrum conditions"
+   ],
+   "code_terms": [
+    "forwardLightCone",
+    "spectralCondition"
+   ],
+   "aliases": [
+    "spectral condition",
+    "positive-energy condition",
+    "joint energy-momentum spectrum",
+    "Wightman axiom W3"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/spectrum-condition.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/reviews/spectrum-condition.json",
+   "review_receipt_sha256": "972490558154bb254cd3352d0ee486fa5767b852c3fd63f98368874ceb69d225",
+   "content_sha256": "9d5880960fc21f14fe05bf57e13b58638f35731aebff9dccdb207304d9b0d235",
+   "local_sources": [
+    "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+    "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+    "PhysProof/Foundations/Convention.lean"
+   ],
+   "external_sources": [
+    "https://en.wikipedia.org/wiki/Wightman_axioms"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1625,
+   "links_to_existing_ids": [
+    "forward-tube",
+    "haag-kastler",
+    "mass-gap",
+    "pvm",
+    "wightman"
+   ]
+  },
+  {
+   "id": "poincare-cover",
+   "title": "Poincaré cover (ℝ⁴ ⋊ SL(2,ℂ))",
+   "category": "sec-phys-found",
+   "match_terms": [
+    "Poincaré cover",
+    "Poincare cover",
+    "SL(2,ℂ)",
+    "SL(2,C)"
+   ],
+   "code_terms": [
+    "PoincareCover",
+    "SL2C",
+    "sl2c_to_lorentz"
+   ],
+   "aliases": [
+    "inhomogeneous SL(2,C)",
+    "universal cover of the Poincaré group",
+    "SL(2,C) cover of the Lorentz group",
+    "spinor cover of the Lorentz group"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/poincare-cover.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/reviews/poincare-cover.json",
+   "review_receipt_sha256": "98c45021316dffd0a9517bbe6806f443f717a64c44cb34576166dfd1ef16314a",
+   "content_sha256": "d87d839102991a0d5b332c2f71a63e27cf89a0d922c6ca442dcf032a4787e750",
+   "local_sources": [
+    "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+    "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean",
+    "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+   ],
+   "external_sources": [
+    "https://en.wikipedia.org/wiki/Poincar%C3%A9_group",
+    "https://en.wikipedia.org/wiki/Lorentz_group",
+    "https://en.wikipedia.org/wiki/Wightman_axioms"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1697,
+   "links_to_existing_ids": [
+    "lie-group-algebra",
+    "special-relativity",
+    "spin-spinor",
+    "wightman"
+   ]
+  },
+  {
+   "id": "klein-gordon-equation",
+   "title": "Klein–Gordon equation",
+   "category": "sec-physics",
+   "match_terms": [
+    "Klein–Gordon equation",
+    "Klein–Gordon equations",
+    "Klein–Gordon operator",
+    "Klein–Gordon"
+   ],
+   "code_terms": [
+    "kleinGordon"
+   ],
+   "aliases": [
+    "Klein-Gordon equation",
+    "relativistic scalar wave equation",
+    "massive wave equation",
+    "free scalar field equation"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/klein-gordon-equation.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/reviews/klein-gordon-equation.json",
+   "review_receipt_sha256": "07968952e2cf756a350abc27d2aeb3e96bc7de5a75f0ecd7f3907d428dba1af7",
+   "content_sha256": "e59559b7ef49dc29cf8de29eea41f37c4b47c20b944faef6d26808ac81d09d5f",
+   "local_sources": [
+    "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean",
+    "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean"
+   ],
+   "external_sources": [
+    "https://en.wikipedia.org/wiki/Klein%E2%80%93Gordon_equation"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1474,
+   "links_to_existing_ids": [
+    "distribution",
+    "free-field",
+    "schrodinger-equation",
+    "schwartz-space"
+   ]
+  }
+ ],
+ "integration": {
+  "steps": [
+   "Insert the four objects from entries/*.json into dashboard/src/data/glossary-entries.json unchanged (any position; mass-shell and poincare-cover are category sec-phys-found, spectrum-condition and klein-gordon-equation sec-physics). Their review blocks already carry schema_version 2, content_sha256, the receipt path and sha256, and source_snapshots.",
+   "Run python3 scripts/build-glossary.py, python3 scripts/check-glossary-coverage.py --gate, python3 scripts/check-glossary-semantic.py and make glossary-test after the dashboard build.",
+   "Optional (advisory, not prepared here): move these ids from missing_concepts to required_concepts for the modules listed under module_review_mapping, and let the covering-map entry of gloss-new-topological-groups link back to #poincare-cover once both are in."
+  ],
+  "do_not_edit": "Do not edit reviews/*.json: their sha256 is bound into each entry, and an edit makes check-glossary-coverage report 'authored review receipt changed'. Changing an entry's wording or matching forms marks its review stale (by design).",
+  "cross_links": "The four fragments link only to entry ids that exist at base (free-field, special-relativity, measure-theory, mass-gap, wightman, forward-tube, pvm, haag-kastler, spin-spinor, lie-group-algebra, schrodinger-equation, distribution, schwartz-space), never to each other or to sibling packages' ids, so any subset can be inserted (validator checks links-target-base-ids and each-fragment-alone-clean, control subset-link-mutant).",
+  "revalidate_after_merge": "python3 META/glossary-new-concepts-2026-11-16/relativistic-kinematics/validate-fragments.py --main <checkout>; snapshots-equal-base compares the main checkout's sources, so an edit there since d1e7780fc shows up as drift.",
+  "sibling_packages_checked": {
+   "source": "Two passes on 2026-11-18. (1) Early: /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/tasks2.json item.targets, because no other gloss-new-* worktree had written fragments yet; those declared ids and phrases are embedded in validate-fragments.py (sibling-term-collisions). The four gloss-rev-* packages' written ids and match terms (anomaly, su2-irrep, tensor-network, wightman, forward-tube, cluster-expansion, spin-group-spinor, gut and others) were read and do not overlap. (2) Before the receipt: the fragments then written by analysis-fourier-l2, clifford-spin-orthogonal, entangled-states, quantum-measurement and topological-groups (17 entries) were read read-only; no id or normalized match/code term overlaps these four, and none links to these ids. division-algebras, measure-operator and roots-cartan-simple had no fragments yet.",
+   "consistency": "covering-map (topological-groups) says the SL(2,C) PoincareCover is algebraic with no covering property stated, and fourier-transform (analysis-fourier-l2) gives one-particle energy 2 pi omega >= 2 pi m; both agree with poincare-cover and mass-shell here.",
+   "covering-map (gloss-new-topological-groups)": "owns 'double cover', 'covering space', 'simply connected'; poincare-cover deliberately claims none of them (control sibling-mutant).",
+   "fourier-transform (gloss-new-analysis-fourier-l2)": "owns the 2 pi convention; mass-shell and klein-gordon-equation describe the convention's consequence only and do not link the id.",
+   "wightman, forward-tube (gloss-rev-qft-entries)": "linked by id only; a wording revision there does not affect these fragments' review binding."
+  },
+  "module_review_mapping": {
+   "source": "META/glossary-module-review-2026-11-15/*.json (main checkout, read-only)",
+   "mass-shell": {
+    "freefield-a.json": [
+     "FreeScalarCompactLocalMode.lean",
+     "FreeScalarGaussianTimeLocalization.lean",
+     "FreeScalarKleinGordonRegularization.lean",
+     "MassShellConjugation.lean",
+     "MassShellLorentz.lean",
+     "MassShellSpectrum.lean",
+     "ScalarJointSpectralConstruction.lean",
+     "ScalarMassShell.lean"
+    ],
+    "session-qft.json": [
+     "FreeScalarCPTWightman.lean",
+     "FreeScalarSchwartzTie.lean",
+     "FreeScalarTimelikeNoncommutation.lean"
+    ]
+   },
+   "spectrum-condition": {
+    "freefield-a.json": [
+     "FreeScalarMassiveJointSupport.lean",
+     "FreeScalarTranslationSpectrum.lean",
+     "MassShellSpectrum.lean",
+     "ScalarJointSpectralConstruction.lean"
+    ],
+    "qft-hk.json": [
+     "Axioms/HaagKastlerAlgebra.lean",
+     "HKClustering/CollarRate.lean",
+     "HKClustering/WightmanNondegeneracy.lean",
+     "HKClustering/ZeroMomentumGeometry.lean",
+     "HKClustering/ZeroMomentumTheory.lean",
+     "HKClustering/WhiteNoise.lean"
+    ],
+    "session-other.json": [
+     "Analysis/ComplexAnalysis/ForwardConeLaplace.lean"
+    ],
+    "session-qft.json": [
+     "Axioms/ForwardConeLaplaceW3.lean"
+    ]
+   },
+   "poincare-cover": {
+    "qft-hk.json": [
+     "HKClustering/Frames.lean",
+     "HKClustering/FrameToy.lean",
+     "HKClustering/Relations.lean",
+     "HKClustering/WightmanNondegeneracy.lean",
+     "HKClustering/ZeroMomentumGeometry.lean",
+     "HKClustering/ZeroMomentumVacuum.lean"
+    ],
+    "session-qft.json": [
+     "FreeScalarCPTWightman.lean"
+    ]
+   },
+   "klein-gordon-equation": {
+    "freefield-a.json": [
+     "FreeScalarGaussianTimeLocalization.lean",
+     "FreeScalarKleinGordonRegularization.lean",
+     "FreeScalarLocalRealKleinGordon.lean"
+    ]
+   }
+  }
+ },
+ "checks": [
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/relativistic-kinematics/author-entries.py",
+   "exit_code": 0,
+   "output_tail": "mass-shell cdb8417fac55 9c814d29a561\nspectrum-condition 9d5880960fc2 972490558154\npoincare-cover d87d83910299 98c45021316d\nklein-gordon-equation e59559b7ef49 07968952e2cf"
+  },
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/relativistic-kinematics/validate-fragments.py --main /home/mischa/projects/PhysProof",
+   "exit_code": 0,
+   "output_tail": "{\"failures\": [], \"checks_ok\": 18, \"checks_total\": 18, \"controls_rejected\": \"17/17\", \"popups\": {\"mass-shell\": 1478, \"spectrum-condition\": 1625, \"poincare-cover\": 1697, \"klein-gordon-equation\": 1474}, \"corpus_reach\": {\"mass-shell\": 44, \"spectrum-condition\": 41, \"poincare-cover\": 11, \"klein-gordon-equation\": 6}}"
+  },
+  {
+   "command": "premise check (read-only): ids, titles, aliases, match_terms and code_terms of the 637 base entries scanned for mass shell, on-shell, spectr*, Poincar*, Lorentz, SL(2, Klein, Gordon, cover, hyperboloid, light cone",
+   "exit_code": 0,
+   "output_tail": "None of the four concepts has an entry. Nearest: special-relativity (Lorentz/Poincare invariance), causal-structure (light cone), wightman, spectral-gap, mass-gap, pvm, free-field (names a one-particle mass-shell space without defining it), forward-tube (code term WightmanForwardTubeProperty). No 'SL(2' term, no 'mass shell' term, no 'Klein' term."
+  },
+  {
+   "command": "git grep at d1e7780fc over PhysProof/ for Surjective / .ker / IsCoveringMap / SimplyConnected next to sl2c_to_lorentz, sl2cToLorentzMatrix or SL2C (also inside validate-fragments.py, absence-claims-hold, 1301 .lean files)",
+   "exit_code": 0,
+   "output_tail": "0 hits. Related in-tree facts: private lemma sl2cToLorentzMatrix_neg (Lambda(-A) = Lambda(A)); EuclideanSpinCovering.toSpecialOrthogonal_isCoveringMap (Euclidean Spin(n) -> SO(n), not SL(2,C))."
+  },
+  {
+   "command": "corpus phrase scan (read-only, main checkout JOURNAL docs Papers heartbeats.md Claude.Nature.md README.md ROADMAP.md paper/essay assets) for candidate match terms",
+   "exit_code": 0,
+   "output_tail": "'spectral condition' 47 hits incl. non-W3 senses (mass-gap spectrum {0} u [Delta,inf), Dirichlet-form 'spectral conditions') -> alias only; 'on-shell' includes renormalization 'on-shell scheme' -> not a term; 'SL(2,C)'/'SL(2,ℂ)' 14 hits, all the Lorentz-cover sense; lowercase 'sl(2,R)', 'sl(2)' do not match 'SL(2,C)'; 'microlocal spectrum condition' 1 hit (related, different)."
+  }
+ ],
+ "axioms": {},
+ "declarations": [],
+ "root_import": null,
+ "controls": [
+  {
+   "name": "collision-mutant: add 'spectral gap' to spectrum-condition",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"ambiguous-match-term\", \"term\": \"spectral-gap, spectrum-condition\", \"detail\": \"spectral gap\"}]"
+  },
+  {
+   "name": "sibling-mutant: add 'double cover' (declared by the covering-map package) to poincare-cover",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"poincare-cover\", \"term\": \"double cover\", \"sibling\": \"covering-map\"}]"
+  },
+  {
+   "name": "wording-mutant: spectrum-condition p_0 >= 0 flipped to p_0 <= 0 after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
+  },
+  {
+   "name": "matching-mutant: add the excluded 'spectral condition' to spectrum-condition after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
+  },
+  {
+   "name": "receipt-tamper-mutant: poincare-cover receipt disposition edited after hashing (clean copy first)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"clean_copy\": {\"bound\": true, \"errors\": [], \"stale\": []}, \"tampered\": [\"authored review receipt changed\", \"source snapshot differs from authored evidence: PhysProof/Physics/QFT/Axioms/PoincareGroup.lean\", \"source snapshot differs from authored evidence: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean\", \"source snapshot differs from authored evidence: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean\", \"source snapshot differs from authored evidence: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean\", \"source snapshot differs from authored evidence: PhysProof/Physic"
+  },
+  {
+   "name": "surjectivity-mutant: plant a sl2c_to_lorentz surjectivity theorem in PoincareGroup.lean; poincare-cover review must go stale and the absence scan must catch it",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"stale\": [\"source changed: PhysProof/Physics/QFT/Axioms/PoincareGroup.lean\"], \"scan_hits\": [{\"path\": \"PoincareGroup.lean (planted)\", \"line\": 1377, \"text\": \"theorem sl2c_to_lorentz_surjective : Function.Surjective sl2c_to_lorentz := by\"}]}"
+  },
+  {
+   "name": "hk-upgrade-mutant: replace HKTheory.spectralCondition's body; spectrum-condition review must go stale and the body claim must fail",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"stale\": [\"source changed: PhysProof/Physics/QFT/Axioms/HaagKastler.lean\"], \"body_claim_fails\": true}"
+  },
+  {
+   "name": "mass-shell-body-mutant: massShell no longer Set.univ; review must go stale and the body claim fail",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"stale\": [\"source changed: PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean\"], \"body_claim_fails\": true}"
+  },
+  {
+   "name": "example-mutant: claim the boost sends (3,0,0,0) to (5,3,0,0); recomputation must reject it",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"claimed\": [\"5\", \"3\"], \"recomputed\": [\"5\", \"4\"], \"claimed_mass_squared\": \"16\"}"
+  },
+  {
+   "name": "spinor-mutant: lift with the whole angle diag(e^{-i theta}, e^{i theta}); at 2 pi it is +I, not -I, and at pi/2 it is not the quarter turn",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"at_2pi\": [[1.0, 0.0], [0.0, 1.0]]}"
+  },
+  {
+   "name": "fock-kg-mutant: a planted Fock-field Klein-Gordon theorem must be caught by the absence scan",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"path\": \"Planted.lean\", \"line\": 1, \"text\": \"theorem segalFieldFn_kleinGordon : segalFieldFn m hm (kleinGordon m f) = 0 := by\"}]"
+  },
+  {
+   "name": "unbound-mention-mutant: drop PoincareGroup.lean from the poincare-cover snapshots",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"poincare-cover\", \"mention\": \"PoincareGroup\", \"needs_bound_source_matching\": \"PoincareGroup\"}]"
+  },
+  {
+   "name": "semantic-mutant: 'mass shell' linked to #special-relativity",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [[\"mass shell\", \"special-relativity\", \"mass-shell\", \"high\"]]"
+  },
+  {
+   "name": "subset-link-mutant: klein-gordon-equation linking #mass-shell, inserted alone",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"broken-cross-reference\", \"term\": \"klein-gordon-equation\", \"detail\": \"#mass-shell\"}]"
+  },
+  {
+   "name": "length-mutant: repeat the first poincare-cover scope paragraph (popup must exceed the base maximum)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"chars\": 2119, \"base_max\": 1720}"
+  },
+  {
+   "name": "markup-mutant: remove the mass-shell entry-definition paragraph",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"definition-count\", \"term\": \"mass-shell\", \"detail\": \"expected exactly one nonempty entry-definition paragraph\"}]"
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent sl2c_to_lorentz_surjective in poincare-cover",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"poincare-cover\", \"name\": \"sl2c_to_lorentz_surjective\"}]"
+  }
+ ],
+ "discoveries": [
+  "ScalarMassShell.massShell is Set.univ in R^3 although its docstring describes {p0 = sqrt(|p|^2 + m^2)} in R^4; the hyperboloid is carried by onShellEnergy, onShellEnergy_sq and massShellEmbed. A second declaration FockAntiunitary.massShell is an antiunitary involution on Fock space, so 'massShell' is not a code popup term.",
+  "HKTheory.spectralCondition is time-translation invariance of the vacuum, a special case of vacuum_invariant (its docstring says so). The genuine spectrum condition in the tree is WightmanTheory.spectralCondition (W3), met by the free scalar's explicit joint PVM (FreeScalarTranslationSpectrum.forwardCone_support).",
+  "PoincareGroup.lean's header, the SL2C docstring and the sl2c_to_lorentz docstring call the map a 2:1 covering and SL(2,C) the universal cover; no theorem proves surjectivity, the kernel {+-I}, a covering property or simple connectivity. Only the private lemma sl2cToLorentzMatrix_neg (Lambda(-A) = Lambda(A)) and continuity (continuous_sl2c_to_lorentz) are proved.",
+  "WightmanTheory.poincareRep's docstring says 'strongly continuous', but among the 23 fields only translations_generated mentions continuity (StronglyContUnitaryGroup per translation direction); the free scalar's explicit family is strongly continuous on all of PoincareCover (continuous_poincare).",
+  "ForwardConeLaplaceW3.lean's header still says 'Status: proposal, not in the build ... lives in the task's META directory', yet at d1e7780fc it sits at PhysProof/Physics/QFT/Axioms/ and PhysProof.lean imports it (line 946). Stale header; not edited (outside the owned path).",
+  "kleinGordon carries mass 2 pi m because Mathlib's inverse Fourier transform has exponent +2 pi i <x, xi>; the free scalar's particle threshold is 2 pi m for the same reason. The entries state the convention, not a physical-mass rescaling."
+ ],
+ "missing_concepts": [
+  {
+   "concept": "covering map / double cover",
+   "seen_in": "PoincareGroup.lean comments; EuclideanSpinCovering.lean (sibling id covering-map)"
+  },
+  {
+   "concept": "Fourier transform and its 2 pi convention",
+   "seen_in": "ScalarMassShell.lean, PauliJordanWaveEquation.lean (sibling id fourier-transform)"
+  },
+  {
+   "concept": "restricted Lorentz group SO+(1,3) as its own entry",
+   "seen_in": "PoincareGroup.lean RestrictedLorentzGroup; special-relativity covers invariance only"
+  },
+  {
+   "concept": "joint spectral measure of commuting generators (SNAG theorem)",
+   "seen_in": "WightmanAxioms.lean jointSpectralMeasure; ScalarJointSpectralConstruction.lean"
+  },
+  {
+   "concept": "Stone's theorem / strongly continuous unitary group",
+   "seen_in": "WightmanAxioms.lean translations_generated"
+  },
+  {
+   "concept": "Pauli-Jordan commutator function and positive-frequency (Wightman two-point) distribution",
+   "seen_in": "PauliJordan*.lean"
+  },
+  {
+   "concept": "Wigner classification (mass and spin labels of Poincare representations)",
+   "seen_in": "PoincareGroup.lean header"
+  }
+ ],
+ "limitations": [
+  "Source review, not kernel replay: no Lean was compiled and no #print axioms was rerun. Statements about cited theorems rest on reading their statements at d1e7780fc and on the assert_pure_kernel guards present in the sources, not on a fresh check in this run.",
+  "External pages (five Wikipedia articles) were fetched on 2026-11-18 through a summarizing fetch tool; the quoted content was not byte-compared. The first URL tried for the mass-shell page (On-shell_and_off-shell) returned 404 and was replaced by On_shell_and_off_shell. No DOI or arXiv identifier was written.",
+  "Validation ran the repository's checkers on the base catalogue plus the fragments in a sparse worktree; build-glossary.py generation, make glossary-test and browser reader checks were not run (they write generated dashboard files outside the owned path).",
+  "Absence claims are checked by line-local regex scans at the base revision only; a statement split across lines or phrased without the scanned tokens would evade the scan. Review staleness after a source edit is an identity check (hash changed), not a semantic one.",
+  "Review snapshots bind the cited files at d1e7780fc; any later edit to one of them marks that entry's review stale (advisory), as designed. HaagKastler.lean, WightmanAxioms.lean and Convention.lean are central files, so spectrum-condition and poincare-cover may go stale sooner than the others.",
+  "Popup lengths (1474-1697 characters) are within the catalogue maximum 1720 but above its 99th percentile (1500) for three entries; shortening further would start removing admissions (the HKTheory placeholder, the unproved covering facts, the translations-only continuity, the 2 pi convention).",
+  "The worked examples are recomputed in Python (exact rationals for the boost, floats for the spinor lift through the repository's Hermitian encoding); only the boost example also has an in-tree theorem (rationalBoost_rest).",
+  "Live feed: the 'struggle' event was accepted with a schema warning (type deprecated since session 310 in favour of 'stuck'); an early explain event called the mass shell the cone's 'inner skin', corrected by a later explain event (a massive shell lies strictly inside the open cone)."
+ ],
+ "uncertainty": [
+  "Analogy fidelity scores (76-82/100) are editorial judgements.",
+  "Whether 'SL(2,ℂ)' and 'SL(2,C)' should point to poincare-cover or to a future Lorentz-group or covering-map entry is a style choice; the definition paragraph defines SL(2,C) and its covering map, and every corpus hit is in that sense.",
+  "Category choices (sec-phys-found for mass-shell and poincare-cover, sec-physics for the other two) follow special-relativity, spin-spinor, wightman and schrodinger-equation; the integrator may prefer one category.",
+  "The bare match term 'Klein–Gordon' also captures phrases such as 'Klein-Gordon solution' and 'Klein-Gordon energy' in the corpus, all in this sense."
+ ],
+ "events_emitted": 10,
+ "validation_commit": "029003bff69204ae26a850acaf520645129a8b77",
+ "files": [
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/author-entries.py",
+   "sha256": "c86b82ed9290a9f08cb333c1b54a6370818b104251b7340ef407a22948cdaf1a",
+   "lines": 505
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/klein-gordon-equation.json",
+   "sha256": "b78b25209e63c23fa0189d0fc6bb2a3eea036b4696bac7b68077cbe2d1033432",
+   "lines": 64
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/mass-shell.json",
+   "sha256": "fb2379171491350116994991e42c345b405e1710a3d32bf66d308a736b4ea4eb",
+   "lines": 66
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/poincare-cover.json",
+   "sha256": "b72c98ad4559b11d4c850bdfaa733818905d87e1af6134d25b4711a0fe0093bf",
+   "lines": 80
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/spectrum-condition.json",
+   "sha256": "c55e357d84291f578bb3b8bbe8f63ae0b6511891274a6cf49015319ef5ddbca3",
+   "lines": 75
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/reviews/klein-gordon-equation.json",
+   "sha256": "07968952e2cf756a350abc27d2aeb3e96bc7de5a75f0ecd7f3907d428dba1af7",
+   "lines": 80
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/reviews/mass-shell.json",
+   "sha256": "9c814d29a56121d81f0474de14d73fa78e17063175301529d04256a7523bc128",
+   "lines": 82
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/reviews/poincare-cover.json",
+   "sha256": "98c45021316dffd0a9517bbe6806f443f717a64c44cb34576166dfd1ef16314a",
+   "lines": 114
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/reviews/spectrum-condition.json",
+   "sha256": "972490558154bb254cd3352d0ee486fa5767b852c3fd63f98368874ceb69d225",
+   "lines": 97
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/validate-fragments.py",
+   "sha256": "128ead2ffb0e2d73f57f55e175e5d322640b01e823f807566ce2d9fdd427b7b2",
+   "lines": 589
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/validation.json",
+   "sha256": "74c773a74ca6f51a2b9c5b080ec7bf780f61de6d8975eb566e2ae53922b662a0",
+   "lines": 556
+  }
+ ]
+}

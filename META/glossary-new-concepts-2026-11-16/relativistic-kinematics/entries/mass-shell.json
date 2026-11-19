@@ -1,0 +1,66 @@
+{
+ "id": "mass-shell",
+ "title": "Mass shell (mass hyperboloid)",
+ "category": {
+  "id": "sec-phys-found",
+  "title": "Physical foundations"
+ },
+ "aliases": [
+  "mass hyperboloid",
+  "on-shell condition",
+  "positive-energy hyperboloid",
+  "Lorentz-invariant measure"
+ ],
+ "match_terms": [
+  "mass shell",
+  "mass shells",
+  "mass-shell",
+  "mass hyperboloid"
+ ],
+ "code_terms": [
+  "onShellEnergy",
+  "massShellEmbed",
+  "massShellMeasure"
+ ],
+ "html": "<p class=\"entry-definition\">The <strong>mass shell</strong> of a particle of mass $m&gt;0$ is the set of four-momenta with $p_0^2-|\\vec p|^2=m^2$ (units $c=1$; in signature $(-,+,+,+)$ it reads $\\langle p,p\\rangle=-m^2$), a two-sheeted hyperboloid. Its positive-energy sheet is the graph $p_0=\\omega(\\vec p)=\\sqrt{|\\vec p|^2+m^2}$ over 3-momentum; time-orientation-preserving Lorentz transformations map it to itself, and $d^3p/(2\\omega)$ is, up to normalization, the invariant measure on it. For $m=3$, the boost along $x^1$ with $\\cosh\\eta=5/3$ takes the rest momentum $(3,0,0,0)$ to $(5,4,0,0)$. Momenta of real particles are on shell; virtual particles are off shell.</p>\n<p class=\"entry-scope\">PhysProof charts the positive sheet by $\\vec p\\in\\mathbb R^3$: <code>onShellEnergy</code> is $\\omega$, with $\\omega^2=\\|\\vec p\\|^2+m^2$ (<code>onShellEnergy_sq</code>); <code>massShellEmbed</code> sends $\\vec p$ to $(\\omega,\\vec p)$, and <code>massShellMeasure</code> has density $1/(2\\omega)$; <code>OneParticleSpace</code> is $L^2$ of it. The set <code>massShell</code> is all of $\\mathbb R^3$, the chart domain. <code>shell_shellMap</code> proves that each restricted Lorentz matrix keeps $(\\omega(\\vec p),\\vec p)$ on the sheet and <code>measurePreserving_shellMap</code> that the induced map preserves $d^3p/(2\\omega)$ (both for $m&gt;0$). In Mathlib’s Fourier convention one-particle energies are $2\\pi\\omega$, so the particle threshold is $2\\pi m$ (<code>positive_sector_energy_gap</code>).</p>\n<!--P:mass-shell--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Picture energy as height above the plane of 3-momenta: a free particle’s allowed momenta lie on a bowl whose lowest point, the particle at rest, sits at height m. Boosts slide points along the bowl without leaving it, and the weight 1/(2ω) is the area element that slides with them. The bowl picture omits the lower sheet and the massless cone. Fidelity: 82/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>ScalarMassShell.lean</code>, <code>MassShellLorentz.lean</code>, <code>MassShellSpectrum.lean</code>; <a href=\"https://en.wikipedia.org/wiki/On_shell_and_off_shell\" target=\"_blank\" rel=\"noopener\">On shell and off shell</a>.</p><p>Related: <a href=\"#free-field\">free field</a> · <a href=\"#special-relativity\">special relativity</a> · <a href=\"#measure-theory\">measure theory</a> · <a href=\"#mass-gap\">mass gap</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+  "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+  "PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status, sign and 2-pi conventions, and collisions with existing vocabulary; formal results kept separate from the general concept and from textbook facts that the repository does not prove."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+  "sources": [
+   "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+   "PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean",
+   "https://en.wikipedia.org/wiki/On_shell_and_off_shell"
+  ],
+  "scope": "Direct inspection of the cited local definitions, structure fields, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "cdb8417fac55e5b10428bd73655a75540d40348653360ea2e7a2a606540ef8bb",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/reviews/mass-shell.json",
+   "sha256": "9c814d29a56121d81f0474de14d73fa78e17063175301529d04256a7523bc128"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+    "sha256": "1c39a5f948ca097d8fa9492544a12603f25eb24dfe3bd3ba10d851065f0675e1"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+    "sha256": "996a585c99961262ab7850c55312158a272ea180991104273c173926028f5c50"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean",
+    "sha256": "22029179d1b2acc5dcc5f702bb7db671003c81d39b03095f42debf228397a31b"
+   }
+  ]
+ }
+}
