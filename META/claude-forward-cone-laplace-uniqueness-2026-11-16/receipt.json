@@ -1,0 +1,184 @@
+{
+  "task": "claude-forward-cone-laplace-uniqueness-2026-11-16",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1062",
+  "branch": "claude/forward-cone-laplace-uniqueness-2026-11-16",
+  "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "files": [
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceUniqueness.lean",
+      "sha256": "7d52fdb992bace3ef02068f7b4359a3fd36e255c20c6b438eaf15bd3f60caaf5",
+      "lines": 551
+    }
+  ],
+  "checks": [
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-uniqueness-2026-11-16 PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceUniqueness.lean",
+      "exit_code": 0,
+      "output_tail": "repair round, re-run on the edited file: exit 0, no errors, no warnings; 10 #print axioms lines all [propext, Classical.choice, Quot.sound]; 27 assert_pure_kernel guards pass"
+    },
+    {
+      "command": "git log --oneline -1 (module commit)",
+      "exit_code": 0,
+      "output_tail": "2bcd9de96 Imaginary time fixes the spectrum: a cone-carried finite measure is determined by its Euclidean Laplace transform"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-uniqueness-2026-11-16 .scratch-work/SanityMutant.lean (untracked copy with phase_neg's statement changed to phase (-q) z = phase q z)",
+      "exit_code": 1,
+      "output_tail": "error: unsolved goals at phase_neg; downstream timeout in coneLaplace_pastHeavy_eq_zero; assert_pure_kernel failed for phase_neg, coneLaplace_pastHeavy_eq_zero, support_hypothesis_load_bearing_uniqueness ([sorryAx]). Confirms the checker elaborates this file and the guards bite."
+    },
+    {
+      "command": "grep -cE '^(theorem|def|instance) ' PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceUniqueness.lean",
+      "exit_code": 0,
+      "output_tail": "32 (the phantom 'for' from header line 45 is gone after rewrapping; no docstring line starts with a declaration keyword)"
+    }
+  ],
+  "axioms": {
+    "coneLaplace_realPoint_eq_dotProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "measure_eq_of_coneLaplace_eqOn_forwardTube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coneLaplace_eqOn_forwardTube_of_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "measure_eq_of_euclideanLaplace_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "measure_eq_of_realLaplace_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "measure_eq_of_schwinger_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "timeAxis_uniqueness_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exists_euclidean_separating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "euclidean_separating_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "support_hypothesis_load_bearing_uniqueness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "controls": [
+    {
+      "name": "timeAxis_uniqueness_false",
+      "kind": "kernel theorem (in module): refutation of the time-axis-only variant",
+      "expected": "the unit masses at (1,0,0,0) and (1,1/2,0,0) agree at every i*tau*(1,0,0,0), tau>0, and differ; the variant of measure_eq_of_euclideanLaplace_eq with time-axis data is false",
+      "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "support_hypothesis_load_bearing_uniqueness",
+      "kind": "kernel theorem (in module): refutation with the support hypothesis on nu dropped",
+      "expected": "0 and pastHeavy = image of heavyTail under q -> -q (mass 2) both have transform 0 on the open tube (divergent integral, Bochner convention) and differ",
+      "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "exists_euclidean_separating / euclidean_separating_values",
+      "kind": "positive use of the main theorem + explicit witness",
+      "expected": "some i*y, y in the open cone, separates the two masses; explicitly y=(1,-1/2,0,0) gives e^-1 vs e^-3/4",
+      "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "mutant: tilt removed (tiltedMomentum := (1,0,0,0))",
+      "kind": "mutant build (.scratch-work/MutantNoTilt.lean, untracked)",
+      "expected": "the time-axis control must fail because the two measures now coincide",
+      "observed": "exit 1; No goals to be solved ;; unsolved goals | this : True | ⊢ False ;; unsolved goals | ⊢ Complex.exp (-1) = Complex.exp (-(3 / 4)) (the first error is incidental: with the tilt removed, simp already closes tiltedMomentum_mem and the trailing norm_num has no goal; the load-bearing failures are timeDir_ne_tiltedMomentum, this : True |- False, and euclidean_separating_values, exp(-1) = exp(-3/4))"
+    },
+    {
+      "name": "mutant: convergent backward mass in place of pastHeavy",
+      "kind": "mutant build (.scratch-work/MutantConvergentPast.lean, untracked)",
+      "expected": "EqOn (coneLaplace 0) (coneLaplace dirac(-1,0,0,0)) forwardTube must fail: the support control needs the divergence, not just leaving the cone",
+      "observed": "exit 1; unsolved goals | ⊢ 0 = phase ![-1, 0, 0, 0] z"
+    },
+    {
+      "name": "mutant: line direction 1 instead of I in coneLaplace_eqOn_forwardTube_of_euclidean",
+      "kind": "mutant build (.scratch-work/MutantRealDirection.lean, untracked)",
+      "expected": "the real direction of the line does not reach Euclidean points; the agreement obligation must fail",
+      "observed": "exit 1; unsolved goals | ⊢ ↑(y i) * Complex.I + ↑s * ↑(x i) = ↑(y i) * Complex.I + Complex.I * ↑s * ↑(x i)"
+    }
+  ],
+  "declarations": [
+    "coneLaplace_realPoint_eq_dotProduct",
+    "approach_timeDir_mem_forwardTube",
+    "measure_eq_of_eq_on_approach",
+    "measure_eq_of_coneLaplace_eqOn_forwardTube",
+    "eqOn_of_eventually_eq_along",
+    "euclideanPoint",
+    "imPart_euclideanPoint",
+    "euclideanPoint_mem_forwardTube_iff",
+    "coneLaplace_euclideanPoint",
+    "imPart_line",
+    "coneLaplace_eqOn_forwardTube_of_euclidean",
+    "measure_eq_of_euclideanLaplace_eq",
+    "measure_eq_of_realLaplace_eq",
+    "line_timeDir_eq_approach",
+    "measure_eq_of_schwinger_eq",
+    "tiltedMomentum",
+    "tiltedMomentum_mem",
+    "timeDir_ne_tiltedMomentum",
+    "dirac_timeDir_ne_dirac_tiltedMomentum",
+    "coneLaplace_timeAxis_eq",
+    "timeAxis_uniqueness_false",
+    "exists_euclidean_separating",
+    "tiltedDirection",
+    "tiltedDirection_mem",
+    "euclidean_separating_values",
+    "pastHeavy",
+    "isFiniteMeasure_pastHeavy",
+    "pastHeavy_univ",
+    "phase_neg",
+    "not_integrable_phase_neg_heavyTail",
+    "coneLaplace_pastHeavy_eq_zero",
+    "support_hypothesis_load_bearing_uniqueness"
+  ],
+  "root_import": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceUniqueness",
+  "limitations": [
+    "Finite positive measures carried by the closed forward cone only, in ForwardConeLaplace's all-plus pairing exp(i sum q_i z_i); no tempered distributions, no infinite-mass Kallen-Lehmann measures, no boundary values in S'.",
+    "Uniqueness only: no inversion formula, no stability/continuity of the inverse map, no characterization of the image.",
+    "Euclidean hypotheses quantify over the whole open cone (pure-imaginary points i*y) or, for the Schwinger slice, over all tau>0 and all real spatial x; smaller sufficient sets are not explored; time-axis data alone are refuted.",
+    "No OS axioms, reflection positivity or reconstruction; nothing identifies the Schwinger/Wightman functions of a WightmanTheory/OSTheory with coneLaplace of a spectral measure; the spectral-measure reading in the header is explanatory and not formalized.",
+    "Retires no axiom (wightman_forward_tube_analyticity_axiom untouched) and discharges no sorry; the W3 restatement under forwardLightCone belongs in a later Physics bridge and is not provided.",
+    "support_hypothesis_load_bearing_uniqueness refutes the statement as written in the Bochner convention (divergent integral = 0); it says nothing about conventions assigning the divergent integral another value.",
+    "The time-axis control timeAxis_uniqueness_false shows only that data on the imaginary time axis are insufficient. It does not show that the whole open cone is needed, and that is not claimed: y -> ∫exp(-q·y)dμ is real-analytic on the open cone, so agreement on any nonempty open subset should already force μ = ν (standard argument, not formalized). Commit 2bcd9de96's message ('so the cone of Euclidean directions is needed') and the round-1 live-feed counterexample event ('The full open cone of directions i*y is needed') overstated this; the commit is pushed history and is not rewritten, and a correction event was emitted."
+  ],
+  "uncertainty": "Low for the Lean content: the file elaborates against main d1e7780fc with no warnings and every public theorem is assert_pure_kernel-guarded. The heavier import (GaussianCylindrical, which pulls Minlos) was chosen to reuse the in-house measure_ext_of_dotProduct; the integrator may prefer Mathlib's Measure.ext_of_charFunDual to keep this layer-1 module lighter. Root import not yet added (integrator's job).",
+  "events_emitted": 13,
+  "events_note": "13 authored live-feed events: 10 in round 1 (strategy, insight, code, counterexample, discovery, proved, explain, connection, struggle, pattern; the dashboard added one automatic figure event after proved) and 3 in the repair round (discovery correcting the cone-necessity claim, explain correcting the Mathlib and sign-convention wording, pattern on the phantom declaration and the Bochner caveat). The repair discovery event carries --plg-conf 4 by a scale slip (the scale is 0-100; intended about 65), which only under-rates its analogy.",
+  "repair_round": {
+    "review_findings_addressed": [
+      "major (claims): round-1 event said the full open cone is needed; corrected by a discovery event (only time-axis insufficiency is shown; necessity is neither claimed nor true) and by the module header bullet and the limitation above.",
+      "minor (kernel+claims): receipt listed a phantom declaration 'for'; header lines 44-46 rewrapped so no line starts with 'theorem', declarations recomputed (32 names, matching the module).",
+      "minor (kernel+claims): measure_eq_of_coneLaplace_eqOn_forwardTube docstring now says the support-hypothesis refutation holds as written in Lean's Bochner convention (divergent integral = 0) and does not show the hypothesis is needed when the integrals converge.",
+      "minor (claims): commit 2bcd9de96 message overreach recorded in limitations (history not rewritten).",
+      "minor (claims): round-1 struggle/connection wording corrected by an explain event: Mathlib has the several-variable identity theorem (AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq) and lacks only the totally-real-set version; the mass-gap condition in the project's (-,+,+,+) signature is no spectral mass with 0 < m^2 < Delta^2, m^2 = -minkowskiSq q."
+    ],
+    "statements_changed": "none; only docstrings and the module header changed, plus the receipt"
+  }
+}
