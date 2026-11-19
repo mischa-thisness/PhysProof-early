@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-19T04:22:39+00:00",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-review-measure-hermite-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5), assembled by Claude Code loop integrator (Opus 5.5)",
+  "base_revision": "1b787c6a04d9279f7cc454d5af729be79507563d",
+  "shard": "measure-hermite",
+  "scope": "Coverage review of shard measure-hermite: the six modules (three under PhysProof/Analysis/Measure, three under PhysProof/Physics/Quantum) that scripts/check-glossary-coverage.py reports as new-module-review. First recorded at 5c860023f in the wave-2 integration tree /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07, repaired after an audit at c81888fca (FIX-NEEDED, seven findings) and again after a re-audit at aa90414ac (FIX-NEEDED, two low findings and two advisories). This final repair was re-checked read-only in the main checkout /home/mischa/projects/PhysProof at HEAD 1b787c6a04d9279f7cc454d5af729be79507563d, which descends from aa90414ac and adds only META/claude-integration-2026-11-16/README.md. git diff from 5c860023f and from aa90414ac to that HEAD is empty over both module directories, glossary-entries.json, glossary-coverage.json, dashboard/src/html/glossary.js, META/glossary-new-concepts-2026-11-16, META/glossary-module-review-2026-11-15, docs/DASHBOARD-GLOSSARY.md and the checker, and git status is clean for those paths; the checkout's other uncommitted changes lie outside them. I re-read every module's header, main statements and assert_pure_kernel list, and the passages each re-audit finding cites. Each rationale comes from the module header's scope notes and its main statements. This records vocabulary requirements only. It is not a build, a kernel replay, an axiom census or a source review of any glossary entry, and it edits no dashboard data. Seat: Claude Code worker (Opus 5.5), read-only.",
+  "baseline": {
+    "checker": "python3 scripts/check-glossary-coverage.py --json",
+    "hard_findings_at_landing_head": 30,
+    "hard_findings_by_code": {
+      "new-module-review": 30
+    },
+    "shard_new_modules": 6
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean",
+      "sha256": "28489a5d61d70e40923f75f572080032bb3880da1bd2e328ca204b41a9f66a93",
+      "lines": 879,
+      "required_concepts": [
+        "gaussian-measure",
+        "correlation",
+        "probability-expectation",
+        "positive-semidefinite",
+        "continuous-linear-map",
+        "lp-space",
+        "orthonormal-basis"
+      ],
+      "pending_concepts": [
+        "minlos-theorem",
+        "white-noise",
+        "l2-function-space"
+      ],
+      "missing_concepts": [
+        "rapid-decrease-sequence-space",
+        "wiener-isometry",
+        "lp-function-space",
+        "pushforward-measure",
+        "weak-dual-topology"
+      ],
+      "coverage_rationale": "For any measure nu on WeakDual R E (cylinder sigma-algebra) that extends the Gaussian cylindrical measure of a symmetric bilinear form B with B(f,f) >= 0, each smeared value omega(f) has law N(0, B(f,f)), lies in L^p(nu) for every finite p but not in L^infinity when B(f,f) is nonzero, and has covariance B(f,g) with omega(g); nu is IsGaussian in Mathlib's sense because every continuous linear functional on the weak dual is an evaluation. The Wiener map f -> [omega(f)] into L^2(nu) is an isometry for the seminorm sqrt B(f,f), not for a topology of E. It is injective iff B is positive definite and, for a topological additive group E, continuous iff f -> B(f,f) is; for discrete white noise on s' it is a continuous linear isometry from (s, l^2) that sends the unit sequences to an orthonormal family. Kernel-checked controls: a Dirac mass breaks the second-moment identity, a two-point mixture is not IsGaussian, variance 4 gives ||W 1|| = 2 rather than 4, the white-noise isometry fails for the stronger seminorm p_1, and L^2 of white noise is infinite-dimensional. Not covered: the extension to the completion, the first Wiener chaos, independence of the coordinates (proved in RapidDecreaseWhiteNoiseCoordinates), a Borel sigma-algebra, Schwartz space and free fields. Fit notes: positive-semidefinite is used for a real symmetric bilinear form, not a Hermitian matrix or operator, and lp-space in its real form lp (fun _ => R) 2."
+    },
+    {
+      "path": "PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean",
+      "sha256": "daf8dc62b2c2a51efe3273c998f75886e92faa9be4715ad29142cc6cbf85537c",
+      "lines": 670,
+      "required_concepts": [
+        "gaussian-measure",
+        "characteristic-function",
+        "correlation",
+        "tsum-summable",
+        "lp-space",
+        "positive-semidefinite"
+      ],
+      "pending_concepts": [
+        "minlos-theorem",
+        "white-noise"
+      ],
+      "missing_concepts": [
+        "rapid-decrease-sequence-space",
+        "pushforward-measure",
+        "weak-dual-topology"
+      ],
+      "coverage_rationale": "For a tempered real sequence c, |c_n| <= C (n+1)^(2k), the sum sum_n c_n f_n g_n converges absolutely on s, and its quadratic form is continuous for every such c, signed or not, through square-root maps into l^2. For tempered c >= 0 exactly one probability measure on s' (cylinder sigma-algebra) extends the centred Gaussian cylindrical measure, with characteristic functional exp(-sum c_n f_n^2 / 2); that cylindrical measure has a diagonal two-point function, and its marginal on delta_0..delta_(N-1) is Mathlib's multivariate Gaussian with diagonal covariance. Kernel-checked controls: the extension is delta_0 iff c = 0; distinct c give distinct measures; for tempered c a negative c_n rules out every cylindrical measure with that functional; c_n = 4^n diverges on 2^(-n), which lies in s; c = 1 recovers white noise; and c_n = (n+1)^2 is a non-degenerate instance. Limits: the construction is discrete, with no Schwartz space, free field or claim about which continuum covariance c represents; uniqueness is only among extensions of this cylindrical measure; the two-point identity is for the cylindrical marginal, not for integrals against nu; and there is no Wick or independence statement. Temperedness is shown sufficient; its necessity is not proved (not_summable_geometric gives one non-tempered c that fails). Fit notes: positive-semidefinite is used for the real symmetric bilinear form diagCov with c >= 0, not a Hermitian matrix or operator, and lp-space in its real form lp (fun _ => R) 2."
+    },
+    {
+      "path": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean",
+      "sha256": "0fd1d830c636958f50a51b4016f187cc18e8511b6eca0eddbcee4d8c27a1f4dd",
+      "lines": 626,
+      "required_concepts": [
+        "gaussian-measure",
+        "probability-expectation",
+        "measure-theory",
+        "lp-space",
+        "characteristic-function",
+        "tsum-summable",
+        "riemann-zeta"
+      ],
+      "pending_concepts": [
+        "white-noise",
+        "minlos-theorem"
+      ],
+      "missing_concepts": [
+        "rapid-decrease-sequence-space",
+        "independence-product-measure",
+        "pushforward-measure",
+        "weak-dual-topology",
+        "almost-everywhere"
+      ],
+      "coverage_rationale": "For any measure on s' that extends the white-noise Gaussian cylindrical measure, the coordinates xi_n = omega(delta_n) have joint law the countable product of N(0,1) and are independent (iIndepFun), which proves the sentence RapidDecreaseWhiteNoise.lean stated without proof; almost surely (xi_n) is not in l^2. For real weights c, (c_n xi_n) has the product law of N(0, c_n^2) and lies in l^2 almost surely iff sum c_n^2 is finite. Its image under toEll2 has law ell2Gaussian(c_n^2) with no summability hypothesis: when sum c_n^2 is finite that law has characteristic functional exp(-<x, diag(c_n^2) x>/2), and otherwise both sides are the point mass at 0, because toEll2 sends non-square-summable sequences to 0; for c_n = 1/(n+1) the mean squared norm is the Basel sum pi^2/6. Not covered: continuum white noise on S'(R), that omega is determined by its coordinates, measurability of the total map toEll2 (only its almost-everywhere measurability is used) and damping that is not diagonal in the unit sequences. Kernel-checked controls: delta_0 does not have the product law, variance 2 and the unsquared damping are rejected, a repeated index breaks the identity Gram matrix, and the damped l^2 law is not delta_0. Fit note: lp-space is used in its real form lp (fun _ => R) 2 (EllTwoGaussian.Ell2), and the almost-sure statements need the missing almost-everywhere concept."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/HermiteFunctionSchwartz.lean",
+      "sha256": "a0630edce3f74963c2ee68be66aba1073e12ca436b36d6512d18efabe54878f9",
+      "lines": 672,
+      "required_concepts": [
+        "harmonic-oscillator",
+        "schwartz-space",
+        "ladder-operators",
+        "orthonormal-basis",
+        "deriv-fderiv"
+      ],
+      "pending_concepts": [
+        "l2-function-space"
+      ],
+      "missing_concepts": [
+        "hermite-polynomials",
+        "lp-function-space"
+      ],
+      "coverage_rationale": "The ladder-defined Hermite functions phi_n of HarmonicOscillator.lean equal p_n(x) exp(-x^2/2) for a real polynomial p_n of degree n with positive leading coefficient, unique among all real polynomials, and p_n = pi^(-1/4) (n!)^(-1/2) He_n(sqrt2 x) with Mathlib's probabilists' Hermite polynomial He_n. The Gaussian is built as a Mathlib SchwartzMap, every real polynomial times it is Schwartz, and hermiteSchwartz n : S(R, C) coerces exactly, not almost everywhere, to phi_n; so phi_n lies in every L^p, all its derivatives decay faster than every power, and its L^2 classes form an orthonormal family, not a Hilbert basis. Not proved here: explicit constants, completeness (see HermiteCompleteness), coefficient decay (see HermiteRapidDecrease) and the physicists' identity H_n(x) = 2^(n/2) He_n(sqrt2 x). Kernel-checked controls: no nonzero polynomial is Schwartz, exp(+x^2/2) is not Schwartz, and one point does not fix the polynomial factor. Fit note: ladder-operators is written for Fock-space modes, while the recursion here uses the position-space a-dagger = (x - d/dx)/sqrt2."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/HermiteCompleteness.lean",
+      "sha256": "e82c90eeb745caed51a97c31b9919b222752fa9c63be07aafcb706786358f150",
+      "lines": 804,
+      "required_concepts": [
+        "harmonic-oscillator",
+        "orthonormal-basis",
+        "hilbert-space",
+        "bochner-integral",
+        "characteristic-function",
+        "tsum-summable",
+        "power-series"
+      ],
+      "pending_concepts": [
+        "l2-function-space",
+        "fourier-transform"
+      ],
+      "missing_concepts": [
+        "dominated-convergence-theorem",
+        "moment-determinacy"
+      ],
+      "coverage_rationale": "The Hermite functions form a Hilbert basis of L^2(R, C) for Lebesgue measure: each phi_n is in L^2, read off the normalization integral through Bochner totalization; x^k exp(-x^2/2) lies exactly in span{phi_0..phi_k}; and an L^2 function orthogonal to every phi_n is zero. This gives hermiteBasis, the L^2 expansion f = sum <phi_n, f> phi_n, Parseval and a dense span. The analytic core is proved in the file, not assumed: Fourier uniqueness for integrable g follows from Mathlib's Measure.ext_of_charFun, and vanishing moments give a vanishing Fourier integral by dominated convergence under the hypotheses that g is a.e. strongly measurable and e^(c|x|) |g| is integrable for every real c; vanishing moments alone are not claimed sufficient. Not proved: any spectral statement about a self-adjoint oscillator Hamiltonian on L^2 (HO_Hamiltonian is a map on functions), the Hermite isomorphism S(R) = s, or any case other than one dimension at unit frequency. Kernel-checked controls: dropping phi_0 leaves an orthonormal family that is not complete, and Fourier uniqueness fails without integrability because Lean integrates non-integrable functions to 0. Fit note: the file's Fourier integral uses the angular convention e^(itx), not the 2pi convention of the pending fourier-transform entry."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/HermiteRapidDecrease.lean",
+      "sha256": "ab137586648390c7a456fe2e8f9420c98975c51f567c3472ce3d5df7b08eebb7",
+      "lines": 874,
+      "required_concepts": [
+        "schwartz-space",
+        "harmonic-oscillator",
+        "ladder-operators",
+        "number-operator",
+        "continuous-linear-map",
+        "orthonormal-basis"
+      ],
+      "pending_concepts": [
+        "l2-function-space"
+      ],
+      "missing_concepts": [
+        "rapid-decrease-sequence-space",
+        "bessel-inequality"
+      ],
+      "coverage_rationale": "Hermite coefficients c_n(f) = integral of conj(phi_n) f of a Schwartz function satisfy sqrt(n+1) c_(n+1)(f) = c_n(A f) and c_n(A-dagger f) = sqrt(n) c_(n-1)(f), where A, A-dagger = (x f +- f')/sqrt2 are built as continuous linear maps of S(R, C). Hence c_n(L^k f) = (n+1)^k c_n(f) for L = N + 1, the oscillator Hamiltonian plus 1/2, and Bessel's inequality gives sum ((n+1)^k |c_n(f)|)^2 <= ||L^k f||^2 in L^2, so the coefficient map hermiteSeq : S(R, R) -> s is continuous linear: the forward half of S(R) = s. Not proved: injectivity, surjectivity, an inverse, the isomorphism, Parseval (the bound uses Bessel, not completeness), an explicit constant or finite Schwartz-seminorm bound, or anything on S'(R), white noise there, free fields or Yang-Mills; L^2 membership of phi_n comes from the normalization theorem, whose in-tree proof still depends on HarmonicOscillator.lean's private Gaussian envelope. Kernel-checked controls: a bump function has a positive zeroth coefficient, so the map is nonzero; (A-dagger)^m bump has a nonzero m-th coefficient; and both the ladder identity with A-dagger in place of A and the off-by-one eigenvalue are false. Fit note: the ladder-operators and number-operator entries describe Fock-space and l^2(N, C) models; here A, A-dagger and N = A-dagger A act on S(R, C) as (x f +- f')/sqrt2 and their composite."
+    }
+  ],
+  "missing_concepts": [
+    {
+      "proposed_id": "rapid-decrease-sequence-space",
+      "concept": "Rapidly decreasing sequence space s (Koethe space), its Hilbertian seminorms p_k(f) = ||((n+1)^k f_n)_n||_l2, unit sequences delta_n, tempered (polynomially bounded) coefficient sequences, and its weak dual s'",
+      "priority": "high",
+      "nearest_existing": [
+        "schwartz-space",
+        "lp-space",
+        "normed-space",
+        "distribution"
+      ],
+      "note": "Needed by GaussianCylindricalMoments (p_0 versus p_1 control), RapidDecreaseDiagonalGaussian (Tempered, continuity through seminorm domination), RapidDecreaseWhiteNoiseCoordinates (coordinates on s') and HermiteRapidDecrease (target of hermiteSeq). It is also the carrier of the inventoried RapidDecreaseNuclear and RapidDecreaseWhiteNoise. The schwartz-space alias 'rapidly decreasing functions' covers functions, not sequences. The pending minlos-theorem entry takes 'nuclear space' as an alias (the wave-1 nuclear-space proposal), and the pending white-noise entry mentions s' only in passing; neither defines s or its seminorm topology. The entry must keep three grades apart. Forward map: S(R, R) -> s is proved continuous linear (HermiteRapidDecrease). Isomorphism: S(R) = s is not proved. Dual: s' carries the cylinder sigma-algebra and is not identified with the slowly increasing sequences. The general weak-* topology and cylinder sigma-algebra on duals are left to weak-dual-topology."
+    },
+    {
+      "proposed_id": "pushforward-measure",
+      "concept": "Pushforward (image) measure nu.map g and the law of a random variable, including the finite-dimensional marginals of a measure on a dual space",
+      "priority": "medium",
+      "nearest_existing": [
+        "measure-theory",
+        "probability-expectation",
+        "gaussian-measure"
+      ],
+      "note": "Reuses the wave-1 id from freefield-b.json (PoissonMinkowskiCovariance, nearest measure-theory). Needed by GaussianCylindricalMoments, RapidDecreaseWhiteNoiseCoordinates and RapidDecreaseDiagonalGaussian, whose headline statements are equalities of pushforward measures. Extends nu mu says every finite marginal nu.map (WeakDual.evalAt v) equals mu's marginal. map_eval_of_extends_gaussian gives nu.map (omega -> omega f) = gaussianReal 0 (B f f). whiteNoise_coords_map_eq_infinitePi and whiteNoise_scaled_law are laws on N -> R and on l^2. diagGaussian_marginal_unitSeq is a multivariate Gaussian pushed through WithLp.ofLp. measure-theory does not define image measures, probability-expectation mentions a law only as needing normalisation, and no pending wave-2 entry defines it. Mathlib's Measure.map is the zero measure along a map that is not almost-everywhere measurable, so the l^2 laws in RapidDecreaseWhiteNoiseCoordinates rest on EllTwoGaussian.aemeasurable_toEll2."
+    },
+    {
+      "proposed_id": "independence-product-measure",
+      "concept": "Statistical independence of random variables (iIndepFun) and countable product measure (Measure.infinitePi)",
+      "priority": "medium",
+      "nearest_existing": [
+        "probability-expectation",
+        "measure-theory",
+        "gaussian-measure",
+        "correlation"
+      ],
+      "note": "Headline theorem of RapidDecreaseWhiteNoiseCoordinates: the white-noise coordinates are i.i.d. N(0,1) and their law is infinitePi. Wave 1 proposed the same id in qft-hk.json and session-other.json, and three overlapping wave-1 ids need reconciling to one: this id, statistical-independence in foundations.json (pairwise versus mutual), and independence-of-random-variables in freefield-b.json (mutual independence, iIndepFun; needed by the PoissonMinkowski modules). The entry should separate orthonormality in L^2 (all GaussianCylindricalMoments proves) from independence."
+    },
+    {
+      "proposed_id": "wiener-isometry",
+      "concept": "Wiener (isonormal) isometry f -> omega(f) from a covariance space into L^2 of a Gaussian measure",
+      "priority": "medium",
+      "nearest_existing": [
+        "gaussian-measure",
+        "correlation",
+        "inner-product-space",
+        "lp-space"
+      ],
+      "note": "Needed by GaussianCylindricalMoments (wienerMap, whiteNoise_wienerIsometry). Precision required: the map is an isometry for the seminorm sqrt B(f,f), not for the topology of E. It is injective iff B is positive definite. It is continuous iff f -> B(f,f) is only under the stated hypothesis that E is a topological additive group (continuous_wienerMap_iff takes [IsTopologicalAddGroup E]; the backward direction uses continuity at zero of an additive map). Its extension to the completion and the first Wiener chaos are not formalized. The pending l2-function-space entry supplies the target space."
+    },
+    {
+      "proposed_id": "weak-dual-topology",
+      "concept": "Weak-* topology on the dual E' (Mathlib's WeakDual), the fact that every weak-* continuous linear functional on E' is evaluation at a point of E, and the cylinder sigma-algebra on E' as opposed to a Borel sigma-algebra",
+      "priority": "low",
+      "nearest_existing": [
+        "continuous-linear-map",
+        "distribution",
+        "borel-sigma-algebra",
+        "normed-space"
+      ],
+      "note": "Needed by GaussianCylindricalMoments, RapidDecreaseDiagonalGaussian and RapidDecreaseWhiteNoiseCoordinates. Every main statement there is about a measure on WeakDual R E with the cylinder sigma-algebra of CylindricalBasic.lean. GaussianCylindricalMoments' and RapidDecreaseDiagonalGaussian's scope notes say it is not a Borel sigma-algebra; RapidDecreaseWhiteNoiseCoordinates' says every statement is about the cylinder sigma-algebra. isGaussian_of_extends_gaussian rests on WeakDual.exists_eq_eval_of_strongDual, proved in GaussianCylindricalMoments from Mathlib's LinearMap.dualEmbedding_surjective: every linear functional continuous for the weak-* topology is an evaluation omega -> omega f. The pending minlos-theorem entry names WeakDual R E and says its sigma-algebra is the cylinder one, not a Borel one, but defines neither the weak-* topology nor the cylinder sigma-algebra and does not state the evaluation theorem; borel-sigma-algebra covers only the Borel case, and rapid-decrease-sequence-space covers only the particular dual s'. No wave-1 shard proposed this concept; weak-convergence in freefield-a.json is about weak versus norm convergence of Hilbert-space operators, a different notion. Alternative: fold this vocabulary into the minlos-theorem entry when it lands, which would then need a sentence defining the weak-* topology and the evaluation theorem."
+    },
+    {
+      "proposed_id": "lp-function-space",
+      "concept": "L^p(mu) spaces for general p, including essential boundedness (L^infinity)",
+      "priority": "low",
+      "nearest_existing": [
+        "lp-space",
+        "measure-theory",
+        "bochner-integral"
+      ],
+      "note": "Needed by GaussianCylindricalMoments, whose sharpness control says a nondegenerate Gaussian smeared value is in every finite L^p and not in L^infinity, and by HermiteFunctionSchwartz (phi_n in every L^p). The lp-space entry is the sequence space l^2, and the pending l2-function-space entry covers p = 2 only."
+    },
+    {
+      "proposed_id": "almost-everywhere",
+      "concept": "Almost everywhere / almost surely: a property that holds outside a null set (Mathlib's 'for almost every x with respect to mu' filter and a.e. equality), and almost-everywhere measurability",
+      "priority": "low",
+      "nearest_existing": [
+        "measure-theory",
+        "probability-expectation",
+        "bochner-integral"
+      ],
+      "note": "Needed by RapidDecreaseWhiteNoiseCoordinates, whose l^2 headline results are almost-sure statements under nu: whiteNoise_coords_ae_not_memℓp, whiteNoise_scaled_ae_memℓp, whiteNoise_scaled_ae_not_memℓp and whiteNoise_scaled_ae_memℓp_iff. whiteNoise_undamped_toEll2_eq_dirac and whiteNoise_scaled_law_eq_dirac reach the point mass through an a.e. equality, and the l^2 laws rest on almost-everywhere measurability of toEll2. No existing entry defines the notion: measure-theory and probability-expectation do not mention null sets, and bochner-integral and conditional-expectation use it only in passing. Among the pending wave-2 entries only l2-function-space explains a.e. equality, as the identification behind L^2 classes. That entry is listed for GaussianCylindricalMoments, HermiteFunctionSchwartz and HermiteCompleteness, whose a.e. uses are equalities of functions (wienerMap_ae_eq, the exact-not-a.e. coercion of hermiteSchwartz, hermiteL2_coeFn, ae_eq_zero_of_fourier), so this id is not added there. Wave 1 proposed almost-sure-convergence (freefield-b.json) and convergence-of-random-variables (foundations.json); both are modes of convergence that presuppose this notion rather than define it, and could cite this entry. The entry should separate 'for every omega' from 'outside a nu-null set' and say that 'almost surely' is the probability-measure reading."
+    },
+    {
+      "proposed_id": "bessel-inequality",
+      "concept": "Bessel's inequality for an orthonormal family (sum of squared coefficients <= squared norm, without completeness)",
+      "priority": "low",
+      "nearest_existing": [
+        "orthonormal-basis",
+        "inner-product-space"
+      ],
+      "note": "The key analytic step of HermiteRapidDecrease (bessel_hermiteCoeff, tsum_weighted_hermiteCoeff_le). Its scope note stresses that the bound is <=, not Parseval, and that completeness is not used. orthonormal-basis describes Hilbert-basis expansions but not the inequality for an incomplete family."
+    },
+    {
+      "proposed_id": "hermite-polynomials",
+      "concept": "Hermite polynomials: probabilists' He_n versus physicists' H_n conventions",
+      "priority": "low",
+      "nearest_existing": [
+        "harmonic-oscillator",
+        "schwartz-space"
+      ],
+      "note": "Needed by HermiteFunctionSchwartz, which proves phi_n = pi^(-1/4) (n!)^(-1/2) He_n(sqrt2 x) e^(-x^2/2) with Mathlib's Polynomial.hermite (probabilists'). The physicists' identity H_n(x) = 2^(n/2) He_n(sqrt2 x) is not formalized, and Mathlib has no physicists' Hermite polynomial. The harmonic-oscillator entry names Hermite functions but no polynomial convention."
+    },
+    {
+      "proposed_id": "dominated-convergence-theorem",
+      "concept": "Dominated convergence theorem (including exchange of a series with an integral)",
+      "priority": "low",
+      "nearest_existing": [
+        "bochner-integral",
+        "tsum-summable",
+        "filter-tendsto"
+      ],
+      "note": "Needed by HermiteCompleteness. fourier_eq_zero_of_moments exchanges the exponential series with the integral by hasSum_integral_of_dominated_convergence, under an exponential-moment bound. This entry covers only that exchange. The determinacy step it serves (vanishing moments plus the exponential bound force g = 0, which fails without the bound by Stieltjes' example) belongs to moment-determinacy."
+    },
+    {
+      "proposed_id": "moment-determinacy",
+      "concept": "Moment determinacy: when the moments of a function or measure determine it (polynomial moments under an exponential-moment bound, exponential or Laplace-type moments; Stieltjes' lognormal counterexample without such a bound)",
+      "priority": "low",
+      "nearest_existing": [
+        "characteristic-function",
+        "power-series",
+        "bochner-integral"
+      ],
+      "note": "Reuses the wave-1 id from freefield-b.json (TubeDensity/ExpMoments, nearest characteristic-function), whose label covers only exponential (Laplace-type) moments; the entry should be widened to the polynomial-moment case used here. In HermiteCompleteness, fourier_eq_zero_of_moments (g a.e. strongly measurable, every polynomial moment of g is 0 and e^(c|x|) |g| is integrable for every real c, so the Fourier integral of g vanishes) followed by ae_eq_zero_of_fourier (Fourier uniqueness for integrable g) gives g = 0 almost everywhere. The module's scope note cites Stieltjes' lognormal example to show vanishing moments alone do not suffice, and says that counterexample is not formalized. dominated-convergence-theorem stays the separate concept for the series/integral exchange."
+    }
+  ],
+  "domain_record_observations": [
+    {
+      "record": "PhysProof/Analysis/Measure",
+      "observation": "The scope sentence 'Measure extension, cylindrical data and signed Riesz representation.' and terms [measure-theory, riesz-representation] no longer describe the directory's main content. With the three new modules, Minlos's theorem, the nuclear sequence space s and centred Gaussian measures on weak duals (mostly s') account for ten of the directory's sixteen modules: Minlos, MinlosConcentration, MinlosProjection, MinlosSupport, GaussianCylindrical and RapidDecreaseNuclear, the inventoried RapidDecreaseWhiteNoise, and the new GaussianCylindricalMoments (Gaussian moments and a Wiener isometry), RapidDecreaseDiagonalGaussian (tempered diagonal Gaussians on s') and RapidDecreaseWhiteNoiseCoordinates (independent white-noise coordinates and their l^2 laws). Suggest adding gaussian-measure and characteristic-function to terms now, and minlos-theorem and white-noise when those wave-2 entries land, with a scope clause along these lines: centred Gaussian measures on the dual of s (cylinder sigma-algebra), their moments and coordinate laws; no Schwartz-space or continuum white noise. The directory remains mapped, so the checker reports no finding."
+    },
+    {
+      "record": "PhysProof/Physics/Quantum",
+      "observation": "Advisory only. The sentence still fits under 'Quantum mechanics', but neither the scope nor the 27 terms mention the harmonic oscillator. The three new Hermite modules (Schwartz membership, L^2 completeness, rapid coefficient decay into s) and the inventoried HarmonicOscillator.lean all rest on it. harmonic-oscillator, and possibly schwartz-space, could be added to terms."
+    }
+  ],
+  "summary": "This is the final repair of shard measure-hermite. It fixes both low re-audit findings and adopts both advisories. I re-checked it read-only in /home/mischa/projects/PhysProof at HEAD 1b787c6a0, which descends from aa90414ac and adds only the wave-2 integration receipt README. git diff from 5c860023f and from aa90414ac to that HEAD is empty over every input path, and git status is clean for them. All six sha256 values and line counts still match: 879, 670, 626, 672, 804 and 874 lines.\n\n**Directories:** PhysProof/Analysis/Measure holds 3 of the modules and PhysProof/Physics/Quantum holds 3. Both already have source_domains records, so no new record is needed.\n\n**Checker:** I ran python3 scripts/check-glossary-coverage.py --json at 1b787c6a0, writing stdout only. It reports 30 hard findings, all new-module-review. Six are this shard, new_domains is empty, and the glossary has 637 entries. None of the six paths is yet in module_inventory, so appending them removes exactly these 6 findings. No terms are added, so no missing-required-concept error can follow. I did not re-run the checker on a merged copy.\n\n**Fixes, by re-audit finding:**\n1. **Low, GaussianCylindricalMoments, continuity.** The rationale now says the Wiener map is \"injective iff B is positive definite and, for a topological additive group E, continuous iff f -> B(f,f) is\". This matches continuous_wienerMap_iff [IsTopologicalAddGroup E] (line 459) and header line 70. The wiener-isometry note now carries the same hypothesis.\n2. **Low, weak-dual-topology note.** It no longer says all three scope notes rule out a Borel sigma-algebra. Now it says GaussianCylindricalMoments' and RapidDecreaseDiagonalGaussian's scope notes say it is not Borel, while RapidDecreaseWhiteNoiseCoordinates' says every statement is about the cylinder sigma-algebra. I also made the description of the pending minlos-theorem entry exact: it names WeakDual R E and says the cylinder sigma-algebra is not Borel, but it defines neither the weak-* topology nor the cylinder sigma-algebra, and it does not state the evaluation theorem.\n3. **Advisory, almost-everywhere (adopted).** This is a new low-priority missing concept for RapidDecreaseWhiteNoiseCoordinates, whose l^2 headline results are almost-sure statements (whiteNoise_coords_ae_not_memℓp, whiteNoise_scaled_ae_memℓp_iff and two siblings) and whose point-mass laws come from a.e. equalities. Its nearest_existing ids are measure-theory, probability-expectation and bochner-integral; l2-function-space is pending, so it is named in the note rather than in nearest_existing. I did not add it to the three modules that list l2-function-space, because their a.e. uses are equalities of functions, which that pending entry explains. Wave 1's almost-sure-convergence (freefield-b.json) and convergence-of-random-variables (foundations.json) are modes of convergence that presuppose this notion; neither defines it.\n4. **Advisory, fit notes (adopted).**\n   - positive-semidefinite is used for a real symmetric bilinear form, not a Hermitian matrix or operator. This note is on GaussianCylindricalMoments and RapidDecreaseDiagonalGaussian.\n   - lp-space is used in its real form lp (fun _ => R) 2. This note is on all three Measure modules: weightLp, sqrtWeightLp and EllTwoGaussian.Ell2 all land there.\n\n**Other corrections made while re-checking:**\n- RapidDecreaseWhiteNoiseCoordinates: \"(c_n xi_n) is independent N(0, c_n^2)\" now reads \"has the product law of N(0, c_n^2)\", since whiteNoise_scaled_coords_map is a statement about the law. The l^2-law sentence now states the theorem's exact shape. The law is ell2Gaussian(c_n^2) with no summability hypothesis. It has the diagonal characteristic functional when sum c_n^2 is finite, and otherwise both sides are the point mass at 0. Scope now also excludes damping that is not diagonal in the unit sequences.\n- HermiteCompleteness: the moments step now names both hypotheses of fourier_eq_zero_of_moments: a.e. strong measurability, and integrability of e^(c|x|) |g| for every real c. The moment-determinacy note says the same.\n- RapidDecreaseDiagonalGaussian: \"a negative c_n rules out every cylindrical measure\" is now qualified \"for tempered c\", as exists_charFn_iff_nonneg_coeff states.\n- Rationale length: I merged sentences so each rationale now has 5-7, down from 7-10, keeping every claim and scope limit the two audits checked. The three Measure rationales still grew by about 180 to 330 characters, because of the new fit notes and the restored hypotheses, so all six remain above the 2-4 sentence aim.\n- The Measure domain observation said Gaussian measures on s' are now \"the bulk\" of the directory. That overstated it, so it now gives the count: Minlos's theorem, s and centred Gaussian measures on weak duals account for 10 of the 16 modules, all named.\n\n**Every cited control is kernel-checked:** I matched each one against the module's assert_pure_kernel lines.\n\n**Counts:**\n- Required: 38 mentions over 19 distinct existing ids, unchanged. orthonormal-basis appears 4 times; gaussian-measure, lp-space, harmonic-oscillator, characteristic-function and tsum-summable 3 times each.\n- Pending wave-2 ids: l2-function-space 4, minlos-theorem 3, white-noise 3, fourier-transform 1.\n- Missing: 11 distinct ids, 19 module mentions.\n  - High (1): rapid-decrease-sequence-space.\n  - Medium (3): pushforward-measure, independence-product-measure, wiener-isometry.\n  - Low (7): weak-dual-topology, lp-function-space, almost-everywhere, bessel-inequality, hermite-polynomials, dominated-convergence-theorem, moment-determinacy.\n\nThree missing ids reuse wave-1 ids: pushforward-measure, moment-determinacy and independence-product-measure. None of the 11 exists among the 637 entries or the 33 pending wave-2 entries, every nearest_existing id exists, and every module has at least one missing concept. None of the other five shards in glossary-review-1062.json proposes any of these 11 ids.\n\n**Carried forward unchanged:**\n- **white-noise entry is stale.** The pending white-noise entry still calls independence of the coordinates omega(delta_n) \"the classical reading, not a stated theorem\". RapidDecreaseWhiteNoiseCoordinates now proves it (whiteNoise_coords_iIndepFun, whiteNoise_coords_map_eq_infinitePi), so that sentence needs renewing, as the measure-operator receipt's own forecast also says.\n- **minlos-theorem sentence still holds.** \"Schwartz space is not shown nuclear\" is still true, because HermiteRapidDecrease gives only the forward map S(R, R) -> s.\n- **harmonic-oscillator entry could cite two modules.** HermiteCompleteness establishes completeness (hermiteBasis) and HermiteFunctionSchwartz proves Schwartz membership.\n- **Receipt hashes differ.** The measure-operator receipt's 2026-11-18 forecast lists different sha256 values for GaussianCylindricalMoments, RapidDecreaseDiagonalGaussian and HermiteRapidDecrease. This record uses the bytes on main.\n- **Advisory, not a glossary issue:**\n  - The lp-space entry defines only the complex l^2(I, C), while three Measure modules use real l^2. One sentence there would cover them.\n  - The tree defines three separate L^2 packagings of phi_n: HermiteFunctionSchwartz.hermiteLp, PhysProof.hermiteL2 (HermiteCompleteness) and HermiteRapidDecrease.hermiteL2.\n  - The Measure modules repeat each other in three places. ell2Cov_unitSeq is proved twice, once in GaussianCylindricalMoments and once in RapidDecreaseWhiteNoiseCoordinates. map_eval_unitSeq_whiteNoise and whiteNoise_coord_map state the same one-coordinate law. Extends.isProbabilityMeasure and isProbabilityMeasure_of_extends state the same probability fact.\n  - Some module headers list as unproved results that sibling modules now prove. HermiteFunctionSchwartz lists completeness and coefficient decay; HermiteCompleteness proves the first, and HermiteRapidDecrease proves the forward half of the second. HermiteCompleteness says no formula relating hermiteFunction to Polynomial.hermite is proved; HermiteFunctionSchwartz proves it in He_n form.\n\n**What I wrote and ran:** no repository files, no git writes, and no lake, lean or make. Outside the repository I wrote only the checker's stdout and this record's builder and validator, all at /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-quizzical-gagarin-a90105/4ef3715f-65df-4268-acc4-221582d92663/scratchpad/.",
+  "review": {
+    "final": "PASS",
+    "audits": [
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "medium",
+            "path": "PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean",
+            "description": "The coverage_rationale ends with 'Temperedness is shown sufficient, not necessary.' Read plainly, that says temperedness has been shown NOT to be necessary. The module proves nothing of the kind. Its header says only that the converse 'is not proved', and not_summable_geometric is one non-tempered witness, not a characterisation. The reading is also mathematically wrong: for the unconditional (absolute) sums Lean uses, convergence of sum c_n f_n^2 for every f in s does force c to be polynomially bounded, by a closed-graph argument on the Frechet space s. The sentence therefore claims more than the theorems state.",
+            "fix": "Replace it with: 'Temperedness is shown sufficient; its necessity is not proved (not_summable_geometric gives one non-tempered c that fails).'"
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean",
+            "description": "An essential concept is missing. The headline statements are equalities of pushforward (image) measures: Extends is defined by pushing nu forward to finite marginals, map_eval_of_extends_gaussian says nu.map (omega -> omega f) = gaussianReal, and the same holds for whiteNoise_coords_map_eq_infinitePi and whiteNoise_scaled_law in RapidDecreaseWhiteNoiseCoordinates. No existing entry defines a pushforward measure or the law of a random variable: measure-theory does not, and probability-expectation mentions 'law' only as a subprobability normalisation. No pending wave-2 entry defines it either. Wave 1 already proposed the id pushforward-measure (freefield-b.json, nearest measure-theory).",
+            "fix": "Add 'pushforward-measure' to missing_concepts for GaussianCylindricalMoments and RapidDecreaseWhiteNoiseCoordinates, and optionally RapidDecreaseDiagonalGaussian, whose marginals are pushforwards through Extends. Add a top-level missing_concepts record with nearest_existing [measure-theory, probability-expectation, gaussian-measure] and a note that it reuses the wave-1 id from freefield-b.json."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean",
+            "description": "The reconciliation note for the top-level missing concept independence-product-measure, and the summary sentence about it, list only two wave-1 duplicates: the same id in qft-hk.json and session-other.json, and statistical-independence in foundations.json. They miss a third: freefield-b.json proposed independence-of-random-variables ('Independence of random variables (mutual independence, iIndepFun)', needed by the PoissonMinkowski modules).",
+            "fix": "Add independence-of-random-variables (freefield-b.json) to the independence-product-measure note and to the summary's list of near-duplicates, so all three wave-1 ids get reconciled to one."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Physics/Quantum/HermiteCompleteness.lean",
+            "description": "The step from vanishing polynomial moments plus exponential integrability to g = 0 (fourier_eq_zero_of_moments followed by ae_eq_zero_of_fourier) is moment determinacy. The record gives it only as dominated-convergence-theorem, although the module's own scope note (Stieltjes counterexample) is about determinacy. Wave 1 proposed the id moment-determinacy (freefield-b.json, 'Determination of a function by its exponential (Laplace-type) moments', nearest characteristic-function).",
+            "fix": "Add 'moment-determinacy' to HermiteCompleteness missing_concepts, reusing the wave-1 id. Keep dominated-convergence-theorem for the series/integral exchange. Or at least name moment-determinacy in the dominated-convergence-theorem note."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Physics/Quantum/HermiteRapidDecrease.lean",
+            "description": "The record lists ladder-operators and number-operator as required concepts, but the rationale has no fit note. The ladder-operators entry is written for Fock-space modes, and number-operator for the diagonal single-mode model on l^2(N, C). Here A, A-dagger, N = A-dagger A and L = N + 1 are continuous linear maps of S(R, C) in position space. The HermiteFunctionSchwartz record does carry such a note for ladder-operators.",
+            "fix": "Append to the HermiteRapidDecrease rationale: 'Fit note: the ladder-operators and number-operator entries describe Fock-space and l^2(N) models; here A, A-dagger and N act on S(R, C) as (x f +- f')/sqrt2 and A-dagger A.'"
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean",
+            "description": "Advisory. Every main statement lives on WeakDual R E with the cylinder sigma-algebra, and isGaussian_of_extends_gaussian rests on WeakDual.exists_eq_eval_of_strongDual (every weak-* continuous functional is an evaluation). No existing entry covers the weak-* topology, and none of the shard's missing concepts does: the pending minlos-theorem entry names WeakDual and the cylinder sigma-algebra only in passing, and rapid-decrease-sequence-space covers only s'.",
+            "fix": "Either propose a missing concept (for example 'weak-dual-topology': weak-* topology on E', continuous functionals are evaluations, cylinder versus Borel sigma-algebra) for GaussianCylindricalMoments and the two s' modules, or state in the record that this vocabulary is deliberately left to the pending minlos-theorem entry."
+          },
+          {
+            "severity": "info",
+            "path": "META shard scope",
+            "description": "The scope and summary pin HEAD 5c860023f. The integration tree is now at c81888fca. git diff 5c860023f..HEAD over the six module directories, glossary-entries.json, glossary-coverage.json and META/glossary-new-concepts-2026-11-16 is empty, and the working tree is clean for those paths, so every hash and count in the record still holds.",
+            "fix": "Optional: note c81888fca as the audited HEAD, or add that the record's inputs are byte-identical at c81888fca."
+          }
+        ],
+        "summary": "The data in the record checks out, but four small fixes are needed: one rationale sentence overclaims and three concept lists are incomplete.\n\nChecked against /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07, read-only, at HEAD c81888fca. The record pins 5c860023f, but the relevant files are identical at both commits.\n\n**What checks out**\n- **Hashes and line counts:** all six sha256 values and wc -l counts match the files (879, 670, 626, 672, 804, 874).\n- **Coverage:** each listed module appears exactly once, with no extras.\n- **Concept ids:**\n  - All 19 required ids exist among the 637 entries in glossary-entries.json.\n  - All four pending ids exist in the wave-2 packages: minlos-theorem and white-noise in measure-operator, l2-function-space and fourier-transform in analysis-fourier-l2.\n  - None of the seven missing ids exists in either place.\n  - The counts in the summary are exact (38 mentions over 19 ids; pending 4/3/3/1; missing 1 high, 2 medium, 4 low).\n- **Checker:** I ran scripts/check-glossary-coverage.py --json; without --output it writes nothing. It reports 30 hard findings, all new-module-review. Six are these modules, and new_domains is empty. Both directories already have source_domains records, so no new record is needed. Both domain observations are accurate: the Measure scope lists only measure-theory and riesz-representation, and the Quantum scope and its 27 terms never mention the oscillator.\n- **Other summary claims:**\n  - The receipt hashes for GaussianCylindricalMoments, RapidDecreaseDiagonalGaussian and HermiteRapidDecrease do differ from the tree.\n  - The pending white-noise sentence about independence is stale, as the summary says.\n  - The three separate L^2 packagings exist.\n- **Rationales:** I read every module's header, main theorem statements and assert_pure_kernel controls. Five of the six rationales are faithful.\n\n**Fixes needed**\n1. **RapidDecreaseDiagonalGaussian rationale (medium):** \"Temperedness is shown sufficient, not necessary\" reads as a claim that it is not necessary. The header says only that the converse is unproved, and the converse actually holds for absolute convergence on s. Reword to \"its necessity is not proved\".\n2. **Missing pushforward concept (low):** the headline results of GaussianCylindricalMoments and RapidDecreaseWhiteNoiseCoordinates are equalities of pushforward measures (nu.map ...), and no entry defines that. Reuse the wave-1 id pushforward-measure from freefield-b.json.\n3. **Incomplete duplicate list (low):** the independence-product-measure note omits a third wave-1 duplicate, independence-of-random-variables in freefield-b.json.\n4. **Moment determinacy (low):** HermiteCompleteness could also cite the wave-1 id moment-determinacy for its moments-to-zero step.\n\n**Optional:** add a fit note to HermiteRapidDecrease, since the ladder-operators and number-operator entries describe Fock-space and l^2 models rather than operators on Schwartz space. Also either propose a weak-dual concept or state that it is left to the pending minlos-theorem entry.\n\nI wrote no repository files, ran no git writes and no lake, lean or make. The only file written is the checker output at /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-quizzical-gagarin-a90105/4ef3715f-65df-4268-acc4-221582d92663/scratchpad/gc.json."
+      },
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "low",
+            "path": "PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean",
+            "description": "The coverage_rationale says the Wiener map is \"continuous iff f -> B(f,f) is\" with no hypothesis. continuous_wienerMap_iff (line 459) requires [IsTopologicalAddGroup E], and the header (line 70) says \"for a topological additive group E\". The generic section only assumes [TopologicalSpace E]. The backward direction goes through continuous_of_continuousAt_zero, which needs the group topology, so the unqualified iff states more than the theorem does.",
+            "fix": "Change the clause to: \"It is injective iff B is positive definite and, for a topological additive group E, continuous iff f -> B(f,f) is.\""
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean",
+            "description": "The note on the top-level missing concept weak-dual-topology says \"each module's scope note says it is not a Borel sigma-algebra\". That is true for GaussianCylindricalMoments (lines 134-135) and RapidDecreaseDiagonalGaussian (lines 84-85). RapidDecreaseWhiteNoiseCoordinates' scope note (lines 84-87) only says \"Every statement is about the cylinder sigma-algebra of the weak dual and the countable family omega(delta_n)\" and never mentions Borel. The note misquotes one of the three modules.",
+            "fix": "Reword to: \"GaussianCylindricalMoments' and RapidDecreaseDiagonalGaussian's scope notes say it is not a Borel sigma-algebra; RapidDecreaseWhiteNoiseCoordinates' says every statement is about the cylinder sigma-algebra.\""
+          },
+          {
+            "severity": "advisory",
+            "path": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean",
+            "description": "Optional. The module's headline l^2 results are almost-sure statements: whiteNoise_coords_ae_not_memℓp, whiteNoise_scaled_ae_memℓp_iff and whiteNoise_undamped_toEll2_eq_dirac via =ᵐ. No existing entry defines almost everywhere or almost surely; measure-theory and probability-expectation do not. Among the pending wave-2 entries, only l2-function-space explains a.e. equality, and this record does not list it. Wave 1 never proposed the concept either: almost-sure-convergence and convergence-of-random-variables are modes of convergence, not a.e. itself. So this follows precedent, but a reader of these statements needs the notion.",
+            "fix": "Either propose a low-priority missing concept almost-everywhere (nearest: measure-theory, probability-expectation, l2-function-space) or add one sentence to the record saying a.e. vocabulary is left to measure-theory."
+          },
+          {
+            "severity": "advisory",
+            "path": "PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean",
+            "description": "Optional fit notes, like the ones already given for ladder-operators and number-operator. (a) lp-space defines the complex space l^2(I, C). The three Measure modules use real l^2: weightLp 0 f in lp (fun _ => R) 2, sqrtWeightLp, and EllTwoGaussian.Ell2. (b) positive-semidefinite is written for Hermitian matrices and self-adjoint operators. GaussianCylindricalMoments and RapidDecreaseDiagonalGaussian use a real symmetric bilinear form B (LinearMap.BilinForm) with B f f >= 0, and the glossary has no bilinear-form entry.",
+            "fix": "Optionally add one-line fit notes to the GaussianCylindricalMoments, RapidDecreaseDiagonalGaussian and RapidDecreaseWhiteNoiseCoordinates rationales: lp-space is used in its real-valued form, and positive-semidefinite is used for a symmetric bilinear form."
+          }
+        ],
+        "summary": "I audited this read-only at /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07, HEAD aa90414acd4a. The verdict is FIX-NEEDED for two small accuracy fixes; everything else holds.\n\n**Inputs unchanged.** git diff --stat from 5c860023f to aa90414ac and from c81888fca to aa90414ac is empty over all the input paths, and git status is clean for them.\n\n**1. Hashes and line counts.** All six sha256 values and wc -l counts (879, 670, 626, 672, 804, 874) match the files.\n\n**2. Ids.** All 19 distinct required ids exist among the 637 entries in glossary-entries.json. All 4 pending ids (minlos-theorem, white-noise, l2-function-space, fourier-transform) exist among the 33 wave-2 entries. None of the 10 missing ids exists in either place, and every nearest_existing id exists. The counts in the summary are correct:\n- required: 38 mentions over 19 ids;\n- pending: l2 4, minlos 3, white-noise 3, fourier 1;\n- missing: 10 ids, 18 mentions, priority split 1/3/6.\n\n**3. Concepts.** The concept choices fit the statements. Wave-1 reuse checks out:\n- pushforward-measure, moment-determinacy and independence-of-random-variables are in freefield-b.json;\n- independence-product-measure is in qft-hk.json and session-other.json;\n- statistical-independence is in foundations.json;\n- weak-convergence in freefield-a.json is the operator weak-versus-norm notion.\n\nThe fit notes for ladder-operators (Fock modes) and number-operator (l^2(N, C)) match the entry texts. One gap: almost-everywhere is not covered anywhere (advisory issue 3).\n\n**4. Rationales.** I checked each against its module header and theorem statements. Faithful points:\n- the RapidDecreaseDiagonalGaussian sentence on temperedness (sufficient, necessity not proved) matches header lines 94-96;\n- the RapidDecreaseWhiteNoiseCoordinates l^2 law and point-mass case match whiteNoise_scaled_law and whiteNoise_scaled_law_eq_dirac;\n- HermiteFunctionSchwartz claims an orthonormal family, not a Hilbert basis, and exact coercion;\n- HermiteCompleteness gets the exponential-moment hypothesis and the e^(itx) versus 2pi convention right;\n- HermiteRapidDecrease gets the forward map only, Bessel not Parseval, L = H + 1/2, and the transitive dependence on the private envelope right.\n\nEvery kernel-checked control cited is in the modules' assert_pure_kernel lists. The one overclaim is the GaussianCylindricalMoments continuity iff, which drops the IsTopologicalAddGroup hypothesis (issue 1). The second fix is the weak-dual-topology note, which says all three modules' scope notes rule out a Borel sigma-algebra; RapidDecreaseWhiteNoiseCoordinates' does not (issue 2).\n\n**5. Coverage.** Each of the six listed modules appears exactly once. None is yet in module_inventory.\n\n**Directories.** PhysProof/Analysis/Measure and PhysProof/Physics/Quantum both already have source_domains records, so no new record is needed. The domain observations are accurate:\n- the Measure record's terms are [measure-theory, riesz-representation], and GaussianCylindrical, Minlos and RapidDecreaseWhiteNoise are inventoried;\n- the Quantum record has 27 terms, none of them harmonic-oscillator.\n\n**Carried-forward items confirmed:**\n- the pending white-noise entry still calls coordinate independence \"not a stated theorem\", which is now stale;\n- minlos-theorem's \"Schwartz space is not shown nuclear\" still holds;\n- fourier-transform uses the 2pi convention;\n- l2-function-space covers p = 2 only.\n\nI wrote no files and ran no git writes, lake, lean or make."
+      },
+      {
+        "verdict": "PASS",
+        "issues": [
+          {
+            "severity": "advisory",
+            "path": "PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean (and the other five records)",
+            "description": "All six coverage_rationale fields run 5 to 7 sentences, above the 2-4 sentence aim. The record's summary admits this. I found no overclaim in them: every hypothesis and scope limit matches the theorem statements.",
+            "fix": "Optional: move the 'Kernel-checked controls' and 'Fit note' sentences into a separate field so each rationale fits the aim."
+          },
+          {
+            "severity": "advisory",
+            "path": "top-level missing_concepts[almost-everywhere].note",
+            "description": "The note says the pending l2-function-space entry 'is listed for GaussianCylindricalMoments, HermiteFunctionSchwartz and HermiteCompleteness'. HermiteRapidDecrease also lists it (4 mentions, as the summary itself counts), so the list is incomplete. The conclusion still holds: HermiteRapidDecrease's a.e. use (coeFn_hermiteL2) is also an equality of functions.",
+            "fix": "Add HermiteRapidDecrease (coeFn_hermiteL2) to that sentence."
+          },
+          {
+            "severity": "advisory",
+            "path": "PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean",
+            "description": "The Wiener map lands in the real space Lp ℝ 2 ν. The pending l2-function-space entry is written for the complex case (alias 'Lp ℂ 2 μ', inner product ∫ conj f g). This is the same kind of fit gap the record already notes for lp-space, but it has no fit note.",
+            "fix": "Optional: add a fit note that l2-function-space is used here in its real form Lp ℝ 2 ν."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Physics/Quantum/HermiteRapidDecrease.lean; PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean",
+            "description": "Two judgement calls, both acceptable. HermiteRapidDecrease could also list deriv-fderiv, since hermiteFunction_deriv is a main result and A and A-dagger are built from derivCLM. In RapidDecreaseWhiteNoiseCoordinates, riemann-zeta appears only through the Basel sum π²/6 (hasSum_zeta_two).",
+            "fix": "None required."
+          },
+          {
+            "severity": "info",
+            "path": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/glossary-review-1062.json",
+            "description": "The measure-hermite result stored there is the earlier version, re-checked at aa90414ac. It is not this final repair. The six module paths in that file's 'mods' list match this record one to one.",
+            "fix": "Replace the stored result with this final record when it is integrated."
+          }
+        ],
+        "summary": "I audited the measure-hermite shard read-only in /home/mischa/projects/PhysProof at HEAD 1b787c6a0. I made no repository writes, no git writes, and ran no lake, lean or make. The only file I wrote is the checker's stdout, at /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-quizzical-gagarin-a90105/4ef3715f-65df-4268-acc4-221582d92663/scratchpad/mh-audit-checker.json.\n\nVerdict: PASS. I found nothing at low severity or above; there are three advisory notes and two info notes.\n\n(1) Hashes and line counts: all six sha256 values and line counts (879, 670, 626, 672, 804, 874) match sha256sum and wc -l. git diff from 5c860023f and from aa90414ac to HEAD is empty over every input path, and git status is clean for them.\n\n(2) Concept ids: all 19 required ids exist among the 637 entries in glossary-entries.json. The four pending ids exist as wave-2 package entries: minlos-theorem and white-noise under measure-operator, l2-function-space and fourier-transform under analysis-fourier-l2. None of the 11 missing ids exists among the entries or the 33 pending ones. Every nearest_existing id exists. The tallies are right: 38 required mentions over 19 distinct ids, 19 missing mentions over 11 ids, priorities 1 high, 3 medium and 7 low.\n\n(3) Concept fit: I checked each module's header and main statements.\n- GaussianCylindricalMoments uses Extends, gaussianReal laws, MemLp, IsGaussian through WeakDual.exists_eq_eval_of_strongDual, and a wienerMap into Lp ℝ 2.\n- RapidDecreaseDiagonalGaussian uses Tempered, diagCov, minlos_gaussian, charFunctional and a multivariateGaussian marginal.\n- RapidDecreaseWhiteNoiseCoordinates uses infinitePi, iIndepFun, almost-everywhere ℓ² statements, toEll2 laws and the Basel sum.\n- HermiteFunctionSchwartz uses the polynomial times Gaussian form, He_n, SchwartzMap, MemLp and an Orthonormal family.\n- HermiteCompleteness uses HilbertBasis, ext_of_charFun and hasSum_integral_of_dominated_convergence.\n- HermiteRapidDecrease uses ladder maps on S(R,C), Bessel and hermiteSeq into s.\n\nThe fit notes are accurate. The positive-semidefinite and lp-space entries are written for the complex case, while these modules use real forms; Ell2 and weightLp are lp (fun _ => ℝ) 2. HermiteCompleteness uses the angular e^{itx} convention, not the 2π convention of the pending fourier-transform entry.\n\n(4) Rationales: each one matches the exact hypotheses.\n- continuous_wienerMap_iff takes [IsTopologicalAddGroup E].\n- fourier_eq_zero_of_moments assumes AEStronglyMeasurable plus integrability of e^{c|x|}‖g‖ for every c.\n- exists_charFn_iff_nonneg_coeff assumes tempered c.\n- whiteNoise_scaled_law has no summability hypothesis, and gives the point mass at 0 in the non-summable case.\n- The Hermite rationales keep these scope limits: an orthonormal family rather than a basis, Bessel rather than Parseval, and the forward map only.\n\nEvery control the rationales cite appears in an assert_pure_kernel line.\n\n(5) Coverage: each of the six paths in the shard's 'mods' list in glossary-review-1062.json is covered exactly once.\n\nThe record's other claims also check out. I re-ran scripts/check-glossary-coverage.py --json: 30 hard findings, all new-module-review, six of them these paths, and new_domains empty. Both domain records are quoted correctly: Analysis/Measure has terms [measure-theory, riesz-representation], and 10 of its 16 modules are on Minlos, s or Gaussians; Physics/Quantum has 27 terms and no oscillator. The three reused wave-1 ids exist where the record says. No other shard proposes any of the 11 missing ids. The measure-operator receipt's hashes differ for GaussianCylindricalMoments, RapidDecreaseDiagonalGaussian and HermiteRapidDecrease. The pending white-noise entry's sentence that independence is 'not a stated theorem' is now out of date, because whiteNoise_coords_iIndepFun proves it.\n\nNotes that do not affect the verdict:\n- Rationale length: all six run 5 to 7 sentences, above the 2-4 aim; the record acknowledges this.\n- almost-everywhere note: it leaves HermiteRapidDecrease out of the list of modules that cite l2-function-space. Its conclusion is unaffected.\n- l2-function-space fit: the record could add a fit note that GaussianCylindricalMoments uses this pending complex-oriented entry for a real Lp.\n- Stored result: glossary-review-1062.json still holds the earlier aa90414ac version of this shard's result."
+      }
+    ]
+  },
+  "integration": {
+    "coverage_map_changes": [
+      "append every new_modules[].path to module_inventory in dashboard/src/data/glossary-coverage.json"
+    ],
+    "pending_concepts_note": "pending_concepts name ids from the unapplied wave-2 packages META/glossary-new-concepts-2026-11-16/; apply those packages first or alongside.",
+    "blocked_on": "the dashboard pre-commit build gate needs Node, which is broken on the host (libsimdjson.so.36 missing)"
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-19T04:22:39+00:00",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-review-wilson-temporal-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5), assembled by Claude Code loop integrator (Opus 5.5)",
+  "base_revision": "1b787c6a04d9279f7cc454d5af729be79507563d",
+  "shard": "wilson-temporal",
+  "scope": "Coverage review of the four modules in shard wilson-temporal, repaired after an independent audit: three under PhysProof/Physics/QFT/Constructive and one under PhysProof/Physics/Classical. None of the four is in module_inventory of dashboard/src/data/glossary-coverage.json, so each draws a new-module-review finding. Each file was read in full, header first, in the wave-2 integration tree /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07. The shard was first recorded at 5c860023f2ac79946f9fb09e455ead14cb395d5b and re-checked for this repair at HEAD c81888fca305913dc3d4b276b01a10ce744decd2. The diff between the two touches only PhysProof.lean, PhysProof/Validation/Omnibus.lean and data/validation-omnibus.json, none of which this shard uses. Hashes come from sha256sum and line counts from wc -l on the files at c81888fca. Required ids were checked against glossary-entries.json (637 entries) and pending ids against the \"id\" fields of META/glossary-new-concepts-2026-11-16/*/entries/*.json. The record covers vocabulary needs only. It is not a build, a kernel replay or an axiom census, and it edits no dashboard data.",
+  "baseline": {
+    "checker": "python3 scripts/check-glossary-coverage.py --json",
+    "hard_findings_at_landing_head": 30,
+    "hard_findings_by_code": {
+      "new-module-review": 30
+    },
+    "shard_new_modules": 4
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalGroundState.lean",
+      "sha256": "3d0f848b06ce8ba528176b1020ff34ab4b5693fbb9a191376da318b95910c672",
+      "lines": 824,
+      "required_concepts": [
+        "transfer-matrix",
+        "compact-operator",
+        "symmetric-operator",
+        "eigenvalue-eigenvector",
+        "spectral-gap",
+        "lattice-gauge",
+        "su-n"
+      ],
+      "pending_concepts": [
+        "jentzsch-theorem",
+        "l2-function-space",
+        "haar-measure"
+      ],
+      "missing_concepts": [
+        "temporal-gauge",
+        "integral-kernel-operator"
+      ],
+      "coverage_rationale": "On one finite periodic spatial torus (ZMod L)^ds, the real integral operator T of the temporal-gauge SU(N) Wilson slice kernel, acting on real L^2 of the slices under product Haar probability, is proved compact, symmetric and positivity-improving at every real beta, beta < 0 included. Jentzsch's uniform-gap theorem then gives a unit, a.e. strictly positive eigenvector v0 for ||T||, a one-dimensional ||T||-eigenspace, and some delta < ||T|| with ||T w|| <= delta ||w|| for every w orthogonal to v0; delta exists but is not estimated and may depend on N, ds, L and beta, and quadratic-form positivity is not used. Kernel-checked controls: the zero operator is not positivity-improving; the delta bound fails without the orthogonality restriction; no two orthogonal top eigenvectors exist; at beta = 0, T is the rank-one average, with the constant state as ground state and delta = 0, and for SU(2) with ds != 0 and beta > 0 it differs from that operator; and for SU(2) with ds != 0 the gap clause has content (a nonzero damped w orthogonal to v0, with negative delta refuted), while in the one-point model ds = 0 it is vacuous. This is not a Yang-Mills mass gap and not uniform in L, beta or N (delta/||T|| may tend to 1 as L grows): there is no Gauss-law projection (temporal links are fixed to 1 and T acts on all of L^2 of the slice), the volume is finite, v0 is unidentified for beta != 0, non-degeneracy is proved only for SU(2) with ds != 0, T is neither the link-reflection Gram operator nor Constructive.transferMatrix, nothing relates it to the complex operator of WilsonTemporalTransfer (that operator is only tied to the continuous-kernel layer, which makes it compact for beta >= 0), and no power or trace of T is shown to reproduce a (ds+1)-dimensional partition function."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalConstantState.lean",
+      "sha256": "f34ce36206b9f392837a01522795275018a31dd0fbcff7cb19a9e3c24c290a1e",
+      "lines": 768,
+      "required_concepts": [
+        "transfer-matrix",
+        "eigenvalue-eigenvector",
+        "wilson-plaquette",
+        "su-n",
+        "lattice-gauge"
+      ],
+      "pending_concepts": [
+        "haar-measure",
+        "l2-function-space"
+      ],
+      "missing_concepts": [
+        "temporal-gauge",
+        "integral-kernel-operator"
+      ],
+      "coverage_rationale": "For the complex temporal-gauge slice operator T_beta of WilsonTemporalTransfer, whose kernel is a_beta(U) w_beta(U, V) a_beta(V), right invariance of product Haar makes the mass of the kinetic weight, the integral of w_beta(U, V) over V, the same for every slice U (kineticMass), while the full kernel row mass still depends on U through the spatial half-weights a_beta; kineticMass factorizes link by link as (integral over SU(N) of exp(beta(ntr g - 1)))^(ds*L^ds), a stated Haar integral not evaluated in closed form, and lies in (0, 1] for beta >= 0. Hence a constant spatial action, in particular ds < 2 where the slice has no plaquettes, makes the constant state an eigenvector; for 0 < N and 0 < beta any slice with positive spatial action (one is constructed for 2 <= N, 2 <= ds, 2 <= L) moves T_beta 1 off the line of constants; and the decision temporalTransfer_unitState_eigen_iff, also given in Mathlib's HasEigenvector form, reads: for 2 <= N, 2 <= L and 0 < beta, the constant state is an eigenvector exactly when ds < 2. Kernel-checked controls show that 0 < beta, 2 <= N and (for the off-line step) 0 < N do work, through beta = 0 and the one-point groups SU(0) and SU(1), and a cross-check shows kineticMass != 1 for SU(2), ds = 1, beta > 0; the hypothesis 2 <= L has no control, and side L = 1 is left undecided. The constant state is not called the vacuum and is not shown to be the top or Perron eigenvector, the (1+1)-dimensional reading at ds = 1 is motivation only, all WilsonTemporalTransfer caveats remain (temporal links fixed to 1 with no Gauss-law projection, an unnormalized kernel, finite volume, and no spectral gap, Hamiltonian or continuum statement), and the link-reflection operator WilsonTransferL2.transfer is not addressed."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalGaugeCovariance.lean",
+      "sha256": "0613e59eae292c7785f0f1e6f3d4d9de4c69e6037a4729c2b15b4492d54406d3",
+      "lines": 1052,
+      "required_concepts": [
+        "transfer-matrix",
+        "lattice-gauge",
+        "su-n",
+        "unitary-operator",
+        "orthogonal-projection",
+        "symmetric-operator",
+        "wilson-plaquette",
+        "positive-semidefinite",
+        "cfc"
+      ],
+      "pending_concepts": [
+        "haar-measure",
+        "l2-function-space"
+      ],
+      "missing_concepts": [
+        "temporal-gauge",
+        "gauge-transformation",
+        "invariant-subspace"
+      ],
+      "coverage_rationale": "With temporal links fixed to 1, the temporal-gauge kernel is proved invariant at every real beta when one site gauge g acts on both slices (a time-independent gauge transformation), and the gauge operators G_g f = f o (g.) on complex L^2, pullbacks along a Haar-preserving map, are unitary with adjoint G_{g^-1} and form a right action. For beta >= 0 the module proves T_beta G_g = G_g T_beta, and the same for the positive square root by uniqueness of positive square roots; so T_beta preserves the closed subspace of gauge-invariant states, the intersection over g of ker(G_g - 1) (the group-level Gauss law), and, being self-adjoint, its orthogonal complement, the orthogonal projection onto it commutes with T_beta, and the compression of T_beta to it is a positive contraction; the subspace contains the constant state and every spatial plaquette trace, and for continuous states L^2 invariance is pointwise invariance. Kernel-checked controls: the subspace is proper for 2 <= N, 0 < ds, 2 <= L (origin-link trace) and for SU(2) with 0 < ds at every L != 0 (a link's (0,1) entry under the constant gauge diag(i, -i)); it is the whole space at ds = 0 and at N = 1; the origin witness gauge acts trivially for SU(2) at L = 1; different gauges on the two slices break kernel invariance at beta > 0 (2 <= N, 0 < ds, 2 <= L); and for SU(2) on (ZMod 4)^2 the subspace is larger than the constants. Not proved: the Gauss-law reduction of the Wilson Gibbs measure (temporal links are not integrated and Polyakov loops are not removed); any identification of gaugeProjection with the Haar average of G_g or with WilsonGaugeAveraging.gaugeAverage; the infinitesimal Gauss law; a ground state or gap of the compression; and properness for N >= 3 at L = 1, with the volume finite and no Hamiltonian or continuum statement."
+    },
+    {
+      "path": "PhysProof/Physics/Classical/YangMillsMatrixGaugeCovariance.lean",
+      "sha256": "25db097f0c0d0c860e851bb1573984c6c6fa17713a23a86d4810e38a3fcb2729",
+      "lines": 936,
+      "required_concepts": [
+        "gauge-theory",
+        "field-strength",
+        "yang-mills",
+        "deriv-fderiv",
+        "star-ring",
+        "unitary-operator",
+        "trace",
+        "killing-form"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "gauge-transformation",
+        "covariant-derivative",
+        "contdiff-order",
+        "unitary-group"
+      ],
+      "coverage_rationale": "Hypotheses: an analytic gauge function g (ContDiff R top, which is omega in current Mathlib) with unitary values in a normed star-algebra, specialized to U(n) matrices with the l2-operator norm; under them A' = g A g^dagger - (dg) g^dagger is again an in-tree GaugeField on flat R^4, and its field strength with the commutator bracket is g F g^dagger at every point. The adjoint covariant derivative obeys D_{A'}(g w g^dagger) = g (D_A w) g^dagger for w differentiable at x, tr(F_{mu nu} F_{rho sigma}) is unchanged pointwise, and the in-tree yangMillsAction, with the real trace form Re tr(XY) in its Killing-form slot, is gauge invariant at every admissible coupling with no integrability claim; the derivative of g^dagger is derived from g g^dagger = 1, not assumed, and the algebraic core is two ring identities that use only g^dagger g = 1. Kernel-checked controls: a constant SU(2) gauge flips the sign of a nonzero F_{01}, so the transformation is not the identity (unlike the trivial-only AdjointRep of the older fieldStrength_gauge_covariant); the non-unitary g = 2*1 breaks the law (16F against 4F); and flipping the sign of the inhomogeneous term breaks the ring core and, for the x-dependent SU(2) frame diag(e^{ix0}, e^{-ix0}), breaks the covariant-derivative law. Not covered: gauge functions that are only C-infinity; bundles, patching or global topology (there is one global frame on R^4); restriction to u(n)- or su(n)-valued fields (all of gl(n, C) is allowed and u(n) preservation is not stated); finiteness of the action; the composition law of gauge transformations; and the fundamental-representation law D_{A'}(g psi) = g D_A psi, while the older theorems keep their names and statements."
+    }
+  ],
+  "missing_concepts": [
+    {
+      "proposed_id": "temporal-gauge",
+      "concept": "Temporal (axial) gauge, its residual time-independent gauge symmetry, and the group-level Gauss-law (gauge-invariant) subspace",
+      "priority": "high",
+      "nearest_existing": [
+        "lattice-gauge",
+        "gauge-theory",
+        "wilson-plaquette"
+      ],
+      "note": "Wave-1 session-qft proposed the same id for WilsonTemporalTransfer and TransferMatrixL2. All three Wilson modules here work in this gauge: temporal links are fixed to 1, so temporal plaquettes become the kinetic term between slices. WilsonTemporalGaugeCovariance now constructs the residual symmetry (one site gauge acting on both slices), the group-level Gauss-law subspace (the intersection of ker(G_g - 1)) and its orthogonal projection. The entry must keep three pairs apart. First, invariance under every site gauge versus the infinitesimal divergence form, which is not stated. Second, the orthogonal projection versus the Haar average of G_g or integration over temporal links, which are not identified with it. Third, fixing temporal links versus the Gauss-law reduction of the Wilson Gibbs measure, which is not done (Polyakov loops survive on a time-periodic lattice). Needed by WilsonTemporalGroundState, WilsonTemporalConstantState and WilsonTemporalGaugeCovariance."
+    },
+    {
+      "proposed_id": "gauge-transformation",
+      "concept": "Gauge transformation: a local change of internal frame and its action on links and gauge potentials",
+      "priority": "high",
+      "nearest_existing": [
+        "gauge-theory",
+        "lattice-gauge",
+        "field-strength",
+        "fundamental-adjoint-rep"
+      ],
+      "note": "On a lattice a gauge transformation acts on links by U_e -> g(x) U_e g(x+mu)^-1 (siteGauge). In the continuum, with the convention D = d + A, it acts by A_mu -> g A_mu g^-1 - (d_mu g) g^-1, and then F -> g F g^-1. The current entries do not state either transformation law. gauge-theory names frame changes only in words. lattice-gauge mentions gauge invariance of the Wilson action. fundamental-adjoint-rep gives the adjoint action of a constant g. None covers the inhomogeneous term and its sign convention (physics conventions add a factor i and a coupling). None makes the time-independent versus time-dependent distinction used by the WilsonTemporalGaugeCovariance controls. Needed by WilsonTemporalGaugeCovariance and YangMillsMatrixGaugeCovariance."
+    },
+    {
+      "proposed_id": "invariant-subspace",
+      "concept": "Invariant and reducing closed subspace; compression of an operator to it",
+      "priority": "high",
+      "nearest_existing": [
+        "orthogonal-projection",
+        "hilbert-space",
+        "representation-theory"
+      ],
+      "note": "Wave-1 analysis-misc proposed the same id. WilsonTemporalGaugeCovariance proves that T_beta maps the closed gauge-invariant subspace into itself and, using self-adjointness, maps its orthogonal complement into itself, so the subspace is reducing. It deduces that the orthogonal projection commutes with T_beta, and it forms the compression gaugeInvariantTransfer, a positive contraction. orthogonal-projection defines P but not invariance, reduction or compression. representation-theory uses the phrase 'invariant subspace' only to define irreducibility, for group representations rather than single operators."
+    },
+    {
+      "proposed_id": "integral-kernel-operator",
+      "concept": "Integral operator with a continuous kernel",
+      "priority": "medium",
+      "nearest_existing": [
+        "transfer-matrix",
+        "compact-operator",
+        "hilbert-schmidt-operator"
+      ],
+      "note": "Wave-1 session-qft and session-other proposed the same id. WilsonTemporalGroundState defines realTemporalTransfer as ContinuousKernelCompact.kernelOperator and proves that the complex temporalTransfer equals that construction (temporalTransfer_eq_kernelOperator). There, positivity improvement comes from a strictly positive continuous kernel on a compact space. WilsonTemporalConstantState uses the kernel row mass, the integral of K(U, V) over V, as the continuous representative of T applied to 1. The entry should keep the construction apart from transfer-matrix's physical reading."
+    },
+    {
+      "proposed_id": "covariant-derivative",
+      "concept": "Gauge covariant derivative (adjoint form D_A w = dw + [A, w])",
+      "priority": "medium",
+      "nearest_existing": [
+        "curvature-2form",
+        "field-strength",
+        "gauge-connection",
+        "fundamental-adjoint-rep"
+      ],
+      "note": "The in-tree covariantDerivative bracket A w x mu = d_mu w + bracket(A_mu, w) of YangMillsClassical is proved covariant in YangMillsMatrixGaugeCovariance: D_{A'}(g w g^dagger) = g (D_A w) g^dagger. curvature-2form mentions covariant derivatives only through their commutator, and gauge-connection is the bundle-level notion. The entry should say which representation the derivative acts in. Here it is the adjoint representation; the fundamental-representation law D_{A'}(g psi) = g D_A psi is not stated."
+    },
+    {
+      "proposed_id": "contdiff-order",
+      "concept": "Mathlib smoothness order ContDiff k n with n : WithTop ENat (n = infinity is smooth, n = top is omega, i.e. analytic)",
+      "priority": "medium",
+      "nearest_existing": [
+        "deriv-fderiv",
+        "analytic-continuation"
+      ],
+      "note": "GaugeField.smooth is ContDiff R top, and in current Mathlib top means omega. So in-tree gauge fields, and the gauge functions of YangMillsMatrixGaugeCovariance, are analytic, and bump-function gauges (C-infinity but not analytic) are not covered. deriv-fderiv defines the derivative but not the smoothness classes. Reading top as C-infinity overstates what this module and every YangMillsClassical result cover."
+    },
+    {
+      "proposed_id": "unitary-group",
+      "concept": "Unitary elements of a star-ring (star u * u = u * star u = 1, Mathlib's unitary A) and the matrix group U(n)",
+      "priority": "low",
+      "nearest_existing": [
+        "unitary-operator",
+        "su-n",
+        "star-ring",
+        "c-star-algebra"
+      ],
+      "note": "The generic theorems of YangMillsMatrixGaugeCovariance take g with values in unitary A for a normed star-algebra that need not be C*, and its matrix theorems take values in Matrix.unitaryGroup. unitary-operator is written for Hilbert-space operators, and su-n adds determinant one. Together they cover the matrix case, so this entry is optional."
+    }
+  ],
+  "domain_record_observations": [
+    {
+      "record": "PhysProof/Physics/QFT/Constructive",
+      "observation": "Advisory only. The scope sentence ends: 'a genuine one-step Wilson transfer operator, transfer square root, and spectral correlation decay bridge on the Wilson lattice remain open.' WilsonTemporalTransfer is already inventoried, and with this shard the tree has more: a temporal-gauge one-step slice operator with its positive square root; a Jentzsch ground state with an unestimated finite-volume gap (WilsonTemporalGroundState); the constant-state eigenvector decision (WilsonTemporalConstantState); and spatial gauge covariance with a group-level Gauss-law subspace (WilsonTemporalGaugeCovariance). The tie of this operator to the (ds+1)-dimensional Wilson lattice is still motivation only, so the sentence is not false. It should still be qualified: the open items are now the temporal-link and Gauss-law reduction that would tie the operator to wilsonGibbs or a partition function, a gap uniform in volume, and the spectral correlation-decay bridge. The existing terms fit (lattice-gauge, transfer-matrix, su-n, wilson-plaquette, orthogonal-projection). The list lacks temporal-gauge and gauge-transformation (proposed here) and haar-measure (pending in the measure-operator package)."
+    }
+  ],
+  "summary": "This is the repaired wilson-temporal shard: four module records, corrected after the independent audit.\n\nWhat changed:\n- WilsonTemporalGaugeCovariance: the SU(2) properness control now carries 0 < ds. gaugeInvariantSubspace_two_ne_top requires it, and the subspace is the whole space at ds = 0. The two-gauge control now carries its hypotheses: beta > 0, 2 <= N, 0 < ds and 2 <= L, as in not_forall_temporalKernel_twoGauges.\n- WilsonTemporalConstantState: the rationale now says only that the kinetic-weight mass, the integral of w_beta(U, V) over V, is the same for every slice U (integral_kineticWeight). The full kernel row mass (unitResponse) still depends on U through the half-weights a_beta. The module's decision rests on that dependence.\n- Length: each rationale is now four sentences: what is proved, the main consequence, the controls, and what is not proved. No scope caveat or kernel-checked control was dropped.\n- Optional refinements, all three applied:\n  - killing-form added to YangMillsMatrixGaugeCovariance, because traceForm = Re tr(XY) fills yangMillsAction's killingForm slot.\n  - symmetric-operator added to WilsonTemporalGaugeCovariance, because the orthogonal-complement step uses temporalTransfer_isSymmetric. That module now has nine required ids, each used by its statements; cfc stays, since sqrtTemporalTransfer is CFC.sqrt.\n  - representation-theory added to invariant-subspace.nearest_existing.\n- Revision: the tree is now at c81888fca. The diff from 5c860023f touches only PhysProof.lean, PhysProof/Validation/Omnibus.lean and data/validation-omnibus.json. All four sha256 values and line counts (824, 768, 1052, 936) were re-verified at c81888fca. The output schema has no base_revision field, so both revisions are recorded in scope.\n\nRe-checked and unchanged:\n- Every required id exists in glossary-entries.json (637 entries).\n- The pending ids are real \"id\" fields: jentzsch-theorem and haar-measure in measure-operator, and l2-function-space in analysis-fourier-l2. YangMillsMatrixGaugeCovariance has no pending fit.\n- Of the seven missing concepts, three reuse wave-1 ids: temporal-gauge (session-qft), integral-kernel-operator (session-qft and session-other) and invariant-subspace (analysis-misc). Four are new: gauge-transformation, covariant-derivative, contdiff-order and unitary-group. None exists yet in glossary-entries.json or in the wave-2 packages.\n\nDomains: both directories are already mapped. The longest-prefix records are PhysProof/Physics/QFT/Constructive and PhysProof/Physics/Classical, so no new source_domains record is needed. The Classical scope ('classical Yang-Mills equations', with the term gauge-theory) still fits. The one advisory observation, on the Constructive scope sentence's 'one-step transfer operator ... remain open' clause, is unchanged.\n\nWork was read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07. No files were written, and no git writes, lake, lean or make were run. check-glossary-coverage.py was not run.",
+  "review": {
+    "final": "PASS-after-repair",
+    "audits": [
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "low",
+            "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalGaugeCovariance.lean",
+            "description": "The rationale's control clause reads \"the subspace is proper ... for SU(2) at every L != 0 (a link's (0,1) entry under the constant gauge diag(i, -i))\" and leaves out the hypothesis 0 < ds. gaugeInvariantSubspace_two_ne_top requires (hds : 0 < ds), and linkEntryState_not_mem_gaugeInvariantSubspace needs an edge to exist. Read literally, the clause claims properness for SU(2) at ds = 0, which contradicts the very next clause (\"it is the whole space at ds = 0\") and gaugeInvariantSubspace_ds_zero. The two-gauge control is also given without its hypotheses: not_forall_temporalKernel_twoGauges needs 0 < beta, 2 <= N, 0 < ds and 2 <= L.",
+            "fix": "Change the clause to \"for SU(2) with 0 < ds at every L != 0 (a link's (0,1) entry under the constant gauge diag(i, -i))\". Change the two-gauge clause to \"different gauges on the two slices break kernel invariance at beta > 0 (2 <= N, 0 < ds, 2 <= L)\"."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalConstantState.lean",
+            "description": "The rationale's first sentence, \"Right invariance of product Haar makes the kinetic mass of every kernel row the same for every slice\", can be read as saying that every kernel row has the same mass. integral_kineticWeight proves something narrower: the kinetic-weight row has the same mass for every U, i.e. the integral of w_beta(U, V) over V equals kineticMass. The full kernel row mass, unitResponse = the integral of K_beta(U, V) = a(U) w(U, V) a(V) over V, still depends on U whenever S_sp is not constant. The module's main decision rests on exactly that dependence (temporalTransfer_unitState_ne_smul).",
+            "fix": "Reword to: \"Right invariance of product Haar makes the mass of the kinetic weight, the integral of w_beta(U, V) over V, the same for every slice U (kineticMass); the full kernel row mass still depends on U through the spatial half-weights a_beta.\""
+          },
+          {
+            "severity": "info",
+            "description": "All four coverage_rationale fields run well past the 2-4 sentence rule: about 9, 10, 8 and 6 sentences, roughly 1,600-2,200 characters each. Wave-1 has the same pattern (session-qft.json reaches 9 sentences and 2,475 characters), so this follows precedent and is not blocking. The content is faithful apart from the two items above.",
+            "fix": "Optional: shorten each to 4 sentences (what is proved; the controls; what is not proved) if integration enforces the length rule."
+          },
+          {
+            "severity": "info",
+            "description": "The shard records HEAD 5c860023f; the integration tree is now at c81888fca. git diff 5c860023f..HEAD touches only PhysProof.lean, PhysProof/Validation/Omnibus.lean and data/validation-omnibus.json. None of the four modules, glossary-entries.json, glossary-coverage.json or the wave-2 packages changed, and all four sha256 values and line counts still match.",
+            "fix": "None needed. Optionally add an explicit base_revision field as wave-1 shards do."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Physics/Classical/YangMillsMatrixGaugeCovariance.lean",
+            "description": "Optional concept refinement, not a defect. yangMillsAction (YangMillsClassical.lean:297) takes an explicit killingForm argument, and yangMillsAction_matrixGauge_invariant fills it with traceForm = Re tr(XY); the traceForm docstring compares it with the Killing form. The existing id killing-form would help a reader follow result 5. Likewise, WilsonTemporalGaugeCovariance's step \"T preserves the orthogonal complement\" rests on self-adjointness (temporalTransfer_isSymmetric), which symmetric-operator would cover. representation-theory already uses the phrase 'invariant subspace' and could be added to nearest_existing for the proposed invariant-subspace.",
+            "fix": "Optional: add killing-form to the Yang-Mills module's required_concepts, add symmetric-operator to WilsonTemporalGaugeCovariance's required_concepts, and add representation-theory to invariant-subspace.nearest_existing."
+          }
+        ],
+        "summary": "I audited the four records in shard wilson-temporal read-only, in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07, and they need two small wording fixes.\n\nTwo rationale sentences say slightly more than the theorems prove:\n- WilsonTemporalGaugeCovariance: the SU(2) properness clause leaves out 0 < ds (gaugeInvariantSubspace_two_ne_top requires it), so read literally it contradicts the next clause about ds = 0. The two-gauge control is also given without its hypotheses.\n- WilsonTemporalConstantState: \"kinetic mass of every kernel row\" should say that the kinetic-weight row mass is constant in U. The full kernel row mass still depends on U, and the module's decision rests on that.\n\nEverything else checks out:\n1. **Hashes and line counts.** All four sha256 values and wc -l counts (824, 768, 1052, 936) match. HEAD has moved from 5c860023f to c81888fca, but the only files that changed are PhysProof.lean, Validation/Omnibus.lean and data/validation-omnibus.json, none of which this shard uses.\n2. **Ids.** Every required id is in glossary-entries.json (637 entries). The pending ids are real \"id\" fields: jentzsch-theorem and haar-measure in the measure-operator package, l2-function-space in analysis-fourier-l2. None of the 7 proposed missing ids exists yet. The reuse claims hold: session-qft proposed temporal-gauge and integral-kernel-operator, session-other also proposed integral-kernel-operator, and analysis-misc proposed invariant-subspace. Choosing l2-function-space over lp-space is right, because lp-space covers only sequence space ℓ².\n3. **Concept fit.** The concepts match what the statements use: Jentzsch, compact and symmetric operators, eigenspaces and the gap for GroundState; Haar right invariance, eigenvectors and plaquettes for ConstantState; unitary gauge operators, orthogonal projection, positivity and the CFC square root for GaugeCovariance; star, trace, fderiv and field strength for the Yang-Mills module. Nothing essential is missing. Optional additions: killing-form (yangMillsAction's form argument) and symmetric-operator.\n4. **Faithfulness.** I read the full text of all four modules and checked each rationale against the theorem statements. They keep to the headers' scope notes:\n   - GroundState: not a mass gap, delta not estimated, no Gauss-law projection, no tie to the complex operator, non-degeneracy only for SU(2) with ds != 0.\n   - ConstantState: L = 1 left undecided, the constant state not called the vacuum.\n   - GaugeCovariance: no Gauss-law reduction, the projection not identified with the Haar average.\n   - Yang-Mills: analytic gauges only (ContDiff R top is omega), one frame on flat R^4, gl(n, C)-valued fields.\n   The kernel-checked controls are reported accurately.\n5. **Coverage.** All four modules are covered exactly once. None is in module_inventory; WilsonTemporalTransfer, which they build on, is.\n\nDomains: the longest-prefix records PhysProof/Physics/QFT/Constructive and PhysProof/Physics/Classical both exist, so no new source_domains record is needed. The advisory observation on the Constructive scope sentence quotes it correctly. The Classical scope still fits.\n\nAll rationales run past the 2-4 sentence rule, but wave-1 shards did the same, so this is not blocking."
+      },
+      {
+        "verdict": "PASS",
+        "issues": [
+          {
+            "severity": "advisory",
+            "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalConstantState.lean",
+            "description": "The first rationale sentence says the full kernel row mass 'still depends on U through the spatial half-weights a_beta' with no condition attached. Read literally, that says unitResponse is never constant in U. The module proves the opposite whenever the spatial action is constant: for ds < 2, N <= 1 or beta = 0 (unitResponse_of_spatialAction_eq, temporalTransfer_unitState_eq_smul_of_lt_two, temporalTransfer_unitState_eigen_of_subsingleton). Non-constancy is proved only when 0 < N, 0 < beta and some slice has positive spatial action. The next clause of the same sentence resolves this, so the sentence is ambiguous rather than false.",
+            "fix": "Optional rewording: '... while the full kernel row mass a_beta(U) times the integral of w_beta(U, V) a_beta(V) over V can still depend on U, but only because the half-weights a_beta do (it is constant when the spatial action is constant).'"
+          },
+          {
+            "severity": "advisory",
+            "path": "PhysProof/Physics/Classical/YangMillsMatrixGaugeCovariance.lean",
+            "description": "The main covariant-derivative statement D_{A'}(g w g^dagger) = g (D_A w) g^dagger is an adjoint-representation law. The scope note excludes the fundamental-representation law, and the header contrasts its results with AdjointRep.eq_trivial. The existing entry fundamental-adjoint-rep defines exactly this adjoint-versus-fundamental distinction, but it appears only as a nearest_existing id of the proposed covariant-derivative concept. Leaving it out of required_concepts is defensible, so this is not an error.",
+            "fix": "Optional: add fundamental-adjoint-rep to this module's required_concepts."
+          },
+          {
+            "severity": "advisory",
+            "path": "(shard scope)",
+            "description": "The integration tree has moved to HEAD aa90414ac, past c81888fca, the revision recorded in scope. The diff from c81888fca to aa90414ac touches only META/s1062-opaque-placeholder-census/*. It leaves the four modules, glossary-entries.json, glossary-coverage.json and META/glossary-new-concepts-2026-11-16 unchanged, and all four sha256 values and line counts still match at aa90414ac.",
+            "fix": "None needed. Optionally record that the hashes were re-confirmed at aa90414ac."
+          }
+        ],
+        "summary": "PASS: the wilson-temporal shard holds up against the integration tree; nothing needs fixing, and the three advisories above are optional. Checked read-only at HEAD aa90414ac in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07. That is one commit past the shard's recorded c81888fca, and the new commit touches only META/s1062-opaque-placeholder-census, nothing this shard uses.\n\n1. **Hashes and line counts:** all four match at HEAD.\n   - WilsonTemporalGroundState: 3d0f848b…, 824 lines.\n   - WilsonTemporalConstantState: f34ce362…, 768 lines.\n   - WilsonTemporalGaugeCovariance: 0613e59e…, 1052 lines.\n   - YangMillsMatrixGaugeCovariance: 25db097f…, 936 lines.\n\n2. **Concept ids:**\n   - Every required id exists in dashboard/src/data/glossary-entries.json (637 entries).\n   - The three pending ids are real \"id\" fields of the wave-2 packages: jentzsch-theorem and haar-measure in measure-operator, l2-function-space in analysis-fourier-l2.\n   - None of the seven missing ids exists in either place.\n   - Three of them reuse wave-1 ids, which I confirmed in the wave-1 shards: temporal-gauge and integral-kernel-operator (session-qft and session-other), invariant-subspace (analysis-misc).\n   - Every nearest_existing id exists.\n   - l2-function-space is the right pick over the existing lp-space, which covers only the sequence space ℓ².\n\n3. **Concept choice:** each module's required ids match what its statements actually use.\n   - GroundState: Jentzsch's theorem on a compact, symmetric, positivity-improving operator, plus a spectral bound.\n   - GaugeCovariance: unitary G_g; the orthogonal-complement step needs temporalTransfer_isSymmetric; the compression is positive; sqrtTemporalTransfer is CFC.sqrt (confirmed in WilsonTemporalTransfer).\n   - YangMills: the star operation, fderiv, trace, and the Killing-form slot that traceForm fills.\n   - GaugeCovariance (9 ids) and YangMills (8) exceed the usual 3 to 7, but every id is used. Nothing essential is missing.\n\n4. **Rationales:** I checked each against the theorem statements, not just the headers, and found no overclaim.\n   - GroundState: compactness, symmetry and positivity improvement at every real beta. The Jentzsch conclusion: a unit, almost-everywhere positive v0, a one-dimensional top eigenspace, and an existential delta that is not estimated. Every control listed is pinned with assert_pure_kernel. The scope caveats are kept: no Gauss-law projection, finite volume, nothing uniform in L, beta or N, no link to the complex operator, no partition function.\n   - ConstantState: the decision for 2 <= N, 2 <= L, 0 < beta, the controls for beta = 0, N = 0 and N = 1, kineticMass != 1, the missing control for L = 1, and the \"not the vacuum or the Perron vector\" caveat are all accurate. The one ambiguous phrase is the first advisory.\n   - GaugeCovariance: the hypotheses on every properness and two-gauge control match the code: 2 <= N, 0 < ds, 2 <= L; SU(2) with 0 < ds at every L; beta > 0 for the two-gauge kernel. The \"not proved\" list matches the header.\n   - YangMills: correctly limited to analytic (top = omega), unitary-valued gauge functions on flat R^4 with gl(n) values allowed. The three controls (sign flip of F_01, the non-unitary 16F against 4F, the wrong-sign mutants) are stated correctly.\n\n5. **Coverage:** each of the four listed modules appears exactly once, and none is in module_inventory, so each correctly draws a new-module-review finding.\n\n**Domains:** the longest-prefix records PhysProof/Physics/QFT/Constructive and PhysProof/Physics/Classical both exist, so no new source_domains record is needed. The Classical scope still fits. The advisory on the Constructive scope quotes its final clause correctly and is fair."
+      }
+    ]
+  },
+  "integration": {
+    "coverage_map_changes": [
+      "append every new_modules[].path to module_inventory in dashboard/src/data/glossary-coverage.json"
+    ],
+    "pending_concepts_note": "pending_concepts name ids from the unapplied wave-2 packages META/glossary-new-concepts-2026-11-16/; apply those packages first or alongside.",
+    "blocked_on": "the dashboard pre-commit build gate needs Node, which is broken on the host (libsimdjson.so.36 missing)"
+  }
+}

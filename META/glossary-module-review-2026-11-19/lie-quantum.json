@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-19T04:22:39+00:00",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-review-lie-quantum-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5), assembled by Claude Code loop integrator (Opus 5.5)",
+  "base_revision": "1b787c6a04d9279f7cc454d5af729be79507563d",
+  "shard": "lie-quantum",
+  "scope": "Glossary coverage review, shard \"lie-quantum\", seat Claude (Claude Code worker (Opus 5.5)), final repair after the independent re-audit (verdict FIX-NEEDED, with one low, one nit and one info finding). It covers the five wave-2 modules that check-glossary-coverage.py reports as new-module-review: PhysProof/Algebra/LieGroup/SpecialUnitaryAdjoint.lean, PhysProof/Algebra/LieGroup/SpecialUnitaryRealKilling.lean, PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean, PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean and PhysProof/Validation/QuantumGravity/MeissnerImmirziRoot.lean. The final repair re-checked everything read-only in /home/mischa/projects/PhysProof at HEAD 1b787c6a0. That commit descends from aa90414ac, and its only change since aa90414ac is META/claude-integration-2026-11-16/README.md. In that working tree the five modules, dashboard/src/data/glossary-entries.json, dashboard/src/data/glossary-coverage.json, META/glossary-new-concepts-2026-11-16 and PhysProof.lean are clean. Other generated report files there have uncommitted changes, none of them on these paths. Earlier passes read the same files in the integration tree /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at d6d32dd1c, 5c860023f and aa90414ac. Hashes and line counts were re-taken with sha256sum and wc -l in the main checkout, and they match the earlier ones. The final pass re-read: the SpecialUnitaryAdjoint header, including 'What is not proved here'; the private status of adjointAction2 and SU2_to_SO3 in SpecialOrthogonalGroup.lean; the QuantumLandauerErasure Main results, witness and controls; and the band, Measurement and Classical.choose declarations of both root modules. Required ids were checked against glossary-entries.json (637 entries), and pending ids against META/glossary-new-concepts-2026-11-16/*/entries/*.json (33 ids). Missing ids collide with neither. They were also checked against every wave-1 shard, under the keys proposed_id, id and (for freefield-b) concept, and against the missing-concept lists of the other five wave-2 shards in glossary-review-1062.json. This review is not a build, a kernel replay or an axiom-closure census. The counts of sorry, axiom, native_decide and assert_pure_kernel come from source greps, and the guards were not re-run. Nothing was written to the tree.",
+  "baseline": {
+    "checker": "python3 scripts/check-glossary-coverage.py --json",
+    "hard_findings_at_landing_head": 30,
+    "hard_findings_by_code": {
+      "new-module-review": 30
+    },
+    "shard_new_modules": 5
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryAdjoint.lean",
+      "sha256": "08284d2445833397da9ce9e6edd84b9c83337f8fac49536a1cdcaa745ed20800",
+      "lines": 828,
+      "required_concepts": [
+        "su-n",
+        "fundamental-adjoint-rep",
+        "lie-group-algebra",
+        "group-representation",
+        "killing-form",
+        "trace",
+        "operator-exponential",
+        "deriv-fderiv"
+      ],
+      "pending_concepts": [
+        "normal-subgroup-simple-group"
+      ],
+      "missing_concepts": [
+        "lie-algebra-derivation"
+      ],
+      "coverage_rationale": "Defines Ad g X = g X g† for g in the in-house SU(n) and X in su(n), and proves that Ad is a group action and a Mathlib real representation (adRep), preserves the bracket XY − YX and the trace form 2n·Re tr(XY), fixes exactly the X that commute with g, and satisfies exp(Ad g X) = g exp(X) g⁻¹ and ad(Ad g X) = Ad g ∘ ad X ∘ Ad g⁻¹; ad X is a derivation of the bracket, and Ad(exp tX) Y has derivative XY − YX at t = 0, entrywise and as a matrix-valued map. Kernel-checked SU(2) controls show that Ad is not the identity (for n = 1, su(1) = 0, so the general statements alone do not exclude it), refute the sign-flipped derivative, show that the non-unitary squeeze diag(2, 1/2) breaks skew-Hermiticity, tracelessness and the trace form, and put −1 = exp(2πT₃) in the kernel. Not proved here: continuity of g ↦ Ad g; the operator identity Ad(exp X) = exp(ad X); for SU(2), a kernel of exactly {±1} or an image equal to all of SO(3) (the tree proves both only for the private, unlinked adjointAction2 and SU2_to_SO3); and that the trace form equals tr(ad X ∘ ad Y), which sibling SpecialUnitaryRealKilling proves. All 84 declarations carry assert_pure_kernel guards (not re-run)."
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryRealKilling.lean",
+      "sha256": "817bee6f27131ad0303d3faaae3b0367758c676768bd2de586eb5f3c8ebfe07e",
+      "lines": 658,
+      "required_concepts": [
+        "su-n",
+        "lie-group-algebra",
+        "killing-form",
+        "trace",
+        "complex-numbers",
+        "equiv-iso"
+      ],
+      "pending_concepts": [
+        "simple-lie-algebra"
+      ],
+      "missing_concepts": [
+        "real-form"
+      ],
+      "coverage_rationale": "Makes su(n) a real Lie subalgebra of the complex n×n matrices and proves, through the complexification ℂ ⊗_ℝ su(n) ≅ sl(n,ℂ) and Mathlib's base-change lemma for trace forms, that its real Killing form tr_ℝ(ad X ∘ ad Y) equals 2n·Re tr(XY), so the in-house definition in MatrixLieGroup becomes a theorem; negative definiteness, IsKilling and semisimplicity over ℝ follow, with content only for n ≥ 2, since su(n) = 0 for n ≤ 1. Kernel-checked controls show that u(n) is not Killing (i·1 is central), recompute κ(H,H) = −8 at H = diag(i,−i) directly from tr(ad H ∘ ad H), and refute the flipped sign and the coefficient n in place of 2n. As the header says, nothing here concerns the group SU(n), its exponential, Dynkin types or simplicity, and 'compact type' means only the negative-definiteness theorem; all 58 declarations carry assert_pure_kernel guards (not re-run)."
+    },
+    {
+      "path": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean",
+      "sha256": "0fd77efda9b71022163e11f5e9efd027a4b1ee8434d0763490210b157d2cc441",
+      "lines": 778,
+      "required_concepts": [
+        "landauer",
+        "vn-entropy",
+        "mutual-information",
+        "density-operator",
+        "quantum-product-state",
+        "unitary-operator",
+        "partition-function",
+        "cfc",
+        "logarithm"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "quantum-relative-entropy",
+        "quantum-gibbs-state",
+        "entropy-production"
+      ],
+      "coverage_rationale": "For finite-dimensional states, a product start ρ ⊗ γ and any joint unitary, it proves the quantum Reeb–Wolf identity ⟪ρ'_B − γ, −log γ⟫ = [S(ρ) − S(ρ'_S)] + I(S':B') + ⟪ρ'_B, log ρ'_B − log γ⟫ for every bath state γ and, via an in-tree Klein inequality, S(ρ) − S(ρ'_S) ≤ that left side when supp ρ'_B ⊆ supp γ (log 0 = 0, so for a singular γ the left side is not a heat). For a Gibbs bath e^{−βH}/Z the left side is β·Q, with Q the bath's mean-energy rise under its fixed H, so β·Q ≥ S(ρ) − S(ρ'_S) for every real β and β·Q ≥ log 2 − S(ρ'_S) for a fair qubit, which is not the bare kT ln 2. A kernel-checked witness, a swap with a qubit Gibbs bath, forces Q > 0 at β > 0 without attaining the bound, and controls show that a pure bath violates the bound (support is load-bearing), that a non-Gibbs bath breaks the heat form, and, by a CNOT into a pure bath, that the mutual-information term cannot be dropped. Not covered: infinite baths, energy conservation or external work, Reeb–Wolf finite-size corrections, attainment, or the LandauerTest literals; all 57 declarations carry assert_pure_kernel guards (not re-run)."
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+      "sha256": "2aefa52c5f3ab7f243679926645531058c548848b6e8bb57bfbe4e992a87c024",
+      "lines": 1404,
+      "required_concepts": [
+        "probability-expectation",
+        "finset-fintype",
+        "filter-tendsto",
+        "tactic-decide",
+        "measurement-struct",
+        "consistent-with",
+        "testable-prediction-class",
+        "classical-choice",
+        "validation-as-proof"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "magic-state-distillation",
+        "classical-linear-code",
+        "intermediate-value-theorem",
+        "quantum-fidelity"
+      ],
+      "coverage_rationale": "Rederives Bravyi–Kitaev's 15-to-1 acceptance probability and output-error map epsOut (eqs. 35–36) as the Hamming-code mass under the product error distribution and its odd-weight fraction, with the code's weight distribution counted by decide +kernel (no native_decide; 102 assert_pure_kernel guards, not re-run). The quantum-circuit analysis, with ideal Clifford operations, is cited, not formalized: the dephased input form, independence of the 15 phase-error bits, acceptance iff the error pattern lies in the Hamming code, and a wrong output iff that pattern has odd weight. Reducing epsOut(ε) − ε to a palindromic sextic, then a cubic in z + 1/z, leaves at most one fixed point in (0, 1/2), the intermediate value theorem on exact rationals supplies one, chosen as bkThreshold, ε* ∈ [0.1414802, 0.1414803], and iterates go to 0 for ε ∈ (0, ε*) and to 1/2 for ε ∈ (ε*, 1/2), ignoring yield and acceptance. The in-tree literal 0.1415 rounds ε* correctly but lies 1.97–1.98×10⁻⁵ above it, so one round there raises the error; the derived band [1 − ε*, 1] (fidelity as the squared overlap 1 − ε) sits inside the node's band [0.8585, 1] and holds Ye et al.'s typed H-type intervals and, only as a fact about the record (audit U62__empirical-008), the node's 0.95 ± 0.01 record; kernel-checked controls refute the leading-order criterion 35ε³ < ε and its fixed point 1/√35, the criterion without its range hypothesis, and four-digit agreement with Ye et al.'s 0.859."
+    },
+    {
+      "path": "PhysProof/Validation/QuantumGravity/MeissnerImmirziRoot.lean",
+      "sha256": "3a635c923f67e80d0ecf07e05ccefe343bbe700ee17501ae4efe877b790d6d5d",
+      "lines": 951,
+      "required_concepts": [
+        "barbero-immirzi",
+        "bekenstein-hawking-entropy",
+        "lqg-area-gap",
+        "tsum-summable",
+        "measurement-struct",
+        "testable-prediction-class",
+        "classical-choice",
+        "validation-as-proof"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "black-hole-state-counting",
+        "intermediate-value-theorem",
+        "weierstrass-m-test"
+      ],
+      "coverage_rationale": "Defines the Domagala–Lewandowski/Meissner counting series f(γ) = Σ_j 2·exp(−2πγ√(j(j+1))) over puncture spins j = 1/2, 1, 3/2, … and proves it summable, continuous (by an M-test) and strictly decreasing for γ > 0, and divergent for γ ≤ 0. Rational bounds on exp, π and the tail give f(0.2375) > 1 > f(0.2376); the intermediate value theorem gives a root (meissnerGamma is chosen from it), strict decrease (with divergence for γ ≤ 0) makes it the only real one, and it lies in (0.2375, 0.2376), inside the Measurement bands of the Meissner 2004 and SpinNetworkTest literals and the ImmirziMeissner2004Test bound [0.235, 0.24], and above the spin-½-only ABCK value ln 2/(π√3). Kernel-checked controls show that without γ > 0 the monotonicity claim fails, because a divergent tsum takes Lean's default value 0 (root statements use HasSum), and that 0.2375 is not a root. That f(γ) = 1 is the black-hole entropy-matching condition is cited physics, not derived from a horizon Hilbert space or from S = A/4; other counting schemes (2j + 1 weights, γ ≈ 0.274) and digits beyond 10⁻⁴ are not addressed, and the 51 assert_pure_kernel guards were not re-run."
+    }
+  ],
+  "missing_concepts": [
+    {
+      "proposed_id": "real-form",
+      "concept": "Real forms of a Lie algebra: complexification, split and compact real forms",
+      "priority": "core",
+      "nearest_existing": [
+        "killing-form",
+        "su-n",
+        "complex-numbers",
+        "lie-group-algebra"
+      ],
+      "note": "Reuses the id and tier proposed in lie-e8-octonion.json. Needed by SpecialUnitaryRealKilling: su(n) is a compact real form of sl(n,ℂ) (ℂ ⊗_ℝ su(n) ≅ sl(n,ℂ) as complex Lie algebras, i.e. extension of scalars), and the real Killing form is the restriction of the complex one by base change. 'Compact type' is the negative-definite Killing form. The pending simple-lie-algebra entry covers semisimplicity but not real forms or complexification. Two neighbouring proposals treat complexification or real structures in other senses. Wave-2 shard kernel-jentzsch proposes complexification for a real Hilbert space and a bounded real operator (RealComplexL2Jentzsch). Wave-1 lie-su-gut.json proposes realification-real-structure (ℂⁿ as ℝ²ⁿ, conjugate-linear involutions) and marks it distinct from real-form. The integrator should keep the Lie-algebra sense here apart from both, or cross-link them."
+    },
+    {
+      "proposed_id": "lie-algebra-derivation",
+      "concept": "Derivation of a Lie algebra and the inner derivation ad X = [X, ·]",
+      "priority": "secondary",
+      "nearest_existing": [
+        "lie-group-algebra",
+        "fundamental-adjoint-rep",
+        "killing-form"
+      ],
+      "note": "Reuses the id and tier proposed in lie-e8-octonion.json. SpecialUnitaryAdjoint proves that ad X is a derivation of the matrix bracket (ad_bracket_val), the equivariance ad(Ad g X) = Ad g ∘ ad X ∘ Ad g⁻¹, and that d/dt Ad(exp tX) at 0 is ad X. fundamental-adjoint-rep defines only the group action g X g⁻¹, and killing-form uses ad without defining it."
+    },
+    {
+      "proposed_id": "quantum-relative-entropy",
+      "concept": "Quantum (Umegaki) relative entropy and Klein's inequality",
+      "priority": "medium",
+      "nearest_existing": [
+        "kl-divergence",
+        "pinsker-inequality",
+        "vn-entropy"
+      ],
+      "note": "Reuses the id and tier proposed in foundations.json, which uses the tier word 'medium'. QuantumLandauerErasure uses the trace term ⟪ρ, log ρ − log σ⟫. Its nonnegativity under supp ρ ⊆ supp σ, with equality iff ρ = σ (Klein's inequality), is proved in-tree. The term becomes the Umegaki entropy for full-rank σ. The entry should flag that log 0 = 0 makes the term finite, and possibly negative, when the support condition fails (pure_bath_swap_terms gives −log 2). kl-divergence is classical only."
+    },
+    {
+      "proposed_id": "quantum-gibbs-state",
+      "concept": "Quantum Gibbs (thermal, canonical) state e^{−βH}/Tr e^{−βH}",
+      "priority": "secondary",
+      "nearest_existing": [
+        "partition-function",
+        "gibbs-measure",
+        "density-matrix",
+        "hamiltonian"
+      ],
+      "note": "New id. QuantumLandauerErasure builds the density matrix γ_β = e^{−βH}/Z for a finite Hermitian H and any real β, proves it full rank with log γ_β = −log Z·1 − βH, and turns ⟪σ − γ_β, −log γ_β⟫ into β times an energy difference. gibbs-measure is the classical finite-volume Wilson measure on configurations, and partition-function covers only Z. Neither covers the density-matrix state."
+    },
+    {
+      "proposed_id": "entropy-production",
+      "concept": "Entropy production as system–bath correlation plus bath relative entropy (Esposito–Lindenberg–Van den Broeck; Reeb–Wolf identity)",
+      "priority": "low",
+      "nearest_existing": [
+        "landauer",
+        "mutual-information",
+        "kl-divergence",
+        "thermodynamic-entropy"
+      ],
+      "note": "Reuses the id and tier proposed in session-other.json, where the only consumer was the classical LandauerErasure. QuantumLandauerErasure is a second consumer: β·Q − ΔS = I(S':B') + D(ρ'_B ‖ γ_β) for density matrices. The integrator may want to raise the tier now that there are two consumers. It is kept at low here so that the two shards do not disagree."
+    },
+    {
+      "proposed_id": "magic-state-distillation",
+      "concept": "Magic-state distillation: non-Clifford resource states, the Bravyi–Kitaev 15-to-1 protocol and its threshold",
+      "priority": "secondary",
+      "nearest_existing": [
+        "quantum-error-correcting-code",
+        "qubit",
+        "pauli-matrices"
+      ],
+      "note": "New id. Needed by MagicStateDistillationThreshold. The entry should cover the H-type/T-type naming (|A₀⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2), the ideal Clifford operations the protocol assumes, postselected acceptance, the one-round error map and its threshold, and that yield and acceptance are separate from the error iteration. quantum-error-correcting-code covers codes generally but not distillation or magic states."
+    },
+    {
+      "proposed_id": "classical-linear-code",
+      "concept": "Classical binary linear code: codewords, Hamming weight, weight distribution (e.g. the [15,11] Hamming code)",
+      "priority": "secondary",
+      "nearest_existing": [
+        "quantum-error-correcting-code",
+        "prefix-free-code",
+        "finset-fintype"
+      ],
+      "note": "New id. MagicStateDistillationThreshold defines the 15-bit Hamming code as bitmasks whose set-bit labels XOR to zero (Bravyi–Kitaev's L₁⊥) and counts its weight distribution in the kernel (1, 35, 105, 168, 280, 435, 435, 280, 168, 105, 35, 1 at weights 0, 3–12, 15). Distinct from prefix-free-code (source coding) and from quantum codes."
+    },
+    {
+      "proposed_id": "intermediate-value-theorem",
+      "concept": "Intermediate value theorem and root bracketing by an exact sign change",
+      "priority": "secondary",
+      "nearest_existing": [
+        "interval-topology",
+        "completeness-convergence",
+        "certified-approximation",
+        "classical-choice"
+      ],
+      "note": "New id with two consumers in this shard. MagicStateDistillationThreshold brackets ε* by an exact rational sign change of the sextic, and MeissnerImmirziRoot locates γ_M in (0.2375, 0.2376). In both, the IVT gives existence only. Uniqueness comes from a separate strict-monotonicity argument: the cubic in z + 1/z for the threshold, and strict decrease plus divergence for γ ≤ 0 for the Immirzi root. Both define the root by Classical.choose from the existence proof, so both records now also require classical-choice. certified-approximation is a different structure, not used by either module. Wave-2 shard validation-particle proposes the same id at tier low, for WMassRadiativeWindow and QCDTwoLoopRunning, which also take uniqueness from strict monotonicity. That makes four consumers across two shards. The integrator should set one tier; secondary is suggested here because of the four consumers."
+    },
+    {
+      "proposed_id": "quantum-fidelity",
+      "concept": "Fidelity between quantum states and its two conventions (squared overlap vs its square root)",
+      "priority": "low",
+      "nearest_existing": [
+        "quantum-state",
+        "inner-product",
+        "density-matrix"
+      ],
+      "note": "Reuses the id and tier proposed in grid-targets.json. Wave-1 quantum-gravity.json proposed the same concept as id fidelity ('Fidelity / state overlap (infidelity)', for GridOrthogonalGapFidelity); the integrator should merge the two under one id. MagicStateDistillationThreshold reads fidelity as the squared overlap ⟨A₀|ρ|A₀⟩ = 1 − ε, while Bravyi–Kitaev's F_H is its square root (0.927 vs 0.8585 at the same threshold). The convention trap is exactly what the module documents, so the entry should state both conventions."
+    },
+    {
+      "proposed_id": "black-hole-state-counting",
+      "concept": "Black-hole microstate counting in loop quantum gravity: horizon punctures and the Domagala–Lewandowski/Meissner counting equation",
+      "priority": "secondary",
+      "nearest_existing": [
+        "barbero-immirzi",
+        "bekenstein-hawking-entropy",
+        "lqg-area-gap",
+        "black-hole-horizon"
+      ],
+      "note": "New id. MeissnerImmirziRoot analyses Σ_j 2·exp(−2πγ√(j(j+1))) = 1 over puncture spins j, the spin-½-only ABCK truncation (γ = ln 2/(π√3)), and the existence of other schemes (2j + 1 weights, γ ≈ 0.274). barbero-immirzi says counting 'can select a value' but does not state the equation or its scheme dependence. The equation itself is cited physics."
+    },
+    {
+      "proposed_id": "weierstrass-m-test",
+      "concept": "Weierstrass M-test: uniform convergence and continuity from a summable majorant",
+      "priority": "low",
+      "nearest_existing": [
+        "tsum-summable",
+        "completeness-convergence",
+        "filter-tendsto"
+      ],
+      "note": "New id. MeissnerImmirziRoot proves continuity of the counting series on [a, ∞), a > 0, by an M-test with a geometric majorant, which is needed for the IVT step. Low priority: it is one supporting lemma."
+    }
+  ],
+  "domain_record_observations": [],
+  "summary": "Shard lie-quantum, after the final repair, has five records, one per new-module-review finding. Applying them to module_inventory would clear those five findings; the checker was not run.\n\nRe-audit findings:\n(1, low) SpecialUnitaryAdjoint: the 'Not proved here' clause now keeps the header's SU(2) scope and direction. It reads 'for SU(2), a kernel of exactly {±1} or an image equal to all of SO(3) (the tree proves both only for the private, unlinked adjointAction2 and SU2_to_SO3)'. Both are private defs in SpecialOrthogonalGroup.lean, at lines 238 and 732. To keep four sentences, the definition and the list of proved facts are now one sentence, and the guard count has its own. The proved list also names ad(Ad g X) = Ad g ∘ ad X ∘ Ad g⁻¹ and that ad X is a derivation of the bracket (ad_Ad, ad_bracket_val), which are the facts behind the missing id lie-algebra-derivation.\n(2, nit, adopted) QuantumLandauerErasure: the qubit Gibbs swap is now labelled a witness, as in the header's Main results, and kept apart from the controls. ΔS is written out as S(ρ) − S(ρ'_S).\n(3, info) Word counts are now taken by whitespace split: 220 / 144 / 209 / 236 / 191. The Magic record was trimmed so that, with the additions below, it stays at the wave-1 maximum of 236 (session-other.json).\n\nFurther changes:\n- validation-as-proof is added to MagicStateDistillationThreshold and MeissnerImmirziRoot, as wave 1 did. In wave 1, 3 of the 5 Validation modules list it; the two that do not are the meta ledgers HeadlineScopeLedger and StacksLabelFidelityTest. Both modules here relate encoded Measurement intervals to stated bounds. In Magic these are magic_state_input_fidelity_consistent_derived, derived_band_subset_node_band and the Ye et al. interval theorems. In Meissner they are meissnerGamma_mem_meissner2004_interval, meissnerGamma_mem_spinNetwork_interval and meissnerGamma_mem_meissner2004_bound.\n- The Magic rationale now states derived_band_subset_node_band: the derived band [1 − ε*, 1] sits inside the node's band [0.8585, 1]. The Meissner rationale now names the ImmirziMeissner2004Test bound [0.235, 0.24]. Each required testable-prediction-class therefore has a stated theorem behind it. Both rationales also say that the root is chosen from the IVT existence proof (classical-choice).\n- Cross-shard notes. intermediate-value-theorem is also proposed by wave-2 shard validation-particle, at tier low, for WMassRadiativeWindow and QCDTwoLoopRunning. This shard gives it secondary, so the integrator should pick one tier. kernel-jentzsch proposes complexification in the Hilbert-space sense. real-form here is the Lie-algebra sense, and wave-1 realification-real-structure (lie-su-gut.json) declares itself distinct from real-form.\n- Considered and not added. special-orthogonal-group (pending) was not added to SpecialUnitaryAdjoint, because SO(3) appears there only in the not-proved clause. junk-value (grid-targets.json and wave-2 validation-other) was not added to MeissnerImmirziRoot, because the existing tsum-summable entry already says that a non-summable tsum is zero.\n\nRequired concepts: all 40 links resolve in glossary-entries.json (637 entries), split 8 / 6 / 9 / 9 / 8. That is the earlier 38 plus validation-as-proof twice.\n\nPending concepts: normal-subgroup-simple-group (package topological-groups) for SpecialUnitaryAdjoint, through the non-trivial kernel of AdPerm 2; simple-lie-algebra (package roots-cartan-simple) for SpecialUnitaryRealKilling.\n\nMissing concepts: 11, with ids and tiers unchanged, none colliding with an existing or pending id. Five reuse wave-1 ids: real-form (core), lie-algebra-derivation (secondary), quantum-relative-entropy (medium), entropy-production (low) and quantum-fidelity (low; the competing wave-1 id fidelity in quantum-gravity.json is flagged). Six are new: quantum-gibbs-state, magic-state-distillation, classical-linear-code, intermediate-value-theorem, black-hole-state-counting and weierstrass-m-test. intermediate-value-theorem has two consumers here and two more in validation-particle.\n\nDomains: every directory is already mapped in glossary-coverage.json source_domains, re-confirmed at 1b787c6a0:\n- PhysProof/Algebra/LieGroup: 'Compact matrix Lie groups, connectivity, representations and invariant forms.'\n- PhysProof/Foundations/InformationThermodynamics: 'Physical resource bounds and explicitly scoped computation models.'\n- PhysProof/Validation/QuantumInfo: 'Quantum-information experiments and finite-state/circuit derivations.'\n- PhysProof/Validation/QuantumGravity: 'Quantum-gravity proposals and phenomenological tests; consistency is not model validation in full.'\nNo new source_domains record is needed. Each sentence still fits its new module, so domain_record_observations is empty. None of the five paths is in module_inventory (1301 entries) yet.\n\nSource greps at 1b787c6a0: 0 axiom declarations and 0 native_decide in all five files. The only 'sorry' is the word 'sorry-free' in a SpecialUnitaryAdjoint docstring. The weight count uses decide +kernel. assert_pure_kernel lines per file are 84 / 58 / 57 / 102 / 51, none re-run. Apart from the root aggregator PhysProof.lean (lines 148, 210, 1027, 1149 and 1150), no file imports any of the five.\n\nCross-record observation for the integrator, unchanged: the existing inventory rationale for SpecialLinearKilling.lean (lie-su-gut.json) lists 'that this is the Killing form of su(n) as a real Lie algebra' as not proved. That is still accurate for that file, but SpecialUnitaryRealKilling.killingForm_suLie_eq_inHouse now closes the gap.",
+  "review": {
+    "final": "PASS",
+    "audits": [
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "medium",
+            "path": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+            "description": "The coverage_rationale undercounts the cited, unformalized assumptions. It says 'Two things are cited, not formalized: which patterns the protocol accepts, and that odd weight means a wrong output.' The header's 'Where it breaks' section lists four cited items from the paper's circuit analysis: (1) after dephasing, each input is (1 − ε)|A₀⟩⟨A₀| + ε|A₁⟩⟨A₁|; (2) the 15 phase-error bits are independent; (3) a round is accepted iff the pattern lies in L₁⊥ (the Hamming code); (4) the output is |A₁⟩ iff the pattern has odd weight. The product distribution patternProb ε m = ε^w(1−ε)^(15−w) is a modelling input, not something derived. So the record overstates how much is formalized.",
+            "fix": "Replace the sentence with: 'The quantum-circuit analysis is cited, not formalized: the dephased input form, independence of the 15 phase-error bits, acceptance iff the error pattern lies in the Hamming code, and a wrong output iff that pattern has odd weight. The analysis assumes ideal Clifford operations.'"
+          },
+          {
+            "severity": "low",
+            "path": "META/glossary-module-review shard lie-quantum (summary)",
+            "description": "The summary says 'All 30 required-concept links resolve'. The records carry 36 required ids (8 + 6 + 9 + 7 + 6). All 36 do resolve in glossary-entries.json (637 entries), so only the count is wrong.",
+            "fix": "Change '30' to '36'."
+          },
+          {
+            "severity": "low",
+            "path": "META/glossary-module-review shard lie-quantum (summary)",
+            "description": "The summary says 'None of the five modules is imported by another PhysProof module.' The root PhysProof.lean imports all five, at lines 148, 210, 1027, 1149 and 1150. These imports already exist at both reviewed commits, d6d32dd1c and 5c860023f (git show <rev>:PhysProof.lean counts 5 matches). The newer HEAD c81888fca adds only two unrelated imports.",
+            "fix": "Reword to: 'Apart from the root aggregator PhysProof.lean, no PhysProof module imports any of the five.'"
+          },
+          {
+            "severity": "low",
+            "path": "all five records",
+            "description": "Every coverage_rationale breaks the shard rule of 2-4 sentences. They run about 10-15 sentences and 240-330 words; SpecialUnitaryAdjoint alone is about 243 words. That is longer than the longest rationale in any wave-1 shard (at most 8 sentences, and 236 words outside session-qft). The content is accurate, so this is a format problem only.",
+            "fix": "Cut each rationale to 3-4 sentences: (1) what is proved, (2) the kernel-checked controls in one sentence, (3) the main not-proved or cited scope limits. Leave the detail to the module header. Keep the corrected cited-assumption sentence for MagicStateDistillationThreshold."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Validation/QuantumGravity/MeissnerImmirziRoot.lean",
+            "description": "The rationale says 'The intermediate value theorem then gives exactly one real γ with HasSum f = 1'. The IVT gives only existence. Uniqueness among all real γ comes from strict decrease on (0, ∞) together with non-summability for γ ≤ 0. The same compression appears in the MagicStateDistillationThreshold record, where uniqueness comes from the palindromic-sextic and cubic monotonicity argument, not from the IVT.",
+            "fix": "Meissner: 'The intermediate value theorem gives a root, and strict decrease (with divergence for γ ≤ 0) makes it the only real one; it lies in (0.2375, 0.2376).' Magic: also give the range of the 1/2-limit: 'iterates go to 0 for ε ∈ (0, ε*) and to 1/2 for ε ∈ (ε*, 1/2)'."
+          },
+          {
+            "severity": "info",
+            "path": "top-level missing_concepts: quantum-fidelity",
+            "description": "The note says the id is reused from grid-targets.json. It does not mention that wave-1 quantum-gravity.json proposed a second id, 'fidelity' ('Fidelity / state overlap (infidelity)'), for the same concept. The integrator has to merge the two.",
+            "fix": "Add to the note: 'quantum-gravity.json proposed the same concept as id fidelity; the integrator should merge the two under one id.'"
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean; PhysProof/Validation/QuantumGravity/MeissnerImmirziRoot.lean",
+            "description": "Optional addition. Both main roots, bkThreshold and meissnerGamma, are defined by Classical.choose from an existence proof and then pinned down by a uniqueness theorem. The existing entry classical-choice ('Classical.choice / excluded middle / Decidable') covers this. The missing-concept note for intermediate-value-theorem already mentions it, but neither record lists classical-choice as required.",
+            "fix": "Optionally add classical-choice to required_concepts of both records."
+          }
+        ],
+        "summary": "I audited the lie-quantum shard read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07. HEAD has moved again, to c81888fca, but the five files are byte-identical to d6d32dd1c and 5c860023f and clean in the working tree.\n\n(1) For all five records, sha256 and line counts match sha256sum and wc -l (828 / 658 / 778 / 1404 / 951).\n\n(2) All 36 required ids exist in dashboard/src/data/glossary-entries.json (637 entries). The summary says 30. Both pending ids exist in the wave-2 packages: normal-subgroup-simple-group in topological-groups and simple-lie-algebra in roots-cartan-simple. None of the 11 missing ids collides with an existing or pending id, and every nearest_existing id resolves. I confirmed the five reused ids and tiers against foundations.json, session-other.json, lie-e8-octonion.json and grid-targets.json. wave-1 quantum-gravity.json also proposes a competing 'fidelity' id.\n\n(3) The concept choices match what the statements actually use. Two examples: adRep is a Mathlib Representation (group-representation), and suComplexEquiv is a LieEquiv (equiv-iso). MState with traceLeft/traceRight is covered by density-operator, which includes partial trace. Measurement.consistentWith_Icc_iff and TestablePrediction.theoreticalBound are used, so measurement-struct, consistent-with and testable-prediction-class apply. decide +kernel is used, so tactic-decide applies. classical-choice is an optional addition.\n\n(4) I checked each rationale against the theorem statements. Adjoint, RealKilling and Landauer are faithful: every listed theorem and control exists with the stated hypotheses, and the scope notes follow the headers. Guard counts match source: 84/84 and 57/57 declarations are guarded in Adjoint and Landauer, 58/58 in RealKilling, 102 in Magic and 51 in Meissner. There are no axiom declarations and no native_decide anywhere, and the only 'sorry' is the word 'sorry-free' in a docstring. The one faithfulness problem is in MagicStateDistillationThreshold: it lists two cited assumptions where the header lists four, leaving out the dephased-input form and bit independence. Meissner and Magic also credit the IVT with uniqueness. Every rationale breaks the 2-4 sentence rule.\n\n(5) Each of the five listed modules appears exactly once, and none is in module_inventory yet. The source_domains records for PhysProof/Algebra/LieGroup, PhysProof/Foundations/InformationThermodynamics, PhysProof/Validation/QuantumInfo and PhysProof/Validation/QuantumGravity exist with the exact scope sentences quoted, and each sentence still fits. So no new domain record is needed, and an empty domain_record_observations is correct.\n\nThe cross-record note on SpecialLinearKilling (lie-su-gut.json) is accurate. The summary's claim that no PhysProof module imports the five is wrong: the root PhysProof.lean imports all five, already at the reviewed commits.\n\nThe fixes are small wording and count corrections. No record needs new concepts or a re-review."
+      },
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "low",
+            "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryAdjoint.lean",
+            "description": "Two phrases in the coverage_rationale's 'Not proved here' clause drift from the header (lines 82-89). The header limits both missing facts to SU(2): 'the kernel of Ad on SU(2) is exactly {±1}' and 'Ad(SU(2)) is all of SO(3)'. The rationale drops the SU(2) scope ('a kernel of exactly {±1}'), so in an SU(n) record it reads as a general fact waiting for a proof. That fact is false for n >= 3, where the kernel is the centre Z_n. The rationale also garbles the image statement into 'an image of SO(3)', which reads the wrong way round: SO(3) mapping into something, rather than Ad(SU(2)) covering all of SO(3).",
+            "fix": "Replace 'a kernel of exactly {±1} or an image of SO(3) (the tree proves both only for a private, unlinked adjointAction2)' with 'for SU(2), a kernel of exactly {±1} or an image equal to all of SO(3) (the tree proves both only for the private, unlinked adjointAction2 and SU2_to_SO3)'. The word count stays well under 236."
+          },
+          {
+            "severity": "nit",
+            "path": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean",
+            "description": "The rationale lists the swap with a qubit Gibbs bath (swap_gibbs_qubit_heat_pos / swap_gibbs_qubit_bound_strict) under 'Kernel-checked controls'. The header's Main results list it as a Witness, and its controls are the pure-bath, non-Gibbs and CNOT cases plus heat_bound_flip_fails. The content is correct; only the label differs. Optional fix.",
+            "fix": "Change 'Kernel-checked controls: a swap with a qubit Gibbs bath forces Q > 0 ...' to 'A kernel-checked witness (a swap with a qubit Gibbs bath) forces Q > 0 at β > 0 without attaining the bound, and controls show that a pure bath ...'."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+            "description": "The summary gives rationales of '144 to 229 words'. A whitespace split counts the Magic rationale at 230 words. This is a one-word counting difference that stays under the wave-1 maximum of 236 (session-other.json). No change to the record is needed.",
+            "fix": "Optionally change '229' to '230' in the summary, or note that the count depends on tokenization."
+          }
+        ],
+        "summary": "Audited read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD aa90414ac. I read all five modules in full, headers and theorem statements, and wrote nothing to the tree.\n\n(1) Hashes and line counts: sha256sum and wc -l match all five records (828 / 658 / 778 / 1404 / 951). git diff from d6d32dd1c to HEAD is empty for the five modules, glossary-entries.json, glossary-coverage.json and META/glossary-new-concepts-2026-11-16. The only change to PhysProof.lean is the two unrelated imports the summary names.\n\n(2) Ids: all 38 required ids resolve in glossary-entries.json (637 entries), split 8/6/9/8/7. The two pending ids, normal-subgroup-simple-group and simple-lie-algebra, are in the 33-id wave-2 package set. None of the 11 missing ids collides with an existing or pending id, and every nearest_existing id resolves. Wave-1 reuse checks out: real-form (core) and lie-algebra-derivation (secondary) in lie-e8-octonion.json, quantum-relative-entropy (medium) in foundations.json, entropy-production (low) in session-other.json, quantum-fidelity (low) in grid-targets.json, and the competing id 'fidelity' in quantum-gravity.json is correctly flagged. The six new ids appear in no wave-1 shard.\n\n(3) Concepts fit what the statements use:\n- adRep is a Mathlib Representation, and the bracket, trace form, matrix exp and HasDerivAt all appear in statements.\n- The complexification uses a LieEquiv, which equiv-iso covers.\n- ρ ⊗ γ is a quantum product state, and HermitianMat.log/exp go through the cfc.\n- Classical.choose defines both bkThreshold and meissnerGamma.\n- decide +kernel counts the Hamming weights.\n- TestablePrediction.theoreticalBound appears in derived_band_subset_node_band and in meissnerGamma_mem_meissner2004_bound.\n- Meissner uses Measurement intervals but not consistentWith, matching its list.\nNothing essential is missing. qubit, tactic-norm-num, interval-topology and power-series are at most optional.\n\n(4) Faithfulness: checked against the statements themselves:\n- Ad_eq_self_iff, expMap_Ad, the derivative theorems and the SU(2)/squeeze/−1 controls.\n- killingForm_suLie_eq_inHouse, killingForm_suLie_neg, instIsKillingSuLie, not_isKilling_uLie and killingForm_suH_direct.\n- The Reeb–Wolf identity with no hypothesis on γ; the bound under γ.ker ≤ ρ'_B.ker; β·Q ≥ ΔS for every real β; the fair-qubit form.\n- Magic's four cited circuit-analysis inputs, ideal Clifford operations, uniqueness via signFunction_strictMonoOn and existence via the IVT, the tight bracket, the iterate limits on (0, ε*) and (ε*, 1/2), the literal gap of 1.97–1.98×10⁻⁵ and the controls.\n- Meissner's summability, M-test continuity, strict decrease on (0, ∞), divergence for γ ≤ 0 (pos_of_summable), the unique real root in (0.2375, 0.2376), the ABCK comparison and the tsum-default control.\nNo overclaims found. One low-severity wording drift in the SpecialUnitaryAdjoint 'not proved' clause should be fixed, details in issues. The Landauer witness/control label is optional.\n\nGuard counts: 84 / 58 / 57 / 102 / 51 assert_pure_kernel lines, matching the records. 'All N declarations carry guards' holds for Adjoint, RealKilling and Landauer. The 22 unguarded defs in Magic and 6 in Meissner are consistent with the records, which give only guard counts there. Greps found 0 axiom declarations and 0 native_decide; the only 'sorry' is the word 'sorry-free' in the Adjoint header. Guards were not re-run.\n\n(5) Coverage: each of the five listed paths appears exactly once. None is in module_inventory yet. Outside the root aggregator (PhysProof.lean lines 148, 210, 1027, 1149, 1150), no module imports them.\n\nDomains: the four directories (PhysProof/Algebra/LieGroup, PhysProof/Foundations/InformationThermodynamics, PhysProof/Validation/QuantumInfo, PhysProof/Validation/QuantumGravity) are already mapped in source_domains with the quoted scope sentences, and each sentence fits its new module. No new source_domains record is needed, and an empty domain_record_observations is correct.\n\nThe cross-record note on SpecialLinearKilling (lie-su-gut.json) is accurate."
+      },
+      {
+        "verdict": "PASS",
+        "issues": [
+          {
+            "severity": "nit",
+            "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryAdjoint.lean",
+            "description": "The rationale says the controls 'show that the non-unitary squeeze diag(2, 1/2) breaks skew-Hermiticity, tracelessness and the trace form' without saying which conjugation is meant. The header separates the two forms. squeeze_control breaks skew-Hermiticity only for g X g⁻¹. squeeze_conj_T₃_trace_ne_zero and squeeze_changes_trace_form break tracelessness and the trace form only for g X g†, and g X g† stays skew-Hermitian for every g. No single map breaks all three. Each listed failure is proved in one of the two forms, so nothing false is claimed about a theorem.",
+            "fix": "Reword to: 'show that the non-unitary squeeze diag(2, 1/2) breaks skew-Hermiticity of g X g⁻¹ and, in the form g X g†, tracelessness and the trace form'."
+          },
+          {
+            "severity": "nit",
+            "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryRealKilling.lean",
+            "description": "'u(n) is not Killing (i·1 is central)' drops the hypothesis of not_isKilling_uLie, which is [NeZero n] (the header says 'u(n), n ≥ 1'). For n = 0, u(0) = 0 is trivially Killing.",
+            "fix": "Write 'u(n), n ≥ 1, is not Killing (i·1 is central)'."
+          },
+          {
+            "severity": "info",
+            "path": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/glossary-review-1062.json",
+            "description": "The summary says the Magic record 'stays at the wave-1 maximum of 236 (session-other.json)'. 236 is only session-other.json's maximum. The wave-1 maximum is 370, in session-qft.json, which has rationales of 306, 347 and 370 words. The word counts themselves (220 / 144 / 209 / 236 / 191) are correct. The records are unaffected.",
+            "fix": "Say '236 words, the session-other.json maximum and below wave 1's 370 (session-qft.json)', or drop the comparison."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean",
+            "description": "Optional addition. The existing id qubit fits the fair-qubit theorem (quantum_landauer_qubit), the swap witness and every control, all on Fin 2. Leaving it out does not make the record wrong.",
+            "fix": "Consider adding qubit to required_concepts."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+            "description": "The 102 guards (Magic) and 51 guards (Meissner) cover the theorems but not the defs: 22 defs in Magic (epsOut, hammingCode, cardanoEps, ...) and 6 in Meissner (punctureTerm, meissnerSum, meissnerGamma, ...). Both records give guard counts and do not claim that every declaration is guarded, so they are accurate. The three 'all N declarations' claims (84, 58, 57) were checked name by name and hold.",
+            "fix": "None needed."
+          }
+        ],
+        "summary": "PASS. All five records check out against /home/mischa/projects/PhysProof at HEAD 1b787c6a0. The only commit since aa90414ac adds META/claude-integration-2026-11-16/README.md, and the module, glossary and package paths are clean.\n\n(1) The sha256 and wc -l values match for all five modules. (2) All 40 required links resolve in dashboard/src/data/glossary-entries.json (637 entries). Both pending ids exist in META/glossary-new-concepts-2026-11-16 (33 ids) and are not yet in the entries: normal-subgroup-simple-group in topological-groups, simple-lie-algebra in roots-cartan-simple. None of the 11 missing ids is an existing or pending id. The reuse claims hold against wave 1 and the other wave-2 shards: real-form core and lie-algebra-derivation secondary (lie-e8-octonion), quantum-relative-entropy medium (foundations), entropy-production low (session-other), quantum-fidelity low (grid-targets), fidelity in quantum-gravity. intermediate-value-theorem is low in validation-particle and complexification is in kernel-jentzsch. Every nearest_existing id resolves. (3) The concepts match the statements. Examples: Ad and adRep, Ad_bracket and ad_bracket_val, expMap_Ad, HasDerivAt; suComplexEquiv and the base-change lemma; Klein and mutual information, the Gibbs log, HermitianMat log and exp; patternProb sums, decide +kernel (line 370), Tendsto of iterates, consistentWith and theoreticalBound; tsum and HasSum, continuousOn_tsum (an M-test), the Measurement intervals and the ImmirziMeissner2004Test bound [0.235, 0.24]. Both roots are defined by Classical.choose (classical-choice). (4) The rationales match the exact hypotheses: ε ∈ (0, 1/2) for epsOut_lt_self_iff and iterate_tendsto_zero_iff, and bkThreshold < ε < 1/2 for iterate_tendsto_half. The support form uses γ.ker ≤ ρ'_B.ker, the heat bound holds for every real β, and the witness needs β ≠ 0 or β > 0. Meissner has StrictAntiOn and ContinuousOn on Ioi 0, uniqueness among all real γ, and the not_strictAntiOn_univ control. adjointAction2 and SU2_to_SO3 are private, at lines 238 and 732 of SpecialOrthogonalGroup.lean. The 'all 84 / 58 / 57 declarations guarded' claims were checked name by name. The source has no axiom or native_decide in any of the five files, and the only 'sorry' is the docstring word 'sorry-free'. Only the root aggregator PhysProof.lean imports the five modules (lines 148, 210, 1027, 1149, 1150). The four source_domains strings match and none of the five paths is in module_inventory (1301 entries). (5) The shard covers its five mods exactly once, and the 28 mods across all six shards have no duplicates. A read-only run of scripts/check-glossary-coverage.py --json lists all five as new-module-review.\n\nAdvisory only: two nits (the squeeze controls blur the g X g⁻¹ and g X g† forms; u(n) is not Killing only for n ≥ 1) and three info notes (the summary's 'wave-1 maximum of 236' is really 370, in session-qft.json; qubit could be added to QuantumLandauerErasure; Magic and Meissner state guard counts that cover theorems but not defs, which is accurate). Nothing was written to the tree, and no lake, lean, make or git write was run."
+      }
+    ]
+  },
+  "integration": {
+    "coverage_map_changes": [
+      "append every new_modules[].path to module_inventory in dashboard/src/data/glossary-coverage.json"
+    ],
+    "pending_concepts_note": "pending_concepts name ids from the unapplied wave-2 packages META/glossary-new-concepts-2026-11-16/; apply those packages first or alongside.",
+    "blocked_on": "the dashboard pre-commit build gate needs Node, which is broken on the host (libsimdjson.so.36 missing)"
+  }
+}

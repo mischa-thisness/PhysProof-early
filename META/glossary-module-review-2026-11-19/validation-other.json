@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-19T04:22:39+00:00",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-review-validation-other-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5), assembled by Claude Code loop integrator (Opus 5.5)",
+  "base_revision": "1b787c6a04d9279f7cc454d5af729be79507563d",
+  "shard": "validation-other",
+  "scope": "Shard validation-other: glossary coverage review of the two Validation modules that check-glossary-coverage.py reports as new-module-review, PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean and PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean. Both were read in full, header first, read-only in the wave-2 integration tree /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07. The first review was at HEAD d6d32dd1ccdfd430d06cc4ae09e04e8b667fd650. This audit repair re-read both files at HEAD c81888fca305913dc3d4b276b01a10ce744decd2; the audit saw 5c860023f, and both commits descend from d6d32dd1c. Both files are committed and clean there. The tree's working copy has uncommitted changes to generated reports, none of them in the paths named here. On the first-parent line, PPNSchwarzschildCassiniTie was last touched by merge d2db7fcfc (branch commit 46f0830e3) and HeliumIdealBoseMiss by merge 5e2f46018 (branch commit e88fffb56). git diff d6d32dd1c..c81888fca is empty for both files, for dashboard/src/data/glossary-entries.json and dashboard/src/data/glossary-coverage.json, and for META/glossary-new-concepts-2026-11-16 and META/glossary-module-review-2026-11-15, so the sha256 and wc -l values still hold. Concepts were chosen against glossary-entries.json (637 entries) and the 33 ids in META/glossary-new-concepts-2026-11-16/*/entries/*.json. The six ids of the 2026-11-15 package are all applied already. The assert_pure_kernel counts come from grep over the source: 28 of 28 theorems in the PPN module and 34 of 34 in the Helium module, with no def carrying one. This is a review of the vocabulary each module needs. It is not a build, a kernel replay or an axiom census: the assert_pure_kernel lines were read, not run. Nothing was written to the repository, and no git write, lake, lean or make was run.",
+  "baseline": {
+    "checker": "python3 scripts/check-glossary-coverage.py --json",
+    "hard_findings_at_landing_head": 30,
+    "hard_findings_by_code": {
+      "new-module-review": 30
+    },
+    "shard_new_modules": 2
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+      "sha256": "23f03945f28a3757708416bfa4a6c7bfb6f315e75cf70ee6c1a4c72731c8b4cd",
+      "lines": 589,
+      "required_concepts": [
+        "general-relativity",
+        "metric-curvature",
+        "measurement-struct",
+        "sigma-significance",
+        "testable-prediction-class",
+        "filter-tendsto",
+        "deriv-fderiv",
+        "kernel-pure"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "ppn-formalism",
+        "schwarzschild-metric",
+        "brans-dicke-theory",
+        "landau-notation",
+        "junk-value"
+      ],
+      "coverage_rationale": "Routes SchwarzschildPPN's iff theorems into PrecisionGRTest's encoded intervals: for every real gamma (beta) for which the isotropic Schwarzschild spatial factor (lapse) has the PPN little-o expansion as u = M/rho -> 0+, the value lies in Cassini's 1-sigma interval [0.999998, 1.000044] (for beta, the LLR interval), and in this u -> 0+ form the admitted sets are proved to be exactly {1}; the rho -> infinity ties at fixed M > 0 (gamma read off g_rhorho = (dr/drho)^2/f) are stated one way here, and their iff forms are SchwarzschildPPN's. For the cited Brans-Dicke value gamma(omega) = (1 + omega)/(2 + omega) and omega > -2, it proves gamma(omega) is in the 1-sigma interval iff omega >= 499998 and in the 2-sigma interval (value +- 2*uncertainty, no confidence level formalised) iff omega >= 39998, plus the exact sets over all real omega (a negative branch, and omega = -2 through Lean's x/0 = 0), and that no real omega gives a gamma the Schwarzschild expansion admits. Kernel-checked controls (every theorem, 28 of 28, carries assert_pure_kernel) show that the iff fails without omega > -2, that both thresholds are sharp, that omega = 40000 passes the 2-sigma interval and fails the 1-sigma one, so the commonly quoted 4 x 10^4 bound matches the 2-sigma threshold 2 + omega >= 40000, that dropping 1/f forces gamma = 0, which Cassini excludes, that the rho -> infinity beta tie needs M > 0, and that the converse of the tie is false. The Schwarzschild metric, the PPN gauge identification and the Brans-Dicke formula are cited, not derived; the intervals are encoded rationals and the LLR value carries the s921 citation defect; the tie runs one way, adds no TestablePrediction instance, and is neither a derivation of gamma from Einstein's equations nor a statistical test."
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean",
+      "sha256": "dc765cc147509165067dafd19edc29df6786813ebf26933877c4778a90cbac4a",
+      "lines": 744,
+      "required_concepts": [
+        "riemann-zeta",
+        "tsum-summable",
+        "fundamental-constants",
+        "codata",
+        "measurement-struct",
+        "testable-prediction-class",
+        "kernel-pure"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "bose-einstein-condensation",
+        "thermal-de-broglie-wavelength",
+        "superfluid-lambda-transition"
+      ],
+      "coverage_rationale": "Evaluates London's cited ideal-Bose-gas formula T_BEC = (2 pi hbar^2/(m k_B)) (n/zeta(3/2))^(2/3) in the kernel through its cube: zeta(3/2), defined as the tsum of k^(-3/2) and proved equal to Mathlib's riemannZeta (3/2), is bracketed in (2.6118, 2.6127) by eight terms plus telescoping midpoint-majorant and trapezoid-minorant tails valid at every cutoff, and idealBoseTc_iff_degeneracy checks that the definition is exactly the criterion n^2 (lambda_T^2)^3 = zeta(3/2)^2 with the in-tree thermal de Broglie wavelength. With SI-exact h and k_B, the cited He-4 atom mass and the tabulated liquid density 146.1049 kg/m^3 at 2.20 K, T_BEC lies in (3.150, 3.151) K and its ratio to the encoded T_lambda = 2.1768 K in (1.447, 1.448), and for every density >= 85 kg/m^3 it lies above both the [2.17, 2.18] K Helium4LambdaTest band and the measurement interval. Kernel-checked controls (every theorem, 34 of 34, carries assert_pure_kernel) show that the formula lands inside the band at 84 kg/m^3, so the hypothesis 85 <= rho cannot be lowered to 84 <= rho (the exact crossing, near 84.1 kg/m^3 by a floating-point estimate, is not stated), and that the unshifted integral majorant is false at k = 1. The condensation criterion, the Bose-Einstein integral g_{3/2}(1) = zeta(3/2) and the thermodynamic limit are cited, not derived; the inputs are central values with no uncertainty propagation; nothing here derives or explains T_lambda, which needs the interactions the ideal gas leaves out, so the result is negative, leaves T_lambda OPEN and adds no TestablePrediction instance."
+    }
+  ],
+  "missing_concepts": [
+    {
+      "proposed_id": "ppn-formalism",
+      "concept": "Parametrized post-Newtonian (PPN) parameters gamma and beta (standard PPN gauge, weak-field expansion of g_tt and g_ij)",
+      "priority": "medium",
+      "nearest_existing": [
+        "general-relativity",
+        "metric-curvature",
+        "measurement-struct"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean"
+      ],
+      "also_proposed_by": [
+        "session-other.json"
+      ],
+      "note": "Wave 1 (session-other.json, for PhysProof/Physics/Gravity/SchwarzschildPPN.lean) already proposed this id; PPNSchwarzschildCassiniTie is a second module that needs it. An entry has to keep three things apart: the cited gauge identification, the values gamma = beta = 1 forced by the cited Schwarzschild metric, and the encoded Cassini and LLR intervals. A measured interval that contains 1 does not single out GR (cassini_does_not_force_schwarzschild)."
+    },
+    {
+      "proposed_id": "schwarzschild-metric",
+      "concept": "Schwarzschild metric (lapse f = 1 - 2M/r, geometric units G = c = 1) and its isotropic chart",
+      "priority": "medium",
+      "nearest_existing": [
+        "general-relativity",
+        "metric-curvature",
+        "black-hole-horizon"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean"
+      ],
+      "also_proposed_by": [
+        "session-other.json",
+        "quantum-gravity.json"
+      ],
+      "note": "Wave 1 already proposed this id twice: session-other.json for PhysProof/Physics/Gravity/SchwarzschildPPN.lean and quantum-gravity.json for PhysProof/Physics/Gravity/PhotonSphere.lean. This is the third module. The tie module reads gamma off g_rhorho = (dr/drho)^2/f, which carries Schwarzschild's g_rr = 1/f, and beta off -g_tt = f(r(rho)). The line element is cited, not solved from Einstein's equations."
+    },
+    {
+      "proposed_id": "brans-dicke-theory",
+      "concept": "Brans-Dicke scalar-tensor gravity and its coupling omega (PPN gamma = (1 + omega)/(2 + omega), beta = 1)",
+      "priority": "low",
+      "nearest_existing": [
+        "general-relativity",
+        "coupling-constant"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean"
+      ],
+      "note": "PPNSchwarzschildCassiniTie defines bransDickeGamma from the cited formula. For omega > -2 it proves the exact Cassini bounds omega >= 499998 (1-sigma) and omega >= 39998 (2-sigma), and it also proves the all-real-omega sets with their negative branch. Neither the field equations nor the omega > -3/2 kinetic-energy condition is formalised. A section of ppn-formalism would also do. SchwarzschildPPN covers only the omega = 0 case (brans_dicke_omega_zero_excluded)."
+    },
+    {
+      "proposed_id": "landau-notation",
+      "concept": "Landau asymptotic notation in Mathlib: Asymptotics.IsLittleO / IsBigO, written f =o[l] g and f =O[l] g along a filter l",
+      "priority": "medium",
+      "nearest_existing": [
+        "filter-tendsto",
+        "asymptotic-additive-constant"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean"
+      ],
+      "also_used_by": [
+        "PhysProof/Analysis/ComplexAnalysis/AnalyticCollarDecay.lean",
+        "PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean",
+        "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+        "PhysProof/Physics/Gravity/SchwarzschildPPN.lean",
+        "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+        "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean"
+      ],
+      "note": "Every part-A statement of PPNSchwarzschildCassiniTie is a little-o hypothesis along nhdsWithin 0 (Ioi 0) or atTop. filter-tendsto covers the filters but not little-o or big-O. asymptotic-additive-constant is the Kolmogorov O(1) sense and does not fit. Under PhysProof/, seven modules write IsLittleO/IsBigO or the =o[ / =O[ notation: this one and the six in also_used_by. An eighth, PhysProof/Physics/Quantum/HarmonicOscillator.lean, only calls a Mathlib lemma whose name contains isLittleO (rpow_mul_exp_neg_mul_sq_isLittleO_exp_neg). No wave-1 shard and no 2026-11-16 package proposes an id for this concept."
+    },
+    {
+      "proposed_id": "junk-value",
+      "concept": "Junk value (Lean totalization): division and similar total functions return a conventional value outside their intended domain, e.g. x/0 = 0",
+      "priority": "low",
+      "nearest_existing": [
+        "logarithm",
+        "riemann-zeta",
+        "tsum-summable",
+        "deriv-fderiv"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean"
+      ],
+      "also_proposed_by": [
+        "grid-targets.json"
+      ],
+      "note": "Wave 1 (grid-targets.json, for PhysProof/Targets/LatticeGapStatementAuditTargets.lean) already proposed this id. Here bransDickeGamma(-2) = 0 by Lean's x/0 = 0. The all-real-omega theorems (bransDickeGamma_mem_cassini_iff_all, bransDickeGamma_mem_cassiniTwoSigma_iff_all) and bransDickeGamma_ne_one rely on that case explicitly. The logarithm, riemann-zeta, tsum-summable and deriv-fderiv entries each describe only their own operation's totalized value, not the general convention."
+    },
+    {
+      "proposed_id": "bose-einstein-condensation",
+      "concept": "Bose-Einstein condensation of an ideal (non-interacting) Bose gas: criterion n lambda_T^3 = zeta(3/2) and condensation temperature T_BEC",
+      "priority": "medium",
+      "nearest_existing": [
+        "symmetric-antisymmetric",
+        "symmetric-exterior-power",
+        "partition-function",
+        "riemann-zeta"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean"
+      ],
+      "note": "HeliumIdealBoseMiss treats the criterion as a cited definition (idealBoseTc) and proves that it misses liquid He-4. An entry should say three things: the ideal-gas formula is a non-interacting model; the Bose-Einstein integral and the thermodynamic limit are not formalised in the tree; and the ideal-gas BEC temperature is not the lambda point of an interacting liquid. superconductivity mentions a condensate only in passing."
+    },
+    {
+      "proposed_id": "thermal-de-broglie-wavelength",
+      "concept": "Thermal de Broglie wavelength lambda_T = h / sqrt(2 pi m k_B T)",
+      "priority": "low",
+      "nearest_existing": [
+        "fundamental-constants",
+        "partition-function"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean"
+      ],
+      "note": "Defined in the tree as its square, cm_classics_w5_thermalDeBroglieSq, in PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean, and used in idealBoseTc_iff_degeneracy. It could be folded into bose-einstein-condensation."
+    },
+    {
+      "proposed_id": "superfluid-lambda-transition",
+      "concept": "Superfluid lambda transition of liquid helium-4 (lambda point T_lambda = 2.1768 K at saturated vapour pressure)",
+      "priority": "medium",
+      "nearest_existing": [
+        "superconductivity",
+        "phase-transition",
+        "measurement-struct"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean"
+      ],
+      "note": "The main theorems compare against helium4_lambda_temperature and the Helium4LambdaTest band [2.17, 2.18] K, which the tree does not derive. According to the module header, the derive-all roadmap keeps T_lambda OPEN. The existing phase-transition entry covers only the random 3-SAT threshold and does not fit a thermodynamic transition."
+    }
+  ],
+  "domain_record_observations": [
+    {
+      "record": "PhysProof/Physics/Gravity",
+      "observation": "This record is outside the shard's two directories; I noticed it because PPNSchwarzschildCassiniTie imports SchwarzschildPPN. The scope sentence reads 'One module, PhotonSphere.lean, not a theory of gravity' and itself asks for a revised scope once SchwarzschildPPN.lean lands. That module is already in module_inventory in the integration tree (isotropic chart, PPN expansions, surface gravity and the first law), so the sentence no longer fits the directory. Re-checked at c81888fca. Advisory only: the terms general-relativity and black-hole-horizon still fit."
+    }
+  ],
+  "summary": "I repaired shard validation-other against every audit finding, re-checking read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07, whose HEAD is now c81888fca. None of the relevant paths changed after d6d32dd1c, so the sha256 values, line counts and id sets still hold.\n\nFixes:\n(1) Helium rationale, density threshold: it now says the 84 kg/m^3 control shows only that the hypothesis 85 <= rho cannot be lowered to 84 <= rho. The exact crossing is not stated in the module; a floating-point check puts it near 84.106 kg/m^3.\n(2) and (3) assert_pure_kernel: both rationales now say 'every theorem, 34 of 34' and 'every theorem, 28 of 28'. grep confirms that the assert lines match the theorem names exactly and that none of the 9 and 2 defs carries one.\n(4) PPN rationale: the admitted sets are now said to be exactly {1} only in the u -> 0+ form. The rho -> infinity ties are stated one way here, and their iff forms are SchwarzschildPPN's.\n(5) The 4 x 10^4 wording now follows bransDicke_forty_thousand_two_sigma_only: omega = 40000 passes 2-sigma and fails 1-sigma, so the quoted bound matches the 2-sigma threshold 2 + omega >= 40000.\n(6) Provenance in the scope is corrected: PPN was last touched by d2db7fcfc (46f0830e3), Helium by 5e2f46018 (e88fffb56). The scope also records the re-check at c81888fca.\n(7) Both rationales are now four sentences each. Restated header numbers (the LLR interval and the AME2020 detail) are dropped.\n(8) Every missing concept now has a machine-readable needed_by list with full paths. The reused ids have also_proposed_by: ppn-formalism ['session-other.json'], schwarzschild-metric ['session-other.json', 'quantum-gravity.json'], junk-value ['grid-targets.json']. tsum-summable and deriv-fderiv are added to junk-value's nearest_existing; both entries do describe Mathlib totalization.\n\nOne correction beyond the audit: the earlier claim that 'eight modules use IsLittleO/IsBigO' was loose. Seven modules under PhysProof/ write the predicate or the =o[ / =O[ notation. The eighth, HarmonicOscillator, only calls a Mathlib lemma whose name contains isLittleO. landau-notation now says this and lists the six other users in also_used_by.\n\nUnchanged and re-verified: all 12 required ids exist among the 637 entries. Both pending_concepts lists are empty, because none of the 33 ids in the 2026-11-16 packages fits; the six ids of the 2026-11-15 package are already applied. None of the 8 proposed ids exists yet, and every nearest_existing id exists. Of the 8 proposals, three reuse wave-1 ids (ppn-formalism, schwarzschild-metric, junk-value) and five are new (brans-dicke-theory, landau-notation, bose-einstein-condensation, thermal-de-broglie-wavelength, superfluid-lambda-transition).\n\nDomains: both directories are already mapped in source_domains and both scope sentences still fit, so no new source_domains record is needed. PhysProof/Validation/CosmologyGravity reads 'Cosmological and gravitational measurements with reference/model scope'; PhysProof/Validation/CondensedMatter reads 'Condensed-matter observations and their modeled consistency checks'. The advisory observation on PhysProof/Physics/Gravity, outside the shard, still holds: its scope still says 'One module, PhotonSphere.lean', although SchwarzschildPPN.lean is inventoried.\n\nOutside this shard: two modules landed after d6d32dd1c and are not in module_inventory, so each needs a record in some shard. They are PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean (merge 5c860023f) and PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean (merge 3a0c08f3e); neither was reviewed here.\n\nThis repair wrote no file and ran no git write, lake, lean or make.",
+  "review": {
+    "final": "PASS-after-repair",
+    "audits": [
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "medium",
+            "path": "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean",
+            "description": "The coverage_rationale overclaims one control. It says the formula 'lands inside the band at 84 kg/m^3, so the density threshold cannot be lowered'. The controls heliumIdealBoseTc_in_band_at_84 and heliumIdealBoseTc_density_threshold_needed (lines 613-640) prove only that the hypothesis 85 <= rho cannot be lowered to 84 <= rho, which is also how the header puts it (lines 104-107). Nothing is proved for densities strictly between 84 and 85. A floating-point check with the module's inputs puts the actual crossing T_BEC = 2.18 K near rho = 84.106 kg/m^3, so the threshold could be lowered a little below 85.",
+            "fix": "Replace with: 'show that the formula lands inside the band at 84 kg/m^3, so the hypothesis 85 <= rho cannot be lowered to 84 <= rho (the exact crossing, near 84.1 kg/m^3, is not stated)'."
+          },
+          {
+            "severity": "medium",
+            "path": "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean",
+            "description": "The coverage_rationale says 'every declaration carries assert_pure_kernel'. That is false as written. All 34 of 34 theorems carry it, but none of the 9 defs does (zetaTerm, zetaThreeHalves, lowerTail, idealBoseTc, planckSI, boltzmannSI, helium4AtomMass, helium4LiquidDensity, heliumIdealBoseTc).",
+            "fix": "Change to '(every theorem, 34 of 34, carries assert_pure_kernel)'."
+          },
+          {
+            "severity": "medium",
+            "path": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+            "description": "The coverage_rationale says 'every declaration carries assert_pure_kernel'. That is false as written. All 28 of 28 theorems carry it, but the 2 defs cassiniTwoSigma and bransDickeGamma do not.",
+            "fix": "Change to '(every theorem, 28 of 28, carries assert_pure_kernel)'."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+            "description": "The coverage_rationale first lists both forms of the tie (u -> 0+, and rho -> infinity at fixed M > 0), then says 'the sets of admitted values are exactly {1}'. This module proves the set equalities only for the u -> 0+ form (schwarzschild_admitted_gamma_eq_singleton and schwarzschild_admitted_beta_eq_singleton, lines 248-257). The rho -> infinity statements are one-way implications (isotropic_grr_gamma_mem_cassini, isotropic_lapse_beta_mem_llr). Their iff versions are in SchwarzschildPPN, not here.",
+            "fix": "Rephrase: '...and in the u -> 0+ form the admitted sets are proved to be exactly {1} (the rho -> infinity ties are stated one way here; their iff forms are SchwarzschildPPN's)'."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+            "description": "The rationale's wording '4 x 10^4 is the 2-sigma threshold and not the 1-sigma one' is imprecise. The proved 2-sigma threshold is omega >= 39998, that is 2 + omega >= 40000. The control bransDicke_forty_thousand_two_sigma_only shows only that omega = 40000 passes 2-sigma and fails 1-sigma, and the header says 4 x 10^4 'matches' the 2-sigma interval.",
+            "fix": "Write: 'that omega = 40000 passes the 2-sigma interval and fails the 1-sigma one, so the commonly quoted 4 x 10^4 bound matches the 2-sigma threshold 2 + omega >= 40000'."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+            "description": "The shard's scope provenance is off for one file. It says both files were 'last touched by 5e2f46018', but that merge brought in only HeliumIdealBoseMiss (branch commit e88fffb56). PPNSchwarzschildCassiniTie was last touched on the first-parent line by merge d2db7fcfc (branch commit 46f0830e3). Also, the integration tree's HEAD has since moved from d6d32dd1c to 5c860023f. Both files, glossary-entries.json, glossary-coverage.json and the 2026-11-16 concept packages are unchanged between the two commits, so the sha256 and line values still hold.",
+            "fix": "Rewrite the provenance sentence: PPNSchwarzschildCassiniTie last touched by d2db7fcfc (46f0830e3), HeliumIdealBoseMiss by 5e2f46018 (e88fffb56). Optionally note the re-check at 5c860023f."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+            "description": "Both rationales go past the 2-4 sentence rule: about 6 sentences for PPNSchwarzschildCassiniTie and 5 for HeliumIdealBoseMiss. The PPN one is about 2,000 characters. Wave 1 also overran in 85 of 430 records, so this is a style point, not a correctness one.",
+            "fix": "Tighten both. Keep the theorem content, controls and scope caveats, and drop restated numbers that the header already carries (for example the PPNGammaTest band detail, or the full LLR interval)."
+          },
+          {
+            "severity": "low",
+            "description": "In the top-level missing_concepts, the modules that need each concept appear only as prose inside 'note' ('Needed by ...'). Wave 1's records mostly carry a machine-readable list ('needed_by' or 'modules'), which the integration step uses to deduplicate against wave-1 proposals such as session-other.json's ppn-formalism/schwarzschild-metric and grid-targets.json's junk-value.",
+            "fix": "Add a needed_by array to each of the 8 entries, with full paths. For the reused ids (ppn-formalism, schwarzschild-metric, junk-value), consider also_proposed_by: [\"session-other.json\"], [\"session-other.json\",\"quantum-gravity.json\"] and [\"grid-targets.json\"]. Optionally add tsum-summable and deriv-fderiv to junk-value's nearest_existing, since both entries already describe Mathlib totalization."
+          }
+        ],
+        "summary": "I audited the shard read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07. HEAD there is now 5c860023f. The base the reviewer recorded, d6d32dd1c, is its ancestor, and none of the relevant files changed between the two.\n\nCheck 1, hashes and line counts: both match.\n- PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean: sha256 23f03945...b4cd, 589 lines.\n- PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean: sha256 dc765cc1...a4a, 744 lines.\n\nCheck 2, ids: all 12 required_concepts ids are in dashboard/src/data/glossary-entries.json (637 entries). Both pending_concepts lists are empty, and that is right: none of the 33 ids in META/glossary-new-concepts-2026-11-16/*/entries/*.json fits either module. None of the 8 proposed missing ids exists yet, and every nearest_existing id exists. The reuse claims hold: ppn-formalism is in wave 1's session-other.json, schwarzschild-metric in session-other.json and quantum-gravity.json, and junk-value in grid-targets.json. The claim that eight modules use IsLittleO/IsBigO also holds.\n\nCheck 3, concept choice: the required concepts match what the statements use.\n- PPN module: Measurement.interval, TestablePrediction.theoreticalBound, little-o along the filters 𝓝[>] 0 and atTop, deriv, and the 1σ/2σ intervals.\n- Helium module: tsum, riemannZeta, the SI and CODATA inputs, Measurement and TestablePrediction.\n\nNothing essential is missing.\n\nCheck 4, rationale faithfulness: mostly faithful to both headers and the theorem statements, but there are wording defects.\n- Both rationales say every declaration carries assert_pure_kernel. In fact every theorem does (28/28 and 34/34), but no def does (2 in the PPN module, 9 in the Helium module).\n- The Helium rationale says the 85 kg/m^3 threshold cannot be lowered. The control proves only that it cannot be lowered to 84. A floating-point estimate puts the real crossing near 84.1 kg/m^3.\n- The PPN rationale's claim that the admitted sets are exactly {1} is proved in this module only for the u → 0⁺ form.\n- The PPN rationale's '4 x 10^4 is the 2-sigma threshold' is loose. The proved threshold is ω ≥ 39998, that is 2 + ω ≥ 40000.\n\nSmaller points: the scope names the wrong merge as last touching the PPN file (it was d2db7fcfc, not 5e2f46018); both rationales run past 2-4 sentences; and the missing concepts have no machine-readable needed_by lists.\n\nCheck 5, coverage: each of the two shard modules is covered exactly once.\n\nDomains: confirmed. PhysProof/Validation/CosmologyGravity and PhysProof/Validation/CondensedMatter are both mapped in source_domains, and their scope sentences still fit, so no new source_domains record is needed. The advisory observation on PhysProof/Physics/Gravity is accurate: the scope still reads 'One module, PhotonSphere.lean', while SchwarzschildPPN.lean is already in module_inventory.\n\nOutside this shard: PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean landed after d6d32dd1c and is not in module_inventory, so it will need its own record in some shard.\n\nVerdict: FIX-NEEDED, for wording fixes only. The data, the ids and the module coverage are correct."
+      },
+      {
+        "verdict": "PASS",
+        "issues": [
+          {
+            "severity": "low (optional wording)",
+            "path": "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean",
+            "description": "The coverage_rationale says idealBoseTc_iff_degeneracy 'checks that the definition is exactly the criterion n^2 (lambda_T^2)^3 = zeta(3/2)^2'. The theorem proves that iff only when k_B, m, n and T are positive (h may be any value). The record leaves those conditions out. All of these inputs are positive in physical use, so this is an omission rather than an overclaim.",
+            "fix": "Optionally write 'for positive m, k_B, n and T, idealBoseTc_iff_degeneracy checks that ...'."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+            "description": "The rationale calls the 4 x 10^4 Brans-Dicke bound 'commonly quoted'. The module header attributes that bound to Will 2014, as a cited value. The rationale's reading (the bound matches the 2-sigma threshold 2 + omega >= 40000) is faithful to the header and to bransDicke_forty_thousand_two_sigma_only. Only the attribution is missing.",
+            "fix": "Optionally add '(Will 2014, cited)' after 'commonly quoted 4 x 10^4 bound'."
+          },
+          {
+            "severity": "info",
+            "path": "scope",
+            "description": "The scope and summary record the re-check at HEAD c81888fca. The integration tree's HEAD is now aa90414ac. I checked that c81888fca, 5c860023f and aa90414ac all descend from d6d32dd1c and are ancestors of HEAD. git diff d6d32dd1c..HEAD is empty for both modules, both glossary JSON files and both META package and shard directories. So every recorded hash, line count and id set still holds at aa90414ac.",
+            "fix": "No change needed. A later re-stamp could name aa90414ac."
+          }
+        ],
+        "summary": "PASS. I re-audited the shard read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD aa90414ac. None of the relevant paths changed since d6d32dd1c.\n\n(1) Hashes and line counts: sha256sum and wc -l match both records exactly (23f03945…b4cd, 589 lines; dc765cc1…a4cac, 744 lines). Both files are clean and committed.\n\n(2) Concept ids: all 12 required ids exist among the 637 entries in dashboard/src/data/glossary-entries.json. Both pending_concepts lists are empty, which is correct: none of the 33 ids in META/glossary-new-concepts-2026-11-16/*/entries/*.json fits either module. All six ids of the 2026-11-15 package are already applied. None of the 8 proposed ids exists yet, and every nearest_existing id exists. The wave-1 reuse claims hold: ppn-formalism and schwarzschild-metric appear in session-other.json, schwarzschild-metric also in quantum-gravity.json, and junk-value in grid-targets.json. No wave-1 shard proposes landau-notation. The seven modules that write IsLittleO/IsBigO or the =o[ / =O[ notation are exactly the listed ones; HarmonicOscillator only calls a Mathlib lemma whose name contains isLittleO. I found no Bose-Einstein integral formalised anywhere in the tree, and thermalDeBroglieSq is defined in CondensedMatterClassicsTest.lean.\n\n(3) Concept choice: the required concepts match what the statements use.\n- PPN module: little-o along nhdsWithin and atTop (filter-tendsto plus the proposed landau-notation), deriv in the g_rhorho tie, the Measurement intervals and 1-sigma/2-sigma, TestablePrediction.theoreticalBound, x/0 = 0 at omega = -2 (junk-value), and assert_pure_kernel.\n- Helium module: the tsum and Summable definition of zeta(3/2), Mathlib's riemannZeta, SI h and k_B, the CODATA m_u, the Helium4LambdaTest bound, the measurement interval, and kernel-pure.\nNothing essential is missing; complex-numbers, coercion and filter-tendsto for the Helium helper lemma would only be optional extras.\n\n(4) Faithfulness: I checked each rationale against the theorem statements.\n- PPN: the admitted sets are exactly {1} only in the u -> 0+ form, and the rho -> infinity ties are one-way here; their iff forms are isotropic_ppn_gamma_iff_grr and isotropic_ppn_beta_iff in SchwarzschildPPN.\n- Thresholds: I recomputed 499998 and 39998, the negative-branch edges -250022/11 and -1000134/67, and the 40000 control (passes 2-sigma, fails 1-sigma) in exact rationals.\n- Helium values: a floating-point recomputation gives T_BEC(146.1049) = 3.15028 K, a ratio of 1.44721, T(84) = 2.1782 K and a crossing at about 84.106 kg/m^3. That crossing is correctly described as not stated in the module.\n- Theorem counts: 28 of 28 and 34 of 34 theorems carry assert_pure_kernel, the names match exactly, and none of the 2 and 9 defs carries one. Both modules are imported in PhysProof.lean, and the working-copy axiom census lists them as all pure (34 and 69 declarations, 0 impure).\n- Scope notes are kept: cited metric, PPN gauge and Brans-Dicke formula; encoded intervals; the s921 LLR citation defect; no TestablePrediction instance; the BEC criterion and limit not formalised; T_lambda left OPEN.\nI found no overclaim; the two optional wording notes are in the issues list.\n\n(5) Coverage: each of the two shard modules has exactly one record, and neither is in module_inventory yet.\n\nDomains: PhysProof/Validation/CosmologyGravity and PhysProof/Validation/CondensedMatter are both mapped in source_domains, and their scope sentences still fit, so no new source_domains record is needed. The advisory observation on PhysProof/Physics/Gravity is accurate. Its scope sentence, which comes from wave-1 quantum-gravity.json, still says 'One module, PhotonSphere.lean', although SchwarzschildPPN.lean is in module_inventory.\n\nOut-of-shard note confirmed: SchwarzschildPerihelionDarwin.lean and LambShiftRecoilTwoLoop.lean were added after d6d32dd1c and are not inventoried.\n\nNothing was written, and no git write, lake, lean or make was run."
+      }
+    ]
+  },
+  "integration": {
+    "coverage_map_changes": [
+      "append every new_modules[].path to module_inventory in dashboard/src/data/glossary-coverage.json"
+    ],
+    "pending_concepts_note": "pending_concepts name ids from the unapplied wave-2 packages META/glossary-new-concepts-2026-11-16/; apply those packages first or alongside.",
+    "blocked_on": "the dashboard pre-commit build gate needs Node, which is broken on the host (libsimdjson.so.36 missing)"
+  }
+}

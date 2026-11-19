@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-19T04:22:39+00:00",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-review-validation-polished-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5), assembled by Claude Code loop integrator (Opus 5.5)",
+  "base_revision": "1b787c6a04d9279f7cc454d5af729be79507563d",
+  "shard": "validation-polished",
+  "scope": "Shard validation-polished (seat Claude, Claude Code worker (Opus 5.5)). This is a glossary coverage review of the two Validation modules that check-glossary-coverage.py reports as new-module-review and that no sibling shard covers: PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean and PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean. The validation-other and validation-particle records in /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/glossary-review-1062.json both name them as uncovered. Work was read-only in /home/mischa/projects/PhysProof at main HEAD 1b787c6a04d9279f7cc454d5af729be79507563d. That commit's only change on top of aa90414ac is META/claude-integration-2026-11-16/README.md. git diff aa90414ac..HEAD is empty for both modules, both glossary data files, META/glossary-new-concepts-2026-11-16 and META/glossary-module-review-2026-11-15. git status is clean on those paths; the uncommitted changes in the checkout are generated reports elsewhere. On the first-parent line, LambShiftRecoilTwoLoop arrived in merge 3a0c08f3e (branch head 5eab3ac52) and SchwarzschildPerihelionDarwin in merge 5c860023f (branch head 5d8d7c00d). PhysProof.lean imports both. A read-only run of `python3 -I scripts/check-glossary-coverage.py --json`, with no --output so nothing is written, lists both under coverage.errors with code new-module-review; neither path is in module_inventory (1301 paths). I read each file in full, header first, and took sha256sum and wc -l in that tree. Concept ids were checked against dashboard/src/data/glossary-entries.json (637 entries) and against the 33 ids in META/glossary-new-concepts-2026-11-16/*/entries/*.json. The assert_pure_kernel counts come from grep: the asserted names match the theorem names exactly, 41 of 41 and 76 of 76, and none of the 19 and 17 defs carries one. Those lines were read, not run. The working-copy .axiom-closure-census.json (2026-11-15 20:38) predates both modules and lists neither, so this shard has no census evidence. It records vocabulary only. Nothing was written to the repository, no glossary entry was source-reviewed, and no git write, lake, lean or make was run.",
+  "baseline": {
+    "checker": "python3 scripts/check-glossary-coverage.py --json",
+    "hard_findings_at_landing_head": 30,
+    "hard_findings_by_code": {
+      "new-module-review": 30
+    },
+    "shard_new_modules": 2
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
+      "sha256": "129f96a866cf37b8d77c4f8b826019ab6ef8070ba48344ad386f99f321f4541b",
+      "lines": 975,
+      "required_concepts": [
+        "validation-as-proof",
+        "reduced-mass",
+        "fine-structure-constant",
+        "codata",
+        "measurement-struct",
+        "testable-prediction-class",
+        "consistent-with",
+        "omitted-correction-budget",
+        "kernel-pure"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "lamb-shift",
+        "proton-charge-radius",
+        "perturbative-loop-expansion",
+        "anomalous-magnetic-moment",
+        "rydberg-constant"
+      ],
+      "coverage_rationale": "Extends LambShiftTest's infinite-proton-mass two-term hydrogen 2S1/2-2P1/2 splitting with three pieces in CODATA's cited prescription, written as functions of r = m_r/m_e, with r = mu/(1 + mu) taken from the CODATA-2022 m_p/m_e record: reduced-mass factors (r^3 on the one-loop self-energy, Uehling and alpha(Z alpha)^5 terms, r^2 on the 2P1/2 magnetic-moment term, and ln r^-1 in the logarithm); the two-loop coefficient B40 for S and 2P1/2, proved equal to -3A2 - 13 pi^2/108 + 961/1296 and -A2/3, where A2 is the in-tree Petermann-Sommerfield closed form; and the leading 2S finite-size shift r^3 (2/3n^3)(Z alpha)^4 m_e c^2 (r_p/lambdabar_C)^2, with the CODATA-2022 r_p and lambdabar_C = alpha^2/(4 pi R_inf). At r = 1 the first three of lambShiftAt's five summands (one-loop 2S1/2, one-loop 2P1/2 and the alpha(Z alpha)^5 term) are exactly the in-tree two-term value (twoTerm_at_infinite_mass), which is proved to lie 1.500-1.502 MHz above the Eides 2001 QED value. At the physical r the derived splitting lies in (1057.927, 1057.928) MHz, 0.094-0.095 MHz above that value and 0.082-0.083 MHz above Lundeen-Pipkin 1981, and an exact decomposition splits the change into -1.647 to -1.645 MHz from the reduced-mass factors, 0.1013-0.10131 MHz from B40 and 0.13818-0.13819 MHz from the proton size. Two TestablePrediction bands, each the derived window widened by a fixed 0.3 MHz tolerance, contain the Lundeen-Pipkin interval (the datum carrying the s921 superseded-datum flag) and the Eides interval (a cited computation encoded as a Measurement); the same band built around the infinite-mass value is refuted by Lundeen-Pipkin; and the Bezginov 2019 interval, a plain literal rather than a Measurement row, also lies inside the band. Kernel-checked controls (every theorem, 41 of 41, carries assert_pure_kernel) show four things: the residual against QED is not below 0.09 MHz; with r = 1 all five pieces together lie more than 1.7 MHz above QED; the r^2-versus-r^3 choice and the log-argument factor are worth 0.0092-0.00922 MHz and 0.0737-0.0738 MHz, each more than the 0.001 MHz window; and at the 0.3 MHz tolerance B40 and the proton size are not resolved, since the reduced-mass value without them (0.144-0.146 MHz below QED) is also within 0.3 MHz of both references. What the module does not establish: the Bethe logarithms are asserted inputs; every coefficient formula and the reduced-mass prescription are cited from CODATA 2006 and 2010, not derived from QED; alpha and R_inf c are LambShiftTest's literals, and every input is a central value with no uncertainty propagated; the 2P1/2 finite-size term is left out; the Eides value assumes r_p = 0.862 fm, not this module's 0.84075 fm; and the +0.094 MHz residual is not a bound on omitted physics: the header's named omitted terms, evaluated outside the kernel and not as theorems, include two each about four times the residual that nearly cancel, net about -0.084 MHz, and leave about 0.01 MHz unaccounted for."
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+      "sha256": "16b35c45d2d521f701896f992cc0188edd36bb3674cb450c545a790765296b58",
+      "lines": 1490,
+      "required_concepts": [
+        "validation-as-proof",
+        "general-relativity",
+        "deriv-fderiv",
+        "bochner-integral",
+        "filter-tendsto",
+        "injective-surjective",
+        "testable-prediction-class",
+        "kernel-pure"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "schwarzschild-metric",
+        "geodesic",
+        "perihelion-precession",
+        "ordinary-differential-equation",
+        "junk-value"
+      ],
+      "coverage_rationale": "Starts from the cited first-integral form of an equatorial Schwarzschild timelike geodesic, (du/dphi)^2 = F(u) = (E^2 - (1 - 2Mu)(1 + L^2 u^2))/L^2, in units G = c = 1 and with no Lorentzian-manifold layer. It checks that Darwin's E^2 and L^2 make F vanish at the turning points (1 +- e)/p, and it proves Darwin's identity and the Binet system along u = (1 + e cos chi)/p. For M >= 0, 0 <= e <= 1 and p > (6 + 2e)M it defines the azimuth phi(chi) as the interval integral of (1 - y)^(-1/2) and shows that phi is a strictly increasing surjection of R with a continuous, differentiable inverse. For M > 0 the orbit u(phi) satisfies both u'' + u = M/L^2 + 3Mu^2 and u'^2 = F(u) at every azimuth; it has period 2 pi + Delta phi, and for 0 < e it reaches its perihelion value exactly on (2 pi + Delta phi)Z. For M >= 0, p > 0, 0 <= e <= 1 and p >= (12 + 4e)M the module proves 6 pi M/p <= Delta phi <= 6 pi M/p + 2 pi((6 + 2e)M/p)^2, with the lower bound strict when M > 0. It also places Delta phi - 6 pi M/p - (3/2) pi (18 + e^2)(M/p)^2 in [0, 2 pi((6 + 2e)M/p)^3] and shows Delta phi/(M/p) -> 6 pi as M -> 0+. On ClassicalAndPTATest's in-file Mercury elements, with M = GM_sun/c^2 and p = a(1 - e^2), the first-order term converted to a per-Julian-century rate is exactly mercuryGRPrecession_arcsec_per_century. The exact value exceeds it by a factor in [1 + 1.2009 x 10^-7, 1 + 1.2010 x 10^-7], which is 5.16-5.17 micro-arcseconds per century, and it lies in the existing MercuryPerihelionTest band [42.5, 43.5]. Kernel-checked controls (every theorem, 76 of 76, carries assert_pure_kernel) show that: M = 0 gives Delta phi = 0; for e != 0 and p != 0 the closed Kepler ellipse solves u'^2 = F(u) for no M, E^2 and L^2 (the L^2 = 0 case relies on Lean's x/0 = 0), while the circle e = 0 does solve it for suitable E^2 and L^2; for M > 0 and 0 < e <= 1 on the window, the constant u = (1 + e)/p solves the squared first integral (with Darwin's E^2 and L^2) but not Binet's equation; the upper bound 1 + y/2 + y^2 fails at y = 9/10; for M > 0, 0 < e <= 1 and p >= (12 + 4e)M the orbit is not back at perihelion after 2 pi; and the Mercury value is above the first-order value times 1 + 10^-7. Cited, not derived: the Schwarzschild metric and its geodesic first integrals; that a physical orbit obeys Binet's equation; and Picard-Lindelof uniqueness for its initial-value problem. So reading Delta phi as the advance of every orbit with these turning points is itself cited, and it needs the same M and L^2, since the initial data alone leave L^2 free. The identification of p with the ephemeris a(1 - e^2) and the sidereal-period conversion are also cited. The header estimates their effects, without proving them, at relative sizes near 3 x 10^-8 and 10^-6, so the 1.2 x 10^-7 second-order term is not a separately observable correction. The window includes the parabolic edge e = 1, where E^2 = 1 and u reaches 0 at chi = pi, and there the periodic-orbit reading does not apply. Finally, this is a test-particle computation with no planetary perturbations, solar quadrupole or Lense-Thirring term; it adds no TestablePrediction instance and is not a fit to Mercury's observed motion."
+    }
+  ],
+  "missing_concepts": [
+    {
+      "proposed_id": "lamb-shift",
+      "concept": "Lamb shift: the 2S1/2-2P1/2 splitting of hydrogen-like atoms, built from self-energy (with the Bethe logarithm), vacuum-polarization, recoil and nuclear-size terms",
+      "priority": "medium",
+      "nearest_existing": [
+        "fine-structure-centroid",
+        "omitted-correction-budget",
+        "coulomb-hamiltonian",
+        "finite-mass-correction",
+        "reduced-mass"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle (wave-2 sibling shard, for MuonicHydrogenProtonRadius)"
+      ],
+      "note": "validation-particle proposed this id for MuonicHydrogenProtonRadius. LambShiftRecoilTwoLoop is the second new module that needs it, and LambShiftTest is already inventoried without it. Here the electronic hydrogen splitting is the subject of every headline theorem. An entry should keep four things apart: the pieces evaluated in the kernel (one-loop, alpha(Z alpha)^5, B40 and the leading finite-size term, each with its mass factor); the cited coefficient formulas and the asserted Bethe logarithms; the 1981 and 2019 measurements, with the s921 flag on the 1981 row; and the QED reference value, which is itself a cited computation. omitted-correction-budget mentions an isolated Lamb shift without defining it, and finite-mass-correction says that recoil, radiative and nuclear-size contributions are outside its scope."
+    },
+    {
+      "proposed_id": "proton-charge-radius",
+      "concept": "Proton charge radius, the finite-size shift of S levels, and the proton-radius puzzle",
+      "priority": "medium",
+      "nearest_existing": [
+        "reduced-mass",
+        "finite-mass-correction",
+        "experimental-tension",
+        "coulomb-hamiltonian",
+        "codata"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle (wave-2 sibling shard, for MuonicHydrogenProtonRadius)"
+      ],
+      "note": "Reused from validation-particle. LambShiftRecoilTwoLoop adds the leading electronic 2S finite-size shift (2/3n^3)(Z alpha)^4 m_r^3 r_p^2 with the CODATA-2022 r_p = 0.84075 fm (finiteSize2S_bracket, 0.13818-0.13819 MHz). It leaves out the 2P1/2 finite-size term, of order (Z alpha)^6, and its header notes that the QED reference value assumes r_p = 0.862 fm. finite-mass-correction concerns nuclear inertia, not nuclear size."
+    },
+    {
+      "proposed_id": "perturbative-loop-expansion",
+      "concept": "Perturbative loop expansion and radiative corrections: loop order, cited coefficients, truncation (here the double expansion in alpha and Z alpha)",
+      "priority": "high",
+      "nearest_existing": [
+        "coupling-constant",
+        "renormalization-group",
+        "fine-structure-constant",
+        "omitted-correction-budget",
+        "coupling-unification"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle (wave-2 sibling shard, for six ParticlePhysics modules)"
+      ],
+      "note": "Reused from validation-particle. LambShiftRecoilTwoLoop organises its pieces by order in alpha and Z alpha: one-loop alpha(Z alpha)^4 and alpha(Z alpha)^5, and two-loop alpha^2(Z alpha)^4. It names the omitted higher orders (among them A6x, V6x, B50, B6x and C40) and evaluates their budget outside the kernel. As validation-particle says, an entry must keep 'coefficient evaluated in the kernel' apart from the cited claim that the coefficient equals the diagram sum, and must say that a residual against a reference value does not bound the truncation. coupling-unification is listed because it says that loop order affects an extrapolation."
+    },
+    {
+      "proposed_id": "anomalous-magnetic-moment",
+      "concept": "Electron anomalous magnetic moment (g - 2) and its QED series in alpha/pi",
+      "priority": "medium",
+      "nearest_existing": [
+        "fine-structure-constant",
+        "codata",
+        "riemann-zeta"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean"
+      ],
+      "also_proposed_by": [
+        "session-other.json (wave 1, for QEDTwoLoopClosedForm)",
+        "validation-particle (wave-2 sibling shard, for QEDThreeLoopClosedForm)"
+      ],
+      "note": "b40S_eq and b40P12_eq state the Lamb-shift two-loop coefficients through the in-tree Petermann-Sommerfield coefficient A2 of the electron's g - 2: B40(S) = -3A2 - 13 pi^2/108 + 961/1296 and B40(2P1/2) = -A2/3. One cited closed form therefore feeds two observables, and a reader of these statements needs to know what A2 is. No existing entry covers g - 2."
+    },
+    {
+      "proposed_id": "rydberg-constant",
+      "concept": "Rydberg constant R_inf = alpha^2 m_e c/(2h) and the frequency unit R_inf c, with the derived relations m_e c^2/h = 2 R_inf c/alpha^2 and lambdabar_C = hbar/(m_e c) = alpha^2/(4 pi R_inf)",
+      "priority": "low",
+      "nearest_existing": [
+        "codata",
+        "fundamental-constants",
+        "fine-structure-constant"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean"
+      ],
+      "note": "LambShiftRecoilTwoLoop converts every term to MHz through electronRestFreq_MHz = 2 R_inf c/alpha^2, using LambShiftTest's literal R_inf c = 3289841960 MHz. It builds the reduced Compton wavelength from alpha and the CODATA-2022 rydberg_constant record in m^-1 (comptonBar_m, comptonBar_bracket). grep -il finds 'Rydberg' in 16 files under PhysProof/, among them FundamentalConstantsTest, HydrogenSpectrumTest, Hydrogen2026Test and Computable/HydrogenSpectrum. codata and fundamental-constants do not define it, and no wave-1 shard or 2026-11-16 package proposes it. It could instead be a section of validation-particle's proposed hydrogen-like-bound-state."
+    },
+    {
+      "proposed_id": "schwarzschild-metric",
+      "concept": "Schwarzschild metric (lapse f = 1 - 2M/r, geometric units G = c = 1) and its coordinate charts",
+      "priority": "medium",
+      "nearest_existing": [
+        "general-relativity",
+        "metric-curvature",
+        "black-hole-horizon"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean"
+      ],
+      "also_proposed_by": [
+        "session-other.json (wave 1, for SchwarzschildPPN)",
+        "quantum-gravity.json (wave 1, for PhotonSphere)",
+        "validation-other (wave-2 sibling shard, for PPNSchwarzschildCassiniTie)"
+      ],
+      "note": "orbitRHS is the cited first integral of the Schwarzschild geodesic, with the lapse 1 - 2Mu in u = 1/r, and the module says plainly that it has no Lorentzian-manifold layer. This is the fourth module that needs the id. The coordinate meaning of r matters here: the module defines a as the mean of the two turning radii in Schwarzschild coordinates, so p = a(1 - e^2) exactly (darwin_semi_major_axis), and it cites the identification of that a with the published osculating element."
+    },
+    {
+      "proposed_id": "geodesic",
+      "concept": "Geodesic of a spacetime metric: timelike geodesics as free-fall worldlines; for a static spherically symmetric metric, the conserved energy E, the angular momentum L and the four-velocity normalisation as first integrals",
+      "priority": "medium",
+      "nearest_existing": [
+        "general-relativity",
+        "metric-curvature",
+        "variational-principle",
+        "parallel-transport"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean"
+      ],
+      "also_used_by": [
+        "PhysProof/Physics/Gravity/PhotonSphere.lean",
+        "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean"
+      ],
+      "note": "SchwarzschildPerihelionDarwin starts from the geodesic first integrals and says that Binet's equation follows from the geodesic equation; both are cited. The tree has no geodesic layer: BlackHoleShadowTest says so outright, and PhotonSphere reduces the null geodesic equation only in a docstring. variational-principle mentions geodesic spaces only to exclude them, and parallel-transport is the gauge-bundle notion. An entry should say that in-tree uses cite geodesic reductions and do not derive them. No wave-1 shard or 2026-11-16 package proposes this id."
+    },
+    {
+      "proposed_id": "perihelion-precession",
+      "concept": "Perihelion (apsidal) precession: the advance of a bound orbit's periapsis per radial period. In Schwarzschild it is governed by the orbit (Binet) equation u'' + u = M/L^2 + 3Mu^2, with first-order advance 6 pi GM/(c^2 a(1 - e^2)) per orbit, about 43 arcseconds per century for Mercury",
+      "priority": "medium",
+      "nearest_existing": [
+        "general-relativity"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean"
+      ],
+      "also_used_by": [
+        "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+        "PhysProof/Validation/CosmologyGravity/HulseTaylorPetersMathews.lean",
+        "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean"
+      ],
+      "note": "darwinAdvance is defined as phi(2 pi) - 2 pi, and darwinOrbit_eq_perihelion_iff shows it is the perihelion spacing of this solution. That it is the advance of every orbit with these turning points rests on cited uniqueness. An entry should separate the test-particle Schwarzschild advance from Mercury's observed precession, about 532 arcseconds per century of which is planetary and not modelled. It should also separate the advance per radial period from per-century rates, whose conversion uses a chosen period (sidereal here, anomalistic strictly). Binet's equation occurs only in this module, so it is folded in here rather than proposed separately. ClassicalAndPTATest, already inventoried, evaluates the first-order term without an entry for it."
+    },
+    {
+      "proposed_id": "ordinary-differential-equation",
+      "concept": "Ordinary differential equation: first-order versus second-order forms, initial-value problems, existence and uniqueness (Picard-Lindelof)",
+      "priority": "low",
+      "nearest_existing": [
+        "deriv-fderiv",
+        "euler-lagrange"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle (wave-2 sibling shard, for QCDTwoLoopRunning)"
+      ],
+      "note": "Reused from validation-particle. SchwarzschildPerihelionDarwin proves that its orbit solves both the squared first-order form u'^2 = F(u) and the second-order Binet equation, and shows that a constant solves the first but not the second (constant_perihelion_spurious). It cites Picard-Lindelof uniqueness for Binet's initial-value problem, and its header adds that the initial data alone leave L^2 free: a circular orbit has the same u(0) and u'(0). Picard-Lindelof is not used in the kernel."
+    },
+    {
+      "proposed_id": "junk-value",
+      "concept": "Junk value (Lean totalization): division and similar total functions return a conventional value outside their intended domain, e.g. x/0 = 0 and sqrt of a negative real = 0",
+      "priority": "low",
+      "nearest_existing": [
+        "logarithm",
+        "tsum-summable",
+        "deriv-fderiv",
+        "bochner-integral"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean"
+      ],
+      "also_proposed_by": [
+        "grid-targets.json (wave 1, for LatticeGapStatementAuditTargets)",
+        "validation-other (wave-2 sibling shard, for PPNSchwarzschildCassiniTie)"
+      ],
+      "note": "kepler_ellipse_not_schwarzschild_orbit quantifies over every L^2. As its docstring says, the L^2 = 0 case holds because orbitRHS is then x/0 = 0. darwinRate = 1/sqrt(1 - y), and therefore darwinAdvance, is defined for every M, p and e. Outside the window the integrand takes Lean's conventional values (Real.sqrt of a negative number is 0, and 1/0 = 0), which is why every advance theorem carries the window hypotheses. The existing entries listed each describe only their own operation's totalized value."
+    }
+  ],
+  "domain_record_observations": [
+    {
+      "record": "PhysProof/Validation/ParticlePhysics",
+      "observation": "The record is already mapped in source_domains, and its scope ('Particle measurements, Bell experiments and model-specific parameter tests, including hydrogen finite-mass input envelopes and necessary omitted-correction budgets') fits LambShiftRecoilTwoLoop. Its terms reduced-mass and omitted-correction-budget are among the module's required concepts, so no new source_domains record is needed. Advisory: if lamb-shift and proton-charge-radius become entries, they would be natural domain terms, since LambShiftTest, MuonicHydrogenProtonRadius and this module all use them."
+    },
+    {
+      "record": "PhysProof/Validation/CosmologyGravity",
+      "observation": "The record is already mapped. Its scope ('Cosmological and gravitational measurements with reference/model scope') fits SchwarzschildPerihelionDarwin only loosely: most of the module is real analysis of a cited orbit integral, and its Mercury evaluation is compared only with the existing MercuryPerihelionTest band. Its term general-relativity applies. No new source_domains record is needed. Advisory: schwarzschild-metric and perihelion-precession would be natural domain terms once they exist, because this module, PPNSchwarzschildCassiniTie, ClassicalAndPTATest and HulseTaylorPetersMathews lean on them."
+    }
+  ],
+  "summary": "Shard validation-polished covers the two modules that sibling shards validation-other and validation-particle flagged as new-module-review but did not cover. Both records were made read-only at main 1b787c6a0, and nothing relevant changed after aa90414ac. The read-only checker run still reports both. Neither is in module_inventory.\n\nRecords:\n- LambShiftRecoilTwoLoop: sha256 129f96a8...541b, 975 lines.\n- SchwarzschildPerihelionDarwin: sha256 16b35c45...6b58, 1490 lines.\n\nThe rationales (6 sentences for the Lamb module, 15 for the Darwin module, longer than the 2-4 sentence aim) follow the header's scope notes and the exact theorem hypotheses. For the Lamb module: every coefficient formula and the Bethe logarithms are cited; there is no uncertainty propagation; the residual is not a bound on omitted physics; and the omitted-term budget is computed outside the kernel. For the Darwin module: the metric, Binet's equation and uniqueness are cited; the strict reading as an advance holds only for e < 1; the window includes the parabolic edge; ephemeris and period conventions are cited estimates; and it is a test particle, not a fit to Mercury.\n\nConcept ids: all 17 required ids exist among the 637 entries (9 for Lamb and 8 for Darwin; 14 distinct). Both pending_concepts lists are empty, because none of the 33 ids in the 2026-11-16 packages fits; the relativistic-kinematics ids, for example, do not apply. All 10 proposed ids are absent from the entries and the packages, and every nearest_existing id exists.\n\nConventions: validation-as-proof is listed for both, following wave 1 and the validation-particle reaudit. kernel-pure is listed for both, following validation-other; every theorem carries assert_pure_kernel (41 of 41 and 76 of 76) and no def does. Those lines were read, not run, and the axiom census predates both modules.\n\nDeliberate omissions:\n- Lamb, riemann-zeta: zeta(3) enters only through QEDTwoLoop.aperyConstant inside b40S and b40P12. Its identification with riemannZeta 3, and its bracket, belong to QEDTwoLoopClosedForm, whose record lists riemann-zeta.\n- Lamb, logarithm: Real.log appears in three statements, but no totalized value is involved.\n- Lamb, finite-mass-correction: its entry puts radiative, recoil and nuclear-size terms outside its scope, so it appears as a nearest_existing instead.\n- Darwin, measurement-struct and fundamental-constants: the Mercury elements, c and GM_sun are rational literals, not Measurement rows.\n- Darwin, metric-curvature: there is no metric layer.\n- Darwin, inverse-function-theorem: the wave-1 proposal is the Banach-space local form. Here the global inverse comes from strict monotonicity, with HasDerivAt.of_local_left_inverse giving its derivative.\n\nProposals: seven reuse earlier ids and three are new.\n- lamb-shift, proton-charge-radius and perturbative-loop-expansion: from validation-particle.\n- anomalous-magnetic-moment: from wave-1 session-other and validation-particle.\n- schwarzschild-metric: from wave-1 session-other and quantum-gravity, and from validation-other. This is its fourth module.\n- ordinary-differential-equation: from validation-particle.\n- junk-value: from wave-1 grid-targets and from validation-other.\n- New: perihelion-precession and geodesic (medium priority) and rydberg-constant (low).\nEvery proposal carries a needed_by list, and the reused ones carry also_proposed_by. The geodesic and perihelion-precession proposals also list other modules (also_used_by).\n\nDomains: both directories are already mapped and their scopes still fit, so no new source_domains record is needed; the two observations are advisory only.\n\nNo file was written, and no git write, lake, lean or make was run.",
+  "review": {
+    "final": "FIX-NEEDED",
+    "audits": [
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "low",
+            "path": "new_modules[SchwarzschildPerihelionDarwin].coverage_rationale",
+            "description": "Sentence 3 gives the hypotheses for the azimuth results as 'On the orbit window 0 <= e <= 1, p > (6 + 2e)M' and leaves out M. The header's orbit window includes M > 0. darwinAzimuth_surjective, darwinChi_strictMono, continuous_darwinChi and hasDerivAt_darwinChi all take hM : 0 <= M, and darwinY_lt_one needs it too. Without that hypothesis the sentence is false. Counterexample: M = p = -1 satisfies p > (6 + 2e)M, but y >= 4, so darwinRate is the junk value 0, phi is constantly 0, and phi is neither strictly increasing nor surjective.",
+            "fix": "Change it to 'For M >= 0, 0 <= e <= 1 and p > (6 + 2e)M it defines ...'. Alternatively, keep the words 'orbit window' and define the window with M >= 0."
+          },
+          {
+            "severity": "low",
+            "path": "new_modules[SchwarzschildPerihelionDarwin].coverage_rationale",
+            "description": "The controls list says 'the constant u = (1 + e)/p solves the squared first integral but not Binet's equation' and drops the hypothesis 0 < e. constant_perihelion_spurious requires he0 : 0 < e, together with M > 0, e <= 1, p > (6 + 2e)M and Darwin's E^2 and L^2. At e = 0, which is inside the 0 <= e <= 1 window the rationale uses elsewhere, the constant 1/p is Darwin's circular orbit and does solve Binet: (p - 3M)/p^2 + 3M/p^2 = 1/p. The header says 'for 0 < e'.",
+            "fix": "Write 'for M > 0 and 0 < e <= 1 on the window, the constant u = (1 + e)/p solves the squared first integral (with Darwin's E^2 and L^2) but not Binet's equation'."
+          },
+          {
+            "severity": "low",
+            "path": "new_modules[LambShiftRecoilTwoLoop].coverage_rationale",
+            "description": "The final clause gives the wrong reason. It says the +0.094 MHz residual 'is not a bound on omitted physics, because the named omitted-term budget ... is evaluated outside the kernel and is not a theorem'. The header and relevance line give a different reason. The residual is not a bound because it is mostly the net of named omitted terms that are each larger than it and partly cancel: Salpeter recoil is about +0.358 MHz and the alpha(Z alpha)^6 self-energy about -0.390 MHz, each about four times the residual. That the budget is evaluated outside the kernel is a separate fact.",
+            "fix": "Rewrite it, for example as: 'the +0.094 MHz residual is not a bound on omitted physics: the header's named omitted terms, evaluated outside the kernel and not as theorems, include two each about four times the residual that nearly cancel, net about -0.084 MHz, and leave about 0.01 MHz unaccounted for'."
+          },
+          {
+            "severity": "low",
+            "path": "new_modules[LambShiftRecoilTwoLoop].coverage_rationale",
+            "description": "The rationale first introduces 'three pieces': the reduced-mass factors, B40 and the finite-size shift. The next sentence says 'At r = 1 the first three pieces are exactly the in-tree two-term value'. Read with that antecedent, the sentence is false, because at r = 1 the B40 and finite-size terms are nonzero (about 0.10 and 0.138 MHz). twoTerm_at_infinite_mass is about the first three of lambShiftAt's five summands: oneLoop2SAt, oneLoop2P12At and bbf2SAt. The rationale never introduces the five summands, but a later sentence also refers to 'all five pieces'.",
+            "fix": "Write 'At r = 1 the first three of lambShiftAt's five summands (one-loop 2S1/2, one-loop 2P1/2 and the alpha(Z alpha)^5 term) are exactly the in-tree two-term value (twoTerm_at_infinite_mass) ...'."
+          },
+          {
+            "severity": "low",
+            "path": "summary",
+            "description": "The summary says 'Each rationale is four sentences'. That is false. The Lamb rationale has 6 sentences and the Darwin rationale has 15 (about 350 words). The task asked for 2-4 sentences, so the length deviates from that aim and the summary misstates it.",
+            "fix": "Shorten each rationale toward 2-4 sentences: keep the headline theorems with their exact hypotheses and the main cited-not-derived limits, and drop the detail the header already carries. Otherwise, correct the summary to give the actual sentence counts."
+          },
+          {
+            "severity": "low",
+            "path": "summary",
+            "description": "Miscount. The summary says 'all 17 required ids ... (9 for Lamb and 8 for Darwin; 15 distinct)'. Three ids are shared (validation-as-proof, testable-prediction-class and kernel-pure), so there are 14 distinct ids. The 17 listed ids are all among the 637 entries.",
+            "fix": "Change '15 distinct' to '14 distinct'."
+          },
+          {
+            "severity": "info",
+            "path": "summary",
+            "description": "Under deliberate omissions, the summary says 'Real.log appears in three statements'. It appears in five theorem statements: log_invReducedMass_bracket, log_alphaInv_bracket, lambShiftLeadingOrder_eq, bbf_eq_codata and control_log_argument_piece. It also appears in the definitions oneLoop2SAt, b40S and b40P12. Leaving logarithm out is still defensible, since no totalized value is involved.",
+            "fix": "Change 'three statements' to 'five theorem statements'."
+          },
+          {
+            "severity": "advisory",
+            "path": "new_modules[LambShiftRecoilTwoLoop].required_concepts (omitted-correction-budget)",
+            "description": "The entry defines an omitted correction budget as a necessary constraint on left-out contributions, inferred by comparing the model with observations (hydrogen_omitted_terms_must_meet_budget). The rationale uses 'named omitted-term budget' for the header's outside-kernel estimate of named terms, which is a different sense. The id can still be justified by the residual theorems (_vs_qed, _vs_lundeenPipkin and control_residual_exceeds_nine_hundredths), which pin what omitted terms must total.",
+            "fix": "Optionally add a clause tying omitted-correction-budget to the signed residual theorems, and avoid calling the header's estimate a 'budget' in the entry's sense."
+          },
+          {
+            "severity": "advisory",
+            "path": "missing_concepts[junk-value].note",
+            "description": "The note says 'every advance theorem carries the window hypotheses', but darwinAdvance_zero_mass holds for all p and e with no window. The window hypotheses on the bounds are also needed mainly for y <= 1/2 in the pointwise inequalities, not only to avoid junk values.",
+            "fix": "Change it to 'the bound and orbit theorems carry window hypotheses (y < 1 or y <= 1/2), outside which the integrand takes Lean's conventional values'."
+          },
+          {
+            "severity": "advisory",
+            "path": "new_modules[*].required_concepts",
+            "description": "Wave 1 listed mutation-testing for SchwarzschildPPN and several other modules with named negative controls. Both modules have theorem-level controls, and Darwin's header says failing mutants are logged in the receipt. Including the id is a judgment call; validation-other did not list it for PPNSchwarzschildCassiniTie.",
+            "fix": "Optionally add mutation-testing, or note why it is omitted."
+          }
+        ],
+        "summary": "Audited shard validation-polished, read-only, against /home/mischa/projects/PhysProof at HEAD 1b787c6a0 (aa90414ac plus a README only). I wrote nothing and ran no git write, lake, lean or make. The only command I ran was the coverage checker read-only, with no --output.\n\nChecks that pass:\n1. sha256 and wc -l match for both modules: 129f96a8...541b with 975 lines, and 16b35c45...6b58 with 1490 lines.\n2. All 17 required ids exist among the 637 entries in dashboard/src/data/glossary-entries.json. Both pending lists are empty, which is correct: none of the 33 ids in META/glossary-new-concepts-2026-11-16 applies. None of the 10 proposed ids is in the entries or the packages, and every nearest_existing id exists.\n3. The assert_pure_kernel names match the theorem names exactly, 41 of 41 and 76 of 76, and none of the 19 and 17 defs carries one. The axiom census (2026-11-15 20:38) lists neither module.\n4. The provenance merges (3a0c08f3e and 5c860023f), the PhysProof.lean imports, the checker's two new-module-review findings and the 1301-path module_inventory all check out. The also_proposed_by claims match the sibling shards and wave 1. The source_domains observations are accurate.\n5. Each listed module is covered exactly once.\n6. The required concepts fit the statements. TestablePrediction is used in Darwin only through mercuryDarwin_in_node_band, and the validation-as-proof and kernel-pure conventions follow the sibling shards.\n\nMost rationale claims match the theorems, including the brackets, the decomposition, the bands and the refutation for Lamb, and the bounds, second order, tendsto, the Mercury window and the controls for Darwin.\n\nSix low-severity issues remain:\n- Darwin: the azimuth sentence leaves out M >= 0, which the theorems need; it is false for M = p = -1.\n- Darwin: the constant-solution control leaves out 0 < e; at e = 0 the constant solves Binet's equation.\n- Lamb: the rationale gives the wrong reason why the residual is not a bound. The header's reason is that named omitted terms larger than the residual cancel, not that the budget is evaluated outside the kernel.\n- Lamb: 'the first three pieces' reads back to the three corrections, which makes the r = 1 claim false as written; it means the first three of lambShiftAt's five summands.\n- Summary: it says each rationale is four sentences; they are 6 and 15, well over the 2-4 aim.\n- Summary: it says 15 distinct required ids; there are 14.\n\nInfo and advisory notes cover the Real.log count, the sense of omitted-correction-budget, the wording of the junk-value note, and the optional mutation-testing id.\n\nFiles audited: /home/mischa/projects/PhysProof/PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean and /home/mischa/projects/PhysProof/PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean."
+      }
+    ],
+    "integrator_fixes": "The integrator applied the last audit's low-severity fixes verbatim: the M >= 0 hypothesis and the 0 < e hypothesis in the Darwin rationale, the five-summand antecedent and the residual-reason sentence in the Lamb rationale, and the sentence count and distinct-id count in the summary. Not re-audited after these text edits."
+  },
+  "integration": {
+    "coverage_map_changes": [
+      "append every new_modules[].path to module_inventory in dashboard/src/data/glossary-coverage.json"
+    ],
+    "pending_concepts_note": "pending_concepts name ids from the unapplied wave-2 packages META/glossary-new-concepts-2026-11-16/; apply those packages first or alongside.",
+    "blocked_on": "the dashboard pre-commit build gate needs Node, which is broken on the host (libsimdjson.so.36 missing)"
+  }
+}

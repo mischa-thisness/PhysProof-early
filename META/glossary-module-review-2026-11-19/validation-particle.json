@@ -1,0 +1,520 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-19T04:22:39+00:00",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-review-validation-particle-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5), assembled by Claude Code loop integrator (Opus 5.5)",
+  "base_revision": "1b787c6a04d9279f7cc454d5af729be79507563d",
+  "shard": "validation-particle",
+  "scope": "Glossary coverage review for shard validation-particle: the six Lean modules assigned to this shard, all in PhysProof/Validation/ParticlePhysics. check-glossary-coverage.py reports each of them as new-module-review because none is in module_inventory of dashboard/src/data/glossary-coverage.json. The checker reports seven new-module-review findings in that directory. The seventh, PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean, is covered by a separate new shard, validation-polished, and is not reviewed here. This final repair pass worked read-only in /home/mischa/projects/PhysProof on main at 1b787c6a04d9279f7cc454d5af729be79507563d, whose parent is the wave-2 merge aa90414acd4a67622876a96583200c608fa1989d. `git diff aa90414ac HEAD` is empty for the six modules, for both glossary data files and for META/glossary-new-concepts-2026-11-16, and git status shows no change on those paths. Earlier passes ran in the integration worktree /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at c81888fca and aa90414ac, and the six sha256 values they recorded match the files on main. Each module was read header first and its main theorem statements were checked against the source; sha256 and line counts were re-taken on main. Existing ids were checked against glossary-entries.json (637 entries), and pending ids against the 33 entry ids in META/glossary-new-concepts-2026-11-16/*/entries/*.json. This shard records vocabulary requirements only. No build, kernel replay or axiom census was run, no glossary entry was source-reviewed, and no dashboard data was edited.",
+  "baseline": {
+    "checker": "python3 scripts/check-glossary-coverage.py --json",
+    "hard_findings_at_landing_head": 30,
+    "hard_findings_by_code": {
+      "new-module-review": 30
+    },
+    "shard_new_modules": 6
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/QEDThreeLoopClosedForm.lean",
+      "sha256": "aaa739e9dc50d6f25cc6b4cf51386b245638bbffd74c360766873de3027c0e6c",
+      "lines": 891,
+      "required_concepts": [
+        "riemann-zeta",
+        "tsum-summable",
+        "power-series",
+        "logarithm",
+        "certified-approximation",
+        "fine-structure-constant",
+        "codata",
+        "measurement-struct",
+        "validation-as-proof"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "anomalous-magnetic-moment",
+        "perturbative-loop-expansion",
+        "polylogarithm"
+      ],
+      "coverage_rationale": "Evaluates inside the kernel the Laporta-Remiddi closed form of the three-loop QED coefficient A1^(6) of the electron anomalous magnetic moment, a rational combination of 1, pi^2, pi^2 ln 2, zeta(3), pi^4, pi^2 zeta(3), zeta(5), Li4(1/2), ln^4 2 and pi^2 ln^2 2. zeta(3) and zeta(5) are Mathlib's riemannZeta values (riemannZeta 5 is proved equal to the series used), bracketed by exact partial sums plus two-sided telescoping tails; Li4(1/2) is its defining series with a geometric tail; pi and ln 2 enter through Mathlib's bounds, and the ln 2 bound and the zeta(3) window set most of the bracket width. Together these put the closed form in (1.18124140, 1.18124150), within 6e-8 of the 10-digit literal in ElectronGMinus2Test, and give a residual of the Fan 2023 a_e against the three-loop QED sum with both closed forms in (-5.2, -4.9)e-11 at the encoded CODATA-2022 alpha. As the header says, that residual matches the cited four-loop term in sign and order of magnitude, but no higher-order term is formalized and the theorem does not identify it; that the formula is the sum of the 72 three-loop diagrams is cited, not derived; Li4(1/2) is not identified with any library polylogarithm, because Mathlib has none; and the match is to 6e-8, not to the literal's 10 digits. Kernel-checked controls show the formula misses the literal without zeta(5), without Li4(1/2) or with a ten-term zeta(5), and that three telescoping step lemmas fail just below their hypotheses; 31 declarations carry assert_pure_kernel."
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/MuonDecayRadiativeCorrection.lean",
+      "sha256": "4f3651a4e3444a9d848b729dffb1a0435336496a8ec630b783d3c7b504657121",
+      "lines": 602,
+      "required_concepts": [
+        "fine-structure-constant",
+        "codata",
+        "pdg",
+        "measurement-struct",
+        "fundamental-constants",
+        "logarithm",
+        "omitted-correction-budget",
+        "validation-as-proof"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "fermi-constant",
+        "decay-width",
+        "perturbative-loop-expansion"
+      ],
+      "coverage_rationale": "Multiplies the tree-level muon-decay rate G_F^2 m_mu^5/(192 pi^3) by two cited factors: the electron phase-space factor F(x) = 1 - 8x + 8x^3 - x^4 - 12x^2 ln x at x = (m_e/m_mu)^2 (phaseSpaceF_zero relies on Mathlib's log 0 = 0), and the Kinoshita-Sirlin one-loop factor 1 + (alpha/2pi)(25/4 - pi^2). From the central values of the Measurement records for the muon mass and lifetime and for the CODATA electron mass and alpha, together with the HiggsTest G_F literal and the SI-exact h, it proves that G_F^2 m_mu^5 tau_mu F(x)(1 + delta)/(192 pi^3 hbar) lies in [0.999994, 0.999995] and that the corrected G_F^2 residual is less than 1/600 of the 0.44 % tree-level gap that ParticleZooTest brackets; kernel-checked controls show that dropping either factor, or flipping the sign of the loop coefficient, leaves the chosen 5e-5 window, and 30 declarations carry assert_pure_kernel. This checks that the encoded literals are mutually consistent; it does not predict G_F, because PDG extracts G_F from the muon lifetime with this formula and its higher-order terms, and no phase-space integral or Feynman diagram is evaluated. The residual of about -5.6e-6 is what the central-value inputs leave for the omitted two-loop, alpha-running, electron-mass and W-propagator terms, which the module neither computes nor attributes; input uncertainties are not propagated, and the window is a chosen tolerance whose adequacy for those terms is not proved."
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean",
+      "sha256": "9602eca757814a7de8eacf26522450fbaf1fbab2b8104ce2383a10113136e301",
+      "lines": 785,
+      "required_concepts": [
+        "measurement-struct",
+        "testable-prediction-class",
+        "consistent-with",
+        "sigma-significance",
+        "experimental-tension",
+        "pdg",
+        "codata",
+        "fundamental-constants",
+        "validation-as-proof"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "fermi-constant",
+        "ckm-matrix",
+        "axial-vector-coupling",
+        "decay-width",
+        "perturbative-loop-expansion",
+        "input-box-enclosure"
+      ],
+      "coverage_rationale": "Evaluates the cited master formula tau_n = K/(f(1 + RC)|V_ud|^2(1 + 3 lambda^2)). K = pi^2 h/(G_F^2 m_e^5) is computed from the in-tree G_F, the CODATA m_e and the SI-exact h and proved to lie in [8611.2525, 8611.2527] s; the other inputs are the in-tree global-fit |V_ud|, the PDG lambda = g_A/g_V and cited values of f and RC. At the central inputs with the Seng et al. dispersive RC, tau_n is in [878.43, 878.44] s. Over the worst-case +-1 sigma box in f, RC, V_ud and lambda (G_F, m_e and h held at central values) it is in [876.4, 880.5] s; the PDG average interval is consistentWith that enclosure and is registered as a TestablePrediction, and the NIST beam value 887.7 s is more than three of its own combined standard deviations above every value in the box. The three-deviation verdict survives a box widened to Czarnecki-Marciano-Sirlin's own 2019 RC, with a margin the header puts at about 0.04 s, and fails just outside it; over the box that adds both the 2006 RC and the direct V_ud, only a more-than-two-deviation exclusion is proved. Controls show that RC = 0 and the pre-2002 lambda each leave the [877, 880] s window, and 34 declarations carry assert_pure_kernel. Not proved: the formula, f and RC are cited; the boxes are deterministic worst cases, not confidence intervals; the inputs' independence from tau_n is cited, not checked; and nothing is said about which experimental systematic causes the bottle-beam difference."
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean",
+      "sha256": "284d1d62ffced0fc0104e5208bb0d6da8ac3d16e55bc017d9e17362966708279",
+      "lines": 1433,
+      "required_concepts": [
+        "fine-structure-constant",
+        "coupling-constant",
+        "weinberg-angle",
+        "standard-model",
+        "omitted-correction-budget",
+        "pdg",
+        "measurement-struct",
+        "validation-as-proof"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "fermi-constant",
+        "perturbative-loop-expansion",
+        "renormalization-scheme",
+        "rho-parameter",
+        "input-box-enclosure",
+        "intermediate-value-theorem"
+      ],
+      "coverage_rationale": "Writes Sirlin's cited on-shell relation as Delta r(M_W) = 1 - pi alpha/(sqrt2 G_F M_W^2 (1 - M_W^2/M_Z^2)) and proves it strictly decreasing on the physical branch M_Z/sqrt2 < M_W < M_Z for any positive alpha, G_F and M_Z (a control refutes the variant without the lower limit). At the in-tree alpha(0), G_F and M_Z it turns WBosonTest's [80.2, 80.5] GeV band into an exact Delta r window inside [0.028130, 0.045913], and it uses the intermediate value theorem and monotonicity to locate unique physical-branch solutions. The tree relation lands above the band with alpha(0) and below it with the on-shell alpha(M_Z) built from the cited Delta alpha values. The leading truncation Delta alpha - (c^2/s^2) Delta rho_top, with Veltman's term inserted linearly, is self-consistent nowhere in the band (robustly for all Delta alpha <= 0.0597 and Delta rho >= 0.0091) and lands in (80.50, 80.55) GeV. Either the first QCD correction to Delta rho (any alpha_s in [0.10, 0.12]) or the resummed form at m_t - 1 sigma moves the solution inside the band. What the truncation leaves out of Delta r is bracketed as [0.00988, 0.00990] at the CMS mass and [0.0019, 0.0187] across the band, but Delta r_rem itself is not computed. The on-shell relation, the Delta r decomposition, Delta rho, the QCD coefficient and both Delta alpha values are cited. The outcome is proved under both insertion conventions without choosing one, so the near miss is a statement about where the series is cut and how its pieces are combined, not a test of the Standard Model; 70 declarations carry assert_pure_kernel."
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/QCDTwoLoopRunning.lean",
+      "sha256": "62dc6a40043b6ea60562a4b7c8f07b5a3fa41df0101b9ca84207399e9ca705a6",
+      "lines": 1838,
+      "required_concepts": [
+        "renormalization-group",
+        "coupling-constant",
+        "asymptotic-freedom",
+        "deriv-fderiv",
+        "logarithm",
+        "pdg",
+        "measurement-struct",
+        "validation-as-proof"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "perturbative-loop-expansion",
+        "renormalization-scheme",
+        "flavour-threshold-matching",
+        "ordinary-differential-equation",
+        "intermediate-value-theorem",
+        "input-box-enclosure"
+      ],
+      "coverage_rationale": "Integrates exactly the truncated two-loop MS-bar equation da/d ln mu^2 = -beta0 a^2 - beta1 a^3 (a = alpha_s/4pi, coefficients from QCDTest) through the strictly decreasing antiderivative G(a) = 1/(beta0 a) + (beta1/beta0^2) ln(a/(beta0 + beta1 a)). Every solution that stays positive satisfies G(a(mu)) = G(a(mu0)) + ln(mu^2/mu0^2), so rational sign checks of G, with Taylor bounds on the logarithms, locate the coupling. Running the PDG alpha_s(M_Z) = 0.1180 to m_tau, continuous at m_b, gives (0.313, 0.314) at the central input, and the result lies inside the PDG tau interval 0.314 +- 0.014 for every input in alpha_s(M_Z)'s 1 sigma interval. The one-loop truncation (beta1 = 0) gives (0.279, 0.280) at the central input and stays below 0.300 on that interval, and a three-flavour chain through m_c shows the same split. Existence theorems keep the universal statements non-vacuous, and an ODE form, stated for the four-flavour chain only, carries the conclusion to positive differentiable solutions; 133 declarations carry assert_pure_kernel. Only the two-loop truncation is checked. Three- and four-loop terms and the O(alpha_s^2) decoupling constants are omitted; the header, citing the work item's risk note, expects the higher-loop terms to be about the size of the remaining margin. The beta1 formula is cited, Picard-Lindelof uniqueness is not used, and the world average already contains tau data, so the agreement is a consistency check, not an independent prediction."
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "sha256": "ddbb5b43ec186d7590a833c03c510f6061fb0e3ebc9da8dc8ed5afcbcadfab58",
+      "lines": 1574,
+      "required_concepts": [
+        "reduced-mass",
+        "fine-structure-constant",
+        "coulomb-hamiltonian",
+        "bochner-integral",
+        "deriv-fderiv",
+        "measurement-struct",
+        "consistent-with",
+        "testable-prediction-class",
+        "experimental-tension",
+        "sigma-significance",
+        "codata",
+        "fundamental-constants",
+        "validation-as-proof"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "lamb-shift",
+        "proton-charge-radius",
+        "first-order-perturbation-theory",
+        "hydrogen-like-bound-state",
+        "perturbative-loop-expansion",
+        "input-box-enclosure"
+      ],
+      "coverage_rationale": "From the encoded CODATA-2022 alpha, PDG muon mass and CODATA-2022 proton mass and the SI-exact h, c and e, it computes the leading finite-size coefficient of the muonic-hydrogen 2S level, (1/12) alpha^4 m_r^3/(hbar c)^2, as (5.19745, 5.19746) meV/fm^2. The 1/12 is assembled from two kernel theorems. The first is that the interval integral over [0, s] of 4 pi r^2 (1/r - 1/s) equals (2 pi/3) s^2. The second is |psi_2S(0)|^2 = 1/(8 pi a^3) for psi = (2 - r/a) e^{-r/2a}, for any constant that normalises the integral over (0, infinity) of 4 pi r^2 psi^2; that integral is proved to equal 32 pi a^3. psi is also proved, with deriv, to solve the l = 0 radial Coulomb equation at E = -alpha^2 m/8 and to have its only node at 2a. Solving the cited Antognini et al. 2013 theory against the measured 202.3706(23) meV gives r_p in (0.84087, 0.84088) fm, which is inside the CODATA-2022 1 sigma interval for the central inputs only: a 1 sigma worst-case input corner leaves it. The measured shift is registered as a TestablePrediction consistent with the band the theory predicts over the CODATA-2022 1 sigma radius interval. The leading coefficient alone gives (0.8433, 0.84331) fm, outside that interval and more than six propagated standard deviations sigma(r_p) above the full-theory radius. The CODATA-2010 electronic radius lies 7.1-7.2 combined standard deviations above r_p. With all four extraction inputs (three cited theory coefficients and the measured shift) anywhere within 10 of their quoted standard deviations, r_p stays below the CODATA-2010 1 sigma lower edge 0.8724 fm, and the measured Lamb shift lies wholly above the band the theory predicts over the CODATA-2010 1 sigma interval. 76 declarations carry assert_pure_kernel, and eight #print axioms lines cover headline theorems. Scope: the 206.0336 meV QED term, the 0.0300 meV/fm^2 of corrections to the size coefficient and the 0.0332 meV two-photon term are cited, not derived; first-order perturbation theory is taken as the definition of the shift; the 1 % leading-order bracket holds for a shell-shaped proton only; it is not proved that a one-node l = 0 solution is the 2S state; sigma(r_p) is first-order propagation of the four quoted uncertainties in quadrature; and agreement with CODATA 2022 is circular, because that adjustment includes the muonic data."
+    }
+  ],
+  "missing_concepts": [
+    {
+      "proposed_id": "perturbative-loop-expansion",
+      "concept": "Perturbative loop expansion and radiative corrections: loop order, cited coefficients, truncation",
+      "priority": "high",
+      "nearest_existing": [
+        "coupling-constant",
+        "renormalization-group",
+        "coupling-unification",
+        "fine-structure-constant",
+        "omitted-correction-budget"
+      ],
+      "note": "Needed by all six modules. QEDThreeLoopClosedForm (A1^(6)), MuonDecayRadiativeCorrection (the Kinoshita-Sirlin one-loop factor), NeutronLifetimeMasterFormula (the total RC), WMassRadiativeWindow (the one-loop truncation of Delta r) and MuonicHydrogenProtonRadius (the cited vacuum-polarisation, self-energy and two-photon terms) each add or multiply radiative corrections. QCDTwoLoopRunning cuts the beta function at two loops. Every module says its coefficients come from diagram evaluations it does not perform. None derives a theoretical bound on the omitted higher orders. WMassRadiativeWindow (remainder_at_cms, remainder_across_band) and MuonDecayRadiativeCorrection (lifetimeRatio_tight) only bracket the residual that the encoded inputs leave for those orders, and neither computes nor attributes it. coupling-constant shows only a one-loop-shaped beta function, and coupling-unification mentions loop order in one clause; no entry explains loop order, radiative corrections or truncation. An entry must keep 'coefficient evaluated in the kernel' apart from 'coefficient equals the diagram sum', which is cited."
+    },
+    {
+      "proposed_id": "fermi-constant",
+      "concept": "Fermi constant G_F (muon-decay definition)",
+      "priority": "high",
+      "nearest_existing": [
+        "standard-model",
+        "coupling-constant",
+        "pdg"
+      ],
+      "note": "Needed by MuonDecayRadiativeCorrection, NeutronLifetimeMasterFormula and WMassRadiativeWindow. All three take G_F from HiggsTest.fermiConstant_GeVm2, a plain real literal rather than a Measurement record. G_F is extracted from the muon lifetime with the formula MuonDecayRadiativeCorrection evaluates, together with its higher-order terms. That is why that module's agreement is circular, and why the neutron module can only cite, not check, that its inputs are independent of tau_n."
+    },
+    {
+      "proposed_id": "input-box-enclosure",
+      "concept": "Worst-case input enclosure: universal statements over an input range or box (for example all inputs moved together to their +-k sigma edges), carried through a formula to an enclosure of the output, as opposed to a confidence interval",
+      "priority": "medium",
+      "nearest_existing": [
+        "uncertainty-multiplier",
+        "sigma-significance",
+        "measurement-struct",
+        "certified-approximation",
+        "empirical-slack"
+      ],
+      "note": "Needed by four modules. NeutronLifetimeMasterFormula uses InputBox, JointRCBox and WideBox. MuonicHydrogenProtonRadius uses muonic_radius_band_1sigma, the 10 sigma muonicRadiusSq_lt_codata2010_lower_robust and robust_codata2022_inclusion_fails. WMassRadiativeWindow uses truncation_misses_band_robust, and QCDTwoLoopRunning uses twoLoop_tau_band. NeutronLifetimeMasterFormula and MuonicHydrogenProtonRadius state that their boxes are deterministic worst cases, not confidence levels. WMassRadiativeWindow (a half-space robustness bound over Delta alpha <= 0.0597 and Delta rho >= 0.0091) and QCDTwoLoopRunning (one input's 1 sigma interval) quantify universally over a parameter range without that wording. The nearest entry, uncertainty-multiplier, covers intervals [v - ku, v + ku] scaled by a common k and calls them deterministic interval arithmetic, not confidence levels, but its worked case is a threshold on recorded CHSH intervals. No entry explains carrying a box of inputs through a formula to a worst-case enclosure of the output. sigma-significance presupposes a probability model."
+    },
+    {
+      "proposed_id": "renormalization-scheme",
+      "concept": "Renormalization scheme (on-shell versus MS-bar) and scheme dependence of quoted couplings",
+      "priority": "medium",
+      "nearest_existing": [
+        "renormalization-group",
+        "coupling-constant",
+        "coupling-unification",
+        "weinberg-angle",
+        "fine-structure-constant"
+      ],
+      "note": "Needed by WMassRadiativeWindow and QCDTwoLoopRunning. WMassRadiativeWindow uses the on-shell Delta r and the on-shell c^2/s^2, and contrasts the on-shell alpha(M_Z)^-1 = 128.936 with the MS-bar value of about 127.95. QCDTwoLoopRunning uses MS-bar beta coefficients and notes that tau determinations quote alpha_s in the three-flavour theory. weinberg-angle, qcd-binding and coupling-unification each mention scheme dependence in one clause only."
+    },
+    {
+      "proposed_id": "anomalous-magnetic-moment",
+      "concept": "Electron anomalous magnetic moment (g - 2) and its QED series in alpha/pi",
+      "priority": "medium",
+      "nearest_existing": [
+        "fine-structure-constant",
+        "codata",
+        "riemann-zeta"
+      ],
+      "note": "Reused from wave-1 shard session-other, where it was proposed for QEDTwoLoopClosedForm. Needed by QEDThreeLoopClosedForm, which evaluates A1^(6) and the three-loop residual of a_e. No entry covers g - 2."
+    },
+    {
+      "proposed_id": "decay-width",
+      "concept": "Decay width, decay rate and lifetime (tau = hbar/Gamma), with phase-space factors",
+      "priority": "medium",
+      "nearest_existing": [
+        "standard-model",
+        "pdg"
+      ],
+      "note": "Reused from wave-1 shard session-other, where it was proposed for ZBosonWidthDerivation. Needed by MuonDecayRadiativeCorrection (Gamma_mu with the phase-space factor F(x), and tau_mu = hbar/Gamma_mu) and NeutronLifetimeMasterFormula (1/tau_n with the rate function f)."
+    },
+    {
+      "proposed_id": "ckm-matrix",
+      "concept": "CKM quark-mixing matrix and |V_ud| (global fit versus direct superallowed)",
+      "priority": "medium",
+      "nearest_existing": [
+        "standard-model",
+        "fermion-generation",
+        "pdg"
+      ],
+      "note": "Needed by NeutronLifetimeMasterFormula. Its three-sigma beam verdict uses the global-fit |V_ud|, which assumes three-generation unitarity. With the direct value together with the 2006 RC (WideBox), the proved verdict drops to two deviations (beam_excluded_over_wideBox, beam_not_three_sigma_at_wideBox_corner). With the direct V_ud alone, only the central value is evaluated (lifetime_directVud_mem). CPViolationTest, already inventoried, also centres on the CKM matrix without an entry."
+    },
+    {
+      "proposed_id": "lamb-shift",
+      "concept": "Lamb shift: the 2S-2P splitting of hydrogen-like atoms",
+      "priority": "medium",
+      "nearest_existing": [
+        "fine-structure-centroid",
+        "omitted-correction-budget",
+        "coulomb-hamiltonian",
+        "finite-mass-correction"
+      ],
+      "note": "Needed by MuonicHydrogenProtonRadius, which reads the muonic 2S-2P Lamb shift. LambShiftTest is already inventoried. The omitted-correction-budget entry mentions an 'isolated Lamb shift' without defining it. LambShiftRecoilTwoLoop.lean in the same directory is covered by shard validation-polished, and its header names the hydrogen 2S-2P Lamb shift, so that shard can reuse this id."
+    },
+    {
+      "proposed_id": "proton-charge-radius",
+      "concept": "Proton charge radius, the finite-size shift of S levels, and the proton-radius puzzle",
+      "priority": "medium",
+      "nearest_existing": [
+        "reduced-mass",
+        "finite-mass-correction",
+        "experimental-tension",
+        "coulomb-hamiltonian",
+        "codata"
+      ],
+      "note": "Needed by MuonicHydrogenProtonRadius, which computes the leading finite-size coefficient and separates the CODATA-2010 and CODATA-2022 radii. finite-mass-correction is about nuclear inertia, not nuclear size."
+    },
+    {
+      "proposed_id": "first-order-perturbation-theory",
+      "concept": "First-order (Rayleigh-Schrodinger) perturbation theory: Delta E = <psi|delta V|psi>",
+      "priority": "medium",
+      "nearest_existing": [
+        "eigenvalue-eigenvector",
+        "hamiltonian",
+        "coulomb-hamiltonian"
+      ],
+      "note": "Needed by MuonicHydrogenProtonRadius. The module takes first-order perturbation theory as the definition of shellFirstOrderShift and states that it is not proved from a Hilbert-space formalism. An entry must keep that distinction. It is distinct from the wave-1 proposal rayleigh-ritz-variational-principle."
+    },
+    {
+      "proposed_id": "rho-parameter",
+      "concept": "Electroweak rho parameter and Veltman's top-quark Delta rho",
+      "priority": "low",
+      "nearest_existing": [
+        "weinberg-angle",
+        "standard-model",
+        "higgs-mechanism"
+      ],
+      "note": "Needed by WMassRadiativeWindow. It evaluates Delta rho = 3 G_F m_t^2/(8 sqrt2 pi^2) as a cited formula in the m_b -> 0 limit, with an optional cited first QCD factor."
+    },
+    {
+      "proposed_id": "axial-vector-coupling",
+      "concept": "Nucleon axial-vector coupling ratio lambda = g_A/g_V",
+      "priority": "low",
+      "nearest_existing": [
+        "standard-model",
+        "pdg"
+      ],
+      "note": "Needed by NeutronLifetimeMasterFormula. Only lambda^2 enters the formula (lifetimeAt_neg_lambda). A control shows that the pre-2002 average moves tau_n out of the window."
+    },
+    {
+      "proposed_id": "polylogarithm",
+      "concept": "Polylogarithm Li_s(z), here Li4(1/2)",
+      "priority": "low",
+      "nearest_existing": [
+        "power-series",
+        "riemann-zeta",
+        "tsum-summable"
+      ],
+      "note": "Needed by QEDThreeLoopClosedForm. Mathlib has no polylogarithm, so the module takes the defining series as both the definition and the bracket target, and does not identify it with any library function."
+    },
+    {
+      "proposed_id": "hydrogen-like-bound-state",
+      "concept": "Hydrogen-like bound states: Bohr levels, Bohr radius, radial functions and their nodes",
+      "priority": "low",
+      "nearest_existing": [
+        "coulomb-hamiltonian",
+        "schrodinger-equation",
+        "reduced-mass",
+        "eigenvalue-eigenvector"
+      ],
+      "note": "Needed by MuonicHydrogenProtonRadius. It identifies psi2S by its l = 0 radial equation, its energy -alpha^2 m/8 and its single node, and states that the Sturm-oscillation step identifying it as the 2S state is not proved. It also computes the muonic Bohr radius, about 284.7 fm."
+    },
+    {
+      "proposed_id": "flavour-threshold-matching",
+      "concept": "Heavy-flavour thresholds and decoupling: n_f-flavour effective couplings matched at quark masses",
+      "priority": "low",
+      "nearest_existing": [
+        "renormalization-group",
+        "coupling-constant",
+        "coupling-unification",
+        "asymptotic-freedom"
+      ],
+      "note": "Needed by QCDTwoLoopRunning. It matches continuously at m_b and m_c and omits the O(alpha_s^2) decoupling constants, which belong to three-loop running. coupling-unification mentions threshold corrections in one clause only."
+    },
+    {
+      "proposed_id": "ordinary-differential-equation",
+      "concept": "Ordinary differential equation: separation of variables, solution existence and uniqueness (Picard-Lindelof)",
+      "priority": "low",
+      "nearest_existing": [
+        "deriv-fderiv",
+        "renormalization-group",
+        "coupling-constant"
+      ],
+      "note": "Needed by QCDTwoLoopRunning. The coupling-constant entry says the project's RGFlow record imposes no ODE. This module states and solves one. It constructs solutions by inverting G, states the ODE form for the four-flavour chain only, and proves uniqueness only of the G-form end point. Picard-Lindelof is not used."
+    },
+    {
+      "proposed_id": "intermediate-value-theorem",
+      "concept": "Intermediate value theorem (with strict monotonicity for uniqueness)",
+      "priority": "low",
+      "nearest_existing": [
+        "interval-topology",
+        "filter-tendsto",
+        "deriv-fderiv"
+      ],
+      "note": "Needed by WMassRadiativeWindow and QCDTwoLoopRunning, whose headers both name it. They use it for the existence of roots and of RG chain end points, and use strict monotonicity for uniqueness."
+    }
+  ],
+  "domain_record_observations": [
+    {
+      "record": "PhysProof/Validation/ParticlePhysics",
+      "observation": "Advisory only; nothing needs to change for the checker. The record's scope sentence ('Particle measurements, Bell experiments and model-specific parameter tests, including hydrogen finite-mass input envelopes and necessary omitted-correction budgets') still fits all six modules, so no new source_domains record or scope edit is needed. Its terms list does not name validation-as-proof, measurement-struct, fine-structure-constant, codata or pdg. These six records use them 6, 6, 4, 4 and 4 times, so an integrator could add them the next time the record is edited."
+    }
+  ],
+  "summary": "Final repair of shard validation-particle after the second FIX-NEEDED audit (the reaudit at aa90414ac). Every reaudit finding is fixed. Everything was re-checked read-only in /home/mischa/projects/PhysProof on main at 1b787c6a0, whose parent is the wave-2 merge aa90414ac.\n- `git diff aa90414ac HEAD` is empty for the six modules, for both glossary data files and for META/glossary-new-concepts-2026-11-16.\n- git status shows no change on those paths.\n- All six sha256 values and line counts (891, 602, 785, 1433, 1838, 1574) match the files on main.\n\nFixes, by reaudit finding:\n1. Scope (medium). The scope now says the shard covers the six modules assigned to it. It names the checker's seventh new-module-review finding in the directory, PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean (975 lines, added in 2a89b123f), as covered by the separate new shard validation-polished, and says it is not reviewed here. A read-only run of the checker on main reports 30 hard findings, all of them new-module-review, and seven of them are in this directory.\n2. MuonicHydrogenProtonRadius (low). Two ids are added:\n   - bochner-integral: shell_potential_moment and shellFirstOrderShift are interval integrals, and psi2S_norm and psi2S_density_origin integrate over Set.Ioi 0.\n   - deriv-fderiv: psi2S_radial_equation is stated with deriv (deriv psi2S) and proved through HasDerivAt.\n   consistent-with and testable-prediction-class are both kept. The refutation theorems and codata2022_inside_muonic_band are stated with consistentWith directly, and muonicLambShiftCodata2022Test_consistent is the TestablePrediction instance. The list now has 13 ids, above the usual range; each is used in a headline statement.\n3. MuonDecayRadiativeCorrection (low). measurement-struct is added. muon_mass_mev, muon_lifetime_us, electron_mass_mev and alpha_inverse_codata2022 enter as the .value of Measurement records. G_F is a plain real literal from HiggsTest. The rationale now says this, and says that only central values are used.\n4. Length (low). The Neutron and Muonic rationales were too long. Their sentences were merged first, and the final text then put back the prose breaks. The earlier claim that every rationale had been condensed to 4 sentences was wrong for those two and is withdrawn.\n5. Muonic band wording (low). The TestablePrediction band is now 'the band the theory predicts over the CODATA-2022 1 sigma radius interval', matching theoreticalBound := lambShiftBandOf proton_charge_radius. The 10 sigma statement now says all four inputs vary at once, as in muonicRadiusSq_lt_codata2010_lower_robust.\n6. QCD wording (low). The central-input bracket (0.313, 0.314) is now attributed to twoLoop_tau_central. Membership in the PDG tau interval over alpha_s(M_Z)'s 1 sigma interval is attributed to twoLoop_tau_band, and the one-loop numbers are split the same way. As in the header, the higher-loop size estimate is attributed to the work item's risk note.\n7. validation-as-proof (low). Added to all six records, matching wave 1, which lists it for QEDTwoLoopClosedForm, ZBosonWidthDerivation and HulseTaylorPetersMathews in session-other.json.\n8. nearest_existing (low).\n   - uncertainty-multiplier is added first to input-box-enclosure, and that note now says how the two concepts differ.\n   - coupling-unification is added to renormalization-scheme, flavour-threshold-matching and perturbative-loop-expansion.\n   - The three notes now name coupling-unification's one-clause mentions of scheme, threshold corrections and loop order.\n9. QEDThreeLoopClosedForm (info, adopted). logarithm is added. Real.log 2 appears in every statement of the closed form, and the header says Mathlib's ln 2 bound (weight about 344) and the zeta(3) window set most of the bracket width; the rationale now says so. complex-numbers is not added, because Complex .re appears only in the restatement laportaRemiddi_eq_riemannZeta_form.\n\nFurther precision edits, each checked against the headers:\n- QED: 'sign and size' is now 'sign and order of magnitude', the header's wording.\n- MuonDecay: the window caveat now follows the header ('that it does so is not proved'), and the extraction is described as 'this formula and its higher-order terms'.\n- Neutron: the 0.04 s margin is attributed to the header. The kernel statements are the three-deviation verdict and the [876.4, 880.93] s enclosure.\n- fermi-constant note: it now records that G_F is a plain literal.\n- lamb-shift note: it now points out that LambShiftRecoilTwoLoop.lean's header names the hydrogen 2S-2P Lamb shift, so shard validation-polished can reuse lamb-shift. Per that header, perturbative-loop-expansion and proton-charge-radius may also apply to it (two-loop B40, proton size).\n\nCoverage: none of the six modules is in module_inventory; QEDTwoLoopClosedForm, a wave-1 module, is. This confirms six of the seven new-module-review findings in the directory. PhysProof/Validation/ParticlePhysics already has a source_domains record, and its scope sentence still fits, so no new record is needed. One advisory domain_record_observation notes ids the record's terms list does not name.\n\nConcept usage after repair:\n- Required concepts: 55 mentions of 25 distinct existing ids, all present among the 637 entries.\n- Most used: measurement-struct 6, validation-as-proof 6, fine-structure-constant 4, codata 4, pdg 4, logarithm 3, fundamental-constants 3.\n- Per-module list sizes: 9, 8, 9, 8, 8 and 13. These exceed the usual 3 to 7 mainly because validation-as-proof is now on every record and these modules mix QED or QCD vocabulary with metrology and validation vocabulary; each id is used in a stated theorem.\n- Pending: none of the 33 wave-2 ids fits, so every pending_concepts list is empty.\n- Missing: the 17 proposed ids are unchanged (2 high, 8 medium, 7 low). None exists as an entry, a pending id or an alias. anomalous-magnetic-moment and decay-width reuse wave-1 proposals from session-other.\n\nUnchanged caveats:\n- certified-approximation is used in its general sense for QEDThreeLoopClosedForm.\n- omitted-correction-budget is mapped through its general definition, although its worked example is hydrogen-specific.\n- Source recount on main: no module has a sorry token (the only hit, in WMassRadiativeWindow, is the prose word 'sorry-free'), an axiom declaration or native_decide. The assert_pure_kernel counts are 31, 30, 34, 70, 133 and 76, and the muonic module has eight #print axioms lines. This is a source count, not a build or replay.\n\nRead-only throughout: no git writes and no lake, lean or make. Apart from sha256sum, wc and file reads, the only commands were python3 reads of the JSON data and one run of scripts/check-glossary-coverage.py without --output, which only prints. No file was written.",
+  "review": {
+    "final": "PASS",
+    "audits": [
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "medium",
+            "path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+            "description": "required_concepts leaves out codata, which the main statements need. The headline results compare two CODATA editions: muonicRadius_mem_codata2022 and leadingOrderRadius_not_mem_codata2022 test against the CODATA-2022 interval; codata2010_tension_sigma, muonicRadiusSq_lt_codata2010_lower_robust and muonic_lamb_shift_refutes_codata2010_radius test against the CODATA-2010 record. The circularity caveat also rests on the CODATA-2022 adjustment including the muonic data. The codata entry covers exactly this: editions are versioned adjustments, and relations between them do not validate either one. testable-prediction-class is also missing. The module registers `instance : TestablePrediction MuonicLambShiftCodata2022Test`, proves muonicLambShiftCodata2022Test_consistent, and states its refutations as negated consistentWith, yet the Neutron record includes this id for the same pattern.",
+            "fix": "Add codata to required_concepts. Also add testable-prediction-class, for consistency with NeutronLifetimeMasterFormula. Optionally add fundamental-constants for the SI-exact h, c, e and hbar*c = hc/(2 pi). Then update the summary's usage counts: 41 mentions and codata (3) both change."
+          },
+          {
+            "severity": "medium",
+            "path": "shard top-level missing_concepts[perturbative-loop-expansion].note",
+            "description": "The note says that none of the modules 'bounds what the truncation leaves out'. That contradicts WMassRadiativeWindow: remainder_at_cms brackets what the truncation leaves out of Delta r as [0.00988, 0.00990], and remainder_across_band gives [0.0019, 0.0187]. It also contradicts the shard's own WMass rationale ('What the truncation leaves out of Delta r is bracketed as [0.00988, 0.00990]'). MuonDecayRadiativeCorrection likewise pins the residual left for the omitted terms (lifetimeRatio_tight, -6e-6 to -5e-6).",
+            "fix": "Replace it with: 'none derives a theoretical bound on the omitted higher orders; WMassRadiativeWindow and MuonDecayRadiativeCorrection only bracket the residual that the encoded inputs leave for them, without computing or attributing it.'"
+          },
+          {
+            "severity": "low",
+            "path": "shard top-level missing_concepts[input-box-enclosure].note",
+            "description": "The note says 'Each states that its box is a deterministic worst case, not a confidence level.' Only NeutronLifetimeMasterFormula ('A deterministic range, not a probability model'; 'not a statistical confidence interval') and MuonicHydrogenProtonRadius ('worst-case boxes, not confidence levels') say this. WMassRadiativeWindow and QCDTwoLoopRunning do not. Their 'boxes' also do not match the proposed concept 'all inputs moved together to their +-k sigma edges'. truncation_misses_band_robust quantifies over the half-spaces Delta alpha <= 0.0597 and Delta rho >= 0.0091, and twoLoop_tau_band quantifies over one input's 1-sigma interval.",
+            "fix": "Narrow the claim: 'NeutronLifetimeMasterFormula and MuonicHydrogenProtonRadius state that their boxes are deterministic worst cases, not confidence levels; WMassRadiativeWindow (a half-space robustness bound) and QCDTwoLoopRunning (one input's 1-sigma interval) quantify universally over a parameter range.' Optionally widen the concept title to 'universal statements over an input range or box'."
+          },
+          {
+            "severity": "low",
+            "path": "shard top-level missing_concepts[ckm-matrix].note",
+            "description": "The note says 'With the direct value the verdict drops to two sigma.' The module proves the two-deviation statement only for WideBox, which combines the direct V_ud range with the 2006 RC range (beam_excluded_over_wideBox, beam_not_three_sigma_at_wideBox_corner). No box with the direct V_ud and the Seng et al. RC is evaluated; only its central value, lifetime_directVud_mem, is. The header and PLAIN text say 'with the direct value and the older radiative correction'. The Neutron per-module rationale gets this right.",
+            "fix": "Change to: 'With the direct value together with the 2006 RC (WideBox) the proved verdict drops to two deviations.'"
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+            "description": "The rationale says the CODATA-2010 value 'stays excluded with every input moved up to 10 sigma'. Placed right after '7.1-7.2 combined sigma', this reads as if the 7-sigma separation were robust. What muonicRadiusSq_lt_codata2010_lower_robust actually proves is that r_p^2 < (0.8775 - 0.0051)^2, i.e. r_p stays below the CODATA-2010 1-sigma lower edge 0.8724 fm. The rationale also leaves out a header scope note: robust_codata2022_inclusion_fails shows that CODATA-2022 inclusion holds for the central inputs only.",
+            "fix": "Reword to: 'every input moved by up to 10 sigma in the worst direction still gives r_p below the CODATA-2010 1-sigma lower edge 0.8724 fm'. Add: 'inclusion in the CODATA-2022 interval holds for the central inputs only; a 1-sigma worst-case corner leaves it.'"
+          },
+          {
+            "severity": "low",
+            "path": "all six new_modules[].coverage_rationale",
+            "description": "The shard rules ask for 2-4 sentences. The six rationales run to about 8 (QEDThreeLoopClosedForm) to about 14 (MuonicHydrogenProtonRadius) sentences each, above even the longest wave-1 rationale (9). The content is faithful; only the length breaks the rule.",
+            "fix": "Condense each to 4 sentences or fewer: what is computed, the headline bracket, and the cited/not-proved/circularity scope notes. Fold the assert_pure_kernel count and the controls into one clause. Keep every scope caveat."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean",
+            "description": "Optional precision and consistency points. (a) The rationale's 'worst-case +-1 sigma input box' varies only f, RC, V_ud and lambda; the header says the G_F and m_e uncertainties are not propagated. (b) required_concepts leaves out fundamental-constants, although K = pi^2 h/(G_F^2 m_e^5) uses the SI-exact h and hbar = h/(2 pi) exactly as MuonDecayRadiativeCorrection does, and that record includes the id. (c) In QCDTwoLoopRunning, the ODE form (twoLoop_ode_tau_in_window) covers only the four-flavour chain, which the rationale does not say.",
+            "fix": "Add '(over f, RC, V_ud and lambda; G_F, m_e and h held at central values)'. Consider adding fundamental-constants. In the QCD rationale, add 'for the four-flavour chain' after 'an ODE form'."
+          }
+        ],
+        "summary": "Audit of shard validation-particle against /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD c81888fca. The tree is clean for the six modules and for both glossary data files. Read-only throughout: no git writes, no lake, lean or make.\n\n1. Hashes and line counts: all six sha256 values and line counts (891, 602, 785, 1433, 1838, 1574) match the files.\n\n2. Ids:\n- All 23 distinct required ids exist among the 637 entries in dashboard/src/data/glossary-entries.json.\n- The pending lists are correctly empty. I read all 33 ids in META/glossary-new-concepts-2026-11-16/*/entries/*.json, and none fits; mass-shell, for example, concerns four-momenta, which none of these modules uses.\n- None of the 17 proposed missing ids exists as an entry, a pending id, or an id under another name; I searched titles, aliases and entry bodies.\n- anomalous-magnetic-moment and decay-width are confirmed wave-1 proposals in session-other.json. rayleigh-ritz-variational-principle is confirmed in quantum-gravity.json.\n- The usage statistics are correct: 41 mentions, 23 distinct ids, with measurement-struct 5, fine-structure-constant 4, pdg 4 and codata 3.\n\n3. Concept choice:\n- Mostly sound. The certified-approximation and omitted-correction-budget caveats are fairly disclosed.\n- Real gap: MuonicHydrogenProtonRadius leaves out codata, although its headline compares the CODATA-2010 and CODATA-2022 radii. It also leaves out testable-prediction-class, although it registers a TestablePrediction instance.\n\n4. Rationales: checked against the theorem statements themselves.\n- All bracket values, controls and cited-versus-proved distinctions are faithful.\n- Spot checks: laportaRemiddi_bracket, three_loop_qed_residual_from_closed_form_bracket, lifetimeRatio_tight with its four not_mem_window controls, the Neutron InputBox, JointRCBox and WideBox theorems, beam_not_three_sigma_at_adsBjSR_corner, the WMass truncation, QCD-dressing and resummation root theorems, remainder_at_cms, the QCD chain band, ODE and existence theorems, and the muonic psi2S, shell-moment, radius and robust theorems.\n- assert_pure_kernel counts match: 31, 30, 34, 70, 133 and 76, plus 8 #print axioms lines in the muonic module.\n- No module has a sorry token, an axiom declaration or native_decide. The one 'sorry' in WMassRadiativeWindow is the prose word 'sorry-free'.\n- Fixes needed:\n  - One wording ambiguity in the muonic rationale: '10 sigma' only keeps r_p below the CODATA-2010 1-sigma lower edge.\n  - Three top-level missing_concepts notes overstate the modules:\n    - perturbative-loop-expansion says 'none bounds what the truncation leaves out', which WMass remainder_at_cms contradicts.\n    - input-box-enclosure says 'each states worst case, not confidence', which holds for Neutron and MuonicHydrogen only.\n    - ckm-matrix attributes the drop to two sigma to the direct V_ud alone, but the proof covers the direct V_ud and the 2006 RC together.\n  - All six rationales far exceed the 2-4 sentence rule.\n\n5. Coverage: each of the six listed modules appears exactly once. None is in module_inventory, which confirms the six new-module-review findings. Their directory, PhysProof/Validation/ParticlePhysics, already has a source_domains record, so no new record is needed. Its scope sentence still fits, so domain_record_observations is correctly empty.\n\nVerdict FIX-NEEDED: one substantive concept gap, three inaccurate top-level notes, and the over-length rationales. No overclaims against the theorem statements in the per-module rationales beyond the muonic wording point."
+      },
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "medium",
+            "path": "shard scope (PhysProof/Validation/ParticlePhysics)",
+            "description": "The scope says the shard covers 'the six Lean modules under PhysProof/Validation/ParticlePhysics that check-glossary-coverage.py reports as new-module-review'. That is false at aa90414ac. A read-only run of `python3 -I scripts/check-glossary-coverage.py --json` reports seven new-module-review findings in that directory. The seventh is PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean, added in 2a89b123f (the same session as MuonicHydrogenProtonRadius) and present at both c81888fca and aa90414ac. It is not in module_inventory and not in this shard. The six records are correct for the six assigned paths, but the scope wording makes the directory look fully covered.",
+            "fix": "Reword the scope to 'the six modules assigned to this shard'. Add one sentence saying the checker also reports LambShiftRecoilTwoLoop.lean in the same directory, which is outside this shard and still needs its own record, or name the shard that covers it."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+            "description": "required_concepts leaves out two concepts that the theorems behind the 1/12 state outright. shell_potential_moment and the definition of shellFirstOrderShift are interval integrals. psi2S_norm and psi2S_density_origin integrate over Set.Ioi 0, which is a Bochner integral. psi2S_radial_equation is stated with deriv (deriv psi2S). The rationale names these theorems as the kernel content of the coefficient, and QCDTwoLoopRunning lists deriv-fderiv for the same kind of HasDerivAt/deriv use. bochner-integral's caveat that the integral is totalized also bears on psi2S_density_origin, which assumes N2 * integral = 1.",
+            "fix": "Add bochner-integral and deriv-fderiv to required_concepts. If the list should stay short, they matter more than keeping both consistent-with and testable-prediction-class."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Validation/ParticlePhysics/MuonDecayRadiativeCorrection.lean",
+            "description": "measurement-struct is missing. Every input in lifetimeRatioWith, electronMuonMassRatioSq and alphaCodata2022 is a `.value` of a Measurement record (muon_mass_mev, muon_lifetime_us, electron_mass_mev, alpha_inverse_codata2022). The header also says only central values are used and uncertainties are not propagated, which is exactly the value/uncertainty distinction that entry explains. The other five records list measurement-struct for the same kind of input.",
+            "fix": "Add measurement-struct to required_concepts."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean; PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+            "description": "Fix 6 in the summary says 'every rationale is condensed to 4 sentences'. That holds for four records but not these two: the Neutron rationale has 5 sentences and the Muonic rationale has 6. The rule is 2-4.",
+            "fix": "Merge sentences. For Neutron, join the K sentence to the first sentence. For Muonic, join the inputs sentence to the first sentence and put the assert_pure_kernel / #print axioms clause into the scope-caveat sentence. Then correct the summary's claim."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+            "description": "The rationale says the measured shift is a TestablePrediction 'consistent with the band predicted over that radius'. The nearest antecedent is the extracted r_p, which would make the test trivially circular. In fact theoreticalBound := lambShiftBandOf proton_charge_radius, the band over the CODATA-2022 1 sigma radius interval.",
+            "fix": "Replace 'over that radius' with 'over the CODATA-2022 1 sigma radius interval'."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Validation/ParticlePhysics/QCDTwoLoopRunning.lean",
+            "description": "The rationale reads '...gives (0.313, 0.314), inside the PDG tau interval 0.314 +- 0.014 for every input in alpha_s(M_Z)'s 1 sigma interval'. This can be read as the (0.313, 0.314) bracket holding for every input. It does not: twoLoop_tau_central gives (0.313, 0.314) at the central input only, and twoLoop_tau_band proves membership in [0.300, 0.328] over the input interval. A smaller point: the header attributes the higher-loop size estimate to 'the work item's risk note', not to the header itself.",
+            "fix": "Rewrite as 'gives (0.313, 0.314) at the central input and lands inside the PDG tau interval 0.314 +- 0.014 for every input in alpha_s(M_Z)'s 1 sigma interval'. Optionally change 'the header expects' to 'the header, citing the work item's risk note, expects'."
+          },
+          {
+            "severity": "low",
+            "path": "all six records",
+            "description": "None of the six lists validation-as-proof. Wave 1 listed it for every comparable validation module: session-other.json gives it to QEDTwoLoopClosedForm, ZBosonWidthDerivation and HulseTaylorPetersMathews. Its stated limit (the kernel checks the encoded relation, not the measurement, the citation or the law) is the caveat every one of these rationales makes, for example 'consistency check, not prediction' and 'cited, not derived'.",
+            "fix": "Add validation-as-proof to each record's required_concepts so the shard matches the wave-1 convention, or say in the summary why this shard departs from it."
+          },
+          {
+            "severity": "low",
+            "path": "shard missing_concepts (input-box-enclosure, renormalization-scheme, flavour-threshold-matching, perturbative-loop-expansion)",
+            "description": "Some nearest_existing lists leave out the closest existing entries. (a) uncertainty-multiplier ('Uncertainty multiplier and interval certificate': intervals [v-ku, v+ku] scaled by a common k) is the nearest entry to input-box-enclosure, for example the muonic 10-sigma box, but is not listed. (b) coupling-unification says couplings run 'under a specified particle content and renormalization scheme' and that 'threshold corrections ... and loop order affect the extrapolation'. It is not listed for renormalization-scheme, flavour-threshold-matching or perturbative-loop-expansion, and the renormalization-scheme note says only weinberg-angle and qcd-binding mention scheme dependence.",
+            "fix": "Add uncertainty-multiplier to input-box-enclosure.nearest_existing. Add coupling-unification to the other three. Change the renormalization-scheme note to name coupling-unification as well."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Validation/ParticlePhysics/QEDThreeLoopClosedForm.lean",
+            "description": "Optional. Real.log 2 appears in every statement of the closed form (laportaRemiddi and all three controls), and laportaRemiddi_eq_riemannZeta_form uses Complex .re of riemannZeta. logarithm and complex-numbers are both existing entries. Wave 1 also left them out of QEDTwoLoopClosedForm, so leaving them out here is consistent, not an error.",
+            "fix": "Optionally add logarithm. If not, no change is needed."
+          }
+        ],
+        "summary": "Audit of shard validation-particle, read-only, in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD aa90414ac. The only thing run was the coverage checker, with --json to stdout; no git writes, lake, lean or make.\n\nVerified:\n1. All six sha256 values and line counts (891, 602, 785, 1433, 1838, 1574) match the files. `git diff c81888fca aa90414ac` is empty, and the working tree is clean for the six modules, both glossary data files and META/glossary-new-concepts-2026-11-16.\n2. All 23 distinct required ids (45 mentions) exist among the 637 entries in glossary-entries.json. Every pending list is empty, which is right: none of the 33 wave-2 ids fits. None of the 17 proposed missing ids collides with an existing or pending id. The per-module missing lists and the top-level list contain the same ids, and the priority counts (2 high, 8 medium, 7 low) are right. anomalous-magnetic-moment and decay-width do reuse wave-1 session-other proposals.\n3. Each module is covered exactly once. None of the six is in module_inventory. PhysProof/Validation/ParticlePhysics already has a source_domains record, so no new source_domains record is needed, and leaving domain_record_observations empty is defensible.\n4. Source counts match: assert_pure_kernel 31/30/34/70/133/76, eight `#print axioms` lines in the muonic module, no sorry token (W's only hit is the prose word 'sorry-free'), no axiom declarations, no native_decide.\n5. I checked each rationale against the header and the theorem statements: controls, boxes, intervals, the circularity caveats, the cited-not-derived lists, the ODE form being four-flavour only, and the neutron box holding G_F, m_e and h at central values. They are faithful, with no substantive overclaim. The supporting notes check out too, among them the ckm-matrix and wideBox attribution, the RGFlow-imposes-no-ODE remark and the 'isolated Lamb shift' remark.\n\nFixes needed, all small:\n- **Scope (medium):** the shard claims to cover all new-module-review modules in the directory, but the checker reports seven. LambShiftRecoilTwoLoop.lean is the one outside this shard.\n- **MuonicHydrogenProtonRadius:** missing bochner-integral and deriv-fderiv, which its kernel theorems state directly.\n- **MuonDecayRadiativeCorrection:** missing measurement-struct; every input is a Measurement `.value`.\n- **Length:** the Neutron (5) and Muonic (6) rationales exceed 2-4 sentences, despite the summary's 'condensed to 4' claim.\n- **Wording:** two ambiguous phrases, the muonic 'band over that radius' and the QCD bracket that reads as holding over the whole input interval.\n- **Consistency with wave 1:** validation-as-proof is missing from all six records.\n- **Concept notes:** a few nearest_existing ids are missing, uncertainty-multiplier and coupling-unification."
+      },
+      {
+        "verdict": "PASS",
+        "issues": [
+          {
+            "severity": "advisory",
+            "path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+            "description": "Five of the six rationales are longer than the 2-4 sentence aim: QED about 5 sentences, Neutron 7, WMass 8, QCD 8 and Muonic about 12 (around 380 words, up from 330 words and 6 sentences in the reaudit version kept in glossary-review-1062.json). The summary says 'Every reaudit finding is fixed', but under finding 4 it only withdraws the earlier condensation claim; it does not shorten the text. Length is not one of the audit criteria 1-5, and every sentence checked against the source is faithful, so this is advisory.",
+            "fix": "Optionally cut the Muonic and Neutron rationales to the headline result plus the main scope caveat, and change 'Every reaudit finding is fixed' to say that finding 4 was answered by withdrawing the claim, not by shortening."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Validation/ParticlePhysics/QEDThreeLoopClosedForm.lean",
+            "description": "certified-approximation is used in its general sense. The module proves rational brackets with explicit error windows but never builds the CertifiedApproximation structure. omitted-correction-budget is likewise mapped through its general definition for MuonDecay and WMass. The shard's summary already states both caveats.",
+            "fix": "None required."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean",
+            "description": "WMass takes alpha(0) from alpha_inverse_codata2022 (CODATA 2022) but does not list codata. Neutron's TestablePrediction band [876.4, 880.5] against [877.9, 878.9] has visible slack, and its header discusses keeping the narrower band, so empirical-slack would also fit, as wave 1 used it for ZBosonWidthDerivation. Both would be optional additions, not omissions.",
+            "fix": "Optionally add codata to WMass and empirical-slack to Neutron."
+          }
+        ],
+        "summary": "PASS. I re-checked everything read-only in /home/mischa/projects/PhysProof at HEAD 1b787c6a04d9279f7cc454d5af729be79507563d, whose parent is aa90414ac. `git diff aa90414ac HEAD` is empty for the six modules, both glossary data files and META/glossary-new-concepts-2026-11-16.\n\n(1) All six sha256 values and line counts (891, 602, 785, 1433, 1838, 1574) match sha256sum and wc -l.\n\n(2) All 25 distinct required ids (55 mentions) exist among the 637 entries in dashboard/src/data/glossary-entries.json. Every pending list is empty, which is correct: none of the 33 wave-2 entry ids fits these modules. None of the 17 proposed missing ids exists as an entry id, alias, match term or wave-2 id. A body-text search found only passing mentions: 'Lamb shift' in omitted-correction-budget and 'loop order' in coupling-unification, as the notes say. Every nearest_existing id exists.\n\n(3) The concepts match what the statements use, checked against the source:\n- Measurement .value and .interval are used in all six modules.\n- riemannZeta_three/five_eq is behind laportaRemiddi_eq_riemannZeta_form.\n- Real.log appears in F(x), in G(a) and in ln 2.\n- deriv/HasDerivAt are used in psi2S_radial_equation and the QCD ODE theorems.\n- The muonic module has interval and Set.Ioi integrals.\n- consistentWith and the TestablePrediction instances appear in Neutron and Muonic.\n- Muonic proves disjointness and sigma statements.\n- The per-module missing lists agree with the 'Needed by' notes. Priorities are 2 high, 8 medium and 7 low.\n\n(4) The rationales are faithful. I checked each claim against the exact statements and hypotheses:\n- QED: the 6e-8 match; the (-5.2, -4.9)e-11 residual; three controls; three step lemmas refuted at 19, 0 and 2.\n- MuonDecay: lifetimeRatio_tight, four not_mem_window controls, the 600x residual bound and phaseSpaceF_zero.\n- Neutron: masterK_mem; the InputBox, JointRCBox and WideBox verdicts; the adsBjSR and wideBox corner refutations; RC = 0 and pre-2002 lambda controls; the TestablePrediction band [876.4, 880.5].\n- WMass: deltaRAt_strictAntiOn for positive alpha, G_F and M_Z, with the no-floor control; truncation_misses_band_robust under Delta alpha <= 0.0597 and Delta rho >= 0.0091; the QCD-dressed and resummed solutions inside the band; remainder brackets.\n- QCD: twoLoop_tau_central and twoLoop_tau_band; oneLoop below 0.300; the ODE form for the four-flavour chain only.\n- Muonic: shell_potential_moment; psi2S_norm and psi2S_density_origin; psi2S_radial_equation; psi2S_eq_zero_iff; robust_codata2022_inclusion_fails; the 10-sigma theorem with all four inputs varied; codata2010_tension_sigma; codata2010_band_below_muonic_lamb_shift.\n- The source counts also match: assert_pure_kernel 31, 30, 34, 70, 133 and 76; eight #print axioms lines; no axiom declarations or native_decide; the only 'sorry' is the word 'sorry-free' in WMass prose.\n\n(5) The shard's mods in /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/glossary-review-1062.json list exactly these six modules, each reviewed once.\n\nOther claims also hold. Running check-glossary-coverage.py --json (print only) gives 30 hard findings, all new-module-review; 7 are in this directory, and LambShiftRecoilTwoLoop.lean (975 lines, added in 2a89b123f) is the seventh. QEDTwoLoopClosedForm, CPViolationTest and LambShiftTest are in module_inventory. The domain-record term counts 6/6/4/4/4 are right. The anomalous-magnetic-moment and decay-width proposals do exist in wave-1 session-other.json. G_F is the plain real literal HiggsTest.fermiConstant_GeVm2.\n\nOnly advisory or info notes remain:\n- Five rationales are still longer than the 2-4 sentence aim, and the summary overstates finding 4 as fixed.\n- certified-approximation and omitted-correction-budget are used in their general sense, as the summary already notes.\n- codata for WMass and empirical-slack for Neutron would be optional additions.\n\nI wrote nothing to the repo and ran no git writes, lake, lean or make. The only file written was the checker's printed JSON, saved to /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-quizzical-gagarin-a90105/4ef3715f-65df-4268-acc4-221582d92663/scratchpad/gc.json."
+      }
+    ]
+  },
+  "integration": {
+    "coverage_map_changes": [
+      "append every new_modules[].path to module_inventory in dashboard/src/data/glossary-coverage.json"
+    ],
+    "pending_concepts_note": "pending_concepts name ids from the unapplied wave-2 packages META/glossary-new-concepts-2026-11-16/; apply those packages first or alongside.",
+    "blocked_on": "the dashboard pre-commit build gate needs Node, which is broken on the host (libsimdjson.so.36 missing)"
+  }
+}

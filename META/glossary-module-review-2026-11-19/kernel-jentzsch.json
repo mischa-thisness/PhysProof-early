@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-19T04:22:39+00:00",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-review-kernel-jentzsch-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5), assembled by Claude Code loop integrator (Opus 5.5)",
+  "base_revision": "1b787c6a04d9279f7cc454d5af729be79507563d",
+  "shard": "kernel-jentzsch",
+  "scope": "Coverage review of the 5 modules in shard kernel-jentzsch that scripts/check-glossary-coverage.py reports as new-module-review, in its final repair after two independent audits. Three are PhysProof/Analysis kernel-operator modules, one is under PhysProof/Analysis/ComplexAnalysis and one under PhysProof/Physics/QFT/Constructive. The first review and the first repair ran in the wave-2 integration tree /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 (d6d32dd1c, then c81888fca, then aa90414ac). This final repair re-checked the shard read-only in /home/mischa/projects/PhysProof on main at 1b787c6a04d9279f7cc454d5af729be79507563d, the wave-2 integration receipt on top of aa90414acd4a67622876a96583200c608fa1989d. Between aa90414ac and 1b787c6a0 nothing changed under PhysProof/, in PhysProof.lean, in the two glossary data files, in the checker or in the pending wave-2 packages, and none of these paths is modified in the main working tree (its uncommitted changes are elsewhere). All five module sha256 values and line counts are the same at all four commits. The first review read every module in full, header first, and wrote each rationale from that header and the main statements; this repair re-read each module's header and the declarations the reaudit names. Line counts come from wc -l. This review records which glossary concepts the modules need. It is not a build, a kernel replay, an axiom census or a source review of any glossary entry. It writes no files in the tree and edits no dashboard data.",
+  "baseline": {
+    "checker": "python3 scripts/check-glossary-coverage.py --json",
+    "hard_findings_at_landing_head": 30,
+    "hard_findings_by_code": {
+      "new-module-review": 30
+    },
+    "shard_new_modules": 5
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Analysis/ContinuousKernelJentzsch.lean",
+      "sha256": "67931ff8d3dd5517c5040e82e764c0b9263a64f5b9611588a816bffdb3c544e3",
+      "lines": 810,
+      "required_concepts": [
+        "eigenvalue-eigenvector",
+        "symmetric-operator",
+        "compact-operator",
+        "spectral-gap",
+        "orthogonal-projection",
+        "measure-theory",
+        "filter-tendsto"
+      ],
+      "pending_concepts": [
+        "jentzsch-theorem",
+        "l2-function-space"
+      ],
+      "missing_concepts": [
+        "integral-kernel-operator"
+      ],
+      "coverage_rationale": "Setting: a real kernel that is continuous, symmetric and strictly positive at every point of X x X, where X is compact, Hausdorff and second countable and mu is a nonzero finite Borel measure. The module proves that the integral operator T on real L2(mu) is positivity-improving; this step uses neither symmetry nor Hausdorffness. Through JentzschSimplicity it then gets a unit eigenvector v0 for ||T||, a.e. positive and spanning that eigenspace, and some 0 <= delta < ||T|| that bounds T on the complement of v0; generic lemmas extend this to ||T^n w|| <= delta^n ||w||, so <f, T^n g>/||T||^n converges to <f, v0><v0, g> at the rate delta/||T|| < 1. Limits: delta exists but is never estimated, the setting is real L2 only, and weaker positivity conditions (positivity of some power of T, irreducibility) are not treated. Kernel-checked controls: the constant kernel gives delta = 0 and the non-constant kernel 1 + xy on [0,1] meets every hypothesis. Mutants refute the ground-state statement with 0 <= K (the Kronecker kernel, whose operator is the identity) and without symmetry ([[1,4],[1,1]]). Another refutes T != 0 on the zero measure (ne_zero_fails_for_zero_measure), and another refutes the generic matrix-element bound Jentzsch.inner_pow_sub_le without 0 <= delta (inner_pow_sub_le_fails_without_nonneg); the main theorem's conclusion already has 0 <= delta. The theorems are pinned by assert_pure_kernel. No physical operator is instantiated. The header names wilsonGram_groundState as the closest in-tree instance, but that note predates KernelTransferJentzsch, which proves the same generic kernel theorem under the same short names and gives that Gram operator a single delta (without the power decay)."
+    },
+    {
+      "path": "PhysProof/Analysis/ContinuousKernelHilbertSchmidt.lean",
+      "sha256": "466db199d6a251b7ba55484afee1a0fada77796834a8659ac75af7a7583fe873",
+      "lines": 510,
+      "required_concepts": [
+        "hilbert-schmidt-operator",
+        "orthonormal-basis",
+        "compact-operator",
+        "tsum-summable",
+        "measure-theory",
+        "rclike"
+      ],
+      "pending_concepts": [
+        "l2-function-space"
+      ],
+      "missing_concepts": [
+        "integral-kernel-operator",
+        "trace-class-operator"
+      ],
+      "coverage_rationale": "Setting: a continuous kernel K on a compact space X with a finite Borel measure, over R or C; X need not be Hausdorff. Along every orthonormal family the integral operator T_K satisfies sum ||T_K v_i||^2 <= mu(X) (||incl|| ||K||_sup)^2. For every Hilbert basis, countable or not, sum ||T_K b_i||^2 equals the iterated integral of |K(x,y)|^2 (Parseval at each point, then Dini's theorem), so the sum does not depend on the basis. With complex scalars and X : Type this gives the in-tree IsHilbertSchmidt, compactness without the T2 hypothesis of ContinuousKernelCompact, and IsTraceClass for a product T_K o T_L; in this tree IsTraceClass only means 'a product of two Hilbert-Schmidt operators', with no trace functional and no trace formula. Kernel-checked controls: the identity on L2 of the circle is not Hilbert-Schmidt, so it is not a continuous-kernel operator; orthonormality cannot be dropped, and the constant (mu(X) ||K||_sup)^2 cannot be halved (the constant kernel on a one-point probability space attains it); a non-Hausdorff two-point instance only shows the hypotheses can be met, since its L2 is one-dimensional. Not proved: Mercer's theorem, any statement about eigenvalues or a spectral gap, equality with the product-measure integral of |K|^2 (that needs Fubini), and any application to a physical operator."
+    },
+    {
+      "path": "PhysProof/Analysis/RealComplexL2Jentzsch.lean",
+      "sha256": "742fabb3d03e33790e3b423934a1a08f4864215682bd42c8240fe99749aaef06",
+      "lines": 887,
+      "required_concepts": [
+        "complex-numbers",
+        "inner-product",
+        "eigenvalue-eigenvector",
+        "compact-operator",
+        "symmetric-operator",
+        "spectral-gap",
+        "continuous-linear-map"
+      ],
+      "pending_concepts": [
+        "jentzsch-theorem",
+        "l2-function-space"
+      ],
+      "missing_concepts": [
+        "complexification",
+        "integral-kernel-operator"
+      ],
+      "coverage_rationale": "For any measure, the module builds the real and imaginary parts of complex L2 and the isometric inclusion iota of real L2 into complex L2, and defines IsComplexificationOf Tc Tr (Tc (iota u) = iota (Tr u)). It proves that every bounded real operator has exactly one complexification, that ||Tc|| = ||Tr|| without self-adjointness, and that compactness, symmetry, simplicity of the ||T||-eigenspace (as complex multiples of iota v0) and the uniform bound on the complement of iota v0 all carry over, so the conclusion of jentzsch_uniformGap_of_positivityImproving holds unchanged on complex L2. For a real continuous kernel on a compact space with a finite Borel measure, the complex operator of the kernel (K : C) is the complexification of the real one. The complexified Jentzsch conclusion for that operator (kernelOperator_ofReal_jentzsch_uniformGap) also assumes Hausdorffness, second countability and a symmetric kernel (K(y,x) = K(x,y)); positivity improvement and T != 0 stay hypotheses, and no module yet combines this with the positive-kernel theorems of ContinuousKernelJentzsch or KernelTransferJentzsch. Kernel-checked controls: the two-point kernel [[2,1],[1,2]] and the rank-one constant kernel on [0,1] meet every hypothesis. Negative controls show that complex top eigenvectors are not all real multiples of iota v0, that the complex bound fails without orthogonality to iota v0, that i * id is the complexification of no real operator on a nonzero space, and that the zero kernel does not complexify the kernel 1, so the tie Kc = (K : C) cannot be dropped. Nothing is said about the spectrum beyond the top eigenvalue and the norm bound; there is no gap size, no physical operator and no mass gap."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean",
+      "sha256": "d46dc1b3a08bf0c0a1104f360a93fe270b76e110ac3a098944c4c317aa191d7b",
+      "lines": 801,
+      "required_concepts": [
+        "transfer-matrix",
+        "lattice-gauge",
+        "wilson-plaquette",
+        "su-n",
+        "eigenvalue-eigenvector",
+        "compact-operator",
+        "symmetric-operator",
+        "positive-semidefinite",
+        "spectral-gap",
+        "reflection-positivity"
+      ],
+      "pending_concepts": [
+        "jentzsch-theorem",
+        "l2-function-space",
+        "haar-measure"
+      ],
+      "missing_concepts": [
+        "integral-kernel-operator",
+        "temporal-gauge"
+      ],
+      "coverage_rationale": "The module proves Jentzsch's theorem with a uniform bound for continuous, everywhere positive, symmetric kernels on compact Hausdorff second-countable spaces with a nonzero finite measure: a unit eigenvector v0 for ||T||, a.e. positive and simple, and some 0 <= delta < ||T|| that bounds T on the complement of v0. It applies this on real L2 to three operators. (1) The slice operator with kernel exp(-beta S), for every real beta and every jointly continuous symmetric S. (2) The temporal-gauge SU(N) operator, whose kinetic term wilsonKineticAction sums the temporal-plaquette terms 1 - Re tr(U_l V_l^-1)/N, with an arbitrary continuous potential s. (3) The Wilson link-reflection Gram kernel exp(-beta times the Wilson plaquette action of the glued configuration) on the side-four 4D torus, for every real beta, which gives a uniform-bound form of wilsonGram_groundState at beta >= 0. No quadratic-form or reflection positivity is used. For the complex slice operator transferL2 this module proves only compactness. Scope, as the header states it: real L2 only, delta never estimated, nothing uniform in the number of links, the volume, beta or N, no continuum or infinite-volume limit, no Gauss-law projection, and s is an arbitrary continuous potential; no specific spatial plaquette sum is instantiated. The Gram operator is neither a transfer matrix nor exp(-H), so its ground state is not a Yang-Mills vacuum and its gap is not a mass gap. Nothing identifies the slice operator with exp(-aH). Kernel-checked controls refute the generic theorem with 0 <= K, without symmetry and on the zero measure, and the anti-ferromagnetic Bool kernel has the full conclusion even though its operator is not positive semidefinite (boolAnti_not_nonneg). The assert_pure_kernel guards cover its declarations. Two observations: the generic part duplicates ContinuousKernelJentzsch under the same short names in another namespace, and the header's remark that no in-tree declaration states the general-kernel case predates that module; and the combination with RealComplexL2Jentzsch that would carry these ground states to the complex operators is not made."
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceUniqueness.lean",
+      "sha256": "7d52fdb992bace3ef02068f7b4359a3fd36e255c20c6b438eaf15bd3f60caaf5",
+      "lines": 551,
+      "required_concepts": [
+        "forward-tube",
+        "characteristic-function",
+        "analytic-continuation",
+        "measure-theory",
+        "causal-structure",
+        "wick-rotation",
+        "bochner-integral"
+      ],
+      "pending_concepts": [
+        "spectrum-condition",
+        "fourier-transform"
+      ],
+      "missing_concepts": [
+        "laplace-transform"
+      ],
+      "coverage_rationale": "For finite positive measures on R^4 carried by the closed forward cone, the transform coneLaplace mu z = integral of exp(i sum q_i z_i) dmu (the all-plus pairing) determines mu, and three kinds of data suffice. (1) Agreement on the open forward tube: the module takes the boundary limit to real points, where the transform is the characteristic function, and applies Levy uniqueness. (2) Agreement at the Euclidean points i*y for every y in the open cone, equivalently equal real Laplace transforms integral of exp(-q.y) dmu there, via the one-variable identity theorem on complex lines through each tube point. (3) Agreement on the Schwinger slice (i tau, x) with tau > 0 and x real. Only uniqueness is proved: no inversion formula or stability estimate, no tempered or infinite-mass (Kallen-Lehmann) measures, and only one complex 4-vector variable. Nothing identifies the Schwinger or Wightman functions of any WightmanTheory or OSTheory with such a transform, so no axiom is retired, in particular not wightman_forward_tube_analyticity_axiom. Kernel-checked controls: two cone Dirac masses agree on the imaginary time axis yet differ, and an explicit separating Euclidean point is given; the header notes that this does not show the whole open cone is needed, since any open subset would suffice (not formalized). Dropping one measure's cone support makes the tube statement false in Lean's Bochner convention, where the divergent integral of a backward-cone measure is 0. The theorems are pinned by assert_pure_kernel."
+    }
+  ],
+  "missing_concepts": [
+    {
+      "proposed_id": "integral-kernel-operator",
+      "concept": "Integral operator f -> integral of K(x,y) f(y) dmu(y) on L2(mu), with a continuous kernel on a compact space",
+      "priority": "high",
+      "nearest_existing": [
+        "compact-operator",
+        "hilbert-schmidt-operator",
+        "transfer-matrix",
+        "bochner-integral"
+      ],
+      "note": "This id was already proposed in wave 1 (session-other.json and session-qft.json, for ContinuousKernelCompact and TransferMatrixL2). All four kernel modules in this shard state their theorems about ContinuousKernelCompact.kernelOperator, and KernelTransferJentzsch proves that TransferMatrixL2.kernelOp is the same operator for real kernels, so the priority is raised to high. The entry should keep apart what each kernel property gives, with its hypotheses. (1) A continuous kernel on a compact space with a finite measure gives Hilbert-Schmidt summability along every orthonormal family, over R or C (ContinuousKernelHilbertSchmidt). (2) Compactness needs Hausdorff X (ContinuousKernelCompact.kernelOperator_isCompactOperator, a Stone-Weierstrass proof that uses Urysohn). The exception is the Hilbert-Schmidt route, which this tree has only for complex scalars with X : Type. (3) The in-tree IsHilbertSchmidt and IsTraceClass predicates are defined and proved only over C. (4) A symmetric real kernel, or a conjugate-symmetric complex one (K(y,x) = conj K(x,y)), gives a symmetric operator when X is second countable; that hypothesis supplies the product measurability Fubini needs. (5) A kernel strictly positive everywhere gives positivity improvement; nonnegativity does not (the Kronecker mutant). None of these gives quadratic-form positivity (the anti-ferromagnetic Bool kernel). The wilson-temporal shard of this round proposes the same id (medium) for WilsonTemporalGroundState, which builds realTemporalTransfer as ContinuousKernelCompact.kernelOperator, and WilsonTemporalConstantState, which uses the kernel row mass; one entry should serve both shards, and with six modules needing it high priority fits. Needed by: ContinuousKernelJentzsch, ContinuousKernelHilbertSchmidt, RealComplexL2Jentzsch, KernelTransferJentzsch."
+    },
+    {
+      "proposed_id": "trace-class-operator",
+      "concept": "Trace-class operator (infinite-dimensional trace) and the in-tree IsTraceClass predicate",
+      "priority": "medium",
+      "nearest_existing": [
+        "trace",
+        "hilbert-schmidt-operator"
+      ],
+      "note": "This id was already proposed in wave 1 (session-other.json, for EllTwoGaussian). ContinuousKernelHilbertSchmidt proves PhysProof.Analysis.IsTraceClass for T_K o T_L. In this tree IsTraceClass means 'a product of two Hilbert-Schmidt operators' (complex scalars only), with no trace functional on it and no trace formula Tr(T_K o T_L) = double integral of K(x,y)L(y,x); the entry must say so. The trace entry covers only finite matrices. Needed by: ContinuousKernelHilbertSchmidt."
+    },
+    {
+      "proposed_id": "complexification",
+      "concept": "Complexification of a real Hilbert space and of a bounded real operator",
+      "priority": "medium",
+      "nearest_existing": [
+        "complex-numbers",
+        "inner-product-space",
+        "hilbert-space",
+        "continuous-linear-map"
+      ],
+      "note": "RealComplexL2Jentzsch defines IsComplexificationOf on L2. It proves existence and uniqueness, ||Tc|| = ||Tr||, and that compactness, symmetry, simplicity and the uniform bound carry over; this is how a positivity theorem stated on real L2 reaches complex wave functions. The entry should say that simplicity carries over as complex multiples, not real ones (I_smul_topEigenvector). Wave 1 (lie-su-gut.json) proposed realification-real-structure for the Lie-algebra side; one entry could cover both if it keeps the two senses apart. Needed by: RealComplexL2Jentzsch."
+    },
+    {
+      "proposed_id": "temporal-gauge",
+      "concept": "Temporal (axial) gauge on a lattice and the Gauss-law projection",
+      "priority": "medium",
+      "nearest_existing": [
+        "lattice-gauge",
+        "gauge-theory",
+        "su-n"
+      ],
+      "note": "This id was already proposed in wave 1 (session-qft.json, for WilsonTemporalTransfer and TransferMatrixL2). KernelTransferJentzsch.wilsonTemporalGauge_realGroundState uses the action s U/2 + wilsonKineticAction N n U V + s V/2 with an arbitrary continuous potential s. Its header says that no Gauss-law projection onto gauge-invariant states is made and that no specific spatial plaquette sum is instantiated. The wilson-temporal shard of this round proposes the same id at high priority, where WilsonTemporalGaugeCovariance constructs a group-level Gauss-law subspace and its projection; one entry should serve both, and it must say that KernelTransferJentzsch's instance uses no such subspace. Needed by: KernelTransferJentzsch."
+    },
+    {
+      "proposed_id": "laplace-transform",
+      "concept": "Fourier-Laplace transform of a finite measure carried by a cone, on the tube over that cone, and its uniqueness",
+      "priority": "medium",
+      "nearest_existing": [
+        "characteristic-function",
+        "forward-tube",
+        "analytic-continuation"
+      ],
+      "note": "ForwardConeLaplace (already inventoried), ForwardConeLaplaceW3 and ForwardConeLaplaceUniqueness all work with coneLaplace mu z = integral of exp(i sum q_i z_i) dmu. The characteristic-function entry covers only the transform's real boundary values. It also does not state that a finite measure is determined by its characteristic function (Levy uniqueness, Mathlib Measure.ext_of_charFun), which the uniqueness proof uses; that sentence could instead be added to characteristic-function. The entry must say that uniqueness is proved only for finite measures, not for tempered Kallen-Lehmann measures, and that time-axis data alone do not suffice. Related wave-1 proposal: titchmarsh-lerch-uniqueness (freefield-b.json). Needed by: ForwardConeLaplaceUniqueness."
+    }
+  ],
+  "domain_record_observations": [
+    {
+      "record": "PhysProof/Analysis/ComplexAnalysis",
+      "observation": "The scope reads 'Complex functions, growth, zeros and residue techniques.' and the terms are analytic-continuation, riemann-zeta and hadamard-factorization. ForwardConeLaplaceUniqueness, like its already-inventoried parent ForwardConeLaplace, is about Fourier-Laplace transforms of finite cone-supported measures on the four-variable forward tube and about uniqueness of the measure. It uses analytic-continuation (the one-variable identity theorem), but also forward-tube and characteristic-function, which the record does not list. Advisory only: the existing terms still fit; the scope sentence could name tube-domain transforms of measures and add forward-tube to the terms."
+    },
+    {
+      "record": "PhysProof/Physics/QFT/Constructive",
+      "observation": "The scope ends, after the session-957 review, with 'a genuine one-step Wilson transfer operator, transfer square root, and spectral correlation decay bridge on the Wilson lattice remain open'. KernelTransferJentzsch adds three things: a real slice transfer-type kernel operator exp(-beta S) with a Jentzsch ground state and an unestimated uniform bound at every real beta; a temporal-gauge SU(N) instance in which s is an arbitrary continuous potential (no specific spatial plaquette sum is instantiated) and no Gauss-law projection is made; and a uniform bound for the Wilson link-reflection Gram operator, which is not a transfer matrix. None of these is identified as the one-step Wilson transfer operator of a specific lattice, so for this module the sentence still holds. The record says nothing about the compact-kernel-operator and Jentzsch layer (WilsonGramPerronFrobenius, KernelTransferJentzsch), and its terms omit compact-operator, eigenvalue-eigenvector and spectral-gap. Outside this shard, WilsonTemporalGroundState (shard wilson-temporal) proves the same Jentzsch conclusion for the slice kernel of WilsonTemporalTransfer, whose spatial action is the Wilson action of the (ZMod L)^ds torus, and that shard records its own advisory on the same sentence; the two should become one rewording. Advisory: a sentence naming the Jentzsch layer and its limits (real L2 only, gap not estimated, nothing uniform in the volume, not a mass gap) would keep the record current."
+    }
+  ],
+  "summary": "Reviewed 5 modules: 3 in PhysProof/Analysis, 1 in PhysProof/Analysis/ComplexAnalysis and 1 in PhysProof/Physics/QFT/Constructive. All three directories already have source_domains records in dashboard/src/data/glossary-coverage.json, so no new source_domains record is needed. For this final repair I re-ran scripts/check-glossary-coverage.py --json read-only on main at 1b787c6a0 (no --output; stdout redirected to a scratchpad file outside the tree). It reports 30 hard findings, all new-module-review, and new_domains is empty. Exactly these 5 belong to this shard, none is yet in module_inventory, and adding the 5 paths to module_inventory removes them. All five sha256 values and line counts (810, 510, 887, 801, 551) are unchanged from d6d32dd1c, c81888fca and aa90414ac.\n\nFinal repair after the reaudit (FIX-NEEDED: 2 low, 2 advisory). I re-checked each finding against the source on main, and both low findings held.\n1. Low, RealComplexL2Jentzsch: the rationale now names the symmetric-kernel hypothesis. kernelOperator_ofReal_jentzsch_uniformGap (lines 598-611) takes [T2Space Y], [SecondCountableTopology Y], the tie hK : Kc p = (K p : C), hsym : K (y, x) = K (x, y), hne and hPI. The sentence now reads: the conclusion 'also assumes Hausdorffness, second countability and a symmetric kernel (K(y,x) = K(x,y)); positivity improvement and T != 0 stay hypotheses'. I also made the controls sentence say what each negative control shows (not all top eigenvectors are real multiples, orthogonality is needed, i * id complexifies no real operator, the zero kernel shows the tie Kc = (K : C) cannot be dropped). The old 'four variants are refuted' matched the header, so this is a precision edit, not a correction.\n2. Low, ForwardConeLaplaceUniqueness: 'four kinds of data' became 'three kinds of data', with the Euclidean-point and real-Laplace conditions merged into item (2). coneLaplace_euclideanPoint gives coneLaplace mu (i*y) as the real integral of exp(-q.y) cast to C. measure_eq_of_realLaplace_eq (lines 278-285) is a rewrite of measure_eq_of_euclideanLaplace_eq. The header says 'from three kinds of data'. Item (3) now also says x is real.\n3. Advisory, gibbs-measure for KernelTransferJentzsch: not adopted. The kernels exp(-beta S) and exp(-beta wilsonGibbsAction(glue nu X Y)) are Gibbs weights, but the module uses them only as integral kernels. It never forms the normalized measure or a partition function, which the gibbs-measure entry is about. The wave-1 records for the sibling transfer modules (TransferMatrixL2, WilsonGramPerronFrobenius, WilsonTransferL2Compact, WilsonTransferL2Real, WilsonTemporalTransfer) do not list it either. The reaudit itself calls the 10 concepts enough.\n4. Advisory, rationale length: not adopted. The rationales run past 2-4 sentences, as wave 1's did, and both audits accepted that. Cutting them would drop scope notes and exact hypotheses that the audits checked line by line.\nCross-shard updates, checked on main: the integral-kernel-operator and temporal-gauge notes now point to the wilson-temporal shard's proposals of the same ids. The Constructive domain observation now names WilsonTemporalGroundState. The KernelTransferJentzsch rationale's compactness sentence now says 'this module proves only compactness' for the complex transferL2, so it does not read as a claim about the whole tree. Nothing else in the four kernel rationales or the ComplexAnalysis observation changed.\n\nConcept counts, unchanged by this repair:\n- 37 required-concept mentions over 26 distinct existing entries. The most used are compact-operator (4), then eigenvalue-eigenvector, symmetric-operator, spectral-gap and measure-theory (3 each). All 26 ids exist in glossary-entries.json on main, and every nearest_existing id exists.\n- Pending wave-2 ids used: jentzsch-theorem (3 modules), l2-function-space (4), haar-measure (1), spectrum-condition (1), fourier-transform (1). All exist under META/glossary-new-concepts-2026-11-16/*/entries/. None is yet in glossary-entries.json on main, so the packages are still unapplied.\n- 5 missing concepts: integral-kernel-operator (high, all 4 kernel modules), and trace-class-operator, complexification, temporal-gauge and laplace-transform (medium). None exists in either place. integral-kernel-operator, trace-class-operator and temporal-gauge reuse wave-1 proposals.\n- No module is fully covered by existing plus pending entries.\n\nThings to flag for the integrator (re-checked on main at 1b787c6a0):\n1. The pending jentzsch-theorem entry (META/glossary-new-concepts-2026-11-16/measure-operator/entries/jentzsch-theorem.json) still says that the only lattice-gauge operator proved positivity-improving 'at this revision' is the Wilson link-reflection Gram operator at beta >= 0. That is out of date for two reasons. KernelTransferJentzsch proves realTransferL2_isPositivityImproving for the slice operator at every real beta, gives the Wilson Gram kernel operator a ground state at every real beta, and gives wilsonGram_uniformGap a single delta. WilsonTemporalGroundState (shard wilson-temporal) proves realTemporalTransfer_isPositivityImproving and temporalSlice_groundState at every real beta. The sentence should be revised before the package is applied.\n2. Duplicate declarations. ContinuousKernelJentzsch and KernelTransferJentzsch prove the same generic theorem under the same short names in different namespaces: kernelOperator_groundState_of_pos, kernelOperator_isPositivityImproving_of_pos, kernelOperator_ne_zero_of_pos, integral_pos_of_nonneg_of_ne_zero and integrable_kernel_mul. ofRealKernel is defined twice (RealComplexL2Jentzsch and KernelTransferJentzsch). integral_pos_of_nonneg_of_ne_zero is also declared in WilsonTransferL2Real and WilsonTemporalGroundState, and integrable_kernel_mul in WilsonTransferL2Real. WilsonTemporalGroundState's header says its temporalKernel_ge_of_compact repeats the compact-minimum argument of WilsonTransferL2Real.kernel_ge_of_compact and that a shared lemma for continuous positive kernels on compact spaces would replace both. The headers of ContinuousKernelJentzsch and KernelTransferJentzsch each describe the tree before the other landed.\n3. Missing composition. Only PhysProof.lean imports RealComplexL2Jentzsch, so no module carries the real ground states to the complex operators. No ground state, simplicity or uniform bound is stated for the complex transferL2, WilsonTransferL2.transfer or WilsonTemporalTransfer.temporalTransfer. From the kernel-operator layer they get compactness only. Their positivity and square-root results, where they exist, come from other modules, and WilsonTemporalConstantState decides only whether the constant state is an eigenvector of temporalTransfer. WilsonTemporalGroundState's header says the same for temporalTransfer.\n4. Cross-shard merges. integral-kernel-operator is proposed here at high and in wilson-temporal at medium; temporal-gauge here at medium and in wilson-temporal at high. Each should become one entry. The Constructive domain advisories of the two shards concern the same scope sentence and should become one rewording.\n5. Advisory domain observations are recorded for ComplexAnalysis and Constructive. The PhysProof/Analysis record fits as written.",
+  "review": {
+    "final": "PASS",
+    "audits": [
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "medium",
+            "path": "PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean",
+            "description": "wilson-plaquette is missing from required_concepts, though two of the module's main statements are built on the Wilson plaquette action. WilsonTransferL2.kernel, used by realKernelOperator_groundState and wilsonGram_uniformGap, is exp(-beta * wilsonGibbsAction (torusPlaquettes 4 4) (glue nu X Y)). wilsonKineticAction, used by wilsonTemporalGauge_realGroundState, is the sum over links of 1 - normalizedTrace(U_l V_l^-1), which is the temporal-plaquette form s_p = 1 - Re tr/N. Every wave-1 record for a sibling Wilson-kernel module lists wilson-plaquette: TransferMatrixL2, WilsonGramPerronFrobenius, WilsonTransferL2Compact, WilsonTransferL2Real and WilsonTemporalTransfer. The rationale itself also turns on 'plaquette sum'.",
+            "fix": "Add \"wilson-plaquette\" to required_concepts. Optionally also add \"positive-semidefinite\": the boolAnti_not_nonneg control and the point that no quadratic-form positivity is used are about that concept, and wave 1 listed it for JentzschSimplicity and WilsonGramPerronFrobenius."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Analysis/ContinuousKernelHilbertSchmidt.lean",
+            "description": "The rationale says 'orthonormality and the constant cannot be dropped'. The control not_sum_norm_sq_le_half does not drop the constant. It shows that the weaker constant (mu(X) ||K||_sup)^2 of sum_norm_sq_kernelOperator_le_sq cannot be halved, because a one-point probability space attains it.",
+            "fix": "Replace with: 'orthonormality cannot be dropped, and the constant (mu(X) ||K||_sup)^2 cannot be halved (the constant kernel on a one-point probability space attains it)'."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Analysis/ContinuousKernelJentzsch.lean",
+            "description": "The rationale says the mutants 'refute the theorem with 0 <= K ..., without symmetry ..., on the zero measure, and with delta < 0'. Only the first two refute the ground-state statement. ne_zero_fails_for_zero_measure refutes kernelOperator_ne_zero_of_pos. inner_pow_sub_le_fails_without_nonneg refutes the generic lemma Jentzsch.inner_pow_sub_le once its hypothesis 0 <= delta is dropped (the main theorem's conclusion already has 0 <= delta).",
+            "fix": "Rephrase: 'mutants refute the ground-state statement with 0 <= K (the Kronecker kernel, whose operator is the identity) and without symmetry ([[1,4],[1,1]]); T != 0 on the zero measure; and the generic matrix-element bound inner_pow_sub_le without 0 <= delta'."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean",
+            "description": "The rationale (and the Constructive domain observation) say 'the potential is not a plaquette sum'. wilsonTemporalGauge_realGroundState holds for every continuous potential s, so a continuous spatial plaquette sum is covered. What is missing is an instantiation with a specific lattice's spatial plaquette sum. The header's wording is 's is an arbitrary continuous potential, not the spatial plaquette sum of a specific lattice'.",
+            "fix": "In the coverage_rationale and in the PhysProof/Physics/QFT/Constructive domain observation, replace 'the potential is not a plaquette sum' with 's is an arbitrary continuous potential; no specific spatial plaquette sum is instantiated'."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Analysis/ContinuousKernelHilbertSchmidt.lean",
+            "description": "The note on the top-level missing concept integral-kernel-operator says the entry should keep the kernel properties apart, but states two of them without their hypotheses. 'A continuous kernel on a compact space gives a compact, Hilbert-Schmidt operator': compactness needs T2Space X (ContinuousKernelCompact), except through the Hilbert-Schmidt route, which this tree has only for complex scalars with X : Type. The in-tree IsHilbertSchmidt predicate is likewise proved only over C, though summability holds for any RCLike field. 'A symmetric kernel gives a symmetric operator' needs SecondCountableTopology X (product-measurability for Fubini).",
+            "fix": "Add the hypotheses to the note: compactness needs Hausdorff X, or complex scalars with X : Type through Hilbert-Schmidt; the IsHilbertSchmidt and IsTraceClass predicates are proved over C; symmetry needs second-countable X."
+          }
+        ],
+        "summary": "Read-only audit of shard kernel-jentzsch against /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07. The audit started at c81888fca and the tree moved to aa90414ac while it ran; all five module files are byte-identical at d6d32dd1c, c81888fca and aa90414ac.\n\nWhat checks out:\n- **Coverage.** All five listed modules are covered exactly once.\n- **Hashes and line counts.** Every sha256 and wc -l value matches: 810, 510, 887, 801 and 551.\n- **Concept ids.** All 24 distinct required_concepts ids exist in dashboard/src/data/glossary-entries.json. All five pending ids exist under META/glossary-new-concepts-2026-11-16/*/entries/: jentzsch-theorem, l2-function-space, haar-measure, spectrum-condition and fourier-transform. None of the five proposed missing ids exists in either place. The counts in the summary are correct: 35 mentions, 24 distinct entries, and the stated per-id frequencies.\n- **Checker run.** A stdout-only run of scripts/check-glossary-coverage.py --json gives 30 hard findings, all new-module-review, including exactly these 5 paths, and new_domains = 0. The five modules sit in PhysProof/Analysis, PhysProof/Analysis/ComplexAnalysis and PhysProof/Physics/QFT/Constructive, which all have source_domains records, so no new record is needed. The quoted scope sentences match the JSON.\n- **Rationales against the statements.** I checked each rationale against the theorem statements, not only the headers. They are faithful, with no overclaim:\n  - ContinuousKernelJentzsch: positivity improvement uses neither symmetry nor T2; delta is existential; the bound is r^n with r = delta/||T||; real L2 only.\n  - ContinuousKernelHilbertSchmidt: Bessel and Parseval with Dini give an iterated integral, not a product-measure integral. IsTraceClass is only 'a product of two Hilbert-Schmidt operators'. Compactness without T2 holds only over C with X : Type.\n  - RealComplexL2Jentzsch: holds for any measure; simplicity carries over with complex multiples; the kernel corollary keeps positivity improvement and T != 0 as hypotheses. A grep confirms no module imports it.\n  - KernelTransferJentzsch: it says what is shown at every real beta; that the Gram operator is not a transfer matrix and its gap is not a mass gap; that the complex operators get compactness only; and the assert_pure_kernel guards cover every declaration.\n  - ForwardConeLaplaceUniqueness: it is uniqueness only, the time-axis control and the Bochner-convention caveat are present, and no axiom is retired.\n- **Flags for the integrator.** All four hold. The pending jentzsch-theorem entry's sentence that the only positivity-improving lattice-gauge operator is the Wilson Gram operator at beta >= 0 is out of date, given realTransferL2_isPositivityImproving. Five declaration names are duplicated between ContinuousKernelJentzsch and KernelTransferJentzsch, and ofRealKernel is defined twice. Both files were committed on 2026-11-15 on separate branches. Each header describes the tree without the other module.\n\nFixes needed:\n- **Medium.** KernelTransferJentzsch omits wilson-plaquette from required_concepts, although the Wilson Gram kernel and wilsonKineticAction are both Wilson plaquette actions and every wave-1 sibling record lists it.\n- **Low, wording.**\n  - ContinuousKernelHilbertSchmidt says the constant 'cannot be dropped'; the control shows it cannot be halved.\n  - In ContinuousKernelJentzsch, the zero-measure and delta < 0 mutants are attributed to the main theorem instead of the T != 0 statement and the generic lemma inner_pow_sub_le.\n  - KernelTransferJentzsch and the Constructive observation say 'the potential is not a plaquette sum'; the theorem covers every continuous potential.\n  - The integral-kernel-operator note leaves out the T2 / complex-scalar hypothesis for compactness and the second-countability hypothesis for symmetry."
+      },
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "low",
+            "path": "PhysProof/Analysis/RealComplexL2Jentzsch.lean",
+            "description": "The rationale leaves out a hypothesis. It says: 'The complexified Jentzsch conclusion for that operator also assumes Hausdorffness and second countability, and positivity improvement and T != 0 stay hypotheses.' But kernelOperator_ofReal_jentzsch_uniformGap (lines 598-611) also takes hsym : ∀ x y, K (y, x) = K (x, y), plus the tie hK : Kc p = (K p : ℂ). Read on its own, the sentence suggests that symmetry of the kernel is not needed, which claims slightly more than the theorem states.",
+            "fix": "Change the sentence to: 'The complexified Jentzsch conclusion for that operator also assumes Hausdorffness, second countability and a symmetric kernel (K(y,x) = K(x,y)); positivity improvement and T != 0 stay hypotheses.'"
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceUniqueness.lean",
+            "description": "The rationale says 'Four kinds of data suffice' and lists (2) Euclidean points i*y and (3) equal real Laplace transforms on the open cone as separate kinds. They are the same data. coneLaplace_euclideanPoint gives coneLaplace mu (i*y) = ∫ exp(-q·y) dmu, and measure_eq_of_realLaplace_eq is a one-line rewrite of measure_eq_of_euclideanLaplace_eq. The header says 'from three kinds of data' and calls the real-Laplace statement the 'real form'.",
+            "fix": "Write 'Three kinds of data suffice' and merge (2) and (3): '(2) Agreement at the Euclidean points i*y for every y in the open cone, equivalently equal real Laplace transforms ∫ exp(-q·y) dmu there, via the one-variable identity theorem on complex lines through each tube point. (3) Agreement on the Schwinger slice (i tau, x) with tau > 0.'"
+          },
+          {
+            "severity": "advisory",
+            "path": "PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean",
+            "description": "Optional. The kernels exp(-beta S) and exp(-beta wilsonGibbsAction(glue nu X Y)) are the Gibbs weights that the existing gibbs-measure entry ('Gibbs measure and Gibbs weight') describes. The Constructive domain record also lists gibbs-measure. Ten concepts is already enough and nothing essential is missing, so this is a suggestion only.",
+            "fix": "Optionally add gibbs-measure to required_concepts, or leave the record as it is."
+          },
+          {
+            "severity": "advisory",
+            "path": "(all five records)",
+            "description": "All five rationales run past the 2-4 sentences the shard rules ask for (CKJ is about 1700 characters and 10 sentences). Wave 1's session-qft.json does the same (mean 1814 characters, up to 9 sentences), and the earlier audit accepted that length.",
+            "fix": "No change required. Trim only if the integrator enforces the 2-4 sentence limit."
+          }
+        ],
+        "summary": "Audited read-only at /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07, HEAD aa90414acd4a67622876a96583200c608fa1989d. The only things run were sha256sum, wc, read-only git log, and scripts/check-glossary-coverage.py --json with output to stdout. Its JSON was saved to /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-quizzical-gagarin-a90105/4ef3715f-65df-4268-acc4-221582d92663/scratchpad/cov.json, outside the tree. Nothing was written in the tree.\n\nCheck 1, hashes and line counts: all five sha256 values and line counts match (810, 510, 887, 801, 551).\n\nCheck 2, concept ids: all 26 distinct required ids exist in dashboard/src/data/glossary-entries.json. The counts are right: 37 mentions; compact-operator appears 4 times; eigenvalue-eigenvector, symmetric-operator, spectral-gap and measure-theory 3 times each. All five pending ids exist under META/glossary-new-concepts-2026-11-16/*/entries/: jentzsch-theorem, l2-function-space, haar-measure, spectrum-condition and fourier-transform. None of the five proposed missing ids exists in either place. integral-kernel-operator, trace-class-operator and temporal-gauge do reuse wave-1 proposals, as claimed. Every nearest_existing id exists. Choosing pending l2-function-space over existing lp-space is correct: lp-space is the sequence space ℓ², not L²(μ).\n\nCheck 3, concept choice: the concepts match what the statements use, and nothing essential is missing. The choices are in line with wave-1 records for TransferMatrixL2, WilsonGramPerronFrobenius and ContinuousKernelCompact.\n\nCheck 4, rationales: I checked each rationale against the theorem statements and the module headers.\n- ContinuousKernelJentzsch: every claim checks out, including each mutant against its target, the assert_pure_kernel guards, and the note that KernelTransferJentzsch landed after it (commits 9a01d8a27 and 954493736).\n- ContinuousKernelHilbertSchmidt: correct, including not_sum_norm_sq_le_half, IsTraceClass meaning only 'a product of two Hilbert-Schmidt operators', and IsHilbertSchmidt/IsTraceClass being defined over C only (HilbertSchmidt.lean lines 174 and 199).\n- KernelTransferJentzsch: correct. wilsonKineticAction is the sum of 1 - normalizedTrace(U_l V_l^-1), with normalizedTrace = (1/N) Re tr. WilsonTransferL2.kernel is exp(-beta wilsonGibbsAction(torusPlaquettes 4 4)(glue nu X Y)). The bool controls and the scope wording on s match the header (line 112).\n- RealComplexL2Jentzsch and ForwardConeLaplaceUniqueness: each has one low-severity wording issue, listed above.\n- The composition claims hold: nothing outside PhysProof.lean imports any of the five modules.\n\nCheck 5, coverage: each of the five shard modules appears exactly once. The checker reports 30 coverage errors, all new-module-review, and new_domains = []. Exactly these five belong to this shard, and none is yet in module_inventory.\n\nsource_domains: PhysProof/Analysis, PhysProof/Analysis/ComplexAnalysis and PhysProof/Physics/QFT/Constructive all already have records, so no new source_domains record is needed. Both advisory domain observations are accurate. The Constructive scope does end with the quoted 'remain open' sentence, and its terms omit compact-operator, eigenvalue-eigenvector and spectral-gap.\n\nTop-level notes and integrator flags: verified. The pending jentzsch-theorem entry is out of date, as flagged: it still says only the Gram operator is proved positivity-improving, but this tree also has realTransferL2_isPositivityImproving at every real beta. The duplicated short names and the two ofRealKernel definitions are real, and ContinuousKernelCompact.kernelOperator_isSymmetric does take a conjugate-symmetric kernel with second-countable X.\n\nVerdict: FIX-NEEDED for two low-severity wording fixes.\n1. The RealComplexL2Jentzsch rationale omits the symmetric-kernel hypothesis of kernelOperator_ofReal_jentzsch_uniformGap.\n2. The ForwardConeLaplaceUniqueness rationale counts 'four kinds of data', but the Euclidean-point and real-Laplace conditions are the same data. The header says three.\n\nTwo advisory notes need no change: gibbs-measure could optionally be added to KernelTransferJentzsch, and all five rationales exceed 2-4 sentences, as wave 1 already did."
+      },
+      {
+        "verdict": "PASS",
+        "issues": [
+          {
+            "severity": "advisory",
+            "path": "PhysProof/Analysis/RealComplexL2Jentzsch.lean",
+            "description": "The rationale says the Jentzsch conclusion 'holds unchanged on complex L2'. On complex L2 the eigenvector is iota v0, simplicity is up to complex multiples, and the bound is on the complement of iota v0 under the complex inner product. The same sentence already says 'as complex multiples of iota v0', and the header says 'verbatim', so the rationale does not overclaim.",
+            "fix": "Optional: write 'holds on complex L2, with iota v0 in place of v0 and complex multiples in place of real ones'."
+          },
+          {
+            "severity": "advisory",
+            "path": "(all five records)",
+            "description": "Every module has kernel-checked mutant controls, but no record lists the existing mutation-testing entry. Wave 1 listed it for JentzschSimplicity, though only 12 of 430 wave-1 records list it at all, so leaving it out is consistent with wave 1.",
+            "fix": "Optional: add mutation-testing to CKJ and KTJ, whose mutants refute the main statement directly. Otherwise leave as is."
+          },
+          {
+            "severity": "advisory",
+            "path": "PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean",
+            "description": "It lists 10 required concepts, above the usual 3 to 7. Each one is used: positive-semidefinite by boolAnti_not_nonneg, reflection-positivity for the link-reflection Gram kernel and the beta < 0 remark, and wilson-plaquette by both Wilson kernels. The rationales also run past 2-4 sentences, as wave 1's did, and both earlier audits accepted that.",
+            "fix": "No change required."
+          }
+        ],
+        "summary": "I audited the shard read-only in /home/mischa/projects/PhysProof at HEAD 1b787c6a04d9279f7cc454d5af729be79507563d. The only things I ran were sha256sum, wc, git diff, show and status, grep, and scripts/check-glossary-coverage.py --json (no --output). Its stdout went to /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-quizzical-gagarin-a90105/4ef3715f-65df-4268-acc4-221582d92663/scratchpad/cov-kj.json, outside the tree. I wrote nothing in the tree. All five checks pass, and I found no issue of low severity or above.\n\n1. Hashes and line counts: all five sha256 values and line counts match on main (810, 510, 887, 801, 551). git show also gives the same hashes at d6d32dd1c, c81888fca and aa90414ac. Between aa90414ac and 1b787c6a0, git diff is empty for PhysProof/, PhysProof.lean, both glossary data files, the checker and META/glossary-new-concepts-2026-11-16, and git status shows none of these paths as modified.\n\n2. Concept ids:\n- All 26 distinct required ids exist in dashboard/src/data/glossary-entries.json (637 entries). There are 37 mentions; compact-operator appears 4 times, and eigenvalue-eigenvector, symmetric-operator, spectral-gap and measure-theory 3 times each.\n- All five pending ids exist under META/glossary-new-concepts-2026-11-16/*/entries/ and none is applied yet: jentzsch-theorem (3 modules), l2-function-space (4), haar-measure, spectrum-condition and fourier-transform (1 each).\n- None of the five missing ids exists in either place. Every nearest_existing id exists.\n- Wave 1 already proposed integral-kernel-operator (session-qft, session-other), trace-class-operator (session-other) and temporal-gauge (session-qft). Its realification-real-structure (lie-su-gut) and titchmarsh-lerch-uniqueness (freefield-b) are where the shard says.\n\n3. Concept choice: each list matches what the main statements use, and the lists agree with the wave-1 records for ContinuousKernelCompact, JentzschSimplicity, TransferMatrixL2, WilsonGramPerronFrobenius and ForwardConeLaplace. Using pending l2-function-space instead of lp-space is correct, because lp-space is the sequence space l2. The quoted entry texts for trace, characteristic-function and the pending jentzsch-theorem match what the notes say about them, including the out-of-date 'at this revision' sentence.\n\n4. Rationales against the theorem statements:\n- ContinuousKernelJentzsch: positivity improvement uses no T2, symmetry or second countability. The ground-state, power-decay and normalized-power theorems take [T2Space] [SecondCountableTopology] [NeZero mu] and hsymm. Each mutant refutes the target the rationale names. Every declaration has an assert_pure_kernel guard.\n- ContinuousKernelHilbertSchmidt: RCLike, no T2. The bound holds along every orthonormal family. The basis-free equality is with the iterated integral. IsHilbertSchmidt and IsTraceClass are defined over C only (HilbertSchmidt.lean lines 174 and 199). The control not_sum_norm_sq_le_half shows the constant cannot be halved, and Indiscrete2 is one-dimensional.\n- RealComplexL2Jentzsch: kernelOperator_ofReal_jentzsch_uniformGap (lines 598-611) takes T2, second countability, hK, hsym, hne and hPI, as the rationale now says. The negative controls are described correctly.\n- KernelTransferJentzsch: wilsonKineticAction is the sum of 1 - normalizedTrace(U_l V_l^-1), where normalizedTrace = (1/N) Re tr. WilsonTransferL2.kernel is exp(-beta wilsonGibbsAction(torusPlaquettes 4 4)(glue nu X Y)). For the complex operators only compactness is proved. Its three mutants, boolAnti_not_nonneg and the guards over every declaration all check out.\n- ForwardConeLaplaceUniqueness: the 'three kinds of data' match the header. The Schwinger slice requires x 0 = 0 and tau > 0. support_hypothesis_load_bearing_uniqueness drops cone support for one measure, using pastHeavy, which has mass 2.\n\nThe shard's further claims also check out:\n- the duplicate names (five shared short names in CKJ and KTJ; ofRealKernel defined twice; integral_pos_of_nonneg_of_ne_zero also in WilsonTransferL2Real and WilsonTemporalGroundState; integrable_kernel_mul also in WilsonTransferL2Real);\n- that only PhysProof.lean imports any of the five modules;\n- that no ground state is stated for a complex transfer operator;\n- the WilsonTemporalGroundState header remark;\n- the domain-record quotes, and the fact that the Constructive terms omit compact-operator, eigenvalue-eigenvector and spectral-gap.\n\n5. Coverage: the mods list has exactly these five paths, and each appears once. The checker reports 30 coverage errors, all new-module-review, and new_domains = []. The five paths are among the 30, and none is in module_inventory. PhysProof/Analysis, PhysProof/Analysis/ComplexAnalysis and PhysProof/Physics/QFT/Constructive all have source_domains records.\n\nThree advisory notes only: the RealComplexL2Jentzsch wording 'holds unchanged', the optional mutation-testing concept, and the long concept list and rationale length that were already accepted."
+      }
+    ]
+  },
+  "integration": {
+    "coverage_map_changes": [
+      "append every new_modules[].path to module_inventory in dashboard/src/data/glossary-coverage.json"
+    ],
+    "pending_concepts_note": "pending_concepts name ids from the unapplied wave-2 packages META/glossary-new-concepts-2026-11-16/; apply those packages first or alongside.",
+    "blocked_on": "the dashboard pre-commit build gate needs Node, which is broken on the host (libsimdjson.so.36 missing)"
+  }
+}
