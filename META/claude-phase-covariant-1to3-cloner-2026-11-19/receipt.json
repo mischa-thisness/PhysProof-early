@@ -1,0 +1,512 @@
+{
+ "task": "claude-phase-covariant-1to3-cloner-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/phase-covariant-1to3-cloner-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/Quantum/PhaseCovariantCloning.lean",
+   "sha256": "6856aad5e8d9afddb8dd712b1ff1c47032a92e5159517f5fde0fb08aa94d2057",
+   "lines": 864
+  }
+ ],
+ "premise_check": {
+  "hand_calculation": "For psi = a|0> + b|1> mapped to a|W> + b|Wbar>, the qubit-1 marginal is [[(2|a|^2+|b|^2)/3, (2/3) a conj b],[conj, (|a|^2+2|b|^2)/3]] (recomputed by hand, then proved as marginal1_apply). F = (2/3)(|a|^2+|b|^2)^2 + (2/3)|a|^2|b|^2; unit: 2/3 + (2/3)|a|^2|b|^2 = 2/3 + (1-z^2)/6 with z = |a|^2-|b|^2. Equator 5/6, poles 2/3, sphere average 2/3 + (1/6)(2/3) = 7/9. All premises of the work item confirmed.",
+  "concrete_instances": "a=(1+i)/2, b=(1-i)/2 gives 5/6; Bloch theta=0 gives 2/3; theta=pi/6 gives 17/24 (in-file examples).",
+  "circularity_and_conditional_form": "No hypothesis restates a conclusion. Equatorial theorems take |a|^2=|b|^2=1/2 (which imply unit norm); unit theorems take |a|^2+|b|^2=1; the closed forms (marginal1_apply, marginal1_mixture, qform_marginal1, cloneFidelity_eq, pcOutput_inner, pcOutput_phase_covariant) carry no hypothesis. Both latitude hypotheses are shown necessary by in-file negative controls.",
+  "in_tree_search": "grep of /home/mischa/projects/PhysProof/PhysProof for phase-covariant, economical, W-state, Dicke and 1->3 cloner constructions: none outside QuantumCloningTest (cited law only). BuzekHillery.lean (1->2 universal) is reused for the equatorial matrix coincidence, not reproved. Mathlib used for integral_sin, integral_sin_pow_three, integral_pow, PosSemidef.add/smul/diagonal, posSemidef_vecMulVec_self_star.",
+  "verdict": "premise true; result not already in tree"
+ },
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-phase-covariant-1to3-cloner-2026-11-19 .scratch-work/S1.lean",
+   "exit_code": 0,
+   "output_tail": "(prototype of marginals, mixture and PSD; earlier runs failed on: missing ComplexOrder import (PartialOrder C), simp normal form of vecMulVec on cons vectors, 0 <= 2/3 in C needing Complex.le_def; all fixed, final run empty output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-phase-covariant-1to3-cloner-2026-11-19 .scratch-work/S2.lean",
+   "exit_code": 0,
+   "output_tail": "(fidelity, iff characterizations, Bloch parametrization, sphere and latitude integrals; one earlier failure: positivity on a non-positivity goal, replaced by nlinarith; final run empty output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-phase-covariant-1to3-cloner-2026-11-19 .scratch-work/S3.lean",
+   "exit_code": 0,
+   "output_tail": "(isometry, phase covariance, Buzek-Hillery coincidence, GHZ control, Validation bridge; one earlier failure: plain ring inside first never fails (falls back to ring_nf) and blocked the linear_combination branches; replaced by ring1; final run empty output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-phase-covariant-1to3-cloner-2026-11-19 PhysProof/Physics/Quantum/PhaseCovariantCloning.lean --olean",
+   "exit_code": 1,
+   "output_tail": "PhaseCovariantCloning.lean:139:0: error: invalid 'import' command, it must be used in the beginning of the file (module docstring was placed before imports; moved after)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-phase-covariant-1to3-cloner-2026-11-19 PhysProof/Physics/Quantum/PhaseCovariantCloning.lean --olean",
+   "exit_code": 1,
+   "output_tail": "error(lean.synthInstanceFailed): failed to synthesize instance of type class PartialOrder C (line 328) ... error: assert_pure_kernel failed: 'PhysProof.Quantum.PhaseCovariantCloning.marginal1_isHermitian' depends on non-standard axiom(s) [sorryAx] (fixed by open scoped ComplexOrder in)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-phase-covariant-1to3-cloner-2026-11-19 PhysProof/Physics/Quantum/PhaseCovariantCloning.lean --olean",
+   "exit_code": 0,
+   "output_tail": "#check and #print axioms output only; 10 #print axioms lines all [propext, Classical.choice, Quot.sound]; no errors, no warnings; 56 assert_pure_kernel guards pass (final run after docstring edits, file sha256 as in files)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-phase-covariant-1to3-cloner-2026-11-19 .scratch-work/AxiomAudit.lean",
+   "exit_code": 0,
+   "output_tail": "#print axioms for all 56 theorems: every one depends on exactly [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "axioms": {
+  "PhysProof.Quantum.PhaseCovariantCloning.inputProjector_eq_vecMulVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.pcOutput_eq_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.pcOutput_inner": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.wState_orthogonal_wBarState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.wState_norm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.wBarState_norm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.unit_input_bridge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.pcOutput_norm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_eq_marginal2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_eq_marginal3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_mixture": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_posSemidef": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_isHermitian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_trace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.qform_marginal1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.qform_marginal1_ofReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.qform_marginal1_eq_ofReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.qform_marginal2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.qform_marginal3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_unit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_unit_latitude": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_equatorial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.clones_equatorial_fidelity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_eq_five_sixths_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_le_five_sixths": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.two_thirds_le_cloneFidelity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_north": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_south": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_eq_two_thirds_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.not_forall_unit_cloneFidelity_eq_five_sixths": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.not_forall_half_cloneFidelity_eq_five_sixths": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.pcOutput_phase_covariant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_phase_covariant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_phase_invariant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.normSq_blochA": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.normSq_blochB": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.bloch_unit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_bloch": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_bloch_latitude": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_equator_phase": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.blochAverage": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.latitudeAverage": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_eq_buzekHillery_cloneA": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_eq_buzekHillery_cloneA_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.qform_ghzMarginal1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.ghz_equatorial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.ghz_north": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.equatorial_eq_phaseCovariantFidelityOdd": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.blochAverage_eq_wernerUniversalFidelity_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.pole_lt_wernerUniversalFidelity_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.not_universal_at_werner": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.equatorial_mem_sciarrino_interval": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.equatorial_mem_sciarrino_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.PhaseCovariantCloning.phase_covariant_1to3_achievability_matches_derived": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "guards": "56 assert_pure_kernel lines, one per public theorem (import PhysProof.Util.AssertPureKernel; no AxiomCarriers or AssertNativeCount in the transitive PhysProof imports, checked by an import-closure script).",
+ "controls": [
+  {
+   "name": "not_forall_unit_cloneFidelity_eq_five_sixths",
+   "kind": "in-file theorem (drop equatorial hypothesis)",
+   "expected": "5/6 fails on some unit input (north pole gives 2/3)",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "not_forall_half_cloneFidelity_eq_five_sixths",
+   "kind": "in-file theorem (drop second latitude hypothesis)",
+   "expected": "|a|^2=1/2 alone does not give 5/6 (a=(1+i)/2, b=0 gives 1/6)",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "not_universal_at_werner",
+   "kind": "in-file theorem (universal claim)",
+   "expected": "the map does not reach 7/9 on every unit input",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "ghz_equatorial / ghz_north",
+   "kind": "in-file contrast map (basis-copying |0>->|000>, |1>->|111>)",
+   "expected": "1/2 on the equator, 1 at the pole: opposite trade-off to the W-map",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "marginal1_eq_buzekHillery_cloneA_iff (reverse direction)",
+   "kind": "in-file iff",
+   "expected": "the 1->3 and 1->2 clones differ off the equator",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "M0_positive_control",
+   "kind": "compile (same harness, true statements)",
+   "expected": "compile",
+   "observed": "exit 0"
+  },
+  {
+   "name": "M1_five_sixths_at_pole",
+   "kind": "compile-fail mutant (drop equatorial hypothesis)",
+   "expected": "fail",
+   "observed": ".scratch-work/mut/M1.lean:4:39: error: unsolved goals\n⊢ False"
+  },
+  {
+   "name": "M2_flip_inequality",
+   "kind": "compile-fail mutant (5/6 as lower bound, at the pole)",
+   "expected": "fail",
+   "observed": ".scratch-work/mut/M2.lean:4:45: error: unsolved goals\n⊢ False"
+  },
+  {
+   "name": "M3_average_equals_five_sixths",
+   "kind": "compile-fail mutant (average confused with equatorial value)",
+   "expected": "fail",
+   "observed": ".scratch-work/mut/M3.lean:5:68: error: unsolved goals\n⊢ False"
+  },
+  {
+   "name": "M4_drop_hb",
+   "kind": "compile-fail mutant (a=(1+i)/2, b=0)",
+   "expected": "fail",
+   "observed": ".scratch-work/mut/M4.lean:4:59: error: unsolved goals\nha : Complex.normSq ((1 + Complex.I) / 2) = 1 / 2\n⊢ False"
+  },
+  {
+   "name": "M5_ghz_reaches_five_sixths",
+   "kind": "compile-fail mutant (wrong map)",
+   "expected": "fail",
+   "observed": ".scratch-work/mut/M5.lean:5:44: error: unsolved goals\na b : ℂ\nha : Complex.normSq a = 1 / 2\nhb : Complex.normSq b = 1 / 2\n⊢ False"
+  },
+  {
+   "name": "M6_buzek_hillery_coincidence_at_pole",
+   "kind": "compile-fail mutant (coincidence off the equator)",
+   "expected": "fail",
+   "observed": ".scratch-work/mut/M6.lean:4:71: error: unsolved goals\n⊢ False"
+  },
+  {
+   "name": "M7_average_equals_werner_two",
+   "kind": "compile-fail mutant (wrong Werner instance, 5/6)",
+   "expected": "fail",
+   "observed": ".scratch-work/mut/M7.lean:6:57: error: unsolved goals\n⊢ False"
+  },
+  {
+   "name": "M8_universal_seven_ninths",
+   "kind": "compile-fail mutant (7/9 lower bound on all unit inputs)",
+   "expected": "fail",
+   "observed": ".scratch-work/mut/M8.lean:7:2: error: linarith failed to find a contradiction\na b : ℂ\nh : Complex.normSq a + Complex.normSq b = 1\na✝ : 2 / 3 + 2 / 3 * Complex.normSq a * Complex.normSq b < 7 / 9\n⊢ False\nfailed\n(tactic failure, not a reduction to False; the falsity itself is the in-file theorem not_universal_at_werner)"
+  }
+ ],
+ "declarations": [
+  "PhysProof.Quantum.PhaseCovariantCloning.pcOutput",
+  "PhysProof.Quantum.PhaseCovariantCloning.wState",
+  "PhysProof.Quantum.PhaseCovariantCloning.wBarState",
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1",
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal2",
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal3",
+  "PhysProof.Quantum.PhaseCovariantCloning.qform",
+  "PhysProof.Quantum.PhaseCovariantCloning.inputProjector",
+  "PhysProof.Quantum.PhaseCovariantCloning.inputProjector_eq_vecMulVec",
+  "PhysProof.Quantum.PhaseCovariantCloning.pcOutput_eq_add",
+  "PhysProof.Quantum.PhaseCovariantCloning.pcOutput_inner",
+  "PhysProof.Quantum.PhaseCovariantCloning.wState_orthogonal_wBarState",
+  "PhysProof.Quantum.PhaseCovariantCloning.wState_norm",
+  "PhysProof.Quantum.PhaseCovariantCloning.wBarState_norm",
+  "PhysProof.Quantum.PhaseCovariantCloning.unit_input_bridge",
+  "PhysProof.Quantum.PhaseCovariantCloning.pcOutput_norm",
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_eq_marginal2",
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_eq_marginal3",
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_apply",
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_mixture",
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_posSemidef",
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_isHermitian",
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_trace",
+  "PhysProof.Quantum.PhaseCovariantCloning.qform_marginal1",
+  "PhysProof.Quantum.PhaseCovariantCloning.qform_marginal1_ofReal",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_eq",
+  "PhysProof.Quantum.PhaseCovariantCloning.qform_marginal1_eq_ofReal",
+  "PhysProof.Quantum.PhaseCovariantCloning.qform_marginal2",
+  "PhysProof.Quantum.PhaseCovariantCloning.qform_marginal3",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_unit",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_unit_latitude",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_equatorial",
+  "PhysProof.Quantum.PhaseCovariantCloning.clones_equatorial_fidelity",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_eq_five_sixths_iff",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_le_five_sixths",
+  "PhysProof.Quantum.PhaseCovariantCloning.two_thirds_le_cloneFidelity",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_north",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_south",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_eq_two_thirds_iff",
+  "PhysProof.Quantum.PhaseCovariantCloning.not_forall_unit_cloneFidelity_eq_five_sixths",
+  "PhysProof.Quantum.PhaseCovariantCloning.not_forall_half_cloneFidelity_eq_five_sixths",
+  "PhysProof.Quantum.PhaseCovariantCloning.pcOutput_phase_covariant",
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_phase_covariant",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_phase_invariant",
+  "PhysProof.Quantum.PhaseCovariantCloning.blochA",
+  "PhysProof.Quantum.PhaseCovariantCloning.blochB",
+  "PhysProof.Quantum.PhaseCovariantCloning.normSq_blochA",
+  "PhysProof.Quantum.PhaseCovariantCloning.normSq_blochB",
+  "PhysProof.Quantum.PhaseCovariantCloning.bloch_unit",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_bloch",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_bloch_latitude",
+  "PhysProof.Quantum.PhaseCovariantCloning.cloneFidelity_equator_phase",
+  "PhysProof.Quantum.PhaseCovariantCloning.blochAverage",
+  "PhysProof.Quantum.PhaseCovariantCloning.latitudeAverage",
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_eq_buzekHillery_cloneA",
+  "PhysProof.Quantum.PhaseCovariantCloning.marginal1_eq_buzekHillery_cloneA_iff",
+  "PhysProof.Quantum.PhaseCovariantCloning.ghzOutput",
+  "PhysProof.Quantum.PhaseCovariantCloning.ghzMarginal1",
+  "PhysProof.Quantum.PhaseCovariantCloning.qform_ghzMarginal1",
+  "PhysProof.Quantum.PhaseCovariantCloning.ghz_equatorial",
+  "PhysProof.Quantum.PhaseCovariantCloning.ghz_north",
+  "PhysProof.Quantum.PhaseCovariantCloning.equatorial_eq_phaseCovariantFidelityOdd",
+  "PhysProof.Quantum.PhaseCovariantCloning.blochAverage_eq_wernerUniversalFidelity_three",
+  "PhysProof.Quantum.PhaseCovariantCloning.pole_lt_wernerUniversalFidelity_three",
+  "PhysProof.Quantum.PhaseCovariantCloning.not_universal_at_werner",
+  "PhysProof.Quantum.PhaseCovariantCloning.equatorial_mem_sciarrino_interval",
+  "PhysProof.Quantum.PhaseCovariantCloning.equatorial_mem_sciarrino_band",
+  "PhysProof.Quantum.PhaseCovariantCloning.phase_covariant_1to3_achievability_matches_derived"
+ ],
+ "root_import": "PhysProof.Physics.Quantum.PhaseCovariantCloning",
+ "limitations": [
+  "Achievability only. That no phase-covariant 1->3 cloner exceeds 5/6 on the equator is the cited law phaseCovariantFidelityOdd (Fan-Matsumoto-Wang-Wadati PRA 65, 012304 (2002); D'Ariano-Macchiavello PRA 67, 042306 (2003)); its optimality proof stays open in QuantumCloningTest.lean.",
+  "wernerUniversalFidelity 3 = 7/9 is Werner's cited universal optimum. The equality of this map's sphere average with 7/9 is an equality of numbers; the reading 'the rotation-twirled map saturates the universal 1->3 bound' needs the twirling argument and Werner's theorem, neither formalized.",
+  "The sphere average is defined by the spherical-coordinate formula (1/4pi) int_0^{2pi} int_0^pi F sin(theta) dtheta dphi with a = cos(theta/2), b = e^{i phi} sin(theta/2); it is not derived from a measure on a sphere in Mathlib.",
+  "The map is an isometry C^2 -> C^8 (up to the disclosed factor 3). Its extension to a unitary, and its action as a channel on mixed inputs, are standard and not formalized. Fidelity is the pure-input overlap <psi|rho|psi>.",
+  "The Sciarrino comparison places an ideal value beside a cited experimental interval (0.833 +- 0.02); the experiment's apparatus is not modelled.",
+  "The module imports PhysProof.Validation.QuantumCloningTest so the bridge theorems name the in-tree objects; edges touching Validation are exempt from the architecture-layer gate, but QuantumCloningTest can no longer import this module without moving the bridge section.",
+  "Mathlib.Basic.Complex.Basic is imported under its current name (BuzekHillery.lean still uses the deprecated Mathlib.Data.Complex.Basic)."
+ ],
+ "uncertainty": "Low for the mathematics (every statement kernel-checked, pure kernel). Moderate for attribution: the ancilla-free W-map is the standard economical form for M = 3, but no literature claim is relied on; citations are the ones already in QuantumCloningTest.lean. The pre-commit sorry-db guard printed a WARN about .sorry-db drift on commit; this branch does not touch .sorry-db and adds no sorry.",
+ "events_emitted": 9,
+ "events_note": "9 cognitive events via scripts/emit.sh (strategy, discovery, error, explain d1, connection d1, discovery (correction of the connection event's wording), pattern, struggle d1 (emit.sh warned the type is deprecated in favour of stuck), proved d2). emit.sh added one automatic 'figure' celebration event after the proved event; not counted."
+}
