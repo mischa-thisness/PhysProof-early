@@ -1,0 +1,10 @@
+
+#print axioms tlc_n1
+#print axioms tlb_n4
+-- mutant: tighten lower bound of an atom beyond truth (true log = -6.7512528)
+theorem mutant_atom :
+    (-67512520 / 10000000 : ℝ) ≤ Real.log (281703 / 240892516 : ℝ) ∧ Real.log (281703 / 240892516 : ℝ) ≤ (-33756263 / 5000000 : ℝ) :=
+  log_bounds_of_series (x := (-11892839 / 60223129 : ℝ)) (ax := (11892839 / 60223129 : ℝ)) 10 9
+    (by rw [abs_of_neg (by norm_num)]; norm_num) (by norm_num) (by norm_num)
+    (by norm_num [Finset.sum_range_succ]) (by norm_num [Finset.sum_range_succ])
+end ScratchQCD
