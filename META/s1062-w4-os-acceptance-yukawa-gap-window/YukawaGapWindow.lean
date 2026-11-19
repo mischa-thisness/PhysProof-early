@@ -40,7 +40,8 @@ the Yukawa family: a failing control on a nonzero input that passes at smaller r
    `os.hasMassGap Δ ↔ 0 < Δ` for every legacy `OSTheory`.
 3. `yukawa_gapWindow_eq_freeWightman`: for `m > 0` and every real `Δ`, the Yukawa bundle at
    mass `2πm` holds at rate `Δ` exactly when `(WightmanTie.freeWightman m hm).hasMassGap Δ`.
-   Both sides are `0 < Δ ∧ Δ ≤ 2πm` (item 1 and `WightmanTie.freeWightman_hasMassGap_iff`).
+   Both sides are `0 < Δ ∧ Δ ≤ 2πm` (theorem 1 here and
+   `WightmanTie.freeWightman_hasMassGap_iff`).
    Scope: this is an equality of two sets of rates for one model. `hasMassGap` reads only the
    theory's stored energy spectral measure, and the in-tree tie
    (`FreeScalarSchwartzTie.freeScalar_schwartzTwoPointTie`) constrains the vacuum and the
@@ -48,14 +49,15 @@ the Yukawa family: a failing control on a nonzero input that passes at smaller r
 
 ## Acceptance table (section 2 of `docs/STATEMENT-REPAIRS.md`)
 
-The examples at the end of the file instantiate each row.
+The examples at the end of the file instantiate items 1-3 and the O(4) note.
 
 * Item 1, domain test: met in-tree (`SchwartzTestFunctions.lean`: `integral_ne_zero`,
   `integral_translate`, `unitBump_not_coboundary`). Instantiated at every order `n`.
 * Item 2, inhabited model with a nonzero correlation, satisfying and failing gap controls:
   met here at the claimed two-point scope (`SchwartzEuclideanTwoPoint`: `S₁`, `S₂` only).
-  Three naive variants are refuted in the kernel: the legacy shape `↔ 0 < m'`, the strict
-  window `m' < M`, and "a gapped `T` is gapped at every positive rate".
+  Three naive variants are refuted in the kernel: on the Yukawa input at mass 1, the legacy
+  shape `↔ 0 < m'` and the strict window `m' < 1`; over all inputs, "a gapped `T` is gapped
+  at every positive rate".
 * Item 3, legacy collapse preserved: met in-tree (`OSTheoryCollapse.lean`). Instantiated,
   next to the repaired bundle's failure at a positive rate.
 * Item 4, consumer inventory and joint signature review: not a Lean item. A dated inventory
@@ -185,7 +187,8 @@ example (n : ℕ) : PhysProof.OSSchwartz.integral n ≠ 0 ∧
 /-- Item 2 (satisfying and failing control on one nonzero input). `yukawaSchwartzTwoPoint 1`
 is not the zero input, has a strictly positive reflection-positive correlation, passes the
 bundle at the rates `1/2` and `1` (the window's top), and fails it at the rate `2`. The
-degenerate in-tree control fails at every rate. -/
+degenerate in-tree control (`not_schwartzOSMassGapHypotheses_zero`, which holds at every rate)
+is shown at rate `1`. -/
 example : yukawaSchwartzTwoPoint 1 one_pos ≠ zeroSchwartzTwoPoint ∧
     0 < (yukawaSchwartzTwoPoint 1 one_pos).S₂
       (timeReflect positiveTimeWitness) positiveTimeWitness ∧
