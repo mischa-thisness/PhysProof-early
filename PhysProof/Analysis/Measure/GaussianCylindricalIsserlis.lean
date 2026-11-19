@@ -20,6 +20,8 @@ reads off the first and second moments of the smeared values `ω ↦ ω f` under
 `ν` on `WeakDual ℝ E` (cylinder σ-algebra) that extends it: `∫ ω f dν = 0` and
 `∫ ω f · ω g dν = B f g`. This module computes the fourth moments: the four-point function is
 the sum, over the three ways of pairing four points, of products of two-point functions.
+Layer 4 of the charter lists Wick ordering on Gaussian random fields "and the standard
+computation rules"; this module supplies the three- and four-point rules, not `:φⁿ:`.
 
 ## Main results
 
@@ -38,7 +40,12 @@ semidefinite, and the Gaussian is centred):
 * `integral_eval_pow_three_of_extends_gaussian`: `∫ (ω f)³ dν = 0`;
 * `integral_eval_mul_four_of_extends_gaussian` (**Isserlis, four points**):
   `∫ ω f₁ · ω f₂ · ω f₃ · ω f₄ dν = B f₁ f₂ · B f₃ f₄ + B f₁ f₃ · B f₂ f₄ + B f₁ f₄ · B f₂ f₃`;
-* `integral_eval_mul_three_of_extends_gaussian`: `∫ ω f₁ · ω f₂ · ω f₃ dν = 0`.
+* `integral_eval_mul_four_eq_pairings_of_extends_gaussian`: the same with each `B fᵢ fⱼ`
+  replaced by the second moment `∫ ω fᵢ · ω fⱼ dν`, so the connected four-point function of
+  `ν` vanishes;
+* `integral_eval_mul_three_of_extends_gaussian`: `∫ ω f₁ · ω f₂ · ω f₃ dν = 0`;
+* `integral_eval_sq_mul_sq_of_orthogonal`: if `B f g = 0`, then
+  `∫ (ω f)² (ω g)² dν = (∫ (ω f)² dν) (∫ (ω g)² dν)`.
 
 The mixed moments come from the diagonal ones by polarization. Each `ω` is linear, so for
 `S ⊆ {1,2,3,4}` the value `ω (∑_{i ∈ S} fᵢ)` is `∑_{i ∈ S} ω fᵢ`, and the inclusion–exclusion
@@ -47,8 +54,10 @@ terms, `S` encoded as `Bool × Bool × Bool × Bool`) turns the four-point integ
 sum of sixteen fourth powers, each integrable. Integrating term by term and applying the
 fourth-moment formula gives `∑_S (-1)^(4-|S|) · 3 · B(g_S, g_S)²` with `g_S = ∑_{i ∈ S} fᵢ`, and
 expanding `B` bilinearly and using its symmetry this is `24 (B₁₂B₃₄ + B₁₃B₂₄ + B₁₄B₂₃)`
-(`sum_sign_mul_three_mul_sq`). The symmetry of `B` is used there: without it the right-hand
-side would be the symmetrization of the three pairings.
+(`sum_sign_mul_three_mul_sq`). The symmetry of `B` is used there: the polarized sum depends
+only on the quadratic form `g ↦ B g g`, which does not see the antisymmetric part of `B`, and
+the control `sum_sign_mul_three_mul_sq_asymmForm` shows the identity failing for a
+non-symmetric form.
 
 Instances:
 
@@ -70,13 +79,18 @@ Instances:
   identity is not implied by the two-point function, and
   `not_extends_gaussian_rademacherDual` uses `integral_eval_pow_four_of_extends_gaussian` to
   show that this measure extends no Gaussian of variance `1`; unconditional form
-  `not_forall_integral_eval_pow_four_of_second_moment`.
+  `not_forall_integral_eval_pow_four_of_second_moment`. In the form without `B`,
+  `integral_eval_mul_four_ne_pairings_rademacherDual`: its four-point function `1` is not the
+  `3` that the pairings of its own second moments give.
 * `integral_id_pow_four_gaussianReal_one_ne_one` and
   `not_forall_integral_id_pow_four_eq_sq` (the mutant "coefficient `1` instead of `3`"):
   `∫ x⁴ d(gaussianReal 0 1) = 3 ≠ 1`; on the weak dual,
   `not_forall_integral_eval_pow_four_eq_sq_whiteNoise`.
 * `not_forall_two_pairings_whiteNoise` (all three pairings are needed): for white noise at
   `f₁ = f₂ = f₃ = f₄ = δ₀` the four-point function is `3`, while two pairings give `2`.
+* `sum_sign_mul_three_mul_sq_asymmForm` (the symmetry hypothesis of the bilinear identity does
+  work): for the non-symmetric form `x.1 · y.2` on `ℝ × ℝ` at `(e₁, e₁, e₂, e₂)` the polarized
+  sum is `12` and `24` times the three pairings is `48`.
 
 ## Scope and what is not proved
 
@@ -86,9 +100,10 @@ Instances:
 * The Gaussian is centred (the `gaussian` of `GaussianCylindrical.lean` has mean zero). No
   statement is made for Gaussians with a mean.
 * The four-point formula is a statement about integrals; it is not a statement of the
-  independence of the white-noise coordinates. `integral_eval_unitSeq_sq_mul_sq_whiteNoise`
-  (`E[X²Y²] = E[X²] E[Y²]` for two distinct coordinates) is consistent with independence at
-  fourth order and does not prove it.
+  independence of the white-noise coordinates. `integral_eval_sq_mul_sq_of_orthogonal` and
+  `integral_eval_unitSeq_sq_mul_sq_whiteNoise` (`E[X²Y²] = E[X²] E[Y²]` for two
+  `B`-orthogonal directions) are consistent with independence at fourth order and do not
+  prove it.
 * This is the analysis layer only: nothing here concerns a free field, Schwartz space,
   renormalization or Yang–Mills. The σ-algebra on `WeakDual ℝ E` is the cylinder σ-algebra of
   `CylindricalBasic.lean`.
@@ -342,6 +357,23 @@ theorem integral_eval_mul_four_of_extends_gaussian {ν : Measure (WeakDual ℝ E
     exact sum_sign_mul_three_mul_sq B hsymm f₁ f₂ f₃ f₄
   linarith
 
+/-- **The four-point function is fixed by the two-point function of `ν` itself.** If `ν`
+extends `gaussian B`, then
+`∫ ω f₁ ω f₂ ω f₃ ω f₄ dν = E₁₂ E₃₄ + E₁₃ E₂₄ + E₁₄ E₂₃` with `Eᵢⱼ = ∫ ω fᵢ · ω fⱼ dν`: the
+connected (truncated) four-point function of a centred Gaussian vanishes. This is
+`integral_eval_mul_four_of_extends_gaussian` with `B fᵢ fⱼ` rewritten as `Eᵢⱼ`
+(`integral_eval_mul_eval_of_extends_gaussian`). It fails for the non-Gaussian
+`rademacherDual`, where at `f₁ = f₂ = f₃ = f₄ = 1` the left side is `1` and the right side `3`
+(`integral_eval_mul_four_ne_pairings_rademacherDual`). -/
+theorem integral_eval_mul_four_eq_pairings_of_extends_gaussian {ν : Measure (WeakDual ℝ E)}
+    (hν : Extends ν (gaussian B hsymm hpos)) (f₁ f₂ f₃ f₄ : E) :
+    ∫ ω, ω f₁ * ω f₂ * ω f₃ * ω f₄ ∂ν =
+      (∫ ω, ω f₁ * ω f₂ ∂ν) * (∫ ω, ω f₃ * ω f₄ ∂ν) +
+        (∫ ω, ω f₁ * ω f₃ ∂ν) * (∫ ω, ω f₂ * ω f₄ ∂ν) +
+          (∫ ω, ω f₁ * ω f₄ ∂ν) * (∫ ω, ω f₂ * ω f₃ ∂ν) := by
+  simp only [integral_eval_mul_eval_of_extends_gaussian B hsymm hpos hν]
+  exact integral_eval_mul_four_of_extends_gaussian B hsymm hpos hν f₁ f₂ f₃ f₄
+
 /-- **The three-point function of a centred Minlos Gaussian vanishes**: if `ν` extends
 `gaussian B`, then `∫ ω f₁ · ω f₂ · ω f₃ dν = 0`. Polarization over the eight subsets of
 `{1,2,3}` and `integral_eval_pow_three_of_extends_gaussian`. -/
@@ -358,6 +390,21 @@ theorem integral_eval_mul_three_of_extends_gaussian {ν : Measure (WeakDual ℝ 
     simp only [integral_const_mul, integral_eval_pow_three_of_extends_gaussian B hsymm hpos hν,
       mul_zero, Finset.sum_const_zero]
   linarith
+
+/-- **Fourth-order factorization for `B`-orthogonal directions.** If `ν` extends `gaussian B`
+and `B f g = 0`, then
+`∫ (ω f)² (ω g)² dν = (∫ (ω f)² dν) · (∫ (ω g)² dν)`, written with products
+`ω f · ω f · ω g · ω g`: of the three pairings in `integral_eval_mul_four_of_extends_gaussian`
+the two that pair `f` with `g` vanish, and the remaining one is the product of the second
+moments (`integral_eval_mul_eval_of_extends_gaussian`). This is one fourth-order identity that
+independent variables satisfy; it does not prove that `ω f` and `ω g` are independent. -/
+theorem integral_eval_sq_mul_sq_of_orthogonal {ν : Measure (WeakDual ℝ E)}
+    (hν : Extends ν (gaussian B hsymm hpos)) {f g : E} (hfg : B f g = 0) :
+    ∫ ω, ω f * ω f * ω g * ω g ∂ν = (∫ ω, ω f * ω f ∂ν) * ∫ ω, ω g * ω g ∂ν := by
+  rw [integral_eval_mul_four_of_extends_gaussian B hsymm hpos hν,
+    integral_eval_mul_eval_of_extends_gaussian B hsymm hpos hν,
+    integral_eval_mul_eval_of_extends_gaussian B hsymm hpos hν, hfg]
+  ring
 
 end Gaussian
 
@@ -385,8 +432,9 @@ theorem integral_eval_unitSeq_pow_four_whiteNoise (n : ℕ) :
   rw [integral_eval_pow_four_of_extends_gaussian _ _ _ hν, ell2Cov_unitSeq]
   norm_num
 
-/-- For two distinct white-noise coordinates, `∫ ω(δₘ)² ω(δₙ)² dν = 1 = E[ω(δₘ)²] E[ω(δₙ)²]`:
-the two cross pairings vanish by orthogonality and the remaining one is `1 · 1`. -/
+/-- For two distinct white-noise coordinates, `∫ ω(δₘ)² ω(δₙ)² dν = 1`: the two cross pairings
+vanish (`ell2Cov δₘ δₙ = 0`) and the remaining one is `ell2Cov δₘ δₘ · ell2Cov δₙ δₙ = 1 · 1`,
+the product of the second moments (`integral_eval_sq_mul_sq_of_orthogonal`). -/
 theorem integral_eval_unitSeq_sq_mul_sq_whiteNoise {m n : ℕ} (hmn : m ≠ n) :
     ∫ ω, ω (unitSeq m) * ω (unitSeq m) * ω (unitSeq n) * ω (unitSeq n) ∂ν = 1 := by
   rw [integral_eval_mul_four_whiteNoise hν]
@@ -486,6 +534,21 @@ theorem integral_eval_one_pow_four_rademacherDual :
   rw [h, scaledMul_apply]
   norm_num
 
+/-- **Control: the connected four-point function of the Rademacher law does not vanish.** At
+`f₁ = f₂ = f₃ = f₄ = 1`, `∫ ω 1 · ω 1 · ω 1 · ω 1 = 1` while the three pairings of its own
+second moments give `3`, so the conclusion of
+`integral_eval_mul_four_eq_pairings_of_extends_gaussian` fails for this non-Gaussian law. -/
+theorem integral_eval_mul_four_ne_pairings_rademacherDual :
+    ∫ ω, ω 1 * ω 1 * ω 1 * ω 1 ∂rademacherDual = 1 ∧
+      (∫ ω, ω 1 * ω 1 ∂rademacherDual) * (∫ ω, ω 1 * ω 1 ∂rademacherDual) +
+        (∫ ω, ω 1 * ω 1 ∂rademacherDual) * (∫ ω, ω 1 * ω 1 ∂rademacherDual) +
+          (∫ ω, ω 1 * ω 1 ∂rademacherDual) * (∫ ω, ω 1 * ω 1 ∂rademacherDual) = 3 := by
+  constructor
+  · rw [integral_rademacherDual (fun x => x * x * x * x) (by fun_prop)]
+    norm_num
+  · rw [integral_eval_one_sq_rademacherDual, scaledMul_apply]
+    norm_num
+
 /-- **The fourth moment detects non-Gaussianity.** The Rademacher law on `WeakDual ℝ ℝ`
 has the two-point function of the variance-`1` Gaussian, yet it extends no Gaussian
 cylindrical measure of variance `1`: if it did, `integral_eval_pow_four_of_extends_gaussian`
@@ -552,6 +615,32 @@ theorem not_forall_two_pairings_whiteNoise :
   have h1 := h ν hν (unitSeq 0) (unitSeq 0) (unitSeq 0) (unitSeq 0)
   rw [integral_eval_mul_four_whiteNoise hν, ell2Cov_unitSeq] at h1
   norm_num at h1
+
+/-- A non-symmetric bilinear form on `ℝ × ℝ`: `asymmForm x y = x.1 · y.2`. -/
+def asymmForm : LinearMap.BilinForm ℝ (ℝ × ℝ) :=
+  (LinearMap.mul ℝ ℝ).compl₁₂ (LinearMap.fst ℝ ℝ ℝ) (LinearMap.snd ℝ ℝ ℝ)
+
+theorem asymmForm_apply (x y : ℝ × ℝ) : asymmForm x y = x.1 * y.2 := rfl
+
+/-- **Control: the symmetry hypothesis of `sum_sign_mul_three_mul_sq` does work.** For the
+non-symmetric form `asymmForm` and `(f₁, f₂, f₃, f₄) = (e₁, e₁, e₂, e₂)` the polarized sum
+`∑_S (-1)^(4-|S|) · 3 · B(g_S, g_S)²` is `12`, while `24` times the three pairings is `48`
+(`B e₁ e₂ = 1`, `B e₂ e₁ = B e₁ e₁ = B e₂ e₂ = 0`). The polarized sum only sees the
+quadratic form `B(g, g)`, hence only the symmetric part of `B`. -/
+theorem sum_sign_mul_three_mul_sq_asymmForm :
+    ∑ e : Bool × Bool × Bool × Bool, subsetSign e *
+        (3 * (asymmForm (subsetSum e ((1 : ℝ), (0 : ℝ)) (1, 0) (0, 1) (0, 1))
+          (subsetSum e ((1 : ℝ), (0 : ℝ)) (1, 0) (0, 1) (0, 1))) ^ 2) = 12 ∧
+      24 * (asymmForm (1, 0) (1, 0) * asymmForm (0, 1) (0, 1) +
+        asymmForm (1, 0) (0, 1) * asymmForm (1, 0) (0, 1) +
+        asymmForm (1, 0) (0, 1) * asymmForm (1, 0) (0, 1)) = 48 := by
+  constructor
+  · simp only [Fintype.sum_prod_type, Fintype.sum_bool, subsetSign, subsetSum, ite_true,
+      Bool.false_eq_true, ite_false, asymmForm_apply, Prod.fst_add, Prod.snd_add, Prod.fst_zero,
+      Prod.snd_zero]
+    norm_num
+  · simp only [asymmForm_apply]
+    norm_num
 
 end Controls
 
@@ -642,11 +731,17 @@ assert_pure_kernel GaussianCylindricalIsserlis.integral_rademacherDual
 assert_pure_kernel GaussianCylindricalIsserlis.integral_eval_one_sq_rademacherDual
 assert_pure_kernel GaussianCylindricalIsserlis.integral_eval_one_pow_four_rademacherDual
 assert_pure_kernel GaussianCylindricalIsserlis.not_extends_gaussian_rademacherDual
+assert_pure_kernel GaussianCylindricalIsserlis.integral_eval_mul_four_ne_pairings_rademacherDual
 assert_pure_kernel GaussianCylindricalIsserlis.not_forall_integral_eval_pow_four_of_second_moment
 assert_pure_kernel GaussianCylindricalIsserlis.integral_id_pow_four_gaussianReal_one_ne_one
 assert_pure_kernel GaussianCylindricalIsserlis.not_forall_integral_id_pow_four_eq_sq
 assert_pure_kernel GaussianCylindricalIsserlis.not_forall_integral_eval_pow_four_eq_sq_whiteNoise
 assert_pure_kernel GaussianCylindricalIsserlis.not_forall_two_pairings_whiteNoise
+assert_pure_kernel GaussianCylindricalIsserlis.integral_eval_sq_mul_sq_of_orthogonal
+assert_pure_kernel GaussianCylindricalIsserlis.integral_eval_mul_four_eq_pairings_of_extends_gaussian
+assert_pure_kernel GaussianCylindricalIsserlis.asymmForm
+assert_pure_kernel GaussianCylindricalIsserlis.asymmForm_apply
+assert_pure_kernel GaussianCylindricalIsserlis.sum_sign_mul_three_mul_sq_asymmForm
 
 #print axioms GaussianCylindricalIsserlis.integral_id_pow_four_gaussianReal
 #print axioms GaussianCylindricalIsserlis.integral_id_pow_three_gaussianReal
@@ -661,5 +756,40 @@ assert_pure_kernel GaussianCylindricalIsserlis.not_forall_two_pairings_whiteNois
 #print axioms GaussianCylindricalIsserlis.not_forall_integral_id_pow_four_eq_sq
 #print axioms GaussianCylindricalIsserlis.not_forall_integral_eval_pow_four_eq_sq_whiteNoise
 #print axioms GaussianCylindricalIsserlis.not_forall_two_pairings_whiteNoise
+#print axioms GaussianCylindricalIsserlis.integral_eval_sq_mul_sq_of_orthogonal
+#print axioms GaussianCylindricalIsserlis.integral_eval_mul_four_eq_pairings_of_extends_gaussian
+#print axioms GaussianCylindricalIsserlis.sum_sign_mul_three_mul_sq_asymmForm
 
+#print axioms GaussianCylindricalIsserlis.hasDerivAt_exp_mul_sq
+#print axioms GaussianCylindricalIsserlis.deriv_exp_mul_sq
+#print axioms GaussianCylindricalIsserlis.deriv_two_exp_mul_sq
+#print axioms GaussianCylindricalIsserlis.deriv_three_exp_mul_sq
+#print axioms GaussianCylindricalIsserlis.deriv_four_exp_mul_sq_zero
+#print axioms GaussianCylindricalIsserlis.mgf_id_gaussianReal_zero
+#print axioms GaussianCylindricalIsserlis.integrable_pow_four_gaussianReal
+#print axioms GaussianCylindricalIsserlis.integrable_pow_three_gaussianReal
+#print axioms GaussianCylindricalIsserlis.subsetSign
+#print axioms GaussianCylindricalIsserlis.subsetSum
+#print axioms GaussianCylindricalIsserlis.subsetSign₃
+#print axioms GaussianCylindricalIsserlis.subsetSum₃
+#print axioms GaussianCylindricalIsserlis.mul_four_eq_sum_pow_four
+#print axioms GaussianCylindricalIsserlis.mul_three_eq_sum_pow_three
+#print axioms GaussianCylindricalIsserlis.sum_sign_mul_three_mul_sq
+#print axioms GaussianCylindricalIsserlis.integrable_eval_pow_four_of_extends_gaussian
+#print axioms GaussianCylindricalIsserlis.integrable_eval_pow_three_of_extends_gaussian
+#print axioms GaussianCylindricalIsserlis.integral_eval_pow_three_of_extends_gaussian
+#print axioms GaussianCylindricalIsserlis.integral_eval_unitSeq_pow_four_whiteNoise
+#print axioms GaussianCylindricalIsserlis.integral_eval_unitSeq_sq_mul_sq_whiteNoise
+#print axioms GaussianCylindricalIsserlis.integral_eval_unitSeq_pow_four_diagGaussian
+#print axioms GaussianCylindricalIsserlis.integral_eval_unitSeq_sq_mul_sq_diagGaussian
+#print axioms GaussianCylindricalIsserlis.idDual
+#print axioms GaussianCylindricalIsserlis.rademacherDual
+#print axioms GaussianCylindricalIsserlis.isProbabilityMeasure_rademacherDual
+#print axioms GaussianCylindricalIsserlis.integral_rademacherDual
+#print axioms GaussianCylindricalIsserlis.integral_eval_one_sq_rademacherDual
+#print axioms GaussianCylindricalIsserlis.integral_eval_one_pow_four_rademacherDual
+#print axioms GaussianCylindricalIsserlis.integral_eval_mul_four_ne_pairings_rademacherDual
+#print axioms GaussianCylindricalIsserlis.integral_id_pow_four_gaussianReal_one_ne_one
+#print axioms GaussianCylindricalIsserlis.asymmForm
+#print axioms GaussianCylindricalIsserlis.asymmForm_apply
 end PhysProof
