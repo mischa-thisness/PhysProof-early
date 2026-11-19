@@ -1,0 +1,308 @@
+{
+ "task": "claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/quantum-landauer-full-rank-no-exact-erasure-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "status": "delivered",
+ "files": [
+  {
+   "path": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
+   "sha256": "14fda1b638680cd44f2ffa00bf58180144b4f8c7543f6f36075a8b39ce4a7ddd",
+   "lines": 509
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19 PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
+   "exit_code": 0,
+   "output_tail": "No errors and no warnings. Output is only the 8 #check lines; last: no_uniform_gap : ∀ (ε : ℝ), 0 < ε → ∃ γ, (↑γ).ker = ⊥ ∧ Sᵥₙ (finalState (swapUnitary (Fin 2)) MState.uniform γ).traceRight < ε"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19 .scratch-work/Axioms.lean  (untracked copy of the module with '#print axioms D' for each of the 29 assert_pure_kernel declarations)",
+   "exit_code": 0,
+   "output_tail": "29 declarations; every one: depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19 .scratch-work/Mutants.lean  (untracked copy of the module plus 5 mutants that must fail)",
+   "exit_code": 1,
+   "output_tail": "Mutants.lean:516:2: error: unsolved goals\nMutants.lean:520:78: error: unsolved goals\nMutants.lean:529:2: error: linarith failed to find a contradiction\nMutants.lean:536:2: error: unsolved goals\nMutants.lean:543:2: error: linarith failed to find a contradiction\n(5 errors, one per mutant; see controls)"
+  },
+  {
+   "command": "grep -c sorry PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
+   "exit_code": 1,
+   "output_tail": "0"
+  }
+ ],
+ "axioms": {
+  "prod_ker_eq_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "U_conj_ker_eq_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finalState_ker_eq_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "traceRight_ker_eq_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "traceRight_finalState_ker_eq_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "negMulLog_pos_of_mem_Ioo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sᵥₙ_pos_of_ker_eq_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sᵥₙ_traceRight_finalState_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "entropy_drop_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quantum_landauer_qubit_strict": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quantum_landauer_qubit_gibbs_strict": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_exact_erasure_full_rank": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_exact_erasure_full_rank_bath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_exact_erasure_gibbs_bath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exp_log_of_posDef": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gibbsState_neg_log": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ker_eq_bot_iff_gibbs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pureBath_eq_pure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pure_bath_swap_exact_erasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_exact_erasure_needs_full_rank_bath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "qubit_strict_needs_full_rank_bath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "U_conj_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pure_system_stays_pure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_exact_erasure_needs_full_rank_system": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "entropy_pos_needs_nontrivial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "coinState_ker": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_uniform_gap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_bath_independent_gap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_uniform_gap_gibbs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "pure_bath_swap_exact_erasure",
+   "kind": "kernel theorem (positive control)",
+   "expected": "with the non-full-rank pureBath, swapUnitary leaves the qubit marginal exactly MState.pure (Ket.basis 0)",
+   "observed": "proved; axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "no_exact_erasure_needs_full_rank_bath",
+   "kind": "kernel theorem (hypothesis drop refuted)",
+   "expected": "the no-exact-erasure statement without the full-rank bath hypothesis is false",
+   "observed": "proved: not forall U gamma, not exists psi, marginal = pure psi (witness swap, pureBath)"
+  },
+  {
+   "name": "qubit_strict_needs_full_rank_bath",
+   "kind": "kernel theorem (hypothesis drop refuted)",
+   "expected": "log 2 - S(rho'_S) < log 2 fails without full rank (equality at the pure-bath swap)",
+   "observed": "proved"
+  },
+  {
+   "name": "no_exact_erasure_needs_full_rank_system",
+   "kind": "kernel theorem (hypothesis drop refuted)",
+   "expected": "a pure system under the identity unitary stays pure even with the full-rank uniform bath",
+   "observed": "proved"
+  },
+  {
+   "name": "entropy_pos_needs_nontrivial",
+   "kind": "kernel theorem (hypothesis drop refuted)",
+   "expected": "on Fin 1 the uniform state is full rank with entropy 0, so [Nontrivial d] is load-bearing",
+   "observed": "proved"
+  },
+  {
+   "name": "no_uniform_gap / no_bath_independent_gap / no_uniform_gap_gibbs",
+   "kind": "kernel theorem (scope boundary)",
+   "expected": "no c > 0 bounds S(rho'_S) below for all full-rank qubit baths and all U; for each eps > 0 a full-rank coin bath (and a Gibbs bath at beta = 1 of H = -log gamma) gives S(rho'_S) < eps under the swap",
+   "observed": "proved"
+  },
+  {
+   "name": "mutant_drop_hγ",
+   "kind": "mutant that must fail",
+   "expected": "fails with the dropped hypothesis (gamma.M.ker = bot) as the unsolved goal; the statement is refuted by no_exact_erasure_needs_full_rank_bath",
+   "observed": "error: unsolved goals  U : 𝐔[Fin 2 × Fin 2], γ : MState (Fin 2) ⊢ (↑γ).ker = ⊥"
+  },
+  {
+   "name": "mutant_drop_nontrivial",
+   "kind": "mutant that must fail",
+   "expected": "0 < S(uniform on Fin 1) reduces to 0 < 0; refuted by entropy_pos_needs_nontrivial",
+   "observed": "error: unsolved goals ⊢ False (after rw [Sᵥₙ_unit_zero]; norm_num)"
+  },
+  {
+   "name": "mutant_flip_strict",
+   "kind": "mutant that must fail",
+   "expected": "log 2 <= log 2 - S(rho'_S) at the CNOT / gibbsState 2 qubitHamiltonian instance is false; refuted by quantum_landauer_qubit_gibbs_strict (example in file)",
+   "observed": "error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "mutant_drop_hρ",
+   "kind": "mutant that must fail",
+   "expected": "fails with the dropped hypothesis (rho.M.ker = bot) as the unsolved goal; refuted by no_exact_erasure_needs_full_rank_system",
+   "observed": "error: unsolved goals ... hγ : (↑γ).ker = ⊥ ⊢ (↑ρ).ker = ⊥"
+  },
+  {
+   "name": "mutant_uniform_gap",
+   "kind": "mutant that must fail",
+   "expected": "1/100 <= S(rho'_S) for all full-rank qubit baths under the swap is false; refuted by no_bath_independent_gap",
+   "observed": "error: linarith failed to find a contradiction"
+  }
+ ],
+ "declarations": [
+  "prod_ker_eq_bot",
+  "U_conj_ker_eq_bot",
+  "finalState_ker_eq_bot",
+  "traceRight_ker_eq_bot",
+  "traceRight_finalState_ker_eq_bot",
+  "negMulLog_pos_of_mem_Ioo",
+  "Sᵥₙ_pos_of_ker_eq_bot",
+  "Sᵥₙ_traceRight_finalState_pos",
+  "entropy_drop_lt",
+  "quantum_landauer_qubit_strict",
+  "quantum_landauer_qubit_gibbs_strict",
+  "no_exact_erasure_full_rank",
+  "no_exact_erasure_full_rank_bath",
+  "no_exact_erasure_gibbs_bath",
+  "exp_log_of_posDef",
+  "gibbsState_neg_log",
+  "ker_eq_bot_iff_gibbs",
+  "pureBath_eq_pure",
+  "pure_bath_swap_exact_erasure",
+  "no_exact_erasure_needs_full_rank_bath",
+  "qubit_strict_needs_full_rank_bath",
+  "U_conj_one",
+  "pure_system_stays_pure",
+  "no_exact_erasure_needs_full_rank_system",
+  "entropy_pos_needs_nontrivial",
+  "coinState_ker",
+  "no_uniform_gap",
+  "no_bath_independent_gap",
+  "no_uniform_gap_gibbs"
+ ],
+ "root_import": "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerFullRank",
+ "imports": [
+  "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure",
+  "QuantumInfo.Finite.Entropy.SSA",
+  "Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
+  "PhysProof.Util.AssertPureKernel"
+ ],
+ "reused": [
+  "QuantumLandauerErasure: finalState, gibbsState, gibbsState_ker, uniform_ker, quantum_landauer_qubit, swapUnitary, swap_traceRight, pureBath, pureBath_m, Sᵥₙ_pureBath, cnotUnitary, qubitHamiltonian, partitionFunction",
+  "QuantumInfo: HermitianMat.nonSingular_iff_ker_bot, nonSingular_ker_bot (Kronecker instance), nonSingular_conj, nonSingular_iff_posDef_of_PSD, nonSingular_eigenvalue_ne_zero, PosDef_traceRight (SSA.lean), Sᵥₙ_of_pure_zero, Sᵥₙ_unit_zero, Sᵥₙ_ofClassical, Hₛ_coin, cfc_congr_of_posDef, cfc_comp",
+  "Mathlib: Unitary.isUnit_coe, Real.binEntropy_continuous, Real.binEntropy_zero, Finset.add_le_sum, Finset.single_le_sum"
+ ],
+ "limitations": [
+  "Finite dimension only (MState on finite types), as in QuantumLandauerErasure.lean.",
+  "The strictness is pointwise in U and in the bath: S(rho'_S) > 0 for each. For a fair qubit there is no positive lower bound uniform over full-rank qubit baths (proved: no_bath_independent_gap). A gap uniform over U for one fixed bath (compactness of the unitary group plus continuity of entropy) is not formalized.",
+  "quantum_landauer_qubit_strict concerns the derived lower bound log 2 - S(rho'_S) on beta*Q, not the heat itself; nothing here says beta*Q < log 2.",
+  "Exact erasure is read as: the system marginal equals MState.pure psi for some ket psi. This covers every pure target, not only |0><0|.",
+  "no_uniform_gap_gibbs uses the state-dependent Hamiltonian H = -log gamma at beta = 1; it does not compute the entropy of the fixed qubitHamiltonian Gibbs state as beta -> infinity.",
+  "Reeb and Wolf's quantitative finite-size corrections are not formalized.",
+  "Outside this path (integrator fixes, not made here): QuantumLandauerErasure.lean line 9 (relevance) and lines 380-385 (quantum_landauer_qubit docstring) still say the rank argument is not formalized; LandauerErasure.lean lines 133-134 still say the quantum statement is not formalized although QuantumLandauerErasure.lean proves it.",
+  "The module imports QuantumInfo.Finite.Entropy.SSA (0 sorry tokens) only for PosDef_traceRight; it does not import Relative.lean."
+ ],
+ "uncertainty": "Low for the mathematics: every declaration is kernel-checked with the standard three axioms, against main's build at base 1b787c6a0 via lean-check.sh. Residual risk is integration-time drift (main's oleans changing before the root import is added) and docstring wording, which no build checks.",
+ "events_emitted": 9
+}
