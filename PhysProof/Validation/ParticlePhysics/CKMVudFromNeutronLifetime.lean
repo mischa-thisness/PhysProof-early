@@ -6,7 +6,7 @@ phase: 4
 difficulty: easy
 blocks:
 blockedBy: neutron_lifetime_master_formula, particle_zoo_test, cp_violation_test
-desc: Inverts the neutron-decay master formula of NeutronLifetimeMasterFormula, defining |V_ud| = √(K / (f (1 + RC) τ_n (1 + 3λ²))) with the same kernel-bracketed K = 2π³ħ / (G_F² m_e⁵). Proves the round trip in both directions for positive f, 1 + RC and τ_n (and positive V_ud), and that this is the only non-negative V_ud reproducing a given τ_n (−V_ud also does, so non-negativity is needed). Over f ∈ [1.6886, 1.6888], RC ∈ [0.03970, 0.04014] (Seng et al. dispersive ±1σ), τ_n in the PDG 2024 interval [877.9, 878.9] s and λ ∈ [−1.2767, −1.2741], every value lies in [0.9731, 0.9757]; widening RC to [0.03915, 0.04014] (also covering Czarnecki–Marciano–Sirlin 2019) gives [0.9731, 0.9759]. The band edges are close to values attained at box corners (within 0.00004 below and 0.0001 above; within 0.00004 above for the wider band), and kernel theorems show neither edge of the main band can be moved inward to those corner brackets. At the central inputs |V_ud| ∈ [0.97437, 0.97438]. Registers the PDG 2022 CKM global-fit |V_ud| = 0.97435(16) against the band (inside with more than 0.001 to spare on each side); the direct superallowed 0.97373(31) is also inside. Controls, at the central values of the other inputs: dropping RC, the pre-2002 λ, and the NIST beam lifetime each put |V_ud| outside the band; the beam statement also holds for every τ_n at or above the beam's lower one-deviation edge with f, RC and λ anywhere in the wider box.
+desc: Inverts the neutron-decay master formula of NeutronLifetimeMasterFormula, defining |V_ud| = √(K / (f (1 + RC) τ_n (1 + 3λ²))) with the same kernel-bracketed K = 2π³ħ / (G_F² m_e⁵). Proves the round trip in both directions for positive f, 1 + RC and τ_n (and positive V_ud), and that this is the only non-negative V_ud reproducing a given τ_n (−V_ud also does, so non-negativity is needed). Over f ∈ [1.6886, 1.6888], RC ∈ [0.03970, 0.04014] (Seng et al. dispersive ±1σ), τ_n in the PDG 2024 interval [877.9, 878.9] s and λ ∈ [−1.2767, −1.2741], every value lies in [0.9731, 0.9757]; widening RC to [0.03915, 0.04014] (also covering Czarnecki–Marciano–Sirlin 2019) gives [0.9731, 0.9759]. The band edges are close to values attained at box corners (within 0.00004 below and 0.0001 above; within 0.00004 above for the wider band), and kernel theorems show neither edge of the main band can be moved inward to those corner brackets. At the central inputs |V_ud| ∈ [0.97437, 0.97438]. Registers the PDG 2022 CKM global-fit |V_ud| = 0.97435(16) against the band (inside with more than 0.001 to spare on each side); the direct superallowed 0.97373(31) is also inside. Controls, at the central values of the other inputs: dropping RC, the pre-2002 λ, and the NIST beam lifetime each put |V_ud| outside the band; the beam statement also holds for every τ_n ≥ 885.45 s (at or below the beam's lower one-deviation edge 887.7 − √(1.2² + 1.9²) ≈ 885.4528 s) with f, RC and λ anywhere in the wider box, and the 885.45 s threshold cannot be lowered to 885.44 s.
 relevance: This is the wave-2 master-formula relation read the other way: the input is the timed lifetime and the output is a CKM matrix element. It adds an enclosure and a registry entry, not new physical input: the agreement it records is the same agreement NeutronLifetimeMasterFormulaTest records, and the two registry entries are not independent tests.
 diffRationale: Exact rational interval arithmetic. The square root is handled by comparing squares (Real.le_sqrt', Real.sqrt_le_left); the denominator is a product of four positive interval factors, bracketed as in the wave-2 module.
 ref: Czarnecki, Marciano & Sirlin, Phys. Rev. Lett. 120, 202002 (2018); Czarnecki, Marciano & Sirlin, Phys. Rev. D 100, 073008 (2019); Seng, Gorchtein, Patel & Ramsey-Musolf, Phys. Rev. Lett. 121, 241804 (2018); Yue et al., Phys. Rev. Lett. 111, 222501 (2013); R. L. Workman et al. (PDG), PTEP 2022, 083C01 (2022); S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)
@@ -93,6 +93,11 @@ Epochs are mixed: `τ_n` and `λ` are PDG 2024 values, both `|V_ud|` values are 
   band's upper edge within `0.00004`; `band_lower_edge_sharp` and `band_upper_edge_sharp` state that the band cannot
   be narrowed to `[0.97314, 0.9757]` or `[0.9731, 0.97560]`, and
   `jointRC_band_exceeds_tauBox_band` that `JointRCTauBox` does leave the `TauBox` band.
+  "Cannot be narrowed" means only to those corner brackets: the exact image of the box,
+  about `[0.973139, 0.975606]` (a numerical corner recomputation that assumes
+  monotonicity in each input, not proved in Lean; see `vudFromLifetime_mem_box`), is
+  itself narrower than the stated
+  4-decimal band `[0.9731, 0.9757]`.
 * `vudCentral_mem`: at the central inputs `|V_ud| ∈ [0.97437, 0.97438]`;
   `vudCentral_near_ckm_vud`: within `0.00003` of `ckm_vud.value = 0.97435`.
 * `ckmVudNeutronTest_consistent`: the global-fit interval `[0.97419, 0.97451]` lies inside
@@ -103,9 +108,13 @@ Epochs are mixed: `τ_n` and `λ` are PDG 2024 values, both `|V_ud|` values are 
   (`vud_without_radiative_correction_mem`), the pre-2002 `|λ| = 1.2637` gives
   `[0.98184, 0.98185]` (`vud_pre2002_gA_mem`), and the beam lifetime `887.7 s` gives
   `[0.96925, 0.96926]` (`vud_from_beam_lifetime_mem`), all outside the band
-  (`controls_miss_band`). `vud_below_band_of_beam_range`: every `τ` at or above the
-  beam's lower edge `887.7 − √(1.2² + 1.9²) s`, with the other inputs anywhere in the
-  `JointRCTauBox` ranges, gives `|V_ud| ≤ 0.9717`, below the band.
+  (`controls_miss_band`). `vud_below_band_of_tau_ge`: every `τ ≥ 885.45 s`, with `f`,
+  `RC` and `λ` anywhere in the `JointRCTauBox` ranges (a hypothesis), gives
+  `|V_ud| ≤ 0.9717`, below the band; `vud_below_band_of_beam_range` is its corollary for
+  every `τ` at or above the beam's lower edge `887.7 − √(1.2² + 1.9²) s ≈ 885.4528 s`.
+  This is the tightest kernel bound in the module (about `0.000005` of room at the worst
+  corner, by the Python recheck), and `tau_threshold_sharp` shows the threshold cannot
+  be lowered to `885.44 s`.
 
 ## What is not proved
 
@@ -607,23 +616,63 @@ theorem beam_lower_edge_ge :
   push_cast at h ⊢
   linarith
 
-/-- **The beam value and everything above its lower edge give `|V_ud|` below the band.**
-    For `f`, `RC` and `λ` anywhere in the `JointRCTauBox` ranges and every `τ` at or above
-    the beam's lower one-deviation edge `887.7 − √(1.2² + 1.9²) s`, `vudFromLifetime ≤
-    0.9717 < 0.9731`. -/
-theorem vud_below_band_of_beam_range {f rc τ lam : ℝ}
+/-- **Every lifetime at or above `885.45 s` gives `|V_ud|` below the band.** For `f`, `RC`
+    and `λ` anywhere in the `JointRCTauBox` ranges (`f ∈ [1.6886, 1.6888]`,
+    `RC ∈ [0.03915, 0.04014]`, `λ ∈ [−1.2767, −1.2741]`) and every `τ ≥ 885.45 s`,
+    `vudFromLifetime f rc τ lam ≤ 0.9717 < 0.9731`. The `f`, `RC` and `λ` ranges are
+    hypotheses; the statement says nothing outside them. The bound is close to tight: at the
+    largest-`|V_ud|` corner `(1.6886, 0.03915, 885.45 s, −1.2741)` the value is about
+    `0.9716948` (exact-rational Python recheck, not a kernel statement), about `0.000005`
+    below `0.9717`, and `tau_threshold_sharp` shows in the kernel that the threshold
+    cannot be lowered to `885.44 s`. -/
+theorem vud_below_band_of_tau_ge {f rc τ lam : ℝ}
     (hf : f ∈ Set.Icc (16886 / 10000 : ℝ) (16888 / 10000))
     (hr : rc ∈ Set.Icc (3915 / 100000 : ℝ) (4014 / 100000))
     (hl : lam ∈ Set.Icc (-12767 / 10000 : ℝ) (-12741 / 10000))
-    (hτ : (beamLifetime : ℝ) - Real.sqrt ((beamStat : ℝ) ^ 2 + (beamSyst : ℝ) ^ 2) ≤ τ) :
+    (ht : 88545 / 100 ≤ τ) :
     vudFromLifetime f rc τ lam ≤ 9717 / 10000 := by
-  have ht : 88545 / 100 ≤ τ := beam_lower_edge_ge.trans hτ
   have hD := tauDenom_mem hf hr ⟨ht, le_refl τ⟩ hl (by norm_num) (by norm_num) (by norm_num)
   have hDpos : 0 < f * (1 + rc) * τ * (1 + 3 * lam ^ 2) :=
     lt_of_lt_of_le (by norm_num) hD.1
   refine (vudFromLifetime_mem_Icc_of f rc τ lam 0 (9717 / 10000) (by norm_num) hDpos
     (by linarith) ?_).2
   linarith [hD.1]
+
+/-- **The beam value and everything above its lower edge give `|V_ud|` below the band.**
+    For `f`, `RC` and `λ` anywhere in the `JointRCTauBox` ranges and every `τ` at or above
+    the beam's lower one-deviation edge `887.7 − √(1.2² + 1.9²) s ≈ 885.4528 s`,
+    `vudFromLifetime ≤ 0.9717 < 0.9731`. A corollary of `vud_below_band_of_tau_ge`
+    through `beam_lower_edge_ge` (`885.45 s` is at or below that edge); the threshold
+    form `vud_below_band_of_tau_ge` also covers `τ ∈ [885.45, 885.4528) s`. -/
+theorem vud_below_band_of_beam_range {f rc τ lam : ℝ}
+    (hf : f ∈ Set.Icc (16886 / 10000 : ℝ) (16888 / 10000))
+    (hr : rc ∈ Set.Icc (3915 / 100000 : ℝ) (4014 / 100000))
+    (hl : lam ∈ Set.Icc (-12767 / 10000 : ℝ) (-12741 / 10000))
+    (hτ : (beamLifetime : ℝ) - Real.sqrt ((beamStat : ℝ) ^ 2 + (beamSyst : ℝ) ^ 2) ≤ τ) :
+    vudFromLifetime f rc τ lam ≤ 9717 / 10000 :=
+  vud_below_band_of_tau_ge hf hr hl (beam_lower_edge_ge.trans hτ)
+
+/-- **The `885.45 s` threshold of `vud_below_band_of_tau_ge` is sharp to `0.01 s`.** The
+    same statement with threshold `885.44 s` is false: at
+    `(1.6886, 0.03915, 885.44 s, −1.2741)`, whose `f`, `RC` and `λ` lie in the
+    `JointRCTauBox` ranges, `vudFromLifetime > 0.9717` (the value is about `0.9717002`;
+    the kernel uses only `K ≥ 8611.2525`). -/
+theorem tau_threshold_sharp :
+    ¬ ∀ f rc τ lam : ℝ, f ∈ Set.Icc (16886 / 10000 : ℝ) (16888 / 10000) →
+      rc ∈ Set.Icc (3915 / 100000 : ℝ) (4014 / 100000) →
+      lam ∈ Set.Icc (-12767 / 10000 : ℝ) (-12741 / 10000) → 88544 / 100 ≤ τ →
+      vudFromLifetime f rc τ lam ≤ 9717 / 10000 := by
+  intro h
+  have h1 := h (16886 / 10000) (3915 / 100000) (88544 / 100) (-12741 / 10000)
+    (by norm_num) (by norm_num) (by norm_num) le_rfl
+  have hsq := pow_le_pow_left₀ (vudFromLifetime_nonneg _ _ _ _) h1 2
+  rw [vudFromLifetime_sq _ (by norm_num) (by norm_num) (by norm_num)] at hsq
+  have hD : (0 : ℝ) < 16886 / 10000 * (1 + 3915 / 100000) * (88544 / 100) *
+      (1 + 3 * (-12741 / 10000) ^ 2) := by norm_num
+  rw [div_le_iff₀ hD] at hsq
+  have := masterK_mem.1
+  norm_num at hsq this
+  linarith
 
 /-! ## Summary -/
 
@@ -656,6 +705,8 @@ theorem ckm_vud_from_neutron_lifetime_verdict :
 #check vudFromLifetime_mem_jointRCBox
 #check ckmVudNeutronTest_consistent
 #check ckm_vud_from_neutron_lifetime_verdict
+#check vud_below_band_of_tau_ge
+#check tau_threshold_sharp
 
 /-- Inverting the wave-2 central prediction `tauPredicted` returns the global-fit
     `|V_ud| = 0.97435` exactly. -/
@@ -726,7 +777,9 @@ assert_pure_kernel vud_pre2002_gA_mem
 assert_pure_kernel vud_from_beam_lifetime_mem
 assert_pure_kernel controls_miss_band
 assert_pure_kernel beam_lower_edge_ge
+assert_pure_kernel vud_below_band_of_tau_ge
 assert_pure_kernel vud_below_band_of_beam_range
+assert_pure_kernel tau_threshold_sharp
 assert_pure_kernel ckm_vud_from_neutron_lifetime_verdict
 
 end PhysProof.CKMVudNeutron

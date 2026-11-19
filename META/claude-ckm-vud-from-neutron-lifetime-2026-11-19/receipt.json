@@ -8,30 +8,50 @@
  "files": [
   {
    "path": "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
-   "sha256": "f67702bccd0ee261c487736272888befe8d1d7d01a18bf09df20f013f5e6dcac",
-   "lines": 732
+   "sha256": "2cf9b6e401a45c9a020b8e2d9d30d601cd3d37723e51262c6ff608c7af0ac326",
+   "lines": 785
   }
  ],
  "checks": [
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
+   "command": "[pre-repair, commit 7cc6f9adf] /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
    "exit_code": 0,
    "output_tail": "no errors, no warnings; only #check output. intRCTauBox f rc τ lam) :\n  vudFromLifetime f rc τ lam ∈ Set.Icc (9731 / 10000) (9759 / 10000)\nPhysProof.CKMVudNeutron.ckmVudNeutronTest_consistent : TestablePrediction.isConsistent\nPhysProof.CKMVudNeutron.ckm_vud_from_neutron_lifetime_verdict :\n  (∀ (f rc τ lam : ℝ), 0 < f → 0 < 1 + rc → 0 < τ → lifetimeAt f rc (vudFromLifetime f rc τ lam) lam = τ) ∧\n    (∀ (f rc τ lam : ℝ), TauBox f rc τ lam → vudFromLifetime f rc τ lam ∈ Set.Icc (9731 / 10000) (9757 / 10000)) ∧\n      (∀ (f rc τ lam : ℝ),\n          JointRCTauBox f rc τ lam → vudFromLifetime f rc τ lam ∈ Set.Icc (9731 / 10000) (9759 / 10000)) ∧\n        vudCentral ∈ Set.Icc (97437 / 100000) (97438 / 100000) ∧ TestablePrediction.isConsistent\n"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 .scratch-work/AxiomsReport.lean  (module copy + #print axioms for all 39 guarded theorems and the defs vudFromLifetime, vudCentral; untracked scratch)",
+   "command": "[pre-repair, commit 7cc6f9adf] /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 .scratch-work/AxiomsReport.lean  (module copy + #print axioms for all 39 guarded theorems and the defs vudFromLifetime, vudCentral; untracked scratch)",
    "exit_code": 0,
    "output_tail": "41 'depends on axioms' lines, all exactly [propext, Classical.choice, Quot.sound]; 0 sorryAx. Last lines: _ge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CKMVudNeutron.vud_below_band_of_beam_range' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CKMVudNeutron.ckm_vud_from_neutron_lifetime_verdict' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.CKMVudNeutron.vudFromLifetime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CKMVudNeutron.vudCentral' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 .scratch-work/Mutants.lean  (module copy without guards + mutants M1-M8; untracked scratch)",
+   "command": "[pre-repair, commit 7cc6f9adf] /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 .scratch-work/Mutants.lean  (module copy without guards + mutants M1-M8; untracked scratch)",
    "exit_code": 1,
    "output_tail": "8 errors, one per mutant, at lines 705 (M1), 718 (M2), 730 (M3), 737 (M4), 745 (M5), 754 (M6), 759 (M7), 762 (M8); no error in the copied module body."
   },
   {
-   "command": "python3 exact-rational recheck (fractions.Fraction, K brackets 8611.2525/8611.2527)",
+   "command": "[pre-repair, commit 7cc6f9adf] python3 exact-rational recheck (fractions.Fraction, K brackets 8611.2525/8611.2527)",
    "exit_code": 0,
    "output_tail": "TauBox image [0.9731389992, 0.9756059884]; JointRC upper 0.9758641380; central 0.97437134; RC=0 0.99362948; pre-2002 lambda 0.98184065; beam 887.7 s 0.96925390; beam box max at tau=885.45 (JointRC ranges) 0.97169476; margins of ckm_vud interval to band 0.00109 below, 0.00119 above"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean  [repair round]",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; only #check output. Last lines:\n  (hr : rc ∈ Set.Icc (3915 / 100000) (4014 / 100000)) (hl : lam ∈ Set.Icc (-12767 / 10000) (-12741 / 10000))\n  (ht : 88545 / 100 ≤ τ) : vudFromLifetime f rc τ lam ≤ 9717 / 10000\nPhysProof.CKMVudNeutron.tau_threshold_sharp :\n  ¬∀ (f rc τ lam : ℝ),\n      f ∈ Set.Icc (16886 / 10000) (16888 / 10000) →\n        rc ∈ Set.Icc (3915 / 100000) (4014 / 100000) →\n          lam ∈ Set.Icc (-12767 / 10000) (-12741 / 10000) → 88544 / 100 ≤ τ → vudFromLifetime f rc τ lam ≤ 9717 / 10000"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 .scratch-work/AxiomsRepair.lean  [repair round; module copy + #print axioms for all 41 guarded theorems and the defs vudFromLifetime, vudCentral; untracked scratch]",
+   "exit_code": 0,
+   "output_tail": "43 'depends on axioms' lines, all exactly [propext, Classical.choice, Quot.sound]; 0 sorryAx. Excerpt:\nPhysProof.CKMVudNeutron.vud_below_band_of_tau_ge {f rc τ lam : ℝ} (hf : f ∈ Set.Icc (16886 / 10000) (16888 / 10000))\nPhysProof.CKMVudNeutron.tau_threshold_sharp :\n'PhysProof.CKMVudNeutron.vud_below_band_of_tau_ge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CKMVudNeutron.vud_below_band_of_beam_range' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CKMVudNeutron.tau_threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 .scratch-work/MutantsRepair.lean  [repair round; module copy + mutants MR1-MR3; untracked scratch]",
+   "exit_code": 1,
+   "output_tail": "3 errors, one per mutant, each at the mutant's final linarith:\n.scratch-work/MutantsRepair.lean:798:2: error: linarith failed to find a contradiction\n.scratch-work/MutantsRepair.lean:812:2: error: linarith failed to find a contradiction\n.scratch-work/MutantsRepair.lean:831:2: error: linarith failed to find a contradiction"
+  },
+  {
+   "command": "python3 exact-rational recheck of the repair-round margins (fractions.Fraction, K in [8611.2525, 8611.2527])",
+   "exit_code": 0,
+   "output_tail": "worst corner (1.6886, 0.03915, tau, -1.2741): tau=885.45 -> V=0.9716948 (V^2-0.9717^2 = -1.02e-5), tau=885.44 -> V=0.9717002 (V^2-0.9717^2 = +4.6e-7 at K=8611.2525); TauBox low corner 0.9731390 (room 0.0000390), TauBox high corner 0.9756060 (room 0.0000940), JointRC high corner 0.9758641 (room 0.0000359)"
   }
  ],
  "axioms": {
@@ -239,6 +259,16 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vud_below_band_of_tau_ge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.tau_threshold_sharp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "controls": [
@@ -297,16 +327,40 @@
    "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
   },
   {
-   "name": "controls_miss_band / vud_below_band_of_beam_range",
-   "kind": "in-file negative physics controls",
-   "expected": "RC = 0, pre-2002 lambda and the beam lifetime land outside [0.9731, 0.9757]; every tau >= 887.7 - sqrt(1.2^2+1.9^2) gives V <= 0.9717",
-   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
-  },
-  {
    "name": "vudDirect_mem_band",
    "kind": "in-file positive control (task target)",
    "expected": "direct superallowed [0.97342, 0.97404] inside [0.9731, 0.9757]",
    "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "controls_miss_band / vud_below_band_of_tau_ge / vud_below_band_of_beam_range",
+   "kind": "in-file negative physics controls",
+   "expected": "RC = 0, pre-2002 lambda and the beam lifetime land outside [0.9731, 0.9757]; with f, RC, lambda in the JointRCTauBox ranges (hypotheses), every tau >= 885.45 s gives V <= 0.9717; the beam form (tau >= 887.7 - sqrt(1.2^2+1.9^2) ~ 885.4528 s) is a corollary",
+   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "tau_threshold_sharp",
+   "kind": "in-file sharpness theorem (kernel negative control for the 885.45 s threshold)",
+   "expected": "the tau_ge statement with threshold 885.44 s is false: at (1.6886, 0.03915, 885.44 s, -1.2741) V > 0.9717",
+   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "MR1 vud_below_band_of_tau_ge with threshold 885.44 s, same proof",
+   "kind": "mutant (false claim)",
+   "expected": "fails on the arithmetic step",
+   "observed": ".scratch-work/MutantsRepair.lean:798:2: error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "MR2 vud_below_band_of_tau_ge with bound 0.97169 at 885.45 s, same proof",
+   "kind": "mutant (false claim; worst corner is 0.9716948)",
+   "expected": "fails on the arithmetic step",
+   "observed": ".scratch-work/MutantsRepair.lean:812:2: error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "MR3 tau_threshold_sharp with threshold 885.45 s, same proof",
+   "kind": "mutant (false claim; 885.45 s does satisfy the bound)",
+   "expected": "fails on the final linarith (masterK <= 8611.3455 and 8611.2525 <= masterK are consistent)",
+   "observed": ".scratch-work/MutantsRepair.lean:831:2: error: linarith failed to find a contradiction"
   }
  ],
  "declarations": [
@@ -352,7 +406,9 @@
   "PhysProof.CKMVudNeutron.vud_from_beam_lifetime_mem",
   "PhysProof.CKMVudNeutron.controls_miss_band",
   "PhysProof.CKMVudNeutron.beam_lower_edge_ge",
+  "PhysProof.CKMVudNeutron.vud_below_band_of_tau_ge",
   "PhysProof.CKMVudNeutron.vud_below_band_of_beam_range",
+  "PhysProof.CKMVudNeutron.tau_threshold_sharp",
   "PhysProof.CKMVudNeutron.ckm_vud_from_neutron_lifetime_verdict",
   "PhysProof.CKMVudNeutron.instTestablePredictionCKMVudNeutronTest (anonymous instance; name verified by #check in scratch)"
  ],
@@ -362,7 +418,8 @@
   "TauBox enclosure [0.9731, 0.9757]": "proved: vudFromLifetime_mem_box (tau ranges over neutron_lifetime.interval = [877.9, 878.9], proved equal by neutron_lifetime_interval_eq)",
   "JointRC enclosure [0.9731, 0.9759]": "proved: vudFromLifetime_mem_jointRCBox",
   "CKMVudNeutronTest registry": "proved: ckmVudNeutronTest_consistent; margin > 0.001 each side: ckm_vud_margin",
-  "vudDirect control": "proved: vudDirect_mem_band"
+  "vudDirect control": "proved: vudDirect_mem_band",
+  "beam-range control (extra, beyond targets)": "proved: vud_below_band_of_tau_ge (tau >= 885.45 s), corollary vud_below_band_of_beam_range, sharpness tau_threshold_sharp"
  },
  "limitations": [
   "No new physics input: this is the wave-2 master-formula relation read in the other direction. CKMVudNeutronTest and NeutronLifetimeMasterFormulaTest test one equation and one agreement; they are not independent tests.",
@@ -372,8 +429,18 @@
   "The boxes are worst-case ranges with all inputs moved together, not confidence intervals; G_F and m_e uncertainties are not propagated (K is bracketed only for rounding at central values).",
   "The statement that the box extremes sit at the two corners (so the exact image is [0.973139, 0.975606]) is a numerical recomputation using monotonicity that is not proved in Lean; the kernel proves the outer enclosure and brackets the values at those corners.",
   "Independence of inputs is cited, not checked (whether the PDG CKM global fit uses neutron data; how the PDG lambda average relates to tau_n).",
-  "The beam control is a worst-case statement about the beam value and its quoted uncertainties; it says nothing about which systematic causes the bottle-beam difference."
+  "The beam control (vud_below_band_of_tau_ge and its corollary vud_below_band_of_beam_range) is a worst-case statement with f, RC and lambda restricted to the JointRCTauBox ranges as hypotheses; it says nothing outside those ranges, nor about which systematic causes the bottle-beam difference.",
+  "\"Cannot be narrowed\" (band_lower_edge_sharp, band_upper_edge_sharp) means only to the corner brackets 0.97314 and 0.97560; the numerical image [0.973139, 0.975606] is itself narrower than the stated 4-decimal band [0.9731, 0.9757]."
  ],
- "uncertainty": "Low on the mathematics (every enclosure is exact rational arithmetic, checked by the kernel; tightest margin is the TauBox lower edge, 0.000039 in V). The physical reading inherits the wave-2 module's cited inputs; the band's tightness against the omnibus is the integrator's call.",
- "events_emitted": 10
+ "uncertainty": "Low on the mathematics (every enclosure is exact rational arithmetic, checked by the kernel). Tightest kernel margin: vud_below_band_of_tau_ge, about 0.000005 in V at the worst corner tau = 885.45 s (0.9716948 vs 0.9717; tau_threshold_sharp shows 885.44 s fails). Among the bands: JointRCTauBox upper edge 0.000036 (0.9758641 vs 0.9759), then TauBox lower edge 0.000039 (0.9731390 vs 0.9731), then TauBox upper edge 0.000094. Margins are exact-rational Python recomputations; the kernel proves the enclosures, not the margins. The physical reading inherits the wave-2 module's cited inputs; the band's weight in the omnibus is the integrator's call.",
+ "events_emitted": 13,
+ "repair_round": {
+  "review_findings_addressed": [
+   "claims/minor: receipt uncertainty named the TauBox lower edge (0.000039) as the tightest margin; corrected to vud_below_band_of_tau_ge (~0.000005), then JointRC upper (0.000036), then TauBox lower (0.000039).",
+   "claims/minor: feed event 1831eab2 said every lifetime above 885.45 s gives V <= 0.9717 while the theorem assumed tau >= 885.4528 s and omitted the f/RC/lambda box; added vud_below_band_of_tau_ge (hypothesis 88545/100 <= tau, box ranges explicit) with vud_below_band_of_beam_range as its corollary, plus tau_threshold_sharp. The feed cannot be edited; repair events state the box condition.",
+   "claims/minor: feed event f4615337 said both edges within 0.00004 (self-corrected in-feed); header now says \"cannot be narrowed\" refers only to the corner brackets at 5-decimal resolution."
+  ],
+  "statements_weakened": "none; vud_below_band_of_beam_range keeps its exact statement and is now proved as a corollary of the stronger threshold form.",
+  "events": "3 repair-round events emitted (pivot vud_below_band_of_tau_ge 22:15:58, calibration vud_below_band_of_tau_ge 22:17:11, proved tau_threshold_sharp 22:18:14), all present untruncated in JOURNAL/activity.log; total 13 with the 10 from the first round. The proved event also triggered an automatic figure line (celebration_tau_threshold_sharp) that I did not emit myself and do not count."
+ }
 }
