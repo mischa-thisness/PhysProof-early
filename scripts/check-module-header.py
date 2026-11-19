@@ -110,11 +110,45 @@ files called ABSENT that contain a `/-!`), and 0 files hide a `# Title` module
 doc behind an earlier section-kind `/-!` — so judging only the first `/-!`
 costs nothing on this corpus.
 
+WHERE THE REPORT GOES (s1062)
+-----------------------------
+`.module-header-report.json` is a TRACKED file holding the whole-tree rollup.
+Until s1062 every run wrote it, whatever `--dir` named, so
+`--dir PhysProof/Analysis` silently replaced the population rollup with a
+partial one (a wave-2 worker had to restore it from HEAD by hand). The rule
+now:
+
+    default run, or --dir naming the population root   writes the default
+        (PhysProof/ under this script's repo, compared   report, exactly as
+        after resolving the path)                        before
+    --dir naming anything else                          writes NOTHING unless
+                                                        --json PATH is given,
+                                                        and says so
+    --json PATH                                         writes PATH, for any
+                                                        --dir
+    --file PATH [PATH ...]                              analyses just those
+                                                        files, prints each
+                                                        classification with
+                                                        its findings, and
+                                                        never writes a report
+
+`--file` exits 0 whatever the files contain (and `--gate` keeps its meaning
+there: 1 on a non-conforming file). It exits 2 only on a usage error, never a
+finding: a named path that cannot be read (the readable ones are still
+analysed and printed), or `--file` combined with `--dir` or `--json`, which
+argparse refuses.
+
+Unchanged, and noted only: every default run still rewrites the tracked report
+with a fresh `generated` timestamp even when nothing else moved.
+
 USAGE
-    python3 scripts/check-module-header.py            # report-only
+    python3 scripts/check-module-header.py            # report-only, whole tree
     python3 scripts/check-module-header.py --self-test
     python3 scripts/check-module-header.py --json OUT --verbose
     python3 scripts/check-module-header.py --gate     # nonzero on findings
+    python3 scripts/check-module-header.py --file PhysProof/Foo.lean   # no report
+    python3 scripts/check-module-header.py --dir PhysProof/Analysis    # prints; writes nothing
+    python3 scripts/check-module-header.py --dir PhysProof/Analysis --json OUT
 """
 
 from __future__ import annotations
@@ -912,6 +946,25 @@ def self_test() -> int:
 
 
 # ── Main ──────────────────────────────────────────────────────────────────
+def _label(p: Path) -> str:
+    """The `file` label a report row carries: the path relative to ROOT when
+    it lies under ROOT, else the path as given.
+
+    s894 (verification must-fix): `--dir` outside the repo root raised an
+    unhandled `ValueError: … is not in the subpath of …` here and exited 1
+    with no `--gate` passed, which breaks the house rule that a report-only
+    instrument exits 0 whatever it finds. Fall back to the path as given —
+    the label is cosmetic, and losing it must not turn a report into a
+    failure. (s1062: lifted out of `scan()` unchanged so `--file` labels a
+    file exactly as a `--dir` scan would; a path that is relative is NOT
+    resolved first, as before.)
+    """
+    try:
+        return str(p.relative_to(ROOT))
+    except ValueError:
+        return str(p)
+
+
 def scan(lean_dir: Path) -> List[Dict]:
     items = []
     for f in sorted(glob.glob(str(lean_dir / "**" / "*.lean"), recursive=True)):
@@ -921,34 +974,121 @@ def scan(lean_dir: Path) -> List[Dict]:
         except (OSError, UnicodeDecodeError) as e:  # pragma: no cover
             print("skip %s (%s)" % (f, e), file=sys.stderr)
             continue
-        # s894 (verification must-fix): `--dir` outside the repo root raised an
-        # unhandled `ValueError: … is not in the subpath of …` here and exited 1
-        # with no `--gate` passed, which breaks the house rule that a
-        # report-only instrument exits 0 whatever it finds. Fall back to the
-        # absolute path — the label is cosmetic, and losing it must not turn a
-        # report into a failure.
-        try:
-            label = str(p.relative_to(ROOT))
-        except ValueError:
-            label = str(p)
-        items.append(analyse(label, text))
+        items.append(analyse(_label(p), text))
     return items
+
+
+def _is_population_root(d: str) -> bool:
+    """True when `d` names LEAN_DIR (this repo's `PhysProof/`), however
+    spelled: relative, trailing slash, or through a symlink. Only a scan of
+    the population root may write the default tracked report."""
+    try:
+        return Path(d).resolve() == LEAN_DIR.resolve()
+    except (OSError, RuntimeError):  # pragma: no cover (a symlink loop)
+        return False
+
+
+def _same_file(a: str, b: Path) -> bool:
+    """True when path `a` resolves to `b`. Used only to word a warning."""
+    try:
+        return Path(a).resolve() == b.resolve()
+    except (OSError, RuntimeError):  # pragma: no cover (a symlink loop)
+        return False
+
+
+def file_mode(paths: List[str], gate: bool) -> int:
+    """`--file`: analyse just the named files, print each classification with
+    its findings, write no report.
+
+    Exit 0 whatever the files contain; with `--gate`, 1 if any readable file
+    is not CONFORMING; 2 if any named path cannot be read (a usage error,
+    never a finding). Unreadable paths are named, and the readable ones are
+    still analysed and printed.
+    """
+    print("check-module-header --file — LEI A5 module-header convention "
+          "(report-only; this mode writes no report)")
+    items: List[Dict] = []
+    unreadable = []
+    for raw in paths:
+        p = Path(raw)
+        try:
+            text = p.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as e:
+            unreadable.append(raw)
+            print("  %s: UNREADABLE (%s: %s)" % (raw, type(e).__name__, e))
+            continue
+        it = analyse(_label(p), text)
+        items.append(it)
+        print("  %s: %s" % (it["file"], it["classification"]))
+        if it["reason"]:
+            print("      reason: %s" % it["reason"])
+        print("      position %s; first /-! at line %s; first declaration at "
+              "line %s; Provenance: %s"
+              % (it["position"],
+                 "none" if it["module_doc_line"] is None else it["module_doc_line"],
+                 "none" if it["first_decl_line"] is None else it["first_decl_line"],
+                 "yes" if it["provenance"] else "no"))
+        if it["has_module_doc"] and it["missing_sections"]:
+            print("      sections missing: %s" % ", ".join(it["missing_sections"]))
+        if it["title_is_module_path"]:
+            print("      note: the h1 is a dotted module path, not a title in "
+                  "words (reported, never enforced)")
+    findings = sum(1 for it in items if it["classification"] != "CONFORMING")
+    print("  %d file(s) analysed, %d non-conforming; no report written "
+          "(--file never writes one)" % (len(items), findings))
+    if unreadable:
+        print("  %d path(s) could not be read: %s"
+              % (len(unreadable), ", ".join(unreadable)))
+        return 2
+    if gate:
+        print("  --gate: %d non-conforming file(s)" % findings)
+        return 1 if findings else 0
+    return 0
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="LEI A5 module-header linter (report-only)")
-    ap.add_argument("--json", default=str(REPORT), help="report path (default %s)" % REPORT.name)
+    ap.add_argument("--json", default=None,
+                    help="report path. Default: %s, written only when the scan "
+                         "covers the population root (%s/); a partial --dir "
+                         "writes nothing unless --json is given"
+                         % (REPORT.name, LEAN_DIR.name))
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--gate", action="store_true",
                     help="exit nonzero on findings. DELIBERATELY NOT WIRED into "
                          "any Makefile target or INTEGRITY_CHECKS.")
     ap.add_argument("--verbose", "-v", action="store_true", help="list every non-conforming file")
     ap.add_argument("--limit", type=int, default=12, help="examples per class in the summary")
-    ap.add_argument("--dir", default=str(LEAN_DIR))
+    ap.add_argument("--dir", default=None,
+                    help="directory to scan (default %s/)" % LEAN_DIR.name)
+    ap.add_argument("--file", nargs="+", metavar="PATH", default=None,
+                    help="analyse just these files and print each "
+                         "classification; never writes a report")
     args = ap.parse_args()
 
     if args.self_test:
         return self_test()
+
+    if args.file is not None:
+        if args.dir is not None:
+            ap.error("--file and --dir are mutually exclusive")
+        if args.json is not None:
+            ap.error("--file never writes a report; drop --json, or scan a "
+                     "directory with --dir DIR --json PATH")
+        return file_mode(args.file, args.gate)
+
+    if args.dir is None:
+        args.dir = str(LEAN_DIR)
+    # s1062: only a scan of the population root may write the default tracked
+    # report. Before, `--dir PhysProof/Analysis` overwrote the whole-tree
+    # rollup in `.module-header-report.json` with a partial one.
+    full_population = _is_population_root(args.dir)
+    if args.json is not None:
+        report_path = args.json
+    elif full_population:
+        report_path = str(REPORT)
+    else:
+        report_path = None
 
     items = scan(Path(args.dir))
     if not items:
@@ -987,7 +1127,8 @@ def main() -> int:
         ],
         "files": items,
     }
-    Path(args.json).write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    if report_path is not None:
+        Path(report_path).write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
 
     print("check-module-header — LEI A5 module-header convention (report-only)")
     print("  population: %d .lean files under %s" % (r["files"], args.dir))
@@ -1037,7 +1178,16 @@ def main() -> int:
                       % (it["classification"], it["file"], it["position"],
                          ",".join(it["missing_sections"]) or "-"))
     print()
-    print("  report: %s" % args.json)
+    if report_path is not None:
+        print("  report: %s" % report_path)
+        if not full_population and _same_file(report_path, REPORT):
+            print("  warning: --json named the tracked whole-tree report, but "
+                  "--dir %s is not the population root; it now holds a "
+                  "partial rollup of %d files" % (args.dir, r["files"]))
+    else:
+        print("  report: none written — --dir %s is not the population root "
+              "(%s/), so the tracked %s is left as it was; pass --json PATH "
+              "to write this partial report" % (args.dir, LEAN_DIR.name, REPORT.name))
 
     findings = r["files"] - r["by_classification"]["CONFORMING"]
     if args.gate:
