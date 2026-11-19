@@ -13,7 +13,7 @@ url: https://doi.org/10.1103/PhysRevA.72.062313
 -/
 
 /- PLAIN
-One original goes in and three copies come out. The machine does not read the original. It spreads the original's single "0 or 1" over three slots in a fixed, symmetric way, so each copy carries a share of it plus a little noise. We compute each copy exactly by averaging over the two slots we are not looking at. The quality of a copy depends only on the original's latitude on the globe of qubit states. On the equator every copy is five-sixths faithful, exactly the value the 2005 optical experiment reports. At the poles it drops to two-thirds. Averaged over the whole globe it is seven-ninths, the best that any machine copying all originals equally well can manage, according to the cited theorem.
+One original goes in and three copies come out. The machine does not read the original. It spreads the original's single "0 or 1" over three slots in a fixed, symmetric way, so each copy carries a share of it plus a little noise. We compute each copy exactly by averaging over the two slots we are not looking at. The quality of a copy depends only on the original's latitude on the globe of qubit states. On the equator every copy is five-sixths faithful. That is the value the 2005 optical experiment aimed for, and it lies inside the 0.833 ± 0.02 the experiment reports. At the poles it drops to two-thirds. Averaged over the whole globe it is seven-ninths, the best that any machine copying all originals equally well can manage, according to the cited theorem.
 confidence: 78
 breaks: "Latitude on a globe" is the Bloch-sphere picture: the fidelity is an overlap probability, not a fraction of readable text, and "copies" are reduced density matrices of one entangled three-qubit state, not independent objects. The proof covers achievability only. That no phase-covariant copier beats five-sixths is cited, not proved here, and the seven-ninths average matching the universal optimum is an equality of numbers, not a derived optimality statement.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -69,6 +69,9 @@ has exactly one `1`, `b` if it has exactly two, and `0` otherwise. As in
 `BuzekHillery.lean`, `pcOutput a b` stores this state **scaled by `√3`**, so
 every amplitude is `a`, `b` or `0` and no square root appears. The factor
 `1/3` is restored in the marginals, and `pcOutput_inner` records the scaling.
+The rank-one matrix `|ψ⟩⟨ψ|` (`BuzekHillery.inputProjector`) and the unit-input
+bridge `a·conj a + b·conj b = 1` (`BuzekHillery.unit_input_bridge`) are reused
+from that module, not redefined.
 
 ## Main results
 
@@ -104,8 +107,10 @@ All statements below are sorry-free and use only `propext`,
   form, `cloneFidelity_phase_invariant` the fidelity form.
 * `cloneFidelity_bloch`: at the Bloch point `(θ, φ)` the fidelity is
   `2/3 + sin²θ/6`. `blochAverage`: its average over the sphere is `7/9`.
-  `latitudeAverage`: `(1/2)∫_{-1}^{1} (2/3 + (1 − c²)/6) dc = 7/9`, the same
-  average in the variable `c = cos θ`.
+  `latitudeAverage`: `(1/2)∫_{-1}^{1} (2/3 + (1 − c²)/6) dc = 7/9`, a real
+  integral of the closed form of `cloneFidelity_bloch_latitude`. The change of
+  variables `c = cos θ` linking it to the sphere average is not formalized;
+  `blochAverage` is the statement about the cloner.
 * `marginal1_eq_buzekHillery_cloneA_iff`: for unit input, the 1→3 clone equals
   the Bužek–Hillery 1→2 clone `(2/3)|ψ⟩⟨ψ| + (1/6)·1` as a matrix if and only if
   the input is equatorial.
@@ -202,10 +207,6 @@ a unit input and a clone marginal `ρ` this is the clone fidelity. -/
 noncomputable def qform (ρ : Matrix (Fin 2) (Fin 2) ℂ) (a b : ℂ) : ℂ :=
   ∑ i : Fin 2, ∑ j : Fin 2, (starRingEnd ℂ) (![a, b] i) * ρ i j * ![a, b] j
 
-/-- The rank-one matrix `|ψ⟩⟨ψ|`, entrywise `ψᵢ · conj ψⱼ`. -/
-noncomputable def inputProjector (a b : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
-  Matrix.of fun i j => ![a, b] i * (starRingEnd ℂ) (![a, b] j)
-
 /-! ### Entry sanity checks -/
 
 example (a b : ℂ) : pcOutput a b 0 0 0 = 0 := by simp [pcOutput]
@@ -213,9 +214,11 @@ example (a b : ℂ) : pcOutput a b 1 0 0 = a := by simp [pcOutput]
 example (a b : ℂ) : pcOutput a b 0 1 1 = b := by simp [pcOutput]
 example (a b : ℂ) : pcOutput a b 1 1 1 = 0 := by simp [pcOutput]
 
-/-- `|ψ⟩⟨ψ|` is Mathlib's `vecMulVec ψ (star ψ)`. -/
+/-- The rank-one matrix `|ψ⟩⟨ψ|` is reused from `BuzekHillery.inputProjector`
+(entrywise `ψᵢ · conj ψⱼ`), not redefined here. It is Mathlib's
+`vecMulVec ψ (star ψ)`, which is what `marginal1_posSemidef` needs. -/
 theorem inputProjector_eq_vecMulVec (a b : ℂ) :
-    inputProjector a b = Matrix.vecMulVec ![a, b] (star ![a, b]) := rfl
+    BuzekHillery.inputProjector a b = Matrix.vecMulVec ![a, b] (star ![a, b]) := rfl
 
 /-- Linearity of the encoding: `Φ(a, b) = a·W + b·W̄` (both scaled by `√3`). -/
 theorem pcOutput_eq_add (a b : ℂ) : pcOutput a b = a • wState + b • wBarState := by
@@ -255,20 +258,14 @@ theorem wBarState_norm :
       (starRingEnd ℂ) (wBarState p q r) * wBarState p q r) = 3 := by
   rw [wBarState, pcOutput_inner]; simp
 
-/-- Unit input in ℂ-algebraic form: `a·conj a + b·conj b = 1` from
-`|a|² + |b|² = 1`. -/
-theorem unit_input_bridge {a b : ℂ} (h : Complex.normSq a + Complex.normSq b = 1) :
-    a * (starRingEnd ℂ) a + b * (starRingEnd ℂ) b = 1 := by
-  rw [Complex.mul_conj, Complex.mul_conj]
-  exact_mod_cast congrArg Complex.ofReal h
-
 /-- For unit input the scaled output has `‖Φ‖² = 3`, so the physical state `Φ/√3`
-is normalized. -/
+is normalized. The unit-input bridge `a·conj a + b·conj b = 1` is
+`BuzekHillery.unit_input_bridge`, reused here. -/
 theorem pcOutput_norm {a b : ℂ} (h : Complex.normSq a + Complex.normSq b = 1) :
     (∑ p : Fin 2, ∑ q : Fin 2, ∑ r : Fin 2,
       (starRingEnd ℂ) (pcOutput a b p q r) * pcOutput a b p q r) = 3 := by
   rw [pcOutput_inner]
-  linear_combination (3 : ℂ) * unit_input_bridge h
+  linear_combination (3 : ℂ) * BuzekHillery.unit_input_bridge h
 
 /-! ## The clone marginals -/
 
@@ -301,11 +298,12 @@ input; the remaining `1/3` is the input with its two populations swapped and its
 coherence removed. That noise term is a multiple of the identity exactly when
 `|a|² = |b|²`, i.e. on the equator. -/
 theorem marginal1_mixture (a b : ℂ) :
-    marginal1 a b = (2 / 3 : ℂ) • inputProjector a b +
+    marginal1 a b = (2 / 3 : ℂ) • BuzekHillery.inputProjector a b +
       (1 / 3 : ℂ) • Matrix.diagonal ![b * (starRingEnd ℂ) b, a * (starRingEnd ℂ) a] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [marginal1, inputProjector, pcOutput, Fin.sum_univ_two, Matrix.diagonal] <;> ring
+    simp [marginal1, BuzekHillery.inputProjector, pcOutput, Fin.sum_univ_two,
+      Matrix.diagonal] <;> ring
 
 open scoped ComplexOrder in
 /-- The clone marginal is positive semidefinite for every `a, b`: by
@@ -334,7 +332,7 @@ theorem marginal1_isHermitian (a b : ℂ) : (marginal1 a b).IsHermitian :=
 `marginal1_posSemidef` it is a density matrix. -/
 theorem marginal1_trace {a b : ℂ} (h : Complex.normSq a + Complex.normSq b = 1) :
     (marginal1 a b).trace = 1 := by
-  have hS := unit_input_bridge h
+  have hS := BuzekHillery.unit_input_bridge h
   simp only [Matrix.trace, Matrix.diag, marginal1, Matrix.of_apply, pcOutput,
     Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, map_zero]
   linear_combination hS
@@ -587,8 +585,12 @@ theorem blochAverage :
   field_simp
   ring
 
-/-- **The same average in the latitude variable**:
-`(1/2)∫_{-1}^{1} (2/3 + (1 − c²)/6) dc = 7/9`, by `integral_pow`. -/
+/-- **The latitude-variable integral**:
+`(1/2)∫_{-1}^{1} (2/3 + (1 − c²)/6) dc = 7/9`, by `integral_pow`. This is a
+real-calculus identity about the literal polynomial; it does not mention
+`cloneFidelity`. The integrand is the closed form of
+`cloneFidelity_bloch_latitude`. The change of variables `c = cos θ` is not
+formalized; `blochAverage` is the statement about the cloner. -/
 theorem latitudeAverage :
     (1 / 2) * ∫ c in (-1 : ℝ)..1, (2 / 3 + (1 - c ^ 2) / 6) = 7 / 9 := by
   have : ∀ c : ℝ, 2 / 3 + (1 - c ^ 2) / 6 = 5 / 6 - (1 / 6) * c ^ 2 := by intro c; ring
@@ -602,10 +604,11 @@ theorem latitudeAverage :
 /-! ## On the equator the 1→3 clone is the Bužek–Hillery 1→2 clone -/
 
 /-- On every equatorial input, the 1→3 phase-covariant clone **equals** the
-Bužek–Hillery 1→2 universal clone `(2/3)|ψ⟩⟨ψ| + (1/6)·1` as a matrix. This
-matrix identity underlies the value coincidence
-`phase_covariant_1to3_eq_universal_1to2` in `QuantumCloningTest.lean`; it is not
-an operational reduction between the two tasks. -/
+Bužek–Hillery 1→2 universal clone `(2/3)|ψ⟩⟨ψ| + (1/6)·1` as a matrix. For
+these two attaining maps, this matrix identity explains the value coincidence
+`phase_covariant_1to3_eq_universal_1to2` in `QuantumCloningTest.lean`. The
+coincidence of the two optima still rests on the cited optimality laws, and the
+identity is not an operational reduction between the two tasks. -/
 theorem marginal1_eq_buzekHillery_cloneA {a b : ℂ} (ha : Complex.normSq a = 1 / 2)
     (hb : Complex.normSq b = 1 / 2) :
     marginal1 a b = BuzekHillery.cloneA a b := by
@@ -810,7 +813,6 @@ assert_pure_kernel pcOutput_inner
 assert_pure_kernel wState_orthogonal_wBarState
 assert_pure_kernel wState_norm
 assert_pure_kernel wBarState_norm
-assert_pure_kernel unit_input_bridge
 assert_pure_kernel pcOutput_norm
 assert_pure_kernel marginal1_eq_marginal2
 assert_pure_kernel marginal1_eq_marginal3
