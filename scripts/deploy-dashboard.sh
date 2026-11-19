@@ -1127,6 +1127,16 @@ else
         LAYER2_OK=false
         PROD_OK=false
     else
+        # Capture node's exit status with `|| JS_NODE_RC=$?`, as Layer 3 does
+        # for Puppeteer. The Worker is already live here, so under set -e a
+        # node that is missing (127), killed (137, e.g. the OOM killer) or
+        # crashed ended the deploy on the spot: no Layer 3, no data sync, no
+        # Layer 4, temp files left in /tmp, and an exit status that is not the
+        # documented 2 (a 1 even claims the failure was pre-deploy). The
+        # checker below exits 0 on every path it means to reach, so a nonzero
+        # status means it did not finish: Layer 2 fails, even after a PASS
+        # line, and verification continues.
+        JS_NODE_RC=0
         JS_CHECK=$(node - "$JS_TMP_DIR" <<'LAYER2_NODE_JS' 2>&1
 const vm = require('vm');
 const fs = require('fs');
@@ -1188,22 +1198,29 @@ for (const t of targets) {
 
 console.log(`PASS\t${totalBytes}\t${manifest.external.length}\t${manifest.inline.length}`);
 LAYER2_NODE_JS
-)
-        case "$JS_CHECK" in
-            PASS$'\t'*)
-                IFS=$'\t' read -r _ JS_SIZE EXT_CNT INL_CNT <<< "$JS_CHECK"
-                if [ "${EXT_CNT:-0}" -gt 0 ]; then
-                    echo "  ✅ Layer 2 (JS syntax): ${JS_SIZE} bytes (${EXT_CNT} external /assets/*.js + ${INL_CNT} inline), no errors"
-                else
-                    echo "  ✅ Layer 2 (JS syntax): ${JS_SIZE} bytes, no errors"
-                fi
-                ;;
-            *)
-                echo "  ❌ Layer 2 (JS syntax): $JS_CHECK"
-                LAYER2_OK=false
-                PROD_OK=false
-                ;;
-        esac
+) || JS_NODE_RC=$?
+        if [ "$JS_NODE_RC" -ne 0 ]; then
+            echo "  ❌ Layer 2 (JS syntax): node checker exited ${JS_NODE_RC} (missing node, a kill or a crash); its output is not a verdict, so the client JS is unverified"
+            { printf '%s\n' "$JS_CHECK" | tail -n 5 | sed 's/^/     node: /'; } || true
+            LAYER2_OK=false
+            PROD_OK=false
+        else
+            case "$JS_CHECK" in
+                PASS$'\t'*)
+                    IFS=$'\t' read -r _ JS_SIZE EXT_CNT INL_CNT <<< "$JS_CHECK"
+                    if [ "${EXT_CNT:-0}" -gt 0 ]; then
+                        echo "  ✅ Layer 2 (JS syntax): ${JS_SIZE} bytes (${EXT_CNT} external /assets/*.js + ${INL_CNT} inline), no errors"
+                    else
+                        echo "  ✅ Layer 2 (JS syntax): ${JS_SIZE} bytes, no errors"
+                    fi
+                    ;;
+                *)
+                    echo "  ❌ Layer 2 (JS syntax): $JS_CHECK"
+                    LAYER2_OK=false
+                    PROD_OK=false
+                    ;;
+            esac
+        fi
     fi
 fi
 rm -rf "$JS_TMP_DIR"
