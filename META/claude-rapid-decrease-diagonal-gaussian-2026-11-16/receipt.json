@@ -8,25 +8,20 @@
  "files": [
   {
    "path": "PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean",
-   "sha256": "9dcca769c1eca7a7136fb976a702699a212af298d5c53c71cff9fb010f7d2035",
-   "lines": 622
+   "sha256": "daf8dc62b2c2a51efe3273c998f75886e92faa9be4715ad29142cc6cbf85537c",
+   "lines": 670
   }
  ],
  "checks": [
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-diagonal-gaussian-2026-11-16 PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean",
-   "exit_code": 0,
-   "output_tail": "0 warnings, 0 errors; #print axioms lines only. 'PhysProof.RapidDecreaseDiagonalGaussian.diagonalGaussian_weight_sq_one' depends on axioms: [propext,  Classical.choice,  Quot.sound]"
-  },
-  {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-diagonal-gaussian-2026-11-16 PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean --olean",
    "exit_code": 0,
-   "output_tail": "olean written to the worker overlay for the mutant and axiom files"
+   "output_tail": "repair round: 0 warnings, 0 errors; 12 #print axioms lines, all [propext, Classical.choice, Quot.sound]. Last line: 'PhysProof.RapidDecreaseDiagonalGaussian.diagonalGaussian_weight_sq_one' depends on axioms: [propext,  Classical.choice,  Quot.sound] exit=0"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-diagonal-gaussian-2026-11-16 .scratch-work/AxiomsAll.lean  (#print axioms for all 47 declarations)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-diagonal-gaussian-2026-11-16 .scratch-work/AxiomsAll.lean  (#print axioms for all 49 declarations)",
    "exit_code": 0,
-   "output_tail": "all 47 declarations: [propext, Classical.choice, Quot.sound]"
+   "output_tail": "49 of 49 declarations: [propext, Classical.choice, Quot.sound]"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-diagonal-gaussian-2026-11-16 .scratch-work/MutantOffDiag.lean",
@@ -42,6 +37,11 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-diagonal-gaussian-2026-11-16 .scratch-work/MutantDiracNonzero.lean",
    "exit_code": 1,
    "output_tail": ".scratch-work/MutantDiracNonzero.lean:6:27: error: unsolved goals\nν : Measure (WeakDual ℝ RapidDecrease)\ninst✝ : IsProbabilityMeasure ν\nhν : CylindricalMeasure.Extends ν (diagGaussian tempered_one ⋯)\nn : ℕ\n⊢ False"
+  },
+  {
+   "command": "(round 1, superseded) /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-diagonal-gaussian-2026-11-16 PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean",
+   "exit_code": 0,
+   "output_tail": "round 1 (commit 96dce9813): 0 warnings, 0 errors, 47 declarations clean"
   }
  ],
  "axioms": {
@@ -279,6 +279,16 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "nonneg_of_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_sqrtWeightLp_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "controls": [
@@ -338,6 +348,18 @@
    "kind": "positive instance",
    "expected": "cₙ = (n+1)² (unbounded variances) gives ν ≠ δ₀; twoPoint(δ₂,δ₂) = 9; diagCov(δ₁+δ₃,δ₁+δ₃) = 20",
    "observed": "proved / examples elaborate"
+  },
+  {
+   "name": "norm_sqrtWeightLp_le needs its bound hypothesis",
+   "kind": "kernel negative control (in-file example)",
+   "expected": "with C = 0 (no bound |1| <= 0 supports it), ‖sqrtWeightLp tempered_one δ₀‖ <= √0 · p₀(δ₀) is false because ‖sqrtWeightLp tempered_one δ₀‖² = 1",
+   "observed": "proved as a negation (example ¬ ...), elaborates in the module"
+  },
+  {
+   "name": "norm_sqrtWeightLp_le instance at c ≡ 1",
+   "kind": "instance",
+   "expected": "‖sqrtWeightLp tempered_one f‖ <= √1 · p₀(f) with C = 1, k = 0",
+   "observed": "example elaborates"
   }
  ],
  "declarations": [
@@ -387,12 +409,14 @@
   "PhysProof.RapidDecreaseDiagonalGaussian.not_summable_geometric",
   "PhysProof.RapidDecreaseDiagonalGaussian.not_tempered_four_pow",
   "PhysProof.RapidDecreaseDiagonalGaussian.weight_sq_nonneg",
-  "PhysProof.RapidDecreaseDiagonalGaussian.diagonalGaussian_weight_sq_one"
+  "PhysProof.RapidDecreaseDiagonalGaussian.diagonalGaussian_weight_sq_one",
+  "PhysProof.RapidDecreaseDiagonalGaussian.nonneg_of_bound",
+  "PhysProof.RapidDecreaseDiagonalGaussian.norm_sqrtWeightLp_le"
  ],
  "root_import": "PhysProof.Analysis.Measure.RapidDecreaseDiagonalGaussian",
  "premise_verification": [
   "minlos_gaussian / minlos_gaussian_unique / gaussian_twoPoint exist in GaussianCylindrical.lean with the cited signatures; memℓp_weight, ell2Cov template in RapidDecreaseNuclear.lean: confirmed by reading.",
-  "No in-tree diagonal covariance on RapidDecrease existed (grep diagCov/diagonalGaussian/RapidDecrease). The older EllTwoGaussian.ell2Gaussian is a diagonal Gaussian on ℓ² with summable variances and the Borel σ-algebra: a different object, disclosed in the header; no 'first' claim is made.",
+  "No general (tempered) diagonal family on RapidDecrease existed before this module (grep diagCov/diagonalGaussian/RapidDecrease). The only in-tree diagonal covariance on RapidDecrease was ell2Cov (c ≡ 1, RapidDecreaseNuclear.lean), which the module recovers as diagCov_one / diagGaussian_one. The older EllTwoGaussian.ell2Gaussian is a diagonal Gaussian on ℓ² with summable variances and the Borel σ-algebra: a different object, disclosed in the header; no 'first' claim is made.",
   "Instantiations checked in Lean: c = 0 (Dirac), c ≡ 1 (white noise), cₙ = (n+1)² (unbounded variances); counterexample to dropping the growth bound: cₙ = 4ⁿ at fₙ = 2⁻ⁿ."
  ],
  "limitations": [
@@ -400,8 +424,43 @@
   "Cylinder σ-algebra on WeakDual ℝ RapidDecrease; no Borel statement; dual not identified with slowly increasing sequences.",
   "Uniqueness is among probability measures extending the centred Gaussian cylindrical measure diagGaussian hc hnn (scope of minlos_gaussian_unique), not among all laws with second moment diagCov c.",
   "Two-point function is stated for the cylindrical measure (marginal at ![f, g]); the ν-level ∫ ω(f) ω(g) dν is left to the moments item. No Wick/Isserlis statement. Independence of the coordinates ω(δₙ) is not stated; the N-mode marginal is stated to be multivariateGaussian 0 (diagonal c).",
-  "Tempered is proved sufficient; its converse (Σ cₙ fₙ² < ∞ for all f ∈ s forces polynomial growth) is not proved; one non-tempered counterexample (4ⁿ) is."
+  "Tempered is proved sufficient; its converse (Σ cₙ fₙ² < ∞ for all f ∈ s forces polynomial growth) is not proved; one non-tempered counterexample (4ⁿ) is.",
+  "The round-1 commit message 96dce9813 worded the seminorm bound loosely (it said the bound was on squared norms). The correct statement, now exported as norm_sqrtWeightLp_le, is ‖sqrtWeightLp hc f‖ <= √C · p_k(f) for any bound |c_n| <= C (n+1)^(2k). Pushed history is not rewritten; the repair commit message states it correctly.",
+  "Uniqueness given only the unit-sequence marginals (as opposed to all finite marginals of diagGaussian) is true but not stated in Lean; a round-1 explain event implied it and was corrected by a discovery event in the repair round."
  ],
- "uncertainty": "Low. All 47 declarations elaborate against main d1e7780fc's build with 0 warnings and only the three standard axioms. The check is a single-file lean-check against main's oleans, not a full lake build; integration must still add the root import and run the build.",
- "events_emitted": 11
+ "uncertainty": "Low. All 49 declarations elaborate against main d1e7780fc's build with 0 warnings and only the three standard axioms; 29 have assert_pure_kernel guards. The check is a single-file lean-check against main's oleans, not a full lake build; integration must still add the root import and run the build.",
+ "events_emitted": 14,
+ "repair_round": {
+  "base_commit": "e7d024566cbd142943bf3196c2d80aa10210f67f",
+  "fixes": [
+   {
+    "finding": "diagonalGaussian_weight_sq_one docstring said \"is unique\" on a plain ∃",
+    "fix": "statement strengthened to ∃! (uniqueness from eq_of_extends); docstring states the exact uniqueness scope"
+   },
+   {
+    "finding": "continuous_sqrtWeightLp titled a seminorm bound it did not export",
+    "fix": "new theorem norm_sqrtWeightLp_le (‖sqrtWeightLp hc f‖ <= √C · p_k f for any bound C, k; C >= 0 derived by new lemma nonneg_of_bound, not assumed); continuous_sqrtWeightLp now cites it; header bullet updated; instance and negative-control examples added"
+   },
+   {
+    "finding": "not_summable_geometric / not_tempered_four_pow docstrings read as necessity / exact characterisation",
+    "fix": "retitled \"The growth bound cannot be dropped (one witness)\"; \"excludes exactly such a failure\" -> \"excludes this c\"; docstring says the general converse is not proved"
+   },
+   {
+    "finding": "receipt premise_verification[1] overstated novelty",
+    "fix": "reworded: no general tempered diagonal family existed; ell2Cov (c ≡ 1) was the only in-tree diagonal covariance on s"
+   },
+   {
+    "finding": "explain event 18:36 implied uniqueness from unit-sequence marginals",
+    "fix": "correcting discovery event emitted 19:40:44"
+   },
+   {
+    "finding": "header said Charter Layer 3",
+    "fix": "now Charter Layer 3/4, matching GaussianCylindrical.lean"
+   },
+   {
+    "finding": "auto-generated celebration SVG caption \"pushes the boundary\" (scripts/svg_physics_common.py, outside owned paths)",
+    "fix": "no branch change possible; integrator note: the result is classical (Minlos, Gelfand–Vilenkin); map measure-theory files to a neutral caption"
+   }
+  ]
+ }
 }

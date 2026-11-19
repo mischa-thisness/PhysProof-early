@@ -13,7 +13,8 @@ import PhysProof.Util.AssertPureKernel
 /-!
 # Centred Gaussian measures on `s′` for every tempered diagonal covariance
 
-Charter Layer 3 (`docs/YANG-MILLS-CONSTRUCTION.md` §1). `RapidDecreaseNuclear.lean` makes the
+Charter Layer 3/4 (`docs/YANG-MILLS-CONSTRUCTION.md` §1; the label `GaussianCylindrical.lean`
+carries). `RapidDecreaseNuclear.lean` makes the
 rapidly decreasing sequence space `s` a separable countably-Hilbert nuclear space, and
 `RapidDecreaseWhiteNoise.lean` applies the Gaussian Minlos theorem of
 `GaussianCylindrical.lean` to ONE covariance on it, the `ℓ²` form `ell2Cov f g = ∑ₙ fₙ gₙ`.
@@ -29,8 +30,9 @@ at most polynomially:
   `|cₙ fₙ gₙ| ≤ (C/2) (((n+1)^k fₙ)² + ((n+1)^k gₙ)²)` and the `ℓ²` membership
   `memℓp_weight` of the weighted sequences. So `diagCov c hc` is a bilinear form
   (`LinearMap.mk₂` over a `tsum`). Signs of `c` are allowed here.
-* `sqrtWeightLp hc : s →ₗ[ℝ] ℓ²(ℕ)` is `f ↦ (√cₙ fₙ)ₙ` (with `√x = 0` for `x ≤ 0`). It is
-  continuous because `‖sqrtWeightLp hc f‖ ≤ √C · pₖ(f)` (`continuous_sqrtWeightLp`).
+* `sqrtWeightLp hc : s →ₗ[ℝ] ℓ²(ℕ)` is `f ↦ (√cₙ fₙ)ₙ` (with `√x = 0` for `x ≤ 0`). For any
+  bound `|cₙ| ≤ C (n+1)^(2k)`, `norm_sqrtWeightLp_le` gives `‖sqrtWeightLp hc f‖ ≤ √C · pₖ(f)`,
+  so the map is continuous (`continuous_sqrtWeightLp`).
 * `diagCov_self_eq_norm_sq_sub`: `diagCov c hc f f = ‖S₊ f‖² - ‖S₋ f‖²` with
   `S₊ = sqrtWeightLp hc` and `S₋ = sqrtWeightLp hc.neg` (square roots of the positive and
   negative parts of `c`). Hence `continuous_diagCov_self` holds for every tempered `c`, signed
@@ -67,8 +69,9 @@ at most polynomially:
   `∑ₙ cₙ fₙ gₙ` is not a covariance on all of `s`, and `Tempered` excludes this `c`;
 * `diagGaussian_one`: `c ≡ 1` gives exactly the in-tree white-noise cylindrical measure
   `gaussian ell2Cov …` of `RapidDecreaseWhiteNoise.lean`;
-* `diagonalGaussian_weight_sq_one` (positive instance beyond white noise): `cₙ = (n+1)²`,
-  variances growing without bound, gives a measure on `s′` that is not `δ₀`.
+* `diagonalGaussian_weight_sq_one` (positive instance beyond white noise): for `cₙ = (n+1)²`,
+  variances growing without bound, exactly one probability measure on `s′` extends the
+  cylindrical Gaussian with the stated characteristic functional and is not `δ₀`.
 * Mutants recorded in the receipt (`META/claude-rapid-decrease-diagonal-gaussian-2026-11-16`):
   claiming off-diagonal correlation, positivity with `cₙ ≡ -1`, or `ν = δ₀` for `c ≡ 1` each
   fails with the goal reduced to `False`.
@@ -116,15 +119,19 @@ open RapidDecrease CylindricalMeasure GaussianCylindrical
 def Tempered (c : ℕ → ℝ) : Prop :=
   ∃ C : ℝ, ∃ k : ℕ, ∀ n, |c n| ≤ C * rapidWeight k n ^ 2
 
-/-- The constant of a tempered bound is automatically nonnegative. -/
-theorem Tempered.exists_nonneg {c : ℕ → ℝ} (hc : Tempered c) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∃ k : ℕ, ∀ n, |c n| ≤ C * rapidWeight k n ^ 2 := by
-  obtain ⟨C, k, hC⟩ := hc
-  refine ⟨C, ?_, k, hC⟩
+/-- The constant in any bound `|cₙ| ≤ C (n+1)^(2k)` is nonnegative (evaluate at `n = 0`). -/
+theorem nonneg_of_bound {c : ℕ → ℝ} {C : ℝ} {k : ℕ}
+    (hC : ∀ n, |c n| ≤ C * rapidWeight k n ^ 2) : 0 ≤ C := by
   by_contra hneg
   have hw : 0 < rapidWeight k 0 ^ 2 := pow_pos (rapidWeight_pos k 0) 2
   have := mul_neg_of_neg_of_pos (lt_of_not_ge hneg) hw
   linarith [hC 0, abs_nonneg (c 0)]
+
+/-- The constant of a tempered bound is automatically nonnegative. -/
+theorem Tempered.exists_nonneg {c : ℕ → ℝ} (hc : Tempered c) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ k : ℕ, ∀ n, |c n| ≤ C * rapidWeight k n ^ 2 := by
+  obtain ⟨C, k, hC⟩ := hc
+  exact ⟨C, nonneg_of_bound hC, k, hC⟩
 
 theorem Tempered.neg {c : ℕ → ℝ} (hc : Tempered c) : Tempered fun n => -c n := by
   obtain ⟨C, k, hC⟩ := hc
@@ -250,15 +257,13 @@ theorem norm_sq_sqrtWeightLp {c : ℕ → ℝ} (hc : Tempered c) (f : RapidDecre
     ‖sqrtWeightLp hc f‖ ^ 2 = ∑' n, (Real.sqrt (c n) * f.seq n) ^ 2 :=
   lp_norm_sq_eq_tsum _
 
-/-- **The square-root map is bounded by one seminorm:** `‖sqrtWeightLp hc f‖ ≤ √C · pₖ(f)` for
-the constant `C` and order `k` of the tempered bound, hence continuous for the topology
-of `s`. -/
-theorem continuous_sqrtWeightLp {c : ℕ → ℝ} (hc : Tempered c) :
-    Continuous (sqrtWeightLp hc) := by
-  obtain ⟨C, hC0, k, hC⟩ := hc.exists_nonneg
-  refine withSeminorms_rapidSeminorm.continuous_normedSpace_rng _ (sqrtWeightLp hc)
-    ⟨{k}, ⟨Real.sqrt C, Real.sqrt_nonneg C⟩, fun f => ?_⟩
-  simp only [Finset.sup_singleton, Seminorm.comp_apply, coe_normSeminorm]
+/-- **The square-root map is bounded by one seminorm:** for any bound
+`|cₙ| ≤ C (n+1)^(2k)` (all `n`), `‖sqrtWeightLp hc f‖ ≤ √C · pₖ(f)` for every `f ∈ s`. The
+proof compares squares: `‖sqrtWeightLp hc f‖² = ∑ₙ (√cₙ)² fₙ² ≤ C ∑ₙ ((n+1)^k fₙ)² = C pₖ(f)²`. -/
+theorem norm_sqrtWeightLp_le {c : ℕ → ℝ} (hc : Tempered c) {C : ℝ} {k : ℕ}
+    (hC : ∀ n, |c n| ≤ C * rapidWeight k n ^ 2) (f : RapidDecrease) :
+    ‖sqrtWeightLp hc f‖ ≤ Real.sqrt C * rapidSeminorm k f := by
+  have hC0 : 0 ≤ C := nonneg_of_bound hC
   have hsq : ‖sqrtWeightLp hc f‖ ^ 2 ≤ (Real.sqrt C * rapidSeminorm k f) ^ 2 := by
     rw [norm_sq_sqrtWeightLp, mul_pow, Real.sq_sqrt hC0, rapidSeminorm_sq_eq_tsum,
       ← tsum_mul_left]
@@ -272,7 +277,18 @@ theorem continuous_sqrtWeightLp {c : ℕ → ℝ} (hc : Tempered c) :
     calc (Real.sqrt (c n) * f.seq n) ^ 2 = Real.sqrt (c n) ^ 2 * f.seq n ^ 2 := by ring
       _ ≤ C * rapidWeight k n ^ 2 * f.seq n ^ 2 := mul_le_mul_of_nonneg_right h1 (sq_nonneg _)
       _ = C * (rapidWeight k n * f.seq n) ^ 2 := by ring
-  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) (by norm_num)).1 hsq
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _)
+    (mul_nonneg (Real.sqrt_nonneg _) (apply_nonneg _ _)) (by norm_num)).1 hsq
+
+/-- **Continuity of the square-root map** for the topology of `s`: by `norm_sqrtWeightLp_le`
+it is bounded by the single seminorm `√C · pₖ` of a tempered bound for `c`. -/
+theorem continuous_sqrtWeightLp {c : ℕ → ℝ} (hc : Tempered c) :
+    Continuous (sqrtWeightLp hc) := by
+  obtain ⟨C, k, hC⟩ := hc
+  refine withSeminorms_rapidSeminorm.continuous_normedSpace_rng _ (sqrtWeightLp _)
+    ⟨{k}, ⟨Real.sqrt C, Real.sqrt_nonneg C⟩, fun f => ?_⟩
+  simp only [Finset.sup_singleton, Seminorm.comp_apply, coe_normSeminorm]
+  exact norm_sqrtWeightLp_le _ hC f
 
 /-- `(√x)² - (√(-x))² = x` for every real `x` (one of the two square roots is `0`). -/
 theorem sqrt_sq_sub_sqrt_neg_sq (x : ℝ) : Real.sqrt x ^ 2 - Real.sqrt (-x) ^ 2 = x := by
@@ -493,9 +509,11 @@ theorem memℓp_weight_halfPow (k : ℕ) :
 /-- The geometric sequence `fₙ = 2⁻ⁿ`, an element of `s`. -/
 def halfPow : RapidDecrease := mk (fun n => (1 / 2 : ℝ) ^ n) memℓp_weight_halfPow
 
-/-- **Necessity of the growth bound for the formula (concrete witness).** For `cₙ = 4ⁿ` and
-`f = halfPow` (`fₙ = 2⁻ⁿ`, an element of `s`), every term `cₙ fₙ²` equals `1`, so the series
-`∑ₙ cₙ fₙ²` diverges. Hence `∑ₙ cₙ fₙ gₙ` is not a covariance on all of `s` for this `c`. -/
+/-- **The growth bound cannot be dropped (one witness).** For `cₙ = 4ⁿ` and `f = halfPow`
+(`fₙ = 2⁻ⁿ`, an element of `s`), every term `cₙ fₙ²` equals `1`, so the series `∑ₙ cₙ fₙ²`
+diverges. Hence `∑ₙ cₙ fₙ gₙ` is not a covariance on all of `s` for this one `c`. This is a
+single counterexample, not a characterisation: that `Tempered` is necessary in general is not
+proved (see the module's Scope section). -/
 theorem not_summable_geometric :
     ¬ Summable fun n => (4 : ℝ) ^ n * halfPow.seq n ^ 2 := by
   have hone : (fun n => (4 : ℝ) ^ n * halfPow.seq n ^ 2) = fun _ => (1 : ℝ) := by
@@ -509,7 +527,7 @@ theorem not_summable_geometric :
   exact not_finite ℕ
 
 /-- `cₙ = 4ⁿ` is not tempered: otherwise `summable_mul_mul` would make the series of
-`not_summable_geometric` converge. So `Tempered` excludes exactly such a failure. -/
+`not_summable_geometric` converge. So `Tempered` excludes this `c`. -/
 theorem not_tempered_four_pow : ¬ Tempered fun n => (4 : ℝ) ^ n := by
   intro hc
   apply not_summable_geometric
@@ -520,24 +538,28 @@ theorem not_tempered_four_pow : ¬ Tempered fun n => (4 : ℝ) ^ n := by
 
 theorem weight_sq_nonneg (j : ℕ) : ∀ n, 0 ≤ rapidWeight j n ^ 2 := fun _ => sq_nonneg _
 
-/-- **Positive instance.** For `cₙ = (n+1)²` (variances growing without bound) the measure on
-`s′` exists, is unique, has characteristic functional `exp (-(∑ₙ (n+1)² fₙ²)/2)` and is not
-the Dirac mass at the zero functional. -/
+/-- **Positive instance.** For `cₙ = (n+1)²` (variances growing without bound) there is exactly
+one probability measure `ν` on `s′` (cylinder σ-algebra) that extends the centred cylindrical
+Gaussian `diagGaussian`, has characteristic functional `exp (-(∑ₙ (n+1)² fₙ²)/2)` and is not
+the Dirac mass at the zero functional. Existence is `diagonalGaussian_exists` plus
+`eq_dirac_iff_of_extends_diagGaussian` at `n = 0`; uniqueness is that of the extension
+(`eq_of_extends`, the scope of `diagonalGaussian_unique`). -/
 theorem diagonalGaussian_weight_sq_one :
-    ∃ ν : Measure (WeakDual ℝ RapidDecrease), IsProbabilityMeasure ν ∧
+    ∃! ν : Measure (WeakDual ℝ RapidDecrease), IsProbabilityMeasure ν ∧
       Extends ν (diagGaussian (tempered_weight_sq 1) (weight_sq_nonneg 1)) ∧
       (∀ f, charFunctional ν f =
         exp (-((∑' n, rapidWeight 1 n ^ 2 * f.seq n ^ 2 : ℝ) : ℂ) / 2)) ∧
       ν ≠ Measure.dirac 0 := by
   obtain ⟨ν, hprob, hν, hchar⟩ := diagonalGaussian_exists (tempered_weight_sq 1)
     (weight_sq_nonneg 1)
-  refine ⟨ν, hprob, hν, hchar, fun h0 => ?_⟩
+  refine ⟨ν, ⟨hprob, hν, hchar, fun h0 => ?_⟩, fun ν' hν' => eq_of_extends _ hν'.2.1 hν⟩
   have h := ((eq_dirac_iff_of_extends_diagGaussian _ _ ν hν).1 h0) 0
   norm_num [rapidWeight] at h
 
 /-! ### Checks, examples and guards -/
 
 #check @diagCov
+#check @norm_sqrtWeightLp_le
 #check @continuous_diagCov_self
 #check @diagonalGaussian_exists
 #check @diagonalGaussian_unique
@@ -565,6 +587,29 @@ example : (diagGaussian tempered_one (fun _ => zero_le_one)).twoPoint
   rw [diagGaussian_twoPoint_unitSeq]
   norm_num
 
+/-- Instance of `norm_sqrtWeightLp_le`: for `c ≡ 1` (`C = 1`, `k = 0`) the square-root map is
+bounded by the `ℓ²` seminorm `p₀`. -/
+example (f : RapidDecrease) :
+    ‖sqrtWeightLp tempered_one f‖ ≤ Real.sqrt 1 * rapidSeminorm 0 f :=
+  norm_sqrtWeightLp_le _ (fun n => by simp [rapidWeight]) f
+
+/-- The square-root map is not the zero map: for `c ≡ 1`, `‖sqrtWeightLp (δ₀)‖² = 1`. -/
+example : ‖sqrtWeightLp tempered_one (unitSeq 0)‖ ^ 2 = 1 := by
+  rw [norm_sq_sqrtWeightLp, tsum_eq_single 0 (fun n hn => by simp [hn])]
+  simp
+
+/-- Control: the bound of `norm_sqrtWeightLp_le` needs its hypothesis. With `C = 0` (which no
+bound `|1| ≤ 0 · (n+1)^0` supports) the inequality fails at `c ≡ 1`, `f = δ₀`. -/
+example : ¬ ‖sqrtWeightLp tempered_one (unitSeq 0)‖ ≤ Real.sqrt 0 * rapidSeminorm 0 (unitSeq 0) := by
+  intro h
+  have h1 : ‖sqrtWeightLp tempered_one (unitSeq 0)‖ ^ 2 = 1 := by
+    rw [norm_sq_sqrtWeightLp, tsum_eq_single 0 (fun n hn => by simp [hn])]
+    simp
+  rw [Real.sqrt_zero, zero_mul] at h
+  have h0 : ‖sqrtWeightLp tempered_one (unitSeq 0)‖ = 0 := le_antisymm h (norm_nonneg _)
+  rw [h0] at h1
+  norm_num at h1
+
 /-- Instance of the `0 ≤ cₙ` necessity: with `cₙ ≡ -1` NO cylindrical measure on `s` has
 characteristic functional `exp (-(diagCov c f f)/2)`. -/
 example : ¬ ∃ μ : CylindricalMeasure RapidDecrease,
@@ -577,11 +622,13 @@ example : ¬ ∃ μ : CylindricalMeasure RapidDecrease,
 assert_no_sorry diagonalGaussian_exists
 assert_no_sorry diagonalGaussian_unique
 
+assert_pure_kernel nonneg_of_bound
 assert_pure_kernel Tempered.exists_nonneg
 assert_pure_kernel summable_mul_mul
 assert_pure_kernel diagCov_symm
 assert_pure_kernel diagCov_nonneg
 assert_pure_kernel diagCov_unitSeq
+assert_pure_kernel norm_sqrtWeightLp_le
 assert_pure_kernel continuous_sqrtWeightLp
 assert_pure_kernel diagCov_self_eq_norm_sq_sub
 assert_pure_kernel continuous_diagCov_self
@@ -605,6 +652,7 @@ assert_pure_kernel not_summable_geometric
 assert_pure_kernel not_tempered_four_pow
 assert_pure_kernel diagonalGaussian_weight_sq_one
 
+#print axioms norm_sqrtWeightLp_le
 #print axioms continuous_diagCov_self
 #print axioms diagonalGaussian_exists
 #print axioms diagonalGaussian_unique
