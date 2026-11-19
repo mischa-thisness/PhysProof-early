@@ -229,7 +229,15 @@ changes the causal structure without changing the arguments the opaque can see.
   on in-tree objects", and the `code` event calls `negMorphism` and parity "in-tree
   LocMorphisms". The accurate statement is the one in "Finding" above: in-tree objects, or
   in-tree constructors applied to new arguments. The `code` event's counts (100/60/40)
-  predate one added theorem; the current counts are 101/60/41.
+  predate one added theorem; the current counts are 101/60/41. The two first-round commit
+  messages, already pushed, use the same wording: 0b87224fc ("in-tree Minkowski maps break
+  each textbook reading", "exhibits in-tree objects that carry each Prop") and d07b533a6
+  ("any in-tree object that violates a textbook property"). So does the first-round
+  `strategy` event ("build in-tree Minkowski maps"). For all three, the accurate statement
+  is again the one in "Finding". The `code` event's analogy also says that `x ↦ -x` "keeps
+  handedness". It does not: `x ↦ -x` is PT, which keeps the determinant sign (the spacetime
+  orientation of Part D) and reverses both time orientation and spatial handedness. One
+  correction event covering these was emitted in review round 2.
 
 ## Negative controls (`controls/`, each expected to FAIL; not part of the evidence build)
 

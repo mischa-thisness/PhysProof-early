@@ -19,13 +19,13 @@
  "files": [
   {
    "path": "META/s1063-lcqft-placeholder-intended-readings/LCQFTPlaceholderReadings.lean",
-   "sha256": "fe4aaf088520268ddefdc46cd48c3d8741a110651b28fe4dd17f4ff4f60b3bd2",
-   "lines": 1457
+   "sha256": "bed8c21cefb3ce5fe3f8bd6c49b19bd57a44248f81b4682becff5345f6fef063",
+   "lines": 1461
   },
   {
    "path": "META/s1063-lcqft-placeholder-intended-readings/README.md",
-   "sha256": "422ae5041bea696da6dc1434311cd9a401d0ddb9958f8c8f8b01ae4f9d04ae5a",
-   "lines": 263
+   "sha256": "28fa2516d3ad57fad6b5a2efe2f83464aa735e58a27e634ead8a4d13fe232b4c",
+   "lines": 271
   },
   {
    "path": "META/s1063-lcqft-placeholder-intended-readings/controls/M1ChaoticSingleton.lean",
@@ -67,42 +67,50 @@
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/LCQFTPlaceholderReadings.lean --olean",
    "exit_code": 0,
-   "output_tail": "arrier → minkowskiGlobHyp.carrier) → Prop),\n  (∀ (M : GlobHypSpacetime) (f : M.carrier → minkowskiGlobHyp.carrier), P M f → IsCausallyConvex (Set.range f)) →\n    ¬∀ (M : GlobHypSpacetime) (f : M.carrier → minkowskiGlobHyp.carrier), Function.Injective f → P M f\ntimeOrientationReading_not_universal : ∀ (P : (MinkowskiSpace → MinkowskiSpace) → Prop),\n  (∀ (f : MinkowskiSpace → MinkowskiSpace), P f → TimeOrientationReading f) →\n    ¬∀ (f : (Fin 4 → ℝ) → Fin 4 → ℝ), Function.Injective f → IsLorentzMap f → P f\ndetSignReading_not_universal : ∀ (P : (MinkowskiSpace → MinkowskiSpace) → Prop),\n  (∀ (f : MinkowskiSpace → MinkowskiSpace), P f → DetSignReading f) →\n    ¬∀ (f : (Fin 4 → ℝ) → Fin 4 → ℝ), IsLorentzMap f → IsCausalSymmetry f → P f\nglobHypReading_not_universal : ∀ (P : Type → ℕ → Prop),\n  P chaoticGlobHyp.carrier chaoticGlobHyp.dim →\n    ¬∀ (M : GlobHypSpacetime) (c : CausalOrderOn M), P M.carrier M.dim → IsAntisymmOrder CausalOrderOn.order\ncompactDiamondReading_not_universal : ∀ (P : Type → ℕ → Prop),\n  P puncturedRegion.carrier puncturedRegion.dim →\n    ¬∀ (O : Set MinkowskiSpace),\n        P (minkowskiRegion O).carrier (minkowskiRegion O).dim → DiamondsCompact (minkowskiRegion O)\n"
+   "output_tail": "convexityReading_not_universal : ∀ (P : (M : GlobHypSpacetime) → (M.carrier → minkowskiGlobHyp.carrier) → Prop),\n  (∀ (M : GlobHypSpacetime) (f : M.carrier → minkowskiGlobHyp.carrier), P M f → IsCausallyConvex (Set.range f)) →\n    ¬∀ (M : GlobHypSpacetime) (f : M.carrier → minkowskiGlobHyp.carrier), Function.Injective f → P M f\ntimeOrientationReading_not_universal : ∀ (P : (MinkowskiSpace → MinkowskiSpace) → Prop),\n  (∀ (f : MinkowskiSpace → MinkowskiSpace), P f → TimeOrientationReading f) →\n    ¬∀ (f : (Fin 4 → ℝ) → Fin 4 → ℝ), Function.Injective f → IsLorentzMap f → P f\ndetSignReading_not_universal : ∀ (P : (MinkowskiSpace → MinkowskiSpace) → Prop),\n  (∀ (f : MinkowskiSpace → MinkowskiSpace), P f → DetSignReading f) →\n    ¬∀ (f : (Fin 4 → ℝ) → Fin 4 → ℝ), IsLorentzMap f → IsCausalSymmetry f → P f\nglobHypReading_not_universal : ∀ (P : Type → ℕ → Prop),\n  P chaoticGlobHyp.carrier chaoticGlobHyp.dim →\n    ¬∀ (M : GlobHypSpacetime) (c : CausalOrderOn M), P M.carrier M.dim → IsAntisymmOrder CausalOrderOn.order\ncompactDiamondReading_not_universal : ∀ (P : Type → ℕ → Prop),\n  P puncturedRegion.carrier puncturedRegion.dim →\n    ¬∀ (O : Set MinkowskiSpace),\n        P (minkowskiRegion O).carrier (minkowskiRegion O).dim → DiamondsCompact (minkowskiRegion O)\n",
+   "warning_lines": 0
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M1ChaoticSingleton.lean",
    "exit_code": 1,
-   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M1ChaoticSingleton.lean:14:63: error: unsolved goals\ncase false\nhxz : PhysProof.causallyPrecedes true false\nhzy : PhysProof.causallyPrecedes false true\n⊢ False\n"
+   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M1ChaoticSingleton.lean:14:63: error: unsolved goals\ncase false\nhxz : PhysProof.causallyPrecedes true false\nhzy : PhysProof.causallyPrecedes false true\n⊢ False\n",
+   "warning_lines": 0
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean",
    "exit_code": 1,
-   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean:22:4: error: linarith failed to find a contradiction\ncase «1».h1\nx y : PhysProof.MinkowskiSpace\nh1 : x 0 ≤ y 0\nh2 : y 0 ≤ x 0\nht : x 0 = y 0\na✝ : x 1 < y 1\n⊢ False\nfailed\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean:24:4: error: linarith failed to find a contradiction\ncase «2».h1\nx y : PhysProof.MinkowskiSpace\nh1 : x 0 ≤ y 0\nh2 : y 0 ≤ x 0\nht : x 0 = y 0\na✝ : x 2 < y 2\n⊢ False\nfailed\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean:26:4: error: linarith failed to find a contradiction\ncase «3».h1\nx y : PhysProof.MinkowskiSpace\nh1 : x 0 ≤ y 0\nh2 : y 0 ≤ x 0\nht : x 0 = y 0\na✝ : x 3 < y 3\n⊢ False\nfailed\n"
+   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean:22:4: error: linarith failed to find a contradiction\ncase «1».h1\nx y : PhysProof.MinkowskiSpace\nh1 : x 0 ≤ y 0\nh2 : y 0 ≤ x 0\nht : x 0 = y 0\na✝ : x 1 < y 1\n⊢ False\nfailed\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean:24:4: error: linarith failed to find a contradiction\ncase «2».h1\nx y : PhysProof.MinkowskiSpace\nh1 : x 0 ≤ y 0\nh2 : y 0 ≤ x 0\nht : x 0 = y 0\na✝ : x 2 < y 2\n⊢ False\nfailed\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean:26:4: error: linarith failed to find a contradiction\ncase «3».h1\nx y : PhysProof.MinkowskiSpace\nh1 : x 0 ≤ y 0\nh2 : y 0 ≤ x 0\nht : x 0 = y 0\na✝ : x 3 < y 3\n⊢ False\nfailed\n",
+   "warning_lines": 0
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M3NegOrthochronous.lean",
    "exit_code": 1,
-   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M3NegOrthochronous.lean:16:46: error: linarith failed to find a contradiction\nu : Fin 4 → ℝ\nhu : FuturePointingCausal u\na✝ : -u 0 < 0\n⊢ False\nfailed\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M3NegOrthochronous.lean:17:46: error: linarith failed to find a contradiction\nu : Fin 4 → ℝ\nhu : FuturePointingCausal u\na✝ : -u 0 < 0\n⊢ False\nfailed\n"
+   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M3NegOrthochronous.lean:16:46: error: linarith failed to find a contradiction\nu : Fin 4 → ℝ\nhu : FuturePointingCausal u\na✝ : -u 0 < 0\n⊢ False\nfailed\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M3NegOrthochronous.lean:17:46: error: linarith failed to find a contradiction\nu : Fin 4 → ℝ\nhu : FuturePointingCausal u\na✝ : -u 0 < 0\n⊢ False\nfailed\n",
+   "warning_lines": 0
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M4ParityDetPositive.lean",
    "exit_code": 1,
-   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M4ParityDetPositive.lean:14:34: error: unsolved goals\n⊢ False\n"
+   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M4ParityDetPositive.lean:14:34: error: unsolved goals\n⊢ False\n",
+   "warning_lines": 0
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M5DropReadingHypothesis.lean",
    "exit_code": 1,
-   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M5DropReadingHypothesis.lean:17:33: error: unsolved goals\nP : Type → ℕ → Prop\nh : ∀ (M : GlobHypSpacetime) (c : CausalOrderOn M), P M.carrier M.dim → IsAntisymmOrder CausalOrderOn.order\n⊢ P chaoticGlobHyp.carrier chaoticGlobHyp.dim\n"
+   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M5DropReadingHypothesis.lean:17:33: error: unsolved goals\nP : Type → ℕ → Prop\nh : ∀ (M : GlobHypSpacetime) (c : CausalOrderOn M), P M.carrier M.dim → IsAntisymmOrder CausalOrderOn.order\n⊢ P chaoticGlobHyp.carrier chaoticGlobHyp.dim\n",
+   "warning_lines": 0
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M6GuardInstrument.lean",
    "exit_code": 1,
-   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M6GuardInstrument.lean:11:0: error: assert_pure_kernel failed: 'PhysProof.S1063LCQFTReadings.causallyConvexM_convexityReading_false' depends on non-standard axiom(s) [PhysProof.LCQFT.CausallyConvexM.placeholder,\n PhysProof.LCQFT.HasCauchySurfaceP.placeholder,\n PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder] (only propext, Classical.choice, Quot.sound are allowed).\n"
+   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M6GuardInstrument.lean:11:0: error: assert_pure_kernel failed: 'PhysProof.S1063LCQFTReadings.causallyConvexM_convexityReading_false' depends on non-standard axiom(s) [PhysProof.LCQFT.CausallyConvexM.placeholder,\n PhysProof.LCQFT.HasCauchySurfaceP.placeholder,\n PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder] (only propext, Classical.choice, Quot.sound are allowed).\n",
+   "warning_lines": 0
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M7GuardMsgsPin.lean",
    "exit_code": 1,
-   "output_tail": "'PhysProof.S1063LCQFTReadings.causallyConvexM_convexityReading_false' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n CausallyConvexM.placeholder,\n HasCauchySurfaceP.placeholder,\n IsGloballyHyperbolicP.placeholder]\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M7GuardMsgsPin.lean:23:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:\n\n  info: 'PhysProof.S1063LCQFTReadings.causallyConvexM_convexityReading_false' depends on axioms: [propext,\n   Classical.choice,\n   Quot.sound,\n+  CausallyConvexM.placeholder,\n   HasCauchySurfaceP.placeholder,\n   IsGloballyHyperbolicP.placeholder]\n"
+   "output_tail": "'PhysProof.S1063LCQFTReadings.causallyConvexM_convexityReading_false' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n CausallyConvexM.placeholder,\n HasCauchySurfaceP.placeholder,\n IsGloballyHyperbolicP.placeholder]\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M7GuardMsgsPin.lean:23:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:\n\n  info: 'PhysProof.S1063LCQFTReadings.causallyConvexM_convexityReading_false' depends on axioms: [propext,\n   Classical.choice,\n   Quot.sound,\n+  CausallyConvexM.placeholder,\n   HasCauchySurfaceP.placeholder,\n   IsGloballyHyperbolicP.placeholder]\n",
+   "warning_lines": 0
   }
  ],
  "axioms": {
@@ -865,8 +873,8 @@
   "Uneditable live-feed wording from the first round: the 'proved' event says the readings are 'refuted on in-tree objects' and the 'code' event calls negMorphism and parity 'in-tree LocMorphisms'; both overstate 'in-tree' as corrected above. The 'code' event (21:45:49) reports counts at commit 0b87224fc (100 declarations, 60 pure kernel, 40 pinned); one theorem (causalEmbedding_reflects_but_image_not_convex) was added afterwards, giving 101/60/41. The first repair-round event (discovery, in-tree wording) was sent with --plg-conf 7 where 70 was meant (the scale is 0-100); the next event says so."
  ],
  "uncertainty": "Kernel results are checked against main's build at base 1b787c6a0 via lean-check.sh (sound while main's oleans match origin/main). The interpretive step, that each tested property is entailed by the corresponding textbook notion, rests on standard GR facts stated as prose and cited, not re-read in this run. The proposed decision id is a suggestion; no record names these axioms.",
- "events_emitted": 13,
- "checks_note": "All checks re-run in the repair round (2026-11-18) after the docstring-only edits: main file exit 0 with no errors or warnings and a fresh .olean in the overlay; each of the 7 controls exit 1 at the same step as in the first round.",
+ "events_emitted": 15,
+ "checks_note": "Review round 2 (2026-11-18 local, 2026-11-19 UTC): all checks re-run after the edits. lean-check.sh now applies weak.linter.mathlibStandardSet; the first run of the main file in this round reported 5 style warnings (module docstring after set_option at line 6, and 4 goal-changing `show` at negIsometric, parityIsometric and the two bullets of punctured_diamond_not_compact). All 5 were fixed. Final run: main file exit 0, full output stored above, with no warning lines and no error lines, and a fresh .olean in the overlay. Each of the 7 controls (unchanged files) exits 1 at the same step as in rounds 1 and 2, with the same error text and no warning lines.",
  "repair_round": {
   "date": "2026-11-18",
   "previous_head": "d07b533a68da85a7ff8cfb52b61e500d9985ed79",
@@ -879,5 +887,30 @@
   ],
   "statements_changed": "none (docstring, README, receipt and one control docstring only; every theorem statement and proof is unchanged)"
  },
- "events_note": "10 in the first round, 3 in the repair round (discovery, pattern, discovery)."
+ "events_note": "Measured from /home/mischa/projects/PhysProof/JOURNAL/events/1062 by investigation_id claude-lcqft-placeholder-intended-readings-2026-11-19: 15 events. First round 11 (10 typed by the worker: strategy, insight, code, pattern, pivot, discovery, proved, explain, connection, struggle; plus 1 'figure' celebration that emit.sh produced with the proved event), repair round 3 (discovery, pattern, discovery), review round 2 1 (discovery a36525db, the correction). The previous receipt's 13 counted typed events only and left out the auto-emitted figure event; by investigation id it was 14 at that head.",
+ "review_round_2": {
+  "date": "2026-11-18 (local), 2026-11-19 UTC",
+  "previous_head": "3154ac255a4c5c832d9565a6f98bb69b2bb3bb88",
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "Module header Part D bullet and the Part D section heading labelled the determinant-sign reading 'spatial orientation'. The sign of det is the total (spacetime) orientation, which BFV 2003 calls orientation; under the old label, neg_detSign read as 'x -> -x preserves spatial orientation', which is false (x -> -x is PT and reverses handedness).",
+    "fix": "Both occurrences now say 'spacetime orientation (determinant sign)'. The header bullet gains: the determinant sign is the total, spacetime orientation that the BFV morphism condition calls 'orientation'; it is not spatial handedness; x -> -x (PT) keeps the determinant sign while reversing both time orientation and spatial handedness, marked as prose (the file proves the determinant and time facts, not handedness). The same physical error sat in the first-round 'code' event's analogy ('one flips past and future but keeps handedness'); the README 'Live-feed wording' bullet now records it and the correction event a36525db corrects it. No theorem statement or proof changed by this fix."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "The pushed first-round commit messages 0b87224fc (subject 'in-tree Minkowski maps break each textbook reading'; body 'exhibits in-tree objects that carry each Prop') and d07b533a6 (body 'any in-tree object that violates a textbook property') and the first-round 'strategy' event ('build in-tree Minkowski maps') carry the 'in-tree' overstatement fixed elsewhere in round 1, and the README note did not mention them.",
+    "fix": "README 'Live-feed wording' bullet extended: names both commits and the strategy event with their quoted wording and says the accurate statement is the one in 'Finding' (in-tree objects, or in-tree constructors applied to new arguments). Pushed commit messages are unchanged; the review-round-2 commit message names 0b87224fc and d07b533a6 and states the correction. One correction event emitted (discovery, 545 chars, event a36525db-c59c-491a-825f-7cc95c1f0ff6) covering the strategy event, the two commits and the code event's handedness analogy."
+   }
+  ],
+  "lint_fixes": [
+   "set_option autoImplicit false moved from before the module docstring to just after it (linter.style.header). No semantic change: lean-check.sh also passes -DautoImplicit=false.",
+   "Four goal-changing `show` replaced by `change` with the identical goal term (linter.style.show): negIsometric.isometric, parityIsometric.isometric, and the two bullets of punctured_diamond_not_compact. Proof scripts only; every statement is unchanged, and every assert_pure_kernel guard and #guard_msgs axiom pin still passes."
+  ],
+  "statements_changed": "none (module-header and section-heading comments, four show -> change, one set_option moved, README bullet and receipt; every theorem statement is unchanged)",
+  "axioms": "unchanged: 60 declarations guarded pure kernel by assert_pure_kernel (propext, Classical.choice, Quot.sound at most), 41 pinned exactly by #guard_msgs on #print axioms to subsets of the four placeholder axioms under study; all guards pass in the final run. No sorry.",
+  "check_output": "main file: exit 0, no warning lines, no error lines; controls M1-M7: exit 1 each at the recorded step, no warning lines"
+ }
 }

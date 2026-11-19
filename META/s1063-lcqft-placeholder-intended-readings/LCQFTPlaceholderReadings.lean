@@ -3,8 +3,6 @@ import PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet
 import PhysProof.Util.AssertPureKernel
 
-set_option autoImplicit false
-
 /-!
 # s1063: the four LCQFT placeholders cannot be given their textbook readings
 
@@ -83,8 +81,12 @@ axiom list with `#guard_msgs` on `#print axioms`.
   refuted for every `P` that holds on all injective Lorentz maps
   (`timeOrientationReading_not_universal`, PK) and at the opaque
   (`preservesOrientationM_timeReading_false`).
-* **Part D (`PreservesOrientationM`, spatial orientation).** Parity
-  `(x₀, x₁, x₂, x₃) ↦ (x₀, -x₁, x₂, x₃)` is an orthochronous Lorentz map and a causal
+* **Part D (`PreservesOrientationM`, spacetime orientation (determinant sign)).** The sign
+  of the determinant is the total, spacetime orientation, which is what the BFV morphism
+  condition (cited below) calls "orientation". It is not spatial handedness: `x ↦ -x` (PT)
+  keeps the determinant sign while it reverses both time orientation and spatial
+  handedness (prose; this file proves the determinant and time facts, not handedness).
+  Parity `(x₀, x₁, x₂, x₃) ↦ (x₀, -x₁, x₂, x₃)` is an orthochronous Lorentz map and a causal
   symmetry (PK), so it preserves `MinkowskiPrecedes`, but its matrix has determinant `-1`.
   The determinant reading `DetSignReading` (every affine representation `x ↦ A x + a` has
   `0 < det A`) is refuted for every `P` that holds on all Lorentz causal symmetries
@@ -153,6 +155,8 @@ axiom list with `#guard_msgs` on `#print axioms`.
   regions, which carry the subspace topology. The opaques see no topology either.
 * No in-tree statement, axiom, sorry or count changes. Nothing is retired or relabelled.
 -/
+
+set_option autoImplicit false
 
 namespace PhysProof.S1063LCQFTReadings
 
@@ -423,7 +427,7 @@ isometric companion (approved 2026-09-18) admits time reversal as well. -/
 def negIsometric : IsometricLocMorphism minkLorentzian minkLorentzian where
   toLocMorphism := negMorphism
   isometric x y := by
-    show lorentzInner (-x - -y) (-x - -y) = lorentzInner (x - y) (x - y)
+    change lorentzInner (-x - -y) (-x - -y) = lorentzInner (x - y) (x - y)
     simp only [lorentzInner_apply, Pi.sub_apply, Pi.neg_apply]
     ring
 
@@ -447,7 +451,7 @@ theorem preservesOrientationM_timeReading_false :
     hread (fun f _ _ =>
       PreservesOrientationM.placeholder (M := minkowskiGlobHyp) (N := minkowskiGlobHyp) f)
 
-/-! ## Part D — `PreservesOrientationM`: spatial orientation (determinant sign) -/
+/-! ## Part D — `PreservesOrientationM`: spacetime orientation (determinant sign) -/
 
 /-- The parity matrix `diag(1, -1, 1, 1)`. -/
 def parityMatrix : Matrix (Fin 4) (Fin 4) ℝ := Matrix.diagonal ![1, -1, 1, 1]
@@ -573,7 +577,7 @@ theorem parityMorphism_preservesOrientationM : PreservesOrientationM parityMorph
 def parityIsometric : IsometricLocMorphism minkLorentzian minkLorentzian where
   toLocMorphism := parityMorphism
   isometric x y := by
-    show lorentzInner (parity x - parity y) (parity x - parity y) = lorentzInner (x - y) (x - y)
+    change lorentzInner (parity x - parity y) (parity x - parity y) = lorentzInner (x - y) (x - y)
     rw [← parity_isLorentzMap.map_sub, parity_isLorentzMap.map_inner]
 
 /-- **With the current axiom, `PreservesOrientationM` does not entail a positive
@@ -836,10 +840,10 @@ theorem punctured_diamond_not_compact :
       have := timeAxis_injective hq
       exact ht0 (by linarith)
     refine ⟨⟨timeAxis (1 / 2 + t), hp⟩, ⟨?_, ?_⟩, rfl⟩
-    · show MinkowskiPrecedes ptA (timeAxis (1 / 2 + t))
+    · change MinkowskiPrecedes ptA (timeAxis (1 / 2 + t))
       rw [ptA_eq_timeAxis]
       exact timeAxis_precedes (by linarith)
-    · show MinkowskiPrecedes (timeAxis (1 / 2 + t)) ptB
+    · change MinkowskiPrecedes (timeAxis (1 / 2 + t)) ptB
       rw [ptB_eq_timeAxis]
       exact timeAxis_precedes (by linarith)
   have htend : Tendsto (fun t : ℝ => timeAxis (1 / 2 + t)) (𝓝[≠] 0)
