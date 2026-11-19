@@ -156,8 +156,9 @@ zeros of `ζ` (`hzero`). Then `(1 / 2πi) ∮_∂R ζ'/ζ` is the number of zero
 with multiplicity (`analyticOrderNatAt`), summed over the finite set `R ∩ riemannZetaZeros`,
 minus `1` if the pole `1` lies in `R`.
 
-Both border clauses are needed by the proof: `hzero` does not imply `hone`
-(`riemannZeta_ne_zero_on_border_with_pole`). -/
+The proof uses both border clauses, and `hzero` does not imply `hone`
+(`riemannZeta_ne_zero_on_border_with_pole`). Whether the identity itself fails when the pole
+sits on the border is not examined here. -/
 theorem rectangleIntegral'_logDeriv_riemannZeta {z w : ℂ}
     (hzw_re : z.re ≤ w.re) (hzw_im : z.im ≤ w.im)
     (hone : (1 : ℂ) ∉ RectangleBorder z w)
