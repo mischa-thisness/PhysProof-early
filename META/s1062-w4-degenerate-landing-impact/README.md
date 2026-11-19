@@ -160,7 +160,7 @@ compiler-generated `match_1_*` auxiliaries of the `_unconditional` GUT and unive
 
 | declaration | closure today | closure after B |
 |---|---|---|
-| `constructive_yang_mills_existence_axiom` (an axiom outside `L`; its type mentions `lieDim`) | `compact_simple_classification`, itself | itself |
+| `constructive_yang_mills_existence_axiom` (an axiom outside `L`; its type mentions `yangMillsFieldContent G = Fin 4 × Fin (lieDim G)`) | `compact_simple_classification`, itself | itself |
 | `yang_mills_existence_and_mass_gap_unconditional`, `grand_unified_proof_su5_unconditional`, `grand_unified_proof_spin10_unconditional`, `mass_gap_universality_unconditional`, `grand_unified_bootstrap_unconditional` | `compact_simple_classification`, `constructive_yang_mills_existence_axiom` | `constructive_yang_mills_existence_axiom` |
 | `yang_mills_3d_mass_gap_unconditional`, `lattice_to_wightman_unconditional`, `lattice_to_wightman_unconditional_strong`, `os_reconstruction_with_mass_gap_unconditional` | `compact_simple_classification`, `os_reconstruction_with_mass_gap_and_nontriviality_axiom` | `os_reconstruction_with_mass_gap_and_nontriviality_axiom` |
 | `cpt_theorem_unconditional`, `cpt_implies_equal_masses_unconditional`, `jost_cpt_theorem` | `wightman_forward_tube_analyticity_axiom`, `wightman_reconstruction_antiunitary_axiom` | `wightman_reconstruction_antiunitary_axiom` |
