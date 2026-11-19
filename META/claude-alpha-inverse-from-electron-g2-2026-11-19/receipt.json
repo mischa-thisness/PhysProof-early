@@ -9,43 +9,53 @@
  "files": [
   {
    "path": "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
-   "sha256": "5cbe5efe80fc5ec14ddfe5ea89c98535067c30710eab76d62705201dad735f40",
-   "lines": 948
+   "sha256": "126a2088bf3a00ff331c623b1073f7571bf4e216826b627323f5875dece70716",
+   "lines": 1052
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
    "exit_code": 0,
-   "output_tail": "Only the 10 #check outputs; no error, warning or sorry. Last lines:\nakn2019_inversion_reproduced : (∃! x, x ∈ Set.Ioo 0 (1 / 100) ∧ fullSeries x = 115965218073 / 10 ^ 14) ∧\n  ∀ x ∈ Set.Ioo 0 (1 / 100),\n    fullSeries x = 115965218073 / 10 ^ 14 →\n      1370359991485 / 10 ^ 10 < 1 / (Real.pi * x) ∧ 1 / (Real.pi * x) < 1370359991510 / 10 ^ 10"
+   "output_tail": "Repair round, final file (sha256 above): only the 12 #check outputs; no error, warning or sorry. Last lines:\nwithout_tau_still_overlaps_codata2022 : ∃ a ∈ electron_ae_measured.interval,\n  ∃ x ∈ Set.Ioo 0 (1 / 100),\n    aeSeries (hadronicAKN2019 + electroweakAKN2019) (petermannSommerfield + muonMassDependent4)\n          (laportaRemiddi + muonMassDependent6) (fourLoopLaporta2017 + muonMassDependent8)\n          (fiveLoopAKN2019 + massDependent10) x =\n        a ∧\n      1 / (Real.pi * x) ∈ alpha_inverse_codata2022.interval"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/AlphaAxiomsAll.lean  (the module with '#print axioms' appended for all 44 declarations; scratch, not committed)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/AlphaAxiomsAll.lean  (the final module with #print axioms appended for all 49 declarations; scratch, not committed)",
    "exit_code": 0,
-   "output_tail": "44 of 44 declarations: depends on axioms: [propext, Classical.choice, Quot.sound]; no other axiom, no sorryAx"
+   "output_tail": "49 of 49 declarations: depends on axioms: [propext, Classical.choice, Quot.sound]; no other axiom, no sorryAx"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutFullInsideCodata2022.lean  (scratch mutant, not committed)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutTauDroppedMisses.lean  (scratch mutant, not committed)",
+   "exit_code": 1,
+   "output_tail": "line 887 in without_muon_misses_codata2022: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) ha.1 hx hfx); line 1046: error: assert_pure_kernel failed: without_muon_misses_codata2022 depends on [sorryAx] (consequence of the first error)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutMuonDroppedOverlaps.lean  (scratch mutant, not committed)",
+   "exit_code": 1,
+   "output_tail": "line 920 in without_tau_still_overlaps_codata2022: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx); line 1047: error: assert_pure_kernel failed: without_tau_still_overlaps_codata2022 depends on [sorryAx] (consequence of the first error)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutFullInsideCodata2022.lean  (scratch mutant of the first-round file sha256 5cbe5efe..., truncated after its target theorem; not committed)",
    "exit_code": 1,
    "output_tail": "line 583 in full_root: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) ha.2 hx hfx)"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutThreeLoopInCodata2022.lean  (scratch mutant, not committed)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutThreeLoopInCodata2022.lean  (scratch mutant of the first-round file sha256 5cbe5efe..., truncated after its target theorem; not committed)",
    "exit_code": 1,
    "output_tail": "line 551 in three_loop_root: error: linarith failed to find a contradiction (at: (by unfold aeSeries; linarith) (by norm_num) ha.1 hx hfx)"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutMonoNoC2Bound.lean  (scratch mutant, not committed)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutMonoNoC2Bound.lean  (scratch mutant of the first-round file sha256 5cbe5efe..., truncated after its target theorem; not committed)",
    "exit_code": 1,
    "output_tail": "line 202 in aeSeries_strictMonoOn: error: linarith failed to find a contradiction (at: have e1 := mul_nonneg (by linarith : (0 : ℝ) ≤ c2 + 1) (by linarith : (0 : ℝ) ≤ x + y))"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutFullLooseC4.lean  (scratch mutant, not committed)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutFullLooseC4.lean  (scratch mutant of the first-round file sha256 5cbe5efe..., truncated after its target theorem; not committed)",
    "exit_code": 1,
    "output_tail": "line 583 in full_root: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) ha.2 hx hfx); line 586 in full_root: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) ha.1 hx hfx)"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutHadronicDigitSwap.lean  (scratch mutant, not committed)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutHadronicDigitSwap.lean  (scratch mutant of the first-round file sha256 5cbe5efe..., truncated after its target theorem; not committed)",
    "exit_code": 1,
    "output_tail": "line 664 in akn2019_inversion_reproduced: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx)"
   }
@@ -142,6 +152,21 @@
    "Quot.sound"
   ],
   "PhysProof.AlphaFromElectronG2.massDependent10": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.muonMassDependent4": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.muonMassDependent6": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.muonMassDependent8": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -256,6 +281,16 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "PhysProof.AlphaFromElectronG2.without_muon_misses_codata2022": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.without_tau_still_overlaps_codata2022": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "PhysProof.AlphaFromElectronG2.without_electroweak_still_overlaps_codata2022": [
    "propext",
    "Classical.choice",
@@ -275,33 +310,45 @@
  "controls": [
   {
    "name": "MutFullInsideCodata2022",
-   "kind": "mutant (false claim): full_root with lower window edge raised to the CODATA 2022 lower edge 137.035999156 (claims every 1-sigma root lies inside CODATA 2022), evaluation point recomputed so the pi side-condition holds",
+   "kind": "mutant (false claim): full_root with lower window edge raised to the CODATA 2022 lower edge 137.035999156 (claims every 1-sigma root lies inside CODATA 2022), evaluation point recomputed so the pi side-condition holds [first-round mutant: a copy of the first-round file (sha256 5cbe5efe...) with one change, truncated after the targeted theorem]",
    "expected": "must fail at the series evaluation, since full_root_at_upper_edge_below_codata2022 proves the opposite at the upper a_e edge",
    "observed": "exit 1; line 583 in full_root: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) ha.2 hx hfx)"
   },
   {
    "name": "MutThreeLoopInCodata2022",
-   "kind": "mutant (false claim): three_loop_root with upper window edge lowered to the CODATA 2022 upper edge 137.035999198, evaluation point recomputed",
+   "kind": "mutant (false claim): three_loop_root with upper window edge lowered to the CODATA 2022 upper edge 137.035999198, evaluation point recomputed [first-round mutant: a copy of the first-round file (sha256 5cbe5efe...) with one change, truncated after the targeted theorem]",
    "expected": "must fail at the series evaluation (the three-loop root is about 5.96e-6 higher)",
    "observed": "exit 1; line 551 in three_loop_root: error: linarith failed to find a contradiction (at: (by unfold aeSeries; linarith) (by norm_num) ha.1 hx hfx)"
   },
   {
    "name": "MutMonoNoC2Bound",
-   "kind": "mutant (dropped hypothesis): aeSeries_strictMonoOn without |c2| <= 1",
+   "kind": "mutant (dropped hypothesis): aeSeries_strictMonoOn without |c2| <= 1 [first-round mutant: a copy of the first-round file (sha256 5cbe5efe...) with one change, truncated after the targeted theorem]",
    "expected": "must fail where c2 + 1 >= 0 is used; the statement is false (aeSeries_not_strictMonoOn_of_large_c2, c2 = -50)",
    "observed": "exit 1; line 202 in aeSeries_strictMonoOn: error: linarith failed to find a contradiction (at: have e1 := mul_nonneg (by linarith : (0 : ℝ) ≤ c2 + 1) (by linarith : (0 : ℝ) ≤ x + y))"
   },
   {
    "name": "MutFullLooseC4",
-   "kind": "mutant (weaker input): full_root using the two-loop module's petermannSommerfield_bracket (width 5e-8) instead of petermannSommerfield_bracket_tight",
+   "kind": "mutant (weaker input): full_root using the two-loop module's petermannSommerfield_bracket (width 5e-8) instead of petermannSommerfield_bracket_tight [first-round mutant: a copy of the first-round file (sha256 5cbe5efe...) with one change, truncated after the targeted theorem]",
    "expected": "must fail at the series evaluations: the loose bracket smears the root by up to 2.2e-8, more than the window margin (the statement stays true; the tight bracket is load-bearing)",
    "observed": "exit 1; line 583 in full_root: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) ha.2 hx hfx); line 586 in full_root: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) ha.1 hx hfx)"
   },
   {
    "name": "MutHadronicDigitSwap",
-   "kind": "mutant (transcription slip): hadronicAKN2019 1.693e-12 -> 1.639e-12 (digit swap), with full_c0_eq and the electroweak-control rfl adjusted so only the physics changes",
+   "kind": "mutant (transcription slip): hadronicAKN2019 1.693e-12 -> 1.639e-12 (digit swap), with full_c0_eq and the electroweak-control rfl adjusted so only the physics changes [first-round mutant: a copy of the first-round file (sha256 5cbe5efe...) with one change, truncated after the targeted theorem]",
    "expected": "must fail at akn2019_inversion_reproduced (root moves about -6.4e-9, past the 5.5e-10 margin); other windows have margin to spare",
    "observed": "exit 1; line 664 in akn2019_inversion_reproduced: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx)"
+  },
+  {
+   "name": "MutTauDroppedMisses",
+   "kind": "mutant (false claim), full-file copy of the final module: without_muon_misses_codata2022 restated with the TAU-dropped series (claims dropping the tau terms puts the root below 137.03599890 for every a); coefficient-bound statements adjusted to the swapped series so only the claim changes",
+   "expected": "must fail at the series evaluation: the tau-dropped root is 137.0359991498..137.0359991806 (external), and without_tau_still_overlaps_codata2022 proves it is inside CODATA 2022 at the lower a_e edge",
+   "observed": "exit 1; line 887: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) ha.1 hx hfx); the coefficient bounds elaborate; the only other error is the assert_pure_kernel guard reporting sorryAx"
+  },
+  {
+   "name": "MutMuonDroppedOverlaps",
+   "kind": "mutant (false claim), full-file copy of the final module: without_tau_still_overlaps_codata2022 restated with the MUON-dropped series (claims dropping the muon terms keeps the root inside CODATA 2022 at the lower a_e edge); coefficient-bound statements adjusted so only the claim changes",
+   "expected": "must fail at the series evaluation: the muon-dropped root is 137.0359988268..137.0359988576 (external)",
+   "observed": "exit 1; line 920: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx); the only other error is the assert_pure_kernel guard reporting sorryAx"
   },
   {
    "name": "schwinger_only_misses",
@@ -344,6 +391,18 @@
    "kind": "in-file negative control (drop mass-dependent)",
    "expected": "root < 137.03599910, below CODATA 2022",
    "observed": "proved"
+  },
+  {
+   "name": "without_muon_misses_codata2022",
+   "kind": "in-file negative control (drop the electron-muon terms A2(me/mmu) at orders 4, 6, 8, 10; keep tau and muon-tau terms)",
+   "expected": "root < 137.03599890 for every a, below CODATA 2022",
+   "observed": "proved"
+  },
+  {
+   "name": "without_tau_still_overlaps_codata2022",
+   "kind": "in-file honest non-control (drop every tau-involving term: A2(me/mtau) and A3 at orders 4, 6, 8)",
+   "expected": "tau terms NOT load-bearing at 1 sigma: root at lower a_e edge still inside CODATA 2022",
+   "observed": "proved: root in (137.035999170, 137.03599919) at a = 0.00115965218046"
   },
   {
    "name": "without_electroweak_still_overlaps_codata2022",
@@ -396,6 +455,9 @@
   "PhysProof.AlphaFromElectronG2.massDependent6",
   "PhysProof.AlphaFromElectronG2.massDependent8",
   "PhysProof.AlphaFromElectronG2.massDependent10",
+  "PhysProof.AlphaFromElectronG2.muonMassDependent4",
+  "PhysProof.AlphaFromElectronG2.muonMassDependent6",
+  "PhysProof.AlphaFromElectronG2.muonMassDependent8",
   "PhysProof.AlphaFromElectronG2.hadronicAKN2019",
   "PhysProof.AlphaFromElectronG2.electroweakAKN2019",
   "PhysProof.AlphaFromElectronG2.twoLoopSeries",
@@ -418,6 +480,8 @@
   "PhysProof.AlphaFromElectronG2.without_five_loop_misses_codata2022",
   "PhysProof.AlphaFromElectronG2.without_hadronic_misses_codata2022",
   "PhysProof.AlphaFromElectronG2.without_mass_dependent_misses_codata2022",
+  "PhysProof.AlphaFromElectronG2.without_muon_misses_codata2022",
+  "PhysProof.AlphaFromElectronG2.without_tau_still_overlaps_codata2022",
   "PhysProof.AlphaFromElectronG2.without_electroweak_still_overlaps_codata2022",
   "PhysProof.AlphaFromElectronG2.aeSeries_not_strictMonoOn_of_large_c2",
   "PhysProof.AlphaFromElectronG2.twoLoopSeries_second_root"
@@ -434,7 +498,8 @@
   "The item's 'AHKN 2019' is Aoyama, Kinoshita and Nio, Atoms 7, 28 (2019) (three authors; Hayakawa is not one). All its numbers were transcribed from the paper's Table 1, eq. (8) and Table 2 (fetched as PDF this run), not from the item: the item's memory values differed slightly (for example A2(6)(me/mmu)).",
   "Owned receipt path is META/claude-alpha-inverse-from-electron-g2-2026-11-19/receipt.json (the item text said META/claude-alpha-from-electron-g2-2026-11-18; the assignment's owned path governs).",
   "Added petermannSommerfield_bracket_tight (A1(4) to 1.7e-9): needed because the in-tree 5e-8 bracket smears the full root by up to 2.2e-8 (mutant MutFullLooseC4).",
-  "Added controls beyond the item: four-loop, five-loop, hadronic, mass-dependent dropped (each misses CODATA 2022), electroweak dropped (still overlaps), Volkov five-loop variant, AKN 2019 eq. (17) reproduction, monotonicity counterexample, second-root counterexample."
+  "Added controls beyond the item: four-loop, five-loop, hadronic, mass-dependent dropped (each misses CODATA 2022), electroweak dropped (still overlaps), Volkov five-loop variant, AKN 2019 eq. (17) reproduction, monotonicity counterexample, second-root counterexample.",
+  "Repair round added muonMassDependent4/6/8 and the muon/tau split controls (not in the item) so the PLAIN block claim about which mass-dependent terms matter is proved, not asserted."
  ],
  "limitations": [
   "Cited, not derived: identification of petermannSommerfield / laportaRemiddi with the 2- and 3-loop QED coefficients; A1(8) = -1.912245764926 (Laporta, PLB 772, 232 (2017), abstract; truncated to 12 decimals); A1(10) = 6.737 and the mass-dependent, hadronic (1.693e-12) and electroweak (0.03053e-12) numbers (AKN 2019). Central values only; quoted uncertainties not carried.",
@@ -445,9 +510,9 @@
   "Root values quoted in docstrings (e.g. 137.0359991663 at the central a_e) are external 50-digit Python evaluations; the theorems prove only the stated windows.",
   "No TestablePrediction instance, no @experiment block, no omnibus-registered theorem shape (by instruction)."
  ],
- "uncertainty": "Low for the Lean content (local lean-check exit 0, 44/44 declarations on the three standard axioms, 5 mutants fail where expected). The cited numbers carry transcription risk; mitigated by reproducing AKN 2019's own alpha^-1(a_e) = 137.0359991496 at the Harvard 2008 a_e (kernel window 137.0359991485..137.0359991510) and AKN Table 2's mass-dependent sum 2.7475720e-12 (Python, 2.74757199e-12). Checked against main's build at base 1b787c6a0 only; not yet built by the integrator.",
+ "uncertainty": "Low for the Lean content (local lean-check exit 0, 49/49 declarations on the three standard axioms, 7 mutants fail at the intended evaluation). The cited numbers carry transcription risk; mitigated by reproducing AKN 2019's own alpha^-1(a_e) = 137.0359991496 at the Harvard 2008 a_e (kernel window 137.0359991485..137.0359991510) and AKN Table 2's mass-dependent sum 2.7475720e-12 (Python, 2.74757199e-12). Checked against main's build at base 1b787c6a0 only; not yet built by the integrator.",
  "external_numerics": {
-  "script": "Python Decimal 50-digit bisection (scratchpad, not committed)",
+  "script": "Python Decimal 50-digit Newton/bisection (scratchpad, not committed); the repair round re-ran the full, no-tau, no-muon and no-mass cases and reproduced the full and no-mass windows to 1e-10",
   "roots_alpha_inverse_over_1sigma": {
    "one_loop": "137.2436888732..137.2436889040",
    "two_loop": "137.0342530669..137.0342530977",
@@ -459,7 +524,9 @@
    "no_hadronic": "137.0359989505..137.0359989813",
    "no_mass_dependent": "137.0359988257..137.0359988565",
    "no_electroweak": "137.0359991473..137.0359991781",
-   "Harvard2008_a_e": "137.0359991497 (AKN eq. 17: 137.0359991496)"
+   "Harvard2008_a_e": "137.0359991497 (AKN eq. 17: 137.0359991496)",
+   "no_muon_A2": "137.0359988268..137.0359988576",
+   "no_tau_and_muon_tau": "137.0359991498..137.0359991806"
   }
  },
  "sources_read_this_run": [
@@ -468,8 +535,30 @@
   "Volkov, arXiv:2404.00649 abstract: A1(10) = 5.891(61)",
   "Mohr, Newell, Taylor, Tiesinga, CODATA 2022, arXiv:2409.03787: input datum D1 = Fan 2023 a_e; A1(10) = 6.08(16), eq. (81)"
  ],
- "events_emitted": 10,
- "events_note": "10 events from this worker (strategy, discovery x2, insight, pattern, code, explain, connection, struggle, proved), all under 500 characters and confirmed whole in JOURNAL/events/1062 of the main checkout; emit.sh also wrote one automatic 'figure' record.",
- "hooks": "Pre-commit passed on both code commits; it printed a non-blocking .sorry-db drift WARN (the module adds no sorry; .sorry-db is not an owned path and was not touched).",
- "mutants_note": "Mutants are scratch copies of the final committed module (sha256 in files[]) with one change each; not committed."
+ "events_emitted": 13,
+ "events_note": "13 events from this worker: 10 in the first round (strategy, discovery x2, insight, pattern, code, explain, connection, struggle, proved) and 3 in the repair round (discovery: dashboard relevance claim; discovery: muon/tau split controls; pattern: correction of the first-round code event, which said 31 theorems when the file had 30, and of the example docstring). The first-round explain event repeats the muon/tau loops phrasing that the repair round corrected. All under 550 characters; emit.sh also wrote one automatic figure record in the first round.",
+ "hooks": "Pre-commit passed on both first-round code commits and on the repair-round commit; each time it printed a non-blocking .sorry-db drift WARN (the module adds no sorry; .sorry-db is not an owned path and was not touched).",
+ "mutants_note": "First-round mutants (MutFullInsideCodata2022, MutThreeLoopInCodata2022, MutMonoNoC2Bound, MutFullLooseC4, MutHadronicDigitSwap) are copies of the first-round module (sha256 5cbe5efe80fc5ec14ddfe5ea89c98535067c30710eab76d62705201dad735f40) with one change each, each also truncated after the theorem it targets (earlier wording omitted the truncation). Repair-round mutants (MutTauDroppedMisses, MutMuonDroppedOverlaps) are full, untruncated copies of the final module with one claim changed. None is committed. The repair round changed no proof the first-round mutants target.",
+ "repair_round": {
+  "trigger": "independent verifier findings on commit 60ae67e66 (one major, three minor, all claims lens)",
+  "fixes": [
+   {
+    "finding": "major: @dashboard relevance line called the a_e inversion the most precise single determination of alpha (false: the Rb recoil result of Morel et al., Nature 588, 61 (2020), 137.035999206(11), about 81 ppt, beats Fan 2023 at about 110 ppt) and said five-term polynomial",
+    "fix": "relevance now reads: one of the three most precise determinations (with the rubidium and caesium atom-recoil measurements) is the root of a fifth-degree polynomial in alpha/pi; the kernel brackets that root. Matches the module header."
+   },
+   {
+    "finding": "minor: PLAIN said agreement needs the muon and tau loops all included, but the only control dropped every mass-dependent term together; dropping only tau shifts alpha^-1 by about 1.1e-9 and still overlaps",
+    "fix": "Added cited defs muonMassDependent4/6/8 (AKN 2019 Table 1 A2(me/mmu)) and two kernel controls: without_muon_misses_codata2022 (drop the muon terms: misses for every a) and without_tau_still_overlaps_codata2022 (drop every tau-involving term: still overlaps at the lower edge). PLAIN now says the muon loops are needed, leaving out any one listed piece moves the answer off (what the one-at-a-time controls prove), and the tau loops are too small to matter. NARRATIVE says overlaps (not lands on) and names the muon/tau split."
+   },
+   {
+    "finding": "minor: first example docstring said the central-value root is unique but the statement had no uniqueness",
+    "fix": "the example now states uniqueness in (0, 1/100) and proves it from full_root"
+   },
+   {
+    "finding": "minor: the code event said 31 theorems (file had 30); mutants_note omitted that first-round mutants were truncated",
+    "fix": "correction emitted as a pattern event (events cannot be edited); mutants_note and each first-round mutant control now say truncated single-change copies"
+   }
+  ],
+  "events_this_round": 3
+ }
 }

@@ -6,7 +6,7 @@ difficulty: medium
 blocks:
 blockedBy: qed_three_loop_closed_form, qed_two_loop_closed_form, electron_gminus2_test
 desc: Solves the truncated QED series a_e = c₀ + x/2 + c₂x² + c₃x³ + c₄x⁴ + c₅x⁵ for x = α/π, with a_e anywhere in the 1σ interval of the Fan et al. 2023 measurement. Under coefficient bounds the module states (|c₂| ≤ 1, |c₃| ≤ 2, |c₄| ≤ 2, |c₅| ≤ 10) the series is strictly increasing on [0, 1/100], so each such a_e has exactly one root there (intermediate value theorem plus monotonicity), and the kernel brackets α⁻¹ = 1/(πx) for every a_e in the interval. Schwinger's term alone gives (137.2436888, 137.2436890), outside [137.03, 137.04]. Two loops give (137.0342530, 137.0342532). Three loops give (137.0360051, 137.0360052), more than 5.9×10⁻⁶ above CODATA 2022's 1σ interval. Adding the cited four-loop (Laporta 2017), five-loop, mass-dependent, hadronic and electroweak terms (Aoyama, Kinoshita and Nio 2019) gives (137.03599914, 137.03599919), which excludes CODATA 2018's 1σ interval and overlaps CODATA 2022's. Two-loop and three-loop coefficients enter as their closed forms (Petermann–Sommerfield, Laporta–Remiddi); the higher-order and non-QED terms are cited numbers.
-relevance: The most precise single determination of the fine-structure constant is the root of a five-term polynomial; the kernel locates that root and shows which terms decide where it lands.
+relevance: One of the three most precise determinations of the fine-structure constant (with the rubidium and caesium atom-recoil measurements) is the root of a fifth-degree polynomial in α/π; the kernel brackets that root and shows which terms decide where it lands.
 ref: Fan et al., PRL 130, 071801 (2023); Aoyama, Kinoshita and Nio, Atoms 7, 28 (2019); Laporta, Phys. Lett. B 772, 232 (2017)
 -/
 
@@ -20,8 +20,10 @@ the intermediate value theorem then gives exactly one root there. Each α⁻¹ w
 two exact evaluations of the series at rational points, one each side of the root,
 over the whole 1σ range of the measurement. Truncating after one, two, three loops
 gives three different windows; the series with the cited four- and five-loop,
-mass-dependent and hadronic terms lands on CODATA 2022, and dropping any one of those
-four pieces moves the root off it again. The electroweak term is too small to matter.
+mass-dependent and hadronic terms overlaps CODATA 2022 (at the lower edge of the
+measurement's 1σ interval), and dropping any one of those four pieces (the mass-dependent
+terms as a group, or the muon terms alone) moves the root off it again. The tau terms and
+the electroweak term are too small to change that verdict.
 -/
 
 /- PLAIN
@@ -29,10 +31,11 @@ The strength of electromagnetism, the fine-structure constant, is read off from 
 strongly an electron's spin responds to a magnetic field. Quantum electrodynamics gives
 that response as a sum of ever-smaller corrections. Running the sum backwards from the
 measured response gives the constant. Stopping after the first correction gives the
-wrong answer in the fourth digit. Each further correction moves the answer, and it
-agrees with the official 2022 value only once the four- and five-loop corrections, the
-muon and tau loops and the hadronic contribution are all included; the weak-force
-contribution is too small to matter at this precision.
+wrong answer in the fourth digit. Each further correction moves the answer. With the
+four- and five-loop corrections, the loops of the heavier muon and the hadronic
+contribution all included, the answer overlaps the official 2022 value, and leaving out
+any one of them moves it off. The tau loops and the weak-force contribution are too small
+to matter at this precision.
 confidence: 80
 breaks: The four- and five-loop numbers and the hadronic and weak contributions are copied from the literature; the kernel checks the arithmetic of the inversion, not those calculations. The official 2022 value itself used this same measurement, so agreeing with it is a consistency check, not an independent test.
 -/
@@ -74,7 +77,9 @@ interval (it falls below it at the upper edge).
   Volkov's five-loop number.
 * Cited numbers (each a `noncomputable def` of an exact decimal): `fourLoopLaporta2017`,
   `fiveLoopAKN2019`, `fiveLoopVolkov2024`, `massDependent4`, `massDependent6`,
-  `massDependent8`, `massDependent10`, `hadronicAKN2019`, `electroweakAKN2019`.
+  `massDependent8`, `massDependent10`, `hadronicAKN2019`, `electroweakAKN2019`, and the
+  electron–muon parts `muonMassDependent4`, `muonMassDependent6`, `muonMassDependent8`
+  (used only by the muon and tau controls).
 
 ## Main results
 
@@ -97,10 +102,11 @@ interval (it falls below it at the upper edge).
   root lies in `(137.0359991485, 137.0359991510)`, around the published
   `α⁻¹(a_e) = 137.0359991496` of AKN 2019, eq. (17): a check on the transcription.
 * Controls: `without_four_loop_misses_codata2022`, `without_five_loop_misses_codata2022`,
-  `without_hadronic_misses_codata2022`, `without_mass_dependent_misses_codata2022` (each
-  piece is needed),
-  `without_electroweak_still_overlaps_codata2022` (the electroweak term is not resolved at
-  1σ), `aeSeries_not_strictMonoOn_of_large_c2` (a coefficient bound is needed), and
+  `without_hadronic_misses_codata2022`, `without_mass_dependent_misses_codata2022`,
+  `without_muon_misses_codata2022` (each piece is needed, dropped one at a time),
+  `without_tau_still_overlaps_codata2022`,
+  `without_electroweak_still_overlaps_codata2022` (the tau terms and the electroweak term
+  are not resolved at 1σ), `aeSeries_not_strictMonoOn_of_large_c2` (a coefficient bound is needed), and
   `twoLoopSeries_second_root` (the domain `(0, 1/100)` is needed for uniqueness).
 
 ## Where it breaks
@@ -412,6 +418,21 @@ noncomputable def massDependent8 : ℝ :=
 omitted. CITED. -/
 noncomputable def massDependent10 : ℝ := -382 / 10 ^ 5
 
+/-- Electron–muon part of `massDependent4`: `A₂⁽⁴⁾(m_e/m_μ) = 0.519738676(24)×10⁻⁶`, AKN 2019
+Table 1. `massDependent4 − muonMassDependent4` is the tau term `A₂⁽⁴⁾(m_e/m_τ)`. Used only by
+the muon and tau controls. CITED. -/
+noncomputable def muonMassDependent4 : ℝ := 519738676 / 10 ^ 15
+
+/-- Electron–muon part of `massDependent6`: `A₂⁽⁶⁾(m_e/m_μ) = −0.737394164(24)×10⁻⁵`, AKN 2019
+Table 1. `massDependent6 − muonMassDependent6` is the tau term `A₂⁽⁶⁾(m_e/m_τ)` plus the
+muon–tau term `A₃⁽⁶⁾`. Used only by the muon and tau controls. CITED. -/
+noncomputable def muonMassDependent6 : ℝ := -737394164 / 10 ^ 14
+
+/-- Electron–muon part of `massDependent8`: `A₂⁽⁸⁾(m_e/m_μ) = 0.916197070(37)×10⁻³`, AKN 2019
+Table 1. `massDependent8 − muonMassDependent8` is the tau term `A₂⁽⁸⁾(m_e/m_τ)` plus the
+muon–tau term `A₃⁽⁸⁾`. Used only by the muon and tau controls. CITED. -/
+noncomputable def muonMassDependent8 : ℝ := 916197070 / 10 ^ 12
+
 /-- Hadronic contribution `a_e(hadron) = 1.693(12)×10⁻¹²`, AKN 2019 Table 2 (quoted there
 from Jegerlehner). Treated as a constant. CITED. -/
 noncomputable def hadronicAKN2019 : ℝ := 1693 / 10 ^ 15
@@ -468,7 +489,7 @@ theorem full_coeff_bounds :
 local macro "unfold_cited" : tactic =>
   `(tactic| simp only [aeSeries, hadronicAKN2019, electroweakAKN2019, massDependent4,
     massDependent6, massDependent8, massDependent10, fourLoopLaporta2017, fiveLoopAKN2019,
-    fiveLoopVolkov2024])
+    fiveLoopVolkov2024, muonMassDependent4, muonMassDependent6, muonMassDependent8])
 
 /-! ## Loop by loop: one, two and three loops -/
 
@@ -826,6 +847,84 @@ theorem without_mass_dependent_misses_codata2022 {a : ℝ}
   rw [codata2022_interval_eq]
   exact ⟨hU, fun h => by linarith [h.1]⟩
 
+/-- **Control: the muon terms alone are needed.** With the electron–muon mass-dependent terms
+`A₂(m_e/m_μ)` dropped at fourth, sixth, eighth and tenth order (the tau terms `A₂(m_e/m_τ)` and
+the muon–tau terms `A₃` kept), for every `a` in the 1σ interval the unique root has
+`α⁻¹ = 1/(πx) < 137.03599890`, below the CODATA 2022 1σ interval. External evaluation:
+`137.0359988268…137.0359988576`, about `1.1×10⁻⁹` above the root with every mass-dependent
+term dropped (`without_mass_dependent_misses_codata2022`): the muon terms carry almost all of
+the mass-dependent shift. -/
+theorem without_muon_misses_codata2022 {a : ℝ} (ha : a ∈ electron_ae_measured.interval) :
+    (∃! x, x ∈ Set.Ioo (0 : ℝ) (1 / 100) ∧
+      aeSeries (hadronicAKN2019 + electroweakAKN2019)
+        (petermannSommerfield + (massDependent4 - muonMassDependent4))
+        (laportaRemiddi + (massDependent6 - muonMassDependent6))
+        (fourLoopLaporta2017 + (massDependent8 - muonMassDependent8)) fiveLoopAKN2019 x = a) ∧
+    ∀ x ∈ Set.Ioo (0 : ℝ) (1 / 100),
+      aeSeries (hadronicAKN2019 + electroweakAKN2019)
+        (petermannSommerfield + (massDependent4 - muonMassDependent4))
+        (laportaRemiddi + (massDependent6 - muonMassDependent6))
+        (fourLoopLaporta2017 + (massDependent8 - muonMassDependent8)) fiveLoopAKN2019 x = a →
+      1 / (Real.pi * x) < 13703599890 / 10 ^ 8 ∧
+      1 / (Real.pi * x) ∉ alpha_inverse_codata2022.interval := by
+  rw [electron_ae_interval_eq] at ha
+  obtain ⟨-, -, -, -, -, -, -, -, -, b5⟩ := full_coeff_bounds
+  obtain ⟨hA1, hA2⟩ := petermannSommerfield_bracket_tight
+  obtain ⟨hB1, hB2⟩ := laportaRemiddi_bracket
+  have b2 : |petermannSommerfield + (massDependent4 - muonMassDependent4)| ≤ 1 := by
+    simp only [massDependent4, muonMassDependent4]
+    rw [abs_le]; constructor <;> linarith
+  have b3 : |laportaRemiddi + (massDependent6 - muonMassDependent6)| ≤ 2 := by
+    simp only [massDependent6, muonMassDependent6]
+    rw [abs_le]; constructor <;> linarith
+  have b4 : |fourLoopLaporta2017 + (massDependent8 - muonMassDependent8)| ≤ 2 := by
+    simp only [fourLoopLaporta2017, massDependent8, muonMassDependent8]
+    rw [abs_le]; constructor <;> norm_num
+  refine ⟨aeSeries_existsUnique_root b2 b3 b4 b5 (by rw [full_c0_eq]; linarith [ha.1])
+    (by rw [full_c0_eq]; linarith [ha.2]), fun x hx hfx => ?_⟩
+  have hU := aeSeries_root_inv_lt b2 b3 b4 b5 (rL := 23228194688906 / 10 ^ 16)
+    (aL := 115965218046 / 10 ^ 14) (U := 13703599890 / 10 ^ 8) (by norm_num) (by norm_num)
+    (by unfold_cited; linarith) (by norm_num) ha.1 hx hfx
+  rw [codata2022_interval_eq]
+  exact ⟨hU, fun h => by linarith [h.1]⟩
+
+/-- **Control: the tau terms are not resolved at 1σ.** With every mass-dependent term that
+involves the tau dropped (the tau terms `A₂(m_e/m_τ)` and the muon–tau terms `A₃` at fourth,
+sixth and eighth order; only the electron–muon terms `A₂(m_e/m_μ)` kept), the root at the
+lower edge `a = 0.00115965218046` still has `α⁻¹ ∈ (137.035999170, 137.03599919)`, inside the
+CODATA 2022 1σ interval: the tau terms (`≈ 1.1×10⁻⁹` in `α⁻¹`, external evaluation) are too
+small to change the CODATA 2022 verdict. -/
+theorem without_tau_still_overlaps_codata2022 :
+    ∃ a ∈ electron_ae_measured.interval, ∃ x ∈ Set.Ioo (0 : ℝ) (1 / 100),
+      aeSeries (hadronicAKN2019 + electroweakAKN2019) (petermannSommerfield + muonMassDependent4)
+        (laportaRemiddi + muonMassDependent6) (fourLoopLaporta2017 + muonMassDependent8)
+        (fiveLoopAKN2019 + massDependent10) x = a ∧
+      1 / (Real.pi * x) ∈ alpha_inverse_codata2022.interval := by
+  obtain ⟨-, -, -, b5, -, -, -, -, -, -⟩ := full_coeff_bounds
+  obtain ⟨hA1, hA2⟩ := petermannSommerfield_bracket_tight
+  obtain ⟨hB1, hB2⟩ := laportaRemiddi_bracket
+  have b2 : |petermannSommerfield + muonMassDependent4| ≤ 1 := by
+    simp only [muonMassDependent4]
+    rw [abs_le]; constructor <;> linarith
+  have b3 : |laportaRemiddi + muonMassDependent6| ≤ 2 := by
+    simp only [muonMassDependent6]
+    rw [abs_le]; constructor <;> linarith
+  have b4 : |fourLoopLaporta2017 + muonMassDependent8| ≤ 2 := by
+    simp only [fourLoopLaporta2017, muonMassDependent8]
+    rw [abs_le]; constructor <;> norm_num
+  obtain ⟨x, ⟨hx, hfx⟩, -⟩ := aeSeries_existsUnique_root (a := 115965218046 / 10 ^ 14)
+    (c0 := hadronicAKN2019 + electroweakAKN2019) b2 b3 b4 b5 (by rw [full_c0_eq]; norm_num)
+    (by rw [full_c0_eq]; norm_num)
+  have hL := aeSeries_root_lt_inv b2 b3 b4 b5 (rH := 23228194643139 / 10 ^ 16)
+    (aH := 115965218046 / 10 ^ 14) (L := 137035999170 / 10 ^ 9) (by norm_num) (by norm_num)
+    (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx
+  have hU := aeSeries_root_inv_lt b2 b3 b4 b5 (rL := 23228194639750 / 10 ^ 16)
+    (aL := 115965218046 / 10 ^ 14) (U := 13703599919 / 10 ^ 8) (by norm_num) (by norm_num)
+    (by unfold_cited; linarith) (by norm_num) le_rfl hx hfx
+  refine ⟨_, by rw [electron_ae_interval_eq]; constructor <;> norm_num, x, hx, hfx, ?_⟩
+  rw [codata2022_interval_eq]
+  exact ⟨by linarith, by linarith⟩
+
 /-- **Control: the electroweak term is not resolved at 1σ.** With `a_e(weak)` dropped, the root
 at the lower edge `a = 0.00115965218046` still has `α⁻¹ ∈ (137.035999170, 137.03599919)`,
 inside the CODATA 2022 1σ interval: the electroweak term (`≈ 3.6×10⁻⁹` in `α⁻¹`) is too small
@@ -883,15 +982,16 @@ theorem twoLoopSeries_second_root {a : ℝ} (ha : a ∈ electron_ae_measured.int
 
 /-! ## Instances and checks -/
 
-/-- The full root at the central measured value exists, is unique in `(0, 1/100)`, and lies in
-`(137.03599914, 137.03599919)`. -/
+/-- The full root at the central measured value exists, lies in
+`(137.03599914, 137.03599919)`, and is the only root in `(0, 1/100)`. -/
 example : ∃ x ∈ Set.Ioo (0 : ℝ) (1 / 100), fullSeries x = 115965218059 / 10 ^ 14 ∧
     (13703599914 / 10 ^ 8 : ℝ) < 1 / (Real.pi * x) ∧
-    1 / (Real.pi * x) < 13703599919 / 10 ^ 8 := by
+    1 / (Real.pi * x) < 13703599919 / 10 ^ 8 ∧
+    ∀ y ∈ Set.Ioo (0 : ℝ) (1 / 100), fullSeries y = 115965218059 / 10 ^ 14 → y = x := by
   have ha : (115965218059 / 10 ^ 14 : ℝ) ∈ electron_ae_measured.interval := by
     rw [electron_ae_interval_eq]; constructor <;> norm_num
-  obtain ⟨⟨x, ⟨hx, hfx⟩, -⟩, hwin⟩ := full_root ha
-  exact ⟨x, hx, hfx, (hwin x hx hfx).1, (hwin x hx hfx).2.1⟩
+  obtain ⟨⟨x, ⟨hx, hfx⟩, huniq⟩, hwin⟩ := full_root ha
+  exact ⟨x, hx, hfx, (hwin x hx hfx).1, (hwin x hx hfx).2.1, fun y hy hfy => huniq y ⟨hy, hfy⟩⟩
 
 /-- The two-loop and three-loop roots at the same `a` differ by more than `10⁻³` in `α⁻¹`:
 the three-loop term is load-bearing. -/
@@ -913,6 +1013,8 @@ example {a x y : ℝ} (ha : a ∈ electron_ae_measured.interval)
 #check @full_root_at_upper_edge_below_codata2022
 #check @full_root_volkov_overlaps_codata2022
 #check @akn2019_inversion_reproduced
+#check @without_muon_misses_codata2022
+#check @without_tau_still_overlaps_codata2022
 
 assert_pure_kernel monomial_le_of_mem_Icc
 assert_pure_kernel aeSeries_strictMonoOn
@@ -941,6 +1043,8 @@ assert_pure_kernel without_four_loop_misses_codata2022
 assert_pure_kernel without_five_loop_misses_codata2022
 assert_pure_kernel without_hadronic_misses_codata2022
 assert_pure_kernel without_mass_dependent_misses_codata2022
+assert_pure_kernel without_muon_misses_codata2022
+assert_pure_kernel without_tau_still_overlaps_codata2022
 assert_pure_kernel without_electroweak_still_overlaps_codata2022
 assert_pure_kernel aeSeries_not_strictMonoOn_of_large_c2
 assert_pure_kernel twoLoopSeries_second_root
