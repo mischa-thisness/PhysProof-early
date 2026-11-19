@@ -1,0 +1,71 @@
+{
+ "id": "cluster-state",
+ "title": "Cluster state (graph state)",
+ "category": {
+  "id": "sec-physics",
+  "title": "Physics"
+ },
+ "aliases": [
+  "linear cluster state",
+  "four-qubit cluster state"
+ ],
+ "match_terms": [
+  "cluster state",
+  "cluster states",
+  "graph state",
+  "graph states"
+ ],
+ "code_terms": [
+  "threeBoxClusterState"
+ ],
+ "html": "<p class=\"entry-definition\">A <strong>graph state</strong> puts a qubit at each vertex of a graph, prepares every qubit in $|+\\rangle=(|0\\rangle+|1\\rangle)/\\sqrt2$ and applies a controlled-Z gate along every edge; equivalently it is the joint $+1$ eigenvector of the operators $X_v\\prod_{w\\sim v}Z_w$, one per vertex. A <strong>cluster state</strong> is a graph state on a connected piece of a lattice, such as a chain or a square grid, and serves as the resource of one-way quantum computation. The four-qubit chain state is locally equivalent to $\\tfrac12(|0000\\rangle+|0011\\rangle+|1100\\rangle-|1111\\rangle)$ and not to the <a href=\"#ghz\">GHZ state</a>. The name is unrelated to the <a href=\"#clustering-of-correlations\">cluster property</a> and the <a href=\"#cluster-expansion\">cluster expansion</a>.</p>\n<p class=\"entry-scope\">PhysProof has one such vector, not the general construction. On a $3\\times3$ qubit grid, <code>threeBoxClusterState</code> is $\\tfrac12(|0000\\rangle+|0011\\rangle+|1100\\rangle-|1111\\rangle)$ on one active site in each region F, G, H, K of a partition, with the other five sites in $|0\\rangle$. Two Bell blocks and one CZ prepare it (<code>threeBoxClusterCircuit_prepares</code>), and $I_3(F{:}G{:}H)=-\\log 2$, where the GHZ control is positive (<code>threeBoxCluster_tripartiteInformation_neg</code>). Reading it as the chain state, up to Hadamards on the F and K sites, is this review’s check, not a Lean theorem. Further <code>GridThreeBoxCluster</code> modules build on this fixed vector; the library has no general graph-state or stabilizer formalism.</p>\n<!--P:cluster-state--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Draw a graph, put a coin balanced between heads and tails on every dot, and add one phase kick across every drawn line: the drawing is the recipe. Measuring dots one at a time then steers what remains, which is how one-way computation spends the state. The picture hides that different drawings can give equivalent states. Fidelity: 68/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>GridThreeBoxClusterControls.lean</code>, <code>GridThreeBoxClusterCircuit.lean</code>, <code>GridThreeBoxBellControls.lean</code>, <code>GridThreeBoxGHZControls.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Cluster_state\" target=\"_blank\" rel=\"noopener\">Cluster state</a>, <a href=\"https://en.wikipedia.org/wiki/Graph_state\" target=\"_blank\" rel=\"noopener\">Graph state</a>, <a href=\"https://arxiv.org/abs/quant-ph/0405119\" target=\"_blank\" rel=\"noopener\">Scarani et al. 2004</a>.</p><p>Related: <a href=\"#entanglement\">entanglement</a> · <a href=\"#quantum-error-correcting-code\">quantum error-correcting code</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+  "PhysProof/Targets/GridThreeBoxClusterCircuit.lean",
+  "PhysProof/Targets/GridThreeBoxBellControls.lean",
+  "PhysProof/Targets/GridThreeBoxGHZControls.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from the open area-law target."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+  "sources": [
+   "PhysProof/Targets/GridThreeBoxClusterCircuit.lean",
+   "PhysProof/Targets/GridThreeBoxBellControls.lean",
+   "PhysProof/Targets/GridThreeBoxGHZControls.lean",
+   "https://en.wikipedia.org/wiki/Cluster_state",
+   "https://en.wikipedia.org/wiki/Graph_state",
+   "https://arxiv.org/abs/quant-ph/0405119",
+   "https://ar5iv.labs.arxiv.org/html/quant-ph/0405119"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "e75a747f03855b8745917f216110a11718b29f68275216d1550b617e1cb12c1a",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/entangled-states/reviews/cluster-state.json",
+   "sha256": "b97668e33202f66a9b10e60d0c16d0e4e15a0fd3826954a3de6b4c2807ca8ea5"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+    "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b"
+   },
+   {
+    "path": "PhysProof/Targets/GridThreeBoxClusterCircuit.lean",
+    "sha256": "de7e2988dee081b4ec3ee8e79658857620d9f370e03c82e73c6a6259a1ed9350"
+   },
+   {
+    "path": "PhysProof/Targets/GridThreeBoxBellControls.lean",
+    "sha256": "4d5a648f3c84ca76bb3f9db382b51066e2064d0c9df5944c5d0d71f36c53464b"
+   },
+   {
+    "path": "PhysProof/Targets/GridThreeBoxGHZControls.lean",
+    "sha256": "f8da8fcdbad263ec1d372d751e33285022911fe425efe3b4674495f3ec2f379d"
+   }
+  ]
+ }
+}

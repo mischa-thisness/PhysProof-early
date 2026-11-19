@@ -1,0 +1,850 @@
+{
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "existing_entries": 637,
+ "new_entries": 4,
+ "checks": {
+  "ids-are-new": {
+   "ok": true,
+   "detail": []
+  },
+  "match-term-collisions": {
+   "ok": true,
+   "detail": {
+    "collisions": [],
+    "duplicates": [],
+    "terms_checked": 24
+   }
+  },
+  "wave2-sibling-collisions": {
+   "ok": true,
+   "detail": {
+    "sibling_fragments_read": 40,
+    "term_collisions": [],
+    "id_collisions": [],
+    "sibling_ids": [
+     "claude-gloss-new-analysis-fourier-l2-2026-11-16:fourier-transform",
+     "claude-gloss-new-analysis-fourier-l2-2026-11-16:l2-function-space",
+     "claude-gloss-new-analysis-fourier-l2-2026-11-16:strong-operator-topology",
+     "claude-gloss-new-clifford-spin-orthogonal-2026-11-16:chiral-spinor",
+     "claude-gloss-new-clifford-spin-orthogonal-2026-11-16:clifford-algebra",
+     "claude-gloss-new-clifford-spin-orthogonal-2026-11-16:exterior-algebra",
+     "claude-gloss-new-clifford-spin-orthogonal-2026-11-16:special-orthogonal-group",
+     "claude-gloss-new-quantum-measurement-2026-11-16:holevo-quantity",
+     "claude-gloss-new-quantum-measurement-2026-11-16:povm",
+     "claude-gloss-new-quantum-measurement-2026-11-16:trace-distance-helstrom",
+     "claude-gloss-new-relativistic-kinematics-2026-11-16:klein-gordon-equation",
+     "claude-gloss-new-relativistic-kinematics-2026-11-16:mass-shell",
+     "claude-gloss-new-relativistic-kinematics-2026-11-16:poincare-cover",
+     "claude-gloss-new-relativistic-kinematics-2026-11-16:spectrum-condition",
+     "claude-gloss-new-roots-cartan-simple-2026-11-16:cartan-matrix",
+     "claude-gloss-new-roots-cartan-simple-2026-11-16:cartan-subalgebra",
+     "claude-gloss-new-roots-cartan-simple-2026-11-16:root-system",
+     "claude-gloss-new-roots-cartan-simple-2026-11-16:simple-lie-algebra",
+     "claude-gloss-new-topological-groups-2026-11-16:covering-map",
+     "claude-gloss-new-topological-groups-2026-11-16:no-small-subgroups",
+     "claude-gloss-new-topological-groups-2026-11-16:normal-subgroup-simple-group",
+     "claude-gloss-new-topological-groups-2026-11-16:topological-group",
+     "claude-gloss-rev-anomaly-clebsch-gordan-2026-11-16:anomaly",
+     "claude-gloss-rev-anomaly-clebsch-gordan-2026-11-16:anomaly-cancellation",
+     "claude-gloss-rev-anomaly-clebsch-gordan-2026-11-16:lie-group-algebra",
+     "claude-gloss-rev-anomaly-clebsch-gordan-2026-11-16:su2-irrep",
+     "claude-gloss-rev-anomaly-clebsch-gordan-2026-11-16:symmetric-exterior-power",
+     "claude-gloss-rev-pregeometry-darwinism-2026-11-16:holographic-entropy",
+     "claude-gloss-rev-pregeometry-darwinism-2026-11-16:myrheim-meyer-dimension",
+     "claude-gloss-rev-pregeometry-darwinism-2026-11-16:quantum-discord",
+     "claude-gloss-rev-pregeometry-darwinism-2026-11-16:spectrum-broadcast-structure",
+     "claude-gloss-rev-pregeometry-darwinism-2026-11-16:sprinkling",
+     "claude-gloss-rev-pregeometry-darwinism-2026-11-16:tensor-network",
+     "claude-gloss-rev-qft-entries-2026-11-16:cluster-expansion",
+     "claude-gloss-rev-qft-entries-2026-11-16:forward-tube",
+     "claude-gloss-rev-qft-entries-2026-11-16:wightman",
+     "claude-gloss-rev-spin10-gut-2026-11-16:gut",
+     "claude-gloss-rev-spin10-gut-2026-11-16:gut-embeddings",
+     "claude-gloss-rev-spin10-gut-2026-11-16:spin-group-spinor",
+     "claude-gloss-rev-spin10-gut-2026-11-16:spin10-gut"
+    ]
+   }
+  },
+  "audit-entries-introduced-errors": {
+   "ok": true,
+   "detail": {
+    "introduced": [],
+    "baseline_errors_environment_only": 3200,
+    "combined_match_terms": 1635,
+    "baseline_match_terms": 1616
+   }
+  },
+  "fragments-count-as-evidence-bound": {
+   "ok": true,
+   "detail": {
+    "bound": [
+     "maximally-entangled-state",
+     "perfect-tensor",
+     "cluster-state",
+     "parent-hamiltonian"
+    ]
+   }
+  },
+  "review-freshness": {
+   "ok": true,
+   "detail": {
+    "maximally-entangled-state": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "perfect-tensor": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "cluster-state": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "parent-hamiltonian": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    }
+   }
+  },
+  "snapshots-equal-base": {
+   "ok": true,
+   "detail": []
+  },
+  "popup-definition": {
+   "ok": true,
+   "detail": {
+    "maximally-entangled-state": {
+     "chars": 1507,
+     "has_intuition": false
+    },
+    "perfect-tensor": {
+     "chars": 1575,
+     "has_intuition": false
+    },
+    "cluster-state": {
+     "chars": 1598,
+     "has_intuition": false
+    },
+    "parent-hamiltonian": {
+     "chars": 1701,
+     "has_intuition": false
+    }
+   }
+  },
+  "popup-length-within-base-range": {
+   "ok": true,
+   "detail": {
+    "base_max": 1720,
+    "base_median": 531,
+    "base_p99": 1500,
+    "new": {
+     "maximally-entangled-state": 1507,
+     "perfect-tensor": 1575,
+     "cluster-state": 1598,
+     "parent-hamiltonian": 1701
+    }
+   }
+  },
+  "semantic-links": {
+   "ok": true,
+   "detail": []
+  },
+  "code-names-resolve": {
+   "ok": true,
+   "detail": {
+    "unresolved": [],
+    "code_spans_checked": 48
+   }
+  },
+  "prose-module-mentions-bound": {
+   "ok": true,
+   "detail": []
+  },
+  "area-law-sentences-bound": {
+   "ok": true,
+   "detail": {
+    "unbound": [],
+    "pages_naming_target": [
+     "maximally-entangled-state",
+     "parent-hamiltonian"
+    ]
+   }
+  },
+  "matcher-resolution": {
+   "ok": true,
+   "detail": {
+    "probes": [
+     {
+      "text": "a parent Hamiltonian of the cluster vector",
+      "phrase": "parent Hamiltonian",
+      "expected": "parent-hamiltonian",
+      "observed": "parent-hamiltonian",
+      "all_hits": [
+       [
+        "parent Hamiltonian",
+        "parent-hamiltonian"
+       ]
+      ]
+     },
+     {
+      "text": "the Hamiltonian generates time evolution",
+      "phrase": "Hamiltonian",
+      "expected": "hamiltonian",
+      "observed": "hamiltonian",
+      "all_hits": [
+       [
+        "Hamiltonian",
+        "hamiltonian"
+       ]
+      ]
+     },
+     {
+      "text": "a quantum Hamiltonian",
+      "phrase": "quantum Hamiltonian",
+      "expected": "hamiltonian",
+      "observed": "hamiltonian",
+      "all_hits": [
+       [
+        "quantum Hamiltonian",
+        "hamiltonian"
+       ]
+      ]
+     },
+     {
+      "text": "a maximally entangled state across the cut",
+      "phrase": "maximally entangled state",
+      "expected": "maximally-entangled-state",
+      "observed": "maximally-entangled-state",
+      "all_hits": [
+       [
+        "maximally entangled state",
+        "maximally-entangled-state"
+       ]
+      ]
+     },
+     {
+      "text": "an entangled state of two qubits",
+      "phrase": "entangled state",
+      "expected": "entanglement",
+      "observed": "entanglement",
+      "all_hits": [
+       [
+        "entangled state",
+        "entanglement"
+       ],
+       [
+        "qubits",
+        "qubit"
+       ]
+      ]
+     },
+     {
+      "text": "prepare a Bell pair on an edge",
+      "phrase": "Bell pair",
+      "expected": "maximally-entangled-state",
+      "observed": "maximally-entangled-state",
+      "all_hits": [
+       [
+        "Bell pair",
+        "maximally-entangled-state"
+       ]
+      ]
+     },
+     {
+      "text": "measure in the Bell basis",
+      "phrase": "Bell basis",
+      "expected": "maximally-entangled-state",
+      "observed": "maximally-entangled-state",
+      "all_hits": [
+       [
+        "Bell basis",
+        "maximally-entangled-state"
+       ]
+      ]
+     },
+     {
+      "text": "Bell’s theorem forbids local hidden variables",
+      "phrase": "Bell’s theorem",
+      "expected": "bell-theorem",
+      "observed": "bell-theorem",
+      "all_hits": [
+       [
+        "Bell’s theorem",
+        "bell-theorem"
+       ],
+       [
+        "local hidden variables",
+        "hidden-variable-theory"
+       ]
+      ]
+     },
+     {
+      "text": "the four-qubit cluster state",
+      "phrase": "cluster state",
+      "expected": "cluster-state",
+      "observed": "cluster-state",
+      "all_hits": [
+       [
+        "qubit",
+        "qubit"
+       ],
+       [
+        "cluster state",
+        "cluster-state"
+       ]
+      ]
+     },
+     {
+      "text": "a graph state on a chain",
+      "phrase": "graph state",
+      "expected": "cluster-state",
+      "observed": "cluster-state",
+      "all_hits": [
+       [
+        "graph state",
+        "cluster-state"
+       ]
+      ]
+     },
+     {
+      "text": "the cluster property of the vacuum",
+      "phrase": "cluster property",
+      "expected": "clustering-of-correlations",
+      "observed": "clustering-of-correlations",
+      "all_hits": [
+       [
+        "cluster property",
+        "clustering-of-correlations"
+       ]
+      ]
+     },
+     {
+      "text": "a convergent cluster expansion",
+      "phrase": "cluster expansion",
+      "expected": "cluster-expansion",
+      "observed": "cluster-expansion",
+      "all_hits": [
+       [
+        "cluster expansion",
+        "cluster-expansion"
+       ]
+      ]
+     },
+     {
+      "text": "the GHZ state has positive I3",
+      "phrase": "GHZ state",
+      "expected": "ghz",
+      "observed": "ghz",
+      "all_hits": [
+       [
+        "GHZ state",
+        "ghz"
+       ]
+      ]
+     },
+     {
+      "text": "a four-qutrit perfect tensor",
+      "phrase": "perfect tensor",
+      "expected": "perfect-tensor",
+      "observed": "perfect-tensor",
+      "all_hits": [
+       [
+        "perfect tensor",
+        "perfect-tensor"
+       ]
+      ]
+     },
+     {
+      "text": "an absolutely maximally entangled state",
+      "phrase": "absolutely maximally entangled state",
+      "expected": "perfect-tensor",
+      "observed": "perfect-tensor",
+      "all_hits": [
+       [
+        "absolutely maximally entangled state",
+        "perfect-tensor"
+       ]
+      ]
+     },
+     {
+      "text": "a tensor network contraction",
+      "phrase": "tensor network",
+      "expected": "tensor-network",
+      "observed": "tensor-network",
+      "all_hits": [
+       [
+        "tensor network",
+        "tensor-network"
+       ]
+      ]
+     },
+     {
+      "text": "the HaPPY code record",
+      "phrase": "HaPPY code",
+      "expected": "tensor-network",
+      "observed": "tensor-network",
+      "all_hits": [
+       [
+        "HaPPY code",
+        "tensor-network"
+       ]
+      ]
+     },
+     {
+      "text": "parentHamiltonian",
+      "phrase": "parentHamiltonian",
+      "expected": "parent-hamiltonian",
+      "observed": "parent-hamiltonian",
+      "all_hits": [
+       [
+        "parentHamiltonian",
+        "parent-hamiltonian"
+       ]
+      ]
+     },
+     {
+      "text": "threeBoxClusterState",
+      "phrase": "threeBoxClusterState",
+      "expected": "cluster-state",
+      "observed": "cluster-state",
+      "all_hits": [
+       [
+        "threeBoxClusterState",
+        "cluster-state"
+       ]
+      ]
+     },
+     {
+      "text": "FourQutritPerfectTensor",
+      "phrase": "FourQutritPerfectTensor",
+      "expected": "perfect-tensor",
+      "observed": "perfect-tensor",
+      "all_hits": [
+       [
+        "FourQutritPerfectTensor",
+        "perfect-tensor"
+       ]
+      ]
+     },
+     {
+      "text": "edgeBellState",
+      "phrase": "edgeBellState",
+      "expected": "maximally-entangled-state",
+      "observed": "maximally-entangled-state",
+      "all_hits": [
+       [
+        "edgeBellState",
+        "maximally-entangled-state"
+       ]
+      ]
+     },
+     {
+      "text": "parenthamiltonian and parentHamiltonian_gap",
+      "expected": "no parent-hamiltonian hit",
+      "observed": [
+       [
+        "parenthamiltonian",
+        null
+       ]
+      ]
+     }
+    ],
+    "failures": []
+   }
+  },
+  "concept-recomputation": {
+   "ok": true,
+   "detail": {
+    "bell_marginals_maximally_mixed": {
+     "Phi+": [
+      true,
+      true
+     ],
+     "Phi-": [
+      true,
+      true
+     ],
+     "Psi+": [
+      true,
+      true
+     ],
+     "Psi-": [
+      true,
+      true
+     ]
+    },
+    "bell_orthogonal_basis": true,
+    "four_qutrit_tensor": {
+     "pairs": {
+      "(0, 1)": true,
+      "(0, 2)": true,
+      "(0, 3)": true,
+      "(1, 2)": true,
+      "(1, 3)": true,
+      "(2, 3)": true
+     },
+     "singles": {
+      "0": true,
+      "1": true,
+      "2": true,
+      "3": true
+     },
+     "perfect": true
+    },
+    "cluster_equals_chain_after_H_on_F_and_K": true,
+    "bell_bell_cz_prepares_cluster": true,
+    "cluster_partner_orthogonal": true,
+    "cluster_partner_equal_one_and_two_site_marginals": {
+     "(0,)": true,
+     "(1,)": true,
+     "(2,)": true,
+     "(3,)": true,
+     "(0, 1)": true,
+     "(0, 2)": true,
+     "(0, 3)": true,
+     "(1, 2)": true,
+     "(1, 3)": true,
+     "(2, 3)": true
+    }
+   }
+  },
+  "mutation-controls-all-rejected": {
+   "ok": true,
+   "detail": []
+  },
+  "coverage-advisory": {
+   "ok": true,
+   "detail": {
+    "advisory_source_domain_terms": {
+     "PhysProof/Physics/Quantum": [
+      "maximally-entangled-state",
+      "parent-hamiltonian"
+     ],
+     "PhysProof/Foundations/Pregeometry": [
+      "perfect-tensor"
+     ],
+     "PhysProof/Targets": [
+      "maximally-entangled-state",
+      "cluster-state",
+      "parent-hamiltonian"
+     ]
+    },
+    "added_errors": [],
+    "hard_coverage_errors_before": 0,
+    "hard_coverage_errors_after": 0
+   }
+  }
+ },
+ "concept_checks": {
+  "bell_marginals_maximally_mixed": {
+   "Phi+": [
+    true,
+    true
+   ],
+   "Phi-": [
+    true,
+    true
+   ],
+   "Psi+": [
+    true,
+    true
+   ],
+   "Psi-": [
+    true,
+    true
+   ]
+  },
+  "bell_orthogonal_basis": true,
+  "four_qutrit_tensor": {
+   "pairs": {
+    "(0, 1)": true,
+    "(0, 2)": true,
+    "(0, 3)": true,
+    "(1, 2)": true,
+    "(1, 3)": true,
+    "(2, 3)": true
+   },
+   "singles": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true
+   },
+   "perfect": true
+  },
+  "cluster_equals_chain_after_H_on_F_and_K": true,
+  "bell_bell_cz_prepares_cluster": true,
+  "cluster_partner_orthogonal": true,
+  "cluster_partner_equal_one_and_two_site_marginals": {
+   "(0,)": true,
+   "(1,)": true,
+   "(2,)": true,
+   "(3,)": true,
+   "(0, 1)": true,
+   "(0, 2)": true,
+   "(0, 3)": true,
+   "(1, 2)": true,
+   "(1, 3)": true,
+   "(2, 3)": true
+  },
+  "ok": true
+ },
+ "controls": [
+  {
+   "name": "collision-mutant: add bare 'Hamiltonian' to parent-hamiltonian",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "ambiguous-match-term",
+     "term": "hamiltonian, parent-hamiltonian",
+     "detail": "hamiltonian"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "matcher-mutant: with that collision, bare 'Hamiltonian' loses its popup (ambiguous)",
+   "expected": "rejected",
+   "observed": [],
+   "rejected": true
+  },
+  {
+   "name": "collision-mutant: add 'entangled state' to maximally-entangled-state",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "ambiguous-match-term",
+     "term": "entanglement, maximally-entangled-state",
+     "detail": "entangled state"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "collision-mutant: add 'cluster property' to cluster-state",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "ambiguous-match-term",
+     "term": "cluster-state, clustering-of-correlations",
+     "detail": "cluster property"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "wording-mutant: perfect-tensor |A| <= |A^c| flipped to >= after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "matching-mutant: add bare 'cluster' to cluster-state after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "receipt-tamper-mutant: cluster-state receipt disposition edited after hashing (clean copy first)",
+   "expected": "rejected",
+   "observed": {
+    "clean_copy_all_bound": true,
+    "tampered": [
+     "authored review receipt changed",
+     "source snapshot differs from authored evidence: PhysProof/Targets/GridThreeBoxClusterControls.lean"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "source-drift-mutant: append a line to GridParentHamiltonian.lean",
+   "expected": "rejected",
+   "observed": [
+    "source changed: PhysProof/Physics/Quantum/GridParentHamiltonian.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "happy-discharge-mutant: replace the opaque IsPerfectHaPPY; perfect-tensor review must go stale",
+   "expected": "rejected",
+   "observed": [
+    "source changed: PhysProof/Foundations/Pregeometry/TensorNetwork.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "area-law-closure-mutant: replace the target's sorry; both pages saying 'remains open' must go stale",
+   "expected": "rejected",
+   "observed": {
+    "maximally-entangled-state": [
+     "source changed: PhysProof/Targets/GridAreaLaw.lean"
+    ],
+    "parent-hamiltonian": [
+     "source changed: PhysProof/Targets/GridAreaLaw.lean"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "unbound-mention-mutant: drop GridMaximalCut.lean from the maximally-entangled-state snapshots",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "maximally-entangled-state",
+     "mention": "GridMaximalCut",
+     "needs_bound_source_matching": "GridMaximalCut"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "area-binding-mutant: drop GridAreaLaw.lean from the parent-hamiltonian snapshots",
+   "expected": "rejected",
+   "observed": [
+    "parent-hamiltonian"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "semantic-mutant: 'maximally entangled state' linked to #entanglement",
+   "expected": "rejected",
+   "observed": [
+    [
+     "maximally entangled state",
+     "entanglement",
+     "maximally-entangled-state",
+     "high"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "length-mutant: repeat one parent-hamiltonian scope paragraph (popup must exceed the base maximum)",
+   "expected": "rejected",
+   "observed": {
+    "chars": 2185,
+    "base_max": 1720
+   },
+   "rejected": true
+  },
+  {
+   "name": "markup-mutant: remove the cluster-state entry-definition paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "definition-count",
+     "term": "cluster-state",
+     "detail": "expected exactly one nonempty entry-definition paragraph"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent threeBoxCluster_threeBody_not_uniqueGround",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "parent-hamiltonian",
+     "name": "threeBoxCluster_threeBody_not_uniqueGround"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "concept: product |00> is not maximally entangled",
+   "expected": "rejected",
+   "observed": "recomputed",
+   "rejected": true
+  },
+  {
+   "name": "concept: qutrit GHZ (|0000>+|1111>+|2222>) is not perfect (single sites uniform, pairs not)",
+   "expected": "rejected",
+   "observed": {
+    "singles_uniform": true,
+    "pairs_uniform": {
+     "(0, 1)": false,
+     "(0, 2)": false,
+     "(0, 3)": false,
+     "(1, 2)": false,
+     "(1, 3)": false,
+     "(2, 3)": false
+    }
+   },
+   "rejected": true
+  },
+  {
+   "name": "concept: mutant tensor (a,b,a+b,a+b) is not perfect",
+   "expected": "rejected",
+   "observed": {
+    "(0, 1)": false,
+    "(0, 2)": true,
+    "(0, 3)": true,
+    "(1, 2)": true,
+    "(1, 3)": true,
+    "(2, 3)": false
+   },
+   "rejected": true
+  },
+  {
+   "name": "concept: Hadamards on G and H instead of F and K do not give the in-tree vector",
+   "expected": "rejected",
+   "observed": "recomputed",
+   "rejected": true
+  },
+  {
+   "name": "concept: the four-qubit GHZ vector is not the in-tree cluster vector",
+   "expected": "rejected",
+   "observed": "recomputed",
+   "rejected": true
+  },
+  {
+   "name": "concept: the F,G-containing three-site marginals (FGH, FGK) of cluster and partner differ",
+   "expected": "rejected",
+   "observed": {
+    "(0, 1, 2)": false,
+    "(0, 1, 3)": false,
+    "(0, 2, 3)": true,
+    "(1, 2, 3)": true
+   },
+   "rejected": true
+  }
+ ],
+ "advisory_source_domain_terms": {
+  "PhysProof/Physics/Quantum": [
+   "maximally-entangled-state",
+   "parent-hamiltonian"
+  ],
+  "PhysProof/Foundations/Pregeometry": [
+   "perfect-tensor"
+  ],
+  "PhysProof/Targets": [
+   "maximally-entangled-state",
+   "cluster-state",
+   "parent-hamiltonian"
+  ]
+ },
+ "corpus_reach": {
+  "maximally-entangled-state": 48,
+  "perfect-tensor": 3,
+  "cluster-state": 22,
+  "parent-hamiltonian": 9
+ },
+ "corpus_reach_neighbours": {
+  "entanglement": 277,
+  "hamiltonian": 870,
+  "ghz": 201,
+  "tensor-network": 49,
+  "clustering-of-correlations": 33,
+  "cluster-expansion": 76
+ },
+ "corpus_files": 1508,
+ "failures": []
+}

@@ -1,0 +1,82 @@
+{
+ "id": "maximally-entangled-state",
+ "title": "Maximally entangled state / Bell pair",
+ "category": {
+  "id": "sec-physics",
+  "title": "Physics"
+ },
+ "aliases": [
+  "EPR state",
+  "maximally entangled ket",
+  "maximal entanglement"
+ ],
+ "match_terms": [
+  "maximally entangled state",
+  "maximally entangled states",
+  "Bell state",
+  "Bell states",
+  "Bell pair",
+  "Bell pairs",
+  "Bell basis",
+  "EPR pair",
+  "EPR pairs"
+ ],
+ "code_terms": [
+  "edgeBellState",
+  "maximalCutState"
+ ],
+ "html": "<p class=\"entry-definition\">A pure state of two systems of dimensions $d\\le d'$ is <strong>maximally entangled</strong> when the reduced <a href=\"#density-operator\">density operator</a> of the smaller system is maximally mixed, $I/d$: its $d$ Schmidt coefficients all equal $d^{-1/2}$ and its <a href=\"#vn-entropy\">von Neumann entropy</a> is the maximum, $\\log d$. A standard example is $d^{-1/2}\\sum_i|i\\rangle|i\\rangle$. The four two-qubit <strong>Bell states</strong> $(|00\\rangle\\pm|11\\rangle)/\\sqrt2$ and $(|01\\rangle\\pm|10\\rangle)/\\sqrt2$ are maximally entangled and form an orthonormal basis, the Bell basis; two qubits in one of them are a Bell pair (EPR pair).</p>\n<p class=\"entry-scope\"><code>GridEdgeBell</code> prepares a Bell pair on any grid edge by Hadamard then CNOT (<code>edgeBellGate_prepares</code>); each endpoint has entropy $\\log 2$. <code>GridBellLayer</code> places Bell pairs on any list of disjoint edges, and that output is the unique gapped ground state of an explicit onsite/edge model. <code>GridMaximalCut</code> gives, for every cut with equally many sites on each side, a state of entropy $|A|\\log q$ (<code>exists_maximalCut_state</code>) from an arbitrary pairing of configurations, not a product of Bell pairs.</p>\n<p class=\"entry-scope\">Half-grid maximal-cut states defeat any linear boundary bound valid for all states (<code>GridAllStateAreaObstruction</code>); no Hamiltonian or gap is asserted for them, and the gapped <a href=\"#entanglement-area-law\">entanglement area law</a> target <code>uniform_area_law_unconditional</code> remains open.</p>\n<!--P:maximally-entangled-state--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Like two sealed envelopes holding matching random cards: either one alone is a fair coin, yet opened together they always agree. The picture breaks exactly where entanglement matters: a Bell pair keeps its perfect correlation when both halves are measured in the same rotated basis, which pre-printed cards cannot do. Fidelity: 65/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>GridEdgeBell.lean</code>, <code>GridBellLayer.lean</code>, <code>GridMaximalCut.lean</code>, <code>GridAllStateAreaObstruction.lean</code>, <code>GridAreaLaw.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Bell_state\" target=\"_blank\" rel=\"noopener\">Bell state</a>, <a href=\"https://en.wikipedia.org/wiki/Quantum_entanglement\" target=\"_blank\" rel=\"noopener\">Quantum entanglement</a>.</p><p>Related: <a href=\"#entanglement\">entanglement</a> · <a href=\"#schmidt-decomposition\">Schmidt decomposition</a> · <a href=\"#bell-theorem\">Bell’s theorem</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Physics/Quantum/GridEdgeBell.lean",
+  "PhysProof/Targets/GridBellLayer.lean",
+  "PhysProof/Physics/Quantum/GridMaximalCut.lean",
+  "PhysProof/Targets/GridAllStateAreaObstruction.lean",
+  "PhysProof/Targets/GridAreaLaw.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from the open area-law target."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Physics/Quantum/GridEdgeBell.lean",
+  "sources": [
+   "PhysProof/Targets/GridBellLayer.lean",
+   "PhysProof/Physics/Quantum/GridMaximalCut.lean",
+   "PhysProof/Targets/GridAllStateAreaObstruction.lean",
+   "PhysProof/Targets/GridAreaLaw.lean",
+   "https://en.wikipedia.org/wiki/Bell_state",
+   "https://en.wikipedia.org/wiki/Quantum_entanglement"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "5c8677036017a34a5cba20d2f2c7c394ff17e1c56ed141ebec49234f5f8a2bd6",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/entangled-states/reviews/maximally-entangled-state.json",
+   "sha256": "15c79dc90378f84890a262e8113e838769c013c89b04f68ebc0229a708b37889"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/Quantum/GridEdgeBell.lean",
+    "sha256": "0c27e70b44d23d8b05ff67ba1c608d526d6f39fc4db2ef457da803ed7e542a98"
+   },
+   {
+    "path": "PhysProof/Targets/GridBellLayer.lean",
+    "sha256": "cd2f3bdae0ad313b8032a5bd0840599bb8630a02d7baf7d44f8ded1c4244c521"
+   },
+   {
+    "path": "PhysProof/Physics/Quantum/GridMaximalCut.lean",
+    "sha256": "a456452d398853b79f9c9d2243a3820c2a16827c297cb5df8698ff2e4cda3f31"
+   },
+   {
+    "path": "PhysProof/Targets/GridAllStateAreaObstruction.lean",
+    "sha256": "2c55bdd719d3076665c27212e52399acfb2215e0bef9ade02e7beee85a8cb8a5"
+   },
+   {
+    "path": "PhysProof/Targets/GridAreaLaw.lean",
+    "sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f"
+   }
+  ]
+ }
+}
