@@ -1,0 +1,408 @@
+{
+ "task": "claude-w4-node-trust-census-dryrun-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/w4-node-trust-census-dryrun-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "informs_decision": "s918-node-trust-kernel-census (open; JOURNAL/continuity/500f4476-e401-497a-a27d-9eda14e9ecbd.json)",
+ "kind": "META evidence (read-only dry run; not in the build, not a gate or detector; no stratifier, dashboard, ledger, sorry, label or count change; no theorem stated)",
+ "owned_path_note": "The work item named META/s1064-node-trust-dryrun/; the assignment's owned path is META/s1062-w4-node-trust-dryrun/, used here.",
+ "files": [
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/NodeTrustLiveCheck.lean",
+   "sha256": "33530c01f047563d5e011793845e7f8be18d5f95f12b0d1abecab72076728618",
+   "lines": 589
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/README.md",
+   "sha256": "dde8616517f13f79d5684b1b4965fe24130cd36842f78767540191b3197aefe2",
+   "lines": 246
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/TABLE.md",
+   "sha256": "abf78a0089f7b9611e964ddafb274209173f3e4dfbe1be2442af01567eac604f",
+   "lines": 195
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/controls/e1_mutant.out",
+   "sha256": "a912c8a7ff5c0c5fe587cad1ffa00abad635eb4a89a475cc7bdc39fcc8dd2643",
+   "lines": 9
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/dryrun.json",
+   "sha256": "6dc375d4dcae011e92523e10f63fafb01008f8e378d7e8a0b868a6d083c903c6",
+   "lines": 4837
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/livecheck.out",
+   "sha256": "638168bf41fc1293740e0d0d2bbc1812e84a26819e39ca4c00d5bcc98050f663",
+   "lines": 7
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/node_trust_dryrun.py",
+   "sha256": "19976cdd11af6d220ba4b3a7bb63ca683b5941c0164241f0314a976605040db1",
+   "lines": 1033
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/run.out",
+   "sha256": "34a051e881e20b3351bac6e101a00e73e0a9c34676cd65d74a2197b9151d0555",
+   "lines": 124
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/selftest.out",
+   "sha256": "812886850f9592cdff1f67e484a7e40a328f01e9411db42afd3998ab3b93dac5",
+   "lines": 12
+  }
+ ],
+ "inputs": {
+  "root": "/home/mischa/projects/PhysProof",
+  "root_head": "dbdf44b2b2c8228d6534e6f1d4d2fc56943db1d2",
+  "stratifier": {
+   "path": "scripts/axiom-stratification.py",
+   "sha256": "e6e94084919c981e097d3cf7cd7985d5b07b58de93c0ec95d3d3000880f0841e",
+   "function": "compute_trust_scores (imported, unchanged)"
+  },
+  "census": {
+   "path": ".axiom-closure-census.json (working copy)",
+   "sha256": "7ecd6296adafcc03d2a9e753c1b5a72c335405fedab607f7c2b6f0a566455a09",
+   "census_id": "2bd95a462a79dcf1184536c8ff2a233b50cf2eae718331d0cebd65cf80709ac9",
+   "generated": "2026-11-16T03:38:50.088263+00:00",
+   "query_scope": "declaring-module-v2-all-constants",
+   "scanned": 74659,
+   "impure_count": 623,
+   "lean_max_mtime": 1794799450.4744334
+  },
+  "census_committed_at_root_head": {
+   "rev": "HEAD",
+   "census_id": "bfc72eba35b44cec3e7c924f6af33c16f64f98f141219030a7d724dc4154becf",
+   "generated": "2026-11-14T04:00:49.048857+00:00"
+  },
+  "sorry_db": {
+   "path": ".sorry-db (working copy)",
+   "sha256": "964a6ea763e0e99e6e4a28d9766834536e5c055cfc25cd8a66bba8e3103ab463",
+   "generated": "2026-11-15T20:54:59.074199",
+   "nodes": 653,
+   "sorrys": 866
+  },
+  "published_stratification": {
+   "path": ".axiom-stratification.json (working copy)",
+   "sha256": "cfb6d56f51c328dbf886c6c1b98dfbe8ce2acc0f092ac4ae43592156a47c8006",
+   "generated": "2026-11-16T03:56:12.984060+00:00",
+   "stats": {
+    "total_axioms": 91,
+    "by_level": {
+     "2": 20,
+     "3": 5,
+     "4": 65,
+     "5": 1
+    },
+    "avg_trust_level": 1.64,
+    "avg_node_trust_level": 1.64,
+    "avg_axiom_level": 3.52,
+    "nodes_total": 653,
+    "nodes_at_level_0_1": 535,
+    "nodes_at_level_3_plus": 97,
+    "degenerate_statement_count": 9,
+    "degenerate_statement_unmatched": []
+   }
+  }
+ },
+ "checks": [
+  {
+   "command": "python3 META/s1062-w4-node-trust-dryrun/node_trust_dryrun.py --self-test",
+   "exit_code": 0,
+   "output_tail": "    C7 private axiom maps to its level: got (2, 'impure'), want (3, 'impure')\nmutant census-walks-dag: killed by intended check; failing checks ['C5 DAG attribution is not a kernel axiom']\n    C5 DAG attribution is not a kernel axiom: got (5, 'impure', []), want (5, 'pure', ['PhysProof/F/Other.lean::Y', 'PhysProof/F/Other.lean::placeholder'])\nSELF-TEST PASS\n"
+  },
+  {
+   "command": "python3 META/s1062-w4-node-trust-dryrun/node_trust_dryrun.py --emit-lean META/s1062-w4-node-trust-dryrun/NodeTrustLiveCheck.lean > META/s1062-w4-node-trust-dryrun/run.out",
+   "exit_code": 0,
+   "output_tail": "{\"L1\": 576, \"L2\": 10, \"L2 (lower bound)\": 7, \"L3\": 6, \"L4\": 27, \"L5\": 1, \"L6\": 19, \"no-declarations\": 7} | {\"strat_L_le_1\": 535, \"strat_L_le_1_kernel_impure_module\": 19, \"non_l1_raised\": 5, \"non_l1_lowered\": 76, \"no_declarations\": 7}"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-node-trust-census-dryrun-2026-11-19 META/s1062-w4-node-trust-dryrun/NodeTrustLiveCheck.lean",
+   "exit_code": 0,
+   "output_tail": "CHANGED PhysProof.Validation.Omnibus: 226 constants; live-only []; census-only []\nCHANGED PhysProof: 0 constants; live-only []; census-only []\nE3 drop-one mutant killed: live-only [PhysProof.compact_simple_classification]\nE3 add-one mutant killed: census-only [PhysProof.compact_simple_classification]\nE3 unfiltered mutant killed: live-only [Classical.choice, Quot.sound, propext]\nE1 MATCH 1300 of 1302 covered modules (71 with a non-empty union; changed modules reported above); census 2bd95a462a79dcf1184536c8ff2a233b50cf2eae718331d0cebd65cf80709ac9\nNEW 55 modules added since the census, 0 with a non-empty live union; 79215 constants scanned in all\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-node-trust-census-dryrun-2026-11-19 .scratch-work/MutantE1.lean  (NodeTrustLiveCheck.lean with PhysProof.compact_simple_classification removed from MassGapFromOS's expectation; negative control, must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantE1.lean:586:0: error: FAILED (1):\nE1 PhysProof.Targets.MassGapFromOS: live-only [PhysProof.compact_simple_classification]; census-only []\nmutant exit=1\n"
+  }
+ ],
+ "axioms": {},
+ "axioms_note": "No theorem is stated. NodeTrustLiveCheck.lean declares only meta-level defs (data tables and CommandElabM/CoreM code) run by one run_cmd; #print axioms was not taken on them because they assert nothing. No assert_pure_kernel guard applies.",
+ "controls": [
+  {
+   "name": "R1 reproduction of the published trust_scores",
+   "kind": "real-data control",
+   "expected": "0 level and 0 closure mismatches over all nodes; same 91 axiom names",
+   "observed": "{\"nodes_level_mismatch\": [], \"nodes_closure_mismatch\": [], \"published_nodes_not_in_sorry_db\": [], \"axiom_names_equal\": true, \"live_axioms\": 91, \"published_axioms\": 91}"
+  },
+  {
+   "name": "R2 census integrity",
+   "kind": "real-data control",
+   "expected": "table_check mismatches [] and coverage complete",
+   "observed": "{\"table_check_method\": \"kernel-reverse-walk-v4\", \"table_check_mismatches\": [], \"coverage_complete\": true, \"foreign_axioms\": []}"
+  },
+  {
+   "name": "R3 census axiom join",
+   "kind": "real-data control",
+   "expected": "every census axiom classified; project axioms one-to-one with the stratifier's records",
+   "observed": "{\"census_axioms\": 124, \"classes\": {\"project\": 91, \"native_decide\": 32, \"sorry\": 1}, \"unmapped\": [], \"ambiguous_suffix_matches\": [], \"stratifier_axioms_without_census_record\": [], \"census_project_axioms_without_stratifier_record\": []}"
+  },
+  {
+   "name": "R5 census source binding vs disk",
+   "kind": "staleness control",
+   "expected": "list every changed/new source file since the census",
+   "observed": "{\"pure_sibling_present\": true, \"pair_census_id_equal\": true, \"pair_binding_sha256_equal\": true, \"pins_equal\": {\"lake-manifest.json\": true, \"lakefile.toml\": true, \"lean-toolchain\": true}, \"binding_files\": 1302, \"changed_or_deleted_files\": [\"PhysProof.lean\", \"PhysProof/Validation/Omnibus.lean\"], \"new_files\": 55, \"nodes_whose_module_changed\": [\"validation_omnibus\"]}"
+  },
+  {
+   "name": "C1-C11 fixture checks",
+   "kind": "fixture self-test through the real compute_trust_scores",
+   "expected": "0 failed",
+   "observed": "baseline: 11 checks, 0 failed"
+  },
+  {
+   "name": "mutant module-keeps-suffix",
+   "kind": "planted mutant (Python join)",
+   "expected": "caught by C1",
+   "observed": "caught by C1: got ('not-in-census', None), want ('impure', 4)"
+  },
+  {
+   "name": "mutant native-as-kernel",
+   "kind": "planted mutant (Python join)",
+   "expected": "caught by C3",
+   "observed": "caught by C3: got (1, False, []), want (2, True, ['t._native.native_decide.ax_1_1'])"
+  },
+  {
+   "name": "mutant plain-names",
+   "kind": "planted mutant (Python join)",
+   "expected": "caught by C6",
+   "observed": "caught by C6: got (5, 5, []), want (5, 5, ['PhysProof/F/AxDecl.lean::placeholder'])"
+  },
+  {
+   "name": "mutant exact-name-only",
+   "kind": "planted mutant (Python join)",
+   "expected": "caught by C7",
+   "observed": "caught by C7: got (2, 'impure'), want (3, 'impure')"
+  },
+  {
+   "name": "mutant census-walks-dag",
+   "kind": "planted mutant (Python join)",
+   "expected": "caught by C5",
+   "observed": "caught by C5: got (5, 'impure', []), want (5, 'pure', [Other::Y, Other::placeholder])"
+  },
+  {
+   "name": "E3 drop-one mutant",
+   "kind": "planted mutant (Lean comparison)",
+   "expected": "difference reported",
+   "observed": "E3 drop-one mutant killed: live-only [PhysProof.compact_simple_classification]"
+  },
+  {
+   "name": "E3 add-one mutant",
+   "kind": "planted mutant (Lean comparison)",
+   "expected": "difference reported",
+   "observed": "E3 add-one mutant killed: census-only [PhysProof.compact_simple_classification]"
+  },
+  {
+   "name": "E3 unfiltered mutant",
+   "kind": "planted mutant (Lean comparison)",
+   "expected": "difference reported",
+   "observed": "E3 unfiltered mutant killed: live-only [Classical.choice, Quot.sound, propext]"
+  },
+  {
+   "name": "E4 positive pin",
+   "kind": "positive control",
+   "expected": "collectAxioms PhysProof.compact_simple_classification contains itself",
+   "observed": "passed (no E4 failure; file exit 0)"
+  },
+  {
+   "name": "whole-file E1 mutant",
+   "kind": "negative control (enforced path)",
+   "expected": "exit 1 naming MassGapFromOS",
+   "observed": "exit 1: E1 PhysProof.Targets.MassGapFromOS: live-only [PhysProof.compact_simple_classification]; census-only []"
+  }
+ ],
+ "results": {
+  "summary": {
+   "nodes": 653,
+   "strat_L_le_1": 535,
+   "strat_L_le_1_kernel_impure_module": 19,
+   "strat_L_le_1_kernel_pure_module": 512,
+   "strat_L_le_1_not_in_census": 0,
+   "strat_L_le_1_command_only_module": 4,
+   "non_l1_raised": 5,
+   "non_l1_lowered": 76,
+   "non_l1_with_omitted_kernel_axioms": 7,
+   "not_in_census": 0,
+   "no_declarations": 7,
+   "distribution_metadata": {
+    "L1": 535,
+    "L2": 21,
+    "L3": 5,
+    "L4": 31,
+    "L5": 13,
+    "L6": 48
+   },
+   "distribution_census": {
+    "L1": 576,
+    "L2": 10,
+    "L2 (lower bound)": 7,
+    "L3": 6,
+    "L4": 27,
+    "L5": 1,
+    "L6": 19,
+    "no-declarations": 7
+   },
+   "graded_ge2_whose_census_level_is_1": 64
+  },
+  "table_a_nodes": [
+   "awareness_sun",
+   "chiang_test",
+   "cmc_awareness_bridge",
+   "compression_intelligence",
+   "gaia_simulation",
+   "global_workspace",
+   "honest_gaps",
+   "language_of_thought_compiled",
+   "tao_icm_compiled",
+   "causal_mixin",
+   "lcqft_causal_locality",
+   "mass_gap_lattice",
+   "mass_gap_os",
+   "bf_gap_correctness",
+   "gap_corr_computation",
+   "gap_corr_frames",
+   "gap_corr_structure",
+   "gap_corr_structure_native",
+   "gap_corr_structure_scan_checks"
+  ],
+  "s918_false_pure_now": {
+   "bf_gap_correctness": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 2
+   },
+   "causal_mixin": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 4
+   },
+   "gap_corr_computation": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 2
+   },
+   "gap_corr_frames": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 2
+   },
+   "gap_corr_structure": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 2
+   },
+   "gap_corr_structure_native": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 2
+   },
+   "gap_corr_structure_scan_checks": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 2
+   },
+   "mass_gap_os": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 3
+   },
+   "schrodinger": {
+    "strat_level": 1,
+    "census_status": "pure",
+    "census_level": 1
+   },
+   "spectral_thm": {
+    "strat_level": 1,
+    "census_status": "pure",
+    "census_level": 1
+   }
+  },
+  "live_recheck": "E1 MATCH 1300 of 1302 covered modules (71 non-empty); the 2 changed modules agree (printed); 55 new modules, 0 with a non-empty live union; 79215 constants scanned"
+ },
+ "declarations": [
+  "PhysProofMeta.NodeTrustLiveCheck.censusId",
+  "PhysProofMeta.NodeTrustLiveCheck.coverageCount",
+  "PhysProofMeta.NodeTrustLiveCheck.censusUnions",
+  "PhysProofMeta.NodeTrustLiveCheck.newModules",
+  "PhysProofMeta.NodeTrustLiveCheck.changedModules",
+  "PhysProofMeta.NodeTrustLiveCheck.kernelThree",
+  "PhysProofMeta.NodeTrustLiveCheck.firstDeclarer",
+  "PhysProofMeta.NodeTrustLiveCheck.moduleUnion",
+  "PhysProofMeta.NodeTrustLiveCheck.minus",
+  "PhysProofMeta.NodeTrustLiveCheck.runCheck"
+ ],
+ "declarations_count": 10,
+ "root_import": null,
+ "targets": [
+  {
+   "target": "A read-only script importing compute_trust_scores (scripts/axiom-stratification.py:574) through importlib",
+   "status": "delivered",
+   "where": "node_trust_dryrun.py (load_stratifier, classify_all, dry_run); control R1 reproduces the published trust_scores exactly"
+  },
+  {
+   "target": "A table of L<=1 nodes in kernel-impure modules, mismatched axioms and census-derived levels; a fixture self-test",
+   "status": "delivered",
+   "where": "TABLE.md Table A (19 nodes, with axioms, levels, mechanisms) and dryrun.json; --self-test (11 checks, 5 mutants); plus NodeTrustLiveCheck.lean re-measuring every module union in the live build"
+  }
+ ],
+ "limitations": [
+  "Per-module union is an upper envelope per node (chiang_test: 2 of 136 declarations carry sorryAx). A per-headline-declaration grade needs a node-to-declaration map that .sorry-db lacks (its ref field is a citation).",
+  "The join trusts each node's file field; four files carry several nodes, which then share a grade.",
+  "Axiom levels are the stratifier's own classify_axiom output, taken as given.",
+  "native_decide auxiliaries have no stratifier level: reported as a lower bound >=2, no level chosen. Command-only modules (7 nodes) get no level.",
+  "The live Lean re-measure reads Lean's per-module export tables (collectAxioms); it does not repeat the census's table-free kernel walk (leanprover/lean4#15226). For the 1300 unchanged modules the census's own walk covered those tables; for the 2 changed and 55 new modules the live values rest on the tables alone.",
+  "Python join logic and the Lean MetaM code are trusted as code (exercised by the planted mutants); no claim here is kernel-checked.",
+  "Inputs are main's working copies at HEAD dbdf44b2b on 2026-11-19; integration after this run can change them (rerun costs about 20 s).",
+  "The pre-commit sorry-db guard printed its default WARN (a staged .lean file outside the build); non-blocking, environment-related.",
+  "The first two live-feed events carried --plg-conf 4 (intended as 4 of 5); the scale is 0-100, corrected in the discovery event."
+ ],
+ "uncertainty": "Low for the counts and set equalities (deterministic reruns, live re-measure agrees with the census for every covered module). Moderate for interpretation: whether the per-module grain, the sorry/native_decide treatment and lowering grades are right is the owner's decision, which this package informs and does not make.",
+ "events_emitted": 8,
+ "events": [
+  {
+   "id": "0f04a004",
+   "type": "struggle"
+  },
+  {
+   "id": "270ed874",
+   "type": "strategy"
+  },
+  {
+   "id": "302f4aaf",
+   "type": "pattern"
+  },
+  {
+   "id": "354d7cab",
+   "type": "insight"
+  },
+  {
+   "id": "5c0f78dd",
+   "type": "code"
+  },
+  {
+   "id": "b3149fff",
+   "type": "discovery"
+  },
+  {
+   "id": "c44ea5c9",
+   "type": "explain"
+  },
+  {
+   "id": "e438241a",
+   "type": "connection"
+  }
+ ]
+}
