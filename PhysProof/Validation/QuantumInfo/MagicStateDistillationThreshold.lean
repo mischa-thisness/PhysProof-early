@@ -6,8 +6,8 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: quantum_algorithm_benchmarks_test
-desc: Takes the Bravyi–Kitaev output-error map of the 15-to-1 magic-state distillation protocol, epsOut(ε) = (1 − 15y⁷ + 15y⁸ − y¹⁵)/(2(1 + 15y⁸)) with y = 1 − 2ε (their eq. 36), rederives it from the weight distribution of the 15-bit Hamming code (counted in the kernel), and proves that one round lowers the error exactly when y(1 − y²)q(y²) < 0 for the palindromic sextic q(z) = 1 + z + z² − 14z³ + z⁴ + z⁵ + z⁶. q has exactly one root in (0, 1); the matching error rate ε* is the unique fixed point of the map in (0, 1/2), lies in [0.14147, 0.14149], and has a closed form in radicals. Iterating the map drives the error to 0 when ε < ε* and to 1/2 when ε > ε*. The in-tree literal 0.1415 is ε* rounded to four digits but lies above it, so one round at ε = 0.1415 raises the error.
-relevance: The 0.8585 fidelity band edge of the magic-state benchmark was a number copied from the paper. It now sits next to a kernel-proved root, and the comparison shows the copied edge lies 2×10⁻⁵ on the non-distilling side.
+desc: Takes the Bravyi–Kitaev output-error map of the 15-to-1 magic-state distillation protocol, epsOut(ε) = (1 − 15y⁷ + 15y⁸ − y¹⁵)/(2(1 + 15y⁸)) with y = 1 − 2ε (their eq. 36), rederives it from the weight distribution of the 15-bit Hamming code (counted in the kernel; which error patterns the protocol accepts and which it lets through is the paper's analysis, taken as given), and proves that one round lowers the error exactly when y(1 − y²)q(y²) < 0 for the palindromic sextic q(z) = 1 + z + z² − 14z³ + z⁴ + z⁵ + z⁶. q has exactly one root in (0, 1); the matching error rate ε* is the unique fixed point of the map in (0, 1/2), lies in [0.1414802, 0.1414803], and has a closed form in radicals. Iterating the map drives the error to 0 when ε < ε* and to 1/2 when ε > ε*. The in-tree literal 0.1415 is ε* rounded to four digits but lies above it, so one round at ε = 0.1415 raises the error.
+relevance: The 0.8585 fidelity band edge of the magic-state benchmark was a number copied from the paper. It now sits next to a kernel-proved root, and the comparison shows the copied edge lies 1.97×10⁻⁵ to 1.98×10⁻⁵ on the non-distilling side.
 diffRationale: Polynomial identities closed by ring and field_simp, exact rational evaluations by norm_num, existence by the intermediate value theorem, uniqueness by reducing the palindromic sextic to a cubic in z + 1/z, the code's weight distribution by a kernel-evaluated recursive count bridged to a Finset cardinality. No project axioms.
 ref: Bravyi & Kitaev, Phys. Rev. A 71, 022316 (2005), arXiv:quant-ph/0403025, eqs. (35)–(36) and Lemma 1
 -/
@@ -18,17 +18,17 @@ into fewer, cleaner copies. In the Bravyi–Kitaev 15-to-1 protocol, fifteen cop
 that each carry a phase error with probability ε go through the 15-qubit
 Reed–Muller code; the round is kept only if the error pattern is a codeword of the
 15-bit Hamming code, and the kept output is wrong exactly when that codeword has
-odd weight. Bravyi and Kitaev turn this into the rational map of their eq. (36) and
+odd weight (their analysis of the code, taken as given here). Bravyi and Kitaev turn this into the rational map of their eq. (36) and
 solve epsOut(ε) = ε numerically, quoting 0.141. This module counts the Hamming
 code's weight distribution in the kernel (1, 35, 105, 168, 280, 435, 435, 280, 168,
-105, 35, 1 at weights 0, 3, …, 15), rederives eq. (36) from it, and then studies the
+105, 35, 1 at weights 0, 3, 4, …, 12 and 15), rederives eq. (36) from it, and then studies the
 map exactly. The difference epsOut(ε) − ε factors as y(1 − y²)q(y²) over a positive
 denominator, with y = 1 − 2ε and q a palindromic sextic. Dividing q(z) by z³ leaves
 a cubic in w = z + 1/z, w³ + w² − 2w − 16, which increases for w ≥ 1, while z + 1/z
 decreases on (0, 1]. So q has one root in (0, 1), the map has one fixed point in
 (0, 1/2), and the sign of epsOut(ε) − ε changes there and nowhere else. The
 intermediate value theorem on exact rational endpoints brackets the fixed point in
-[0.14147, 0.14149], and Cardano's formula gives it in radicals. Iterating the map
+[0.1414802, 0.1414803], and Cardano's formula gives it in radicals. Iterating the map
 sends every error rate below the threshold to 0 and every rate above it to 1/2,
 the maximally mixed value, which is the convergence dichotomy Bravyi and Kitaev
 state in words. Set against the benchmark node, the comparison has one sharp
@@ -43,7 +43,7 @@ and running the filter again and again makes it as clean as you like. If the inp
 is too dirty, every pass makes things worse. The break-even dirtiness is a single
 number. The paper found it by trial on a computer, about 0.141. Here the exact
 recipe is turned into one polynomial equation whose root is that break-even point.
-The root is trapped between 0.14147 and 0.14149 using exact fractions, written out
+The root is trapped between 0.1414802 and 0.1414803 using exact fractions, written out
 with cube roots and square roots, and shown to be the only break-even point. The
 project's stored number 0.1415 is the right rounding, but it sits a hair on the
 dirty side: at exactly 0.1415, one pass makes the water slightly worse.
@@ -67,7 +67,8 @@ One-line answer: for the Bravyi–Kitaev output-error map
 `epsOut ε = (1 − 15y⁷ + 15y⁸ − y¹⁵)/(2(1 + 15y⁸))`, `y = 1 − 2ε`, one round lowers the
 error iff `y(1 − y²)·q(y²) < 0` with `q z = 1 + z + z² − 14z³ + z⁴ + z⁵ + z⁶`; on
 `(0, 1/2)` this happens iff `ε < ε*`, where `ε*` is the unique fixed point there, lies in
-`[0.14147, 0.14149]`, equals an explicit expression in radicals, and is the dividing
+`[0.14147, 0.14149]` (tightened to `[0.1414802, 0.1414803]`), equals an explicit
+expression in radicals, and is the dividing
 line between iterates tending to `0` and to `1/2`. The in-tree literal `0.1415` is `ε*`
 to four digits but lies above it.
 
@@ -96,8 +97,9 @@ to four digits but lies above it.
 * `thresholdSextic_eq_cube_mul` — `q z = z³ · g (z + z⁻¹)`.
 * `existsUnique_fixedPoint`, `existsUnique_sextic_root` — one fixed point in `(0, 1/2)`,
   one root of `q` in `(0, 1)`.
-* `bkThreshold_mem_Icc` — `ε* ∈ [0.14147, 0.14149]`; `thresholdRoot_mem_Icc` — the root
-  `z* = (1 − 2ε*)²` lies in `[0.5141, 0.5142]`.
+* `bkThreshold_mem_Icc` — `ε* ∈ [0.14147, 0.14149]`; `bkThreshold_mem_Icc_tight` —
+  `ε* ∈ [0.1414802, 0.1414803]`; `thresholdRoot_mem_Icc` — the root `z* = (1 − 2ε*)²` lies
+  in `[0.5141, 0.5142]`.
 * `epsOut_lt_self_iff`, `self_lt_epsOut_iff` — on `(0, 1/2)`, one round helps iff
   `ε < ε*` and hurts iff `ε > ε*`.
 * `bkThreshold_eq_cardanoEps` — the closed form in radicals.
@@ -105,13 +107,16 @@ to four digits but lies above it.
   to `0` iff `ε < ε*`; above `ε*` they drive it to `1/2`.
 * `tendsto_epsOut_div_leadingOrder` — `epsOut ε / (35ε³) → 1` as `ε → 0`, tying the map
   to the in-tree leading-order `qalgo_bk15to1OutputError`.
-* `bkThreshold_near_literal`, `bkThreshold_lt_literal`, `literal_does_not_distill` —
-  `|ε* − 0.1415| < 5×10⁻⁵`, `ε* < 0.1415`, and `epsOut 0.1415 > 0.1415`.
+* `bkThreshold_near_literal`, `bkThreshold_lt_literal`, `literal_sub_bkThreshold_mem`,
+  `literal_does_not_distill` — `|ε* − 0.1415| < 5×10⁻⁵`, `ε* < 0.1415` with
+  `0.1415 − ε* ∈ [1.97, 1.98]×10⁻⁵`, and `epsOut 0.1415 > 0.1415`.
 * `magic_state_input_fidelity_consistent_derived` — the Ye 2023 reading `0.95 ± 0.01`
   is consistent with the derived band `[1 − ε*, 1]`.
 * Negative controls: `leadingOrder_criterion_false` (the `35ε³ < ε` criterion disagrees
-  with the exact one at `ε = 0.15`) and `bkThreshold_lt_leadingOrder_fixedPoint` (the
-  leading-order fixed point `1/√35 ≈ 0.169` misses the threshold by more than `0.025`).
+  with the exact one at `ε = 0.15`), `bkThreshold_lt_leadingOrder_fixedPoint` (the
+  leading-order fixed point `1/√35 ≈ 0.169` misses the threshold by more than `0.025`) and
+  `epsOut_lt_self_iff_needs_range` (without `ε ∈ (0, 1/2)` the criterion fails at
+  `ε = −0.1`).
 
 ## Why this matters
 
@@ -669,13 +674,30 @@ theorem eq_bkThreshold_of_fixedPoint {ε : ℝ} (hε : ε ∈ Ioo (0 : ℝ) (1 /
     (hf : epsOut ε = ε) : ε = bkThreshold :=
   fixedPoint_unique hε bkThreshold_mem_Ioo hf epsOut_bkThreshold
 
-/-- **Bracket.** `0.14147 ≤ ε* ≤ 0.14149`. -/
-theorem bkThreshold_mem_Icc : bkThreshold ∈ Icc (14147 / 100000 : ℝ) (14149 / 100000) := by
-  obtain ⟨c, hc, hc0⟩ := exists_root_bracket
-  have hmem := mem_Ioo_of_mem_bracket hc
+/-- **Bracketing by a sign change.** If `q((1 − 2ε)²)` is `≤ 0` at `a` and `≥ 0` at `b`,
+with `0 < a ≤ b < 1/2`, then `ε* ∈ [a, b]`. -/
+theorem bkThreshold_mem_of_sign_change {a b : ℝ} (hab : a ≤ b) (ha : 0 < a) (hb : b < 1 / 2)
+    (hqa : sexticInEps a ≤ 0) (hqb : 0 ≤ sexticInEps b) : bkThreshold ∈ Icc a b := by
+  have hcont : ContinuousOn sexticInEps (Icc a b) := by
+    apply Continuous.continuousOn
+    unfold sexticInEps thresholdSextic
+    fun_prop
+  obtain ⟨c, hc, hc0⟩ := intermediate_value_Icc hab hcont ⟨hqa, hqb⟩
+  have hmem : c ∈ Ioo (0 : ℝ) (1 / 2) := ⟨by linarith [hc.1], by linarith [hc.2]⟩
   have hfc := (epsOut_eq_self_iff_sign hmem).2 ((sexticInEps_eq_zero_iff hmem).1 hc0)
   rw [← eq_bkThreshold_of_fixedPoint hmem hfc]
   exact hc
+
+/-- **Bracket.** `0.14147 ≤ ε* ≤ 0.14149`. -/
+theorem bkThreshold_mem_Icc : bkThreshold ∈ Icc (14147 / 100000 : ℝ) (14149 / 100000) :=
+  bkThreshold_mem_of_sign_change (by norm_num) (by norm_num) (by norm_num)
+    sexticInEps_lo.le sexticInEps_hi.le
+
+/-- **Tight bracket.** `0.1414802 ≤ ε* ≤ 0.1414803`. -/
+theorem bkThreshold_mem_Icc_tight :
+    bkThreshold ∈ Icc (1414802 / 10000000 : ℝ) (1414803 / 10000000) :=
+  bkThreshold_mem_of_sign_change (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num [sexticInEps, thresholdSextic]) (by norm_num [sexticInEps, thresholdSextic])
 
 theorem signFunction_bkThreshold : signFunction bkThreshold = 0 :=
   (epsOut_eq_self_iff_sign bkThreshold_mem_Ioo).1 epsOut_bkThreshold
@@ -1036,6 +1058,13 @@ theorem bkThreshold_lt_literal : bkThreshold < (magicStateErrorRateThreshold : �
   rw [magicStateErrorRateThreshold_real]
   linarith [bkThreshold_mem_Icc.2]
 
+/-- **Size of the gap.** `0.1415 − ε* ∈ [1.97×10⁻⁵, 1.98×10⁻⁵]`. -/
+theorem literal_sub_bkThreshold_mem :
+    (magicStateErrorRateThreshold : ℝ) - bkThreshold ∈ Icc (197 / 10000000 : ℝ) (198 / 10000000) := by
+  obtain ⟨h1, h2⟩ := bkThreshold_mem_Icc_tight
+  rw [magicStateErrorRateThreshold_real]
+  constructor <;> linarith
+
 /-- **At the literal, one round raises the error**: `epsOut 0.1415 > 0.1415`, by exact
 rational evaluation of eq. (36). -/
 theorem literal_does_not_distill :
@@ -1043,10 +1072,10 @@ theorem literal_does_not_distill :
   rw [magicStateErrorRateThreshold_real]
   norm_num [epsOut]
 
-/-- The fidelity threshold `1 − ε*` lies in `[0.85851, 0.85853]`. -/
+/-- The fidelity threshold `1 − ε*` lies in `[0.8585197, 0.8585198]`. -/
 theorem fidelityThreshold_mem :
-    1 - bkThreshold ∈ Icc (85851 / 100000 : ℝ) (85853 / 100000) := by
-  obtain ⟨h1, h2⟩ := bkThreshold_mem_Icc
+    1 - bkThreshold ∈ Icc (8585197 / 10000000 : ℝ) (8585198 / 10000000) := by
+  obtain ⟨h1, h2⟩ := bkThreshold_mem_Icc_tight
   constructor <;> linarith
 
 /-- The node's band edge `0.8585` lies strictly below the fidelity threshold `1 − ε*`. -/
@@ -1119,6 +1148,17 @@ theorem leadingOrder_criterion_false :
   have h1 := (h (15 / 100) (by constructor <;> norm_num)).2 leadingOrder_misjudges.1
   linarith [leadingOrder_misjudges.2]
 
+/-- **Mutant 3 fails: the range hypothesis is load-bearing.** Without `ε ∈ (0, 1/2)` the
+criterion "one round helps iff `ε < ε*`" is false: at `ε = −0.1` (outside the physical
+range) `ε < ε*` but `epsOut ε > ε`. -/
+theorem epsOut_lt_self_iff_needs_range :
+    ¬ ∀ ε : ℝ, (epsOut ε < ε ↔ ε < bkThreshold) := by
+  intro h
+  have hlt : (-1 / 10 : ℝ) < bkThreshold := by linarith [bkThreshold_mem_Icc.1]
+  have h1 := (h (-1 / 10)).2 hlt
+  have h2 : (-1 / 10 : ℝ) < epsOut (-1 / 10) := by norm_num [epsOut]
+  linarith
+
 /-! ## Inline checks -/
 
 #check @epsOut_lt_iff
@@ -1126,6 +1166,7 @@ theorem leadingOrder_criterion_false :
 #check existsUnique_fixedPoint
 #check existsUnique_sextic_root
 #check bkThreshold_mem_Icc
+#check bkThreshold_mem_Icc_tight
 #check bkThreshold_eq_cardanoEps
 #check @iterate_tendsto_zero_iff
 #check literal_does_not_distill
@@ -1191,7 +1232,9 @@ assert_pure_kernel fixedPoint_unique
 assert_pure_kernel existsUnique_fixedPoint
 assert_pure_kernel bkThreshold
 assert_pure_kernel eq_bkThreshold_of_fixedPoint
+assert_pure_kernel bkThreshold_mem_of_sign_change
 assert_pure_kernel bkThreshold_mem_Icc
+assert_pure_kernel bkThreshold_mem_Icc_tight
 assert_pure_kernel epsOut_lt_self_iff
 assert_pure_kernel self_lt_epsOut_iff
 assert_pure_kernel existsUnique_sextic_root
@@ -1210,6 +1253,7 @@ assert_pure_kernel iterate_tendsto_zero_iff
 assert_pure_kernel tendsto_epsOut_div_leadingOrder
 assert_pure_kernel bkThreshold_near_literal
 assert_pure_kernel bkThreshold_lt_literal
+assert_pure_kernel literal_sub_bkThreshold_mem
 assert_pure_kernel literal_does_not_distill
 assert_pure_kernel fidelityThreshold_mem
 assert_pure_kernel node_band_edge_lt_fidelityThreshold
@@ -1220,5 +1264,6 @@ assert_pure_kernel leadingOrder_fixedPoint
 assert_pure_kernel bkThreshold_lt_leadingOrder_fixedPoint
 assert_pure_kernel leadingOrder_misjudges
 assert_pure_kernel leadingOrder_criterion_false
+assert_pure_kernel epsOut_lt_self_iff_needs_range
 
 end PhysProof.MagicStateDistillation
