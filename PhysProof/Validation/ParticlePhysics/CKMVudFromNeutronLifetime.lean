@@ -6,7 +6,7 @@ phase: 4
 difficulty: easy
 blocks:
 blockedBy: neutron_lifetime_master_formula, particle_zoo_test, cp_violation_test
-desc: Inverts the neutron-decay master formula of NeutronLifetimeMasterFormula, defining |V_ud| = √(K / (f (1 + RC) τ_n (1 + 3λ²))) with the same kernel-bracketed K = 2π³ħ / (G_F² m_e⁵). Proves the round trip in both directions for positive f, 1 + RC and τ_n (and positive V_ud), and that this is the only non-negative V_ud reproducing a given τ_n (−V_ud also does, so non-negativity is needed). Over f ∈ [1.6886, 1.6888], RC ∈ [0.03970, 0.04014] (Seng et al. dispersive ±1σ), τ_n in the PDG 2024 interval [877.9, 878.9] s and λ ∈ [−1.2767, −1.2741], every value lies in [0.9731, 0.9757]; widening RC to [0.03915, 0.04014] (also covering Czarnecki–Marciano–Sirlin 2019) gives [0.9731, 0.9759]. Both band edges are within 0.00004 of values attained at box corners. At the central inputs |V_ud| ∈ [0.97437, 0.97438]. Registers the PDG 2022 CKM global-fit |V_ud| = 0.97435(16) against the band (inside with more than 0.001 to spare on each side); the direct superallowed 0.97373(31) is also inside. Controls: dropping RC, the pre-2002 λ, and the NIST beam lifetime each put |V_ud| outside the band.
+desc: Inverts the neutron-decay master formula of NeutronLifetimeMasterFormula, defining |V_ud| = √(K / (f (1 + RC) τ_n (1 + 3λ²))) with the same kernel-bracketed K = 2π³ħ / (G_F² m_e⁵). Proves the round trip in both directions for positive f, 1 + RC and τ_n (and positive V_ud), and that this is the only non-negative V_ud reproducing a given τ_n (−V_ud also does, so non-negativity is needed). Over f ∈ [1.6886, 1.6888], RC ∈ [0.03970, 0.04014] (Seng et al. dispersive ±1σ), τ_n in the PDG 2024 interval [877.9, 878.9] s and λ ∈ [−1.2767, −1.2741], every value lies in [0.9731, 0.9757]; widening RC to [0.03915, 0.04014] (also covering Czarnecki–Marciano–Sirlin 2019) gives [0.9731, 0.9759]. The band edges are close to values attained at box corners (within 0.00004 below and 0.0001 above; within 0.00004 above for the wider band), and kernel theorems show neither edge of the main band can be moved inward to those corner brackets. At the central inputs |V_ud| ∈ [0.97437, 0.97438]. Registers the PDG 2022 CKM global-fit |V_ud| = 0.97435(16) against the band (inside with more than 0.001 to spare on each side); the direct superallowed 0.97373(31) is also inside. Controls, at the central values of the other inputs: dropping RC, the pre-2002 λ, and the NIST beam lifetime each put |V_ud| outside the band; the beam statement also holds for every τ_n at or above the beam's lower one-deviation edge with f, RC and λ anywhere in the wider box.
 relevance: This is the wave-2 master-formula relation read the other way: the input is the timed lifetime and the output is a CKM matrix element. It adds an enclosure and a registry entry, not new physical input: the agreement it records is the same agreement NeutronLifetimeMasterFormulaTest records, and the two registry entries are not independent tests.
 diffRationale: Exact rational interval arithmetic. The square root is handled by comparing squares (Real.le_sqrt', Real.sqrt_le_left); the denominator is a product of four positive interval factors, bracketed as in the wave-2 module.
 ref: Czarnecki, Marciano & Sirlin, Phys. Rev. Lett. 120, 202002 (2018); Czarnecki, Marciano & Sirlin, Phys. Rev. D 100, 073008 (2019); Seng, Gorchtein, Patel & Ramsey-Musolf, Phys. Rev. Lett. 121, 241804 (2018); Yue et al., Phys. Rev. Lett. 111, 222501 (2013); R. L. Workman et al. (PDG), PTEP 2022, 083C01 (2022); S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)
@@ -17,14 +17,15 @@ links:
 -/
 
 /- PLAIN
-The neutron's half-life-like clock and one entry of the quark-mixing table are tied
-by a textbook formula. The previous step used the table entry to predict the clock.
-This step turns the formula around: start from the measured clock, about 878 seconds
-from neutrons stored in bottles, and ask which table entry it implies. Pushing every
-input to the edge of its error bar, the answer stays between 0.9731 and 0.9757.
-The table entry from the global fit of all quark-mixing data, 0.97435, sits in the
-middle of that range, and so does the value from nuclear beta decays alone. Use the
-beam experiment's 887.7 seconds instead and the answer drops to about 0.969, below the
+Think of the neutron as a clock that runs out after about 878 seconds. How fast it
+runs is fixed by a textbook formula with one entry of the quark-mixing table in it.
+The previous step used that table entry to predict the clock. This step turns the
+formula around: start from the measured clock, timed with neutrons stored in bottles,
+and ask which table entry it implies. Pushing every input to the edge of its error
+bar, the answer stays between 0.9731 and 0.9757. The table entry from the global fit
+of all quark-mixing data, 0.97435, sits close to the middle of that range, and the
+value from nuclear beta decays alone, 0.97373, is also inside it. Use the beam
+experiment's 887.7 seconds instead and the answer drops to about 0.969, below the
 range.
 confidence: 70
 breaks: This is the same formula read backwards, so it confirms the same single agreement as the forward prediction, not a second one. The phase-space number f and the 4% radiative correction are taken from theory papers, and three published values of that correction disagree by more than their error bars; the main band uses the dispersive value, and a second band covers the 2019 value too. The lifetime and λ come from the 2024 data tables while the quark-mixing entry comes from the 2022 tables. The range is a worst case with every input pushed together, not a confidence interval.
@@ -87,8 +88,9 @@ Epochs are mixed: `τ_n` and `λ` are PDG 2024 values, both `|V_ud|` values are 
   `vudFromLifetime ∈ [0.9731, 0.9759]`.
 * `vud_lowCorner_mem`, `vud_highCorner_mem`, `vud_jointHighCorner_mem`: at box corners
   (shown to lie in the boxes) the value is in `[0.97313, 0.97314]`, `[0.97560, 0.97561]`
-  and `[0.97586, 0.97587]`, so each band edge is within `0.00004` of a value attained in
-  its box; `band_lower_edge_sharp` and `band_upper_edge_sharp` state that the band cannot
+  and `[0.97586, 0.97587]`, so the `TauBox` band's lower edge is within `0.00004` and its
+  upper edge within `0.0001` of a value attained in the box, and the `JointRCTauBox`
+  band's upper edge within `0.00004`; `band_lower_edge_sharp` and `band_upper_edge_sharp` state that the band cannot
   be narrowed to `[0.97314, 0.9757]` or `[0.9731, 0.97560]`, and
   `jointRC_band_exceeds_tauBox_band` that `JointRCTauBox` does leave the `TauBox` band.
 * `vudCentral_mem`: at the central inputs `|V_ud| ∈ [0.97437, 0.97438]`;
@@ -97,7 +99,7 @@ Epochs are mixed: `τ_n` and `λ` are PDG 2024 values, both `|V_ud|` values are 
   `[0.9731, 0.9757]`; `ckm_vud_margin`: with more than `0.001` to spare on each side.
 * Control `vudDirect_mem_band`: the direct superallowed `0.97373 ± 0.00031`, i.e.
   `[0.97342, 0.97404]`, also lies inside `[0.9731, 0.9757]`.
-* Negative controls: dropping `RC` gives `[0.99362, 0.99363]`
+* Negative controls, each at the central values of the other inputs: dropping `RC` gives `[0.99362, 0.99363]`
   (`vud_without_radiative_correction_mem`), the pre-2002 `|λ| = 1.2637` gives
   `[0.98184, 0.98185]` (`vud_pre2002_gA_mem`), and the beam lifetime `887.7 s` gives
   `[0.96925, 0.96926]` (`vud_from_beam_lifetime_mem`), all outside the band
@@ -119,10 +121,11 @@ Epochs are mixed: `τ_n` and `λ` are PDG 2024 values, both `|V_ud|` values are 
   2006 Marciano–Sirlin value `0.03886` lies outside both boxes and is not covered.
 * The box is a worst-case range (all inputs moved together to their ±1σ edges), not a
   statistical confidence interval. The uncertainties of `G_F` and `m_e` are not
-  propagated (only through the `K` bracket, which is far narrower than the band).
+  propagated: `K` is bracketed only for rounding, at their central values (as in the
+  wave-2 module).
 * The band is wide (`0.0026`, about 16 times the global-fit uncertainty `0.00016`), so
   `ckmVudNeutronTest_consistent` is a weak test: the direct superallowed value and the
-  global fit, which differ by `0.0006`, both pass. The controls show which inputs it can
+  global fit, which differ by `0.0006`, both lie inside the band. The controls show which inputs it can
   discriminate: the radiative correction, the post-2002 `λ`, and bottle versus beam.
 * Independence of the inputs is cited, not checked: whether the PDG CKM global fit uses
   neutron data, and how the PDG `λ` average relates to `τ_n`, are not examined here.
@@ -309,9 +312,9 @@ def JointRCTauBox (f rc τ lam : ℝ) : Prop :=
   τ ∈ neutron_lifetime.interval ∧
   lam ∈ Set.Icc (-12767 / 10000 : ℝ) (-12741 / 10000)
 
-/-- `TauBox` is `InputBox` with the `V_ud` slot exchanged for the `τ` slot: a point
-    `(f, RC, V, λ)` is in the wave-2 `InputBox` iff `V ∈ ckm_vud.interval` and
-    `(f, RC, τ, λ)` is in `TauBox` for any `τ` in the lifetime interval. -/
+/-- `TauBox` is `InputBox` with the `V_ud` slot exchanged for the `τ` slot: for each
+    fixed `τ` in the lifetime interval, a point `(f, RC, V, λ)` is in the wave-2
+    `InputBox` iff `V ∈ ckm_vud.interval` and `(f, RC, τ, λ)` is in `TauBox`. -/
 theorem inputBox_iff_tauBox {f rc v τ lam : ℝ} (hτ : τ ∈ neutron_lifetime.interval) :
     InputBox f rc v lam ↔ v ∈ ckm_vud.interval ∧ TauBox f rc τ lam := by
   rw [ckm_vud_interval_eq]
@@ -338,8 +341,10 @@ theorem central_mem_tauBox :
 /-! ## The enclosures -/
 
 /-- **For every input in `TauBox`, `|V_ud| = vudFromLifetime ∈ [0.9731, 0.9757]`**
-    (exact image endpoints `0.973139` and `0.975606`, a numerical recomputation; the
-    corner theorems below bracket them in the kernel). -/
+    (the image endpoints are `0.973139` and `0.975606` by a numerical recomputation that
+    assumes the extremes sit at the two corners, where the function is monotone in each
+    input; that monotonicity is not proved here. The corner theorems below bracket the
+    values at those two corners in the kernel). -/
 theorem vudFromLifetime_mem_box {f rc τ lam : ℝ} (h : TauBox f rc τ lam) :
     vudFromLifetime f rc τ lam ∈ Set.Icc (9731 / 10000 : ℝ) (9757 / 10000) := by
   obtain ⟨hf, hr, ht, hl⟩ := h
@@ -351,9 +356,9 @@ theorem vudFromLifetime_mem_box {f rc τ lam : ℝ} (h : TauBox f rc τ lam) :
   · linarith [hD.2]
   · linarith [hD.1]
 
-/-- **For every input in `JointRCTauBox`, `vudFromLifetime ∈ [0.9731, 0.9759]`** (exact
-    image endpoints `0.973139` and `0.975864`, numerical; the maximum sits at
-    `RC = 0.03915`). -/
+/-- **For every input in `JointRCTauBox`, `vudFromLifetime ∈ [0.9731, 0.9759]`** (image
+    endpoints `0.973139` and `0.975864` by the same numerical corner recomputation; the
+    maximum sits at `RC = 0.03915`, bracketed by `vud_jointHighCorner_mem`). -/
 theorem vudFromLifetime_mem_jointRCBox {f rc τ lam : ℝ} (h : JointRCTauBox f rc τ lam) :
     vudFromLifetime f rc τ lam ∈ Set.Icc (9731 / 10000 : ℝ) (9759 / 10000) := by
   obtain ⟨hf, hr, ht, hl⟩ := h

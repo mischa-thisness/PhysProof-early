@@ -1,0 +1,379 @@
+{
+ "task": "claude-ckm-vud-from-neutron-lifetime-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/ckm-vud-from-neutron-lifetime-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
+   "sha256": "f67702bccd0ee261c487736272888befe8d1d7d01a18bf09df20f013f5e6dcac",
+   "lines": 732
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; only #check output. intRCTauBox f rc τ lam) :\n  vudFromLifetime f rc τ lam ∈ Set.Icc (9731 / 10000) (9759 / 10000)\nPhysProof.CKMVudNeutron.ckmVudNeutronTest_consistent : TestablePrediction.isConsistent\nPhysProof.CKMVudNeutron.ckm_vud_from_neutron_lifetime_verdict :\n  (∀ (f rc τ lam : ℝ), 0 < f → 0 < 1 + rc → 0 < τ → lifetimeAt f rc (vudFromLifetime f rc τ lam) lam = τ) ∧\n    (∀ (f rc τ lam : ℝ), TauBox f rc τ lam → vudFromLifetime f rc τ lam ∈ Set.Icc (9731 / 10000) (9757 / 10000)) ∧\n      (∀ (f rc τ lam : ℝ),\n          JointRCTauBox f rc τ lam → vudFromLifetime f rc τ lam ∈ Set.Icc (9731 / 10000) (9759 / 10000)) ∧\n        vudCentral ∈ Set.Icc (97437 / 100000) (97438 / 100000) ∧ TestablePrediction.isConsistent\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 .scratch-work/AxiomsReport.lean  (module copy + #print axioms for all 39 guarded theorems and the defs vudFromLifetime, vudCentral; untracked scratch)",
+   "exit_code": 0,
+   "output_tail": "41 'depends on axioms' lines, all exactly [propext, Classical.choice, Quot.sound]; 0 sorryAx. Last lines: _ge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CKMVudNeutron.vud_below_band_of_beam_range' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CKMVudNeutron.ckm_vud_from_neutron_lifetime_verdict' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.CKMVudNeutron.vudFromLifetime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CKMVudNeutron.vudCentral' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 .scratch-work/Mutants.lean  (module copy without guards + mutants M1-M8; untracked scratch)",
+   "exit_code": 1,
+   "output_tail": "8 errors, one per mutant, at lines 705 (M1), 718 (M2), 730 (M3), 737 (M4), 745 (M5), 754 (M6), 759 (M7), 762 (M8); no error in the copied module body."
+  },
+  {
+   "command": "python3 exact-rational recheck (fractions.Fraction, K brackets 8611.2525/8611.2527)",
+   "exit_code": 0,
+   "output_tail": "TauBox image [0.9731389992, 0.9756059884]; JointRC upper 0.9758641380; central 0.97437134; RC=0 0.99362948; pre-2002 lambda 0.98184065; beam 887.7 s 0.96925390; beam box max at tau=885.45 (JointRC ranges) 0.97169476; margins of ckm_vud interval to band 0.00109 below, 0.00119 above"
+  }
+ ],
+ "axioms": {
+  "PhysProof.CKMVudNeutron.masterK_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vudFromLifetime_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vudFromLifetime_neg_lambda": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vudFromLifetime_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vudFromLifetime_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.lifetimeAt_vudFromLifetime": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vudFromLifetime_lifetimeAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.lifetimeAt_eq_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.lifetimeAt_neg_vudFromLifetime": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vudFromLifetime_mem_Icc_of": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.tauDenom_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.neutron_lifetime_interval_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.ckm_vud_interval_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.inputBox_iff_tauBox": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.tauBox_subset_jointRCTauBox": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.central_mem_tauBox": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vudFromLifetime_mem_box": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vudFromLifetime_mem_jointRCBox": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.lowCorner_mem_tauBox": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.highCorner_mem_tauBox": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.jointHighCorner_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vud_lowCorner_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vud_highCorner_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vud_jointHighCorner_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.band_lower_edge_sharp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.band_upper_edge_sharp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.jointRC_band_exceeds_tauBox_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vudCentral_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vudCentral_near_ckm_vud": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.ckmVudNeutronTest_consistent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.ckm_vud_margin": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vudDirect_mem_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vud_without_radiative_correction_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vud_pre2002_gA_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vud_from_beam_lifetime_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.controls_miss_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.beam_lower_edge_ge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vud_below_band_of_beam_range": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.ckm_vud_from_neutron_lifetime_verdict": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vudFromLifetime": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CKMVudNeutron.vudCentral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "M1 TauBox band lower edge raised to 0.97314",
+   "kind": "mutant (false numeric claim; refuted in-file by band_lower_edge_sharp)",
+   "expected": "fail: the short corner gives 0.973139 < 0.97314",
+   "observed": "exit 1; .scratch-work/Mutants.lean:705:4: error: linarith failed to find a contradiction (case hlo; a: 86112525 / 10 ^ 4 < (97314 / 100000) ^ 2 * (f * (1 + rc) * τ * (1 + 3 * lam ^ 2)))"
+  },
+  {
+   "name": "M2 TauBox band upper edge lowered to 0.97560",
+   "kind": "mutant (false numeric claim; refuted in-file by band_upper_edge_sharp)",
+   "expected": "fail: the long corner gives 0.975606 > 0.97560",
+   "observed": "exit 1; .scratch-work/Mutants.lean:718:4: error: linarith failed to find a contradiction (case hhi; a: (97560 / 100000) ^ 2 * (f * (1 + rc) * τ * (1 + 3 * lam ^ 2)) < 86112527 / 10 ^ 4)"
+  },
+  {
+   "name": "M3 JointRCTauBox with the narrower upper edge 0.9757",
+   "kind": "mutant (false numeric claim; refuted in-file by jointRC_band_exceeds_tauBox_band)",
+   "expected": "fail: the joint long corner gives 0.975864 > 0.9757",
+   "observed": "exit 1; .scratch-work/Mutants.lean:730:4: error: linarith failed to find a contradiction (case hhi; a: (9757 / 10000) ^ 2 * (f * (1 + rc) * τ * (1 + 3 * lam ^ 2)) < 86112527 / 10 ^ 4)"
+  },
+  {
+   "name": "M4 central bracket shifted up to [0.97438, 0.97439]",
+   "kind": "mutant (false numeric claim)",
+   "expected": "fail: true value 0.9743713",
+   "observed": "exit 1; .scratch-work/Mutants.lean:737:76: error: unsolved goals ⊢ False (norm_num on the lower-bracket arithmetic)"
+  },
+  {
+   "name": "M5 beam lifetime 887.7 s inverted lands in the band",
+   "kind": "mutant (false numeric claim; refuted in-file by controls_miss_band)",
+   "expected": "fail: true value 0.969254",
+   "observed": "exit 1; .scratch-work/Mutants.lean:745:76: error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "M6 RC = 0 inverted lands in the band",
+   "kind": "mutant (false numeric claim; refuted in-file by controls_miss_band)",
+   "expected": "fail: true value 0.993629",
+   "observed": "exit 1; .scratch-work/Mutants.lean:754:5: error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "M7 uniqueness without the 0 <= V hypothesis",
+   "kind": "mutant (dropped hypothesis; the naive statement is refuted in-file by lifetimeAt_neg_vudFromLifetime)",
+   "expected": "fail at the sign side condition for an arbitrary real v",
+   "observed": "exit 1; .scratch-work/Mutants.lean:759:38: error: failed to prove positivity/nonnegativity/nonzeroness"
+  },
+  {
+   "name": "M8 global-fit margin of 0.0012 on the upper side",
+   "kind": "mutant (false numeric claim)",
+   "expected": "fail: true upper margin 0.00119",
+   "observed": "exit 1; .scratch-work/Mutants.lean:762:86: error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "lifetimeAt_neg_vudFromLifetime",
+   "kind": "in-file counterexample theorem (positive control for the hypothesis 0 <= V of lifetimeAt_eq_iff)",
+   "expected": "-V reproduces tau and differs from V",
+   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "controls_miss_band / vud_below_band_of_beam_range",
+   "kind": "in-file negative physics controls",
+   "expected": "RC = 0, pre-2002 lambda and the beam lifetime land outside [0.9731, 0.9757]; every tau >= 887.7 - sqrt(1.2^2+1.9^2) gives V <= 0.9717",
+   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "vudDirect_mem_band",
+   "kind": "in-file positive control (task target)",
+   "expected": "direct superallowed [0.97342, 0.97404] inside [0.9731, 0.9757]",
+   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "declarations": [
+  "PhysProof.CKMVudNeutron.masterK_pos",
+  "PhysProof.CKMVudNeutron.vudFromLifetime",
+  "PhysProof.CKMVudNeutron.vudFromLifetime_nonneg",
+  "PhysProof.CKMVudNeutron.vudFromLifetime_neg_lambda",
+  "PhysProof.CKMVudNeutron.vudFromLifetime_sq",
+  "PhysProof.CKMVudNeutron.vudFromLifetime_pos",
+  "PhysProof.CKMVudNeutron.lifetimeAt_vudFromLifetime",
+  "PhysProof.CKMVudNeutron.vudFromLifetime_lifetimeAt",
+  "PhysProof.CKMVudNeutron.lifetimeAt_eq_iff",
+  "PhysProof.CKMVudNeutron.lifetimeAt_neg_vudFromLifetime",
+  "PhysProof.CKMVudNeutron.vudFromLifetime_mem_Icc_of",
+  "PhysProof.CKMVudNeutron.tauDenom_mem",
+  "PhysProof.CKMVudNeutron.neutron_lifetime_interval_eq",
+  "PhysProof.CKMVudNeutron.ckm_vud_interval_eq",
+  "PhysProof.CKMVudNeutron.TauBox",
+  "PhysProof.CKMVudNeutron.JointRCTauBox",
+  "PhysProof.CKMVudNeutron.inputBox_iff_tauBox",
+  "PhysProof.CKMVudNeutron.tauBox_subset_jointRCTauBox",
+  "PhysProof.CKMVudNeutron.central_mem_tauBox",
+  "PhysProof.CKMVudNeutron.vudFromLifetime_mem_box",
+  "PhysProof.CKMVudNeutron.vudFromLifetime_mem_jointRCBox",
+  "PhysProof.CKMVudNeutron.lowCorner_mem_tauBox",
+  "PhysProof.CKMVudNeutron.highCorner_mem_tauBox",
+  "PhysProof.CKMVudNeutron.jointHighCorner_mem",
+  "PhysProof.CKMVudNeutron.vud_lowCorner_mem",
+  "PhysProof.CKMVudNeutron.vud_highCorner_mem",
+  "PhysProof.CKMVudNeutron.vud_jointHighCorner_mem",
+  "PhysProof.CKMVudNeutron.band_lower_edge_sharp",
+  "PhysProof.CKMVudNeutron.band_upper_edge_sharp",
+  "PhysProof.CKMVudNeutron.jointRC_band_exceeds_tauBox_band",
+  "PhysProof.CKMVudNeutron.vudCentral",
+  "PhysProof.CKMVudNeutron.vudCentral_mem",
+  "PhysProof.CKMVudNeutron.vudCentral_near_ckm_vud",
+  "PhysProof.CKMVudNeutron.CKMVudNeutronTest",
+  "PhysProof.CKMVudNeutron.ckmVudNeutronTest_consistent",
+  "PhysProof.CKMVudNeutron.ckm_vud_margin",
+  "PhysProof.CKMVudNeutron.vudDirect_mem_band",
+  "PhysProof.CKMVudNeutron.vud_without_radiative_correction_mem",
+  "PhysProof.CKMVudNeutron.vud_pre2002_gA_mem",
+  "PhysProof.CKMVudNeutron.vud_from_beam_lifetime_mem",
+  "PhysProof.CKMVudNeutron.controls_miss_band",
+  "PhysProof.CKMVudNeutron.beam_lower_edge_ge",
+  "PhysProof.CKMVudNeutron.vud_below_band_of_beam_range",
+  "PhysProof.CKMVudNeutron.ckm_vud_from_neutron_lifetime_verdict",
+  "PhysProof.CKMVudNeutron.instTestablePredictionCKMVudNeutronTest (anonymous instance; name verified by #check in scratch)"
+ ],
+ "root_import": "PhysProof.Validation.ParticlePhysics.CKMVudFromNeutronLifetime",
+ "targets_status": {
+  "vudFromLifetime + round trip": "proved: lifetimeAt_vudFromLifetime (0<f, 0<1+rc, 0<tau, any lam); also vudFromLifetime_lifetimeAt (0<V) and lifetimeAt_eq_iff (unique among V>=0)",
+  "TauBox enclosure [0.9731, 0.9757]": "proved: vudFromLifetime_mem_box (tau ranges over neutron_lifetime.interval = [877.9, 878.9], proved equal by neutron_lifetime_interval_eq)",
+  "JointRC enclosure [0.9731, 0.9759]": "proved: vudFromLifetime_mem_jointRCBox",
+  "CKMVudNeutronTest registry": "proved: ckmVudNeutronTest_consistent; margin > 0.001 each side: ckm_vud_margin",
+  "vudDirect control": "proved: vudDirect_mem_band"
+ },
+ "limitations": [
+  "No new physics input: this is the wave-2 master-formula relation read in the other direction. CKMVudNeutronTest and NeutronLifetimeMasterFormulaTest test one equation and one agreement; they are not independent tests.",
+  "Critic note (binding, deferred to the integrator): registering this TestablePrediction instance raises the omnibus experiments_covered headline (ckm_vud currently 'no TestablePrediction instance'); the band is wide (0.0026, about 16 times the 0.00016 global-fit error). Whether to regenerate the omnibus with this entry is the integrator's decision. I did not touch the omnibus or any data file.",
+  "f and both RC values are cited theory numbers from the wave-2 module, not derived; the 2006 Marciano-Sirlin RC 0.03886 lies outside both boxes and is not covered.",
+  "Epochs are mixed: tau_n and lambda are PDG 2024, ckm_vud and vudDirect are PDG 2022.",
+  "The boxes are worst-case ranges with all inputs moved together, not confidence intervals; G_F and m_e uncertainties are not propagated (K is bracketed only for rounding at central values).",
+  "The statement that the box extremes sit at the two corners (so the exact image is [0.973139, 0.975606]) is a numerical recomputation using monotonicity that is not proved in Lean; the kernel proves the outer enclosure and brackets the values at those corners.",
+  "Independence of inputs is cited, not checked (whether the PDG CKM global fit uses neutron data; how the PDG lambda average relates to tau_n).",
+  "The beam control is a worst-case statement about the beam value and its quoted uncertainties; it says nothing about which systematic causes the bottle-beam difference."
+ ],
+ "uncertainty": "Low on the mathematics (every enclosure is exact rational arithmetic, checked by the kernel; tightest margin is the TauBox lower edge, 0.000039 in V). The physical reading inherits the wave-2 module's cited inputs; the band's tightness against the omnibus is the integrator's call.",
+ "events_emitted": 10
+}
