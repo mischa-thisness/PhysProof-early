@@ -1,0 +1,480 @@
+{
+ "task": "claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/quantum-landauer-full-rank-no-exact-erasure-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "status": "delivered",
+ "files": [
+  {
+   "path": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
+   "sha256": "46f27f30fc8fffbf48f0df9dcf61775123e6af34e7452bc12158209ea00224be",
+   "lines": 600
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19 PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
+   "exit_code": 0,
+   "output_tail": "Review round 2, final file, checked with the lakefile's weak.linter.mathlibStandardSet (lean-check.sh now passes it): no errors and no warning lines. Output is only the 9 #check lines; last: exact_erasure_does_not_need_pure_bath : ¬∀ (U : ↥𝐔[Fin 2 × Fin 2 × Fin 2]) (γ : MState (Fin 2 × Fin 2)), (∃ ψ, (finalState U MState.uniform γ).traceRight = MState.pure ψ) → Sᵥₙ γ = 0"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19 .scratch-work/Axioms3.lean  (untracked copy of the round-2 module with #print axioms D for each of the 37 assert_pure_kernel declarations)",
+   "exit_code": 0,
+   "output_tail": "37 declarations: 36 depend on axioms [propext, Classical.choice, Quot.sound]; PhysProof.QuantumLandauerFullRank.swapFirst (a def) does not depend on any axioms. No sorryAx. No warning lines. Identical to the round-1 axiom table below."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19 .scratch-work/Mutants3.lean  (untracked copy of the round-2 module plus the same 7 mutants that must fail)",
+   "exit_code": 1,
+   "output_tail": "Mutants3.lean:607:2: error: unsolved goals\nMutants3.lean:610:78: error: unsolved goals\nMutants3.lean:619:2: error: linarith failed to find a contradiction\nMutants3.lean:626:2: error: unsolved goals\nMutants3.lean:633:2: error: linarith failed to find a contradiction\nMutants3.lean:637:67: error: unsolved goals\nMutants3.lean:649:2: error: unsolved goals\n(7 errors, one per mutant; same positions as round 1, since round 2 changed comments only and kept the line count at 600)"
+  },
+  {
+   "command": "grep -c sorry PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
+   "exit_code": 1,
+   "output_tail": "0"
+  }
+ ],
+ "axioms": {
+  "prod_ker_eq_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "U_conj_ker_eq_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finalState_ker_eq_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "traceRight_ker_eq_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "traceRight_finalState_ker_eq_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "negMulLog_pos_of_mem_Ioo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sᵥₙ_pos_of_ker_eq_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sᵥₙ_traceRight_finalState_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "entropy_drop_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quantum_landauer_qubit_strict": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quantum_landauer_qubit_gibbs_strict": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_exact_erasure_full_rank": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_exact_erasure_full_rank_bath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_exact_erasure_gibbs_bath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exp_log_of_posDef": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gibbsState_neg_log": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ker_eq_bot_iff_gibbs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pureBath_eq_pure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pure_bath_swap_exact_erasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_exact_erasure_needs_full_rank_bath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "qubit_strict_needs_full_rank_bath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swapFirst": [],
+  "prod_relabel_swapFirst": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finalState_swapFirst": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "halfPureBath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sᵥₙ_halfPureBath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "halfPureBath_swap_exact_erasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "halfPureBath_ker_ne_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exact_erasure_does_not_need_pure_bath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "U_conj_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pure_system_stays_pure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_exact_erasure_needs_full_rank_system": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "entropy_pos_needs_nontrivial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "coinState_ker": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_uniform_gap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_bath_independent_gap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "no_uniform_gap_gibbs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "pure_bath_swap_exact_erasure",
+   "kind": "kernel theorem (positive control)",
+   "expected": "with the non-full-rank pureBath, swapUnitary leaves the qubit marginal exactly MState.pure (Ket.basis 0)",
+   "observed": "proved; axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "no_exact_erasure_needs_full_rank_bath",
+   "kind": "kernel theorem (hypothesis drop refuted)",
+   "expected": "the no-exact-erasure statement without the full-rank bath hypothesis is false",
+   "observed": "proved: not forall U gamma, not exists psi, marginal = pure psi (witness swap, pureBath)"
+  },
+  {
+   "name": "qubit_strict_needs_full_rank_bath",
+   "kind": "kernel theorem (hypothesis drop refuted)",
+   "expected": "log 2 - S(rho'_S) < log 2 fails without full rank (equality at the pure-bath swap)",
+   "observed": "proved"
+  },
+  {
+   "name": "no_exact_erasure_needs_full_rank_system",
+   "kind": "kernel theorem (hypothesis drop refuted)",
+   "expected": "a pure system under the identity unitary stays pure even with the full-rank uniform bath",
+   "observed": "proved"
+  },
+  {
+   "name": "entropy_pos_needs_nontrivial",
+   "kind": "kernel theorem (hypothesis drop refuted)",
+   "expected": "on Fin 1 the uniform state is full rank with entropy 0, so [Nontrivial d] is load-bearing",
+   "observed": "proved"
+  },
+  {
+   "name": "no_uniform_gap / no_bath_independent_gap / no_uniform_gap_gibbs",
+   "kind": "kernel theorem (scope boundary)",
+   "expected": "no c > 0 bounds S(rho'_S) below for all full-rank qubit baths and all U; for each eps > 0 a full-rank coin bath (and a Gibbs bath at beta = 1 of H = -log gamma) gives S(rho'_S) < eps under the swap",
+   "observed": "proved"
+  },
+  {
+   "name": "mutant_drop_hγ",
+   "kind": "mutant that must fail",
+   "expected": "fails with the dropped hypothesis (gamma.M.ker = bot) as the unsolved goal; the statement is refuted by no_exact_erasure_needs_full_rank_bath",
+   "observed": "error: unsolved goals  U : 𝐔[Fin 2 × Fin 2], γ : MState (Fin 2) ⊢ (↑γ).ker = ⊥"
+  },
+  {
+   "name": "mutant_drop_nontrivial",
+   "kind": "mutant that must fail",
+   "expected": "0 < S(uniform on Fin 1) reduces to 0 < 0; refuted by entropy_pos_needs_nontrivial",
+   "observed": "error: unsolved goals ⊢ False (after rw [Sᵥₙ_unit_zero]; norm_num)"
+  },
+  {
+   "name": "mutant_flip_strict",
+   "kind": "mutant that must fail",
+   "expected": "log 2 <= log 2 - S(rho'_S) at the CNOT / gibbsState 2 qubitHamiltonian instance is false; refuted by quantum_landauer_qubit_gibbs_strict (example in file)",
+   "observed": "error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "mutant_drop_hρ",
+   "kind": "mutant that must fail",
+   "expected": "fails with the dropped hypothesis (rho.M.ker = bot) as the unsolved goal; refuted by no_exact_erasure_needs_full_rank_system",
+   "observed": "error: unsolved goals ... hγ : (↑γ).ker = ⊥ ⊢ (↑ρ).ker = ⊥"
+  },
+  {
+   "name": "mutant_uniform_gap",
+   "kind": "mutant that must fail",
+   "expected": "1/100 <= S(rho'_S) for all full-rank qubit baths under the swap is false; refuted by no_bath_independent_gap",
+   "observed": "error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "halfPureBath_swap_exact_erasure",
+   "kind": "kernel theorem (positive control, repair round)",
+   "expected": "with the two-qubit bath |0><0| (x) I/2 (entropy log 2), the unitary of swapFirst leaves the fair qubit marginal exactly MState.pure (Ket.basis 0)",
+   "observed": "proved; axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "exact_erasure_does_not_need_pure_bath",
+   "kind": "kernel theorem (naive claim refuted, repair round)",
+   "expected": "the claim withdrawn from live-feed event ce5c1273, \"if some unitary erases the fair qubit exactly then the bath has entropy 0\", is false",
+   "observed": "proved: witness permUnitary swapFirst and halfPureBath, with Sᵥₙ halfPureBath = log 2 > 0"
+  },
+  {
+   "name": "halfPureBath_ker_ne_bot",
+   "kind": "kernel theorem (repair round)",
+   "expected": "the positive-entropy erasing bath is not full rank, consistent with no_exact_erasure_full_rank_bath",
+   "observed": "proved from no_exact_erasure_full_rank_bath and halfPureBath_swap_exact_erasure"
+  },
+  {
+   "name": "mutant_halfPureBath_zero_entropy",
+   "kind": "mutant (must fail, repair round)",
+   "expected": "claiming Sᵥₙ halfPureBath = 0 with the entropy computation leaves the false goal log 2 = 0",
+   "observed": "error: unsolved goals ⊢ Real.log 2 = 0"
+  },
+  {
+   "name": "mutant_fullrank_bath_swapFirst_erases",
+   "kind": "mutant (must fail, repair round)",
+   "expected": "replacing the pure factor by uniform (full-rank bath uniform ⊗ uniform) breaks exact erasure: rewriting with finalState_swapFirst leaves uniform = pure |0>",
+   "observed": "error: unsolved goals ⊢ MState.uniform = MState.pure (Ket.basis 0); the claim is refuted in-file by no_exact_erasure_full_rank_bath"
+  }
+ ],
+ "declarations": [
+  "prod_ker_eq_bot",
+  "U_conj_ker_eq_bot",
+  "finalState_ker_eq_bot",
+  "traceRight_ker_eq_bot",
+  "traceRight_finalState_ker_eq_bot",
+  "negMulLog_pos_of_mem_Ioo",
+  "Sᵥₙ_pos_of_ker_eq_bot",
+  "Sᵥₙ_traceRight_finalState_pos",
+  "entropy_drop_lt",
+  "quantum_landauer_qubit_strict",
+  "quantum_landauer_qubit_gibbs_strict",
+  "no_exact_erasure_full_rank",
+  "no_exact_erasure_full_rank_bath",
+  "no_exact_erasure_gibbs_bath",
+  "exp_log_of_posDef",
+  "gibbsState_neg_log",
+  "ker_eq_bot_iff_gibbs",
+  "pureBath_eq_pure",
+  "pure_bath_swap_exact_erasure",
+  "no_exact_erasure_needs_full_rank_bath",
+  "qubit_strict_needs_full_rank_bath",
+  "swapFirst",
+  "prod_relabel_swapFirst",
+  "finalState_swapFirst",
+  "halfPureBath",
+  "Sᵥₙ_halfPureBath",
+  "halfPureBath_swap_exact_erasure",
+  "halfPureBath_ker_ne_bot",
+  "exact_erasure_does_not_need_pure_bath",
+  "U_conj_one",
+  "pure_system_stays_pure",
+  "no_exact_erasure_needs_full_rank_system",
+  "entropy_pos_needs_nontrivial",
+  "coinState_ker",
+  "no_uniform_gap",
+  "no_bath_independent_gap",
+  "no_uniform_gap_gibbs"
+ ],
+ "root_import": "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerFullRank",
+ "imports": [
+  "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure",
+  "QuantumInfo.Finite.Entropy.SSA",
+  "Mathlib.Analysis.SpecialFunctions.BinaryEntropy",
+  "PhysProof.Util.AssertPureKernel"
+ ],
+ "reused": [
+  "QuantumLandauerErasure: finalState, gibbsState, gibbsState_ker, uniform_ker, quantum_landauer_qubit, swapUnitary, swap_traceRight, pureBath, pureBath_m, Sᵥₙ_pureBath, cnotUnitary, qubitHamiltonian, partitionFunction",
+  "QuantumInfo: HermitianMat.nonSingular_iff_ker_bot, nonSingular_ker_bot (Kronecker instance), nonSingular_conj, nonSingular_iff_posDef_of_PSD, nonSingular_eigenvalue_ne_zero, PosDef_traceRight (SSA.lean), Sᵥₙ_of_pure_zero, Sᵥₙ_unit_zero, Sᵥₙ_ofClassical, Hₛ_coin, cfc_congr_of_posDef, cfc_comp",
+  "Mathlib: Unitary.isUnit_coe, Real.binEntropy_continuous, Real.binEntropy_zero, Finset.add_le_sum, Finset.single_le_sum"
+ ],
+ "limitations": [
+  "Finite dimension only (MState on finite types), as in QuantumLandauerErasure.lean.",
+  "The strictness is pointwise in U and in the bath: S(rho'_S) > 0 for each. For a fair qubit there is no positive lower bound uniform over full-rank qubit baths (proved: no_bath_independent_gap). A gap uniform over U for one fixed bath (compactness of the unitary group plus continuity of entropy) is not formalized.",
+  "quantum_landauer_qubit_strict concerns the derived lower bound log 2 - S(rho'_S) on beta*Q, not the heat itself; nothing here says beta*Q < log 2.",
+  "Exact erasure is read as: the system marginal equals MState.pure psi for some ket psi. This covers every pure target, not only |0><0|.",
+  "no_uniform_gap_gibbs uses the state-dependent Hamiltonian H = -log gamma at beta = 1; it does not compute the entropy of the fixed qubitHamiltonian Gibbs state as beta -> infinity.",
+  "Reeb and Wolf's quantitative finite-size corrections are not formalized.",
+  "Outside this path (integrator fixes, not made here): QuantumLandauerErasure.lean line 9 (relevance) and lines 380-385 (quantum_landauer_qubit docstring) still say the rank argument is not formalized; LandauerErasure.lean lines 133-134 still say the quantum statement is not formalized although QuantumLandauerErasure.lean proves it.",
+  "The module imports QuantumInfo.Finite.Entropy.SSA (0 sorry tokens) directly, only for PosDef_traceRight. It does not import QuantumInfo.Finite.Entropy.Relative (2 sorry tokens) directly, but Relative is reached transitively through QuantumLandauerErasure (QuantumLandauerErasure -> SpectrumBroadcastInformationLoss -> SpectrumBroadcastPointerDephasing -> FiniteQuantumHolevoSaturation -> SpectrumBroadcastQuantumApproximation -> SpectrumBroadcastQuantumCriterion -> Relative). #print axioms shows no sorryAx on any of the 37 declarations, so no admitted Relative.lean lemma is used.",
+  "The theorems give one direction: full rank => no exact erasure. A bath that is not full rank need not allow exact erasure. Zero bath entropy is not necessary for exact erasure (exact_erasure_does_not_need_pure_bath, witness |0><0| (x) I/2). The sharp rank condition (for a fair qubit, rank gamma <= d_B/2, suggested by a rank count) is not formalized.",
+  "Integration note: the wave-3 branch claude/awareness-landauer-floor-tight-2026-11-19 (PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean, not on main) proves a qubit- and Gibbs-specialised version of the same rank argument (finalState_traceRight_posDef, Sᵥₙ_pos_of_posDef_qubit, residualEntropy_pos, exact_erasure_impossible). This module proves the general full-rank version. If both land, the integrator can re-derive that module's rank lemmas from traceRight_finalState_ker_eq_bot and Sᵥₙ_pos_of_ker_eq_bot, or record the duplication in the atlas. Not checked here: that branch was not read beyond the reviewer's description."
+ ],
+ "uncertainty": "Low for the mathematics: every declaration is kernel-checked with at most the standard three axioms, against main's build via lean-check.sh (main HEAD 32349eeb4 at the round-2 check, which differs from base 1b787c6a0 only in non-Lean glossary records). Residual risk is integration-time drift and docstring, commit-message or feed wording, which no build checks; both review rounds were about wording that overstated the one proved direction.",
+ "events_emitted": 14,
+ "repair_round": {
+  "review_findings": [
+   {
+    "finding": "live-feed connection event ce5c1273 claimed perfect erasure needs a zero-entropy (pure) bath",
+    "fix": "withdrawn by a discovery correction event under the same investigation id; the counterexample is now a kernel theorem (exact_erasure_does_not_need_pure_bath) with two new controls and two new mutants; module header and frontmatter state the one-directional scope",
+    "round_2_correction": "'module header and frontmatter state the one-directional scope' was true of the module header only at ce014f405; the @dashboard desc gained the one-direction caveat in review round 2."
+   },
+   {
+    "finding": "receipt said the module does not import Relative.lean, true only of direct imports",
+    "fix": "limitation reworded with the transitive path, checked by an import-graph walk, plus the no-sorryAx axiom report"
+   },
+   {
+    "finding": "duplication with claude/awareness-landauer-floor-tight-2026-11-19",
+    "fix": "recorded as an integration note in limitations; no change to that branch (outside owned paths)"
+   }
+  ],
+  "new_declarations": [
+   "swapFirst",
+   "prod_relabel_swapFirst",
+   "finalState_swapFirst",
+   "halfPureBath",
+   "Sᵥₙ_halfPureBath",
+   "halfPureBath_swap_exact_erasure",
+   "halfPureBath_ker_ne_bot",
+   "exact_erasure_does_not_need_pure_bath"
+  ],
+  "statements_changed": "none; all 29 earlier declarations are unchanged, 8 added"
+ },
+ "events_note": "14 events carry this investigation id: 13 written by this worker (9 in the first round: strategy, insight, code, discovery, explain, connection, struggle, pattern, proved; 3 in the repair round: discovery correction, code, pattern; 1 in review round 2: discovery correction aba1e602) and 1 figure event (celebration SVG strip) that emit.sh auto-emitted after proved. The round-1 receipt reported 12 because it left the figure event out; events_emitted now reports the measured count including it.",
+ "events_measurement": {
+  "source": "/home/mischa/projects/PhysProof/JOURNAL/events/1062/*.json, field investigation_id == claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19",
+  "count": 14,
+  "by_type": {
+   "code": 2,
+   "connection": 1,
+   "discovery": 3,
+   "explain": 1,
+   "figure": 1,
+   "insight": 1,
+   "pattern": 2,
+   "proved": 1,
+   "strategy": 1,
+   "struggle": 1
+  },
+  "event_ids_in_order": [
+   "9b4c3083 strategy",
+   "c97af5c0 insight",
+   "0a00274d code",
+   "621055dc discovery",
+   "f51aeeb4 explain",
+   "ce5c1273 connection",
+   "ed21f6a2 struggle",
+   "1fb207d1 pattern",
+   "428aa29f proved",
+   "c248048b figure",
+   "4537d87e discovery",
+   "04f0ddc5 code",
+   "06d87120 pattern",
+   "aba1e602 discovery"
+  ]
+ },
+ "review_round_2": {
+  "reviewed_head": "ce014f405e0b7175e32442a30ceb2fe8342c7b6c",
+  "statements_changed": "none; comment-only edits to the module (desc, NARRATIVE, one section heading). All 37 declarations, their statements and proofs are unchanged; line count stays 600.",
+  "findings": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "finding": "Subject of commit ce014f405 ('Full rank, not zero entropy, is what blocks exact erasure: a log-2 bath with one empty level still wipes a qubit') is false: halfPureBath = |0><0| (x) I/2 = diag(1/2, 1/2, 0, 0) has two empty levels, not one, and 'is what blocks' reads as a characterization although only one direction is proved.",
+    "fix": "Pushed commit messages stay as they are, so the correction is recorded here and in the round-2 commit message, which names ce014f405. Corrected subject for ce014f405: 'Zero bath entropy is not needed for exact erasure: a log-2 bath with two empty levels still wipes a qubit; full rank forbids it'. The rank count (not formalized) behind the finding: a bath of positive entropy with exactly one empty level has rank r >= 2 and dimension r + 1, and exact erasure of a fair qubit needs 2r <= d_B, so no such bath erases exactly. The same singular wording in the file ('a bath of entropy log 2 with a zero eigenvalue' in the NARRATIVE, 'a mixed bath with a zero eigenvalue' in the control section heading) now says two zero eigenvalues (out of four), so no text in the module reads as one empty level being enough.",
+    "commit_message_correction": {
+     "commit": "ce014f405e0b7175e32442a30ceb2fe8342c7b6c",
+     "subject_as_pushed": "Full rank, not zero entropy, is what blocks exact erasure: a log-2 bath with one empty level still wipes a qubit",
+     "corrected_subject": "Zero bath entropy is not needed for exact erasure: a log-2 bath with two empty levels still wipes a qubit; full rank forbids it"
+    }
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "finding": "Analogy of live-feed code event 04f0ddc5-acb3-4dff-a507-6693d84d3236 ('Erasing needs one empty drawer to sweep the bit into; the rest of the cabinet may be as messy as it likes') claims more than was proved; only 'exact erasure implies the bath is not full rank' is proved.",
+    "fix": "Events cannot be edited. One correction emitted: discovery event aba1e602-56bd-438e-bdd3-fb4fffb69fcb (target quantum_landauer_full_rank, 545 characters, --plg-conf 75). It states that halfPureBath has two zero eigenvalues out of four, that the proved necessity is only 'not full rank', that by a rank count (not formalized) the sharp fair-qubit condition is rank gamma <= d_B/2 so exactly one zero eigenvalue suffices only in a pure qubit bath, and withdraws the 'one empty drawer' analogy together with the same reading in discovery event 4537d87e's analogy ('one spotless patch'). Its own analogy keeps to the proved direction: 'A packed cabinet has no room to sweep the bit into; how much free room suffices is a separate count.' The reviewer's suggested wording 'one zero eigenvalue is not enough for a fair qubit' was narrowed: a pure qubit bath (d_B = 2) has exactly one zero eigenvalue and does erase (pure_bath_swap_exact_erasure)."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "finding": "The @dashboard desc (line 8) lacked the one-direction caveat that the module header carries; '(so full rank, not positive bath entropy, is what forbids exact erasure; ...)' can be read as 'baths that are not full rank permit erasure'.",
+    "fix": "desc now ends with 'One direction only: a bath that is not full rank need not allow exact erasure, and the sharp condition for a fair qubit (rank gamma <= d_B/2, from a rank count) is not formalized.' The parenthetical now reads '(so the proved obstruction is full rank, not positive bath entropy; zero bath entropy is not necessary)', and the witness is described as having two of its four eigenvalues zero. Comment only; sha256 updated above."
+   }
+  ],
+  "lint_note": "The check output has no warning lines under weak.linter.mathlibStandardSet. Planted-control run (.scratch-work/LintProbe2.lean, untracked) confirmed the check reports longLine and show warnings. The module carries set_option linter.style.longLine false (line 140, from round 1, as QuantumLandauerErasure.lean line 147 and 265 other files on main do), so its two Lean lines over 100 characters (528, 545, both statements of in-file examples) are not reported; they were left as they are because round 2 is restricted to the review findings.",
+  "events": {
+   "emitted_this_round": [
+    "aba1e602-56bd-438e-bdd3-fb4fffb69fcb discovery"
+   ]
+  }
+ }
+}
