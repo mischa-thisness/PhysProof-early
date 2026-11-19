@@ -1,0 +1,533 @@
+{
+ "task": "claude-awareness-landauer-floor-tight-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/awareness-landauer-floor-tight-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean",
+   "sha256": "c67d1a58c5efcc7ecdd04134cccd5239c0442bfc320c699a90ea280f1285caf7",
+   "lines": 794
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean",
+   "round": "review round 2 (lean-check.sh now passes -Dweak.linter.mathlibStandardSet=true)",
+   "exit_code": 0,
+   "output_lines": 33,
+   "warning_lines": 0,
+   "error_lines": 0,
+   "output_tail": "          0 < Real.log 2 - E / (↑kB_J_per_K * T) ∧ Real.log 2 - E / (↑kB_J_per_K * T) ≤ residualEntropy T H U\n@swap_heat_tendsto_atTop : ∀ {T : ℝ},\n  0 < T → Tendsto (fun ε ↦ erasureHeat T (ε • qubitHamiltonian) (swapUnitary (Fin 2))) atTop atTop\nswap_pureBath_residual_zero : Sᵥₙ (finalState (swapUnitary (Fin 2)) MState.uniform pureBath).traceRight = 0\n(review round 2: the output has no warning lines and no error lines; all 33 lines are the module's own #check output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Axioms.lean  (review round 2: untracked copy of the current module with '#print axioms' for each of the 55 assert_pure_kernel-guarded declarations appended)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.Awareness.bracketGap_not_accounted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Awareness.dominates_all_floors_not_landauerAccounted' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n(55 'depends on axioms' lines, each exactly [propext, Classical.choice, Quot.sound]; no sorryAx)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Mutants.lean  (first round: untracked copy of the module, #check/guard tail replaced by five mutant examples M1-M5)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants.lean:695:2: error: linarith failed to find a contradiction\na✝ : 0 < ↑kB_J_per_K * 295 * Real.log 2\n⊢ False\nfailed\n.scratch-work/Mutants.lean:699:24: error: unsolved goals\n⊢ False\n.scratch-work/Mutants.lean:703:30: error: unsolved goals\n⊢ 0 < 0\n.scratch-work/Mutants.lean:709:4: error: unsolved goals\n⊢ False\n.scratch-work/Mutants.lean:714:38: error: unsolved goals\n⊢ False",
+   "round": "earlier round (statements unchanged since; kept for the mutant record)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Mutants2.lean  (repair round: untracked copy of the module with mutant M6 appended)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants2.lean:787:91: error: unsolved goals\n⊢ 0 < 0",
+   "round": "earlier round (statements unchanged since; kept for the mutant record)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.Awareness.gibbsState_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.qubitWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.qubitWeight_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.qubitWeight_sum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.qubitWeight_one_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.Sᵥₙ_gibbs_qubit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.qubitWeight_one_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.qubitWeight_one_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.qubitWeight_zero_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.Sᵥₙ_gibbs_qubit_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.swap_residual_entropy_tendsto_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.kB_real_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.invTemp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.invTemp_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.residualEntropy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.erasureHeat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.quantumErasureFloor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.quantumErasureFloor_le_heat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.quantumErasureFloor_le_kTln2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.quantumErasureFloor_le_landauer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.erasure_quality_needed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.posDef_of_ker_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.Sᵥₙ_pos_of_posDef_qubit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.finalState_traceRight_posDef": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.residualEntropy_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.quantumErasureFloor_lt_kTln2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.erasureFloors": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.swap_floor_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.swap_floor_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.swap_floor_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.landauer_floor_isLUB": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.landauer_floor_not_attained": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.exists_floor_gt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.exists_protocol_heat_gt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.landauer_real_iff_dominates_all_floors": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.LandauerAccounted.dominates_all_floors": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.inner_diagonal_diagonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.swap_heat_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.swap_heat_tendsto_atTop": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.idUnitary": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.finalState_idUnitary": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.identity_residualEntropy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.identity_heat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.identity_floor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.bare_landauer_fails": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.upper_bound_fails_negative_temperature": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.exact_erasure_impossible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.entropy_pos_needs_posDef": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.swap_pureBath_residual_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.swap_residual_needs_pos_beta": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.log_two_lt_6931471807": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.bracketGapAccounting": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.bracketGap_dominates_all_floors": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.bracketGap_not_accounted": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.dominates_all_floors_not_landauerAccounted": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "bare_landauer_fails",
+   "kind": "in-file kernel-proved negation",
+   "expected": "'every unitary on a fair qubit and a finite Gibbs bath pays >= kB T ln 2' is false at every T > 0",
+   "observed": "proved (pure kernel): the identity unitary pays heat 0 (identity_heat)"
+  },
+  {
+   "name": "upper_bound_fails_negative_temperature",
+   "kind": "in-file kernel-proved negation",
+   "expected": "kB*(-1)*ln 2 is not an upper bound of erasureFloors (-1), so 0 <= T is load-bearing in the upper half",
+   "observed": "proved (pure kernel): the identity's floor 0 exceeds it"
+  },
+  {
+   "name": "exact_erasure_impossible",
+   "kind": "in-file kernel-proved negation",
+   "expected": "no protocol at any real T leaves residual entropy 0 (the exact-erasure hypothesis the risk note warns against has no instance)",
+   "observed": "proved (pure kernel) from residualEntropy_pos"
+  },
+  {
+   "name": "entropy_pos_needs_posDef",
+   "kind": "in-file kernel-proved negation",
+   "expected": "positive entropy fails for a qubit without positive definiteness (pure state); this tests only the PosDef hypothesis of the helper Sᵥₙ_pos_of_posDef_qubit, not the bath's rank (that is swap_pureBath_residual_zero)",
+   "observed": "proved (pure kernel) at wave-2 pureBath, S = 0"
+  },
+  {
+   "name": "swap_pureBath_residual_zero",
+   "kind": "in-file kernel-proved control (added in the repair round)",
+   "expected": "the bath's full rank is load-bearing in the rank argument: swapping the fair qubit with the rank-one bath |0><0| (wave-2 pureBath, not a Gibbs state at any real beta by pureBath_ne_gibbsState) leaves residual entropy exactly 0",
+   "observed": "proved (pure kernel): rw [swap_traceRight, Sᵥₙ_pureBath]"
+  },
+  {
+   "name": "swap_residual_needs_pos_beta",
+   "kind": "in-file kernel-proved negation",
+   "expected": "at beta = 0 the swap residual entropy does not tend to 0",
+   "observed": "proved (pure kernel): it is the positive constant S(gibbsState 0 qubitHamiltonian)"
+  },
+  {
+   "name": "dominates_all_floors_not_landauerAccounted",
+   "kind": "in-file kernel-proved negation (converse of the one-way corollary)",
+   "expected": "some dossier clears every forced floor and fails LandauerAccounted (rational ln2_ub bracket)",
+   "observed": "proved (pure kernel) with bracketGapAccounting, budget kB*295*0.6931471807, using ln 2 < 0.6931471807 from Real.log_two_near_10"
+  },
+  {
+   "name": "swap_heat_tendsto_atTop",
+   "kind": "kernel-checked boundary",
+   "expected": "the approximating swaps do not pay close to kB T ln 2",
+   "observed": "proved (pure kernel): their heat tends to +infinity"
+  },
+  {
+   "name": "M1 mutant: kB*295*ln 2 <= heat of identity protocol",
+   "kind": "mutant run",
+   "expected": "rejected because the claim is false (goal becomes kB*295*ln 2 <= 0)",
+   "observed": "linarith failed to find a contradiction; hypothesis 0 < kB*295*ln 2 is consistent"
+  },
+  {
+   "name": "M2 mutant: IsLUB at T = -1 via landauer_floor_isLUB",
+   "kind": "mutant run",
+   "expected": "rejected at the false side condition 0 < -1",
+   "observed": "unsolved goals: False"
+  },
+  {
+   "name": "M3 mutant: 0 < S(pureBath) (positivity without PosDef)",
+   "kind": "mutant run",
+   "expected": "rejected because S(pureBath) = 0 (helper-level: positivity without PosDef)",
+   "observed": "unsolved goals: 0 < 0"
+  },
+  {
+   "name": "M4 mutant: LandauerAccounted bracketGapAccounting",
+   "kind": "mutant run",
+   "expected": "rejected because kB*295*ln2_ub > kB*295*0.6931471807",
+   "observed": "norm_num leaves unsolved goal False"
+  },
+  {
+   "name": "M5 mutant: swap residual entropy tends to 0 at beta = 0",
+   "kind": "mutant run",
+   "expected": "rejected at the false side condition 0 < 0",
+   "observed": "unsolved goals: False"
+  },
+  {
+   "name": "M6 mutant: 0 < S(rho'_S) for the swap against the rank-one bath pureBath",
+   "kind": "mutant run (repair round)",
+   "expected": "rejected because the residual entropy there is exactly 0 (rank argument needs a full-rank bath)",
+   "observed": ".scratch-work/Mutants2.lean:787:91: error: unsolved goals ⊢ 0 < 0"
+  }
+ ],
+ "declarations": [
+  "PhysProof.Awareness.gibbsState_smul",
+  "PhysProof.Awareness.qubitWeight",
+  "PhysProof.Awareness.qubitWeight_nonneg",
+  "PhysProof.Awareness.qubitWeight_sum",
+  "PhysProof.Awareness.qubitWeight_one_eq",
+  "PhysProof.Awareness.Sᵥₙ_gibbs_qubit",
+  "PhysProof.Awareness.qubitWeight_one_le",
+  "PhysProof.Awareness.qubitWeight_one_tendsto",
+  "PhysProof.Awareness.qubitWeight_zero_tendsto",
+  "PhysProof.Awareness.Sᵥₙ_gibbs_qubit_tendsto",
+  "PhysProof.Awareness.swap_residual_entropy_tendsto_zero",
+  "PhysProof.Awareness.kB_real_pos",
+  "PhysProof.Awareness.invTemp",
+  "PhysProof.Awareness.invTemp_pos",
+  "PhysProof.Awareness.residualEntropy",
+  "PhysProof.Awareness.erasureHeat",
+  "PhysProof.Awareness.quantumErasureFloor",
+  "PhysProof.Awareness.quantumErasureFloor_le_heat",
+  "PhysProof.Awareness.quantumErasureFloor_le_kTln2",
+  "PhysProof.Awareness.quantumErasureFloor_le_landauer",
+  "PhysProof.Awareness.erasure_quality_needed",
+  "PhysProof.Awareness.posDef_of_ker_bot",
+  "PhysProof.Awareness.Sᵥₙ_pos_of_posDef_qubit",
+  "PhysProof.Awareness.finalState_traceRight_posDef",
+  "PhysProof.Awareness.residualEntropy_pos",
+  "PhysProof.Awareness.quantumErasureFloor_lt_kTln2",
+  "PhysProof.Awareness.erasureFloors",
+  "PhysProof.Awareness.swap_floor_eq",
+  "PhysProof.Awareness.swap_floor_mem",
+  "PhysProof.Awareness.swap_floor_tendsto",
+  "PhysProof.Awareness.landauer_floor_isLUB",
+  "PhysProof.Awareness.landauer_floor_not_attained",
+  "PhysProof.Awareness.exists_floor_gt",
+  "PhysProof.Awareness.exists_protocol_heat_gt",
+  "PhysProof.Awareness.landauer_real_iff_dominates_all_floors",
+  "PhysProof.Awareness.LandauerAccounted.dominates_all_floors",
+  "PhysProof.Awareness.inner_diagonal_diagonal",
+  "PhysProof.Awareness.swap_heat_eq",
+  "PhysProof.Awareness.swap_heat_tendsto_atTop",
+  "PhysProof.Awareness.idUnitary",
+  "PhysProof.Awareness.finalState_idUnitary",
+  "PhysProof.Awareness.identity_residualEntropy",
+  "PhysProof.Awareness.identity_heat",
+  "PhysProof.Awareness.identity_floor",
+  "PhysProof.Awareness.bare_landauer_fails",
+  "PhysProof.Awareness.upper_bound_fails_negative_temperature",
+  "PhysProof.Awareness.exact_erasure_impossible",
+  "PhysProof.Awareness.entropy_pos_needs_posDef",
+  "PhysProof.Awareness.swap_pureBath_residual_zero",
+  "PhysProof.Awareness.swap_residual_needs_pos_beta",
+  "PhysProof.Awareness.log_two_lt_6931471807",
+  "PhysProof.Awareness.bracketGapAccounting",
+  "PhysProof.Awareness.bracketGap_dominates_all_floors",
+  "PhysProof.Awareness.bracketGap_not_accounted",
+  "PhysProof.Awareness.dominates_all_floors_not_landauerAccounted"
+ ],
+ "root_import": "PhysProof.Foundations.Awareness.ThermoQuantumLandauer",
+ "limitations": [
+  "Floors, not achievable heat: landauer_floor_isLUB says kB T ln 2 is the least upper bound of the second-law floors kB T (ln 2 - S(rho'_S)). It does not show that any protocol's actual heat approaches kB T ln 2. The approximating swaps pay heat tending to +infinity (swap_heat_tendsto_atTop). Achievability (Reeb-Wolf, growing bath dimension) is cited, not formalized.",
+  "Scope inherited from QuantumLandauerErasure (wave 2): finite dimension (bath Fin (n+1)), product initial state uniform (x) Gibbs, fixed bath Hamiltonian, heat = bath mean-energy rise, no energy conservation imposed on U, nothing about work by a drive. Only a fair (maximally mixed) qubit is erased.",
+  "kB is the exact CODATA value kB_J_per_K of Thermo.lean; T is any real with T > 0 where stated (residualEntropy_pos holds for every real T).",
+  "LandauerAccounted (rational ln2_ub bracket) implies clearing every floor; the converse is false (kernel-checked). The iff is stated in real form only.",
+  "swap_residual_entropy_tendsto_zero is proved for beta > 0; beta = 0 is refuted; beta < 0 is not treated.",
+  "The A2Rich declared budget remains a declaration; whether a physical machine dissipates it is outside the kernel."
+ ],
+ "uncertainty": "Low for the Lean content: the module elaborates against main's build at base 1b787c6a0 with no errors and, under the mathlibStandardSet linters, no warnings, and all 55 guarded declarations print only propext, Classical.choice, Quot.sound. One upstream lemma is used for the rank argument: PosDef_traceRight (QuantumInfo/Finite/Entropy/SSA.lean), whose #print axioms is also clean, and it is already in main's import closure via QuantumLandauerErasure. swap_heat_eq now uses a pinned simp only before unfold/ring (review round 2), so an upstream simp-set change no longer reaches it. The physical reading (floors vs achievable heat) is stated in the docstrings and backed by swap_heat_tendsto_atTop.",
+ "events_emitted": 16,
+ "integrator_notes": [
+  "Stale record on landing: PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean:9 (dashboard relevance line) says the residual-entropy rank argument is 'stated in the docstring of quantum_landauer_qubit, not formalized'. This module formalizes it (PhysProof.Awareness.finalState_traceRight_posDef, PhysProof.Awareness.residualEntropy_pos). That record should cross-reference PhysProof.Awareness.residualEntropy_pos once this lands. The docstring at QuantumLandauerErasure.lean:383-384 ('not formalized here') stays literally true. Not edited here: that file is outside this task's owned paths.",
+  "Root import: PhysProof.Foundations.Awareness.ThermoQuantumLandauer (not added to PhysProof.lean by the worker)."
+ ],
+ "repair_round": {
+  "review_findings_addressed": [
+   "claims/minor: header and entropy_pos_needs_posDef docstring claimed the full-rank bath is load-bearing while the cited control only tests the helper's PosDef hypothesis. Fixed by adding the protocol-level control swap_pureBath_residual_zero (with assert_pure_kernel) and repointing both texts; the old control's text now says it is about the helper only.",
+   "claims/minor: receipt did not flag the stale wave-2 dashboard record. Fixed: integrator_notes names QuantumLandauerErasure.lean:9.",
+   "claims/minor: classical analogue not cited. Fixed: NARRATIVE now cites LandauerErasure.lean exact_erasure_impossible_finite_bath, approximate_erasure_reachable and fair_bit_attainable_errors.",
+   "claims/minor: earlier summary said every mutant was rejected 'at the false claim'. M2 and M5 are rejected at the false side condition (0 < -1, 0 < 0) when the theorem is applied; the in-file negations upper_bound_fails_negative_temperature and swap_residual_needs_pos_beta refute those claims directly. Receipt wording kept as 'rejected at the false side condition'."
+  ],
+  "statements_changed": "none; one control theorem added (55 declarations, was 54)"
+ },
+ "superseded_checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean",
+   "exit_code": 0,
+   "output_tail": "          0 < Real.log 2 - E / (↑kB_J_per_K * T) ∧ Real.log 2 - E / (↑kB_J_per_K * T) ≤ residualEntropy T H U\n@swap_heat_tendsto_atTop : ∀ {T : ℝ},\n  0 < T → Tendsto (fun ε ↦ erasureHeat T (ε • qubitHamiltonian) (swapUnitary (Fin 2))) atTop atTop\nswap_pureBath_residual_zero : Sᵥₙ (finalState (swapUnitary (Fin 2)) MState.uniform pureBath).traceRight = 0\n(no errors, no warnings; repair round, after adding swap_pureBath_residual_zero)",
+   "note": "repair round, at ffdc3d7a0, before lean-check.sh applied weak.linter.mathlibStandardSet. Its 'no errors, no warnings' held for that check only: the same proofs under the linter set give 3 warnings (measured on the file with only the two round-2 prose edits applied, so line numbers there are +5; see review_round_2)."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Axioms.lean  (untracked copy of the module with '#print axioms' for each of the 55 assert_pure_kernel-guarded declarations appended)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.Awareness.bracketGap_not_accounted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Awareness.dominates_all_floors_not_landauerAccounted' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "note": "repair round, at ffdc3d7a0; rerun in review round 2 on the current file, same result"
+  }
+ ],
+ "events_emitted_measured": {
+  "source": "/home/mischa/projects/PhysProof/JOURNAL/events/1062, files whose investigation_id is claude-awareness-landauer-floor-tight-2026-11-19",
+  "count": 16,
+  "note": "15 before review round 2 (the repair-round receipt said 14, an undercount), plus one correction event (discovery, target LandauerErasure_classical_twin, 2026-11-19T05:42:03Z)"
+ },
+ "review_round_2": {
+  "base_head": "ffdc3d7a0f81fa85dbd08962e217efe799f08f29",
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "NARRATIVE (lines 58-64 at ffdc3d7a0) glossed approximate_erasure_reachable and fair_bit_attainable_errors together as 'a swap with a two-level Gibbs bath reaches every error in (0, 1)' and said the module proves the quantum analogues of 'those two halves'. The module has no exact-attainment theorem; it proves only the analogue of approximate_erasure_reachable (swap_residual_entropy_tendsto_zero).",
+    "fix": "NARRATIVE reworded (now lines 58-69): the three classical results get separate glosses (approximate_erasure_reachable: errors arbitrarily close to 0; fair_bit_attainable_errors: attainable errors exactly (0, 1)); the module is said to prove analogues of the first two only, residualEntropy_pos for exact_erasure_impossible_finite_bath (rank in place of support) and swap_residual_entropy_tendsto_zero for approximate_erasure_reachable; and it now says the exact attainment in fair_bit_attainable_errors has no quantum counterpart here. The same pairing had gone to the live feed in the repair-round connection event (target LandauerErasure_classical_twin, 2026-11-19T05:14:56Z); events cannot be edited, so one correction event was emitted (discovery, same target, 2026-11-19T05:42:03Z, 492 characters, plg-conf 70). The repair commit message ffdc3d7a0 lists the three classical names as citations only and makes no attainment claim, so it needs no correction."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "Module docstring Main results bullet for residualEntropy_pos / quantumErasureFloor_lt_kTln2 / landauer_floor_not_attained read '... every real T, so every floor is strictly below k_B T ln 2', letting the strict bound inherit 'every real T'. That is false at T = 0 (floor = k_B T ln 2 = 0) and at T < 0 (upper_bound_fails_negative_temperature); both cited theorems carry (hT : 0 < T).",
+    "fix": "Bullet now reads '... every real `T`; hence, at `T > 0`, every floor is strictly below `k_B T ln 2` and the supremum is not a maximum.' The theorem docstrings were already correct and are unchanged."
+   },
+   {
+    "lens": "lint (task rule: fix every warning the linter-set check reports)",
+    "severity": "style",
+    "issue": "With weak.linter.mathlibStandardSet the check on ffdc3d7a0 reported 3 warnings: `show` changing the goal at line 369 (Sᵥₙ_pos_of_posDef_qubit) and at line 668 (bracketGap_dominates_all_floors), and a flexible `simp [ProbDistribution.uniform_def, qubitWeight]` followed by `unfold` at line 515 (swap_heat_eq).",
+    "fix": "Both `show` became `change`; the flexible simp became `simp only [qubitWeight, ...]` (the lemma list simp? suggested, plus qubitWeight, which the suggestion omitted and the following unfold needs). Tactic-only edits; no statement changed. The check now prints no warning lines."
+   }
+  ],
+  "statements_changed": "none",
+  "sorry_added": 0,
+  "declarations": 55,
+  "long_lines_note": "The only lines over 100 characters are in the leading comment blocks (dashboard header, PLAIN, REFERENCES), unchanged from earlier rounds; the file sets linter.style.longLine false, as 266 files in main do, and the check reports no long-line warning. All Lean code lines are within 100 characters."
+ }
+}
