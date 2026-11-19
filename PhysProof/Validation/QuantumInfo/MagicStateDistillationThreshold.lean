@@ -7,7 +7,7 @@ difficulty: medium
 blocks:
 blockedBy: quantum_algorithm_benchmarks_test
 desc: Takes the Bravyi–Kitaev output-error map of the 15-to-1 magic-state distillation protocol, epsOut(ε) = (1 − 15y⁷ + 15y⁸ − y¹⁵)/(2(1 + 15y⁸)) with y = 1 − 2ε (their eq. 36), rederives it from the weight distribution of the 15-bit Hamming code (counted in the kernel; which error patterns the protocol accepts and which it lets through is the paper's analysis, taken as given), and proves that one round lowers the error exactly when y(1 − y²)q(y²) < 0 for the palindromic sextic q(z) = 1 + z + z² − 14z³ + z⁴ + z⁵ + z⁶. q has exactly one root in (0, 1); the matching error rate ε* is the unique fixed point of the map in (0, 1/2), lies in [0.1414802, 0.1414803], and has a closed form in radicals. Iterating the map drives the error to 0 when ε < ε* and to 1/2 when ε > ε*. The in-tree literal 0.1415 is ε* rounded to four digits but lies above it, so one round at ε = 0.1415 raises the error.
-relevance: The 0.8585 fidelity band edge of the magic-state benchmark was a number copied from the paper. It now sits next to a kernel-proved root, and the comparison shows the copied edge lies 1.97×10⁻⁵ to 1.98×10⁻⁵ on the non-distilling side.
+relevance: The 0.8585 fidelity band edge of the magic-state benchmark was a four-digit number attributed to Bravyi–Kitaev, who print only ε₀ ≈ 0.141 and the root fidelity F_H ≈ 0.927. It now sits next to a kernel-proved root, and the comparison shows the attributed edge lies 1.97×10⁻⁵ to 1.98×10⁻⁵ on the non-distilling side. The H-type fidelities reported by the experiment the node cites (Ye et al., PRL 131, 210603 (2023), reporting 0.8771 ± 0.0009 and 0.9090 ± 0.0009) clear the derived edge, and the threshold Ye et al. quote, 0.859, is 1 − ε* to three digits. The node's own record of that experiment (0.95 ± 0.01) does not match the paper (audit U62__empirical-008).
 diffRationale: Polynomial identities closed by ring and field_simp, exact rational evaluations by norm_num, existence by the intermediate value theorem, uniqueness by reducing the palindromic sextic to a cubic in z + 1/z, the code's weight distribution by a kernel-evaluated recursive count bridged to a Finset cardinality. No project axioms.
 ref: Bravyi & Kitaev, Phys. Rev. A 71, 022316 (2005), arXiv:quant-ph/0403025, eqs. (35)–(36) and Lemma 1
 -/
@@ -110,8 +110,18 @@ to four digits but lies above it.
 * `bkThreshold_near_literal`, `bkThreshold_lt_literal`, `literal_sub_bkThreshold_mem`,
   `literal_does_not_distill` — `|ε* − 0.1415| < 5×10⁻⁵`, `ε* < 0.1415` with
   `0.1415 − ε* ∈ [1.97, 1.98]×10⁻⁵`, and `epsOut 0.1415 > 0.1415`.
-* `magic_state_input_fidelity_consistent_derived` — the Ye 2023 reading `0.95 ± 0.01`
-  is consistent with the derived band `[1 − ε*, 1]`.
+* `magic_state_input_fidelity_consistent_derived` — the node's recorded
+  `magic_state_input_fidelity` (`0.95 ± 0.01`, attributed to Ye 2023; audit
+  U62__empirical-008 found that the value, DOI and journal do not match that paper) is
+  consistent with the derived band `[1 − ε*, 1]`. This is a fact about the in-tree record.
+* `ye2023_Htype_intervals_in_derived_band`, `ye2023_Htype_intervals_distill`,
+  `ye2023_quoted_threshold_near` — the 1σ intervals Ye et al. (PRL 131, 210603 (2023))
+  report for their two H-type states (`0.8771 ± 0.0009`, `0.9090 ± 0.0009`) lie inside
+  `[1 − ε*, 1]`, every fidelity in them distills under the exact map, and their quoted
+  H-type threshold `0.859` is `1 − ε*` to three digits (and, by
+  `ye2023_quoted_threshold_not_four_digits`, not to four).
+* `node_record_interval_misses_ye2023_values` — the node record's interval `[0.94, 0.96]`
+  contains none of the three values the paper reports.
 * Negative controls: `leadingOrder_criterion_false` (the `35ε³ < ε` criterion disagrees
   with the exact one at `ε = 0.15`), `bkThreshold_lt_leadingOrder_fixedPoint` (the
   leading-order fixed point `1/√35 ≈ 0.169` misses the threshold by more than `0.025`) and
@@ -121,8 +131,10 @@ to four digits but lies above it.
 ## Why this matters
 
 `QuantumAlgorithmBenchmarksTest` encodes the magic-state band as `[0.8585, 1]` and the
-error-rate threshold as the literal `magicStateErrorRateThreshold = 0.1415`, both quoted
-from the paper; a closed form tried there earlier was wrong and removed. This module
+error-rate threshold as the literal `magicStateErrorRateThreshold = 0.1415`, both
+attributed to Bravyi–Kitaev. The paper prints only `ε₀ ≈ 0.141` and the root fidelity
+`F_H ≈ 0.927` (Theorem 3), so the four-digit `0.1415` and `0.8585` are not theirs; a closed
+form tried in the node earlier was wrong and removed. This module
 makes the threshold a proved object with a bracket, a closed form and a uniqueness
 statement, so the literal now has a kernel-checked relation to what it rounds.
 The comparison also finds that the literal lies on the non-distilling side of `ε*`.
@@ -145,6 +157,14 @@ The comparison also finds that the literal lies on the non-distilling side of `�
   other thresholds (the paper's 5-qubit protocol for T-type states has `≈ 0.173`).
 * `QuantumAlgorithmBenchmarksTest` is unchanged: its literal, its band and its prose
   are untouched. The finding that `0.1415 > ε*` is recorded here, not acted on.
+* The node's measurement record `magic_state_input_fidelity` (`0.95 ± 0.01`) is attributed
+  to Ye et al. 2023, but audit finding U62__empirical-008 (META/audit-2026-09-03, raised to
+  critical by its verifier) found that the value, the DOI and the journal do not match that
+  paper. Theorems here that use the record are facts about the record, not about an
+  experiment. The paper's own values are compared separately, as literals typed from the
+  arXiv abstract of arXiv:2305.15972; nothing in the build checks those literals against
+  the paper. That comparison reads the paper's "logical fidelity" as the overlap
+  `1 − ε`, which its quoted thresholds (`0.859 ≈ 1 − 0.141`, `0.827 ≈ 1 − 0.173`) indicate.
 * The node calls the distilled states "T-states" in today's usage; Bravyi–Kitaev call
   this protocol H-type distillation. The state is the same:
   `|A₀⟩ = (|0⟩ + e^{iπ/4}|1⟩)/√2`.
@@ -1089,7 +1109,11 @@ theorem derived_band_subset_node_band :
   change Icc (1 - bkThreshold) 1 ⊆ Icc ((8585 : ℝ) / 10000) 1
   exact Icc_subset_Icc node_band_edge_lt_fidelityThreshold.le le_rfl
 
-/-- **The Ye 2023 reading passes the derived band.** `0.95 ± 0.01 ⊆ [1 − ε*, 1]`. -/
+/-- **The node record passes the derived band.** The node's recorded
+`magic_state_input_fidelity` interval `0.95 ± 0.01` lies inside `[1 − ε*, 1]`. The record is
+attributed to Ye 2023, but audit U62__empirical-008 found that the value, DOI and journal do
+not match that paper, so this is a fact about the in-tree record, not about an experiment;
+`ye2023_Htype_intervals_in_derived_band` compares the paper's own values. -/
 theorem magic_state_input_fidelity_consistent_derived :
     magic_state_input_fidelity.consistentWith (Icc (1 - bkThreshold) 1) := by
   rw [Measurement.consistentWith_Icc_iff]
@@ -1101,7 +1125,8 @@ theorem magic_state_input_fidelity_consistent_derived :
   · simp only [magic_state_input_fidelity]
     norm_num
 
-/-- At the 1σ worst case of the Ye reading, `ε₁ = 0.06`, the exact map lowers the error. -/
+/-- At the 1σ lower edge of the node record (fidelity `0.94`, so `ε₁ = 0.06`), the exact map
+lowers the error. Like the theorem above, this is about the in-tree record. -/
 theorem worst_case_input_distills :
     epsOut (1 - ((magic_state_input_fidelity.value : ℝ) - magic_state_input_fidelity.uncertainty)) <
       1 - ((magic_state_input_fidelity.value : ℝ) - magic_state_input_fidelity.uncertainty) := by
@@ -1111,6 +1136,77 @@ theorem worst_case_input_distills :
   rw [h]
   have hmem : (6 / 100 : ℝ) ∈ Ioo (0 : ℝ) (1 / 2) := by constructor <;> norm_num
   exact (epsOut_lt_self_iff hmem).2 (by linarith [bkThreshold_mem_Icc.1])
+
+/-! ## Against the values Ye et al. report
+
+Ye et al., "Logical magic state preparation with fidelity beyond the distillation threshold
+on a superconducting quantum processor", Phys. Rev. Lett. 131, 210603 (2023),
+arXiv:2305.15972, report logical fidelities `0.8771 ± 0.0009` for `|A^{π/4}⟩_L`,
+`0.9090 ± 0.0009` for `|H⟩_L` and `0.8890 ± 0.0010` for `|T⟩_L`, and quote the
+distillation thresholds `0.859` (H-type) and `0.827` (T-type). These literals are typed
+from the arXiv abstract (v2); nothing in the build checks them against the paper.
+`|A^{π/4}⟩_L` and `|H⟩_L` are H-type states, the kind the 15-to-1 protocol distills;
+`|T⟩_L` is T-type, governed by a different protocol, and is not compared here. Reading the
+paper's "logical fidelity" as the overlap `1 − ε` is an interpretation, supported by the
+thresholds it quotes (`0.859 ≈ 1 − 0.141`, `0.827 ≈ 1 − 0.173`). The node record
+`magic_state_input_fidelity` (`0.95 ± 0.01`) is not these values; see the module header.
+-/
+
+/-- **Ye et al.'s quoted H-type threshold is `1 − ε*` to three digits:**
+`|(1 − ε*) − 0.859| < 5×10⁻⁴`. -/
+theorem ye2023_quoted_threshold_near : |(1 - bkThreshold) - 859 / 1000| < 5 / 10000 := by
+  obtain ⟨h1, h2⟩ := bkThreshold_mem_Icc
+  rw [abs_lt]
+  constructor <;> linarith
+
+/-- **Control: the agreement is three digits, not four.** `|(1 − ε*) − 0.859| ≥ 4.8×10⁻⁴`, so
+`0.859` is a three-digit rounding of `1 − ε*` and not a closer value. -/
+theorem ye2023_quoted_threshold_not_four_digits :
+    ¬ |(1 - bkThreshold) - 859 / 1000| < 48 / 100000 := by
+  obtain ⟨h1, h2⟩ := bkThreshold_mem_Icc_tight
+  rw [abs_lt, not_and_or, not_lt, not_lt]
+  left
+  linarith
+
+/-- **The paper's two H-type intervals lie in the derived band.** `0.8771 ± 0.0009`
+(`|A^{π/4}⟩_L`) and `0.9090 ± 0.0009` (`|H⟩_L`) both lie inside `[1 − ε*, 1]`; the lower one
+clears the edge `1 − ε* ≈ 0.85852` by about `0.0177`. -/
+theorem ye2023_Htype_intervals_in_derived_band :
+    Icc ((8771 - 9) / 10000 : ℝ) ((8771 + 9) / 10000) ⊆ Icc (1 - bkThreshold) 1 ∧
+      Icc ((9090 - 9) / 10000 : ℝ) ((9090 + 9) / 10000) ⊆ Icc (1 - bkThreshold) 1 := by
+  obtain ⟨h1, _⟩ := bkThreshold_mem_Icc
+  constructor <;> exact Icc_subset_Icc (by linarith) (by norm_num)
+
+/-- **Every fidelity in the paper's two H-type intervals distills.** If `F` lies in
+`0.8771 ± 0.0009` or in `0.9090 ± 0.0009`, then one round of the exact map lowers the error
+`1 − F`. -/
+theorem ye2023_Htype_intervals_distill {F : ℝ}
+    (hF : F ∈ Icc ((8771 - 9) / 10000 : ℝ) ((8771 + 9) / 10000) ∪
+      Icc ((9090 - 9) / 10000 : ℝ) ((9090 + 9) / 10000)) :
+    epsOut (1 - F) < 1 - F := by
+  have hT := bkThreshold_mem_Icc
+  have hF' : (8771 - 9) / 10000 ≤ F ∧ F ≤ (9090 + 9) / 10000 := by
+    rcases hF with ⟨ha, hb⟩ | ⟨ha, hb⟩ <;> constructor <;> linarith
+  have hmem : 1 - F ∈ Ioo (0 : ℝ) (1 / 2) := by constructor <;> linarith [hF'.1, hF'.2]
+  exact (epsOut_lt_self_iff hmem).2 (by linarith [hT.1, hF'.1])
+
+/-- **Check: the node record's interval meets none of the paper's values.** Every fidelity in
+the three intervals Ye et al. report lies outside the record's interval `[0.94, 0.96]`,
+whose lower edge is above all three upper edges (`0.8780`, `0.9099`, `0.8900`). This is the
+numerical half of audit finding U62__empirical-008, checked in the kernel. -/
+theorem node_record_interval_misses_ye2023_values :
+    ∀ F ∈ Icc ((8771 - 9) / 10000 : ℝ) ((8771 + 9) / 10000) ∪
+        Icc ((9090 - 9) / 10000 : ℝ) ((9090 + 9) / 10000) ∪
+        Icc ((8890 - 10) / 10000 : ℝ) ((8890 + 10) / 10000),
+      F ∉ magic_state_input_fidelity.interval := by
+  intro F hF hmem
+  have hlo : ((magic_state_input_fidelity.value : ℝ) - magic_state_input_fidelity.uncertainty) ≤ F :=
+    hmem.1
+  have hrec : ((magic_state_input_fidelity.value : ℝ) - magic_state_input_fidelity.uncertainty) =
+      94 / 100 := by
+    simp only [magic_state_input_fidelity]; push_cast; norm_num
+  rw [hrec] at hlo
+  rcases hF with (⟨_, hb⟩ | ⟨_, hb⟩) | ⟨_, hb⟩ <;> linarith
 
 /-! ## Negative controls: the leading-order map gives the wrong threshold -/
 
@@ -1176,7 +1272,8 @@ stays fully mixed. -/
 example : epsOut 0 = 0 ∧ epsOut (1 / 2) = 1 / 2 := by
   constructor <;> norm_num [epsOut]
 
-/-- At the Ye central value `ε = 0.05` one round gives `≈ 0.00514`, exactly this rational. -/
+/-- At the node record's central value `ε = 0.05` one round gives `≈ 0.00514`, exactly this
+rational. -/
 example : epsOut (1 / 20) = 76663517905351 / 14914016300000000 := by
   norm_num [epsOut]
 
@@ -1265,5 +1362,43 @@ assert_pure_kernel bkThreshold_lt_leadingOrder_fixedPoint
 assert_pure_kernel leadingOrder_misjudges
 assert_pure_kernel leadingOrder_criterion_false
 assert_pure_kernel epsOut_lt_self_iff_needs_range
+assert_pure_kernel ye2023_quoted_threshold_near
+assert_pure_kernel ye2023_quoted_threshold_not_four_digits
+assert_pure_kernel ye2023_Htype_intervals_in_derived_band
+assert_pure_kernel ye2023_Htype_intervals_distill
+assert_pure_kernel node_record_interval_misses_ye2023_values
+
+-- Helper lemmas, guarded so that every theorem in the module carries a guard.
+assert_pure_kernel bitWeight_mem_range
+assert_pure_kernel bkThreshold_mem_Ioo
+assert_pure_kernel cardanoZ_mem_Ioo
+assert_pure_kernel continuous_epsOutRatio
+assert_pure_kernel continuous_successProb
+assert_pure_kernel cubeRoot_mul
+assert_pure_kernel cubeRoot_nonneg
+assert_pure_kernel cubeRoot_of_pow_three
+assert_pure_kernel cubeRoot_pow_three
+assert_pure_kernel epsOut_bkThreshold
+assert_pure_kernel epsOut_denom_pos
+assert_pure_kernel epsOut_eq_cube_mul_ratio
+assert_pure_kernel epsOutRatio_zero
+assert_pure_kernel epsOut_sub_self_eq_mul_sign
+assert_pure_kernel iterate_bkThreshold
+assert_pure_kernel iterate_mem_above
+assert_pure_kernel iterate_mem_below
+assert_pure_kernel magicStateErrorRateThreshold_real
+assert_pure_kernel mem_Ioo_of_mem_bracket
+assert_pure_kernel oddWeightMass_pos
+assert_pure_kernel one_le_add_inv
+assert_pure_kernel prefactor_pos
+assert_pure_kernel seven_lt_cardanoSum
+assert_pure_kernel sexticInEps_eq_zero_iff
+assert_pure_kernel sexticInEps_hi
+assert_pure_kernel sexticInEps_lo
+assert_pure_kernel signFunction_bkThreshold
+assert_pure_kernel sq_mem_Ioo
+assert_pure_kernel successProb_pos
+assert_pure_kernel thresholdSextic_eq_zero_iff
+assert_pure_kernel two_lt_cardanoW
 
 end PhysProof.MagicStateDistillation

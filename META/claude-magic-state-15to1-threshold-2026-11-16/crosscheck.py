@@ -55,3 +55,10 @@ print("0.1415 - eps* =", 0.1415 - eps_star)
 print("eps_out(0.1415) - 0.1415 =", float(eps_out(F(1415, 10000)) - F(1415, 10000)))
 print("eps_out(0.15) =", float(eps_out(F(15, 100))), " vs 35*0.15^3 =", 35 * 0.15**3)
 print("1/sqrt(35) =", 1 / math.sqrt(35))
+# Repair round: Ye et al., PRL 131, 210603 (2023), arXiv:2305.15972 (abstract v2) values.
+print("0.859 - (1 - eps*) =", 0.859 - (1 - eps_star), "(< 5e-4: three digits; >= 4.8e-4: not four)")
+for label, f, s in [("|A^pi/4>_L", 0.8771, 0.0009), ("|H>_L", 0.9090, 0.0009), ("|T>_L", 0.8890, 0.0010)]:
+    lo_e = 1 - (f - s)
+    print(label, "interval", (f - s, f + s), "1-sigma lower edge minus (1 - eps*) =", (f - s) - (1 - eps_star),
+          " eps_out(1-(F-s)) < 1-(F-s):", float(eps_out(F(round(lo_e * 10000), 10000))) < lo_e,
+          " upper edge reaches the node record lower edge 0.94:", f + s >= 0.94)
