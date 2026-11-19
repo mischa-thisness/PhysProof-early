@@ -1,0 +1,48 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+.scratch-work/MutantsA.lean:46:50: error: unsolved goals
+α m r : ℝ
+hm : m ≠ 0
+hr : r ≠ 0
+hα : α ≠ 0
+⊢ -(m ^ 2 * r ^ 2 * α ^ 2) = -(m ^ 2 * r ^ 2 * α ^ 2 * 4)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+.scratch-work/MutantsA.lean:57:50: error: unsolved goals
+α m r : ℝ
+hm : m ≠ 0
+hr : r ≠ 0
+hα : α ≠ 0
+⊢ -64 - m ^ 2 * r ^ 2 * α ^ 2 * 8 = -(m ^ 2 * r ^ 2 * α ^ 2 * 8)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+.scratch-work/MutantsA.lean:77:2: error: unsolved goals
+case inr
+s : ℝ
+hs : s ≠ 0
+h : ∀ (r : ℝ), 4 * Real.pi * r ^ 2 * (1 / r - 1 / s) * r ^ 2 = 4 * Real.pi * r ^ 3 - 4 * Real.pi / s * r ^ 4
+⊢ s ^ 5 * 16 = s ^ 5 * 20
+.scratch-work/MutantsA.lean:96:2: error: linarith failed to find a contradiction
+a s : ℝ
+ha : 0 < a
+hsa : s ≤ 2 / 100 * a
+hx : s / a ≤ 2 / 100
+he : 1 - s / a ≤ Real.exp (-s / a)
+h1 : (2 - 2 / 100) ^ 2 ≤ (2 - s / a) ^ 2
+h2 : 1 - 2 / 100 ≤ Real.exp (-s / a)
+h3 : (2 - 2 / 100) ^ 2 * (1 - 2 / 100) ≤ (2 - s / a) ^ 2 * Real.exp (-s / a)
+a✝ : (2 - s / a) ^ 2 * Real.exp (-s / a) < 99 / 100 * 2 ^ 2
+⊢ False
+failed

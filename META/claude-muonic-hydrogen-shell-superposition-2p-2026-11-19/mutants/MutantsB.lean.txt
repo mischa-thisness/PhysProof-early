@@ -1,0 +1,57 @@
+import PhysProof.Validation.ParticlePhysics.MuonicHydrogenRadialSuperposition
+
+set_option autoImplicit false
+
+namespace PhysProof.MuonicHydrogen.MutantB
+
+open PhysProof.MuonicHydrogen MeasureTheory Set
+
+-- MUTANT M7: the ball's dent with the sign of r² flipped. Must fail.
+theorem mutant_M7_ball_dent_sign (R : ℝ) (hR : 0 < R) {r : ℝ} (hr : 0 < r) (hrR : r ≤ R) :
+    superposedDent (ballShells R) r = 1 / r - (3 * R ^ 2 + r ^ 2) / (2 * R ^ 3) := by
+  unfold superposedDent
+  rw [integral_ballShells R hR,
+    setIntegral_eq_of_subset_of_forall_sdiff_eq_zero measurableSet_Ioc
+      (Ioc_subset_Ioc_left hr.le)]
+  · rw [setIntegral_congr_fun measurableSet_Ioc (g := fun s => 3 * s ^ 2 / R ^ 3 * (1 / r - 1 / s))
+      (fun s hs => by simp only; rw [shellDent_of_lt hs.1]),
+      ← intervalIntegral.integral_of_le hrR]
+    have h : ∀ s : ℝ, 3 * s ^ 2 / R ^ 3 * (1 / r - 1 / s) =
+        3 / (R ^ 3 * r) * s ^ 2 - 3 / R ^ 3 * s := by
+      intro s
+      rcases eq_or_ne s 0 with rfl | hs
+      · simp
+      · field_simp
+    simp_rw [h]
+    rw [intervalIntegral.integral_sub, intervalIntegral.integral_const_mul,
+      intervalIntegral.integral_const_mul, integral_pow, integral_id]
+    · field_simp
+      ring
+    · exact (continuous_const.mul (continuous_pow 2)).intervalIntegrable _ _
+    · exact (continuous_const.mul continuous_id).intervalIntegrable _ _
+  · intro s hs
+    have hsr : s ≤ r := by
+      by_contra h
+      exact hs.2 ⟨lt_of_not_ge h, hs.1.2⟩
+    rw [shellDent_eq_zero_of_le hsr, mul_zero]
+
+-- MUTANT M8: the exponential proton's ⟨r²⟩ = 6a² in place of 12a². Must fail.
+theorem mutant_M8_dipole_msr (a : ℝ) (ha : 0 < a) :
+    ∫ s, s ^ 2 ∂(dipoleShells a) = 6 * a ^ 2 := by
+  rw [integral_dipoleShells a ha]
+  have h : ∀ s : ℝ, s ^ 2 * Real.exp (-s / a) / (2 * a ^ 3) * s ^ 2 =
+      1 / (2 * a ^ 3) * (s ^ 4 * Real.exp (-s / a)) := fun s => by ring
+  simp_rw [h]
+  rw [integral_const_mul, integral_pow_mul_exp_neg_div 4 ha]
+  simp only [Nat.factorial]
+  field_simp
+  ring
+
+-- MUTANT M9: the moment law at a shell of NEGATIVE radius, through the theorem itself:
+-- the nonnegative-support hypothesis cannot be discharged for δ_{-1}. Must fail.
+example : ∫ r in Ioi (0 : ℝ), 4 * Real.pi * r ^ 2 * superposedDent (Measure.dirac (-1)) r =
+    2 * Real.pi / 3 * ∫ s, s ^ 2 ∂(Measure.dirac (-1 : ℝ)) :=
+  (radial_superposition_moment (Measure.dirac (-1 : ℝ))
+    (by simp [ae_dirac_iff]) (by simpa using integrable_dirac (f := fun s : ℝ => s ^ 2))).2
+
+end PhysProof.MuonicHydrogen.MutantB
