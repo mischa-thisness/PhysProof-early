@@ -1,0 +1,76 @@
+{
+ "id": "quaternions",
+ "title": "Quaternions (ℍ) and unit quaternions",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "ℍ",
+  "Hamilton quaternions",
+  "quaternion number system"
+ ],
+ "match_terms": [
+  "quaternion",
+  "quaternions",
+  "unit quaternion",
+  "unit quaternions"
+ ],
+ "code_terms": [
+  "UnitQuaternion"
+ ],
+ "html": "<p class=\"entry-definition\">The <strong>quaternions</strong> $\\mathbb H$ are the numbers $q=a+bi+cj+dk$ with real $a,b,c,d$ and Hamilton’s rules $i^2=j^2=k^2=ijk=-1$, so $ij=k=-ji$. They form a four-dimensional real associative division algebra that is not commutative. The conjugate is $\\bar q=a-bi-cj-dk$, and $|q|^2=q\\bar q=a^2+b^2+c^2+d^2$ is multiplicative. The unit quaternions form the sphere $S^3$ as a group isomorphic to $SU(2)$, which double-covers the rotation group $SO(3)$. By Frobenius’s theorem $\\mathbb R$, $\\mathbb C$ and $\\mathbb H$ are the only finite-dimensional associative real division algebras.</p>\n<p class=\"entry-scope\">Mathlib’s <code>Quaternion ℝ</code> (ℍ) has a squared norm and a division-ring instance. <code>QuaternionSphere</code> makes its unit sphere a nonabelian analytic Lie group, a concrete fibre for the fibre-bundle modules. The octonion modules also build on ℍ: the octonion automorphisms fixing ℍ pointwise are exactly $(a,b)\\mapsto(a,qb)$ for unit $q$ (<code>quaternionFixerHomeomorph</code>). <code>SU2Sphere</code> implements Hamilton’s product on $\\mathbb R^4$ separately (<code>quatMul</code>) and proves that SU(2) is isomorphic to $S^3$ as a group (<code>mulEquivSphere</code>) and as a space (<code>homeomorphSphere</code>).</p>\n<p class=\"entry-scope\">Under $x\\mapsto a\\,x\\,\\bar b$, SU(2)×SU(2) maps onto SO(4) (<code>quaternionAction_surjective</code>) with kernel exactly the two diagonal signs (<code>quaternionAction_eq_one_iff</code>). No in-tree theorem links <code>quatMul</code> to Mathlib’s ℍ, and Frobenius’s theorem is not formalized in PhysProof.</p>\n<!--P:quaternions--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Unit complex numbers turn the plane; unit quaternions turn three-dimensional space, but each rotation is represented twice, by q and −q, and the order of two turns matters, as with a book turned about two different axes. The picture omits the four-dimensional action of a pair of unit quaternions. Fidelity: 78/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> $q=\\tfrac12(1+i+j+k)$ has $|q|=1$ and $q^3=-1$.</p>\n<p class=\"entry-references\">Source review: <code>SU2Sphere.lean</code>, <code>SpecialUnitaryQuaternionAction.lean</code>, <code>SpecialUnitaryQuaternionSurjective.lean</code>, <code>OctonionQuaternionStabilizer.lean</code>, <code>QuaternionSphere.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Algebra/Quaternion.lean\" target=\"_blank\" rel=\"noopener\">Mathlib Quaternion.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Quaternion\" target=\"_blank\" rel=\"noopener\">Quaternion</a>.</p><p>Related: <a href=\"#complex-numbers\">complex numbers</a> · <a href=\"#su-n\">special unitary group</a> · <a href=\"#spin-group-spinor\">spin group</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+  "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
+  "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean",
+  "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean",
+  "PhysProof/Geometry/FiberBundle/QuaternionSphere.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from what is not formalized."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+  "sources": [
+   "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
+   "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean",
+   "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean",
+   "PhysProof/Geometry/FiberBundle/QuaternionSphere.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Algebra/Quaternion.lean",
+   "https://en.wikipedia.org/wiki/Quaternion"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements, guard lines and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition, plus (repair round, 2026-11-18) a #print axioms listing of every cited repository declaration, elaborated against the main checkout's compiled modules at the same revision (axiom-check.json). The review checks the glossary wording against those sources; it does not rebuild the cited modules, replay their proofs independently or confirm imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "542c62917e2f3390addf57fc600b7e4147dca6f889340621002f4aa0c6010cea",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/division-algebras/reviews/quaternions.json",
+   "sha256": "fe7757972aaa23485cba45e904875656994f862b87ad85fe41356ed9fe5caddc"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+    "sha256": "ee6cba7f09bb52d0c6cff72d0b79869caf7647ff7a09ef6366771397854d5b5f"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
+    "sha256": "777458207f57b4edc468582d44a140a74b8335bca44d6f7850a038817ed49cb7"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean",
+    "sha256": "56da0e0835fe7666c4892f7cf4be0845da4fa61d3a495494b59922d3add1829a"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean",
+    "sha256": "b7ba3e2f610481d32a7e89b88b2b1e8128cfacdd78450f304eb2cf230f6b535a"
+   },
+   {
+    "path": "PhysProof/Geometry/FiberBundle/QuaternionSphere.lean",
+    "sha256": "5751f73bbf469bbcc3b47d58d77e760fd7dd7fc18b8a5ef12d610e914fe79dc6"
+   }
+  ]
+ }
+}

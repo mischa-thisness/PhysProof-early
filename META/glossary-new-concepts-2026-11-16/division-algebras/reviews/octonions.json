@@ -1,0 +1,83 @@
+{
+ "id": "octonions",
+ "entry": {
+  "id": "octonions",
+  "title": "Octonions (𝕆) and the Cayley–Dickson construction",
+  "category": {
+   "id": "sec-math",
+   "title": "Mathematical foundations"
+  },
+  "aliases": [
+   "𝕆",
+   "Cayley numbers",
+   "Cayley–Dickson doubling"
+  ],
+  "match_terms": [
+   "octonion",
+   "octonions",
+   "Cayley–Dickson construction",
+   "Cayley–Dickson product"
+  ],
+  "code_terms": [
+   "Octonion.Space",
+   "Octonion.mul"
+  ],
+  "html": "<p class=\"entry-definition\">The <strong>octonions</strong> $\\mathbb O$ form an eight-dimensional real algebra with unit, conjugation $x\\mapsto\\bar x$ and a positive norm $|x|^2=x\\bar x$ that is multiplicative, $|xy|=|x||y|$, so every nonzero octonion is invertible and there are no zero divisors. The product is neither commutative nor associative, but it is alternative: $x(xy)=(xx)y$ and $(xy)y=x(yy)$. The <strong>Cayley–Dickson construction</strong> doubles an algebra with conjugation: pairs of quaternions with $(a,b)(c,d)=(ac-d^*b,\\,da+bc^*)$ give the octonions. By Hurwitz’s theorem $\\mathbb R,\\mathbb C,\\mathbb H,\\mathbb O$ are the only normed division algebras over $\\mathbb R$.</p>\n<p class=\"entry-scope\"><code>OctonionAutomorphism</code> takes <code>Space</code> $=\\mathbb H\\times\\mathbb H$ with exactly that product as <code>mul</code>; Baez writes $(ac-db^*,\\,a^*d+cb)$, and $(a,b)\\mapsto(a,b^*)$ carries one product to the other. <code>mul</code> is a plain function, neither the componentwise product of pairs nor a Mathlib algebra instance. Proved: dimension 8 (<code>finrank_space</code>), multiplicative norm (<code>normSq_mul</code>), no zero divisors (<code>mul_eq_zero_iff</code>), two-sided inverses (<code>inverse_formula</code>), both alternative laws and an explicit failure of associativity (<code>not_associative</code>). Hurwitz’s theorem is not formalized.</p>\n<!--P:octonions--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Each doubling step buys twice the dimensions and gives up a rule: the quaternions give up commutativity, the octonions give up associativity but keep a multiplicative length, so division still works. The next doubling, the sedenions, loses division as well. The picture says what is lost, not why the norm survives. Fidelity: 80/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> With $\\ell=(0,1)$: $(ij)\\ell=(0,k)$ but $i(j\\ell)=(0,-k)$.</p>\n<p class=\"entry-references\">Source review: <code>OctonionAutomorphism.lean</code>; <a href=\"https://math.ucr.edu/home/baez/octonions/node5.html\" target=\"_blank\" rel=\"noopener\">Baez, The Octonions §2.2</a>; <a href=\"https://en.wikipedia.org/wiki/Cayley%E2%80%93Dickson_construction\" target=\"_blank\" rel=\"noopener\">Cayley–Dickson construction</a>; <a href=\"https://en.wikipedia.org/wiki/Octonion\" target=\"_blank\" rel=\"noopener\">Octonion</a>.</p><p>Related: <a href=\"#complex-numbers\">complex numbers</a> · <a href=\"#normed-space\">normed space</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from what is not formalized."
+  },
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+   "sources": [
+    "https://math.ucr.edu/home/baez/octonions/node5.html",
+    "https://en.wikipedia.org/wiki/Cayley%E2%80%93Dickson_construction",
+    "https://en.wikipedia.org/w/index.php?title=Cayley%E2%80%93Dickson_construction&action=raw",
+    "https://en.wikipedia.org/wiki/Octonion"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements, guard lines and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition, plus (repair round, 2026-11-18) a #print axioms listing of every cited repository declaration, elaborated against the main checkout's compiled modules at the same revision (axiom-check.json). The review checks the glossary wording against those sources; it does not rebuild the cited modules, replay their proofs independently or confirm imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+    "sha256_if_local": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; Space (line 33); mul (line 36); one (line 40); normSq (line 43); finrank_space (line 45); conj (line 70); mul_conj (line 72); normSq_mul (line 94); mul_eq_zero_iff (line 103); inverse_formula (line 86); not_associative (line 109); left_alternative (line 116); right_alternative (line 119)",
+    "supports": "Space := Quaternion ℝ × Quaternion ℝ; mul x y = (x.1*y.1 − star y.2 * x.2, y.2*x.1 + x.2*star y.1), named mul because the product type already has componentwise multiplication (header); finrank 8; x·conj x = normSq x • one; multiplicative normSq; no zero divisors; explicit inverse; nonassociativity witness on (i,0),(j,0),(0,1); left and right alternative laws. The repair-round #print axioms (axiom-check.json) lists only propext, Classical.choice and Quot.sound for all thirteen cited names. [guards in this file: assert_pure_kernel normSq_mul, inverse_formula, not_associative, left_alternative, right_alternative; no guard Space, mul, one, normSq, finrank_space, conj, mul_conj, mul_eq_zero_iff; no guard in PhysProof/ names finrank_space, mul_eq_zero_iff, mul_conj, conj]"
+   },
+   {
+    "path_or_url": "https://math.ucr.edu/home/baez/octonions/node5.html",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "section 2.2 The Cayley-Dickson Construction",
+    "supports": "Quaternion-case product (a,b)(c,d) = (ac − db*, a*d + cb), conjugation (a,b)* = (a*, −b); an octonion is a pair of quaternions; ℝ, ℂ, ℍ, 𝕆 are normed division algebras; 𝕆 is neither commutative nor associative."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Cayley%E2%80%93Dickson_construction",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "lead; synopsis; quaternions section",
+    "supports": "Doubling sequence with twice the dimension at each step, losing order, commutativity, associativity and then alternativity; zero divisors first appear at the sedenions; slight variations of the formula give the same structures."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/w/index.php?title=Cayley%E2%80%93Dickson_construction&action=raw",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "raw wikitext, Synopsis and Quaternions sections",
+    "supports": "Verbatim formula (a,b)(c,d) = (ac − d^*b, da + bc^*) and (a,b)^* = (a^*, −b), which is character for character PhysProof's mul."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Octonion",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "lead; properties; automorphisms",
+    "supports": "Eight-dimensional normed division algebra over ℝ, noncommutative, nonassociative, alternative; pairs of quaternions via Cayley–Dickson; Hurwitz: ℝ, ℂ, ℍ, 𝕆 are the only normed division algebras."
+   }
+  ],
+  "findings": "New entry. Convention cross-check: PhysProof's mul is verbatim the formula in the fetched raw wikitext of the Cayley–Dickson construction article; Baez's §2.2 formula differs, and the real-linear bijection (a,b) ↦ (a, b*) maps PhysProof's product to Baez's: φ(xy) = (ac − d*b, a*d* + cb*) = φ(x)·_Baez φ(y), using conj(pq) = conj q conj p. This agrees with the module header ('the second quaternion is conjugated relative to Baez's displayed convention'). validate-fragments.py re-checks the identity in exact rational arithmetic, with a negative control (the identity map in place of φ fails). The intertwining is the reviewer's hand check, not an in-tree theorem, and the page does not call it one. No Hurwitz theorem and no Moufang identities are formalized in PhysProof/ at the base revision; the pinned Mathlib has no octonion type (it mentions octonions only in comments). Imaginary octonions are not given their own scope sentence here; OctonionImaginaryAction is cited by the g2 entry. Repair round (2026-11-18): an independent review found that the first version of this receipt said all cited OctonionAutomorphism declarations are guarded, which is false for finrank_space, mul_eq_zero_iff, mul_conj and conj (and for the definitions Space, mul, one, normSq). The guard statement is now generated from the file's guard lines and checked by validate-fragments.py; the page's claims about those theorems rest on the repair-round #print axioms listing instead.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}
