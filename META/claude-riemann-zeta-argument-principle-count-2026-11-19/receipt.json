@@ -8,13 +8,14 @@
  "files": [
   {
    "path": "PhysProof/Analysis/ComplexAnalysis/Residues/ZetaZeroCounting.lean",
-   "sha256": "231ef796736880c96fe079c54515819697c58000024cd2d96f367630c784545a",
-   "lines": 396
+   "sha256": "af316b46ef15737e3f9d1a6a477726ffebafee155024c16083e213ec24da8403",
+   "lines": 402
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-riemann-zeta-argument-principle-count-2026-11-19 PhysProof/Analysis/ComplexAnalysis/Residues/ZetaZeroCounting.lean",
+   "stage": "repair round (docstring-only changes), re-run on the repaired file",
    "exit_code": 0,
    "warning_or_error_lines": 0,
    "output_tail": "'PhysProof.ZetaZeroCounting.rectangleIntegral'_logDeriv_riemannZeta_of_one_lt_re' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ZetaZeroCounting.rectangleIntegral'_logDeriv_riemannZeta_square_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ZetaZeroCounting.not_forall_rectangleIntegral'_logDeriv_riemannZeta_eq_zeros' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ZetaZeroCounting.riemannZeta_ne_zero_on_border_with_pole' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
@@ -23,7 +24,8 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/ZetaMutants.lean (after the same file was checked with --olean; mutant file untracked, contents in controls[].mutant_source)",
    "exit_code": 1,
    "expected": "nonzero: every mutant must fail",
-   "output_tail": ".scratch-work/ZetaMutants.lean:3:0: warning: The module doc-string for a file should be the first command after the imports\nand any necessary `set_option` commands.\nPlease, add a module doc-string (`/-! ... -/`) before `noncomputable section`.\n\nHint: Type `m(odule docstring) + [tab]` to insert a template via snippet.\n\nNote: This linter can be disabled with `set_option linter.style.header false`\n.scratch-work/ZetaMutants.lean:15:13: error: unsolved goals\nδ : ℝ\nleft✝ : ∀ p ∈ (-↑δ - ↑δ * I + 1).Rectangle (↑δ + ↑δ * I + 1), riemannZeta p ≠ 0\nh : RectangleIntegral' (logDeriv riemannZeta) (-↑δ - ↑δ * I + 1) (↑δ + ↑δ * I + 1) = -1\n⊢ False\n.scratch-work/ZetaMutants.lean:28:52: error: unsolved goals\nz w : ℂ\nhzw_re : z.re ≤ w.re\nhzw_im : z.im ≤ w.im\nhone : 1 ∉ RectangleBorder z w\nhzero : ∀ p ∈ RectangleBorder z w, riemannZeta p ≠ 0\n⊢ 1 ∉ z.Rectangle w\n.scratch-work/ZetaMutants.lean:41:66: error: Tactic `assumption` failed\n\nz w : ℂ\nhzw_re : z.re ≤ w.re\nhzw_im : z.im ≤ w.im\nhzero : ∀ p ∈ RectangleBorder z w, riemannZeta p ≠ 0\n⊢ 1 ∉ RectangleBorder z w\n.scratch-work/ZetaMutants.lean:45:65: error: unsolved goals\n⊢ False"
+   "output_tail": ".scratch-work/ZetaMutants.lean:3:0: warning: The module doc-string for a file should be the first command after the imports\nand any necessary `set_option` commands.\nPlease, add a module doc-string (`/-! ... -/`) before `noncomputable section`.\n\nHint: Type `m(odule docstring) + [tab]` to insert a template via snippet.\n\nNote: This linter can be disabled with `set_option linter.style.header false`\n.scratch-work/ZetaMutants.lean:15:13: error: unsolved goals\nδ : ℝ\nleft✝ : ∀ p ∈ (-↑δ - ↑δ * I + 1).Rectangle (↑δ + ↑δ * I + 1), riemannZeta p ≠ 0\nh : RectangleIntegral' (logDeriv riemannZeta) (-↑δ - ↑δ * I + 1) (↑δ + ↑δ * I + 1) = -1\n⊢ False\n.scratch-work/ZetaMutants.lean:28:52: error: unsolved goals\nz w : ℂ\nhzw_re : z.re ≤ w.re\nhzw_im : z.im ≤ w.im\nhone : 1 ∉ RectangleBorder z w\nhzero : ∀ p ∈ RectangleBorder z w, riemannZeta p ≠ 0\n⊢ 1 ∉ z.Rectangle w\n.scratch-work/ZetaMutants.lean:41:66: error: Tactic `assumption` failed\n\nz w : ℂ\nhzw_re : z.re ≤ w.re\nhzw_im : z.im ≤ w.im\nhzero : ∀ p ∈ RectangleBorder z w, riemannZeta p ≠ 0\n⊢ 1 ∉ RectangleBorder z w\n.scratch-work/ZetaMutants.lean:45:65: error: unsolved goals\n⊢ False",
+   "note": "mutant check from the first round; the repair round changed only docstrings, so the mutants were not re-run"
   }
  ],
  "axioms": {
@@ -89,19 +91,22 @@
    "name": "rectangleIntegral'_logDeriv_riemannZeta_of_one_lt_re",
    "kind": "positive, independent route",
    "expected": "for 1 < z.re, 1 < w.re: integral = 0 by Cauchy (HolomorphicOn.vanishesOnRectangle) and count side (zero sum - [1 in R]) = 0 by Dirichlet nonvanishing, neither using the argument principle",
-   "observed": "proved; kernel axioms propext/Classical.choice/Quot.sound; concrete example corners 2 and 3+I gives 0"
+   "observed": "proved; kernel axioms propext/Classical.choice/Quot.sound; concrete example corners 2 and 3+I gives 0",
+   "note": "the only control whose two sides are computed without the argument principle"
   },
   {
    "name": "rectangleIntegral'_logDeriv_riemannZeta_square_one",
-   "kind": "positive (pole term activates)",
+   "kind": "positive (pole term activates); an instance of the main theorem, not an independent computation",
    "expected": "for all sufficiently small delta > 0 (eventually in nhdsGT 0, no explicit delta), Square 1 delta has no zeros of zeta and the integral is -1",
-   "observed": "proved"
+   "observed": "proved",
+   "note": "its proof applies rectangleIntegral'_logDeriv_riemannZeta (hence rectangleIntegral'_logDeriv_eq_finsum_order), so the -1 is not separate evidence for the sign of the pole term"
   },
   {
    "name": "not_forall_rectangleIntegral'_logDeriv_riemannZeta_eq_zeros",
    "kind": "negative, in-kernel refutation of the naive variant",
    "expected": "the main identity without the - [1 in R] term is false as a universal statement",
-   "observed": "proved: on a zero-free square around 1 the integral is -1 and the zero sum is 0; fails on value (-1 = 0), not on a type"
+   "observed": "proved: on a zero-free square around 1 the integral is -1 and the zero sum is 0; fails on value (-1 = 0), not on a type",
+   "note": "the -1 it uses comes from control 2, hence from the main theorem; the refutation is still a kernel-checked theorem"
   },
   {
    "name": "riemannZeta_ne_zero_on_border_with_pole",
@@ -111,25 +116,25 @@
   },
   {
    "name": "mutant_pole_counts_plus_one",
-   "kind": "mutant (flip sign of pole term)",
+   "kind": "mutant (flip sign of pole term): fails on value (-1 = 1)",
    "expected": "must fail",
    "observed": "error: unsolved goals ... h : RectangleIntegral' ... = -1 |- False (line 15)"
   },
   {
    "name": "mutant_no_pole_term",
-   "kind": "mutant (drop pole term), attempted from the main theorem",
+   "kind": "proof-route mutant (drop pole term), attempted from the main theorem: a failed proof, not by itself a refutation; the variant's falsity is proved separately in the kernel by control 3",
    "expected": "must fail",
    "observed": "error: unsolved goals ... |- 1 not in z.Rectangle w (line 28); this residual is false in general (control 3)"
   },
   {
    "name": "mutant_drop_hone",
-   "kind": "mutant (drop hypothesis hone)",
+   "kind": "proof-route mutant: shows hone is not derivable from the other hypotheses (control 4), not that the variant is false; the hone-free statement is neither proved nor refuted here",
    "expected": "must fail",
    "observed": "error: Tactic assumption failed ... |- 1 not in RectangleBorder z w (line 41); hzero cannot supply it (control 4)"
   },
   {
    "name": "mutant_double_pole",
-   "kind": "mutant (order -2 at 1)",
+   "kind": "mutant (order -2 at 1): fails on value (-1 = -2)",
    "expected": "must fail",
    "observed": "error: unsolved goals |- False (line 45)"
   }
@@ -164,9 +169,29 @@
   "Only axis-parallel rectangles; the integral is the ported RectangleIntegral' (four interval integrals, normalized by 1/2 pi i).",
   "Control 2 is an eventually-statement in delta with no explicit size (Mathlib's riemannZeta_eventually_ne_zero_nhds_one is non-quantitative).",
   "Not examined: whether the identity fails when 1 lies on the border (control 4 only shows the hypothesis fails there).",
-  "The 'if 1 in Rectangle z w' term uses the classical Decidable instance (open scoped Classical in)."
+  "The 'if 1 in Rectangle z w' term uses the classical Decidable instance (open scoped Classical in).",
+  "Control 2 is an instance of the main theorem and control 3 rests on control 2, so neither is independent evidence for the pole term; only control 1 avoids the argument principle.",
+  "Of the four scratch mutants, only M1 and M4 fail on value; M2 and M3 are failed proof routes (M2 is refuted separately by control 3, M3 is not refuted)."
  ],
- "uncertainty": "Low. All statements are kernel-checked against main's build at 2bba46ffd with the lakefile options; the only dependency on new in-tree code is ArgumentPrinciple.lean (wave 3, on main). The first three live-feed events carry --plg-conf values 4,4,3 typed on a 1-5 scale by mistake; a calibration event corrects them.",
- "events_emitted": 11,
- "events_note": "counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation_id; 10 authored + 1 auto-generated 'figure' event emitted by emit.sh after the 'proved' event"
+ "uncertainty": "Low. All statements are kernel-checked against main's build at 2bba46ffd with the lakefile options; the only dependency on new in-tree code is ArgumentPrinciple.lean (wave 3, on main). The first three live-feed events carry --plg-conf values 4,4,3 typed on a 1-5 scale by mistake; calibration event 30efb32a corrects them. A reviewer's informal numeric estimate for Rectangle (1-I) (2+I), with 1 on the left edge, gave about -0.32; I did not reproduce it and nothing in this module depends on it.",
+ "events_emitted": 14,
+ "events_note": "counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation_id: 10 authored in round 1, 1 auto-generated figure event after the proved event, and 3 authored in the repair round (explain 9c2af2e3, discovery cdc5acb3, pattern 3697a368)",
+ "review_repairs": [
+  {
+   "issue": "struggle event 0cf5779c said that with 1 on the border the counting rule breaks and a count would be off by one",
+   "fix": "withdrawn by explain event 9c2af2e3 (depth 1): the kernel shows only that hzero holds on the border of Rectangle 1 (2+I), 1 lies on that border, and the order there is -1; the identity's value with the pole on the border is not examined"
+  },
+  {
+   "issue": "commit 967735260 and discovery event 9b09b19c call all four mutants failures on value/content",
+   "fix": "mutant entries relabelled above; discovery event cdc5acb3 corrects the feed; only M1 and M4 fail on value. The commit message itself cannot be rewritten (no force-push); the repair commit message records the correction"
+  },
+  {
+   "issue": "commit 2f4904c83 says the two border clauses are both needed",
+   "fix": "module header now says control 4 shows only that hzero does not imply hone, not that the identity fails without hone; the repair commit message records this"
+  },
+  {
+   "issue": "control 2 could be read as independent evidence for the pole sign",
+   "fix": "module header and docstrings of controls 2 and 3 now say control 2 is an instance of the main theorem; pattern event 3697a368"
+  }
+ ]
 }

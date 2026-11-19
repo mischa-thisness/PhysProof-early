@@ -46,7 +46,9 @@ the pinned Mathlib for `MeromorphicOn riemannZeta`, `MeromorphicAt riemannZeta` 
 `hzero` alone does not keep the pole off the border. Mathlib's junk value at the pole is
 `ζ 1 = (γ - log (4π)) / 2` (`riemannZeta_one`), which is nonzero (`riemannZeta_one_ne_zero`). The
 generic theorem needs order `0` on the border, and the order at `1` is `-1`. So `hone` is a
-separate hypothesis; control 4 exhibits a rectangle where `hzero` holds and `hone` fails.
+separate hypothesis; control 4 exhibits a rectangle where `hzero` holds and `hone` fails. That
+shows only that `hzero` does not imply `hone`. It does not show that the identity fails without
+`hone`: the value of the integral when `1` lies on the border is not examined here.
 
 ## Controls (end of file)
 
@@ -60,11 +62,13 @@ separate hypothesis; control 4 exhibits a rectangle where `hzero` holds and `hon
    (the eventually-filter `𝓝[>] 0`; no explicit `δ` is given), the square of half-side `δ`
    centred at `1` (`Square 1 δ` in `Rectangle.lean`) contains no zero of `ζ`, and the integral
    over it is `-1`: the pole alone. The zero-free square comes from Mathlib's non-quantitative
-   `riemannZeta_eventually_ne_zero_nhds_one`.
+   `riemannZeta_eventually_ne_zero_nhds_one`. The value `-1` is an instance of the main theorem
+   (the proof applies `rectangleIntegral'_logDeriv_riemannZeta`), not an independent computation,
+   so it is not separate evidence for the sign of the pole term.
 3. `not_forall_rectangleIntegral'_logDeriv_riemannZeta_eq_zeros` (negative): the variant of the
    main theorem without the `- [1 ∈ R]` term is false as a universal statement. On a square of
-   control 2 every hypothesis holds, the integral is `-1`, and the zero sum is `0`. The mutant
-   fails on its value (`-1 = 0`), not on a type.
+   control 2 every hypothesis holds, the integral is `-1` (via control 2, hence via the main
+   theorem), and the zero sum is `0`. The mutant fails on its value (`-1 = 0`), not on a type.
 4. `riemannZeta_ne_zero_on_border_with_pole` (negative): on the rectangle with corners `1` and
    `2 + i` every border point has `ζ p ≠ 0` (all have `re p ≥ 1`; Mathlib's
    `riemannZeta_ne_zero_of_one_le_re` covers the junk value at `1`), while `1` lies on that border
@@ -297,7 +301,8 @@ example : RectangleIntegral' (logDeriv riemannZeta) 2 (3 + I) = 0 :=
 the square of half-side `δ` centred at `1` (`Square 1 δ`) contains no zero of `ζ`, and the
 normalized integral of `ζ'/ζ` over it is `-1`: the simple pole at `1`, counted negatively. The
 zero-free square comes from Mathlib's `riemannZeta_eventually_ne_zero_nhds_one`, which gives no
-size. -/
+size. The `-1` is an instance of the main theorem `rectangleIntegral'_logDeriv_riemannZeta`, not an
+independent computation. -/
 theorem rectangleIntegral'_logDeriv_riemannZeta_square_one :
     ∀ᶠ δ : ℝ in 𝓝[>] 0,
       (∀ p ∈ Rectangle (-(δ : ℂ) - δ * I + 1) ((δ : ℂ) + δ * I + 1), riemannZeta p ≠ 0) ∧
@@ -324,7 +329,8 @@ theorem rectangleIntegral'_logDeriv_riemannZeta_square_one :
 
 /-- Control 3 (negative): the variant of `rectangleIntegral'_logDeriv_riemannZeta` without the
 pole term `- [1 ∈ R]` is false as a statement about all rectangles. On a small square of
-control 2 every hypothesis holds, the integral is `-1` and the zero sum is `0`. -/
+control 2 every hypothesis holds, the integral is `-1` (from control 2, hence from the main
+theorem) and the zero sum is `0`. -/
 theorem not_forall_rectangleIntegral'_logDeriv_riemannZeta_eq_zeros :
     ¬ ∀ z w : ℂ, z.re ≤ w.re → z.im ≤ w.im → (1 : ℂ) ∉ RectangleBorder z w →
       (∀ p ∈ RectangleBorder z w, riemannZeta p ≠ 0) →
