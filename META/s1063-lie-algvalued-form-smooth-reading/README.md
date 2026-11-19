@@ -53,12 +53,14 @@ Two scope facts follow from the same definitions:
 
 ## What is proved
 
-File: `LieFormContinuityReading.lean` (namespace `PhysProof.S1063LieFormSmooth`, 63
-declarations). Exactly 57 of them are pure kernel: `#print axioms` shows only `propext`,
+File: `LieFormContinuityReading.lean` (namespace `PhysProof.S1063LieFormSmooth`, 74
+declarations). Exactly 61 of them are pure kernel: `#print axioms` shows only `propext`,
 `Classical.choice` and `Quot.sound`, and each has an `assert_pure_kernel` guard. The remaining
-6 use a project axiom. They are disclosed below, and each is pinned by a `#guard_msgs` check
+13 use a project axiom. They are disclosed below, and each is pinned by a `#guard_msgs` check
 on its `#print axioms` output. The file imports `PhysProof.Util.AssertPureKernel`, not
-`AxiomCarriers` or `AssertNativeCount`.
+`AxiomCarriers` or `AssertNativeCount`. Besides `Curvature`, it imports the in-tree modules
+`CrossChartLift` (for `CrossChartWitness.trivBundle`) and `HorizontalLiftGap` (for
+`canonicalConnection`), both used only in Part F.
 
 | Declaration | Statement (informal) |
 |---|---|
@@ -85,12 +87,14 @@ on its `#print axioms` output. The file imports `PhysProof.Util.AssertPureKernel
 | `step_continuous_indiscrete`, `step_continuous_discrete_base` | Twins: `θ` is continuous into indiscrete `ℝ`, and out of discrete `ℝ`. |
 | `nat_form1_coeff_continuous`, `linIndForm1_zero_field_coeff_continuous` | Twins: on the discrete base `ℕ` every coefficient is continuous; along the zero vector field the fibre-linear form's coefficient is `0`. |
 | `stepForm1_not_linear`, `stepForm2_not_antisymm` | Twins: the constant step forms violate the in-tree structure fields, so the structure inhabitants use `linIndForm1` and `areaIndForm2`. |
+| `ind_preimage_Iio_half`, `ind_not_continuous_of_not_isClosed` (engine, closed-set dual), `not_isClosed_Ioi_zero` | The preimage of `(-∞, 1/2)` under `1_U` is `Uᶜ`; so if `U` is not closed, `1_U` is not continuous; `(0, ∞)` is not closed in `ℝ`. This is what lets an OPEN patch carry a jump (Part F). |
+| `constSection` | The constant gauge `x ↦ (x, 1)` over any `U ⊆ ℝ` in the in-tree trivial bundle `CrossChartWitness.trivBundle`, as an in-tree `PrincipalBundle.LocalSection`. |
 
 Concrete instances (inline `example`s): the step coefficient at `G = Multiplicative ℝ`, its
 values `1` at `p = 0` and `0` at `p = -1`, the two opaque-level incompatibilities at
 `G = Multiplicative ℝ`, the antisymmetric restricted shape at `ℝ`, and `¬ DiscreteTopology ℝ`.
 
-**These six use a project axiom (disclosed and pinned):**
+**These thirteen use a project axiom (disclosed and pinned):**
 
 | Declaration | Axiom | Statement |
 |---|---|---|
@@ -100,6 +104,15 @@ values `1` at `p = 0` and `0` at `p = -1`, the two opaque-level incompatibilitie
 | `placeholder2_does_not_entail_continuity` | `PhysProof.LieAlgValued2FormIsSmooth.placeholder` | The 2-form analogue. |
 | `discontinuousLieAlgValued2Form` | same | An inhabitant of the in-tree `LieAlgValued2Form G ℝ`, built from `areaIndForm2 G [0, ∞)`. |
 | `lieAlgValued2Form_discontinuous_exists` | same | Its coefficient on `coordVec 0 p`, `coordVec 1 p` is discontinuous. |
+| `curvatureForm_apply_eq_zero`, `curvatureForm_coeff_continuous` (Part E) | `PhysProof.LieAlgValued2FormIsSmooth.placeholder`, through the definition of `CurvatureForm` only | With the zero bracket placeholder, the in-tree `CurvatureForm PB ω` is identically zero, so every coefficient along any families of tangent vectors is continuous, for every bundle and connection. (The in-tree `CurvatureForm.is_horizontal` docstring already says this in prose; that theorem proves it under a verticality hypothesis it does not use.) |
+| `localFieldStrength_apply_eq_zero`, `localFieldStrength_coeff_continuous` (Part E) | same, through the definition of `localFieldStrength` | The in-tree `localFieldStrength PB ω U σ` is identically zero on and off `U`, for every bundle, connection, set `U` (open or not) and section, so every coefficient is continuous. Its "zero off `U`" branch has the indicator shape, but its value on `U` is also `0`, so the shape is latent. |
+| `localGaugePotential_trivBundle_coeff_eq` (Part F) | `PhysProof.LieAlgValued1FormIsSmooth.placeholder`, through the definitions of `localGaugePotential` and `canonicalConnection` | For every `G` and `U ⊆ ℝ`: the coefficient of the in-tree `ConnectionForm.localGaugePotential` of the in-tree `HorizontalLiftGap.canonicalConnection` on `trivBundle`, in the gauge `constSection G U`, along the tangent vector with all coordinates `1`, is `1_U`. |
+| **`localGaugePotential_trivBundle_coeff_not_continuous`** (Part F) | same | A live in-tree discontinuity: over the OPEN half-line `U = (0, ∞)` that coefficient jumps at `0`. Its `smooth` field is the axiom. |
+| `localGaugePotential_trivBundle_univ_coeff_continuous` (Part F, twin of M8) | same | In the global gauge (`U = univ`) the same coefficient is the constant `1`, so the jump comes from the patch boundary. |
+
+In each of the seven Part E/F rows the axiom does no work in the proof (each proof is `rfl`, a
+case split ending in `rfl` or `simp`, or a rewrite by those); `#print axioms` lists it because
+the in-tree definitions fill their `smooth` fields with it.
 
 ### The mechanism in one paragraph
 
@@ -120,30 +133,54 @@ no such jump.
    make the environment inconsistent. The "proof" the docstrings promise does not exist.
 2. **What an honest retirement can do instead.** (a) Remove the axioms and make `smooth` a
    genuine field with no default. Every constructor of `LieAlgValued1Form` /
-   `LieAlgValued2Form` then has to prove it. The in-tree constructors include
-   `maurerCartan` (`Connection.lean:373`), `localGaugePotential` (`Connection.lean:529`),
-   `LieAlgValued2Form.zero` (`Curvature.lean:332`), the `Neg` instance (`Curvature.lean:342`),
-   `CurvatureForm` (`Curvature.lean:371`) and `localFieldStrength` (`Curvature.lean:474`). Their continuity is not
-   verified here. (b) Keep the opaques with no content (the current state). That is consistent,
+   `LieAlgValued2Form` then has to prove it. The in-tree constructors include (the list is not
+   exhaustive: the 1-form `smooth` field has a default, so any constructor that omits it uses
+   the axiom too) `maurerCartan` (`Connection.lean:373`), `localGaugePotential`
+   (`Connection.lean:529`), `canonicalForm` (`HorizontalLiftGap.lean:120`), the form inside
+   `gaugeActionOnConnection` (`GaugeTransformation.lean:438`), `LieAlgValued2Form.zero`
+   (`Curvature.lean:332`), the `Neg` instance (`Curvature.lean:342`), `CurvatureForm`
+   (`Curvature.lean:371`) and `localFieldStrength` (`Curvature.lean:474`). Checked here:
+   `CurvatureForm` and `localFieldStrength` are identically zero, so they would pass a
+   coefficient-continuity reading (Part E); `localGaugePotential` would FAIL it for at least
+   one in-tree input (Part F), so under option (a) its definition, not only its proof, would
+   have to change (for example to a form on the subtype `U`). The others are not checked. (b) Keep the opaques with no content (the current state). That is consistent,
    but the `smooth` fields then certify nothing. (c) The route this package refutes is
    "define the opaque as smoothness and prove the axiom". It is refuted for every definition
    with continuity content at some non-discrete base. (d) The charter plan
    (`MathLibDebt.lean:631-650`) re-types `TangentData` onto Mathlib's `TangentSpace` and
    replaces the Prop with a `ContMDiff` predicate. That is option (a) under new types. If it
    also keeps an axiom over all maps, the same objection applies by inspection (not checked).
-3. **The tree already builds forms of the refuted shape** (prose, not kernel-checked).
-   `localGaugePotential` (`Connection.lean:529-544`) and `localFieldStrength`
-   (`Curvature.lean:474`) are defined on all of `M` as "pull back through the section on `U`,
-   `0` off `U`". That is the indicator shape. Under a continuity reading their `smooth` fields
-   would fail whenever the pulled-back coefficients do not tend to `0` at the boundary of `U`
-   (no condition arises when `U` is clopen). In textbook geometry a local gauge potential is a form on `U` only. No principal
-   bundle, connection form or section is instantiated here, so whether a particular in-tree
-   instance is discontinuous is not checked.
+3. **The tree builds one live form of the refuted shape, and one latent one** (kernel-checked,
+   Parts E and F). `localGaugePotential` (`Connection.lean:529-544`) and `localFieldStrength`
+   (`Curvature.lean:474`) are both defined on all of `M` as "pull back through the section on
+   `U`, `0` off `U`", the indicator shape. They differ in what sits on `U`:
+   * `localFieldStrength` is **latent**. While `LieAlgebraOf.bracket` is the zero placeholder
+     and `CurvatureForm` has no `dω` term, its value on `U` is also `0`, so it is the zero form
+     and every coefficient is continuous (`localFieldStrength_coeff_continuous`, for every
+     bundle, connection, `U` and section). It would become a live instance only once a `dω`
+     term or a non-zero bracket lands. (An earlier version of this README and a live-feed event
+     said it "would generally fail at the boundary of `U`"; that was wrong for the current tree.)
+   * `localGaugePotential` is **live**. With the in-tree `trivBundle`, `canonicalConnection` and
+     the constant gauge over the open patch `(0, ∞)`, its coefficient along a unit-coordinate
+     tangent vector is `1_{(0,∞)}`, which jumps at `0`
+     (`localGaugePotential_trivBundle_coeff_not_continuous`), while the axiom supplies its
+     `smooth` field. In general it is discontinuous at boundary points of `U` where the
+     pulled-back coefficients do not tend to `0` (prose; only the instance above is checked).
+   In textbook geometry a local gauge potential is a form on `U` only; the jump comes from the
+   in-tree extension by zero, not from the connection or the gauge (in the global gauge the
+   coefficient is constant, `localGaugePotential_trivBundle_univ_coeff_continuous`).
 4. **Physically.** A gauge potential `A_μ(x)` whose components jump across a wall is a
    legitimate value of the in-tree type `LieAlgValued1Form G ℝ`
    (`discontinuousLieAlgValued1Form`), and the axiom supplies its `smooth` field. Read as
    smoothness, the axiom would say every such configuration is a smooth field, which is false. With the opaque
-   left opaque, the axiom says nothing of the kind and stays consistent.
+   left opaque, the axiom says nothing of the kind and stays consistent. What a jump does to
+   the field strength is not formalized here, and no source is cited for it. Heuristically
+   (uncited): a jump only in the component normal to the wall is pure gauge in the
+   distributional sense (`A = θ(x) c dx = d(x θ(x) c)` for a constant `c`, so `F = 0`), so a
+   jump alone does not force curvature on the wall; only tangential jumps would. On a genuine
+   1-dimensional base every 2-form vanishes, so the 1-form witnesses on `ℝ` carry no curvature.
+   (The in-tree `TangentData ℝ` has coordinates `ℕ → ℝ`, so the in-tree 2-form type on `ℝ` does
+   not enforce that; `areaIndForm2` is a non-zero in-tree 2-form on `ℝ`.)
 
 ## What is NOT proved
 
@@ -161,11 +198,23 @@ no such jump.
   topology in the tree, so the docstring's `Smooth (uncurry apply)` cannot be stated as
   written. It is addressed through its consequence, continuity, for every pair of topologies
   in which the coordinate readout is continuous. `ContMDiff` is not stated.
-* **Restricted classes.** Readings with content only for connection forms (equivariance,
-  reproduction of fundamental vector fields) or only for curvature forms of a connection are
-  outside every theorem here. The restricted shapes that ARE covered are fibre-linear 1-forms
-  and antisymmetric, left-additive 2-forms. The in-tree `ConnectionForm` and `CurvatureForm`
-  structures are not instantiated.
+* **Restricted classes.** Readings with content only for connection forms on `P`
+  (equivariance, reproduction of fundamental vector fields) or only for curvature forms of a
+  connection are outside every theorem here. Part F does not refute them either:
+  `localGaugePotential` is a form on the base `M`, not a connection form, and Part E shows the
+  current curvature forms are zero. The restricted shapes that ARE covered are fibre-linear
+  1-forms and antisymmetric, left-additive 2-forms. The only `ConnectionForm` instantiated is
+  `canonicalConnection` on `trivBundle` (Part F); Part E quantifies over all bundles and
+  connections but uses only that `CurvatureForm` ignores its connection.
+* **Part F is one instance.** It exhibits one live discontinuous `localGaugePotential` (the
+  in-tree trivial bundle, the in-tree canonical connection, the constant gauge over `(0, ∞)`).
+  It does not characterise which bundles, connections and sections give one. Its patch is open
+  and its gauge is the restriction of a global section, so neither is wild; the jump is the
+  in-tree extension by zero. It is evidence about the in-tree definition, not a claim that a
+  smooth gauge field in physics jumps.
+* **Part E depends on the current placeholders.** `CurvatureForm` and `localFieldStrength`
+  are zero only because `LieAlgebraOf.bracket` returns zero and no `dω` term exists. Once either
+  changes, Part E's statements may become false and `localFieldStrength` may become live.
 * **Discrete bases.** On a discrete base the continuity reading is vacuous
   (`form1_coeffContinuity_iff_discrete`), so nothing is refuted there.
 * No in-tree statement, axiom, sorry or count changes.
@@ -181,14 +230,15 @@ no such jump.
 | `M5GuardMsgsPin` | pin an axiom user's report to the pure-kernel list | `❌️ Docstring on #guard_msgs does not match generated message: … + PhysProof.LieAlgValued1FormIsSmooth.placeholder]` | (instrument; no twin) |
 | `M6ConstantStepAntisymm` | claim the constant step 2-form is antisymmetric | `unsolved goals case pos … h✝ : 0 ≤ p ⊢ False` (the goal `1 = -1`, simplified) | `stepForm2_not_antisymm` |
 | `M7ZeroVectorField` | fibre-linear form along the zero field (drop `(v p).coords n = 1`) | `unsolved goals ⊢ False` (the side goal `∀ p, 0 = 1`, simplified) | `linIndForm1_zero_field_coeff_continuous` |
+| `M8GlobalGauge` | Part F in the global gauge `U = univ` instead of the open patch `(0, ∞)` | `unsolved goals ⊢ False` (the side goal `¬ IsClosed univ`, simplified) | `localGaugePotential_trivBundle_univ_coeff_continuous` |
 
-M1, M3, M6 and M7 each fail at the mathematically false step (the dropped hypothesis is
+M1, M3, M6, M7 and M8 each fail at the mathematically false step (the dropped hypothesis is
 simplified to `False`), not on a type error. The main file proves the negation of each
 mutant's statement. M2's failing output names an automation failure (`fun_prop` has no lemma
 for `LieAlgebraOf.coords`). The mutant is unprovable by any tactic all the same: its open goal
 is refuted by `coords_not_continuous_indiscrete`, and its statement by
 `stepForm1_uncurry_continuous_indiscrete`. M4 and M5 are instrument checks rather than false
-claims. They show that the 57 `assert_pure_kernel` guards and the 6 `#guard_msgs` pins detect
+claims. They show that the 61 `assert_pure_kernel` guards and the 13 `#guard_msgs` pins detect
 the project axioms.
 
 Instrument note: `#print axioms` run inside `namespace PhysProof.…` or under `open PhysProof`
