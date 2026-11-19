@@ -20,6 +20,11 @@ The 2026-06-16 rewrite makes every strip *unique* and *self-explaining*:
   * a MEASUREMENT-DRIVEN auto-layout (`text_w` / `fit` / fixed text/motif columns)
     so text never overlaps the motif or itself, for ANY decl-name length.
   * a per-domain plain-language PRINCIPLE caption (the *why*, not the symbols).
+    Since 2026-11-16 the keyword lines, the `info` line and the no-keyword
+    fallback name the SUBJECT ("about the mass gap: …"; "no plain-language
+    summary yet; the Lean statement is the claim") rather than assert a result,
+    because the caption is picked from the decl's name and description and
+    cannot tell a theorem from its refutation (see the comment above PRINCIPLE).
   * meaningful, sanitizer-safe declarative animation (SMIL <animate*>): a
     `fill="freeze"` *resolving* animation is reserved for genuine proofs; open /
     specified / axiom-discharged strips get only neutral ambient motion (or none)
@@ -459,12 +464,28 @@ def pick_domain(entry: dict | None) -> str:
 
 
 # ── Principle captions (the "why") ───────────────────────────────────
+# The caption is chosen from the decl's name, description and domain, never from
+# its proof, so it cannot know whether the strip shows a theorem or that
+# theorem's refutation: emit.sh asks for a celebration strip on every `proved`
+# event that names a target, and a target absent from .sorry-db
+# (`free_scalar_not_hasMassGap` and `naive_landauer_fails_imperfect_erasure` on
+# 2026-11-16) still gets one. A line that asserts a result ("the spectrum has a
+# strictly positive mass gap") is then false on one member of a theorem /
+# refutation pair. Since 2026-11-16 the `info` line and every keyword line in
+# `_SUBJECT_LINES` NAME THE SUBJECT ("about the mass gap: …") instead of
+# asserting a result, and the no-keyword fallback says plainly that no summary
+# exists. The other domain lines still state a textbook principle of their
+# field and can still read as a claim about the decl (spectral asserts a gap;
+# holography a boundary-area cap); they are unchanged here, spectral because
+# docs/SVG-PROTOCOL.md quotes it. Pinned by tests/test-svg-principle-captions.py.
+FRONTIER_CAPTION = "no plain-language summary yet; the Lean statement is the claim"
+
 PRINCIPLE = {
     "spectral": "energy levels sit in a discrete ladder with a gap above the ground state",
     "gauge": "carrying a frame around a loop rotates it — that twist is the field",
     "lie": "the symmetry's building blocks form a rigid, balanced root pattern",
     "qft": "a field is infinitely many coupled oscillators; particles are its modes",
-    "info": "erasing one bit of information costs at least kT·ln2 of heat",
+    "info": "about information: entropy, coding, computation and heat",
     "sheaf": "local pieces glue into a global whole exactly when their overlaps agree",
     "operator": "in its own eigenbasis the operator is just a diagonal matrix",
     "measurement": "measurement picks one branch with probability equal to its amplitude squared",
@@ -481,26 +502,42 @@ PRINCIPLE = {
     "functional_integral": "the amplitude sums over every field history between the endpoints",
     "awareness": "a system that maps onto a stable description of itself has a fixed point",
     "condensed": "allowed energies form bands; a gap and a winding number label the phase",
-    "frontier": "this pushes the boundary of what has been rigorously proved",
+    "frontier": FRONTIER_CAPTION,
 }
+
+# Keyword subject lines, first match wins (same keywords, order and domain
+# condition as before 2026-11-16; only the wording changed). Each entry is
+# (substrings of the lowercased decl_name/description/name, domains it is
+# restricted to or None, subject line).
+_SUBJECT_LINES = (
+    (("mass_gap", "massgap"), None,
+     "about the mass gap: whether the spectrum has a gap above the vacuum"),
+    (("undecid",), None,
+     "about decidability: which questions an algorithm can settle"),
+    (("kraft",), None,
+     "about prefix-free codes and Kraft's inequality on code lengths"),
+    (("landauer",), None,
+     "about Landauer's principle: how erasing information relates to heat"),
+    (("reflection",), ("functional_integral", "qft"),
+     "about reflection positivity of Euclidean correlation functions"),
+    (("bell", "hidden_variable", "lhv"), None,
+     "about Bell inequalities and local hidden-variable models"),
+)
 
 
 def principle_for(domain: str, entry: dict | None) -> str:
+    """The strip's plain-language caption for `entry` in `domain`. A keyword
+    subject line wins over the domain line; an unknown domain falls back to
+    FRONTIER_CAPTION. It reads the decl's name, description and domain, never
+    the proof, and does not try to read polarity words such as `not_`, so a
+    keyword or fallback line has to be true of a statement and of its
+    refutation alike."""
     base = PRINCIPLE.get(domain, PRINCIPLE["frontier"])
     hay = " ".join(str((entry or {}).get(k, "")) for k in
                    ("decl_name", "description", "name")).lower()
-    if "mass_gap" in hay or "massgap" in hay:
-        return "the spectrum has a strictly positive mass gap — no massless excitations"
-    if "undecid" in hay:
-        return "no algorithm can always decide whether the spectral gap exists"
-    if "kraft" in hay:
-        return "prefix-free codes obey Kraft's inequality — code lengths must leave room"
-    if "landauer" in hay:
-        return "erasing one bit of information costs at least kT·ln2 of heat"
-    if "reflection" in hay and domain in ("functional_integral", "qft"):
-        return "reflection positivity turns Euclidean correlators into a real Hilbert space"
-    if any(k in hay for k in ("bell", "hidden_variable", "lhv")):
-        return "no local hidden-variable theory can reproduce quantum correlations"
+    for keys, domains, line in _SUBJECT_LINES:
+        if any(k in hay for k in keys) and (domains is None or domain in domains):
+            return line
     return base
 
 

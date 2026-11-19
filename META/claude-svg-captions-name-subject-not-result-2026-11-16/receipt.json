@@ -1,0 +1,140 @@
+{
+  "task": "claude-svg-captions-name-subject-not-result-2026-11-16",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1062",
+  "branch": "claude/svg-captions-name-subject-not-result-2026-11-16",
+  "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "kind": "tooling fix (DIRECTIVES.md s837 level-2 infrastructure); no Lean",
+  "files": [
+    {
+      "path": "scripts/svg_physics_common.py",
+      "sha256": "bcc6ff74790d2fec228fc8a0019561f5316856dd8a1e27f086a29df37d2b0b42",
+      "lines": 1332
+    },
+    {
+      "path": "tests/test-svg-principle-captions.py",
+      "sha256": "405e53b9654457512840d6bef7fb8b4500d6a24918f47deb6825509bbe5569c4",
+      "lines": 280
+    },
+    {
+      "path": "docs/SVG-PROTOCOL.md",
+      "sha256": "0a89e5b99a963f7bd2db76b42292ddb6746a533325c88e4179255266976c3e96",
+      "lines": 571
+    }
+  ],
+  "premise_checks": [
+    "principle_for at base gave free_scalar_not_hasMassGap 'the spectrum has a strictly positive mass gap — no massless excitations' and naive_landauer_fails_imperfect_erasure 'erasing one bit of information costs at least kT·ln2 of heat' (scratch captions_dump.py; generate-celebration-svg.py --level intuitive renders the same lines in the aria-label).",
+    "JOURNAL/events/1061 (main checkout): 42 figure events with an SVG, 41 of them celebration strips; 39 of the 41 carry 'this pushes the boundary of what has been rigorously proved'. JOURNAL/events/1062 at measurement time: 12 of 13 celebration strips.",
+    "Both refutation decls exist: PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean:12 free_scalar_not_hasMassGap; PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean:609 naive_landauer_fails_imperfect_erasure. Neither is in .sorry-db, so the celebration generator takes its not-found path (domain forced to 'frontier'); the keyword override still fired.",
+    "Callers (grep of scripts/, tests/, docs/): generate-celebration-svg.py:74 and generate-briefing-svg.py:48 call principle_for; generate-auto-journal.py:640 reaches it only below session 916 (generate_journal returns at :393 for session_num >= 916); scripts/archive/backfill-journal-plg.py is archived. emit.sh:817-836 asks for a celebration strip on every proved event. No test under tests/ referenced svg_physics_common before this change.",
+    "History: git log -p -5 -- scripts/svg_physics_common.py; the PRINCIPLE table and principle_for overrides date from a70309b39 (SVG overhaul) and were not edited since."
+  ],
+  "changes": [
+    "PRINCIPLE['frontier'] = FRONTIER_CAPTION = 'no plain-language summary yet; the Lean statement is the claim' (was 'this pushes the boundary of what has been rigorously proved').",
+    "PRINCIPLE['info'] = 'about information: entropy, coding, computation and heat' (was the kT·ln2 erasure slogan, which also captioned solomonoff_dominance, invariance_theorem, margolus_levitin_action_lower_bound and jacobson_einstein_from_thermodynamics).",
+    "The six keyword overrides in principle_for move into the table _SUBJECT_LINES with the same keywords, order and domain condition; each line now names a subject ('about the mass gap: whether the spectrum has a gap above the vacuum', 'about decidability: which questions an algorithm can settle', 'about prefix-free codes and Kraft's inequality on code lengths', 'about Landauer's principle: how erasing information relates to heat', 'about reflection positivity of Euclidean correlation functions', 'about Bell inequalities and local hidden-variable models').",
+    "Module docstring and a comment above PRINCIPLE explain why (the caption is picked from the decl name and cannot tell a theorem from its refutation) and name the lines left unchanged.",
+    "docs/SVG-PROTOCOL.md 'Teach the principle' bullet: one sentence on the subject-line behaviour, plus a correction of the adjacent stale claim (it said only the intuitive level shows the line and the others carry it in [EXPLAIN]; render_strip draws it at every level and viewport, and the --explain payload carries name and locator only — checked by running generate-celebration-svg.py at all three levels)."
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/smoke-session-svg.py --check-generators   # at base d1e7780fc, before any edit",
+      "exit_code": 0,
+      "output_tail": "smoke-session-svg(generators): clean"
+    },
+    {
+      "command": "python3 scripts/smoke-session-svg.py --check-generators --strict ; --counts   # before",
+      "exit_code": 0,
+      "output_tail": "strict exit 0; counts: smoke-session-svg(generators): clean"
+    },
+    {
+      "command": "python3 scripts/smoke-session-svg.py --check-generators   # after the edit",
+      "exit_code": 0,
+      "output_tail": "smoke-session-svg(generators): clean"
+    },
+    {
+      "command": "python3 scripts/smoke-session-svg.py --check-generators --strict ; --counts   # after",
+      "exit_code": 0,
+      "output_tail": "strict exit 0; counts: smoke-session-svg(generators): clean"
+    },
+    {
+      "command": "python3 tests/test-svg-principle-captions.py",
+      "exit_code": 0,
+      "output_tail": "test_found_pair_renders_one_subject_caption (__main__.GeneratorEndToEnd.test_found_pair_renders_one_subject_caption) ... ok\ntest_mobile_twin_keeps_the_whole_caption (__main__.GeneratorEndToEnd.test_mobile_twin_keeps_the_whole_caption) ... ok\ntest_not_found_targets_share_a_caption_and_fall_back_neutrally (__main__.GeneratorEndToEnd.test_not_found_targets_share_a_caption_and_fall_back_neutrally) ... ok\ntest_old_frontier_line_is_caught (__main__.MutationControls.test_old_frontier_line_is_caught) ... ok\ntest_old_info_line_is_caught (__main__.MutationControls.test_old_info_line_is_caught) ... ok\ntest_old_mass_gap_line_is_caught (__main__.MutationControls.test_old_mass_gap_line_is_caught) ... ok\ntest_polarity_sensitive_caption_is_caught (__main__.MutationControls.test_polarity_sensitive_caption_is_caught) ... ok\ntest_frontier_fallback_claims_nothing (__main__.SubjectCaptions.test_frontier_fallback_claims_nothing) ... ok\ntest_keyword_and_info_lines_name_a_subject (__main__.SubjectCaptions.test_keyword_and_info_lines_name_a_subject) ... ok\ntest_lines_fit_the_mobile_rows_and_the_plain_caption_rule (__main__.SubjectCaptions.test_lines_fit_the_mobile_rows_and_the_plain_caption_rule) ... ok\ntest_statement_and_refutation_share_a_caption (__main__.SubjectCaptions.test_statement_and_refutation_share_a_caption) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.345s\n\nOK"
+    },
+    {
+      "command": "python3 .scratch-work/partition_check.py   # old (git show d1e7780fc) vs new principle_for over every .sorry-db entry, own domain and forced 'frontier'",
+      "exit_code": 0,
+      "output_tail": "entries 866 evaluations 1732 non-function old->new 2\nnew captions reached from >1 old caption: {}\n   900  'this pushes the boundary of what has been rigorously proved' -> 'no plain-language summary yet; the Lean statement is the cla'\n    56  'the spectrum has a strictly positive mass gap — no massless ' -> 'about the mass gap: whether the spectrum has a gap above the'\n     4  \"prefix-free codes obey Kraft's inequality — code lengths mus\" -> \"about prefix-free codes and Kraft's inequality on code lengt\"\n     4  'erasing one bit of information costs at least kT·ln2 of heat' -> 'about information: entropy, coding, computation and heat'\n     3  'reflection positivity turns Euclidean correlators into a rea' -> 'about reflection positivity of Euclidean correlation functio'\n     2  'erasing one bit of information costs at least kT·ln2 of heat' -> \"about Landauer's principle: how erasing information relates \"\n     2  'no local hidden-variable theory can reproduce quantum correl' -> 'about Bell inequalities and local hidden-variable models'\n     2  'no algorithm can always decide whether the spectral gap exis' -> 'about decidability: which questions an algorithm can settle'\nunchanged captions: 759\nroute-check solomonoff_dominance info no-landauer -> about information: entropy, coding, comp\nroute-check invariance_theorem info no-landauer -> about information: entropy, coding, comp\nroute-check margolus_levitin_action_lower_bound info no-landauer -> about information: entropy, coding, comp\nroute-check state_to_measurement_closure_via_A2_A3 awareness landauer-in-hay -> about Landauer's principle: how erasing \nroute-check state_to_measurement_closure_via_A2_A3 frontier landauer-in-hay -> about Landauer's principle: how erasing \nroute-check jacobson_einstein_from_thermodynamics info no-landauer -> about information: entropy, coding, comp"
+    },
+    {
+      "command": "python3 -m py_compile scripts/svg_physics_common.py tests/test-svg-principle-captions.py",
+      "exit_code": 0,
+      "output_tail": "compiled"
+    },
+    {
+      "command": "grep -rln svg_physics_common tests/",
+      "exit_code": 0,
+      "output_tail": "tests/test-svg-principle-captions.py   (the only hit; no pre-existing test imports the module, so the generator smoke is the existing exercise)"
+    },
+    {
+      "command": "for lvl in intuitive undergrad grad: generate-celebration-svg.py free_scalar_not_hasMassGap --level $lvl --explain",
+      "exit_code": 0,
+      "output_tail": "every level: italic caption row = 'about the mass gap: whether the spectrum has a gap above the vacuum'; EXPLAIN = 'free_scalar_not_hasMassGap — Lean source||free_scalar_not_hasMassGap  (Lean declaration)'"
+    }
+  ],
+  "axioms": {},
+  "controls": [
+    {
+      "name": "MutationControls.test_old_frontier_line_is_caught",
+      "kind": "mutant: FRONTIER_CAPTION restored to 'this pushes the boundary of what has been rigorously proved'",
+      "expected": "mutant loads, transferL2_ne_zero gets the old line, frontier_violations reports exactly FRONTIER-ASSERTS for 'proved', 'boundary', 'push'",
+      "observed": "ok (passes in the 11-test run)"
+    },
+    {
+      "name": "MutationControls.test_old_mass_gap_line_is_caught",
+      "kind": "mutant: mass-gap subject line restored to 'the spectrum has a strictly positive mass gap — no massless excitations'",
+      "expected": "free_scalar_not_hasMassGap gets the old line; subject_form_violations reports NOT-A-SUBJECT for keyword:mass_gap/massgap and RESULT-PHRASE 'strictly positive'; pair_violations stays [] (the identity check alone is blind to this defect)",
+      "observed": "ok"
+    },
+    {
+      "name": "MutationControls.test_old_info_line_is_caught",
+      "kind": "mutant: info line restored to the kT·ln2 slogan",
+      "expected": "solomonoff_dominance gets the slogan; NOT-A-SUBJECT info and RESULT-PHRASE 'costs at least'",
+      "observed": "ok"
+    },
+    {
+      "name": "MutationControls.test_polarity_sensitive_caption_is_caught",
+      "kind": "mutant: principle_for returns a different line when the name contains 'not_' or 'fails'",
+      "expected": "PAIR-SPLIT for ('hasMassGap', 'free_scalar_not_hasMassGap') and for the Landauer pair",
+      "observed": "ok"
+    },
+    {
+      "name": "whole test file against the base module",
+      "kind": "external control: tests/test-svg-principle-captions.py run in .scratch-work/basetree with scripts/svg_physics_common.py from d1e7780fc",
+      "expected": "claim-level failures on the frontier, end-to-end mass-gap and Landauer cases; structural errors where the base lacks _SUBJECT_LINES; mutant anchors absent",
+      "observed": "FAILED (failures=8, errors=2); claim-level: FRONTIER-ASSERTS list non-empty; end-to-end mass gap 'the spectrum has a strictly positive mass gap — no massless excitations'; end-to-end Landauer 'erasing one bit of information costs at least kT·ln2 of heat'; 'Landauer' not in the refutation's caption. Structural: 2 AttributeError (_SUBJECT_LINES), 4 mutant-anchor assertions."
+    }
+  ],
+  "declarations": [
+    "svg_physics_common.FRONTIER_CAPTION (new constant)",
+    "svg_physics_common._SUBJECT_LINES (new table; the old inline overrides, reworded)",
+    "svg_physics_common.principle_for (same signature and routing; docstring added)",
+    "svg_physics_common.PRINCIPLE['frontier'], PRINCIPLE['info'] (reworded)"
+  ],
+  "root_import": null,
+  "statement_preserving": true,
+  "stored_data_changed": false,
+  "limitations": [
+    "Only new strips change. Archived events in JOURNAL/events keep their old captions (append-only); 39 of the 41 session-1061 celebration strips still say 'this pushes the boundary'.",
+    "The other domain lines are unchanged and still state a textbook principle that can read as a claim about the decl: spectral ('… with a gap above the ground state', left alone because docs/SVG-PROTOCOL.md quotes it) and holography (the session 1061 and 1062 briefing strips, badged NEXT GAP, put 'a region's information is capped by its boundary area, not its volume' under the open target uniform_area_law_unconditional; a 2026-11-18 rerun of generate-briefing-svg.py still does). A spectral-domain refutation that lacks the mass_gap/massgap keyword still gets the gap line.",
+    "Caption identity across a statement and its refutation is tested on 8 named pairs through principle_for and on 2 pairs through the real celebration generator, not proved for every name. It holds by construction only because the keyword and domain lists contain nothing that 'not_', 'naive_' or '_fails' can create; a description that differs between the two decls can still route them apart.",
+    "pick_domain's motif choice is out of scope and unchanged; the not-found path of generate-celebration-svg.py still forces domain 'frontier' (out of scope, not an owned file).",
+    "The measurement and awareness domain lines wrap to 3 rows at the mobile twin's 38-character width and lose their last row (pre-existing; not changed here). The new lines are tested to fit 2 rows.",
+    "tests/test-svg-principle-captions.py is not wired into make test (the Makefile is not an owned path); the integrator may add it.",
+    "PLAIN-LANGUAGE-PROTOCOL.md:81 still calls principle_for a 'curated analogy bank' (not an owned path)."
+  ],
+  "uncertainty": "Low. The change is wording plus a table that keeps routing; the partition check over all 866 .sorry-db entries shows every old caption maps to one new caption except the shared kT·ln2 string, which now splits into its two routes (info domain vs landauer keyword), and no two old captions merge. Readers may find the 'about …' lines flatter than the old slogans; that is the intended trade.",
+  "events_emitted": 4
+}

@@ -495,9 +495,16 @@ Each entry: the **principle it teaches** + the 1–2-line SVG geometry.
   tag, honesty-labelled by `proof_kind`. Briefing: the #1 frontier
   target (`.priority-ranking.json` → `.sorry-db`), counts demoted.
 - **Teach the principle.** Each strip carries a per-domain plain-language
-  principle line (`principle_for(domain, entry)`); the `intuitive` level
-  surfaces it as the caption, the other levels ride it in the `[EXPLAIN]`
-  payload (the feed's "?" reveals it).
+  principle line (`principle_for(domain, entry)`), drawn as the italic
+  caption row at every level and viewport (the `--explain` payload carries
+  the name and locator, not this line). Because the line is chosen from the
+  decl's name and description and cannot tell a theorem from its
+  refutation, the keyword lines and the `info` line name the subject
+  ("about the mass gap: whether the spectrum has a gap above the vacuum")
+  instead of asserting a result, the `frontier` fallback reads "no
+  plain-language summary yet; the Lean statement is the claim", and
+  `hasMassGap` and `free_scalar_not_hasMassGap` share one caption
+  (`tests/test-svg-principle-captions.py`, 2026-11-16).
 - **Be unique per theorem.** A deterministic seed (`seed_of(decl)` →
   SplitMix64 `Rng` → `derive_params`) drives the motif's hue rotation,
   element count, gap, phase, jitter, stroke rhythm, accent, and animation
