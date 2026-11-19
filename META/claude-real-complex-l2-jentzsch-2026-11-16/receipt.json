@@ -1,0 +1,481 @@
+{
+ "task": "claude-real-complex-l2-jentzsch-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/real-complex-l2-jentzsch-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/RealComplexL2Jentzsch.lean",
+   "sha256": "742fabb3d03e33790e3b423934a1a08f4864215682bd42c8240fe99749aaef06",
+   "lines": 887
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Analysis/RealComplexL2Jentzsch.lean",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings, 0 sorry. #print axioms tail:\n'PhysProof.Analysis.RealComplexL2.Controls.twoPoint_complexified_jentzsch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.Analysis.RealComplexL2.Controls.twoPoint_not_real_multiples' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.Analysis.RealComplexL2.Controls.unitInterval_constKernel_complexJentzsch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/MutantControls.lean (untracked; imports the module via --olean overlay; MUST fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantControls.lean:24:2: error: ring failed, ring expressions not equal\n⊢ ↑a + Complex.I * ↑b = ↑a\n.scratch-work/MutantControls.lean:30:41: error: unsolved goals\n⊢ ⟪v₀, (reL2 μ) w⟫_ℝ = 0\n⊢ ⟪v₀, (imL2 μ) w⟫_ℝ = 0\n.scratch-work/MutantControls.lean:48:2: error: Tactic `rfl` failed: The left-hand side\n  Kc (x, y) * ↑(↑↑u y)\nh1 : ↑↑((kernelOperator ν Kc) ((ofRealL2 ν) u)) x = ∫ (y : Y), Kc (x, y) * ↑↑((ofRealL2 ν) u) y ∂ν\n⊢ Kc (x, y) * ↑(↑↑u y) = ↑(K (x, y)) * ↑(↑↑u y)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/AxiomAudit.lean (untracked; #print axioms for all 63 declarations)",
+   "exit_code": 0,
+   "output_tail": "63/63 declarations report axioms within [propext, Classical.choice, Quot.sound]; non-pure: 0"
+  }
+ ],
+ "axioms": {
+  "PhysProof.Analysis.RealComplexL2.reL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.imL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.ofRealL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.coeFn_reL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.coeFn_imL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.coeFn_ofRealL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.real_smul_eq_ofReal_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.reL2_real_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.reL2_ofRealL2_add_I_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.imL2_ofRealL2_add_I_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.ofRealL2_add_I_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.reL2_ofRealL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.imL2_ofRealL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.imL2_I_smul_ofRealL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.ofRealL2_injective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.ofRealL2_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.reL2_ofReal_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.imL2_ofReal_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.reL2_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.imL2_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.norm_sq_eq_re_add_im": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.norm_ofRealL2_add_I_smul_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.norm_ofRealL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.inner_ofRealL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.inner_ofRealL2_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.apply_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.reL2_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.imL2_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.norm_apply_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.norm_apply_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.norm_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.apply_eq_smul_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.apply_ofRealL2_eq_smul_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.isCompactOperator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.inner_apply_left": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.complexifyₗ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.complexify": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.complexify_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.isComplexificationOf_complexify": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.eq_complexify": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.norm_eq_of_isComplexificationOf": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.complexified_topEigenspace_simple": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.complexified_uniformGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.complexified_jentzsch_uniformGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.ofRealKernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.kernelOperator_ofReal_isComplexificationOf": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.kernelOperator_ofRealKernel_isComplexificationOf": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.isComplexificationOf_of_coeFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.kernelOperator_ofReal_jentzsch_uniformGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.Controls.I_smul_topEigenvector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.Controls.uniformGap_needs_orthogonality": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.Controls.not_isComplexificationOf_I_smul_id": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.Controls.twoPoint_complexified_jentzsch": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.Controls.idAddAvg_two_oneL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.Controls.twoPoint_not_real_multiples": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.Controls.twoPoint_uniformGap_needs_orthogonality": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.Controls.twoPoint_norm_needs_predicate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.Controls.twoPoint_not_isComplexificationOf_I_smul_id": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.Controls.constKernel_isPositivityImproving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.Controls.unitInterval_constKernel_complexJentzsch": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.RealComplexL2.Controls.unitInterval_kernel_needs_ofReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "Controls.twoPoint_complexified_jentzsch",
+   "kind": "positive (kernel-checked)",
+   "expected": "complexification of [[2,1],[1,2]] on Fin 2 meets every hypothesis of complexified_jentzsch_uniformGap: norm 3, eigenspace C*iota(v0), gap delta<3",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "Controls.unitInterval_constKernel_complexJentzsch",
+   "kind": "positive, infinite-dimensional (kernel-checked)",
+   "expected": "constant kernel 1 on L2([0,1]) discharges every hypothesis of kernelOperator_ofReal_jentzsch_uniformGap (rank-one toy)",
+   "observed": "proved, pure kernel (uses constKernel_isPositivityImproving)"
+  },
+  {
+   "name": "Controls.twoPoint_not_real_multiples",
+   "kind": "negative: naive variant refuted in kernel",
+   "expected": "'every complex top eigenvector is a REAL multiple of iota(1)' is false on Fin 2",
+   "observed": "proved (i . iota(1) is a top eigenvector, im part forces 1 = 0)"
+  },
+  {
+   "name": "Controls.twoPoint_uniformGap_needs_orthogonality",
+   "kind": "negative: drop hypothesis, refuted in kernel",
+   "expected": "no delta<3 bounds the complexified operator on all of l2(Fin 2, C)",
+   "observed": "proved"
+  },
+  {
+   "name": "Controls.unitInterval_kernel_needs_ofReal",
+   "kind": "negative: drop hypothesis Kc = ofReal K, refuted in kernel",
+   "expected": "zero complex kernel is not the complexification of the real kernel 1 on [0,1]",
+   "observed": "proved (norms 0 vs 1)"
+  },
+  {
+   "name": "Controls.twoPoint_norm_needs_predicate / not_isComplexificationOf_I_smul_id",
+   "kind": "negative: predicate non-vacuity, refuted in kernel",
+   "expected": "without IsComplexificationOf norms differ (0 vs 3); i.id complexifies no real operator on a nonzero space",
+   "observed": "proved"
+  },
+  {
+   "name": "Mutants.mutant_topEigenspace_realMultiple",
+   "kind": "mutant compile (must fail)",
+   "expected": "original proof fails at the logical step, not a type error",
+   "observed": "MutantControls.lean:24:2: error: ring failed ... goal  ↑a + Complex.I * ↑b = ↑a"
+  },
+  {
+   "name": "Mutants.mutant_uniformGap_noOrthogonality",
+   "kind": "mutant compile (must fail)",
+   "expected": "orthogonality obligations left open",
+   "observed": "MutantControls.lean:30:41: error: unsolved goals ⊢ ⟪v₀, (reL2 μ) w⟫_ℝ = 0 and ⊢ ⟪v₀, (imL2 μ) w⟫_ℝ = 0"
+  },
+  {
+   "name": "Mutants.mutant_kernel_noOfReal",
+   "kind": "mutant compile (must fail)",
+   "expected": "fails at the kernel-value step",
+   "observed": "MutantControls.lean:48:2: error: Tactic rfl failed: Kc (x, y) * ↑(↑↑u y) vs ↑(K (x, y)) * ↑(↑↑u y)"
+  }
+ ],
+ "declarations": [
+  "PhysProof.Analysis.RealComplexL2.reL2",
+  "PhysProof.Analysis.RealComplexL2.imL2",
+  "PhysProof.Analysis.RealComplexL2.ofRealL2",
+  "PhysProof.Analysis.RealComplexL2.coeFn_reL2",
+  "PhysProof.Analysis.RealComplexL2.coeFn_imL2",
+  "PhysProof.Analysis.RealComplexL2.coeFn_ofRealL2",
+  "PhysProof.Analysis.RealComplexL2.real_smul_eq_ofReal_smul",
+  "PhysProof.Analysis.RealComplexL2.reL2_real_smul",
+  "PhysProof.Analysis.RealComplexL2.reL2_ofRealL2_add_I_smul",
+  "PhysProof.Analysis.RealComplexL2.imL2_ofRealL2_add_I_smul",
+  "PhysProof.Analysis.RealComplexL2.ofRealL2_add_I_smul",
+  "PhysProof.Analysis.RealComplexL2.reL2_ofRealL2",
+  "PhysProof.Analysis.RealComplexL2.imL2_ofRealL2",
+  "PhysProof.Analysis.RealComplexL2.imL2_I_smul_ofRealL2",
+  "PhysProof.Analysis.RealComplexL2.ofRealL2_injective",
+  "PhysProof.Analysis.RealComplexL2.ofRealL2_smul",
+  "PhysProof.Analysis.RealComplexL2.reL2_ofReal_smul",
+  "PhysProof.Analysis.RealComplexL2.imL2_ofReal_smul",
+  "PhysProof.Analysis.RealComplexL2.reL2_smul",
+  "PhysProof.Analysis.RealComplexL2.imL2_smul",
+  "PhysProof.Analysis.RealComplexL2.norm_sq_eq_re_add_im",
+  "PhysProof.Analysis.RealComplexL2.norm_ofRealL2_add_I_smul_sq",
+  "PhysProof.Analysis.RealComplexL2.norm_ofRealL2",
+  "PhysProof.Analysis.RealComplexL2.inner_ofRealL2",
+  "PhysProof.Analysis.RealComplexL2.inner_ofRealL2_eq_zero_iff",
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf",
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.apply_eq",
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.reL2_apply",
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.imL2_apply",
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.norm_apply_sq",
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.norm_apply_le",
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.norm_eq",
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.apply_eq_smul_iff",
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.apply_ofRealL2_eq_smul_iff",
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.isCompactOperator",
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.inner_apply_left",
+  "PhysProof.Analysis.RealComplexL2.complexifyₗ",
+  "PhysProof.Analysis.RealComplexL2.complexify",
+  "PhysProof.Analysis.RealComplexL2.complexify_apply",
+  "PhysProof.Analysis.RealComplexL2.isComplexificationOf_complexify",
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.eq_complexify",
+  "PhysProof.Analysis.RealComplexL2.IsComplexificationOf.unique",
+  "PhysProof.Analysis.RealComplexL2.norm_eq_of_isComplexificationOf",
+  "PhysProof.Analysis.RealComplexL2.complexified_topEigenspace_simple",
+  "PhysProof.Analysis.RealComplexL2.complexified_uniformGap",
+  "PhysProof.Analysis.RealComplexL2.complexified_jentzsch_uniformGap",
+  "PhysProof.Analysis.RealComplexL2.ofRealKernel",
+  "PhysProof.Analysis.RealComplexL2.kernelOperator_ofReal_isComplexificationOf",
+  "PhysProof.Analysis.RealComplexL2.kernelOperator_ofRealKernel_isComplexificationOf",
+  "PhysProof.Analysis.RealComplexL2.isComplexificationOf_of_coeFn",
+  "PhysProof.Analysis.RealComplexL2.kernelOperator_ofReal_jentzsch_uniformGap",
+  "PhysProof.Analysis.RealComplexL2.Controls.I_smul_topEigenvector",
+  "PhysProof.Analysis.RealComplexL2.Controls.uniformGap_needs_orthogonality",
+  "PhysProof.Analysis.RealComplexL2.Controls.not_isComplexificationOf_I_smul_id",
+  "PhysProof.Analysis.RealComplexL2.Controls.twoPoint_complexified_jentzsch",
+  "PhysProof.Analysis.RealComplexL2.Controls.idAddAvg_two_oneL2",
+  "PhysProof.Analysis.RealComplexL2.Controls.twoPoint_not_real_multiples",
+  "PhysProof.Analysis.RealComplexL2.Controls.twoPoint_uniformGap_needs_orthogonality",
+  "PhysProof.Analysis.RealComplexL2.Controls.twoPoint_norm_needs_predicate",
+  "PhysProof.Analysis.RealComplexL2.Controls.twoPoint_not_isComplexificationOf_I_smul_id",
+  "PhysProof.Analysis.RealComplexL2.Controls.constKernel_isPositivityImproving",
+  "PhysProof.Analysis.RealComplexL2.Controls.unitInterval_constKernel_complexJentzsch",
+  "PhysProof.Analysis.RealComplexL2.Controls.unitInterval_kernel_needs_ofReal"
+ ],
+ "root_import": "PhysProof.Analysis.RealComplexL2Jentzsch",
+ "limitations": [
+  "No physical operator is instantiated. The Wilson corollaries are integrator compositions: WilsonTransferL2Compact.transfer_eq_kernelOperator (complex transfer = kernelOperator of kernelCMComplex) with kernelOperator_ofReal_isComplexificationOf _ (kernelCM) (kernelCMComplex) (fun _ => rfl), and WilsonTransferL2Real.eq_realTransfer_of_coeFn on the real side (or isComplexificationOf_of_coeFn directly). Those Physics-layer modules are not imported by this Analysis module.",
+  "Positivity improvement and T != 0 of a real kernel operator are hypotheses of kernelOperator_ofReal_jentzsch_uniformGap; they are derived here only for the constant kernel (control).",
+  "The gap size ||Tc|| - delta is not estimated; it is inherited unchanged from jentzsch_uniformGap_of_positivityImproving, which does not estimate it either.",
+  "Nothing about the spectrum of Tc beyond the top eigenvalue and the bound on (iota v0)-perp; nothing about square roots / the continuous functional calculus.",
+  "Not a Yang-Mills, Wilson transfer-matrix or mass gap statement: operator theory on one measure space.",
+  "Commit hook printed a .sorry-db drift WARN (not a block); .sorry-db is outside owned paths and was not touched. This module adds no sorry."
+ ],
+ "uncertainty": "Low for the mathematics (all statements kernel-checked, axioms propext/Classical.choice/Quot.sound only). The check ran against main's build at base d1e7780fc via lean-check.sh, not a full lake build of the integrated tree; the root import is the integrator's job. The rfl diamond guard depends on Mathlib's current definition of the real action on C and of Lp smul; a Mathlib change could break that guard (a build failure, not a silent change).",
+ "events_emitted": 10
+}
