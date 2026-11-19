@@ -49,11 +49,18 @@ and `f ↦ Lᵏ f ↦ Lᵏ f ∈ L²` is a composition of continuous linear maps
 Mathlib's `toLpCLM`. That bounds each seminorm `rapidSeminorm k` of `s` by a continuous seminorm
 of `𝓢(ℝ, ℝ)`, which is exactly continuity (`hermiteSeq`).
 
-No pointwise or Gaussian-envelope bound on `φₙ` is used. The membership `φₙ ∈ L²` comes from
-the in-tree normalization `∫ |φₙ|² = 1` alone: in Lean a non-integrable function integrates to
+No pointwise or Gaussian-envelope bound on `φₙ` is re-derived or invoked in this module. Here
+the membership `φₙ ∈ L²` is read off from the in-tree normalization theorem
+`hermiteFunction_orthonormal` (`∫ |φₙ|² = 1`): in Lean a non-integrable function integrates to
 `0`, so a normalization integral equal to `1` forces integrability
 (`integrable_conj_hermiteFunction_mul_self`). Every product `conj φₙ · g` with `g` Schwartz is
-integrable as an `L²` inner product (`integrable_conj_hermiteFunction_mul`).
+integrable as an `L²` inner product (`integrable_conj_hermiteFunction_mul`). This is a statement
+about this module's own steps, not about the whole dependency closure:
+`hermiteFunction_orthonormal` is itself proved in `HarmonicOscillator.lean` through
+`creation_annihilation_L2_adjoint` and `hermiteFunction_product_integrable`, which use that
+file's private `hermiteFunction_gaussian_envelope`. So the envelope remains a transitive
+dependency of `memLp_hermiteFunction`, `orthonormal_hermiteL2`, the Bessel bounds and
+`hermiteSeq`; what this module avoids is re-proving or restating it.
 
 ## Main definitions
 
@@ -108,7 +115,9 @@ integrable as an `L²` inner product (`integrable_conj_hermiteFunction_mul`).
   measure-theoretic properties, which are not proved here.
 * `hermiteFunction n` is used as defined in `HarmonicOscillator.lean` (ladder recursion); it is
   not shown here to be a Schwartz function. The Hermite coefficient is defined by an integral
-  against `φₙ` as a function, and all integrability comes from `L²` membership.
+  against `φₙ` as a function, and all integrability in this module comes from `L²` membership.
+  That membership rests on `hermiteFunction_orthonormal`, whose in-tree proof uses the private
+  Gaussian envelope of `HarmonicOscillator.lean`; the development does not stand without it.
 * The `L²` facts (`memLp_hermiteFunction`, `hermiteL2`, `orthonormal_hermiteL2`) are
   re-derived locally from public lemmas of `HarmonicOscillator.lean`; equivalent statements may
   exist in other session-1062 branches that were not on `main` when this module was written.
@@ -213,7 +222,9 @@ theorem hermiteFunction_eq_ofReal_re (n : ℕ) (x : ℝ) :
 
 /-- `|φₙ|²` is integrable. If it were not, its integral would be `0` by Lean's convention for
 non-integrable functions, contradicting the in-tree normalization `∫ conj φₙ · φₙ = 1`
-(`hermiteFunction_orthonormal`). -/
+(`hermiteFunction_orthonormal`). That theorem's own proof in `HarmonicOscillator.lean` goes
+through the private Gaussian envelope `hermiteFunction_gaussian_envelope`, so the envelope is a
+transitive dependency here; this proof only avoids invoking it directly. -/
 theorem integrable_conj_hermiteFunction_mul_self (n : ℕ) :
     Integrable (fun x => conj (hermiteFunction n x) * hermiteFunction n x) := by
   by_contra h

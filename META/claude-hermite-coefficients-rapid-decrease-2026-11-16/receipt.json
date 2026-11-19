@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Physics/Quantum/HermiteRapidDecrease.lean",
-   "sha256": "35293b0ceb33b15a6ccebd8c114f9ca0922346d2824c51c090f560d0da4193a2",
-   "lines": 863
+   "sha256": "ab137586648390c7a456fe2e8f9420c98975c51f567c3472ce3d5df7b08eebb7",
+   "lines": 874
   }
  ],
  "checks": [
@@ -30,6 +30,16 @@
    "exit_code": 1,
    "output_tail": "    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n.scratch-work/Mutants.lean:867:71: error: unsolved goals\nn : ℕ\nf : 𝓢(ℝ, ℂ)\n⊢ ↑n * hermiteCoeff n f = ↑n * hermiteCoeff n f + hermiteCoeff n f\n.scratch-work/Mutants.lean:873:40: error: unsolved goals\nn : ℕ\nf : 𝓢(ℝ, ℂ)\n⊢ ↑√(1 + ↑n) * hermiteCoeff (1 + n) f = ↑√↑n * hermiteCoeff (n - 1) f\n.scratch-work/Mutants.lean:879:2: error: Type mismatch: After simplification, term\n  bessel_hermiteCoeff f s\n has type\n  ∑ n ∈ s, ‖hermiteCoeff n f‖ ^ 2 ≤ ‖f.toLp 2 volume‖ ^ 2\nbut is expected to have type\n  ∑ n ∈ s, ((↑n + 1) * ‖hermiteCoeff n f‖) ^ 2 ≤ ‖f.toLp 2 volume‖ ^ 2",
    "note": "Expected failure: each mutant statement elaborates (well-typed Prop) and only its proof fails, at the false content. See controls."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-coefficients-rapid-decrease-2026-11-16 PhysProof/Physics/Quantum/HermiteRapidDecrease.lean  (repair round 2026-11-18: re-check after the docstring-only correction; all 80 assert_pure_kernel guards pass)",
+   "exit_code": 0,
+   "output_tail": "hermiteSeq : 𝓢(ℝ, ℝ) →L[ℝ] RapidDecrease\nrapidSeminorm_hermiteSeq_le : ∀ (k : ℕ) (f : 𝓢(ℝ, ℝ)),\n  (rapidSeminorm k) (hermiteSeq f) ≤ ‖((numberPlusOneCLM ^ k) (complexifyCLM f)).toLp 2 volume‖\nhermiteSeq_ne_zero : hermiteSeq bumpSchwartz ≠ 0\nnot_hermiteCoeff_succ_creation : ¬∀ (n : ℕ) (f : 𝓢(ℝ, ℂ)),\n    ↑√(↑n + 1) * hermiteCoeff (n + 1) f = hermiteCoeff n (creationCLM f)\nnot_hermiteCoeff_number_succ : ¬∀ (n : ℕ) (f : 𝓢(ℝ, ℂ)), hermiteCoeff n (numberCLM f) = (↑n + 1) * hermiteCoeff n f\n/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh    7.57s user 3.20s system 190% cpu 5.652 total"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-coefficients-rapid-decrease-2026-11-16 .scratch-work/EnvelopeDeps.lean  (repair round: copy of the module plus a getUsedConstants walk of the dependency closure, matching names containing \"gaussian_envelope\")",
+   "exit_code": 0,
+   "output_tail": "PhysProof.HermiteRapidDecrease.memLp_hermiteFunction: 2 hits for gaussian_envelope: [_private.PhysProof.Physics.Quantum.HarmonicOscillator.0.PhysProof.hermiteFunction_gaussian_envelope,\nPhysProof.HermiteRapidDecrease.hermiteSeq: 2 hits for gaussian_envelope: [_private.PhysProof.Physics.Quantum.HarmonicOscillator.0.PhysProof.hermiteFunction_gaussian_envelope,\nPhysProof.HermiteRapidDecrease.hermiteCoeff_numberPlusOne_pow: 2 hits for gaussian_envelope: [_private.PhysProof.Physics.Quantum.HarmonicOscillator.0.PhysProof.hermiteFunction_gaussian_envelope,\nPhysProof.HermiteRapidDecrease.conj_hermiteFunction: 0 hits for gaussian_envelope: []\n(memLp_hermiteFunction, hermiteSeq and hermiteCoeff_numberPlusOne_pow each reach _private...HarmonicOscillator...hermiteFunction_gaussian_envelope; conj_hermiteFunction does not)"
   }
  ],
  "axioms": {
@@ -583,10 +593,19 @@
  "limitations": [
   "Forward map only: injectivity, surjectivity, continuity of an inverse, the isomorphism S(R) = s and Parseval's identity are not proved; Bessel gives <=, completeness of the Hermite basis is not used.",
   "The bounding seminorm is f -> ||(N+1)^k (complexify f)||_{L2}; it is shown continuous on S(R,R), but it is not rewritten as an explicit finite combination of Schwartz seminorms and no explicit constant is computed.",
-  "hermiteFunction n is not shown to be a Schwartz function here; all integrability comes from phi_n in L2 (from the in-tree normalization) and Schwartz test functions in L2.",
+  "hermiteFunction n is not shown to be a Schwartz function here; all integrability in this module comes from phi_n in L2, read off from the in-tree theorem hermiteFunction_orthonormal, plus Schwartz test functions in L2. That theorem is proved in HarmonicOscillator.lean through creation_annihilation_L2_adjoint and hermiteFunction_product_integrable, which use the file's private hermiteFunction_gaussian_envelope, so the Gaussian envelope is a transitive dependency of memLp_hermiteFunction, orthonormal_hermiteL2, the Bessel bounds and hermiteSeq (verified by a dependency walk). This module neither re-derives nor directly invokes it.",
   "No statement about S'(R), white noise on S'(R), the free field or Yang-Mills.",
   "The L2 facts memLp_hermiteFunction, hermiteL2, orthonormal_hermiteL2 and real-valuedness conj_hermiteFunction are re-derived locally (namespace PhysProof.HermiteRapidDecrease). Sibling session-1062 branches (claude/hermite-function-completeness-2026-11-16, claude/hermite-functions-schwartz-2026-11-16), not on main when this was written, contain equivalent statements under other namespaces; the integrator may want to deduplicate later. No name collides: every declaration here is inside PhysProof.HermiteRapidDecrease."
  ],
- "uncertainty": "Low for the mathematics (all 80 declarations kernel-checked, pure axioms). The check is a single-file elaboration against main's build at d1e7780fc; a full lake build after integration has not been run by this worker. The registry claim had expired (ttl 12h from 2026-11-16) and was renewed with the task token before submission.",
- "events_emitted": 8
+ "uncertainty": "Low for the mathematics (all 80 declarations kernel-checked, pure axioms; the repair changed docstrings only and the file re-elaborates with every guard passing). The check is a single-file elaboration against main's build at d1e7780fc; a full lake build after integration has not been run by this worker. The registry claim had expired (ttl 12h from 2026-11-16) and was renewed with the task token before the first submission.",
+ "events_emitted": 11,
+ "repairs": [
+  {
+   "round": "2026-11-18 claims review",
+   "finding": "Module header and commit 053cdcc7c said no Gaussian envelope is used and that phi_n in L2 comes from the normalization alone; the kernel dependency closure of hermiteSeq and memLp_hermiteFunction contains HarmonicOscillator private hermiteFunction_gaussian_envelope.",
+   "verified": "Reproduced independently: source path hermiteFunction_orthonormal (HarmonicOscillator.lean:1268) -> creation_annihilation_L2_adjoint (:1131) -> hermiteFunction_product_integrable (:1010) -> hermiteFunction_gaussian_envelope (:805), and a getUsedConstants walk (check above).",
+   "fix": "Docstrings only: the mechanism paragraph, the docstring of integrable_conj_hermiteFunction_mul_self and the Scope bullet now say the envelope is not re-derived or invoked here but remains a transitive dependency. No statement changed. The commit message of 053cdcc7c is corrected by the repair commit message, not rewritten (no history rewrite). The already-emitted insight event with the same wording cannot be edited; a discovery event records the correction.",
+   "events": "3 events about the repair (discovery, pattern, code); total for the task 11."
+  }
+ ]
 }
