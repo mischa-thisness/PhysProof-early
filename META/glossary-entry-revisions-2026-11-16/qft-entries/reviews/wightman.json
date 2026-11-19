@@ -1,0 +1,97 @@
+{
+ "id": "wightman",
+ "entry": {
+  "id": "wightman",
+  "title": "Wightman axioms",
+  "category": {
+   "id": "sec-physics",
+   "title": "Physics"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">Wightman axioms describe relativistic quantum fields as operator-valued distributions on a Hilbert space, with domain and regularity conditions, covariance, positive energy, locality and a cyclic vacuum. A positive mass gap is an additional requirement. PhysProof’s <code>WightmanTheory</code> packages several of these conditions, with bosonic locality; its current record does not explicitly impose every textbook regularity or cyclicity condition. A value of that record alone should not be described as a complete textbook Wightman construction.</p>\n<p class=\"entry-scope\">No stored condition of the record forces a quantum field to be nonzero. <code>WightmanTie.zeroFieldTheory</code> keeps any theory’s vacuum, Poincaré representation and spectral data, takes the whole space as domain and sets every smeared field $\\phi_\\alpha(f)$ to $0$; the result is again a <code>WightmanTheory</code>. It fails <code>isNontrivial</code>, the separate predicate that some $\\phi_\\alpha(f)\\Omega$ is not a multiple of $\\Omega$ (<code>zeroFieldTheory_not_isNontrivial</code>). Built from the free scalar theory, it still satisfies the Euclidean Yukawa two-point tie and the existential Euclidean mass-gap form (<code>zeroFieldTheory_schwartzTwoPointTie</code>, <code>zeroFieldTheory_euclidean_massGap</code>), so those constrain the vacuum and Hamiltonian, not the fields; the free theory itself is nontrivial (<code>freeWightman_isNontrivial</code>).</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean</a></p>\n<p><a href=\"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf\" rel=\"noopener\" target=\"_blank\">Source: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf</a></p>\n<p class=\"entry-references\">Also reviewed: <code>HKClustering/WightmanFreeRealization.lean</code>, <code>FreeScalarSchwartzTie.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Wightman_axioms\" target=\"_blank\" rel=\"noopener\">Wightman axioms</a> (textbook list, including vacuum cyclicity).</p>",
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+   "sources": [
+    "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
+    "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+    "https://en.wikipedia.org/wiki/Wightman_axioms"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external sources fetched on 2026-11-18. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies. A separate single-file check of the cited declarations against main's build is recorded in the package receipt."
+  },
+  "match_terms": [
+   "Wightman axioms",
+   "Wightman theory"
+  ],
+  "source_references": [
+   "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+   "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+   "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
+   "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+   "https://en.wikipedia.org/wiki/Wightman_axioms"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Revision of an existing entry: text the base revision still supports kept verbatim; only sentences the current sources contradict or leave incomplete were replaced or added, each recorded with its old and new text. Definition, scope paragraphs, analogy and matching phrases re-read together for overclaim, stale status and collisions."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+    "sha256_if_local": "5603a891e562bc42ce71578f7f19df3fb70ac87310431c6ddeccc751906255a7",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; WightmanTheory (line 473); fieldMap (line 664); covariance (line 716); locality (line 744); WightmanTheory.hasMassGap (line 783); WightmanTheory.isNontrivial (line 806)",
+    "supports": "The record's stored fields (no field for vacuum cyclicity and none for continuity of f ↦ φ(f); fieldMap is not typed as linear or continuous in f; locality is bosonic commutation). hasMassGap is a separate spectral predicate. isNontrivial is the separate predicate ∃ α f, φ_α(f)Ω is not a multiple of Ω. The file changed since the 2026-10-11 review (c439412e → this hash) in docstrings, references and imports only; the structure fields are unchanged."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+    "sha256_if_local": "7a46b2829fbab6d103f845b97a68fbd26d4b72845d5bae0dac636357d92ff0a4",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; freeWightman (line 48); freeWightman_isNontrivial (line 142); zeroFieldTheory (line 290); zeroFieldTheory_not_isNontrivial (line 317)",
+    "supports": "zeroFieldTheory qft (any WightmanTheory qft): commonDomain := ⊤, fieldMap := fun _ _ => 0, every other datum copied from qft (vacuum, poincareRep and its laws, vacuum_unique, energyMomentumOp, spectral measures, spectralCondition, spinRep); covariance by simp and locality by rfl. zeroFieldTheory_not_isNontrivial: it is not isNontrivial. freeWightman_isNontrivial: the free scalar theory is. Header: WightmanTheory has no field for tempered continuity of f ↦ φ(f)."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
+    "sha256_if_local": "fe0d0fe94356c0f66b579f6867180f451e7d2d855bbb7c6f83b4eb62ec079483",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; freeScalar_schwartzTwoPointTie (line 561); freeWightman_euclidean_massGap (line 597); zeroFieldTheory_schwartzTwoPointTie (line 632); zeroFieldTheory_euclidean_massGap (line 641)",
+    "supports": "Header scope: SchwartzTwoPointTie constrains only the vacuum, the stored spectral measure and an existential map R, never fieldMap. zeroFieldTheory_schwartzTwoPointTie (line 632) ties yukawaSchwartzTwoPoint (2πm) to zeroFieldTheory (freeWightman m hm) and proves it not isNontrivial; zeroFieldTheory_euclidean_massGap (line 641) does the same for the existential form ∃ T, SchwartzOSMassGapHypotheses T (2πm) ∧ SchwartzTwoPointTie T _."
+   },
+   {
+    "path_or_url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "Section 3 (Quantum Fields: Hilbert space, Poincaré representation, positive energy, unique vacuum, covariance, commuting at spacelike separation); Section 4 (mass gap defined separately; the problem asks for a non-trivial theory)",
+    "supports": "Textbook field requirements, mass gap as an additional requirement, nontriviality required by the problem statement. Cyclicity is not listed in this text (it defers to Streater–Wightman [45]).",
+    "fetched_bytes_sha256": "3558403ca14c11e382f73a09e548222708540bfdf478cf96aa11c52d43e23e09"
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Wightman_axioms",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "Axioms W0–W3 (W1: fields as operator-valued tempered distributions; the cyclicity condition; W0: unique invariant vacuum, spectrum in the forward cone; W2 covariance; W3 local commutativity)",
+    "supports": "The textbook list the definition paraphrases, including vacuum cyclicity."
+   }
+  ],
+  "findings": "Revision of an existing entry. The base definition paragraph is kept verbatim: WightmanTheory at the base revision still has no cyclicity field and no continuity field for f ↦ φ(f), and its fields are unchanged since the 2026-10-11 review (only docstrings, references and imports changed, which made that review stale by hash). Added one scope paragraph: zeroFieldTheory keeps every stored condition with all smeared fields zero, and fails isNontrivial; the Euclidean Yukawa tie and its existential mass-gap form hold for it, so they say nothing about the fields; the free theory is nontrivial. The net-realization analogue (free_net_realizes_zero_field) and the zero-energy nondegeneracy remark of the qft-hk note are not added: the work item names only the zero-field fact, and the net version would bring in Haag–Kastler material this package does not review. HaagKastler.lean is not cited.",
+  "disposition": "source-reviewed",
+  "base_entry_sha256": "6973e83c3115cf4872e6cec4536b33ab6907499725cf591473eff518f75a7cd7",
+  "base_content_sha256": "14956d06e2f2902f1259fbe39d863fc6c50875e458112586c7d07e72b5cb0957",
+  "changes": [
+   {
+    "where": "after the entry-definition paragraph",
+    "old": "construction.</p>\n<p><a href=",
+    "new": "construction.</p>\n<p class=\"entry-scope\">No stored condition of the record forces a quantum field to be nonzero. <code>WightmanTie.zeroFieldTheory</code> keeps any theory’s vacuum, Poincaré representation and spectral data, takes the whole space as domain and sets every smeared field $\\phi_\\alpha(f)$ to $0$; the result is again a <code>WightmanTheory</code>. It fails <code>isNontrivial</code>, the separate predicate that some $\\phi_\\alpha(f)\\Omega$ is not a multiple of $\\Omega$ (<code>zeroFieldTheory_not_isNontrivial</code>). Built from the free scalar theory, it still satisfies the Euclidean Yukawa two-point tie and the existential Euclidean mass-gap form (<code>zeroFieldTheory_schwartzTwoPointTie</code>, <code>zeroFieldTheory_euclidean_massGap</code>), so those constrain the vacuum and Hamiltonian, not the fields; the free theory itself is nontrivial (<code>freeWightman_isNontrivial</code>).</p>\n<p><a href=",
+    "reason": "Target 1 (module-review qft-hk note on this entry): the base text says the record does not impose every cyclicity condition; WightmanFreeRealization and FreeScalarSchwartzTie now make that concrete with a zero-field theory that keeps every stored condition, fails isNontrivial, and still satisfies the Euclidean tie. Added; no base sentence removed."
+   },
+   {
+    "where": "end of entry (new reference line)",
+    "old": "Source: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf</a></p>",
+    "new": "Source: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf</a></p>\n<p class=\"entry-references\">Also reviewed: <code>HKClustering/WightmanFreeRealization.lean</code>, <code>FreeScalarSchwartzTie.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Wightman_axioms\" target=\"_blank\" rel=\"noopener\">Wightman axioms</a> (textbook list, including vacuum cyclicity).</p>",
+    "reason": "Visible binding of the two new local sources, and of a fetched textbook list that states the cyclicity condition the definition already mentions (the Clay text does not list it)."
+   }
+  ],
+  "verification_limit": "Source inspection at BASE, plus fetched external pages. Not a kernel replay, axiom census, experiment, or proof of empirical premises."
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "id": "cluster-expansion",
+ "title": "cluster expansion / KP criterion",
+ "category": {
+  "id": "sec-extended",
+  "title": "Physics & information theory (extended)"
+ },
+ "aliases": [],
+ "html": "<p class=\"entry-definition\">A cluster expansion expresses log partition functions and connected correlations through connected collections of interacting polymers. A Kotecký–Preiss bound is a sufficient small-activity criterion for convergence in an appropriate polymer model.</p>\n<p class=\"entry-scope\">In the inspected PhysProof module, pressure is the finite sum of absolute activities, not log Z; cluster_expansion_convergence proves a finite exponential-weight bound. The local incompatibility relation is irreflexive, unlike the usual hard-core convention that includes self-incompatibility in the KP sum. The decay result uses polymerDistance=1, and weakCoupling_massGap is a finite activity estimate. None of these statements alone proves spatial correlation decay or a Hamiltonian mass gap.</p>\n<p class=\"entry-scope\">Not the <a href=\"#clustering-of-correlations\">cluster property</a>, despite the shared word. Here a cluster is a family of polymers whose incompatibility graph is connected, and the expansion is a method for computing or bounding $\\log Z$ and connected correlations. The cluster property is a property of a state: truncated correlations of two observables vanish as their separation grows. A convergent expansion with distance-weighted bounds is one standard way to prove such decay.</p>\n<!--P:cluster-expansion--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Connected clusters organize interaction corrections. Controlling a finite list of weights is useful, but it is a different result from showing an infinite expansion converges or correlations decay with distance.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean</code>, <a href=\"https://webspace.science.uu.nl/~ferna107/papers/ferpro07.pdf\" target=\"_blank\" rel=\"noopener\">ferpro07.pdf</a>; <a href=\"https://arxiv.org/abs/math-ph/0304003\" target=\"_blank\" rel=\"noopener\">Ueltschi 2004</a>.</p>\n",
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+  "sources": [
+   "https://webspace.science.uu.nl/~ferna107/papers/ferpro07.pdf",
+   "https://arxiv.org/abs/math-ph/0304003"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external sources fetched on 2026-11-18. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies. A separate single-file check of the cited declarations against main's build is recorded in the package receipt.",
+  "schema_version": 2,
+  "content_sha256": "e71ae85ad3278a0509d5775d6790961c7646a3f80ec3084d626d3e96f089c29c",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/qft-entries/reviews/cluster-expansion.json",
+   "sha256": "1a6de8f68a5e47cecad8e7dc3a8fe2371181a051afef4aab10e3291ce4d29945"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+    "sha256": "df4eceef81a0b26ed2b8a740b06e78901197fa3ca0a83af071762c3e053f1d61"
+   }
+  ]
+ },
+ "match_terms": [
+  "cluster expansion",
+  "KP criterion",
+  "Kotecký-Preiss criterion",
+  "Kotecky-Preiss criterion"
+ ],
+ "source_references": [
+  "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+  "https://webspace.science.uu.nl/~ferna107/papers/ferpro07.pdf",
+  "https://arxiv.org/abs/math-ph/0304003"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Revision of an existing entry: text the base revision still supports kept verbatim; only sentences the current sources contradict or leave incomplete were replaced or added, each recorded with its old and new text. Definition, scope paragraphs, analogy and matching phrases re-read together for overclaim, stale status and collisions."
+ }
+}

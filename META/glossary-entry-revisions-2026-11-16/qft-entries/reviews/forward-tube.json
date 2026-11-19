@@ -1,0 +1,137 @@
+{
+ "id": "forward-tube",
+ "entry": {
+  "id": "forward-tube",
+  "title": "Forward tube (future tube)",
+  "category": {
+   "id": "sec-physics",
+   "title": "Physics"
+  },
+  "aliases": [
+   "future tube",
+   "tube domain",
+   "complexified spacetime"
+  ],
+  "match_terms": [
+   "forward tube",
+   "forward tubes",
+   "future tube",
+   "future tubes"
+  ],
+  "code_terms": [
+   "futureTube",
+   "WightmanForwardTubeProperty"
+  ],
+  "html": "<p class=\"entry-definition\">The <strong>forward tube</strong> (future tube) of one spacetime variable is the set of complex points $z=x+iy$ whose imaginary part lies in the open forward light cone, $y^0&gt;|\\vec y|$; for example $(i,0,0,0)$, while real points lie on its boundary. If the energy-momentum spectrum lies in the closed forward cone, vacuum correlation functions extend analytically from real spacetime into the tube. Several-point versions constrain successive difference variables; conventions, including which part carries the cone, vary.</p>\n<p class=\"entry-scope\">PhysProof’s <code>futureTube</code> is $\\{z\\in\\mathbb C^4:\\operatorname{Im}z_0-\\|\\operatorname{Im}\\vec z\\|&gt;0\\}$. For the free massive scalar field, the vacuum-subtracted correlation of two Fock vectors is holomorphic there (<code>differentiableOn_correlation</code>), bounded on the closed tube by $e^{-2\\pi m\\sqrt{-\\langle\\operatorname{Im}z,\\operatorname{Im}z\\rangle}}$ times the vacuum-removed norms (<code>norm_correlation_le</code>), and has the real translation correlations as boundary values (<code>observableCorrelation_boundary_value</code>). For any finite positive measure carried by the closed forward cone, <code>ForwardConeLaplace</code> proves its Fourier–Laplace transform analytic on the tube and continuous on the closed tube, with $L^1$-smeared boundary values (<code>analyticOn_coneLaplace</code>, <code>tendsto_coneLaplace_smeared</code>); no theory’s Wightman function is identified with such a transform. Both results take one variable; no general n-point analyticity is proved.</p>\n<p class=\"entry-scope\"><code>WightmanForwardTubeProperty</code> is degenerate: it asks only for some function analytic on an open tube with value $\\|\\Omega\\|^2$ at the origin, which lies outside that tube, so a constant satisfies it and <code>wightman_forward_tube_analyticity_axiom</code> carries no analytic content; neither result above retires it. The thin timelike tubes of FreeScalarFiniteTubeGeometry and TubeDensity are real spacetime regions, not this tube.</p>\n<!--P:forward-tube--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Shifting time into the imaginary direction turns oscillating phases into decaying weights when energies are nonnegative. The forward tube lets all four coordinates take such imaginary shifts, provided the shift points inside the future light cone, where every allowed energy-momentum still produces decay rather than growth. The picture covers this damping only; boundary values of general Wightman distributions need more than pointwise limits. Fidelity: 75/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>FreeScalarFutureTubeCorrelation.lean</code>, <code>CPTTheorem.lean</code>, <code>FreeScalarFiniteTubeGeometry.lean</code>, <code>TubeDensity/Reduction.lean</code>, <code>ForwardConeLaplace.lean</code>, <code>ForwardConeLaplaceW3.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Tube_domain\" target=\"_blank\" rel=\"noopener\">Tube domain</a>; <a href=\"https://en.wikipedia.org/wiki/Wightman_axioms\" target=\"_blank\" rel=\"noopener\">Wightman axioms</a>.</p><p>Related: <a href=\"#wightman-functions\">Wightman functions</a> · <a href=\"#analytic-continuation\">analytic continuation</a> · <a href=\"#causal-structure\">light cone</a> · <a href=\"#wick-rotation\">Wick rotation</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+   "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+   "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+   "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean",
+   "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean",
+   "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Revision of an existing entry: text the base revision still supports kept verbatim; only sentences the current sources contradict or leave incomplete were replaced or added, each recorded with its old and new text. Definition, scope paragraphs, analogy and matching phrases re-read together for overclaim, stale status and collisions."
+  },
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+   "sources": [
+    "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+    "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean",
+    "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean",
+    "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean",
+    "https://en.wikipedia.org/wiki/Tube_domain",
+    "https://en.wikipedia.org/wiki/Wightman_axioms"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external sources fetched on 2026-11-18. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies. A separate single-file check of the cited declarations against main's build is recorded in the package receipt."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+    "sha256_if_local": "855766aba4a5782db365ba81b8d241fa6a4d0dcd9e5fb97425bd887929268ee7",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; futureTube (line 29); closedFutureTube (line 30); norm_correlation_le (line 249); differentiableOn_correlation (line 781); observableCorrelation_boundary_value (line 785)",
+    "supports": "Unchanged since the 2026-11-15 review (same hash): the one-variable future tube and the free-scalar holomorphy, bound and boundary values kept verbatim in the entry."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+    "sha256_if_local": "2176d1c065d528ec9c2c5663fc6539f8c5202e0999b75a131da80a9aa93ce953",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; WightmanForwardTubeProperty (line 549); wightman_forward_tube_analyticity_axiom (line 805)",
+    "supports": "Unchanged since 2026-11-15. The property's analytic conjunct is ∃ F analytic on the open tube with F 0 = ‖Ω‖²; the origin is outside the tube. The axiom is still declared (line 805), so it is not retired."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+    "sha256_if_local": "2391a2ab33429035c5b8d110f4328172e9ba48cfc64d3edad86ad7f57e7299ab",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; tube (line 20); tubeSequence (line 154)",
+    "supports": "Unchanged since 2026-11-15: the thin timelike tubes are real spacetime regions."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean",
+    "sha256_if_local": "b6d4e747445beb6d5a3d76a184aba0c4b5ea2344be42846098942297666ce1ec",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; OneParticleTubeDensity (line 37)",
+    "supports": "Unchanged since 2026-11-15: TubeDensity's tubes are tubeSequence n, real regions."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean",
+    "sha256_if_local": "22ad52d69493158a78940f15b00b7c1609411910bd23e68467032ab5d6817c9d",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; closedForwardCone (line 129); forwardTube (line 253); closedForwardTube (line 257); coneLaplace (line 362); coneLaplace_hasFDerivAt (line 380); continuousOn_coneLaplace_closedTube (line 414); analyticOn_coneLaplace (line 859); tendsto_coneLaplace_smeared (line 577)",
+    "supports": "For every finite measure μ with μ-a.e. support in the closed cone: complex Fréchet derivative on the open tube, analyticity in all four variables (analyticOn_coneLaplace), continuity on the closed tube, and ∫ F(x+iεη) g dν → ∫ F(x) g dν as ε → 0⁺ for η in the closed cone and g ∈ L¹(ν). Header 'What is not claimed': finite measures only, one complex 4-vector variable, L¹ (not Schwartz) boundary values, and nothing here retires wightman_forward_tube_analyticity_axiom or identifies any theory's Wightman function with such a transform."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean",
+    "sha256_if_local": "9dbc580ff938f4d264f4a8dba5b7eec6701bcd1075ac7b9f21d0637534e70ae7",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; forwardLightCone_eq_closedForwardCone (line 47); forwardTube_eq_lorentz (line 54); analyticOn_coneLaplace_W3 (line 92)",
+    "supports": "The coordinate tube is literally the tube of WightmanForwardTubeProperty and the W3 spectral set is the coordinate closed cone; the headline theorems restated under the W3 hypothesis. Header: nothing here retires the axiom (no WightmanTheory's two-point function is identified with a spectral-measure transform). The header's 'proposal, not in the build' status line is stale: at BASE the file is under PhysProof/ and imported by PhysProof.lean."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Tube_domain",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "Definition; Hardy spaces; Tubes over cones",
+    "supports": "Tube-domain notion; the future tube placed over the past null cone in the real part, with other conventions putting the cone in the imaginary part (kept in the definition's conventions clause)."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Wightman_axioms",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "W0 (spectral condition: joint energy-momentum spectrum in the forward cone)",
+    "supports": "Spectral condition behind the definition's analytic-continuation sentence. The page does not discuss tubes."
+   }
+  ],
+  "findings": "Revision of an existing entry. Every sentence except one is kept verbatim. The sentence 'This covers one variable in one model' was made incomplete by ForwardConeLaplace (2026-11-15 landing), which proves holomorphy, analyticity, closed-tube continuity and L¹-smeared boundary values for the transform of any finite positive measure carried by the closed forward cone, with no identification with a Wightman function; it is replaced by one sentence saying so, keeping the one-variable and no-n-point limits. The degenerate-axiom sentence gains 'neither result above retires it' (the axiom is still declared at BASE). ForwardConeLaplaceW3 is bound because it is where the literal tube of WightmanForwardTubeProperty is identified; a later edit there that identifies a Wightman function would mark this review stale.",
+  "disposition": "corrected-and-source-reviewed",
+  "base_entry_sha256": "73a5799655e2f2a1c621e99352ad1801c4a7a899ab8811da25445e209f32178d",
+  "base_content_sha256": "1aa7a4e4f01ed36e9941c4f649a7e3223a2dff1681e5593d24a4b2b4916c7407",
+  "changes": [
+   {
+    "where": "first entry-scope paragraph, last sentence",
+    "old": "This covers one variable in one model; no general n-point analyticity is proved.",
+    "new": "For any finite positive measure carried by the closed forward cone, <code>ForwardConeLaplace</code> proves its Fourier–Laplace transform analytic on the tube and continuous on the closed tube, with $L^1$-smeared boundary values (<code>analyticOn_coneLaplace</code>, <code>tendsto_coneLaplace_smeared</code>); no theory’s Wightman function is identified with such a transform. Both results take one variable; no general n-point analyticity is proved.",
+    "reason": "Target 3 (module-review session-other note): 'one model' is no longer the whole in-tree picture; ForwardConeLaplace proves the model-free, measure-level statement. The one-variable limit and the no-n-point sentence are kept."
+   },
+   {
+    "where": "second entry-scope paragraph",
+    "old": "carries no analytic content.",
+    "new": "carries no analytic content; neither result above retires it.",
+    "reason": "Target 3: wightman_forward_tube_analyticity_axiom is still declared at the base revision; ForwardConeLaplace's 'What is not claimed' and ForwardConeLaplaceW3's header both say it is not retired."
+   },
+   {
+    "where": "reference line",
+    "old": "<code>TubeDensity/Reduction.lean</code>;",
+    "new": "<code>TubeDensity/Reduction.lean</code>, <code>ForwardConeLaplace.lean</code>, <code>ForwardConeLaplaceW3.lean</code>;",
+    "reason": "Visible binding of the two new local sources."
+   }
+  ],
+  "verification_limit": "Source inspection at BASE, plus fetched external pages. Not a kernel replay, axiom census, experiment, or proof of empirical premises."
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "wightman",
+ "title": "Wightman axioms",
+ "category": {
+  "id": "sec-physics",
+  "title": "Physics"
+ },
+ "aliases": [],
+ "html": "<p class=\"entry-definition\">Wightman axioms describe relativistic quantum fields as operator-valued distributions on a Hilbert space, with domain and regularity conditions, covariance, positive energy, locality and a cyclic vacuum. A positive mass gap is an additional requirement. PhysProof’s <code>WightmanTheory</code> packages several of these conditions, with bosonic locality; its current record does not explicitly impose every textbook regularity or cyclicity condition. A value of that record alone should not be described as a complete textbook Wightman construction.</p>\n<p class=\"entry-scope\">No stored condition of the record forces a quantum field to be nonzero. <code>WightmanTie.zeroFieldTheory</code> keeps any theory’s vacuum, Poincaré representation and spectral data, takes the whole space as domain and sets every smeared field $\\phi_\\alpha(f)$ to $0$; the result is again a <code>WightmanTheory</code>. It fails <code>isNontrivial</code>, the separate predicate that some $\\phi_\\alpha(f)\\Omega$ is not a multiple of $\\Omega$ (<code>zeroFieldTheory_not_isNontrivial</code>). Built from the free scalar theory, it still satisfies the Euclidean Yukawa two-point tie and the existential Euclidean mass-gap form (<code>zeroFieldTheory_schwartzTwoPointTie</code>, <code>zeroFieldTheory_euclidean_massGap</code>), so those constrain the vacuum and Hamiltonian, not the fields; the free theory itself is nontrivial (<code>freeWightman_isNontrivial</code>).</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean</a></p>\n<p><a href=\"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf\" rel=\"noopener\" target=\"_blank\">Source: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf</a></p>\n<p class=\"entry-references\">Also reviewed: <code>HKClustering/WightmanFreeRealization.lean</code>, <code>FreeScalarSchwartzTie.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Wightman_axioms\" target=\"_blank\" rel=\"noopener\">Wightman axioms</a> (textbook list, including vacuum cyclicity).</p>",
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+  "sources": [
+   "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+   "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
+   "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+   "https://en.wikipedia.org/wiki/Wightman_axioms"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external sources fetched on 2026-11-18. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies. A separate single-file check of the cited declarations against main's build is recorded in the package receipt.",
+  "schema_version": 2,
+  "content_sha256": "b8d71b6fdced21122d46d9a86a18c24dbda52d3f827b37ead10ac6a9d953174c",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/qft-entries/reviews/wightman.json",
+   "sha256": "a06aca1ff421638339bbe4fb45ccd10da05ac2b37f20d0eb29c9cfc63eda2dae"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+    "sha256": "5603a891e562bc42ce71578f7f19df3fb70ac87310431c6ddeccc751906255a7"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+    "sha256": "7a46b2829fbab6d103f845b97a68fbd26d4b72845d5bae0dac636357d92ff0a4"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
+    "sha256": "fe0d0fe94356c0f66b579f6867180f451e7d2d855bbb7c6f83b4eb62ec079483"
+   }
+  ]
+ },
+ "match_terms": [
+  "Wightman axioms",
+  "Wightman theory"
+ ],
+ "source_references": [
+  "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+  "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
+  "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+  "https://en.wikipedia.org/wiki/Wightman_axioms"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Revision of an existing entry: text the base revision still supports kept verbatim; only sentences the current sources contradict or leave incomplete were replaced or added, each recorded with its old and new text. Definition, scope paragraphs, analogy and matching phrases re-read together for overclaim, stale status and collisions."
+ }
+}
