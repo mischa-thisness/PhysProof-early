@@ -1,0 +1,107 @@
+import PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius
+
+set_option autoImplicit false
+open PhysProof PhysProof.MuonicHydrogen
+
+-- M1: coefficient claimed below 5.1974 (the true value is 5.19745...). Must fail.
+example : finiteSizeLeadingCoeff < 519740 / 100000 := by
+  rw [finiteSizeLeadingCoeff_eq]
+  have := leadingCoeffOverPiSq_bounds
+  nlinarith [Real.pi_gt_d6, Real.pi_lt_d6]
+-- M1 negation holds:
+example : ¬ finiteSizeLeadingCoeff < 519740 / 100000 := by
+  have := finiteSizeLeadingCoeff_bounds.1; intro h; linarith
+
+-- M2: leading-order radius claimed inside the CODATA-2022 interval. Must fail.
+example : leadingOrderRadius ∈ proton_charge_radius.interval := by
+  obtain ⟨h1, h2⟩ := leadingOrderRadius_bounds
+  unfold Measurement.interval
+  rw [r2022_value, r2022_unc]
+  constructor <;> push_cast <;> linarith
+
+-- M3: drop the two-photon term 0.0332: r = sqrt(3.663/5.2275) = 0.83709 claimed in CODATA 2022. Must fail.
+example : Real.sqrt ((2060336 / 10000 - 2023706 / 10000) / (52275 / 10000) : ℝ) ∈
+    proton_charge_radius.interval := by
+  unfold Measurement.interval
+  rw [r2022_value, r2022_unc]
+  constructor
+  · push_cast; rw [Real.le_sqrt (by norm_num) (by norm_num)]; norm_num
+  · push_cast; rw [Real.sqrt_le_left (by norm_num)]; norm_num
+-- M3 negation holds:
+example : Real.sqrt ((2060336 / 10000 - 2023706 / 10000) / (52275 / 10000) : ℝ) ∉
+    proton_charge_radius.interval := by
+  unfold Measurement.interval
+  rw [r2022_value, r2022_unc]
+  intro h
+  have h1 := h.1
+  push_cast at h1
+  have : Real.sqrt ((2060336 / 10000 - 2023706 / 10000) / (52275 / 10000) : ℝ) < 8371 / 10000 := by
+    rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  linarith
+
+-- M4: robust exclusion widened from 10 sigma to 50 sigma. Must fail.
+example (A B C E : ℝ)
+    (hA : |A - lambShiftRadiusIndependent| ≤ 50 * lambShiftRadiusIndependentUnc)
+    (hB : |B - lambShiftRadiusCoeff| ≤ 50 * lambShiftRadiusCoeffUnc)
+    (hC : |C - lambShiftTPE| ≤ 50 * lambShiftTPEUnc)
+    (hE : |E - muonic_hydrogen_lamb_shift_2013.value| ≤
+      50 * muonic_hydrogen_lamb_shift_2013.uncertainty) :
+    (A + C - E) / B <
+      ((proton_charge_radius_codata2010.value : ℝ) -
+        proton_charge_radius_codata2010.uncertainty) ^ 2 := by
+  rw [lamb_value, lamb_unc] at hE
+  rw [r2010_value, r2010_unc]
+  unfold lambShiftRadiusIndependent lambShiftRadiusIndependentUnc at hA
+  unfold lambShiftRadiusCoeff lambShiftRadiusCoeffUnc at hB
+  unfold lambShiftTPE lambShiftTPEUnc at hC
+  push_cast at hA hB hC hE ⊢
+  rw [abs_le] at hA hB hC hE
+  obtain ⟨hA1, hA2⟩ := hA
+  obtain ⟨hB1, hB2⟩ := hB
+  obtain ⟨hC1, hC2⟩ := hC
+  obtain ⟨hE1, hE2⟩ := hE
+  have hBpos : 0 < B := by linarith
+  rw [div_lt_iff₀ hBpos]
+  nlinarith
+-- M4 negation holds: the 50-sigma corner gives r^2 = 3.9862/5.1775 = 0.7699 > 0.8724^2 = 0.7611.
+example : ¬ ∀ A B C E : ℝ,
+    |A - lambShiftRadiusIndependent| ≤ 50 * lambShiftRadiusIndependentUnc →
+    |B - lambShiftRadiusCoeff| ≤ 50 * lambShiftRadiusCoeffUnc →
+    |C - lambShiftTPE| ≤ 50 * lambShiftTPEUnc →
+    |E - muonic_hydrogen_lamb_shift_2013.value| ≤ 50 * muonic_hydrogen_lamb_shift_2013.uncertainty →
+    (A + C - E) / B < ((proton_charge_radius_codata2010.value : ℝ) -
+        proton_charge_radius_codata2010.uncertainty) ^ 2 := by
+  intro h
+  have := h (2060336 / 10000 + 50 * (15 / 10000)) (52275 / 10000 - 50 * (10 / 10000))
+    (332 / 10000 + 50 * (20 / 10000)) (2023706 / 10000 - 50 * (23 / 10000))
+    (by unfold lambShiftRadiusIndependent lambShiftRadiusIndependentUnc; norm_num [abs_le])
+    (by unfold lambShiftRadiusCoeff lambShiftRadiusCoeffUnc; norm_num [abs_le])
+    (by unfold lambShiftTPE lambShiftTPEUnc; norm_num [abs_le])
+    (by rw [lamb_value, lamb_unc]; norm_num [abs_le])
+  rw [r2010_value, r2010_unc] at this
+  norm_num at this
+
+-- M5: the refutation flipped (measured Lamb shift consistent with the CODATA-2010 band). Must fail.
+example : muonic_hydrogen_lamb_shift_2013.consistentWith
+    (lambShiftBandOf proton_charge_radius_codata2010) := by
+  unfold lambShiftBandOf
+  apply Measurement.consistentWith_Icc
+  · unfold lambShiftTheory lambShiftRadiusIndependent lambShiftTPE lambShiftRadiusCoeff
+    rw [r2010_value, r2010_unc, lamb_value, lamb_unc]; norm_num
+  · unfold lambShiftTheory lambShiftRadiusIndependent lambShiftTPE lambShiftRadiusCoeff
+    rw [r2010_value, r2010_unc, lamb_value, lamb_unc]; norm_num
+
+-- M6: the tension claimed below 7.0 combined sigma. Must fail; its negation follows.
+example : ((proton_charge_radius_codata2010.value : ℝ) - muonicRadius) ^ 2 <
+    (7 : ℝ) ^ 2 * ((proton_charge_radius_codata2010.uncertainty : ℝ) ^ 2 + (muonicRadiusVar : ℝ)) := by
+  obtain ⟨_, h, _⟩ := codata2010_tension_sigma
+  nlinarith [sq_nonneg ((proton_charge_radius_codata2010.uncertainty : ℝ))]
+example : ¬ ((proton_charge_radius_codata2010.value : ℝ) - muonicRadius) ^ 2 <
+    (7 : ℝ) ^ 2 * ((proton_charge_radius_codata2010.uncertainty : ℝ) ^ 2 + (muonicRadiusVar : ℝ)) := by
+  obtain ⟨_, h, _⟩ := codata2010_tension_sigma
+  have hv : (0 : ℝ) ≤ (proton_charge_radius_codata2010.uncertainty : ℝ) ^ 2 + (muonicRadiusVar : ℝ) := by
+    have : (0 : ℚ) < muonicRadiusVar := lt_trans (by norm_num) muonicRadiusVar_bounds.1
+    have : (0 : ℝ) < (muonicRadiusVar : ℝ) := by exact_mod_cast this
+    positivity
+  intro h'
+  nlinarith

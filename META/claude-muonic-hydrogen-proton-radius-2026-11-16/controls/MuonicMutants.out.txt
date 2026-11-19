@@ -1,0 +1,45 @@
+.scratch-work/MuonicMutants.lean:10:2: error: linarith failed to find a contradiction
+this : 526612119 / 1000000000 < leadingCoeffOverPiSq ∧ leadingCoeffOverPiSq < 526612120 / 1000000000
+a✝ : 519740 / 100000 ≤ Real.pi ^ 2 * ↑leadingCoeffOverPiSq
+⊢ False
+failed
+.scratch-work/MuonicMutants.lean:20:32: error: linarith failed to find a contradiction
+case right
+h1 : 8433 / 10000 < leadingOrderRadius
+h2 : leadingOrderRadius < 84331 / 100000
+a✝ : 84075 / 100000 + 64 / 100000 < leadingOrderRadius
+⊢ False
+failed
+.scratch-work/MuonicMutants.lean:28:2: error: unsolved goals
+case left
+⊢ False
+.scratch-work/MuonicMutants.lean:65:2: error: linarith failed to find a contradiction
+A B C E : ℝ
+hA1 : -(50 * (15 / 10000)) ≤ A - 2060336 / 10000
+hA2 : A - 2060336 / 10000 ≤ 50 * (15 / 10000)
+hB1 : -(50 * (10 / 10000)) ≤ B - 52275 / 10000
+hB2 : B - 52275 / 10000 ≤ 50 * (10 / 10000)
+hC1 : -(50 * (20 / 10000)) ≤ C - 332 / 10000
+hC2 : C - 332 / 10000 ≤ 50 * (20 / 10000)
+hE1 : -(50 * (23 / 10000)) ≤ E - 2023706 / 10000
+hE2 : E - 2023706 / 10000 ≤ 50 * (23 / 10000)
+hBpos : 0 < B
+a✝ : (8775 / 10000 - 51 / 10000) ^ 2 * B ≤ A + C - E
+⊢ False
+failed
+.scratch-work/MuonicMutants.lean:91:2: error: unsolved goals
+case hhi
+⊢ False
+.scratch-work/MuonicMutants.lean:98:2: error: linarith failed to find a contradiction
+left✝ : muonicRadius < ↑proton_charge_radius_codata2010.value
+h :
+  (71 / 10) ^ 2 * (↑proton_charge_radius_codata2010.uncertainty ^ 2 + ↑muonicRadiusVar) <
+    (↑proton_charge_radius_codata2010.value - muonicRadius) ^ 2
+right✝ :
+  (↑proton_charge_radius_codata2010.value - muonicRadius) ^ 2 <
+    (72 / 10) ^ 2 * (↑proton_charge_radius_codata2010.uncertainty ^ 2 + ↑muonicRadiusVar)
+a✝ :
+  7 ^ 2 * (↑proton_charge_radius_codata2010.uncertainty ^ 2 + ↑muonicRadiusVar) ≤
+    (↑proton_charge_radius_codata2010.value - muonicRadius) ^ 2
+⊢ False
+failed

@@ -1,0 +1,53 @@
+import PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius
+
+set_option autoImplicit false
+open PhysProof PhysProof.MuonicHydrogen
+
+-- M7: shell moment with 2π/5 (the ball's coefficient) in place of 2π/3. Must fail.
+example (s : ℝ) (hs : 0 < s) :
+    ∫ r in (0 : ℝ)..s, 4 * Real.pi * r ^ 2 * (1 / r - 1 / s) = 2 * Real.pi / 5 * s ^ 2 := by
+  rw [shell_potential_moment s]
+  field_simp
+  ring
+-- M7 negation at s = 1:
+example : ¬ (∫ r in (0 : ℝ)..1, 4 * Real.pi * r ^ 2 * (1 / r - 1 / 1) = 2 * Real.pi / 5 * 1 ^ 2) := by
+  rw [shell_potential_moment 1]
+  intro h
+  have := Real.pi_pos
+  nlinarith
+
+-- M8: density at the origin 1/(4π a³) instead of 1/(8π a³). Must fail.
+example (a N2 : ℝ) (ha : 0 < a)
+    (hN : N2 * ∫ r in Set.Ioi (0 : ℝ), 4 * Real.pi * r ^ 2 * psi2S a r ^ 2 = 1) :
+    N2 * psi2S a 0 ^ 2 = 1 / (4 * Real.pi * a ^ 3) := by
+  rw [psi2S_density_origin a N2 ha hN]
+  field_simp
+  ring
+
+-- M9: radial equation with the n = 1 energy −α²m/2. Must fail; false at α = m = r = 1.
+example (α m r : ℝ) (hm : m ≠ 0) (hr : r ≠ 0) :
+    -(1 / (2 * m)) * (deriv (deriv (psi2S (1 / (α * m)))) r +
+        2 / r * deriv (psi2S (1 / (α * m))) r) - α / r * psi2S (1 / (α * m)) r =
+      -(α ^ 2 * m / 2) * psi2S (1 / (α * m)) r := by
+  rw [psi2S_deriv2 _ r, (psi2S_hasDerivAt _ r).deriv]
+  unfold psi2S
+  field_simp
+  ring
+example : ¬ (-(1 / (2 * (1 : ℝ))) * (deriv (deriv (psi2S (1 / (1 * 1)))) 1 +
+        2 / 1 * deriv (psi2S (1 / (1 * 1))) 1) - 1 / 1 * psi2S (1 / (1 * 1)) 1 =
+      -((1 : ℝ) ^ 2 * 1 / 2) * psi2S (1 / (1 * 1)) 1) := by
+  rw [psi2S_radial_equation 1 1 1 one_ne_zero one_ne_zero]
+  unfold psi2S
+  have := Real.exp_pos (-1 / (2 * (1 / (1 * 1))))
+  intro h
+  norm_num at h
+
+-- M10: the small-s bound sharpened to 0.999. False at a = 1, s = 0.003.
+example : ¬ ∀ a s : ℝ, 0 < a → s ≤ 3 / 1000 * a →
+    999 / 1000 * psi2S a 0 ^ 2 ≤ psi2S a s ^ 2 := by
+  intro h
+  have h1 := h 1 (3 / 1000) one_pos (by norm_num)
+  rw [psi2S_sq, psi2S_sq] at h1
+  norm_num at h1
+  have he : Real.exp (-(3 / 1000) : ℝ) ≤ 1 := Real.exp_le_one_iff.mpr (by norm_num)
+  linarith
