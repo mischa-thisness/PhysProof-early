@@ -1,0 +1,359 @@
+{
+ "task": "claude-helium-ideal-bose-miss-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/helium-ideal-bose-miss-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean",
+   "sha256": "dc765cc147509165067dafd19edc29df6786813ebf26933877c4778a90cbac4a",
+   "lines": 744
+  },
+  {
+   "path": "META/claude-helium-ideal-bose-miss-2026-11-16/axioms.log",
+   "sha256": "b230cd11232c82a790c5ad8620f6cbdcf37fd5e8b2111b73abfdd2a10dcd8b34",
+   "lines": 48
+  },
+  {
+   "path": "META/claude-helium-ideal-bose-miss-2026-11-16/mutants.log",
+   "sha256": "e1cfaf228fea668d70ccc4fa671486b035a6e5666f6940415e6475c33158d158",
+   "lines": 38
+  },
+  {
+   "path": "META/claude-helium-ideal-bose-miss-2026-11-16/module-check.log",
+   "sha256": "05bfc3561f4afce781d6cf8144d651fa2555f94738c8cf355597e09b0e9347bd",
+   "lines": 30
+  },
+  {
+   "path": "META/claude-helium-ideal-bose-miss-2026-11-16/Mutants.lean.txt",
+   "sha256": "01aa129c6e57df2d06348803870e6ff626bdd2b6dc813cc8e9b0f4622e645cb1",
+   "lines": 60
+  },
+  {
+   "path": "META/claude-helium-ideal-bose-miss-2026-11-16/AxiomsReport.lean.txt",
+   "sha256": "ca03f2b7934a577060c353f2192033e18b93004efaf3e3c159c4bf72be0b3793",
+   "lines": 36
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-helium-ideal-bose-miss-2026-11-16 PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean",
+   "exit_code": 0,
+   "output_tail": "  85 ≤ ρ →\n    (∀ x ∈ TestablePrediction.theoreticalBound Helium4LambdaTest, x < heliumIdealBoseTc ρ) ∧\n      (∀ x ∈ helium4_lambda_temperature.interval, x < heliumIdealBoseTc ρ) ∧\n        heliumIdealBoseTc ρ ∉ TestablePrediction.theoreticalBound Helium4LambdaTest ∧\n          heliumIdealBoseTc ρ ∉ helium4_lambda_temperature.interval\nheliumIdealBoseTc_in_band_at_84 : heliumIdealBoseTc 84 ∈ TestablePrediction.theoreticalBound Helium4LambdaTest\nheliumIdealBoseTc_density_threshold_needed : ¬∀ (ρ : ℝ), 84 ≤ ρ → 218 / 100 < heliumIdealBoseTc ρ\nunshifted_majorant_fails : ¬∀ (n : ℕ), zetaTerm n ≤ 2 / √(↑n + 1) - 2 / √(↑n + 2)\n(no errors, no warnings; output is the inline #check lines)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-helium-ideal-bose-miss-2026-11-16 PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean --olean",
+   "exit_code": 0,
+   "output_tail": "same as above; olean written to the worker overlay so the scratch reports below can import the module"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-helium-ideal-bose-miss-2026-11-16 .scratch-work/AxiomsReport.lean  (34 x #print axioms; copied to META/claude-helium-ideal-bose-miss-2026-11-16/AxiomsReport.lean.txt)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.HeliumIdealBoseMiss.heliumIdealBoseTc_density_threshold_needed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.HeliumIdealBoseMiss.unshifted_majorant_fails' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-helium-ideal-bose-miss-2026-11-16 .scratch-work/Mutants.lean  (4 negative-control mutants; copied to META/claude-helium-ideal-bose-miss-2026-11-16/Mutants.lean.txt)",
+   "exit_code": 1,
+   "output_tail": "4 errors, one per mutant, each at the false numeric claim: M1 'unsolved goals ... ⊢ False' (norm_num reduces 2.18^3*C <= 84^2*K to False), M2/M3/M4 'linarith failed to find a contradiction'. Full log: META/claude-helium-ideal-bose-miss-2026-11-16/mutants.log"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-helium-ideal-bose-miss-2026-11-16 PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean  (repair round, after the three text fixes)",
+   "exit_code": 0,
+   "output_tail": "No errors, no warnings, no sorry. The #check output is byte-identical to META/claude-helium-ideal-bose-miss-2026-11-16/module-check.log (diff empty), as expected for a docstring/dashboard-text-only change. Last line: unshifted_majorant_fails : ¬∀ (n : ℕ), zetaTerm n ≤ 2 / √(↑n + 1) - 2 / √(↑n + 2)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-helium-ideal-bose-miss-2026-11-16 PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean --olean ; then /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-helium-ideal-bose-miss-2026-11-16 .scratch-work/AxiomsReport.lean  (repair round)",
+   "exit_code": 0,
+   "output_tail": "olean exit 0; axioms report exit 0; 34 '#print axioms' lines, all [propext, Classical.choice, Quot.sound]; output identical to META/claude-helium-ideal-bose-miss-2026-11-16/axioms.log (diff empty)."
+  }
+ ],
+ "axioms": {
+  "zetaTerm_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "zetaTerm_eq_rpow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "zetaTerm_summable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "riemannZeta_three_halves": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "upper_step": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lower_step": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lowerTail_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "zetaThreeHalves_le_partial_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "partial_add_le_zetaThreeHalves": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "zetaTerm_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "le_zetaTerm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "zetaThreeHalves_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lt_zetaThreeHalves": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "zetaThreeHalves_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "zetaThreeHalves_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "riemannZeta_three_halves_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "idealBoseTc_prefactor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "idealBoseTc_cube": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "idealBoseTc_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "idealBoseTc_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "idealBoseTc_iff_degeneracy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "helium4AtomMass_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "heliumIdealBoseTc_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "heliumIdealBoseTc_cube": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pi_lt_rat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rat_lt_pi": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "heliumIdealBoseTc_cube_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "heliumIdealBoseTc_gt_of_density": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "heliumIdealBoseTc_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "heliumIdealBoseTc_overshoot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "heliumIdealBoseTc_misses_lambda_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "heliumIdealBoseTc_in_band_at_84": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "heliumIdealBoseTc_density_threshold_needed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "unshifted_majorant_fails": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "heliumIdealBoseTc_in_band_at_84",
+   "kind": "in-file kernel theorem (near-hit)",
+   "expected": "at rho = 84 kg/m^3 the same formula lands inside [2.17, 2.18] K",
+   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "heliumIdealBoseTc_density_threshold_needed",
+   "kind": "in-file kernel theorem (hypothesis is load-bearing)",
+   "expected": "not (forall rho >= 84, 2.18 < T_BEC(rho))",
+   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "unshifted_majorant_fails",
+   "kind": "in-file kernel theorem (naive variant refuted)",
+   "expected": "the unshifted integral majorant k^(-3/2) <= 2/sqrt k - 2/sqrt(k+1) is false (at k = 1: 1 > 2 - sqrt 2)",
+   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "M1 mutant_gt_of_density_84",
+   "kind": "scratch mutant: threshold 85 -> 84, proof verbatim",
+   "expected": "fails at the false rational inequality",
+   "observed": "error: unsolved goals ... ⊢ False (Mutants.lean:18), the norm_num step on 2.18^3 * pi_hi^3 * zeta_hi^2 <= 84^2 * K"
+  },
+  {
+   "name": "M2 mutant_inside_band",
+   "kind": "scratch mutant: flipped claim T_BEC(rho_0) <= 2.18",
+   "expected": "fails",
+   "observed": "error: linarith failed to find a contradiction (Mutants.lean:29)"
+  },
+  {
+   "name": "M3 mutant_unshifted_step_zero",
+   "kind": "scratch mutant: unshifted majorant at k = 1",
+   "expected": "fails",
+   "observed": "error: linarith failed; residual goal hs : 1 < √2, 2 - √2 < 1 ⊢ False (Mutants.lean:38)"
+  },
+  {
+   "name": "M4 mutant_zeta_lt_tight",
+   "kind": "scratch mutant: zeta(3/2) < 2.6123 (true value 2.61238), proof verbatim",
+   "expected": "fails",
+   "observed": "error: linarith failed to find a contradiction (Mutants.lean:58)"
+  }
+ ],
+ "declarations": [
+  "zetaTerm",
+  "zetaThreeHalves",
+  "lowerTail",
+  "idealBoseTc",
+  "planckSI",
+  "boltzmannSI",
+  "helium4AtomMass",
+  "helium4LiquidDensity",
+  "heliumIdealBoseTc",
+  "zetaTerm_nonneg",
+  "zetaTerm_eq_rpow",
+  "zetaTerm_summable",
+  "riemannZeta_three_halves",
+  "upper_step",
+  "lower_step",
+  "lowerTail_tendsto",
+  "zetaThreeHalves_le_partial_add",
+  "partial_add_le_zetaThreeHalves",
+  "zetaTerm_le",
+  "le_zetaTerm",
+  "zetaThreeHalves_lt",
+  "lt_zetaThreeHalves",
+  "zetaThreeHalves_bracket",
+  "zetaThreeHalves_pos",
+  "riemannZeta_three_halves_bracket",
+  "idealBoseTc_prefactor",
+  "idealBoseTc_cube",
+  "idealBoseTc_pos",
+  "idealBoseTc_nonneg",
+  "idealBoseTc_iff_degeneracy",
+  "helium4AtomMass_pos",
+  "heliumIdealBoseTc_nonneg",
+  "heliumIdealBoseTc_cube",
+  "pi_lt_rat",
+  "rat_lt_pi",
+  "heliumIdealBoseTc_cube_bounds",
+  "heliumIdealBoseTc_gt_of_density",
+  "heliumIdealBoseTc_bracket",
+  "heliumIdealBoseTc_overshoot",
+  "heliumIdealBoseTc_misses_lambda_band",
+  "heliumIdealBoseTc_in_band_at_84",
+  "heliumIdealBoseTc_density_threshold_needed",
+  "unshifted_majorant_fails"
+ ],
+ "root_import": "PhysProof.Validation.CondensedMatter.HeliumIdealBoseMiss",
+ "limitations": [
+  "The condensation criterion n lambda_T^3 = zeta(3/2) (equivalently London's T_BEC formula) is cited, not derived: idealBoseTc is the formula as a definition; the Bose-Einstein integral g_{3/2}(1) = zeta(3/2) and the thermodynamic limit are not formalized.",
+  "Inputs are cited literals: SI-exact h and k_B; He-4 atom mass 6.6464791e-27 kg (same literal as nelson_kosterlitz_jump_constant_derived); liquid density 146.1049 kg/m^3 = Donnelly & Barenghi 1998 Table 1.2 at 2.20 K (the tabulated row nearest T_lambda; the lambda point is not a row). Uncertainties are not propagated; heliumIdealBoseTc_gt_of_density covers every density >= 85 kg/m^3 instead.",
+  "Nothing derives T_lambda; the module proves the ideal-gas estimate misses. T_lambda stays in the roadmap's OPEN tier. No @experiment block and no TestablePrediction instance are added; CondensedMatterClassicsTest is unchanged.",
+  "The density table values (145.1397 at 0 K, 146.1049 at 2.20 K, 125.4075 at 4.20 K kg/m^3) were read from the Donnelly-Barenghi online tables (pages.uoregon.edu/rjd/vapor2.htm, 'Table 1.2' in that edition) through a web fetch summary, not from the printed paper; the module header and the helium4LiquidDensity docstring now say this. The result does not depend on the exact row: the miss is proved for every density >= 85 kg/m^3.",
+  "Root import: the integrator adds the module to PhysProof.lean; the omnibus is not regenerated here."
+ ],
+ "uncertainty": "Low for the kernel content (all 34 theorems pure-kernel, std axioms only). Medium-low for the density citation detail (table row read via a web summary; the conclusion is insensitive to it: any density >= 85 kg/m^3 gives the miss). The 'about 45 %' overshoot is proved as ratio in (1.447, 1.448) at the cited density only.",
+ "events_emitted": 12,
+ "repair_round": {
+  "base_head": "cd5314da10dff35f4cbb44d124cf873c34306bf1",
+  "statements_changed": false,
+  "fixes": [
+   "@dashboard desc: 'the CODATA ⁴He atom mass' replaced by 'the ⁴He atom mass (AME2020 × CODATA m_u)', matching the helium4AtomMass docstring.",
+   "Module header Inputs bullet and helium4LiquidDensity docstring: 'Table 1.2' now says it is the numbering of the authors' online edition of the Donnelly-Barenghi tables, where the value was read, not checked against the printed paper.",
+   "Live feed: the connection event c0a690a8 stated the Yang-Mills mass gap as fact and gave the measured lambda point as 2.18 K (the band's upper edge); events c0a690a8 and ef16d872 both used 2.18 K for the measured point. A correction event (explain, 7f927417) says the gap is conjectured, not established, that the analogy breaks down there, and that the measured point is 2.1768 K. Past events were not edited."
+  ],
+  "not_changed": "No theorem statement, proof, definition or hypothesis changed; the commit bd1e25250 message also says 'CODATA 4He atom mass', which is left as history (no rewrite of pushed commits); the correct description is in the module and in this receipt.",
+  "events": [
+   "7f927417-eafe-497c-848f-329c0573c0e9 (explain, correction)",
+   "discovery: provenance fixes",
+   "pattern: an analogy is a claim"
+  ]
+ },
+ "events_note": "12 explicit emissions (9 in the first round, 3 in the repair round); the emit pipeline also added one automatic figure event after the proved event."
+}

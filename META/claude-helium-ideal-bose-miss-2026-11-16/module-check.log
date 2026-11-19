@@ -1,0 +1,30 @@
+riemannZeta_three_halves : riemannZeta (3 / 2) = ↑zetaThreeHalves
+zetaThreeHalves_le_partial_add : ∀ (M : ℕ), zetaThreeHalves ≤ ∑ n ∈ Finset.range M, zetaTerm n + 2 / √(↑M + 1 / 2)
+partial_add_le_zetaThreeHalves : ∀ (M : ℕ), ∑ n ∈ Finset.range M, zetaTerm n + lowerTail M ≤ zetaThreeHalves
+zetaThreeHalves_bracket : 26118 / 10 ^ 4 < zetaThreeHalves ∧ zetaThreeHalves < 26127 / 10 ^ 4
+idealBoseTc_cube : ∀ (h kB m n : ℝ),
+  0 ≤ n → idealBoseTc h kB m n ^ 3 = (2 * Real.pi * (h / (2 * Real.pi)) ^ 2 / (m * kB)) ^ 3 * (n / zetaThreeHalves) ^ 2
+@idealBoseTc_iff_degeneracy : ∀ {h kB m n T : ℝ},
+  0 < kB →
+    0 < m →
+      0 < n →
+        0 < T →
+          (n ^ 2 * cm_classics_w5_thermalDeBroglieSq h m kB T ^ 3 = zetaThreeHalves ^ 2 ↔ T = idealBoseTc h kB m n)
+heliumIdealBoseTc_cube : ∀ (ρ : ℝ),
+  0 ≤ ρ →
+    heliumIdealBoseTc ρ ^ 3 =
+      ρ ^ 2 * (planckSI ^ 6 / (8 * helium4AtomMass ^ 5 * boltzmannSI ^ 3)) / (Real.pi ^ 3 * zetaThreeHalves ^ 2)
+heliumIdealBoseTc_bracket : 3150 / 1000 < heliumIdealBoseTc helium4LiquidDensity ∧
+  heliumIdealBoseTc helium4LiquidDensity < 3151 / 1000
+heliumIdealBoseTc_overshoot : 1447 / 1000 < heliumIdealBoseTc helium4LiquidDensity / ↑helium4_lambda_temperature.value ∧
+  heliumIdealBoseTc helium4LiquidDensity / ↑helium4_lambda_temperature.value < 1448 / 1000
+heliumIdealBoseTc_gt_of_density : ∀ (ρ : ℝ), 85 ≤ ρ → 218 / 100 < heliumIdealBoseTc ρ
+heliumIdealBoseTc_misses_lambda_band : ∀ (ρ : ℝ),
+  85 ≤ ρ →
+    (∀ x ∈ TestablePrediction.theoreticalBound Helium4LambdaTest, x < heliumIdealBoseTc ρ) ∧
+      (∀ x ∈ helium4_lambda_temperature.interval, x < heliumIdealBoseTc ρ) ∧
+        heliumIdealBoseTc ρ ∉ TestablePrediction.theoreticalBound Helium4LambdaTest ∧
+          heliumIdealBoseTc ρ ∉ helium4_lambda_temperature.interval
+heliumIdealBoseTc_in_band_at_84 : heliumIdealBoseTc 84 ∈ TestablePrediction.theoreticalBound Helium4LambdaTest
+heliumIdealBoseTc_density_threshold_needed : ¬∀ (ρ : ℝ), 84 ≤ ρ → 218 / 100 < heliumIdealBoseTc ρ
+unshifted_majorant_fails : ¬∀ (n : ℕ), zetaTerm n ≤ 2 / √(↑n + 1) - 2 / √(↑n + 2)
