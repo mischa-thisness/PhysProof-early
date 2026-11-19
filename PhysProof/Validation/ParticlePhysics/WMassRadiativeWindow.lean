@@ -5,11 +5,11 @@ domain: particle_physics
 phase: 4
 difficulty: medium
 blocks:
-blockedBy: wboson_test, higgs_test, top_quark_test, fundamental_constants_test
-desc: Writes Sirlin's on-shell relation as Δr(M_W) = 1 − πα/(√2 G_F M_W²(1 − M_W²/M_Z²)) with α(0), G_F and M_Z from the tree, proves it strictly decreasing on the physical branch M_Z/√2 < M_W < M_Z, and so turns the [80.2, 80.5] GeV "SM prediction" band of the W-mass node into the exact window Δr ∈ [Δr(80.5), Δr(80.2)] ⊂ [0.028130, 0.045913]. Tree level (Δr = 0) puts M_W in (80.93, 80.95) GeV, above the band; the tree relation with the on-shell running coupling α(M_Z) (Δr = Δα) puts it in (79.96, 79.97) GeV, below. Adding Veltman's one-loop top-quark term, Δr ≈ Δα − (c²/s²)·3G_F m_t²/(8√2π²), gives exactly one solution on the physical branch, in (80.50, 80.55) GeV: it misses the band by less than 50 MeV. Dressing that top term with its first QCD correction, factor 1 − (2/3)(1 + π²/3)α_s/π for any α_s in [0.10, 0.12], moves the solution into (80.4, 80.5) GeV, inside the band.
-relevance: The node's band was a quoted interval. Here it becomes a statement about the loop correction: no M_W in the band is reachable at tree level with either α(0) or α(M_Z), and the band pins Δr to a window of width 0.018. The strict one-loop truncation lands less than 50 MeV above the band (34 MeV at the central inputs, a numerical estimate), and what it leaves out is 0.0099 in Δr at the CMS mass; the first QCD correction to the top term alone is enough to bring the truncation inside, so the near miss is a property of where the series is cut, not a statement about the Standard Model.
-diffRationale: Strict monotonicity is an algebraic identity plus sign analysis; every number is exact rational arithmetic with π from Mathlib's 20-digit bounds and √2 from squared rational brackets; the root statements use the intermediate value theorem.
-ref: Sirlin, Phys. Rev. D 22, 971 (1980); Veltman, Nucl. Phys. B 123, 89 (1977); Steinhauser, Phys. Lett. B 429, 158 (1998); Keshavarzi, Nomura & Teubner, Phys. Rev. D 97, 114025 (2018); Djouadi & Verzegnassi, Phys. Lett. B 195, 265 (1987)
+blockedBy: wboson_test, higgs_test, top_quark_test, fundamental_constants_test, asymptotic_freedom_test
+desc: Writes Sirlin's on-shell relation as Δr(M_W) = 1 − πα/(√2 G_F M_W²(1 − M_W²/M_Z²)) with α(0), G_F and M_Z from the tree, proves it strictly decreasing on the physical branch M_Z/√2 < M_W < M_Z, and so turns the [80.2, 80.5] GeV "SM prediction" band of the W-mass node into the exact window Δr ∈ [Δr(80.5), Δr(80.2)] ⊂ [0.028130, 0.045913]. Tree level (Δr = 0) puts M_W in (80.93, 80.95) GeV, above the band; the tree relation with the on-shell running coupling α(M_Z) (Δr = Δα) puts it in (79.96, 79.97) GeV, below. Adding Veltman's one-loop top-quark term inserted linearly, Δr ≈ Δα − (c²/s²)·3G_F m_t²/(8√2π²), gives exactly one solution on the physical branch, in (80.50, 80.55) GeV: it misses the band by less than 50 MeV. That size depends on the convention: the resummed form 1 − Δr = (1 − Δα)(1 + (c²/s²)Δρ), which differs only by the second-order cross term, puts the solution in (80.50, 80.51) GeV, and with m_t one standard deviation low it puts it in (80.49, 80.50) GeV, inside the band. Dressing the top term with its first QCD correction, factor 1 − (2/3)(1 + π²/3)α_s/π for any α_s in [0.10, 0.12], moves the linear solution into (80.4, 80.5) GeV, inside the band.
+relevance: The node's band was a quoted interval. Here it becomes a statement about the loop correction: no M_W in the band is reachable at tree level with either α(0) or α(M_Z), and the band pins Δr to a window of width 0.018. The one-loop truncation with linear insertion lands less than 50 MeV above the band (34 MeV at the central inputs, a numerical estimate), and what it leaves out is 0.0099 in Δr at the CMS mass. The resummed form of the same two pieces lands less than 10 MeV above (about 0.5 MeV, numerical) and inside at m_t − 1σ, and the first QCD correction to the top term also brings the truncation inside. The near miss is a property of the insertion convention and of where the series is cut, not a statement about the Standard Model.
+diffRationale: Strict monotonicity is an algebraic identity plus sign analysis; every number is exact rational arithmetic with π from Mathlib's certified decimal bounds (20 digits for A², 6 digits for Δρ and the QCD coefficient) and √2 from squared rational brackets; the root statements use the intermediate value theorem, and uniqueness uses strict monotonicity.
+ref: Sirlin, Phys. Rev. D 22, 971 (1980); Veltman, Nucl. Phys. B 123, 89 (1977); Steinhauser, Phys. Lett. B 429, 158 (1998); Keshavarzi, Nomura & Teubner, Phys. Rev. D 97, 114025 (2018); Djouadi & Verzegnassi, Phys. Lett. B 195, 265 (1987); Consoli, Hollik & Jegerlehner, Phys. Lett. B 227, 167 (1989)
 -/
 
 /- PLAIN
@@ -20,12 +20,14 @@ loops) and the needle points at 80.94 GeV, well above the 80.2 to 80.5 GeV band 
 project uses for the Standard Model prediction. Because the dial only ever turns one
 way on the physical side, the band corresponds to exactly one stretch of settings,
 Δr from 0.0281 to 0.0459. Putting in the two famous loop pieces, the running of the
-electric charge up to the Z mass and the top quark's contribution, lands the needle at
-about 80.53 GeV: almost in the band, not quite. The gap is small enough that the
-first correction to the top-quark piece, from the strong force, already moves the
-needle inside, to about 80.47 GeV.
-confidence: 78
-breaks: The dial image hides that Δr is computed in a specific (on-shell) scheme and that the two loop pieces used here are leading terms with cited inputs (the hadronic vacuum polarisation is measured, not computed); "not quite" is a statement about where the series is cut, not a failure of the Standard Model.
+electric charge up to the Z mass and the top quark's contribution, simply added, lands
+the needle at about 80.53 GeV: almost in the band, not quite. How close depends on how
+the two pieces are combined: multiplied instead of added, as the standard resummed form
+does, they land just above the band's edge (within 10 MeV), and inside it if the top quark
+is one standard deviation lighter. The first correction to the top-quark piece, from the strong force,
+also moves the needle inside, to about 80.47 GeV.
+confidence: 75
+breaks: The dial image hides that Δr is computed in a specific (on-shell) scheme and that the two loop pieces used here are leading terms with cited inputs (the hadronic vacuum polarisation is measured, not computed); "not quite" is a statement about where the series is cut and how the two pieces are combined, not a failure of the Standard Model.
 -/
 
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -72,10 +74,12 @@ and the five-flavour hadronic running `Δα_had^(5)(M_Z²) = (276.11 ± 1.11)·1
   `scout_edge_excludes_band_point` shows a window starting at `0.0282` would cut off
   the band point `80.5 GeV`.
 * `tree_level_alpha0`: the tree-level relation (`Δr = 0`) has a solution in
-  `(80.93, 80.95) GeV` and no other solution on the physical branch: above the band.
+  `(80.93, 80.95) GeV`, and every physical-branch solution lies there: above the band.
+  `tree_level_alpha0_unique` adds that there is exactly one physical-branch solution.
 * `tree_level_alphaMZ`: the tree-level relation with the on-shell running coupling
-  `α(M_Z) = α/(1 − Δα)` (equivalently `Δr = Δα`, `deltaRAt_alphaMZ_eq_zero_iff`) has
-  its unique physical-branch solution in `(79.96, 79.97) GeV`: below the band.
+  `α(M_Z) = α/(1 − Δα)` (equivalently `Δr = Δα`, `deltaRAt_alphaMZ_eq_zero_iff`) has a
+  solution in `(79.96, 79.97) GeV`, and every physical-branch solution lies there: below the
+  band. `tree_level_alphaMZ_unique` adds that there is exactly one.
 * `tree_level_band_iff_coupling_window`: for any effective inverse coupling `a > 0`,
   the tree-level solution with `α = 1/a` lies in the band iff
   `a ∈ [α⁻¹(1 − Δr(80.2)), α⁻¹(1 − Δr(80.5))] ⊂ [130.744, 133.182]`
@@ -87,20 +91,32 @@ and the five-flavour hadronic running `Δα_had^(5)(M_Z²) = (276.11 ± 1.11)·1
 * `truncation_misses_band_robust`: for every `Δα ≤ 0.0597`, every `Δρ ≥ 0.0091` and
   every `M_W ∈ [80.2, 80.5]`,
   `Δα − (c²/s²)Δρ < Δr(M_W)` with on-shell `c²/s² = M_W²/(M_Z² − M_W²)`: the leading
-  truncation is never self-consistent inside the band. `truncation_misses_band` is the
-  instance at the cited inputs (`Δα = 0.059108686`); `truncation_box_is_load_bearing`
-  shows that at `Δα = 0.061` the inequality fails at the band edge.
+  truncation, inserted linearly, is never self-consistent inside the band.
+  `truncation_misses_band` is the instance at the cited inputs (`Δα = 0.059108686`);
+  `truncation_box_is_load_bearing` shows that at `Δα = 0.061` the inequality fails at the
+  band edge.
 * `truncation_root`: at the cited inputs the truncated equation
-  `Δr(M_W) = Δα − (c²/s²)Δρ` has a solution in `(80.50, 80.55) GeV` and no other on the
-  physical branch (`truncation_roots_between` is the general locating lemma). The
-  one-loop leading pieces miss the band by less than 50 MeV.
+  `Δr(M_W) = Δα − (c²/s²)Δρ` has a solution in `(80.50, 80.55) GeV`, and every
+  physical-branch solution lies there (`truncation_roots_between` is the general locating
+  lemma; `truncation_root_unique` adds that there is exactly one). With linear insertion
+  the one-loop leading pieces miss the band by less than 50 MeV.
   `band_unreachable_without_remainder` collects the three negations: no band mass solves
   the tree relation with `α(0)`, with `α(M_Z)`, or the one-loop truncated equation.
 * `qcd_dressed_truncation_enters_band` (counterpoint): with `Δρ` multiplied by the
   first QCD factor `1 − (2/3)(1 + π²/3) α_s/π`, for every `α_s ∈ [0.10, 0.12]`, the
-  truncated equation has its unique physical-branch solution in `(80.4, 80.5) GeV`,
-  inside the band (`qcd_dressed_truncation_at_alpha_s_mz` at `α_s = 0.1180`). The near
-  miss of `truncation_root` is smaller than this one known correction.
+  truncated equation has a solution in `(80.4, 80.5) GeV`, inside the band, and every
+  physical-branch solution lies there (`qcd_dressed_truncation_unique`: exactly one;
+  `qcd_dressed_truncation_at_alpha_s_mz` at `α_s = 0.1180`). The near miss of
+  `truncation_root` is smaller than this one known correction.
+* Convention dependence (counterpoint): `deltaRResummed_eq_leading` shows the resummed form
+  `1 − Δr = (1 − Δα)(1 + (c²/s²)Δρ)` equals the linear form with `Δρ` scaled by `1 − Δα`.
+  `resummed_truncation_root`: at the cited inputs its solution is in `(80.50, 80.51) GeV`
+  (`resummed_truncation_root_unique`: exactly one), still above the band but by less than
+  10 MeV. `resummed_enters_band_at_mt_minus_sigma`: with `m_t − σ = 172.28 GeV` the
+  resummed solution is in `(80.49, 80.50) GeV`, inside the band, while the linear insertion
+  at the same `m_t` still misses (`linear_misses_band_at_mt_minus_sigma`).
+  `resummed_box_not_robust` refutes the resummed analogue of
+  `truncation_misses_band_robust` over the same box.
 * `remainder_at_cms`, `remainder_across_band`: what the one-loop truncation leaves out of
   `Δr` (the remainder `Δr_rem` together with the higher-order parts of `Δα` and `Δρ`) is
   in `[0.00988, 0.00990]` at the CMS mass and in `[0.0019, 0.0187]` across the band
@@ -124,6 +140,16 @@ and the five-flavour hadronic running `Δα_had^(5)(M_Z²) = (276.11 ± 1.11)·1
   the truncated solution is inside the band (`qcd_dressed_truncation_enters_band`). The
   QCD coefficient is cited (Djouadi & Verzegnassi 1987), not derived; higher orders are
   not considered.
+* The "near miss" and its robustness belong to the linear insertion
+  `1/(1 − Δα + (c²/s²)Δρ)` used by `deltaRLeading`. The resummed form
+  `(1 − Δα)(1 + (c²/s²)Δρ)` (Consoli, Hollik & Jegerlehner 1989) differs only by the
+  second-order cross term `Δα (c²/s²)Δρ ≈ 0.0019` in `Δr`, yet it moves the central solution
+  to about `80.5005 GeV` (0.5 MeV above the band, a numerical estimate; the kernel proves
+  `(80.50, 80.51)`), and it puts the solution inside the band already at `m_t − 1σ`
+  (proved). So the 34 MeV size of the miss and the "robust" box (`m_t − 3σ`, `m_b`
+  correction) are properties of the linear insertion, not of the two leading pieces as
+  such. Which insertion is "the" one-loop truncation is a convention; the module proves the
+  outcome under both and does not choose.
 * "Leading pieces miss" is a statement about the one-loop truncation, not a test of the
   Standard Model: the full prediction (`80.357 GeV`, cited in `WBosonTest`) needs
   `Δr_rem`. The `EmpiricalDischarge` certificate in `WBosonTest` is untouched.
@@ -576,7 +602,8 @@ theorem deltaRhoTop_mem : deltaRhoTop ∈ Set.Icc (9332 / 1000000 : ℝ) (9333 /
 noncomputable def cosSqOverSinSq (m : ℝ) : ℝ :=
   (m ^ 2 / zMass ^ 2) / (1 - m ^ 2 / zMass ^ 2)
 
-/-- **The leading two pieces of `Δr`:** `Δα − (c²/s²) Δρ`. -/
+/-- **The leading two pieces of `Δr`:** `Δα − (c²/s²) Δρ`, inserted linearly in
+    `1/(1 − Δr)`. The resummed alternative is `deltaRResummed`. -/
 noncomputable def deltaRLeading (Δα Δρ m : ℝ) : ℝ :=
   Δα - cosSqOverSinSq m * Δρ
 
@@ -689,14 +716,19 @@ theorem truncationGap_eq (Δα Δρ m : ℝ) :
     truncationGap Δα Δρ m = deltaR m - Δα + cosSqOverSinSq m * Δρ := by
   unfold truncationGap deltaRLeading; ring
 
-/-- **The leading truncation is never self-consistent inside the band, robustly.** For
+/-- **The linearly inserted leading truncation is never self-consistent inside the band,
+    robustly.** For
     every `Δα ≤ 0.0597` and every `Δρ ≥ 0.0091` (no upper limit), and every
     `M_W ∈ [80.2, 80.5]`: `Δα − (c²/s²)Δρ < Δr(M_W)`. The cited inputs give
     `Δα = 0.05911`, `Δρ = 0.00933`. The box covers `Δα_had` up to `0.0282` (more than
     five KNT standard deviations) and, by estimates made outside the kernel, `m_t` three
     standard deviations low together with the roughly one-percent `m_b` correction to
     `Δρ`. It does not cover the first QCD correction to `Δρ`
-    (`qcd_dressed_truncation_enters_band`). -/
+    (`qcd_dressed_truncation_enters_band`). The robustness is a property of the linear
+    insertion `1/(1 − Δα + (c²/s²)Δρ)`: for the resummed form `(1 − Δα)(1 + (c²/s²)Δρ)` the
+    same statement over the same box is false (`resummed_box_not_robust`), and the resummed
+    solution is inside the band already at `m_t − 1σ`
+    (`resummed_enters_band_at_mt_minus_sigma`). -/
 theorem truncation_misses_band_robust {Δα Δρ : ℝ} (hα : Δα ≤ 597 / 10000)
     (hρ : 91 / 10000 ≤ Δρ) :
     ∀ m ∈ Set.Icc (802 / 10 : ℝ) (805 / 10), deltaRLeading Δα Δρ m < deltaR m := by
@@ -800,11 +832,13 @@ theorem truncation_roots_between {Δα Δρ a b : ℝ} (hα : Δα < 3094 / 1000
 
 /-- **Where the one-loop truncation does land: just above the band.** At the cited
     inputs the truncated equation `Δr(M_W) = Δα − (c²/s²)Δρ_top` has a solution in
-    `(80.50, 80.55) GeV` (central `80.534`) and no other solution on the physical
-    branch. The two leading one-loop pieces miss the band by less than 50 MeV, against
+    `(80.50, 80.55) GeV` (central `80.534`, a numerical estimate), and every
+    physical-branch solution lies there (`truncation_root_unique`: exactly one). With linear
+    insertion the two leading one-loop pieces miss the band by less than 50 MeV, against
     about 0.44 GeV above for tree level with `α(0)` and 0.23 GeV below with `α(M_Z)`. This
-    near miss does not survive the first QCD correction to `Δρ`:
-    see `qcd_dressed_truncation_enters_band`. -/
+    near miss does not survive the first QCD correction to `Δρ`
+    (`qcd_dressed_truncation_enters_band`), and its size depends on the insertion: the
+    resummed form puts the solution in `(80.50, 80.51) GeV` (`resummed_truncation_root`). -/
 theorem truncation_root :
     (∃ m ∈ Set.Ioo (805 / 10 : ℝ) (8055 / 100),
         deltaR m = deltaRLeading deltaAlpha deltaRhoTop m) ∧
@@ -880,8 +914,9 @@ theorem qcdRhoCoeff_mem : qcdRhoCoeff ∈ Set.Icc (9103 / 10000 : ℝ) (9104 / 1
 /-- **With the QCD-dressed top term the truncation lands inside the band.** For every
     `α_s ∈ [0.10, 0.12]` (this covers `α_s(M_Z) = 0.1180` and `α_s(m_t) ≈ 0.108`), the
     truncated equation `Δr(M_W) = Δα − (c²/s²) Δρ_top (1 − (2/3)(1 + π²/3) α_s/π)` has a
-    solution in `(80.4, 80.5) GeV` and no other on the physical branch. So "the leading
-    pieces almost but not quite suffice" holds for the strict one-loop truncation
+    solution in `(80.4, 80.5) GeV`, and every physical-branch solution lies there
+    (`qcd_dressed_truncation_unique`: exactly one). So "the leading pieces almost but not
+    quite suffice" holds for the strict one-loop truncation with linear insertion
     (`truncation_root`) and not for the QCD-dressed one: the 50 MeV near miss is smaller
     than the effect of the first known correction to `Δρ`. -/
 theorem qcd_dressed_truncation_enters_band {αs : ℝ} (h1 : 1 / 10 ≤ αs) (h2 : αs ≤ 12 / 100) :
@@ -985,14 +1020,261 @@ theorem remainder_across_band :
     rw [truncationGap_eq, deltaAlpha_eq]; linarith
   exact ⟨le_trans g805 hlo, le_trans hhi g802⟩
 
+/-! ## Uniqueness of the located solutions -/
+
+/-- **A solution of `Δr(m) = c` on the physical branch is the only one there**, because
+    `Δr` is strictly decreasing, hence injective, on the branch (`deltaR_strictAntiOn`). -/
+theorem deltaR_eq_const_existsUnique {c : ℝ} (h : ∃ m ∈ physicalBranch zMass, deltaR m = c) :
+    ∃! m, m ∈ physicalBranch zMass ∧ deltaR m = c := by
+  obtain ⟨m, hm, hmc⟩ := h
+  exact ⟨m, ⟨hm, hmc⟩, fun y hy => deltaR_strictAntiOn.injOn hy.1 hm (hy.2.trans hmc.symm)⟩
+
+/-- **Tree level with `α(0)` has exactly one solution on the physical branch** (the one in
+    `(80.93, 80.95) GeV` of `tree_level_alpha0`). -/
+theorem tree_level_alpha0_unique : ∃! m, m ∈ physicalBranch zMass ∧ deltaR m = 0 := by
+  obtain ⟨m, hm, h0⟩ := tree_level_alpha0.1
+  exact deltaR_eq_const_existsUnique
+    ⟨m, mem_physicalBranch (by linarith [hm.1]) (by linarith [hm.2]), h0⟩
+
+/-- **Tree level with the on-shell `α(M_Z)` has exactly one solution on the physical branch**
+    (the one in `(79.96, 79.97) GeV` of `tree_level_alphaMZ`). -/
+theorem tree_level_alphaMZ_unique : ∃! m, m ∈ physicalBranch zMass ∧ deltaR m = deltaAlpha := by
+  obtain ⟨m, hm, h0⟩ := tree_level_alphaMZ.1
+  exact deltaR_eq_const_existsUnique
+    ⟨m, mem_physicalBranch (by linarith [hm.1]) (by linarith [hm.2]), h0⟩
+
+/-- **A located truncated solution is unique.** For `Δρ ≤ 1/50`, if the truncated equation
+    `Δr(m) = Δα − (c²/s²)Δρ` has a solution in `(a, b)` with `70 ≤ a` and `b ≤ 91`, and
+    every physical-branch solution lies in `(a, b)`, then it has exactly one physical-branch
+    solution: all of them lie in `upperBranch`, where the gap is strictly decreasing
+    (`truncationGap_strictAntiOn`). -/
+theorem truncation_existsUnique_of_located {Δα Δρ a b : ℝ} (hρ1 : Δρ ≤ 1 / 50) (ha : 70 ≤ a)
+    (hb : b ≤ 91)
+    (h : (∃ m ∈ Set.Ioo a b, deltaR m = deltaRLeading Δα Δρ m) ∧
+      (∀ m ∈ physicalBranch zMass, deltaR m = deltaRLeading Δα Δρ m → m ∈ Set.Ioo a b)) :
+    ∃! m, m ∈ physicalBranch zMass ∧ deltaR m = deltaRLeading Δα Δρ m := by
+  obtain ⟨⟨m, hm, heq⟩, hloc⟩ := h
+  have hmB : m ∈ physicalBranch zMass :=
+    mem_physicalBranch (by linarith [hm.1]) (by linarith [hm.2])
+  refine ⟨m, ⟨hmB, heq⟩, ?_⟩
+  rintro y ⟨hyB, hyeq⟩
+  have hy := hloc y hyB hyeq
+  have hyU : y ∈ upperBranch := ⟨by linarith [hy.1], hyB.2.2⟩
+  have hmU : m ∈ upperBranch := ⟨by linarith [hm.1], hmB.2.2⟩
+  have gy : truncationGap Δα Δρ y = 0 := by unfold truncationGap; rw [hyeq]; ring
+  have gm : truncationGap Δα Δρ m = 0 := by unfold truncationGap; rw [heq]; ring
+  exact (truncationGap_strictAntiOn (Δα := Δα) hρ1).injOn hyU hmU (gy.trans gm.symm)
+
+/-- **The one-loop truncated equation has exactly one solution on the physical branch** (the
+    one in `(80.50, 80.55) GeV` of `truncation_root`). -/
+theorem truncation_root_unique :
+    ∃! m, m ∈ physicalBranch zMass ∧ deltaR m = deltaRLeading deltaAlpha deltaRhoTop m :=
+  truncation_existsUnique_of_located (by linarith [deltaRhoTop_mem.2]) (by norm_num) (by norm_num)
+    truncation_root
+
+/-- **The QCD-dressed truncated equation has exactly one solution on the physical branch**,
+    for every `α_s ∈ [0.10, 0.12]` (the one in `(80.4, 80.5) GeV` of
+    `qcd_dressed_truncation_enters_band`). -/
+theorem qcd_dressed_truncation_unique {αs : ℝ} (h1 : 1 / 10 ≤ αs) (h2 : αs ≤ 12 / 100) :
+    ∃! m, m ∈ physicalBranch zMass ∧
+      deltaR m = deltaRLeading deltaAlpha (deltaRhoTop * qcdRhoFactor αs) m := by
+  obtain ⟨k1, k2⟩ := qcdRhoCoeff_mem
+  have hf : qcdRhoFactor αs ≤ 1 := by
+    unfold qcdRhoFactor; nlinarith
+  have hf0 : 0 ≤ qcdRhoFactor αs := by
+    unfold qcdRhoFactor; nlinarith
+  have hp := mul_le_mul deltaRhoTop_mem.2 hf hf0 (by norm_num)
+  exact truncation_existsUnique_of_located (by linarith) (by norm_num) (by norm_num)
+    (qcd_dressed_truncation_enters_band h1 h2)
+
+/-! ## Convention dependence: linear insertion versus the resummed form
+
+`deltaRLeading` inserts the two leading pieces linearly, `1/(1 − Δr)` with
+`Δr = Δα − (c²/s²)Δρ`. The standard resummed form (M. Consoli, W. Hollik and F. Jegerlehner,
+Phys. Lett. B 227 (1989) 167, doi:10.1016/0370-2693(89)91301-4; cited, not derived here) writes
+`1 − Δr = (1 − Δα)(1 + (c²/s²)Δρ)`. The two agree at first order and
+differ by the cross term `Δα (c²/s²)Δρ ≈ 0.0019` in `Δr`. That is small against `Δr ≈ 0.03`,
+but not against the near miss of `truncation_root`, so the size of that near miss is a property
+of the linear insertion. The theorems below put this in the kernel. -/
+
+/-- **The resummed leading form**, `Δr = 1 − (1 − Δα)(1 + (c²/s²)Δρ)`. -/
+noncomputable def deltaRResummed (Δα Δρ m : ℝ) : ℝ :=
+  1 - (1 - Δα) * (1 + cosSqOverSinSq m * Δρ)
+
+/-- The resummed form is the linear one plus the second-order cross term
+    `Δα (c²/s²) Δρ`. -/
+theorem deltaRResummed_eq_add (Δα Δρ m : ℝ) :
+    deltaRResummed Δα Δρ m = deltaRLeading Δα Δρ m + Δα * (cosSqOverSinSq m * Δρ) := by
+  unfold deltaRResummed deltaRLeading; ring
+
+/-- **The resummed form is the linear form with `Δρ` scaled by `1 − Δα`.** At the cited
+    inputs the effective `(1 − Δα)Δρ_top ≈ 0.00878` lies below the floor `0.0091` of the box in
+    `truncation_misses_band_robust`. -/
+theorem deltaRResummed_eq_leading (Δα Δρ m : ℝ) :
+    deltaRResummed Δα Δρ m = deltaRLeading Δα ((1 - Δα) * Δρ) m := by
+  unfold deltaRResummed deltaRLeading; ring
+
+/-- **At the cited inputs the resummed solution sits just above the band edge.** The
+    resummed equation `Δr(M_W) = 1 − (1 − Δα)(1 + (c²/s²)Δρ_top)` has a solution in
+    `(80.50, 80.51) GeV` (central `80.5005`, a numerical estimate), and every physical-branch
+    solution lies there. Against the linear insertion's `(80.50, 80.55)` (central `80.534`), the
+    miss shrinks from about 34 MeV to about 0.5 MeV. -/
+theorem resummed_truncation_root :
+    (∃ m ∈ Set.Ioo (805 / 10 : ℝ) (8051 / 100),
+        deltaR m = deltaRResummed deltaAlpha deltaRhoTop m) ∧
+    (∀ m ∈ physicalBranch zMass, deltaR m = deltaRResummed deltaAlpha deltaRhoTop m →
+        m ∈ Set.Ioo (805 / 10 : ℝ) (8051 / 100)) := by
+  simp only [deltaRResummed_eq_leading]
+  obtain ⟨r1, r2⟩ := deltaRhoTop_mem
+  have hα := deltaAlpha_eq
+  set ρ := (1 - deltaAlpha) * deltaRhoTop with hρdef
+  have hρ1 : (1 - 59108686 / 1000000000) * (9332 / 1000000) ≤ ρ := by
+    rw [hρdef, hα]; exact mul_le_mul_of_nonneg_left r1 (by norm_num)
+  have hρ2 : ρ ≤ (1 - 59108686 / 1000000000) * (9333 / 1000000) := by
+    rw [hρdef, hα]; exact mul_le_mul_of_nonneg_left r2 (by norm_num)
+  norm_num at hρ1 hρ2
+  have hρ0 : 0 ≤ ρ := by linarith
+  have d8051 := deltaR_mem_of (m := 8051 / 100) (lo := 2751 / 100000) (hi := 2752 / 100000)
+    (by norm_num) (by norm_num) (by norm_num)
+  have c8051 : cosSqOverSinSq (8051 / 100) ∈ Set.Icc (35354 / 10000 : ℝ) (35355 / 10000) := by
+    rw [cosSqOverSinSq, zMass_eq, Set.mem_Icc]; constructor <;> norm_num
+  have g1 : 0 < truncationGap deltaAlpha ρ (805 / 10) := by
+    have hc : 35314 / 10000 * ρ ≤ cosSqOverSinSq (805 / 10) * ρ :=
+      mul_le_mul_of_nonneg_right cosSqOverSinSq_at_805.1 hρ0
+    rw [truncationGap_eq, hα]; linarith [deltaR_at_805.1]
+  have g2 : truncationGap deltaAlpha ρ (8051 / 100) < 0 := by
+    have hc : cosSqOverSinSq (8051 / 100) * ρ ≤ 35355 / 10000 * ρ :=
+      mul_le_mul_of_nonneg_right c8051.2 hρ0
+    rw [truncationGap_eq, hα]; linarith [d8051.2]
+  have h805U : (805 / 10 : ℝ) ∈ upperBranch :=
+    ⟨by norm_num, (mem_physicalBranch (m := 805 / 10) (by norm_num) (by norm_num)).2.2⟩
+  have h8051U : (8051 / 100 : ℝ) ∈ upperBranch :=
+    ⟨by norm_num, (mem_physicalBranch (m := 8051 / 100) (by norm_num) (by norm_num)).2.2⟩
+  exact truncation_roots_between (by rw [hα]; norm_num) hρ0 (by linarith) h805U h8051U
+    (by norm_num) g1 g2
+
+/-- **The resummed equation at the cited inputs has exactly one physical-branch
+    solution** (the one in `(80.50, 80.51) GeV`). -/
+theorem resummed_truncation_root_unique :
+    ∃! m, m ∈ physicalBranch zMass ∧ deltaR m = deltaRResummed deltaAlpha deltaRhoTop m := by
+  simp only [deltaRResummed_eq_leading]
+  have hρ : (1 - deltaAlpha) * deltaRhoTop ≤ 1 / 50 := by
+    have r2 := deltaRhoTop_mem.2
+    have r1 := deltaRhoTop_mem.1
+    rw [deltaAlpha_eq]; nlinarith
+  have h := resummed_truncation_root
+  simp only [deltaRResummed_eq_leading] at h
+  exact truncation_existsUnique_of_located hρ (by norm_num) (by norm_num) h
+
+/-- **Negative control: the robust box does not survive resummation.** The statement of
+    `truncation_misses_band_robust` with the resummed form in place of the linear one is
+    false: at the box corner `Δα = Δα_lep + Δα_had^(5) = 0.05911`, `Δρ = 0.0091`, the resummed
+    form exceeds `Δr` at the band edge `80.5 GeV` (`0.02887 > 0.02813`). -/
+theorem resummed_box_not_robust :
+    ¬ ∀ Δα Δρ : ℝ, Δα ≤ 597 / 10000 → 91 / 10000 ≤ Δρ →
+      ∀ m ∈ Set.Icc (802 / 10 : ℝ) (805 / 10), deltaRResummed Δα Δρ m < deltaR m := by
+  intro h
+  have hlt := h deltaAlpha (91 / 10000) (by rw [deltaAlpha_eq]; norm_num) le_rfl (805 / 10)
+    ⟨by norm_num, le_rfl⟩
+  rw [deltaRResummed_eq_leading, deltaAlpha_eq] at hlt
+  unfold deltaRLeading at hlt
+  have hc : cosSqOverSinSq (805 / 10) * ((1 - 59108686 / 1000000000) * (91 / 10000)) ≤
+      35315 / 10000 * ((1 - 59108686 / 1000000000) * (91 / 10000)) :=
+    mul_le_mul_of_nonneg_right cosSqOverSinSq_at_805.2 (by norm_num)
+  linarith [deltaR_at_805.2]
+
+/-- `Δρ` with `m_t` one standard deviation low, `m_t − σ = 172.57 − 0.29 = 172.28 GeV`
+    (`TopQuarkTest.top_mass_world` and its quoted uncertainty). -/
+noncomputable def deltaRhoTopLow : ℝ :=
+  veltmanDeltaRho fermiConstant_GeVm2
+    ((top_mass_world.value : ℝ) - (top_mass_world.uncertainty : ℝ))
+
+/-- **`Δρ` at `m_t − σ`: `[0.009300, 0.009301]`** (central `0.0093009`). -/
+theorem deltaRhoTopLow_mem :
+    deltaRhoTopLow ∈ Set.Icc (9300 / 1000000 : ℝ) (9301 / 1000000) := by
+  obtain ⟨s1, s2⟩ := sqrt_two_bracket
+  have p1 := Real.pi_gt_d6
+  have p2 := Real.pi_lt_d6
+  norm_num at p1 p2
+  have hpi2lo : (3141592 / 1000000 : ℝ) ^ 2 < Real.pi ^ 2 := by
+    have := Real.pi_pos; nlinarith
+  have hpi2hi : Real.pi ^ 2 < (3141593 / 1000000 : ℝ) ^ 2 := by
+    have := Real.pi_pos; nlinarith
+  have hlo : (1414213562373 / 1000000000000 : ℝ) * (3141592 / 1000000) ^ 2 <
+      Real.sqrt 2 * Real.pi ^ 2 :=
+    mul_lt_mul'' s1 hpi2lo (by norm_num) (by norm_num)
+  have hhi : Real.sqrt 2 * Real.pi ^ 2 <
+      (1414213562374 / 1000000000000 : ℝ) * (3141593 / 1000000) ^ 2 :=
+    mul_lt_mul'' s2 hpi2hi (Real.sqrt_nonneg 2) (sq_nonneg _)
+  have hG : fermiConstant_GeVm2 = 11663785 / 1000000000000 := by
+    unfold fermiConstant_GeVm2; rfl
+  have ht : (top_mass_world.value : ℝ) - (top_mass_world.uncertainty : ℝ) = 17228 / 100 := by
+    norm_num [top_mass_world]
+  have hden : 0 < 8 * Real.sqrt 2 * Real.pi ^ 2 := by positivity
+  have h8 : 8 * Real.sqrt 2 * Real.pi ^ 2 = 8 * (Real.sqrt 2 * Real.pi ^ 2) := by ring
+  unfold deltaRhoTopLow veltmanDeltaRho
+  rw [hG, ht, Set.mem_Icc]
+  constructor
+  · rw [le_div_iff₀ hden, h8]; norm_num; linarith
+  · rw [div_le_iff₀ hden, h8]; norm_num; linarith
+
+/-- **With `m_t` one standard deviation low, the resummed solution is inside the band.** At
+    `m_t = 172.28 GeV` the resummed equation has a solution in `(80.49, 80.50) GeV` (central
+    `80.4987`, a numerical estimate), and every physical-branch solution lies there. The linear
+    insertion at the same `m_t` has no solution in the band (`truncation_misses_band_robust`,
+    since `Δρ ≥ 0.0093 ≥ 0.0091`). -/
+theorem resummed_enters_band_at_mt_minus_sigma :
+    (∃ m ∈ Set.Ioo (8049 / 100 : ℝ) (805 / 10),
+        deltaR m = deltaRResummed deltaAlpha deltaRhoTopLow m) ∧
+    (∀ m ∈ physicalBranch zMass, deltaR m = deltaRResummed deltaAlpha deltaRhoTopLow m →
+        m ∈ Set.Ioo (8049 / 100 : ℝ) (805 / 10)) := by
+  simp only [deltaRResummed_eq_leading]
+  obtain ⟨r1, r2⟩ := deltaRhoTopLow_mem
+  have hα := deltaAlpha_eq
+  set ρ := (1 - deltaAlpha) * deltaRhoTopLow with hρdef
+  have hρ1 : (1 - 59108686 / 1000000000) * (9300 / 1000000) ≤ ρ := by
+    rw [hρdef, hα]; exact mul_le_mul_of_nonneg_left r1 (by norm_num)
+  have hρ2 : ρ ≤ (1 - 59108686 / 1000000000) * (9301 / 1000000) := by
+    rw [hρdef, hα]; exact mul_le_mul_of_nonneg_left r2 (by norm_num)
+  norm_num at hρ1 hρ2
+  have hρ0 : 0 ≤ ρ := by linarith
+  have d8049 := deltaR_mem_of (m := 8049 / 100) (lo := 2874 / 100000) (hi := 2875 / 100000)
+    (by norm_num) (by norm_num) (by norm_num)
+  have c8049 : cosSqOverSinSq (8049 / 100) ∈ Set.Icc (35274 / 10000 : ℝ) (35275 / 10000) := by
+    rw [cosSqOverSinSq, zMass_eq, Set.mem_Icc]; constructor <;> norm_num
+  have g1 : 0 < truncationGap deltaAlpha ρ (8049 / 100) := by
+    have hc : 35274 / 10000 * ρ ≤ cosSqOverSinSq (8049 / 100) * ρ :=
+      mul_le_mul_of_nonneg_right c8049.1 hρ0
+    rw [truncationGap_eq, hα]; linarith [d8049.1]
+  have g2 : truncationGap deltaAlpha ρ (805 / 10) < 0 := by
+    have hc : cosSqOverSinSq (805 / 10) * ρ ≤ 35315 / 10000 * ρ :=
+      mul_le_mul_of_nonneg_right cosSqOverSinSq_at_805.2 hρ0
+    rw [truncationGap_eq, hα]; linarith [deltaR_at_805.2]
+  have h8049U : (8049 / 100 : ℝ) ∈ upperBranch :=
+    ⟨by norm_num, (mem_physicalBranch (m := 8049 / 100) (by norm_num) (by norm_num)).2.2⟩
+  have h805U : (805 / 10 : ℝ) ∈ upperBranch :=
+    ⟨by norm_num, (mem_physicalBranch (m := 805 / 10) (by norm_num) (by norm_num)).2.2⟩
+  exact truncation_roots_between (by rw [hα]; norm_num) hρ0 (by linarith) h8049U h805U
+    (by norm_num) g1 g2
+
+/-- **The linear insertion at the same `m_t − σ` still misses the band**: the convention, not
+    the input, decides the verdict at that point of the input range. -/
+theorem linear_misses_band_at_mt_minus_sigma :
+    ∀ m ∈ Set.Icc (802 / 10 : ℝ) (805 / 10), deltaRLeading deltaAlpha deltaRhoTopLow m < deltaR m :=
+  truncation_misses_band_robust (by rw [deltaAlpha_eq]; norm_num)
+    (by linarith [deltaRhoTopLow_mem.1])
+
 /-! ## Summary -/
 
 /-- **The verdict in one statement.** On the physical branch the band `[80.2, 80.5] GeV`
     is exactly the `Δr` window `[Δr(80.5), Δr(80.2)]`; tree level with `α(0)` lands
     above it, tree level with the on-shell `α(M_Z)` below it; the one-loop truncation
-    `Δα − (c²/s²)Δρ_top` is self-consistent nowhere in the band and has a solution within
-    50 MeV above it; with the first QCD correction on `Δρ_top` (at `α_s(M_Z) = 0.1180`)
-    the truncation has a solution inside the band. -/
+    `Δα − (c²/s²)Δρ_top`, inserted linearly, is self-consistent nowhere in the band and has
+    a solution within 50 MeV above it; with the first QCD correction on `Δρ_top` (at
+    `α_s(M_Z) = 0.1180`) the truncation has a solution inside the band. The last two
+    conjuncts record the convention dependence: the resummed form
+    `(1 − Δα)(1 + (c²/s²)Δρ_top)` has its solution within 10 MeV above the band, and with
+    `m_t` one standard deviation low it has a solution inside the band. -/
 theorem w_mass_radiative_window_verdict :
     (∀ m ∈ physicalBranch zMass, m ∈ Set.Icc (802 / 10 : ℝ) (805 / 10) ↔
       deltaR m ∈ Set.Icc (deltaR (805 / 10)) (deltaR (802 / 10))) ∧
@@ -1003,7 +1285,10 @@ theorem w_mass_radiative_window_verdict :
     (∀ m ∈ Set.Icc (802 / 10 : ℝ) (805 / 10), deltaRLeading deltaAlpha deltaRhoTop m < deltaR m) ∧
     (∃ m ∈ Set.Ioo (805 / 10 : ℝ) (8055 / 100), deltaR m = deltaRLeading deltaAlpha deltaRhoTop m) ∧
     (∃ m ∈ Set.Ioo (804 / 10 : ℝ) (805 / 10),
-      deltaR m = deltaRLeading deltaAlpha (deltaRhoTop * qcdRhoFactor (alpha_s_mz.value : ℝ)) m) :=
+      deltaR m = deltaRLeading deltaAlpha (deltaRhoTop * qcdRhoFactor (alpha_s_mz.value : ℝ)) m) ∧
+    (∃ m ∈ Set.Ioo (805 / 10 : ℝ) (8051 / 100), deltaR m = deltaRResummed deltaAlpha deltaRhoTop m) ∧
+    (∃ m ∈ Set.Ioo (8049 / 100 : ℝ) (805 / 10),
+      deltaR m = deltaRResummed deltaAlpha deltaRhoTopLow m) :=
   ⟨fun _ hm => band_iff_deltaR_window hm,
    deltaR_at_805,
    deltaR_at_802,
@@ -1011,7 +1296,9 @@ theorem w_mass_radiative_window_verdict :
    fun m hm h0 => by linarith [(tree_level_alphaMZ.2 m hm h0).2],
    truncation_misses_band,
    truncation_root.1,
-   qcd_dressed_truncation_at_alpha_s_mz⟩
+   qcd_dressed_truncation_at_alpha_s_mz,
+   resummed_truncation_root.1,
+   resummed_enters_band_at_mt_minus_sigma.1⟩
 
 /-! ## Checks -/
 
@@ -1026,6 +1313,17 @@ theorem w_mass_radiative_window_verdict :
 #check remainder_at_cms
 #check w_mass_radiative_window_verdict
 #check @qcd_dressed_truncation_enters_band
+#check truncation_root_unique
+#check @deltaRResummed_eq_leading
+#check resummed_truncation_root
+#check resummed_box_not_robust
+#check resummed_enters_band_at_mt_minus_sigma
+
+/-- Concrete instance of the identity behind the convention dependence: at the cited inputs
+    the resummed form is the linear form with `Δρ_top` replaced by `(1 − Δα)Δρ_top`, and that
+    effective `Δρ` is below the robust box's floor `0.0091`. -/
+example : (1 - deltaAlpha) * deltaRhoTop < 91 / 10000 := by
+  rw [deltaAlpha_eq]; nlinarith [deltaRhoTop_mem.2]
 
 /-- Concrete instance: the CMS 2024 mass is in the band, so its `Δr` is in the window. -/
 example : deltaR (w_boson_mass_cms.value : ℝ) ∈ Set.Icc (deltaR (805 / 10)) (deltaR (802 / 10)) := by
@@ -1116,6 +1414,20 @@ assert_pure_kernel qcd_dressed_truncation_enters_band
 assert_pure_kernel qcd_dressed_truncation_at_alpha_s_mz
 assert_pure_kernel remainder_at_cms
 assert_pure_kernel remainder_across_band
+assert_pure_kernel deltaR_eq_const_existsUnique
+assert_pure_kernel tree_level_alpha0_unique
+assert_pure_kernel tree_level_alphaMZ_unique
+assert_pure_kernel truncation_existsUnique_of_located
+assert_pure_kernel truncation_root_unique
+assert_pure_kernel qcd_dressed_truncation_unique
+assert_pure_kernel deltaRResummed_eq_add
+assert_pure_kernel deltaRResummed_eq_leading
+assert_pure_kernel resummed_truncation_root
+assert_pure_kernel resummed_truncation_root_unique
+assert_pure_kernel resummed_box_not_robust
+assert_pure_kernel deltaRhoTopLow_mem
+assert_pure_kernel resummed_enters_band_at_mt_minus_sigma
+assert_pure_kernel linear_misses_band_at_mt_minus_sigma
 assert_pure_kernel w_mass_radiative_window_verdict
 
 end PhysProof.WMassRadiativeWindow
