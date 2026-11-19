@@ -1,0 +1,82 @@
+import PhysProof.Validation.ParticlePhysics.QEDThreeLoopClosedForm
+
+set_option linter.style.longLine false
+
+namespace PhysProof.QEDThreeLoop
+
+open PhysProof.QEDTwoLoop
+
+noncomputable def laportaRemiddiNoLi4 : ℝ :=
+  28259 / 5184 + 17101 / 810 * Real.pi ^ 2 - 298 / 9 * Real.pi ^ 2 * Real.log 2
+    + 139 / 18 * aperyConstant - 239 / 2160 * Real.pi ^ 4
+    + 83 / 72 * Real.pi ^ 2 * aperyConstant - 215 / 24 * zetaFive
+    + 100 / 3 * (Real.log 2 ^ 4 / 24 - Real.pi ^ 2 * Real.log 2 ^ 2 / 24)
+
+/-- MUTANT: the bracket of `laportaRemiddi`, with the `NoLi4` term dropped, proof copied verbatim. -/
+theorem laportaRemiddiNoLi4_bracket :
+    (118124140 / 10 ^ 8 : ℝ) < laportaRemiddiNoLi4 ∧ laportaRemiddiNoLi4 < 118124150 / 10 ^ 8 := by
+  have hπlo : (3141592653589793 / 10 ^ 15 : ℝ) < Real.pi := by
+    have := Real.pi_gt_d20
+    norm_num at this ⊢
+    linarith
+  have hπhi : Real.pi < 3141592653589794 / 10 ^ 15 := by
+    have := Real.pi_lt_d20
+    norm_num at this ⊢
+    linarith
+  have hL := Real.log_two_near_10
+  rw [abs_le] at hL
+  have hLlo : (693147180457734 / 10 ^ 15 : ℝ) ≤ Real.log 2 := by
+    have := hL.1
+    norm_num at this ⊢
+    linarith
+  have hLhi : Real.log 2 ≤ 693147180657735 / 10 ^ 15 := by
+    have := hL.2
+    norm_num at this ⊢
+    linarith
+  have hL0 : (0 : ℝ) ≤ Real.log 2 := by linarith
+  have hP0 : (0 : ℝ) ≤ Real.pi ^ 2 := by positivity
+  have hPlo : (9869604401089357 / 10 ^ 15 : ℝ) ≤ Real.pi ^ 2 :=
+    le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hπlo.le 2)
+  have hPhi : Real.pi ^ 2 ≤ 9869604401089364 / 10 ^ 15 :=
+    le_trans (pow_le_pow_left₀ Real.pi_pos.le hπhi.le 2) (by norm_num)
+  -- `π² ln 2`
+  have hPLlo : (6841088462848330 / 10 ^ 15 : ℝ) ≤ Real.pi ^ 2 * Real.log 2 :=
+    le_trans (by norm_num) (mul_le_mul hPlo hLlo (by norm_num) hP0)
+  have hPLhi : Real.pi ^ 2 * Real.log 2 ≤ 6841088464822266 / 10 ^ 15 :=
+    le_trans (mul_le_mul hPhi hLhi hL0 (by norm_num)) (by norm_num)
+  -- `π⁴`
+  have hP2lo : (97409091034002405 / 10 ^ 15 : ℝ) ≤ Real.pi ^ 2 * Real.pi ^ 2 :=
+    le_trans (by norm_num) (mul_le_mul hPlo hPlo (by norm_num) hP0)
+  have hP2hi : Real.pi ^ 2 * Real.pi ^ 2 ≤ 97409091034002544 / 10 ^ 15 :=
+    le_trans (mul_le_mul hPhi hPhi hP0 (by norm_num)) (by norm_num)
+  -- `ln²2`, `ln⁴2`, `π² ln²2`
+  have hL20 : (0 : ℝ) ≤ Real.log 2 * Real.log 2 := by positivity
+  have hL2lo : (480453013776506 / 10 ^ 15 : ℝ) ≤ Real.log 2 * Real.log 2 :=
+    le_trans (by norm_num) (mul_le_mul hLlo hLlo (by norm_num) hL0)
+  have hL2hi : Real.log 2 * Real.log 2 ≤ 480453014053767 / 10 ^ 15 :=
+    le_trans (mul_le_mul hLhi hLhi hL0 (by norm_num)) (by norm_num)
+  have hL4lo : (230835098446927 / 10 ^ 15 : ℝ) ≤
+      (Real.log 2 * Real.log 2) * (Real.log 2 * Real.log 2) :=
+    le_trans (by norm_num) (mul_le_mul hL2lo hL2lo (by norm_num) hL20)
+  have hL4hi : (Real.log 2 * Real.log 2) * (Real.log 2 * Real.log 2) ≤
+      230835098713350 / 10 ^ 15 :=
+    le_trans (mul_le_mul hL2hi hL2hi hL20 (by norm_num)) (by norm_num)
+  have hPL2lo : (4741881179285249 / 10 ^ 15 : ℝ) ≤ Real.pi ^ 2 * (Real.log 2 * Real.log 2) :=
+    le_trans (by norm_num) (mul_le_mul hPlo hL2lo (by norm_num) hP0)
+  have hPL2hi : Real.pi ^ 2 * (Real.log 2 * Real.log 2) ≤ 4741881182021709 / 10 ^ 15 :=
+    le_trans (mul_le_mul hPhi hL2hi hL20 (by norm_num)) (by norm_num)
+  -- `ζ(3)`, `π² ζ(3)`, `ζ(5)`, `Li₄(1/2)`
+  obtain ⟨hZ3lo, hZ3hi⟩ := aperyConstant_bracket_tight
+  have hZ30 : (0 : ℝ) ≤ aperyConstant := le_trans (by norm_num) hZ3lo
+  have hPZ3lo : (11863826096265735 / 10 ^ 15 : ℝ) ≤ Real.pi ^ 2 * aperyConstant :=
+    le_trans (by norm_num) (mul_le_mul hPlo hZ3lo (by norm_num) hP0)
+  have hPZ3hi : Real.pi ^ 2 * aperyConstant ≤ 11863826104177219 / 10 ^ 15 :=
+    le_trans (mul_le_mul hPhi hZ3hi hZ30 (by norm_num)) (by norm_num)
+  obtain ⟨hZ5lo, hZ5hi⟩ := zetaFive_bracket
+  obtain ⟨hA4lo, hA4hi⟩ := polylogFourHalf_bracket
+  unfold laportaRemiddiNoLi4
+  constructor
+  · linarith
+  · linarith
+
+end PhysProof.QEDThreeLoop

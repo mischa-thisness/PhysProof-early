@@ -1,0 +1,40 @@
+.scratch-work/MutantNoLi4.lean:79:4: error: linarith failed to find a contradiction
+case left
+hπlo : 3141592653589793 / 10 ^ 15 < Real.pi
+hπhi : Real.pi < 3141592653589794 / 10 ^ 15
+hL : -(1 / 10 ^ 10) ≤ Real.log 2 - 287209 / 414355 ∧ Real.log 2 - 287209 / 414355 ≤ 1 / 10 ^ 10
+hLlo : 693147180457734 / 10 ^ 15 ≤ Real.log 2
+hLhi : Real.log 2 ≤ 693147180657735 / 10 ^ 15
+hL0 : 0 ≤ Real.log 2
+hP0 : 0 ≤ Real.pi ^ 2
+hPlo : 9869604401089357 / 10 ^ 15 ≤ Real.pi ^ 2
+hPhi : Real.pi ^ 2 ≤ 9869604401089364 / 10 ^ 15
+hPLlo : 6841088462848330 / 10 ^ 15 ≤ Real.pi ^ 2 * Real.log 2
+hPLhi : Real.pi ^ 2 * Real.log 2 ≤ 6841088464822266 / 10 ^ 15
+hP2lo : 97409091034002405 / 10 ^ 15 ≤ Real.pi ^ 2 * Real.pi ^ 2
+hP2hi : Real.pi ^ 2 * Real.pi ^ 2 ≤ 97409091034002544 / 10 ^ 15
+hL20 : 0 ≤ Real.log 2 * Real.log 2
+hL2lo : 480453013776506 / 10 ^ 15 ≤ Real.log 2 * Real.log 2
+hL2hi : Real.log 2 * Real.log 2 ≤ 480453014053767 / 10 ^ 15
+hL4lo : 230835098446927 / 10 ^ 15 ≤ Real.log 2 * Real.log 2 * (Real.log 2 * Real.log 2)
+hL4hi : Real.log 2 * Real.log 2 * (Real.log 2 * Real.log 2) ≤ 230835098713350 / 10 ^ 15
+hPL2lo : 4741881179285249 / 10 ^ 15 ≤ Real.pi ^ 2 * (Real.log 2 * Real.log 2)
+hPL2hi : Real.pi ^ 2 * (Real.log 2 * Real.log 2) ≤ 4741881182021709 / 10 ^ 15
+hZ3lo : 12020569026005 / 10 ^ 13 ≤ aperyConstant
+hZ3hi : aperyConstant ≤ 12020569034021 / 10 ^ 13
+hZ30 : 0 ≤ aperyConstant
+hPZ3lo : 11863826096265735 / 10 ^ 15 ≤ Real.pi ^ 2 * aperyConstant
+hPZ3hi : Real.pi ^ 2 * aperyConstant ≤ 11863826104177219 / 10 ^ 15
+hZ5lo : 10369277550164 / 10 ^ 13 ≤ zetaFive
+hZ5hi : zetaFive ≤ 10369277551554 / 10 ^ 13
+hA4lo : 5174790616127 / 10 ^ 13 ≤ polylogFourHalf
+hA4hi : polylogFourHalf ≤ 5174790617042 / 10 ^ 13
+a✝ :
+  28259 / 5184 + 17101 / 810 * Real.pi ^ 2 - 298 / 9 * Real.pi ^ 2 * Real.log 2 + 139 / 18 * aperyConstant -
+            239 / 2160 * Real.pi ^ 4 +
+          83 / 72 * Real.pi ^ 2 * aperyConstant -
+        215 / 24 * zetaFive +
+      100 / 3 * (Real.log 2 ^ 4 / 24 - Real.pi ^ 2 * Real.log 2 ^ 2 / 24) ≤
+    118124140 / 10 ^ 8
+⊢ False
+failed

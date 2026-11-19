@@ -1,0 +1,343 @@
+{
+ "task": "claude-qed-three-loop-laporta-remiddi-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/qed-three-loop-laporta-remiddi-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/ParticlePhysics/QEDThreeLoopClosedForm.lean",
+   "sha256": "aaa739e9dc50d6f25cc6b4cf51386b245638bbffd74c360766873de3027c0e6c",
+   "lines": 891
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qed-three-loop-laporta-remiddi-2026-11-16 PhysProof/Validation/ParticlePhysics/QEDThreeLoopClosedForm.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; output is the 8 inline #check lines. Last lines:\n        (alphaCODATA2022 / (2 * Real.pi) + petermannSommerfield * (alphaCODATA2022 / Real.pi) ^ 2 +\n          laportaRemiddi * (alphaCODATA2022 / Real.pi) ^ 3) ∧\n    ↑electron_ae_measured.value -\n        (alphaCODATA2022 / (2 * Real.pi) + petermannSommerfield * (alphaCODATA2022 / Real.pi) ^ 2 +\n          laportaRemiddi * (alphaCODATA2022 / Real.pi) ^ 3) <\n      -49 / 10 ^ 12"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qed-three-loop-laporta-remiddi-2026-11-16 .scratch-work/Axioms.lean   (#print axioms for all 34 declarations, against the --olean build of the module)",
+   "exit_code": 0,
+   "output_tail": "34/34 declarations: [propext, Classical.choice, Quot.sound]; no other axiom. Last lines:\n Classical.choice,\n Quot.sound]\n'PhysProof.QEDThreeLoop.zetaFive_upper_step_fails_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QEDThreeLoop.zetaFive_lower_step_fails_at_two' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qed-three-loop-laporta-remiddi-2026-11-16 .scratch-work/MutantNoZeta5.lean   (mutant: formula without -(215/24) zeta(5), bracket proof copied verbatim)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantNoZeta5.lean:80:4: error: linarith failed to find a contradiction\ncase right\nhπlo : 3141592653589793 / 10 ^ 15 < Real.pi"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qed-three-loop-laporta-remiddi-2026-11-16 .scratch-work/MutantNoLi4.lean   (mutant: formula without (100/3) Li4(1/2), bracket proof copied verbatim)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantNoLi4.lean:79:4: error: linarith failed to find a contradiction\ncase left\nhπlo : 3141592653589793 / 10 ^ 15 < Real.pi"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qed-three-loop-laporta-remiddi-2026-11-16 .scratch-work/MutantResid.lean   (mutant: residual upper end moved from -4.9e-11 to -5.1e-11, proof copied verbatim)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantResid.lean:55:18: error: linarith failed to find a contradiction\ncase right\nhval : ↑electron_ae_measured.value = 115965218059 / 100000000000000"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qed-three-loop-laporta-remiddi-2026-11-16 .scratch-work/MutantStep.lean   (mutant: zetaFive_upper_step with hypothesis 1 <= n dropped)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantStep.lean:18:43: error: linarith failed to find a contradiction\nn : ℕ\nhx : 0 ≤ ↑n"
+  }
+ ],
+ "axioms": {
+  "PhysProof.QEDThreeLoop.tsum_le_sum_range_add_of_telescoping_from": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.apery_upper_step_twenty": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.apery_partial_twenty": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.aperyConstant_bracket_twenty": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.aperyConstant_bracket_tight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.zetaFive": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.zetaFive_summable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.riemannZeta_five_eq_zetaFive": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.zetaFive_upper_step": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.zetaFive_lower_step": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.zetaFive_lower_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.zetaFive_partial_ten": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.zetaFive_bracket_exact": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.zetaFive_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.polylogFourHalf": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.polylogFourHalf_summable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.polylogFourHalf_upper_step": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.polylogFourHalf_partial_sixteen": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.polylogFourHalf_bracket_exact": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.polylogFourHalf_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.laportaRemiddi": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.laportaRemiddi_eq_riemannZeta_form": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.laportaRemiddi_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.qedThreeLoopCoeff_matches_closed_form_sharp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.qedThreeLoopCoeff_matches_closed_form": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.alpha_over_pi_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.three_loop_qed_residual_from_closed_form_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.threeLoopSum_closed_form_near_literal_sum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.closed_form_without_zetaFive_misses": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.closed_form_without_polylog_misses": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.closed_form_with_partial_zetaFive_misses": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.apery_upper_step_twenty_fails_at_nineteen": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.zetaFive_upper_step_fails_at_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDThreeLoop.zetaFive_lower_step_fails_at_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "closed_form_without_zetaFive_misses",
+   "kind": "proved-in-file control (mutant formula refuted)",
+   "expected": "formula with -(215/24) zeta(5) dropped is more than 9 from the literal",
+   "observed": "proved; pure kernel"
+  },
+  {
+   "name": "closed_form_without_polylog_misses",
+   "kind": "proved-in-file control (mutant formula refuted)",
+   "expected": "formula with (100/3) Li4(1/2) dropped is more than 17 from the literal",
+   "observed": "proved; pure kernel"
+  },
+  {
+   "name": "closed_form_with_partial_zetaFive_misses",
+   "kind": "proved-in-file control (tail load-bearing)",
+   "expected": "ten-term partial sum in place of zeta(5) misses the literal by more than 1e-4",
+   "observed": "proved; pure kernel"
+  },
+  {
+   "name": "apery_upper_step_twenty_fails_at_nineteen",
+   "kind": "proved-in-file control (hypothesis does work)",
+   "expected": "upper zeta(3) step false at n = 19",
+   "observed": "proved by norm_num; pure kernel"
+  },
+  {
+   "name": "zetaFive_upper_step_fails_at_zero",
+   "kind": "proved-in-file control (hypothesis does work)",
+   "expected": "upper zeta(5) step false at n = 0 (D(0) = -2)",
+   "observed": "proved by norm_num; pure kernel"
+  },
+  {
+   "name": "zetaFive_lower_step_fails_at_two",
+   "kind": "proved-in-file control (hypothesis does work)",
+   "expected": "lower zeta(5) step false at n = 2 (numerator -1727)",
+   "observed": "proved by norm_num; pure kernel"
+  },
+  {
+   "name": "MutantNoZeta5.lean: laportaRemiddiNoZeta5_bracket",
+   "kind": "negative control (mutant must fail)",
+   "expected": "bracket proof fails on the false upper inequality",
+   "observed": "exit 1: linarith failed to find a contradiction, case right (line 80)"
+  },
+  {
+   "name": "MutantNoLi4.lean: laportaRemiddiNoLi4_bracket",
+   "kind": "negative control (mutant must fail)",
+   "expected": "bracket proof fails on the false lower inequality",
+   "observed": "exit 1: linarith failed to find a contradiction, case left (line 79)"
+  },
+  {
+   "name": "MutantResid.lean: three_loop_residual_window_mutant",
+   "kind": "negative control (mutant must fail)",
+   "expected": "residual < -5.1e-11 is false (kernel lower end of the residual is about -5.074e-11)",
+   "observed": "exit 1: linarith failed to find a contradiction, case right (line 55)"
+  },
+  {
+   "name": "MutantStep.lean: zetaFive_upper_step_mutant",
+   "kind": "negative control (mutant must fail)",
+   "expected": "without 1 <= n the denominator D(n) > 0 is unprovable (false at n = 0)",
+   "observed": "exit 1: linarith failed, goal n^2 + n < 2 -> False (line 18), i.e. the positivity of D(n) fails"
+  }
+ ],
+ "declarations": [
+  "PhysProof.QEDThreeLoop.tsum_le_sum_range_add_of_telescoping_from",
+  "PhysProof.QEDThreeLoop.apery_upper_step_twenty",
+  "PhysProof.QEDThreeLoop.apery_partial_twenty",
+  "PhysProof.QEDThreeLoop.aperyConstant_bracket_twenty",
+  "PhysProof.QEDThreeLoop.aperyConstant_bracket_tight",
+  "PhysProof.QEDThreeLoop.zetaFive",
+  "PhysProof.QEDThreeLoop.zetaFive_summable",
+  "PhysProof.QEDThreeLoop.riemannZeta_five_eq_zetaFive",
+  "PhysProof.QEDThreeLoop.zetaFive_upper_step",
+  "PhysProof.QEDThreeLoop.zetaFive_lower_step",
+  "PhysProof.QEDThreeLoop.zetaFive_lower_tendsto",
+  "PhysProof.QEDThreeLoop.zetaFive_partial_ten",
+  "PhysProof.QEDThreeLoop.zetaFive_bracket_exact",
+  "PhysProof.QEDThreeLoop.zetaFive_bracket",
+  "PhysProof.QEDThreeLoop.polylogFourHalf",
+  "PhysProof.QEDThreeLoop.polylogFourHalf_summable",
+  "PhysProof.QEDThreeLoop.polylogFourHalf_upper_step",
+  "PhysProof.QEDThreeLoop.polylogFourHalf_partial_sixteen",
+  "PhysProof.QEDThreeLoop.polylogFourHalf_bracket_exact",
+  "PhysProof.QEDThreeLoop.polylogFourHalf_bracket",
+  "PhysProof.QEDThreeLoop.laportaRemiddi",
+  "PhysProof.QEDThreeLoop.laportaRemiddi_eq_riemannZeta_form",
+  "PhysProof.QEDThreeLoop.laportaRemiddi_bracket",
+  "PhysProof.QEDThreeLoop.qedThreeLoopCoeff_matches_closed_form_sharp",
+  "PhysProof.QEDThreeLoop.qedThreeLoopCoeff_matches_closed_form",
+  "PhysProof.QEDThreeLoop.alpha_over_pi_bracket",
+  "PhysProof.QEDThreeLoop.three_loop_qed_residual_from_closed_form_bracket",
+  "PhysProof.QEDThreeLoop.threeLoopSum_closed_form_near_literal_sum",
+  "PhysProof.QEDThreeLoop.closed_form_without_zetaFive_misses",
+  "PhysProof.QEDThreeLoop.closed_form_without_polylog_misses",
+  "PhysProof.QEDThreeLoop.closed_form_with_partial_zetaFive_misses",
+  "PhysProof.QEDThreeLoop.apery_upper_step_twenty_fails_at_nineteen",
+  "PhysProof.QEDThreeLoop.zetaFive_upper_step_fails_at_zero",
+  "PhysProof.QEDThreeLoop.zetaFive_lower_step_fails_at_two"
+ ],
+ "root_import": "PhysProof.Validation.ParticlePhysics.QEDThreeLoopClosedForm",
+ "targets": {
+  "laportaRemiddi (definition, exact formula)": "delivered: laportaRemiddi; laportaRemiddi_eq_riemannZeta_form rewrites zeta(3), zeta(5) as (riemannZeta 3).re, (riemannZeta 5).re",
+  "laportaRemiddi_bracket (~3e-7) and tie to eg2_w6_qedThreeLoopCoeff": "delivered tighter: 1.18124140 < A3 < 1.18124150 (width 1e-7); |A3 - 1181241456/10^9| < 6e-8 (sharp) and < 3e-7 (work-item tolerance)",
+  "optional residual in [-5.2e-11, -4.9e-11]": "delivered as strict open interval, at the encoded CODATA-2022 alpha, with both closed forms (petermannSommerfield, laportaRemiddi) in place of the literals",
+  "mutant: dropping zeta(5) or Li4 misses": "delivered both as proved in-file controls and as failing verbatim-proof mutants"
+ },
+ "premise_checks": [
+  "Formula verified numerically (Python decimal, 60 digits; pi by Machin, ln 2 and Li4(1/2) by their series, zeta(3) by the central-binomial series and Euler-Maclaurin, zeta(5) by Euler-Maclaurin): A3 = 1.181241456587200..., matching the work item's 1.181241456587.",
+  "No in-tree zeta(5), Li4 or Laporta-Remiddi evaluation: grep of PhysProof/ for zetaFive, riemannZeta 5, Li4, polylog, 28259, 17101 finds none; ElectronGMinus2Test.lean:548-551 carries the literal; QEDTwoLoopClosedForm.lean:400-403 says the three-loop term is not formalized.",
+  "Mathlib has no polylogarithm (grep for polylog in Mathlib: none), so Li4(1/2) is defined as its series.",
+  "The two-loop module's ten-term zeta(3) window (4.2e-8) times the zeta(3) weight 19.1 would cost 8e-7, wider than the target; hence the twenty-term bracket."
+ ],
+ "limitations": [
+  "That laportaRemiddi equals the sum of the 72 three-loop QED vertex diagrams is cited (Laporta and Remiddi, Phys. Lett. B 379, 283 (1996)), not derived; the kernel checks only the arithmetic of the formula.",
+  "The match to the literal is 6e-8, not the literal's 10 digits (true gap about 5.9e-10 by external evaluation, not proved). The bracket width 8.9e-8 is dominated by Mathlib's ln 2 bound |ln 2 - 287209/414355| <= 1e-10 (interval weight about 347) and the zeta(3) window 8.0e-10 (weight 19.1).",
+  "Li4(1/2) is defined as its series sum 1/(2^k k^4); there is no Mathlib polylogarithm to identify it with.",
+  "The residual theorem is at the encoded CODATA-2022 alpha and Fan 2023 a_e literals of ElectronGMinus2Test; another alpha determination moves it. Its link to the four-loop term (-1.912(alpha/pi)^4 = -5.57e-11) and to the smaller five-loop, mass-dependent, hadronic and electroweak terms is cited prose, not formalized.",
+  "ElectronGMinus2Test (the node and its literal) is unchanged; no @experiment block was added."
+ ],
+ "uncertainty": "Low for the kernel statements (all checked, pure kernel). Moderate for prose-only numbers in docstrings that come from memory of the literature: the four-loop coefficient -1.912... and the 'few 1e-12 of the opposite sign' for the remaining contributions are stated as cited, not proved. The commit hook printed a non-blocking .sorry-db drift WARN (this branch adds no sorry; .sorry-db is not an owned path and was not touched).",
+ "events_emitted": 10,
+ "evidence_files": [
+  "META/claude-qed-three-loop-laporta-remiddi-2026-11-16/axioms.log (#print axioms output for all 34 declarations)",
+  "META/claude-qed-three-loop-laporta-remiddi-2026-11-16/mutants/Mutant{NoZeta5,NoLi4,Resid,Step}.lean.txt (mutant sources, run from .scratch-work/ as .lean) and Mutant*.log (their failing output)"
+ ]
+}

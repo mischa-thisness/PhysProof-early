@@ -5,8 +5,8 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: qed_two_loop_closed_form, electron_gminus2_test
-desc: Evaluates the Laporta–Remiddi closed form of the three-loop QED coefficient of the electron anomalous magnetic moment, 28259/5184 + (17101/810)π² − (298/9)π² ln 2 + (139/18)ζ(3) − (239/2160)π⁴ + (83/72)π²ζ(3) − (215/24)ζ(5) + (100/3)(Li₄(1/2) + ln⁴2/24 − π² ln²2/24). ζ(3) and ζ(5) are Mathlib's riemannZeta 3 and riemannZeta 5, each bracketed by explicit terms plus a two-sided telescoping tail; Li₄(1/2) is its defining series, bracketed by sixteen terms plus a geometric tail. Terms as large as 226 cancel to 1.18; the kernel shows the closed form lies in (1.18124140, 1.18124150), within 6×10⁻⁸ of the 10-digit literal used by the g-2 test, and that the residual of the Fan 2023 measurement against the three-loop sum with both closed forms lies in (−5.2, −4.9)×10⁻¹¹. That this closed form is the coefficient of the 72 three-loop Feynman diagrams is cited, not derived.
-relevance: The theory side of the electron g-2 comparison no longer rests on a copied 10-digit decimal at three loops; the decimal is checked against its exact formula to 6×10⁻⁸, and the remaining residual has the sign and size of the cited four-loop term.
+desc: Evaluates the Laporta–Remiddi closed form of the three-loop QED coefficient of the electron anomalous magnetic moment, 28259/5184 + (17101/810)π² − (298/9)π² ln 2 + (139/18)ζ(3) − (239/2160)π⁴ + (83/72)π²ζ(3) − (215/24)ζ(5) + (100/3)(Li₄(1/2) + ln⁴2/24 − π² ln²2/24). ζ(3) and ζ(5) are Mathlib's riemannZeta 3 and riemannZeta 5, each bracketed by explicit terms plus a two-sided telescoping tail; Li₄(1/2) is its defining series, bracketed by sixteen terms plus a geometric tail. Terms as large as 226 cancel to 1.18; the kernel shows the closed form lies in (1.18124140, 1.18124150), within 6×10⁻⁸ of the 10-digit literal used by the g-2 test, and that, at the encoded CODATA-2022 α, the residual of the Fan 2023 measurement against the three-loop sum with both closed forms lies in (−5.2, −4.9)×10⁻¹¹. That this closed form is the coefficient of the 72 three-loop Feynman diagrams is cited, not derived.
+relevance: The theory side of the electron g-2 comparison no longer rests on a copied 10-digit decimal at three loops; the decimal is checked against its exact formula to 6×10⁻⁸, and the remaining residual has the sign and order of magnitude of the cited four-loop term.
 ref: Laporta and Remiddi, Phys. Lett. B 379, 283 (1996)
 -/
 
@@ -52,8 +52,8 @@ One-line answer: the closed form
  + (83/72)π²ζ(3) − (215/24)ζ(5) + (100/3)(Li₄(1/2) + ln⁴2/24 − π² ln²2/24)`,
 with `ζ(3)`, `ζ(5)` Mathlib's `riemannZeta 3`, `riemannZeta 5` and `Li₄(1/2)` its defining
 series, lies in `(1.18124140, 1.18124150)`, within `6×10⁻⁸` of the 10-digit literal
-`eg2_w6_qedThreeLoopCoeff`; the Fan 2023 residual against the three-loop sum with both
-closed forms lies in `(−5.2×10⁻¹¹, −4.9×10⁻¹¹)`.
+`eg2_w6_qedThreeLoopCoeff`; at the encoded CODATA-2022 `α`, the Fan 2023 residual against
+the three-loop sum with both closed forms lies in `(−5.2×10⁻¹¹, −4.9×10⁻¹¹)`.
 
 ## Main definitions
 
@@ -71,12 +71,17 @@ closed forms lies in `(−5.2×10⁻¹¹, −4.9×10⁻¹¹)`.
   (twenty terms; the two-loop module's ten-term window `4.2×10⁻⁸` is too wide here,
   since `ζ(3)` enters with weight `≈ 19`).
 * `zetaFive_bracket_exact` / `zetaFive_bracket` — `ζ(5)` to `1.4×10⁻¹⁰`.
-* `polylogFourHalf_bracket_exact` / `polylogFourHalf_bracket` — `Li₄(1/2)` to `9.2×10⁻¹¹`.
+* `polylogFourHalf_bracket_exact` / `polylogFourHalf_bracket` — `Li₄(1/2)` to `9.1×10⁻¹¹`.
 * `laportaRemiddi_bracket` — `1.18124140 < A₁⁽⁶⁾ < 1.18124150`.
 * `qedThreeLoopCoeff_matches_closed_form_sharp` — `|A₁⁽⁶⁾ − eg2_w6_qedThreeLoopCoeff| < 6×10⁻⁸`.
 * `three_loop_qed_residual_from_closed_form_bracket` — with `A₁⁽⁴⁾ = petermannSommerfield`
   and `A₁⁽⁶⁾ = laportaRemiddi`,
   `−5.2×10⁻¹¹ < a_e^{Fan 2023} − (α/(2π) + A₁⁽⁴⁾(α/π)² + A₁⁽⁶⁾(α/π)³) < −4.9×10⁻¹¹`.
+* `threeLoopSum_closed_form_near_literal_sum` — the g-2 test's literal three-loop sum
+  `eg2_w6_threeLoopSum` is within `6×10⁻¹³` of the same sum with both closed forms.
+* Controls: `closed_form_without_zetaFive_misses`, `closed_form_without_polylog_misses`,
+  `closed_form_with_partial_zetaFive_misses`, and three step lemmas refuted just below
+  their hypotheses.
 
 The general lemma `tsum_le_sum_range_add_of_telescoping_from` is the two-loop module's
 telescoping majorant with the majorant's nonnegativity required only from the cut on;
@@ -86,9 +91,9 @@ the `ζ(5)` majorant is negative at `n = 0`.
 
 `eg2_w6_qedThreeLoopCoeff` in `ElectronGMinus2Test` is a decimal literal; its docstring
 cites Laporta–Remiddi but nothing in the tree evaluated the formula. The decimal now
-has a kernel-checked relation to its exact formula: moving the literal by more than
-`4.4×10⁻⁸` upward or `5.6×10⁻⁸` downward would make
-`qedThreeLoopCoeff_matches_closed_form_sharp` false.
+has a kernel-checked relation to its exact formula: with `laportaRemiddi_bracket`, a
+literal moved by more than `1.2×10⁻⁷` in either direction would make the `6×10⁻⁸`
+statement `qedThreeLoopCoeff_matches_closed_form_sharp` refutable.
 
 ## Where it breaks
 
@@ -97,15 +102,15 @@ has a kernel-checked relation to its exact formula: moving the literal by more t
   B 379, 283 (1996)). The kernel checks the arithmetic of the closed form, not its
   derivation from QED.
 * The match is to `6×10⁻⁸`, not to the literal's 10 digits: the bracket width
-  `≈ 8.9×10⁻⁸` is set mostly by Mathlib's `ln 2` bound (`±10⁻¹⁰`, weight `≈ 347`)
+  `≈ 8.9×10⁻⁸` is set mostly by Mathlib's `ln 2` bound (`±10⁻¹⁰`, weight `≈ 344`)
   and the `ζ(3)` window.
 * `Li₄(1/2)` is the series `Σ 1/(2ᵏk⁴)`; Mathlib has no polylogarithm to identify it
   with.
 * The residual theorem uses the encoded CODATA-2022 `α` and the Fan 2023 `a_e` literals
-  from `ElectronGMinus2Test`. Its sign and size match the cited four-loop term
-  `≈ −1.912·(α/π)⁴ ≈ −5.57×10⁻¹¹` plus smaller mass-dependent, hadronic and
-  electroweak contributions (`≈ +4.6×10⁻¹²` together); none of these is formalized here,
-  and the residual theorem does not identify them.
+  from `ElectronGMinus2Test`. Its sign and order of magnitude match the cited four-loop
+  term `≈ −1.912·(α/π)⁴ ≈ −5.57×10⁻¹¹`, offset by smaller cited five-loop, mass-dependent,
+  hadronic and electroweak contributions of a few `10⁻¹²` of the opposite sign; none of
+  these is formalized here, and the residual theorem does not identify them.
 * `ElectronGMinus2Test` is unchanged; its literal and its docstring are untouched.
 
 Provenance: session 1062, task `claude-qed-three-loop-laporta-remiddi-2026-11-16`.
@@ -240,8 +245,8 @@ theorem riemannZeta_five_eq_zetaFive : riemannZeta 5 = (zetaFive : ℂ) := by
 
 /-- **Upper telescoping step for `ζ(5)`**, for `n ≥ 1`: with `m = n² + n` and
 `u n = 9/(36m² + 48m − 2)`, `1/(n+1)⁵ ≤ u n − u (n+1)`. Exact difference, with `k = n + 1`:
-`(2640k² − 4)/(k⁵·D(n)·D(n+1))`, `D(n) = 36m² + 48m − 2`. The quartic `D` matches
-`1/(n+1)⁵` through order `k⁻⁸`, so the tail error is `O(k⁻¹⁰)`. At `n = 0`, `D(0) = −2`
+`(2640k² − 4)/(k⁵·D(n)·D(n+1))`, `D(n) = 36m² + 48m − 2`, which is `O(k⁻¹¹)`, so the
+tail error of the majorant is `O(k⁻¹⁰)`. At `n = 0`, `D(0) = −2`
 and the step fails (`zetaFive_upper_step_fails_at_zero`). -/
 theorem zetaFive_upper_step (n : ℕ) (hn : 1 ≤ n) :
     1 / ((n : ℝ) + 1) ^ 5 ≤
@@ -609,7 +614,8 @@ theorem alpha_over_pi_bracket :
 `−5.2×10⁻¹¹ < a_e^{Fan 2023} − (α/(2π) + A₁⁽⁴⁾·(α/π)² + A₁⁽⁶⁾·(α/π)³) < −4.9×10⁻¹¹`, with
 `A₁⁽⁴⁾ = petermannSommerfield` and `A₁⁽⁶⁾ = laportaRemiddi`, at the encoded CODATA-2022 `α`.
 The residual is strictly negative: three loops of the universal QED series overshoot the
-measurement by about `5.07×10⁻¹¹`. Its sign and size match the cited four-loop term
+measurement by between `4.9` and `5.2×10⁻¹¹` (`≈ 5.07×10⁻¹¹` by external evaluation, not
+proved). Its sign and order of magnitude match the cited four-loop term
 `≈ −1.912·(α/π)⁴ ≈ −5.57×10⁻¹¹` (Laporta 2017; Aoyama et al.), offset by smaller cited
 contributions of a few `10⁻¹²` of the opposite sign (five-loop, mass-dependent, hadronic,
 electroweak); none of these is formalized here and the theorem does not identify them.

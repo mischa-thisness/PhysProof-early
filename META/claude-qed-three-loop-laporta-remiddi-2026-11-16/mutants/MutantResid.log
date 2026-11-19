@@ -1,0 +1,26 @@
+.scratch-work/MutantResid.lean:55:18: error: linarith failed to find a contradiction
+case right
+hval : ↑electron_ae_measured.value = 115965218059 / 100000000000000
+hAlo : -32847900 / 10 ^ 8 < petermannSommerfield
+hAhi : petermannSommerfield < -32847895 / 10 ^ 8
+hBlo : 118124140 / 10 ^ 8 < laportaRemiddi
+hBhi : laportaRemiddi < 118124150 / 10 ^ 8
+x : ℝ := alphaCODATA2022 / Real.pi
+ha1 : alphaCODATA2022 / (2 * Real.pi) = x / 2
+hxlo : 2322819464195320 / 10 ^ 18 < x
+hxhi : x < 2322819464195340 / 10 ^ 18
+hx : x = alphaCODATA2022 / Real.pi
+hx0 : 0 < x
+hx2pos : 0 < x ^ 2
+hx3pos : 0 < x ^ 3
+hx2lo : (2322819464195320 / 10 ^ 18) ^ 2 < x ^ 2
+hx2hi : x ^ 2 < (2322819464195340 / 10 ^ 18) ^ 2
+hx3lo : (2322819464195320 / 10 ^ 18) ^ 3 < x ^ 3
+hx3hi : x ^ 3 < (2322819464195340 / 10 ^ 18) ^ 3
+hA2lo : -32847900 / 10 ^ 8 * (2322819464195340 / 10 ^ 18) ^ 2 < petermannSommerfield * x ^ 2
+hA2hi : petermannSommerfield * x ^ 2 < -32847895 / 10 ^ 8 * (2322819464195320 / 10 ^ 18) ^ 2
+hB3lo : 118124140 / 10 ^ 8 * (2322819464195320 / 10 ^ 18) ^ 3 < laportaRemiddi * x ^ 3
+hB3hi : laportaRemiddi * x ^ 3 < 118124150 / 10 ^ 8 * (2322819464195340 / 10 ^ 18) ^ 3
+a✝ : -51 / 10 ^ 12 ≤ 115965218059 / 100000000000000 - (x / 2 + petermannSommerfield * x ^ 2 + laportaRemiddi * x ^ 3)
+⊢ False
+failed
