@@ -1,0 +1,411 @@
+{
+ "task": "claude-bose-einstein-integrals-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/bose-einstein-integrals-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean",
+   "sha256": "b374d40857800c81465daf5c138e53085ad49a8da8f7b29edaeba8bc3303a4ab",
+   "lines": 966
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-bose-einstein-integrals-2026-11-19 PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean",
+   "exit_code": 0,
+   "output_tail": "repair round: no errors, no warnings; 45 assert_pure_kernel guards pass; tail of #check output: PhysProof.BoseEinsteinIntegrals.gravitationalConstant_eq_record : | gravitationalConstant = ↑gravitational_constant_scaled.value / 10 ^ 11 | PhysProof.BoseEinsteinIntegrals.protonMass_matches_record : | |protonMass * speedOfLight ^ 2 / (1602176634 / 10 ^ 28 * 10 ^ 6) - ↑proton_mass_mev.value| < 1 / 10 ^ 8"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-bose-einstein-integrals-2026-11-19 PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean --olean  (then) /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-bose-einstein-integrals-2026-11-19 .scratch-work/Axioms.lean  (#print axioms for all 45 theorems; scratch file, not committed)",
+   "exit_code": 0,
+   "output_tail": "45 entries, every theorem: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-bose-einstein-integrals-2026-11-19 .scratch-work/Mutants.lean  (the five original mutants, re-run against the repaired module; scratch file, not committed)",
+   "exit_code": 1,
+   "output_tail": "5 errors, one per mutant, at the same lines and on the same false claims as in the first round (see controls)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-bose-einstein-integrals-2026-11-19 .scratch-work/MutantsRepair.lean  (two repair-round mutants for the constant ties; scratch file, not committed)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantsRepair.lean:9:53: error: unsolved goals | case left | ⊢ False | .scratch-work/MutantsRepair.lean:17:84: error: unsolved goals | ⊢ False"
+  }
+ ],
+ "axioms": {
+  "PhysProof.BoseEinsteinIntegrals.boseOccupation_hasSum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.realZeta_summable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.realZeta_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.riemannZeta_ofReal_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.mellin_ofReal_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_real": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.boseIntegrand_integrableOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.gamma_three_halves": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.gamma_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.gamma_four": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.gamma_five": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.realZeta_three_halves": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_three_halves": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.boseCriticalPhaseSpaceDensity_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.idealBoseTc_iff_integral_degeneracy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_three_halves_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.realZeta_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.realZeta_four": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.photonNumberIntegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.planckIntegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.debyeKernel_hasSum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.debyeIntegral_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.debyeIntegral_eq_mul_boseIntegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.debyeIntegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.debyeIntegral_eq_four_planckIntegral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.debye_lowT_prefactor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.debye_lowT_matches_debyeT3Factor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.photonNumberDensity_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.photonNumberDensity_cm3_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.photonNumberDensity_cmb_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.photonNumberDensity_cmb_central": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.stefanBoltzmann_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.stefanBoltzmann_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.eta10Coefficient_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.eta10Coefficient_central_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.eta10Coefficient_cmb_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.eta10Coefficient_gap_to_bbnEta10": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.boseOccupation_ge_inv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.boseIntegrand_one_not_integrableOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_at_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_eq_fails_at_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_three_halves_mutant_fails": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.gravitationalConstant_eq_record": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BoseEinsteinIntegrals.protonMass_matches_record": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "boseIntegrand_one_not_integrableOn",
+   "kind": "proved negation (in module)",
+   "expected": "1/(e^t-1) not integrable on (0,inf): the s = 1 integrand diverges at 0",
+   "observed": "proved; pure kernel"
+  },
+  {
+   "name": "boseIntegral_eq_fails_at_one",
+   "kind": "proved negation (in module): hypothesis 1 < Re s is load-bearing",
+   "expected": "mellin(1/(e^t-1)) 1 != Gamma(1) zeta(1)",
+   "observed": "proved: LHS = 0 (boseIntegral_at_one, Bochner integral of a non-integrable map), RHS = (gamma - log 4pi)/2 != 0 since gamma < 2/3 < 1 < log 4pi"
+  },
+  {
+   "name": "boseIntegral_three_halves_mutant_fails",
+   "kind": "proved negation (in module): mutant Gamma(3/2) = 1",
+   "expected": "int sqrt t/(e^t-1) != 1 * zetaThreeHalves",
+   "observed": "proved: equality would force sqrt(pi)/2 = 1, i.e. pi = 4, contradicting pi < 3.15"
+  },
+  {
+   "name": "M1 mutant_gamma_three_halves_one",
+   "kind": "compile mutant (scratch)",
+   "expected": "fail on the false claim sqrt(pi)/2 = 1",
+   "observed": "error: linarith failed to find a contradiction; goal sqrt(pi)/2 < 1 -> False not derivable (the false claim, not a type error)"
+  },
+  {
+   "name": "M2 mutant_photon_lower_410_5",
+   "kind": "compile mutant (scratch): lower bound tightened 410.4 -> 410.5",
+   "expected": "fail: n_gamma(2.7249 K) = 410.456 < 410.5",
+   "observed": "error: unsolved goals ... ⊢ False at the numeric norm_num step (same proof script as the real bracket)"
+  },
+  {
+   "name": "M3 mutant_planck_no_gamma",
+   "kind": "compile mutant (scratch): drop Gamma(4) = 6",
+   "expected": "fail: pi^4/15 != pi^4/90",
+   "observed": "error: unsolved goals ⊢ Real.pi ^ 4 * (1 / 15) = Real.pi ^ 4 * (1 / 90)"
+  },
+  {
+   "name": "M4 mutant_eta10_is_273_9",
+   "kind": "compile mutant (scratch): derived coefficient equals the cited 273.9",
+   "expected": "fail: coefficient in (273.41, 273.42)",
+   "observed": "error: linarith failed to find a contradiction (273.9 excluded by eta10Coefficient_central_bracket)"
+  },
+  {
+   "name": "M5 mutant_bose_at_one",
+   "kind": "compile mutant (scratch): apply boseIntegral_eq at s = 1",
+   "expected": "fail: hypothesis 1 < Re 1 is false",
+   "observed": "error: unsolved goals ⊢ False (the hypothesis side goal 1 < (1:ℂ).re)"
+  },
+  {
+   "name": "R1 mutant_codata2018_proton_mass_matches_record",
+   "kind": "compile mutant (scratch): the previous CODATA 2018 kg literal 1.67262192369e-27 in place of protonMass in protonMass_matches_record",
+   "expected": "fail: converted to MeV it is 1.27e-6 MeV (4.4 sigma) below the in-tree CODATA 2022 record 938.27208943 MeV, outside the 1e-8 window",
+   "observed": "error: unsolved goals, case left, goal False (the lower half of the abs window fails on the numbers, not a type error); the upper half closes"
+  },
+  {
+   "name": "R2 mutant_G_last_digit",
+   "kind": "compile mutant (scratch): G literal 6.67431e-11 against gravitational_constant_scaled",
+   "expected": "fail: differs from the record by one unit in the last digit",
+   "observed": "error: unsolved goals, goal False after norm_num evaluates both sides"
+  }
+ ],
+ "mutant_output_raw": ".scratch-work/Mutants.lean:13:4: error: linarith failed to find a contradiction\ncase h1\nhp1 : 3141592 / 10 ^ 6 < Real.pi\nhz : 0 < HeliumIdealBoseMiss.zetaThreeHalves\na✝ : √Real.pi / 2 < 1\n⊢ False\nfailed\n.scratch-work/Mutants.lean:35:94: error: unsolved goals\nT : ℝ\nhT1 : 27249 / 10000 ≤ T\nhT2 : T ≤ 27261 / 10000\nhz1 : 120205687 / 10 ^ 8 < QEDTwoLoop.aperyConstant\nhz2 : QEDTwoLoop.aperyConstant < 120205692 / 10 ^ 8\nhp1 : 3141592 / 10 ^ 6 < Real.pi\nhy1 : (27249 / 10000) ^ 3 ≤ T ^ 3\nhx1 : 3141592 / 10 ^ 6 * (120205687 / 10 ^ 8) ≤ Real.pi * QEDTwoLoop.aperyConstant\nhP1 : 3141592 / 10 ^ 6 * (120205687 / 10 ^ 8) * (27249 / 10000) ^ 3 ≤ Real.pi * QEDTwoLoop.aperyConstant * T ^ 3\n⊢ False\n.scratch-work/Mutants.lean:41:65: error: unsolved goals\n⊢ Real.pi ^ 4 * (1 / 15) = Real.pi ^ 4 * (1 / 90)\n.scratch-work/Mutants.lean:50:2: error: linarith failed to find a contradiction\ncase h1\nh : 27341 / 100 < eta10Coefficient ↑cmb_temperature.value ∧ eta10Coefficient ↑cmb_temperature.value < 27342 / 100\na✝ : eta10Coefficient ↑cmb_temperature.value < 2739 / 10\n⊢ False\nfailed\n.scratch-work/Mutants.lean:55:19: error: unsolved goals\n⊢ False\n\n--- repair round (MutantsRepair.lean) ---\n.scratch-work/MutantsRepair.lean:9:53: error: unsolved goals\ncase left\n⊢ False\n.scratch-work/MutantsRepair.lean:17:84: error: unsolved goals\n⊢ False\n",
+ "declarations": [
+  "PhysProof.BoseEinsteinIntegrals.boseOccupation_hasSum",
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_eq",
+  "PhysProof.BoseEinsteinIntegrals.realZeta",
+  "PhysProof.BoseEinsteinIntegrals.realZeta_summable",
+  "PhysProof.BoseEinsteinIntegrals.realZeta_pos",
+  "PhysProof.BoseEinsteinIntegrals.riemannZeta_ofReal_eq",
+  "PhysProof.BoseEinsteinIntegrals.mellin_ofReal_eq",
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_real",
+  "PhysProof.BoseEinsteinIntegrals.boseIntegrand_integrableOn",
+  "PhysProof.BoseEinsteinIntegrals.gamma_three_halves",
+  "PhysProof.BoseEinsteinIntegrals.gamma_three",
+  "PhysProof.BoseEinsteinIntegrals.gamma_four",
+  "PhysProof.BoseEinsteinIntegrals.gamma_five",
+  "PhysProof.BoseEinsteinIntegrals.realZeta_three_halves",
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_three_halves",
+  "PhysProof.BoseEinsteinIntegrals.boseCriticalPhaseSpaceDensity",
+  "PhysProof.BoseEinsteinIntegrals.boseCriticalPhaseSpaceDensity_eq",
+  "PhysProof.BoseEinsteinIntegrals.idealBoseTc_iff_integral_degeneracy",
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_three_halves_bracket",
+  "PhysProof.BoseEinsteinIntegrals.realZeta_three",
+  "PhysProof.BoseEinsteinIntegrals.realZeta_four",
+  "PhysProof.BoseEinsteinIntegrals.photonNumberIntegral",
+  "PhysProof.BoseEinsteinIntegrals.planckIntegral",
+  "PhysProof.BoseEinsteinIntegrals.debyeKernel_hasSum",
+  "PhysProof.BoseEinsteinIntegrals.debyeIntegral_eq",
+  "PhysProof.BoseEinsteinIntegrals.debyeIntegral_eq_mul_boseIntegral",
+  "PhysProof.BoseEinsteinIntegrals.debyeIntegral",
+  "PhysProof.BoseEinsteinIntegrals.debyeIntegral_eq_four_planckIntegral",
+  "PhysProof.BoseEinsteinIntegrals.debye_lowT_prefactor",
+  "PhysProof.BoseEinsteinIntegrals.debye_lowT_matches_debyeT3Factor",
+  "PhysProof.BoseEinsteinIntegrals.speedOfLight",
+  "PhysProof.BoseEinsteinIntegrals.photonNumberDensity",
+  "PhysProof.BoseEinsteinIntegrals.photonNumberDensity_eq",
+  "PhysProof.BoseEinsteinIntegrals.photonNumberDensity_cm3_eq",
+  "PhysProof.BoseEinsteinIntegrals.photonNumberDensity_cmb_bracket",
+  "PhysProof.BoseEinsteinIntegrals.photonNumberDensity_cmb_central",
+  "PhysProof.BoseEinsteinIntegrals.stefanBoltzmann",
+  "PhysProof.BoseEinsteinIntegrals.stefanBoltzmann_eq",
+  "PhysProof.BoseEinsteinIntegrals.stefanBoltzmann_bracket",
+  "PhysProof.BoseEinsteinIntegrals.gravitationalConstant",
+  "PhysProof.BoseEinsteinIntegrals.protonMass",
+  "PhysProof.BoseEinsteinIntegrals.gravitationalConstant_eq_record",
+  "PhysProof.BoseEinsteinIntegrals.protonMass_matches_record",
+  "PhysProof.BoseEinsteinIntegrals.astronomicalUnit",
+  "PhysProof.BoseEinsteinIntegrals.megaparsec",
+  "PhysProof.BoseEinsteinIntegrals.hubble100",
+  "PhysProof.BoseEinsteinIntegrals.criticalDensity100",
+  "PhysProof.BoseEinsteinIntegrals.eta10Coefficient",
+  "PhysProof.BoseEinsteinIntegrals.eta10Prefactor",
+  "PhysProof.BoseEinsteinIntegrals.eta10Coefficient_eq",
+  "PhysProof.BoseEinsteinIntegrals.eta10Coefficient_central_bracket",
+  "PhysProof.BoseEinsteinIntegrals.eta10Coefficient_cmb_bracket",
+  "PhysProof.BoseEinsteinIntegrals.eta10Coefficient_gap_to_bbnEta10",
+  "PhysProof.BoseEinsteinIntegrals.boseOccupation_ge_inv",
+  "PhysProof.BoseEinsteinIntegrals.boseIntegrand_one_not_integrableOn",
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_at_one",
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_eq_fails_at_one",
+  "PhysProof.BoseEinsteinIntegrals.boseIntegral_three_halves_mutant_fails"
+ ],
+ "root_import": "PhysProof.Validation.CondensedMatter.BoseEinsteinIntegrals",
+ "limitations": [
+  "The physics-to-integral step is cited, not derived: photon density of states (2 polarizations x 4 pi p^2 dp/h^3), the Debye phonon density of states with its factor 9, the radiance-to-flux factor pi in Stefan-Boltzmann, and the thermodynamic limit (sum over modes -> integral). Each physical quantity is defined as cited prefactor x integral; only the integral is evaluated in the kernel.",
+  "The Debye result is the T -> 0 limit (cutoff Theta_D/T -> infinity); the Debye function with a finite cutoff is not treated.",
+  "The condensation criterion n lambda^3 = (2/sqrt pi) int sqrt t/(e^t-1) at zero chemical potential is cited; derived is only that the integral equals zeta(3/2) (boseCriticalPhaseSpaceDensity_eq). idealBoseTc_iff_integral_degeneracy is HeliumIdealBoseMiss.idealBoseTc_iff_degeneracy rewritten with that equality.",
+  "eta10: m_p as the mass per baryon and rho_crit = 3H^2/(8 pi G) are cited conventions; G (6.67430e-11) and m_p (1.67262192595e-27 kg) are CODATA 2022 central values without uncertainties, tied to the in-tree CODATA 2022 records by gravitationalConstant_eq_record (exact) and protonMass_matches_record (within 1e-8 MeV after exact SI conversion). The coefficient is (273.41, 273.42) at the central 2.7255 K; over the full CMB interval only [273.2, 273.6] holds (the requested [273.3, 273.6] fails at the hot end, numerically 273.235). The 0.17-0.18 % gap to bbnEta10's 273.9 is reported, not explained; bbnEta10 is not edited.",
+  "No @experiment, Measurement or TestablePrediction is added, and no omnibus-registered shape (isConsistent, consistentWith, not consistentWith, interval subset) is used, so validation counts do not move.",
+  "Numerical values quoted in docstrings as 'numerically ...' (endpoint densities 410.456/410.998, 273.4159, 2.31516, 5.6703744191844e-8) are float evaluations; the kernel proves the stated brackets only."
+ ],
+ "uncertainty": "Low for the mathematics (kernel-checked, standard axioms). The external constants are cited: SI-exact h, k_B, c, e, IAU au (exact) and parsec = 648000/pi au (as stated in IAU 2015 Resolution B2, cited from memory of the resolution, not re-read in this run). G and m_p: the task named these constants but gave no literals. The first round used CODATA 2018 values from memory (G = 6.67430e-11, m_p = 1.67262192369e-27 kg). The repair round switched m_p to the CODATA 2022 value 1.67262192595e-27 kg and checked both literals against the tree's own CODATA 2022 records (FundamentalConstantsTest.gravitational_constant_scaled, ParticleZooTest.proton_mass_mev) by kernel theorems, not against a re-read of the CODATA tables. The Stefan-Boltzmann comparison to CODATA's printed 5.670374419e-8 depends only on exact SI constants. Changing m_p moved the eta10 coefficient by about 1.4e-9 relative (273.41586044 -> 273.41586007 at 2.7255 K, decimal arithmetic); no bracket changed.",
+ "events_emitted": 12,
+ "repair_round": {
+  "review_findings_fixed": [
+   "relevance line overclaimed four tree-cited constants: reworded to two cited (zeta(3/2) in HeliumIdealBoseMiss; Debye 12/5 given the cited factor 9) and two textbook constants not previously stated in the tree (pi^4/15; CMB photon density, implicit only in bbnEta10 273.9)",
+   "realZeta docstring said zeta(sigma) for every real sigma: now says it equals zeta(sigma) for sigma > 1 and the tsum is 0 by convention for sigma <= 1",
+   "receipt said the CODATA literals matched literals the task specified: corrected (task gave no literals); m_p switched from CODATA 2018 to CODATA 2022 to match proton_mass_mev (the 2018 kg value is 4.4 sigma from the in-tree 2022 MeV record); added gravitationalConstant_eq_record and protonMass_matches_record; ref line now cites CODATA 2022 (Mohr et al., RMP 97, 025002); imports FundamentalConstantsTest and ParticleZooTest added for the ties",
+   "debye_lowT_matches_debyeT3Factor docstring said the 12/5 is derived: now says it follows from the integral given the cited Debye factor 9 (module header likewise)",
+   "live-feed connection event said Re s > 1 was proved, not assumed, under a Yang-Mills heading: correction event emitted (1 < Re s is a hypothesis of boseIntegral_eq; its necessity at s = 1 is proved; nothing here touches the Yang-Mills gap, which remains conjectured)",
+   "first-round hand-off said no hasSum_mellin user in PhysProof or Mathlib: corrected in the repair hand-off (Mathlib uses it in MellinEqDirichlet hasSum_mellin_pi_mul and HurwitzZetaEven/Odd; correct claim is no hasSum_mellin user and no Bose integral in PhysProof, no Bose integral in Mathlib)"
+  ],
+  "statements_changed": "none weakened. protonMass literal changed (CODATA 2018 -> 2022); all eta10 brackets re-proved unchanged. Two theorems added.",
+  "events_emitted_this_round": 3,
+  "event_note": "the three repair events passed --plg-conf as 0.8/0.7/0.75 where the schema expects an integer 0-100; emit.sh flagged the first as missing a confidence rating. Content unaffected."
+ }
+}
