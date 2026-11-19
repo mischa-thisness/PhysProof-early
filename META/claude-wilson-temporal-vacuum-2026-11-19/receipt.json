@@ -1,0 +1,351 @@
+{
+ "task": "claude-wilson-temporal-vacuum-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/wilson-temporal-vacuum-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalVacuum.lean",
+   "sha256": "987d20f5217046ba663b379c51fb5398b2073357041f678263c573e7888344a6",
+   "lines": 1132
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-vacuum-2026-11-19 PhysProof/Physics/QFT/Constructive/WilsonTemporalVacuum.lean (repair round, after the header fixes)",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings; every assert_no_sorry and assert_pure_kernel guard passed; 30 '#print axioms' lines, each [propext, Classical.choice, Quot.sound], no sorryAx. Last lines:\n'PhysProof.WilsonTemporalVacuum.not_norm_le_one_at_negative_coupling' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTemporalVacuum.norm_realTemporalTransfer_zero_eq_kineticMass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-vacuum-2026-11-19 PhysProof/Physics/QFT/Constructive/WilsonTemporalVacuum.lean (first round, before the repair; the repair changed only the module docstring)",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings; every assert_no_sorry and assert_pure_kernel guard passed; 30 '#print axioms' lines, each [propext, Classical.choice, Quot.sound], no sorryAx. Last lines:\n'PhysProof.WilsonTemporalVacuum.not_norm_le_one_at_negative_coupling' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTemporalVacuum.norm_realTemporalTransfer_zero_eq_kineticMass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "lean-check.sh on .scratch-work/Mutants.lean (the module plus three planted mutants and their in-file refutations; untracked scratch)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants.lean:1126:64: error: unsolved goals\nv₀ : ↥(RealSliceState 2 1 3)\nhv : (realTemporalTransfer 2 1 3 1) v₀ = ‖realTemporalTransfer 2 1 3 1‖ • v₀\nhpos : ∀ᵐ (U : ConfigSpace 2 (Edge 1 3)) ∂configMeasure 2 (Edge 1 3), 0 < ↑↑v₀ U\nc : ℝ\nhc : v₀ = c • realOne 2 1 3\n⊢ ‖v₀‖ = 1\n.scratch-work/Mutants.lean:1136:54: error: unsolved goals\nr : ℝ\n⊢ False\n.scratch-work/Mutants.lean:1143:42: error: unsolved goals\n⊢ False"
+  }
+ ],
+ "axioms": {
+  "realTemporalTransfer_realGaugeOp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realGaugeOp_topEigenvector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "vacuum_gaugeOp_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "vacuum_mem_gaugeInvariantSubspace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeOp_complexTopEigenvector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_gaugeInvariantTransfer_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeInvariantTransfer_groundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTemporalTransfer_realOne_of_lt_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_realTemporalTransfer_of_lt_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_realTemporalTransfer_of_lt_two_eq_pow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "groundState_eq_realOne_of_lt_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeInvariantTransfer_unitState_of_lt_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTemporalTransfer_realOne_ne_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "groundState_ne_realOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realOne_eigen_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "groundState_eq_realOne_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "one_lt_kineticMass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kineticMass_lt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "one_lt_norm_realTemporalTransfer_ds_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_realTemporalTransfer_ds_one_lt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_gaugeInvariant_groundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "vacuum_gaugeInvariance_nonvacuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeInvariantTransfer_topEigenvector_not_real_multiple": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeInvariantTransfer_gap_nonvacuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_groundState_eq_realOne_without_unit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_groundState_eq_realOne_without_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_groundState_ne_realOne_at_zero_coupling": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_groundState_ne_realOne_at_N_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_norm_le_one_at_negative_coupling": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_realTemporalTransfer_zero_eq_kineticMass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "axioms_note": "The private lemma isComplexificationOf_local has no #print line of its own; every public theorem that uses it (gaugeOp_complexTopEigenvector, norm_gaugeInvariantTransfer_eq, gaugeInvariantTransfer_groundState, realTemporalTransfer_realOne_ne_smul_of_pos via realTemporalTransfer_realOne_ne_smul, ...) prints only the three standard axioms. All 58 public declarations carry assert_pure_kernel guards.",
+ "controls": [
+  {
+   "name": "mutantA (scratch): drop the unit norm from groundState_eq_realOne_of_lt_two at SU(2), ds = 1, L = 3, beta = 1",
+   "kind": "negative (planted mutant)",
+   "expected": "fails at the step that needs the dropped hypothesis",
+   "observed": "error: unsolved goals ... hc : v0 = c • realOne 2 1 3 ⊢ ‖v0‖ = 1; the in-file refutation not_groundState_eq_realOne_without_unit compiles in the same file"
+  },
+  {
+   "name": "mutantB (scratch): groundState_ne_realOne at beta = 0 (N = ds = L = 2)",
+   "kind": "negative (planted mutant)",
+   "expected": "the hypothesis beta != 0 cannot be discharged",
+   "observed": "error: unsolved goals r : ℝ ⊢ False (norm_num on (0:ℝ) ≠ 0); the in-file refutation not_groundState_ne_realOne_at_zero_coupling compiles"
+  },
+  {
+   "name": "mutantC (scratch): ‖T‖ ≤ 1 at beta = -1, SU(2), ds = 1, L = 3 via norm_realTemporalTransfer_le_one",
+   "kind": "negative (planted mutant)",
+   "expected": "the hypothesis 0 ≤ beta cannot be discharged",
+   "observed": "error: unsolved goals ⊢ False (norm_num on 0 ≤ -1); the in-file refutation not_norm_le_one_at_negative_coupling compiles"
+  },
+  {
+   "name": "gaugeInvariantTransfer_topEigenvector_not_real_multiple",
+   "kind": "negative (in-file kernel refutation)",
+   "expected": "complex multiples in gaugeInvariantTransfer_groundState cannot be replaced by real multiples",
+   "observed": "proved: ⟨i • ι v0, _⟩ is a top eigenvector of the compression and no real multiple of ⟨ι v0, _⟩"
+  },
+  {
+   "name": "groundState_eq_realOne_needs_unit / needs_pos and not_groundState_eq_realOne_without_unit / without_pos",
+   "kind": "negative (in-file kernel refutation)",
+   "expected": "unit norm and a.e. positivity both do work in groundState_eq_realOne_of_lt_two",
+   "observed": "proved: 2 • 1 (positive, not unit) and -1 (unit, not positive) are top eigenvectors different from realOne at every ds < 2, every real beta"
+  },
+  {
+   "name": "groundState_ne_realOne_fails_at_zero_coupling, realOne_eigen_at_N_one, not_groundState_ne_realOne_at_zero_coupling, not_groundState_ne_realOne_at_N_one",
+   "kind": "negative (in-file kernel refutation)",
+   "expected": "beta != 0 and 2 ≤ N do work in groundState_ne_realOne",
+   "observed": "proved: at beta = 0 (N = ds = L = 2) and at N = 1 (ds = L = 2, beta = 1) the constant state is an eigenvector"
+  },
+  {
+   "name": "not_norm_le_one_at_negative_coupling, one_lt_norm_realTemporalTransfer_ds_one",
+   "kind": "negative (in-file kernel refutation)",
+   "expected": "the contraction bound fails at negative coupling",
+   "observed": "proved: 1 < ‖T‖ for 2 ≤ N, ds = 1, every L ≠ 0, every beta < 0"
+  },
+  {
+   "name": "vacuum_gaugeInvariance_nonvacuous",
+   "kind": "non-vacuity",
+   "expected": "the invariance and the restriction are not vacuous",
+   "observed": "proved for 2 ≤ N, 0 < ds, 2 ≤ L, every real beta: gaugeOp (originFlipGauge) ≠ id and gaugeInvariantSubspace ≠ ⊤, yet ι v0 is fixed and in the subspace"
+  },
+  {
+   "name": "exists_gaugeInvariant_ne_zero_orthogonal, gaugeInvariantTransfer_gap_nonvacuous",
+   "kind": "non-vacuity",
+   "expected": "the gap clause on S ∩ (ι v0)ᗮ is not vacuous",
+   "observed": "proved for SU(2) on (ZMod 4)^2, every beta ≥ 0: some nonzero gauge-invariant f ⊥ ι v0 has ‖T_S f‖ < ‖T_S‖ ‖f‖"
+  },
+  {
+   "name": "norm_realTemporalTransfer_zero_eq_kineticMass and examples at beta = 0",
+   "kind": "positive consistency",
+   "expected": "agreement with realTemporalTransfer_zero_groundState",
+   "observed": "proved: ‖T_0‖ = 1 = kineticMass N ds L 0 at every ds; example at SU(3), ds = 1, L = 5 both ways"
+  },
+  {
+   "name": "example SU(2), ds = 1, L = 3, beta = 1",
+   "kind": "positive consistency",
+   "expected": "the norm identity is not the contraction bound",
+   "observed": "proved: ‖T‖ = kineticMass 2 1 3 1 ≠ 1 (kineticMass_two_one_ne_one); generally kineticMass_lt_one for beta > 0"
+  },
+  {
+   "name": "examples at beta = -1",
+   "kind": "positive instance",
+   "expected": "beta < 0 instance at ds = 1 and at ds = 3",
+   "observed": "proved: 1 < ‖T‖ and ground state = realOne at SU(2), ds = 1, L = 3; ground state ≠ realOne at SU(2), ds = 3, L = 4"
+  }
+ ],
+ "declarations": [
+  "ne_zero_of_ae_pos",
+  "pos_of_eq_smul_of_ae_pos",
+  "eq_of_eq_smul_of_ae_pos",
+  "realGaugeOp",
+  "realGaugeOp_coeFn",
+  "realTemporalTransfer_realGaugeOp",
+  "ofRealL2_realGaugeOp",
+  "realGaugeOp_ae_pos",
+  "realGaugeOp_groundState",
+  "realGaugeOp_topEigenvector",
+  "vacuum_gaugeOp_eq",
+  "vacuum_mem_gaugeInvariantSubspace",
+  "gaugeOp_complexTopEigenvector",
+  "temporalTransfer_ofRealL2_topEigenvector",
+  "norm_gaugeInvariantTransfer_eq",
+  "gaugeInvariantTransfer_groundState",
+  "realOne_ae_pos",
+  "ofRealL2_realOne",
+  "realTemporalTransfer_realOne_coeFn",
+  "realTemporalTransfer_realOne_of_lt_two",
+  "norm_realTemporalTransfer_of_lt_two",
+  "norm_realTemporalTransfer_of_lt_two_eq_pow",
+  "realOne_topEigenvector_of_lt_two",
+  "groundState_eq_realOne_of_lt_two",
+  "norm_temporalTransfer_of_lt_two",
+  "gaugeInvariantTransfer_unitState_of_lt_two",
+  "continuous_unitResponse_real",
+  "unitResponse_eq_of_realOne_eq_smul",
+  "realTemporalTransfer_realOne_ne_smul_of_pos",
+  "one_le_halfWeight",
+  "realTemporalTransfer_realOne_ne_smul_of_neg",
+  "realTemporalTransfer_realOne_ne_smul",
+  "groundState_ne_realOne",
+  "realOne_eigen_iff",
+  "groundState_eq_realOne_iff",
+  "continuous_kineticIntegrand",
+  "sum_flipTwo_neg",
+  "one_lt_kineticMass",
+  "kineticMass_lt_one",
+  "kineticMass_zero",
+  "norm_realTemporalTransfer_ds_one_lt_one",
+  "one_lt_norm_realTemporalTransfer_ds_one",
+  "exists_gaugeInvariant_groundState",
+  "vacuum_gaugeInvariance_nonvacuous",
+  "gaugeInvariantTransfer_topEigenvector_not_real_multiple",
+  "exists_gaugeInvariant_ne_zero_orthogonal",
+  "gaugeInvariantTransfer_gap_nonvacuous",
+  "groundState_ne_realOne_fails_at_zero_coupling",
+  "groundState_eq_realOne_needs_unit",
+  "groundState_eq_realOne_needs_pos",
+  "not_groundState_eq_realOne_without_unit",
+  "not_groundState_eq_realOne_without_pos",
+  "realOne_eigen_of_subsingleton",
+  "realOne_eigen_at_N_one",
+  "not_groundState_ne_realOne_at_zero_coupling",
+  "not_groundState_ne_realOne_at_N_one",
+  "not_norm_le_one_at_negative_coupling",
+  "norm_realTemporalTransfer_zero_eq_kineticMass"
+ ],
+ "private_declarations": [
+  "isComplexificationOf_local"
+ ],
+ "root_import": "PhysProof.Physics.QFT.Constructive.WilsonTemporalVacuum",
+ "deviations_from_item": [
+  "vacuum_gaugeOp_eq is stated for every real beta and every eigenvector v0 for ‖T‖, without the item's hypotheses 0 ≤ beta, ‖v0‖ = 1 and v0 > 0 a.e.: they do no work (the proof runs on real L² through realGaugeOp and Jentzsch simplicity). vacuum_mem_gaugeInvariantSubspace likewise. The instantiation with temporalSlice_groundState is exists_gaugeInvariant_groundState.",
+  "groundState_ne_realOne is stated for every beta != 0 instead of 0 < beta: the beta < 0 case, which the item listed as undecided, is proved by a direct real-side argument (realTemporalTransfer_realOne_ne_smul_of_neg). It returns both clauses: T 1 ≠ r • 1 for every r, and v0 ≠ realOne for every top eigenvector v0.",
+  "Added beyond the targets: realOne_eigen_iff and groundState_eq_realOne_iff (the decision, beta != 0), one_lt_kineticMass / kineticMass_lt_one (2 ≤ N, 0 < ds), the ds = 1 norm bounds on both sides of 1, gaugeOp_complexTopEigenvector, norm_temporalTransfer_of_lt_two, gaugeInvariantTransfer_unitState_of_lt_two.",
+  "The local complexification is the private lemma isComplexificationOf_local, as instructed; the public name temporalTransfer_isComplexificationOf belongs to the item-1 module."
+ ],
+ "limitations": [
+  "Finite spatial torus only; temporal links fixed at 1; no Gauss-law reduction of the Wilson Gibbs measure; gaugeProjection is not identified with the Haar average ∫ G_g dg; Gauss's law in its group form only. Not the Yang–Mills vacuum and not a mass gap; no ratio of ‖T‖ and delta is called a mass.",
+  "delta is the unestimated constant of temporalSlice_groundState; it may depend on N, ds, L, beta. Whether the compression's best gap constant is strictly smaller than the full one is not addressed.",
+  "Complex and compression statements need 0 ≤ beta (temporalTransfer exists only there); the real statements hold at every real beta.",
+  "Side L = 1 with ds ≥ 2 is not decided (no positive-action slice is constructed at L = 1). Properness of the gauge-invariant subspace for N ≥ 3 at L = 1 is not proved (inherited).",
+  "At ds ≥ 2 the ground state is not identified beyond 'not the constant state' and ‖T‖ has no closed form; at ds < 2 the eigenvalue kineticMass is the Haar integral (∫ exp(beta (ntr g − 1)) dg)^(ds·L^ds), not evaluated further.",
+  "realOne_eigen_iff and groundState_eq_realOne_iff need 2 ≤ N and β ≠ 0 (controls realOne_eigen_at_N_one and realTemporalTransfer_zero_groundState / groundState_ne_realOne_fails_at_zero_coupling); whether 2 ≤ L is needed is undecided.",
+  "Checked only with the loop's single-file lean-check against main's build at 1b787c6a0; the root import and full build are the integrator's.",
+  "The pre-commit hook printed a .sorry-db drift WARN (not a block); .sorry-db is outside the owned paths and was not touched.",
+  "The private isComplexificationOf_local and the complex gap clause of gaugeInvariantTransfer_groundState will duplicate the public results of the sibling wave-3 module (temporalTransfer_isComplexificationOf, temporalTransfer_complexGroundState) once it lands; the replacement is left to integration because that module is not on main."
+ ],
+ "uncertainty": "Low for the mathematics: every public declaration is kernel-checked with only propext, Classical.choice and Quot.sound, and the three planted mutants fail at the dropped hypothesis. Residual risk is in wording (docstrings and header) and in integration (an import-graph or name clash with the item-1 module WilsonTransferComplexGroundStates, which this file does not import; the only shared idea is the private complexification lemma).",
+ "events_emitted": 13,
+ "repair_round": {
+  "review_findings_addressed": [
+   "Module title stated 'is the constant state exactly when ds < 2' with no conditions (false at beta = 0 and at N = 1, undecided at L = 1). Title now reads '...; for 2 ≤ N, 2 ≤ L, β ≠ 0 it is the constant state exactly when ds < 2'. Results item 4 and the scope list now name beta ≠ 0 alongside 2 ≤ N and 2 ≤ L for realOne_eigen_iff and groundState_eq_realOne_iff, cite the controls showing beta ≠ 0 and 2 ≤ N are needed, and say whether 2 ≤ L is needed is undecided.",
+   "Discovery event (ds = 1, beta < 0: norm T > 1; beta < 0, ds ≥ 2 closes) omitted 2 ≤ N and 2 ≤ L: corrected by a discovery event for this investigation id.",
+   "Explain event ('once plaquettes exist it is not') omitted beta ≠ 0, 2 ≤ N, 2 ≤ L, and pattern event ('a symmetry commuting with a positivity-improving operator fixes its Perron vector') was false as stated (-id): corrected by one explain event naming the positivity-preserving isometry hypothesis.",
+   "Integration note on the private complexification: recorded in the module scope list and here. Replacing isComplexificationOf_local with the sibling module's public temporalTransfer_isComplexificationOf is not possible in this branch, because that module is not on main at base 1b787c6a0 and workers may import only modules on main; moving the kineticMass lemmas into WilsonTemporalConstantState is outside the owned paths. Both are left to the integrator or a follow-up."
+  ],
+  "statements_changed": "none; only the module docstring changed"
+ }
+}
