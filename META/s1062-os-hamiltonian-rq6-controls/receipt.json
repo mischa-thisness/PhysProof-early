@@ -1,0 +1,486 @@
+{
+ "task": "claude-os-hilbert-space-rq6-controls-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/os-hilbert-space-rq6-controls-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "informs_decision": "s919-degenerate-restatement-queue (item RQ-6, s919-restate-os-hamiltonian); related s920-ostheory-test-function-restatement",
+ "kind": "META evidence (no in-tree statement, axiom, sorry or count change)",
+ "files": [
+  {
+   "path": "META/s1062-os-hamiltonian-rq6-controls/OSHilbertSpaceControls.lean",
+   "sha256": "386aef7ed116cb5ed716b00005b66b076eb8f9f347a381f1428c3921307b8ee0",
+   "lines": 605
+  },
+  {
+   "path": "META/s1062-os-hamiltonian-rq6-controls/SchwartzDescentPointer.lean",
+   "sha256": "502edb83117c294cb53d7a6e48c77316ee386088affd2135d59935938159afa0",
+   "lines": 69
+  },
+  {
+   "path": "META/s1062-os-hamiltonian-rq6-controls/README.md",
+   "sha256": "870be94aba1ef30f067aacf61379f04c1155f010a58edc4c70dffde62efdcce0",
+   "lines": 178
+  },
+  {
+   "path": "META/s1062-os-hamiltonian-rq6-controls/controls/M1TauBranchHalf.lean",
+   "sha256": "637b71a3aadaa395ce843da40e3578dbf29eaf1fda939df29484e407f1323567",
+   "lines": 22
+  },
+  {
+   "path": "META/s1062-os-hamiltonian-rq6-controls/controls/M1TauBranchHalfTwin.lean",
+   "sha256": "07b67244d07befcb980c1658c613f78470163a94f0834bcd9f981e87c7e991fe",
+   "lines": 19
+  },
+  {
+   "path": "META/s1062-os-hamiltonian-rq6-controls/controls/M2DropS2Zero.lean",
+   "sha256": "9f8303f2943e53c5191456d8944f67cfe8ff994ed68b39fa153d9b9ae8fed206",
+   "lines": 16
+  },
+  {
+   "path": "META/s1062-os-hamiltonian-rq6-controls/controls/M2DropS2ZeroTwin.lean",
+   "sha256": "4b20b120d0e447c6d1623a881158635a98f4d1720a60fd8058aa11e187472dbe",
+   "lines": 15
+  },
+  {
+   "path": "META/s1062-os-hamiltonian-rq6-controls/controls/M3DropInvariance.lean",
+   "sha256": "e0a89b8be7e0ffb40d0375cff3e63c55ecb1715388eff365ec9af6d2c6944b8c",
+   "lines": 20
+  },
+  {
+   "path": "META/s1062-os-hamiltonian-rq6-controls/controls/M3DropInvarianceTwin.lean",
+   "sha256": "6fb191992f3e1cef0262e9df7fbcbd1f47ce5717a434bcbcbf7e6d8e0e44d555",
+   "lines": 17
+  },
+  {
+   "path": "META/s1062-os-hamiltonian-rq6-controls/controls/M4UniversalInTau.lean",
+   "sha256": "e9841d054fe5b1f0012d859528d02e4b40730ff64015d0c8d2619c93e9f7adc5",
+   "lines": 19
+  },
+  {
+   "path": "META/s1062-os-hamiltonian-rq6-controls/controls/M4UniversalInTauTwin.lean",
+   "sha256": "d67d7cbf56c0c3e49c33dc1958d46dbdeba120db1077c1d913faa7e3f6d34078",
+   "lines": 16
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-hilbert-space-rq6-controls-2026-11-16 META/s1062-os-hamiltonian-rq6-controls/OSHilbertSpaceControls.lean --olean",
+   "exit_code": 0,
+   "output_tail": "41 lines of the form: 'PhysProof.S1062RQ6.<decl>' depends on axioms: [propext, Classical.choice, Quot.sound]; no other axiom set, no error, warning or sorry; 50 assert_pure_kernel guards pass. New in the repair round: 'PhysProof.S1062RQ6.OS_HilbertSpace_norm_eq_zero', 'PhysProof.S1062RQ6.OS_HilbertSpace_no_unit_vector', 'PhysProof.S1062RQ6.point_has_unit_vector' depend on axioms: [propext, Classical.choice, Quot.sound]. Last line: 'PhysProof.S1062RQ6.point_ne_toReflectionPositive' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-hilbert-space-rq6-controls-2026-11-16 META/s1062-os-hamiltonian-rq6-controls/SchwartzDescentPointer.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.S1062RQ6.Pointer.schwartz_descent_pointer' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-hilbert-space-rq6-controls-2026-11-16 META/s1062-os-hamiltonian-rq6-controls/controls/M1TauBranchHalf.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-os-hamiltonian-rq6-controls/controls/M1TauBranchHalf.lean:22:27: error: unsolved goals\nf : ↥positiveTimeTestFunctions\na✝ : ↑f unitTimePoint = 0\nhne : ¬↑f (timePoint (1 - 1 / 2)) = 0\nhg : ReflPos.supportedInPositiveTime ↑f\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-hilbert-space-rq6-controls-2026-11-16 META/s1062-os-hamiltonian-rq6-controls/controls/M1TauBranchHalfTwin.lean",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-hilbert-space-rq6-controls-2026-11-16 META/s1062-os-hamiltonian-rq6-controls/controls/M2DropS2Zero.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-os-hamiltonian-rq6-controls/controls/M2DropS2Zero.lean:14:73: error: unsolved goals\nrp : ReflectionPositive\n⊢ ∀ (f g : EuclideanSpace ℝ (Fin 4) → ℝ), rp.S₂ f g = 0"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-hilbert-space-rq6-controls-2026-11-16 META/s1062-os-hamiltonian-rq6-controls/controls/M2DropS2ZeroTwin.lean",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-hilbert-space-rq6-controls-2026-11-16 META/s1062-os-hamiltonian-rq6-controls/controls/M3DropInvariance.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-os-hamiltonian-rq6-controls/controls/M3DropInvariance.lean:15:54: error: unsolved goals\ncase hinv\nrp : ReflectionPositive\nτ : ℝ\nhτ : 0 ≤ τ\nf : ↥positiveTimeTestFunctions\nhf : osForm rp f f = 0\n⊢ TimeTranslationInvariant rp"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-hilbert-space-rq6-controls-2026-11-16 META/s1062-os-hamiltonian-rq6-controls/controls/M3DropInvarianceTwin.lean",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-hilbert-space-rq6-controls-2026-11-16 META/s1062-os-hamiltonian-rq6-controls/controls/M4UniversalInTau.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-os-hamiltonian-rq6-controls/controls/M4UniversalInTau.lean:19:4: error: linarith failed to find a contradiction\ncase inr\nτ : ℝ\nhτ : 0 < τ\nh : Descends pointReflectionPositive ⇑(timeTranslateOnPositiveTime τ ⋯)\nh1 : 1 ≤ τ\n⊢ False\nfailed"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-hilbert-space-rq6-controls-2026-11-16 META/s1062-os-hamiltonian-rq6-controls/controls/M4UniversalInTauTwin.lean",
+   "exit_code": 0,
+   "output_tail": ""
+  }
+ ],
+ "axioms": {
+  "PhysProof.S1062RQ6.osHilbertSpace_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.norm_osPre": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.osEmbed_eq_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.osEmbed_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.eq_of_osEmbed_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.subsingleton_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.subsingleton_of_S₂_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.osHilbertSpace_nonempty": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.toReflectionPositive_S₂_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.OS_HilbertSpace_subsingleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.OS_HilbertSpace_eq_singleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.OS_HilbertSpace_endo_eq_id": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.OS_timeSemigroup_eq_id": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.apply_reflect_unitTimePoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.osForm_point": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.osForm_point_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.point_null_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.timePoint_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.timePoint_not_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.timePoint_injective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.unitTimePoint_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.translate_unitTimePoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.timeTranslate_apply_unitTimePoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.timeIndicator_apply_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.timeIndicator_apply_ne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.halfIndicator_null": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.halfIndicator_translate_form": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.descends_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.point_not_descends_half": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.point_descends_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.key_reduction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.osForm_eq_zero_of_null": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.descends_of_invariant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.point_not_invariant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.OSTheory_descends": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.not_forall_subsingleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.point_nontrivial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.point_ne_toReflectionPositive": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.Pointer.schwartz_descent_pointer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.OS_HilbertSpace_norm_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.OS_HilbertSpace_no_unit_vector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.point_has_unit_vector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "controls/M1TauBranchHalf.lean",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: runs the tau >= 1 branch proof at tau = 1/2; the landing point (1/2,0,0,0) has positive time, so 1 - 1/2 <= 0 is false",
+   "observed": "exit 1; META/s1062-os-hamiltonian-rq6-controls/controls/M1TauBranchHalf.lean:22:27: error: unsolved goals\nf : ↥positiveTimeTestFunctions\na✝ : ↑f unitTimePoint = 0\nhne : ¬↑f (timePoint (1 - 1 / 2)) = 0\nhg : ReflPos.supportedInPositiveTime ↑f\n⊢ False"
+  },
+  {
+   "name": "controls/M1TauBranchHalfTwin.lean",
+   "kind": "positive-control",
+   "expected": "pass at tau = 2 with the same route (shows M1 fails on the time value, not the tactic)",
+   "observed": "exit 0, no output"
+  },
+  {
+   "name": "controls/M2DropS2Zero.lean",
+   "kind": "mutant-compile-failure",
+   "expected": "fail exactly at the dropped hypothesis S2 = 0 (claim: every OSHilbertSpace rp is a subsingleton)",
+   "observed": "exit 1; META/s1062-os-hamiltonian-rq6-controls/controls/M2DropS2Zero.lean:14:73: error: unsolved goals\nrp : ReflectionPositive\n⊢ ∀ (f g : EuclideanSpace ℝ (Fin 4) → ℝ), rp.S₂ f g = 0"
+  },
+  {
+   "name": "controls/M2DropS2ZeroTwin.lean",
+   "kind": "positive-control",
+   "expected": "pass with the hypothesis kept",
+   "observed": "exit 0, no output"
+  },
+  {
+   "name": "controls/M3DropInvariance.lean",
+   "kind": "mutant-compile-failure",
+   "expected": "fail exactly at the dropped TimeTranslationInvariant rp (claim: every T_tau descends for every rp)",
+   "observed": "exit 1; META/s1062-os-hamiltonian-rq6-controls/controls/M3DropInvariance.lean:15:54: error: unsolved goals\ncase hinv\nrp : ReflectionPositive\nτ : ℝ\nhτ : 0 ≤ τ\nf : ↥positiveTimeTestFunctions\nhf : osForm rp f f = 0\n⊢ TimeTranslationInvariant rp"
+  },
+  {
+   "name": "controls/M3DropInvarianceTwin.lean",
+   "kind": "positive-control",
+   "expected": "pass with the hypothesis kept",
+   "observed": "exit 0, no output"
+  },
+  {
+   "name": "controls/M4UniversalInTau.lean",
+   "kind": "mutant-compile-failure",
+   "expected": "fail on the branch 1 <= tau (claim: no T_tau, tau > 0, descends for pointReflectionPositive; existential stated as universal)",
+   "observed": "exit 1; META/s1062-os-hamiltonian-rq6-controls/controls/M4UniversalInTau.lean:19:4: error: linarith failed to find a contradiction\ncase inr\nτ : ℝ\nhτ : 0 < τ\nh : Descends pointReflectionPositive ⇑(timeTranslateOnPositiveTime τ ⋯)\nh1 : 1 ≤ τ\n⊢ False\nfailed"
+  },
+  {
+   "name": "controls/M4UniversalInTauTwin.lean",
+   "kind": "positive-control",
+   "expected": "pass restricted to tau < 1",
+   "observed": "exit 0, no output"
+  },
+  {
+   "name": "not_forall_subsingleton (in main file)",
+   "kind": "kernel-checked-counterexample",
+   "expected": "the naive universal variant of target 1 is false",
+   "observed": "proved; pointReflectionPositive is the counterexample (B(1_p,1_p) = 1)"
+  },
+  {
+   "name": "point_ne_toReflectionPositive (in main file)",
+   "kind": "kernel-checked-control",
+   "expected": "the failing input is outside the image of OSTheory.toReflectionPositive",
+   "observed": "proved for every os"
+  },
+  {
+   "name": "point_not_invariant (in main file)",
+   "kind": "kernel-checked-control",
+   "expected": "the sufficiency hypothesis excludes the failing input",
+   "observed": "proved (from descends_of_invariant and point_not_descends_half)"
+  },
+  {
+   "name": "point_has_unit_vector (in main file)",
+   "kind": "kernel-checked-control",
+   "expected": "the no-unit-vector theorem is not an artifact of the completion: with S2 nonzero the same norm has a unit vector",
+   "observed": "proved; the class of the indicator of p = (1,0,0,0) has norm sqrt(B(1_p,1_p)) = 1 in the completion of the synonym for pointReflectionPositive"
+  }
+ ],
+ "declarations": [
+  "PhysProof.S1062RQ6.OSPre",
+  "PhysProof.S1062RQ6.instSeminormedAddCommGroupOSPre",
+  "PhysProof.S1062RQ6.osHilbertSpace_eq",
+  "PhysProof.S1062RQ6.toPre",
+  "PhysProof.S1062RQ6.osEmbed",
+  "PhysProof.S1062RQ6.norm_osPre",
+  "PhysProof.S1062RQ6.osEmbed_eq_iff",
+  "PhysProof.S1062RQ6.osEmbed_eq_zero_iff",
+  "PhysProof.S1062RQ6.eq_of_osEmbed_eq",
+  "PhysProof.S1062RQ6.subsingleton_iff",
+  "PhysProof.S1062RQ6.subsingleton_of_S₂_eq_zero",
+  "PhysProof.S1062RQ6.osHilbertSpace_nonempty",
+  "PhysProof.S1062RQ6.toReflectionPositive_S₂_eq_zero",
+  "PhysProof.S1062RQ6.OS_HilbertSpace_subsingleton",
+  "PhysProof.S1062RQ6.OS_HilbertSpace_eq_singleton",
+  "PhysProof.S1062RQ6.OS_HilbertSpace_endo_eq_id",
+  "PhysProof.S1062RQ6.OS_timeSemigroup_eq_id",
+  "PhysProof.S1062RQ6.OS_HilbertSpace_norm_eq_zero",
+  "PhysProof.S1062RQ6.OS_HilbertSpace_no_unit_vector",
+  "PhysProof.S1062RQ6.E4",
+  "PhysProof.S1062RQ6.apply_reflect_unitTimePoint",
+  "PhysProof.S1062RQ6.osForm_point",
+  "PhysProof.S1062RQ6.osForm_point_self",
+  "PhysProof.S1062RQ6.point_null_iff",
+  "PhysProof.S1062RQ6.timePoint",
+  "PhysProof.S1062RQ6.timePoint_mem",
+  "PhysProof.S1062RQ6.timePoint_not_mem",
+  "PhysProof.S1062RQ6.timePoint_injective",
+  "PhysProof.S1062RQ6.unitTimePoint_eq",
+  "PhysProof.S1062RQ6.translate_unitTimePoint",
+  "PhysProof.S1062RQ6.timeTranslate_apply_unitTimePoint",
+  "PhysProof.S1062RQ6.timeIndicator",
+  "PhysProof.S1062RQ6.timeIndicator_apply_self",
+  "PhysProof.S1062RQ6.timeIndicator_apply_ne",
+  "PhysProof.S1062RQ6.halfIndicator_null",
+  "PhysProof.S1062RQ6.halfIndicator_translate_form",
+  "PhysProof.S1062RQ6.Descends",
+  "PhysProof.S1062RQ6.descends_iff",
+  "PhysProof.S1062RQ6.point_not_descends_half",
+  "PhysProof.S1062RQ6.point_descends_iff",
+  "PhysProof.S1062RQ6.TimeTranslationInvariant",
+  "PhysProof.S1062RQ6.key_reduction",
+  "PhysProof.S1062RQ6.osForm_eq_zero_of_null",
+  "PhysProof.S1062RQ6.descends_of_invariant",
+  "PhysProof.S1062RQ6.point_not_invariant",
+  "PhysProof.S1062RQ6.OSTheory_descends",
+  "PhysProof.S1062RQ6.not_forall_subsingleton",
+  "PhysProof.S1062RQ6.point_nontrivial",
+  "PhysProof.S1062RQ6.point_has_unit_vector",
+  "PhysProof.S1062RQ6.point_ne_toReflectionPositive",
+  "PhysProof.S1062RQ6.Pointer.schwartz_descent_pointer"
+ ],
+ "root_import": null,
+ "targets": {
+  "target_1": "DELIVERED. subsingleton_iff (any rp: subsingleton iff osForm vanishes on the diagonal), subsingleton_of_S2_eq_zero, OS_HilbertSpace_subsingleton, OS_HilbertSpace_eq_singleton (with nonemptiness: a single point), OS_HilbertSpace_endo_eq_id, OS_timeSemigroup_eq_id. Repair round: plus OS_HilbertSpace_norm_eq_zero and OS_HilbertSpace_no_unit_vector (the one point is the zero vector; no unit vector, so no normalized state).",
+  "target_2": "DELIVERED. halfIndicator_null, halfIndicator_translate_form, point_not_descends_half (no function on OSHilbertSpace pointReflectionPositive intertwines T_1/2), sharpened to point_descends_iff (descends iff tau = 0 or tau >= 1).",
+  "target_3": "DELIVERED as a pointer. SchwartzDescentPointer.lean: #check of osTimeTranslate (takes IsBlockTranslateInvariant) and schwartz_descent_pointer, a repackaging of four in-tree SchwartzPositiveControls theorems. Plus, beyond the item: descends_iff and descends_of_invariant on the ReflPos side."
+ },
+ "limitations": [
+  "Nothing constructs or restates the OS Hamiltonian; RQ-6 stays open.",
+  "Descends asks for a bare function; the map built by descends_iff is defined by choice and is not claimed linear or continuous. No bounded extension to the completion is proved; that needs a contraction bound (in-tree OS_contraction_property, OSTheory only).",
+  "No nonzero ReflectionPositive satisfying TimeTranslationInvariant is exhibited; the only in-tree inputs known to satisfy it have S2 = 0. descends_of_invariant may therefore apply only to degenerate inputs on the ReflPos side.",
+  "Part B theorems cover operators on the type OS_HilbertSpace os; a restatement on a different carrier (complexification, domain subtype) is not covered, though it would be fed the same S2 = 0.",
+  "OS_HilbertSpace_norm_eq_zero and OS_HilbertSpace_no_unit_vector use the norm Mathlib puts on the completion of the separation quotient of the synonym OSPre (the in-tree OS seminorm). The tree registers no norm on OSHilbertSpace rp; the carrier is definitionally the same (osHilbertSpace_eq), the instance is supplied here.",
+  "pointReflectionPositive is a rank-one toy (one-dimensional per the in-tree docstring); this file proves only that its OS space has two distinct points (point_nontrivial) and a unit vector (point_has_unit_vector), not that it is exactly one-dimensional.",
+  "The Schwartz pointer is a repackaging; its quotient is one-dimensional, uncompleted and single-order, and its rate is a kernel parameter, not a spectral gap.",
+  "The example OS_Hamiltonian os = id depends on the project axiom OSHamiltonian_axiom (through OS_Hamiltonian); it is an example, not a pinned theorem."
+ ],
+ "uncertainty": "Low for the kernel-checked statements (checked against main d1e7780fc oleans via lean-check.sh, main HEAD still d1e7780fc at check time; sound while main oleans match origin/main). Open and stated as open: whether a time-translation-invariant reflection-positive bilinear form on all functions R4 -> R must be degenerate. The README prose refinement of ReflectionPositivity.lean NARRATIVE lines 155-157 is a reading, not an edit.",
+ "events_emitted": 13,
+ "review_round": {
+  "previous_head": "f7a350accb284ded11c61f1212594d70e58c4f7b",
+  "findings_fixed": [
+   "claims/minor: module header asserted pointReflectionPositive's OS space is one-dimensional; reworded to attribute it to the in-tree docstring and state that only point_nontrivial is proved here.",
+   "claims/minor: module header asserted the map from descends_of_invariant is 'in general neither linear nor continuous off the dense image' (unproved negative); reworded: built by choice in descends_iff (induced map on the image of osEmbed, id off it), not claimed linear or continuous, no bounded extension proved.",
+   "claims/minor: live-feed explain event said a collapsed OSTheory reconstructs 'one state, the vacuum'; the one point is the zero vector and there is no unit vector. Correction event emitted, and the statement is now kernel-checked (OS_HilbertSpace_norm_eq_zero, OS_HilbertSpace_no_unit_vector, control point_has_unit_vector)."
+  ],
+  "also": "OSTheory_descends docstring and README row say 'trivially', not 'vacuously'. README gains a review-round section. The auto 'frontier' caption on the earlier proved-event figure was written by emit.sh, not edited here; noted for the integrator. No statement was weakened or dropped; the 8 controls were re-run with unchanged results.",
+  "event_note": "The correction event was emitted with --plg-conf 4 by a scale slip (0-100 scale); the follow-up code event says to read it as 65."
+ }
+}
