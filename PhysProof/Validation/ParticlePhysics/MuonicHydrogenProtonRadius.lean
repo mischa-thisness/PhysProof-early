@@ -154,6 +154,17 @@ electron vacuum polarisation (0.0275) and smaller radiative terms (their Eq. (24
   all four inputs in their 1σ boxes lies in `[0.840, 0.842]` fm;
   `proton_radius_codata2010_outside_muonic_band` — the CODATA-2010 1σ interval does not.
 
+## Why this matters
+
+The repo's proton-radius node (`FundamentalConstantsTest.proton_charge_radius`) carried
+the CODATA-2022 value with a coarse `[0.82, 0.88]` fm band that the superseded 2010 value
+also passes. This module gives the node a route from a measurement: the muonic Lamb shift
+fixes `r_p` to `±0.0004` fm because the muon's density at the proton is
+`(m_r^μ/m_r^e)³ ≈ 6.4×10⁶` times the electron's, and it separates the 2010 and 2022
+values by more than seven standard deviations. The dominant size coefficient is computed
+from encoded constants instead of copied, and the module shows that the cited 0.6 % of
+corrections to it shift the radius by six standard deviations, so they cannot be dropped.
+
 ## Where it breaks
 
 * Cited, not derived: the radius-independent 206.0336 meV (vacuum polarisation,
@@ -1071,16 +1082,19 @@ theorem muonicRadiusSq_lt_codata2010_lower_robust (A B C E : ℝ)
   rw [div_lt_iff₀ hBpos]
   nlinarith
 
-/-- The robust theorem is not vacuous: the central inputs satisfy its hypotheses. -/
-example : ((lambShiftRadiusIndependent : ℝ) + lambShiftTPE -
-    muonic_hydrogen_lamb_shift_2013.value) / lambShiftRadiusCoeff <
+/-- The robust theorem is not vacuous: the central inputs satisfy its hypotheses, and give
+    `muonicRadiusSq < 0.8724²`. -/
+example : (muonicRadiusSq : ℝ) <
       ((proton_charge_radius_codata2010.value : ℝ) -
-        proton_charge_radius_codata2010.uncertainty) ^ 2 :=
-  muonicRadiusSq_lt_codata2010_lower_robust _ _ _ _
+        proton_charge_radius_codata2010.uncertainty) ^ 2 := by
+  have h := muonicRadiusSq_lt_codata2010_lower_robust _ _ _ _
     (by rw [sub_self, abs_zero]; unfold lambShiftRadiusIndependentUnc; norm_num)
     (by rw [sub_self, abs_zero]; unfold lambShiftRadiusCoeffUnc; norm_num)
     (by rw [sub_self, abs_zero]; unfold lambShiftTPEUnc; norm_num)
     (by rw [sub_self, abs_zero, lamb_unc]; norm_num)
+  unfold muonicRadiusSq
+  push_cast
+  exact h
 
 /-- **Negative control: inclusion in the CODATA-2022 interval is not robust at 1σ.** The
     worst-case corner `A + δA, C + δC, E − δE, B − δB` gives `r² = 3.7020/5.2265 = 0.70831`,
@@ -1161,15 +1175,25 @@ theorem codata2022_inside_muonic_band :
   · rw [r2022_value, r2022_unc]; norm_num
   · rw [r2022_value, r2022_unc]; norm_num
 
+/-- The Lamb shift (meV) the cited theory predicts at the CODATA-2010 central radius,
+    `ΔE_L(0.8775) = 202.04159…` meV. An energy, so the gap below compares energies. -/
+noncomputable def predictedLambShiftCodata2010 : ℝ :=
+  lambShiftTheory (proton_charge_radius_codata2010.value : ℝ)
+
+theorem predictedLambShiftCodata2010_eq :
+    predictedLambShiftCodata2010 = 2060668 / 10000 - 52275 / 10000 * (8775 / 10000) ^ 2 := by
+  unfold predictedLambShiftCodata2010 lambShiftTheory lambShiftRadiusIndependent lambShiftTPE
+    lambShiftRadiusCoeff
+  rw [r2010_value]
+  push_cast
+  ring
+
 /-- **The CODATA-2010 radius predicts a Lamb shift 0.328 to 0.330 meV below the measured one**
     (`ΔE_L(0.8775) = 202.0416` meV against 202.3706 meV; Carlson 2015 quotes "≈ 320 µeV"). -/
 theorem codata2010_lamb_shift_gap :
-    (328 / 1000 : ℝ) < (muonic_hydrogen_lamb_shift_2013.value : ℝ) -
-        lambShiftTheory (proton_charge_radius_codata2010.value : ℝ) ∧
-      (muonic_hydrogen_lamb_shift_2013.value : ℝ) -
-          lambShiftTheory (proton_charge_radius_codata2010.value : ℝ) < 330 / 1000 := by
-  unfold lambShiftTheory lambShiftRadiusIndependent lambShiftTPE lambShiftRadiusCoeff
-  rw [lamb_value, r2010_value]
+    (328 / 1000 : ℝ) < (muonic_hydrogen_lamb_shift_2013.value : ℝ) - predictedLambShiftCodata2010 ∧
+      (muonic_hydrogen_lamb_shift_2013.value : ℝ) - predictedLambShiftCodata2010 < 330 / 1000 := by
+  rw [predictedLambShiftCodata2010_eq, lamb_value]
   constructor <;> norm_num
 
 end PhysProof.MuonicHydrogen
@@ -1371,6 +1395,7 @@ assert_pure_kernel PhysProof.MuonicHydrogen.leadingOrder_shift_exceeds_six_sigma
 assert_pure_kernel PhysProof.MuonicHydrogen.codata2010_tension_sigma
 assert_pure_kernel PhysProof.MuonicHydrogen.muonicRadiusSq_lt_codata2010_lower_robust
 assert_pure_kernel PhysProof.MuonicHydrogen.robust_codata2022_inclusion_fails
+assert_pure_kernel PhysProof.MuonicHydrogen.predictedLambShiftCodata2010_eq
 assert_pure_kernel PhysProof.MuonicHydrogen.codata2010_lamb_shift_gap
 assert_pure_kernel PhysProof.muonicLambShiftCodata2022Test_consistent
 assert_pure_kernel PhysProof.muonic_lamb_shift_refutes_codata2010_radius
