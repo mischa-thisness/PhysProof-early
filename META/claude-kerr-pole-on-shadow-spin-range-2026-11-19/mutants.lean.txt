@@ -1,0 +1,63 @@
+import PhysProof.Validation.CosmologyGravity.KerrPoleOnShadow
+
+/-! Mutants that must fail. -/
+
+open PhysProof PhysProof.KerrPoleOnShadow
+
+-- M1: threshold shifted one step down, a* in (0.234, 0.235)
+theorem mut_threshold_shifted :
+    ∃ aStar : ℝ, aStar ∈ Set.Ioo (234 / 1000 : ℝ) (235 / 1000) ∧
+      ∀ a r : ℝ, a ^ 2 ≤ 1 → 1 < r → a ^ 2 = poleOnSpinSq r →
+        (poleOnRadius r ∈ Set.Icc (518 / 100 : ℝ) (521 / 100) ↔ |a| ≤ aStar) := by
+  obtain ⟨s, hs, H⟩ := poleOn_band_iff_spin_le
+  exact ⟨s, ⟨by linarith [hs.1], by linarith [hs.1]⟩, H⟩
+
+-- M2: prose "~5.0-5.2 for extremal Kerr" read as a pole-on claim
+theorem mut_extremal_in_5_to_5p2 :
+    poleOnRadius (1 + Real.sqrt 2) ∈ Set.Icc (5 : ℝ) (52 / 10) := by
+  rw [poleOn_endpoints.2.2.2.2]
+  have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h0 : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  constructor <;> nlinarith
+
+-- M3: "spin dependence absorbed by the band width": every spin inside [5.18, 5.21]
+theorem mut_band_covers_all_spins :
+    ∀ a r : ℝ, a ^ 2 ≤ 1 → 1 < r → a ^ 2 = poleOnSpinSq r →
+      poleOnRadius r ∈ Set.Icc (518 / 100 : ℝ) (521 / 100) := by
+  intro a r ha hr h
+  have hm := poleOnRadius_mem_Icc ha hr h
+  have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h0 : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  have h27 : Real.sqrt 27 ^ 2 = 27 := Real.sq_sqrt (by norm_num)
+  constructor <;> nlinarith [hm.1, hm.2, Real.sqrt_nonneg 27]
+
+-- M4: monotonicity flipped (spin increasing in r)
+theorem mut_spin_increasing : StrictMonoOn poleOnSpinSq (Set.Ici (Real.sqrt 3)) := by
+  intro x hx y hy hxy
+  have := poleOnSpinSq_strictAntiOn hx hy hxy
+  linarith
+
+-- M5: corridor lower edge raised from 9.6 to 9.7
+theorem mut_corridor_edge_9p7 : (97 / 10 : ℝ) < 2 * poleOnRadius (1 + Real.sqrt 2) := by
+  rw [poleOn_endpoints.2.2.2.2]
+  have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h0 : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  nlinarith
+
+-- M6: M87* prose range 37-44 uas read as containing the extremal pole-on diameter
+theorem mut_m87_extremal_ge_37 :
+    (37 : ℝ) ≤ 2 * poleOnRadius (1 + Real.sqrt 2) * (m87_theta_g : ℝ) := by
+  rw [poleOn_endpoints.2.2.2.2]
+  have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h0 : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  simp only [m87_theta_g]
+  push_cast
+  nlinarith
+
+-- M7: orbit range without `1 < r`
+theorem mut_orbit_range_without_r_gt_one {a r : ℝ} (ha : a ^ 2 ≤ 1)
+    (h : a ^ 2 = poleOnSpinSq r) : r ∈ Set.Icc (1 + Real.sqrt 2) 3 := by
+  have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have h0 : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  unfold poleOnSpinSq at h
+  constructor <;> nlinarith [sq_nonneg a, sq_nonneg (r - 1)]

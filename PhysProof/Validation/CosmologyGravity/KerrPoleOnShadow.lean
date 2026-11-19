@@ -7,14 +7,14 @@ difficulty: medium
 blocks:
 blockedBy: black_hole_shadow_test, photon_sphere_geodesic
 desc: For an observer on the spin axis of a Kerr black hole (M = 1), takes Bardeen's spherical-photon-orbit constants ξ(r), η(r) as cited, checks in the kernel that they make r a double root of Carter's radial potential, and sets ξ = 0. Then a² = r²(3 − r)/(r + 1) and the shadow radius obeys R² = η + a² = 8r³/(r² − 1). With d(a²)/dr = −2r(r² − 3)/(r + 1)² and d(R²)/dr = 8r²(r² − 3)/(r² − 1)², every spin with a² ≤ 1 has exactly one orbit radius r > 1, it lies in [1 + √2, 3], and R runs from √27 (a = 0, r = 3, PhotonSphere's critical impact parameter) down to 2(1 + √2) ≈ 4.828 (a = 1). The registered [5.18, 5.21] coefficient band holds R exactly for |a| ≤ a* with a* ∈ (0.235, 0.236).
-relevance: BlackHoleShadowTest registers the shadow coefficient band [5.18, 5.21] and its prose says the Kerr spin dependence stays within ±0.2 or ~5% and is absorbed by that band, with "~5.0-5.2 for extremal Kerr". No module derived any Kerr shadow size. This one does, for the pole-on view, and turns those prose claims into theorems that decide them: the band covers only near-Schwarzschild spins, the extremal pole-on radius is 4.83 (below 5.0, 0.37 below √27, more than 7% down), and the 9.6 θ_g lower edge of the spin corridor does contain every pole-on diameter.
+relevance: BlackHoleShadowTest registers the shadow coefficient band [5.18, 5.21] and its prose says the Kerr spin dependence stays within ±0.2 or ~5% and is absorbed by that band, with "~5.0-5.2 for extremal Kerr". No module in the tree derived a shadow size for spin a ≠ 0: PhotonSphere derives the Schwarzschild √27, and the 9.6 θ_g corridor edge is asserted. This module does it for the pole-on view, and turns those prose claims into theorems that decide them: the band covers only near-Schwarzschild spins, the extremal pole-on radius is 4.83 (below 5.0, 0.37 below √27, more than 7% down), and the 9.6 θ_g lower edge of the spin corridor does contain every pole-on diameter.
 diffRationale: Rational-function identities in r by field_simp and ring (one √2 at the extremal end); monotonicity from HasDerivAt and strictMonoOn_of_deriv_pos / strictAntiOn_of_deriv_neg on [√3, ∞); existence of the orbit radius and of the threshold by intermediate_value_Icc; the threshold bracket from two rational radii, 119/40 and 59503/20000.
 ref: J. M. Bardeen, in Black Holes (Les Houches 1972), 215-239 (1973); E. Teo, Gen. Relativ. Gravit. 35, 1909 (2003); B. Carter, Phys. Rev. 174, 1559 (1968)
 url: https://doi.org/10.1023/A:1026286607562
 -/
 
 /- PLAIN
-Look straight down the spin axis of a black hole and its shadow is a perfect circle. How big that circle is depends on how fast the hole spins. For a hole that does not spin, the radius is √27 ≈ 5.196 in units of the hole's mass. For a hole spinning as fast as possible, this file proves the radius shrinks to exactly 2(1 + √2) ≈ 4.828, and that every spin in between gives a radius between those two values, smaller for faster spin. The library already records a narrow window, 5.18 to 5.21, for this number. The proof shows that window holds only for slow spins, up to about 0.235 of the maximum. Some prose in the library says spin changes the size by at most about 5%, or by at most 0.2, or puts a maximally spinning hole at about 5.0 to 5.2. Looked at along the axis, the real change is about 7%, or 0.37, and the maximally spinning value is 4.83. The file does not edit that prose; it states the numbers as theorems so whoever owns the prose can correct it. Another range in the library, 9.6 to 10.39 for the diameter, does contain every pole-on value.
+Look straight down the spin axis of a black hole and its shadow is a perfect circle. How big that circle is depends on how fast the hole spins. For a hole that does not spin, the radius is √27 ≈ 5.196 in units of the hole's mass. For a hole spinning as fast as possible, this file proves the radius shrinks to exactly 2(1 + √2) ≈ 4.828, and that every spin in between gives a radius between those two values, smaller for faster spin. The library already records a narrow window, 5.18 to 5.21, for this number. Seen along the axis, the proof shows that window holds only for slow spins, up to about 0.235 of the maximum. Some prose in the library says spin changes the size by at most about 5%, or by at most 0.2, or puts a maximally spinning hole at about 5.0 to 5.2. Looked at along the axis, the real change is about 7%, or 0.37, and the maximally spinning value is 4.83. The file does not edit that prose; it states the numbers as theorems so whoever owns the prose can correct it. Another range in the library, 9.6 to 10.39 for the diameter, does contain every pole-on value.
 confidence: 82
 breaks: The two Kerr orbit constants and the rule that a viewer on the axis sees a circle of radius √(η + a²) are cited from the literature, not derived from the Kerr metric (there is no geodesic layer in the library); the kernel only checks that the cited constants are consistent with the cited radial potential. Only the pole-on view is treated, while M87* is seen about 17° off its axis. The ring that telescopes image is not the shadow edge itself.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -122,8 +122,9 @@ case it covers. Whether to relabel the prose or the band is left to the integrat
 
 ## Controls (each an `example`; failing mutants are logged in the receipt)
 
-* `a ≠ 0` does work in `photonXi_eq_zero_iff`: Lean's `x / 0 = 0` makes `ξ = 0` at `a = 0`
-  for every `r`, but `0 = a² ≠ r²(3 − r)/(r + 1)` at `r = 2`.
+* `a ≠ 0` and `r ≠ 1` do work in `photonXi_eq_zero_iff`: Lean's `x / 0 = 0` makes `ξ = 0` at
+  `a = 0` for every `r`, but `0 = a² ≠ r²(3 − r)/(r + 1)` at `r = 2`; and at `r = 1`, `a = 1/2`
+  it makes `ξ = 0` while `a² = 1/4 ≠ 1`.
 * `1 < r` does work in `poleOn_orbit_mem_Icc`: `a² = 5/12` is also reached at `r = 1/2`, an
   inner root outside `[1 + √2, 3]` (inside the horizon, `r < 1 ≤ r₊`).
 * `a² ≤ 1` does work there too: `r = 2` gives `a² = 4/3`, and `2 ∉ [1 + √2, 3]`.
@@ -234,7 +235,7 @@ theorem photonOrbit_double_root (a r : ℝ) (ha : a ≠ 0) (hr : r ≠ 1) :
 
 /-- **`poleOn_spin_sq`.** For `a ≠ 0` and `r ≠ 1`, the spherical orbit at `r` has zero axial
     angular momentum exactly when `a² = r²(3 − r)/(r + 1)`. Both hypotheses do work: at `a = 0`
-    the left side holds for every `r` by Lean's division convention (see the first control). -/
+    or `r = 1` Lean's division convention makes `ξ = 0` regardless (see the first control). -/
 theorem photonXi_eq_zero_iff (a r : ℝ) (ha : a ≠ 0) (hr : r ≠ 1) :
     photonXi a r = 0 ↔ a ^ 2 = poleOnSpinSq r := by
   have hden : a * (r - 1) ≠ 0 := mul_ne_zero ha (sub_ne_zero.mpr hr)
@@ -410,7 +411,9 @@ theorem poleOn_endpoints :
 
 /-- **One orbit radius per spin.** For every spin with `a² ≤ 1` there is exactly one `r > 1`
     with `a² = r²(3 − r)/(r + 1)` (intermediate value theorem on `[1 + √2, 3]`, uniqueness
-    from strict monotonicity). The root it excludes lies at `r ≤ 1`, inside the horizon. -/
+    from strict monotonicity). Any other root of `a²(r + 1) = r²(3 − r)` has `r ≤ 1`, so it is
+    not outside the outer horizon `r₊ = 1 + √(1 − a²) ≥ 1` (the horizon formula is cited and is
+    not used in the proof). -/
 theorem poleOn_existsUnique {a : ℝ} (ha : a ^ 2 ≤ 1) :
     ∃! r : ℝ, 1 < r ∧ a ^ 2 = poleOnSpinSq r := by
   have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
@@ -481,8 +484,9 @@ theorem poleOnRadius_lt_iff_spinSq_lt {r r' : ℝ} (hr : Real.sqrt 3 ≤ r)
 /-- **The `[5.18, 5.21]` band holds exactly the spins `|a| ≤ a*`, `a* ∈ (0.235, 0.236)`.**
     There is `a*` in that interval such that for every spin `a` with `a² ≤ 1` and its pole-on
     orbit radius `r > 1` (`a² = r²(3 − r)/(r + 1)`), the pole-on radius lies in the band iff
-    `|a| ≤ a*`. Here `a* = √(a²(r*))` with `R(r*) = 5.18`; the bracket comes from the rational
-    radii `119/40 < r* ≤ 59503/20000`. The upper edge `5.21` never binds, since `R ≤ √27 < 5.21`. -/
+    `|a| ≤ a*`. In the proof `a* = √(a²(r*))` with `R(r*) = 5.18` and
+    `r* ∈ [119/40, 59503/20000]` (intermediate value theorem); the bracket on `a*` comes from
+    `a²` at those two rational radii. The upper edge `5.21` never binds: `R ≤ √27 < 5.21`. -/
 theorem poleOn_band_iff_spin_le :
     ∃ aStar : ℝ, aStar ∈ Set.Ioo (235 / 1000 : ℝ) (236 / 1000) ∧
       ∀ a r : ℝ, a ^ 2 ≤ 1 → 1 < r → a ^ 2 = poleOnSpinSq r →
@@ -607,9 +611,11 @@ theorem m87_extremal_poleOn_diameter_below_prose_range :
 
 /-! ## Controls -/
 
-/-- Control for `photonXi_eq_zero_iff`: without `a ≠ 0` the iff fails. At `a = 0` Lean's
-    division convention gives `ξ = 0`, but `0 ≠ a²(2) = 4/3`. -/
-example : photonXi 0 2 = 0 ∧ (0 : ℝ) ^ 2 ≠ poleOnSpinSq 2 := by
+/-- Control for `photonXi_eq_zero_iff`: without `a ≠ 0`, or without `r ≠ 1`, the iff fails.
+    At `a = 0` Lean's division convention gives `ξ = 0`, but `0 ≠ a²(2) = 4/3`; at `r = 1` it
+    gives `ξ = 0` for `a = 1/2`, but `1/4 ≠ a²(1) = 1`. -/
+example : photonXi 0 2 = 0 ∧ (0 : ℝ) ^ 2 ≠ poleOnSpinSq 2 ∧
+    photonXi (1 / 2) 1 = 0 ∧ (1 / 2 : ℝ) ^ 2 ≠ poleOnSpinSq 1 := by
   norm_num [photonXi, poleOnSpinSq]
 
 /-- Control for `poleOn_orbit_mem_Icc`: without `1 < r` it fails. The spin `a² = 5/12` is also

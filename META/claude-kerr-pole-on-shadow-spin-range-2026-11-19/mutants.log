@@ -1,0 +1,70 @@
+.scratch-work/Mutants.lean:13:36: error: linarith failed to find a contradiction
+s : ℝ
+hs : s ∈ Set.Ioo (235 / 1000) (236 / 1000)
+H :
+  ∀ (a r : ℝ), a ^ 2 ≤ 1 → 1 < r → a ^ 2 = poleOnSpinSq r → (poleOnRadius r ∈ Set.Icc (518 / 100) (521 / 100) ↔ |a| ≤ s)
+a✝ : 235 / 1000 ≤ s
+⊢ False
+failed
+.scratch-work/Mutants.lean:21:18: error: linarith failed to find a contradiction
+case left
+h2 : √2 ^ 2 = 2
+h0 : 0 ≤ √2
+a✝ : 2 * (1 + √2) < 5
+⊢ False
+failed
+.scratch-work/Mutants.lean:32:18: error: linarith failed to find a contradiction
+case left
+a r : ℝ
+ha : a ^ 2 ≤ 1
+hr : 1 < r
+h : a ^ 2 = poleOnSpinSq r
+hm : poleOnRadius r ∈ Set.Icc (2 * (1 + √2)) √27
+h2 : √2 ^ 2 = 2
+h0 : 0 ≤ √2
+h27 : √27 ^ 2 = 27
+a✝ : poleOnRadius r < 518 / 100
+⊢ False
+failed
+.scratch-work/Mutants.lean:38:2: error: linarith failed to find a contradiction
+x : ℝ
+hx : x ∈ Set.Ici √3
+y : ℝ
+hy : y ∈ Set.Ici √3
+hxy : x < y
+this : poleOnSpinSq y < poleOnSpinSq x
+a✝ : poleOnSpinSq y ≤ poleOnSpinSq x
+⊢ False
+failed
+.scratch-work/Mutants.lean:45:2: error: linarith failed to find a contradiction
+h2 : √2 ^ 2 = 2
+h0 : 0 ≤ √2
+a✝ : 2 * (2 * (1 + √2)) ≤ 97 / 10
+⊢ False
+failed
+.scratch-work/Mutants.lean:55:2: error: linarith failed to find a contradiction
+h2 : √2 ^ 2 = 2
+h0 : 0 ≤ √2
+a✝ : 2 * (2 * (1 + √2)) * (38 / 10) < 37
+⊢ False
+failed
+.scratch-work/Mutants.lean:63:18: error: linarith failed to find a contradiction
+case left
+a r : ℝ
+ha : a ^ 2 ≤ 1
+h : a ^ 2 = r ^ 2 * (3 - r) / (r + 1)
+h2 : √2 ^ 2 = 2
+h0 : 0 ≤ √2
+a✝ : r < 1 + √2
+⊢ False
+failed
+.scratch-work/Mutants.lean:63:18: error: linarith failed to find a contradiction
+case right
+a r : ℝ
+ha : a ^ 2 ≤ 1
+h : a ^ 2 = r ^ 2 * (3 - r) / (r + 1)
+h2 : √2 ^ 2 = 2
+h0 : 0 ≤ √2
+a✝ : 3 < r
+⊢ False
+failed
