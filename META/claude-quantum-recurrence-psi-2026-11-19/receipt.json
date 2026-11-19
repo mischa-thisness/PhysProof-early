@@ -1,0 +1,337 @@
+{
+ "task": "claude-quantum-recurrence-psi-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/quantum-recurrence-psi-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean",
+   "sha256": "0b01b0aa493dec37ccbbb95a79e61fe1e51142815a624cd041374a8d7bd4d9d2",
+   "lines": 685
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean --olean",
+   "round": "review round 2 (after the header fix)",
+   "exit_code": 0,
+   "output_tail": "@exact_return_iff_populated_commensurable : ∀ {D : ℕ} (α : Fin D → ℂ) (E : Fin D → ℝ),\n  (∃ T, T ≠ 0 ∧ psi α E T = psi α E 0) ↔ ∃ ω, 0 < ω ∧ ∀ (k : Fin D), α k ≠ 0 → ∃ p, E k = ↑p * ω\nexact_return_without_commensurable : (∀ (T₀ : ℝ), ∃ t ≥ T₀, psi ![1, 0] ![1, √2] t = psi ![1, 0] ![1, √2] 0) ∧\n  ¬∃ ω, Commensurable ![1, √2] ω\n@psi_recurrence_eps_zero_false : ∀ {D : ℕ} (α : Fin D → ℂ) (E : Fin D → ℝ) (j k : Fin D),\n  α j ≠ 0 → α k ≠ 0 → Irrational (E k / E j) → ¬∀ (T₀ : ℝ), ∃ t ≥ T₀, ‖psi α E t - psi α E 0‖ ≤ 0",
+   "note": "Run with the lakefile's weak.linter.mathlibStandardSet now applied by lean-check.sh. The output (32 lines) has no warning lines and no error lines: it is only the #check output. All 26 assert_no_sorry and 26 assert_pure_kernel guards pass inside the file."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 .scratch-work/QRAxioms.lean (imports the round-2 olean; #print axioms for all 26 public theorems)",
+   "round": "review round 2",
+   "exit_code": 0,
+   "output_tail": "26 of 26 entries: '... depends on axioms: [propext, Classical.choice, Quot.sound]' (checked after whitespace normalisation, since Lean wraps 4 of the lines). The only other output is the header linter's warning about the scratch probe file itself (no module doc in a 27-line probe); the probe is not committed."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean",
+   "round": "review round 2, BEFORE the header fix, at the submitted head 98d22f96e",
+   "exit_code": 0,
+   "output_tail": "PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean:113:0: warning: The module doc-string for a file should be the first command after the imports",
+   "note": "The single warning line, from Mathlib's header linter (linter.style.header, part of mathlibStandardSet). The round-1 and repair-round checks ran without the linter set, so they could not see it. Fixed by the comment reorder described in review_round_2."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean --olean",
+   "exit_code": 0,
+   "output_tail": "@exact_return_iff_populated_commensurable : ∀ {D : ℕ} (α : Fin D → ℂ) (E : Fin D → ℝ),\n  (∃ T, T ≠ 0 ∧ psi α E T = psi α E 0) ↔ ∃ ω, 0 < ω ∧ ∀ (k : Fin D), α k ≠ 0 → ∃ p, E k = ↑p * ω\nexact_return_without_commensurable : (∀ (T₀ : ℝ), ∃ t ≥ T₀, psi ![1, 0] ![1, √2] t = psi ![1, 0] ![1, √2] 0) ∧\n  ¬∃ ω, Commensurable ![1, √2] ω\n@psi_recurrence_eps_zero_false : ∀ {D : ℕ} (α : Fin D → ℂ) (E : Fin D → ℝ) (j k : Fin D),\n  α j ≠ 0 → α k ≠ 0 → Irrational (E k / E j) → ¬∀ (T₀ : ℝ), ∃ t ≥ T₀, ‖psi α E t - psi α E 0‖ ≤ 0",
+   "note": "Repair round. Module elaborates against main's build with lakefile options; output is only the #check lines (no errors, no warnings). All 26 assert_no_sorry and 26 assert_pure_kernel guards pass inside the file.",
+   "superseded_by": "review round 2 (see the first two checks)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 .scratch-work/QRAxioms.lean (imports the module; #print axioms for all 26 public theorems)",
+   "exit_code": 0,
+   "output_tail": "26 of 26 entries: '... depends on axioms: [propext, Classical.choice, Quot.sound]'",
+   "superseded_by": "review round 2 (see the first two checks)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 .scratch-work/QRMutantPopulated.lean (mutant: exact return at T != 0 iff the WHOLE spectrum is Commensurable, with the repaired proof script)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/QRMutantPopulated.lean:10:70: error: Tactic `assumption` failed\n\nD : ℕ\nα : Fin D → ℂ\nE : Fin D → ℝ\nT : ℝ\nhT : T ≠ 0\nhper : psi α E T = psi α E 0\nk : Fin D\n⊢ α k ≠ 0"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 .scratch-work/QRMutant.lean (first round; mutant: the (1, sqrt 2) universe returns exactly at t = 1)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/QRMutant.lean:4:91: error: unsolved goals\n⊢ psi ![1, 1] ![1, √2] 1 = ![1, 1]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 .scratch-work/QRCompanion.lean (first round; kernel proof of the mutant's negation)",
+   "exit_code": 0,
+   "output_tail": "(no output: the example elaborates)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.CyclicUniverse.simultaneous_dirichlet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.simultaneous_dirichlet_scaled": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.phase_recurrence_quantitative": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.phase_recurrence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.norm_psi_sub_initial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.psi_recurrence_quantitative": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.psi_recurrence_coord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.psi_recurrence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.psi_recurrence_frequently": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.psi_recurrence_l2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.observable_recurrence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.continuous_pa_vec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.continuous_sqb_state": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.pa_recurrence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.SQB_recurrence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.SQB_recurrence_frequently": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.quantum_recurrence_simultaneous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.exact_recurrence_of_commensurable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.ne_zero_of_irrational_ratio": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.recurrence_without_period": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.recurrence_distance_pos_of_irrational": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.psi_recurrence_eps_zero_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.psi_return_of_populated_commensurable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.exact_recurrence_of_populated_commensurable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.exact_return_iff_populated_commensurable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.exact_return_without_commensurable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "psi_recurrence_eps_zero_false",
+   "kind": "kernel theorem (negation of the eps = 0 mutant)",
+   "expected": "The eps = 0 version of psi_recurrence (exact return at arbitrarily late times, written ||.|| <= 0) is false when two populated modes have an irrational energy ratio.",
+   "observed": "Proved in the module; axioms propext, Classical.choice, Quot.sound. Instantiated on the spectrum (1, sqrt 2) with amplitudes (1, 1) in an example."
+  },
+  {
+   "name": "eps-zero mutant without irrationality is refuted",
+   "kind": "kernel example",
+   "expected": "Dropping the irrationality hypothesis from the eps = 0 control makes it false: some spectrum returns exactly at arbitrarily late times.",
+   "observed": "Example in the module refutes 'for all alpha E : Fin 2, not exact late return' using the commensurable spectrum (1, 2) via exact_recurrence_of_commensurable. So the irrationality hypothesis is what makes the control bite."
+  },
+  {
+   "name": "simultaneous_dirichlet without 0 < M",
+   "kind": "kernel example",
+   "expected": "At M = 0, D = 1 the conclusion fails (M^D = 0 leaves no m >= 1).",
+   "observed": "Example in the module proves the negation of the conclusion at M = 0, D = 1."
+  },
+  {
+   "name": "exact Dirichlet approximation impossible",
+   "kind": "kernel example",
+   "expected": "The bound 1/M cannot be replaced by 0: for theta = sqrt 2, m >= 1 and integer p, m*theta - p != 0.",
+   "observed": "Example in the module, from irrational_sqrt_two.natCast_mul and ne_int."
+  },
+  {
+   "name": "lateness clause carries the content",
+   "kind": "kernel example",
+   "expected": "Without t >= T0, psi_recurrence is trivial at t = 0.",
+   "observed": "Example in the module: exists t, ||psi t - psi 0|| < eps by t = 0."
+  },
+  {
+   "name": "exact return at t = 1 for (1, sqrt 2)",
+   "kind": "compile mutant paired with kernel negation",
+   "expected": "The false claim psi (1,1) (1,sqrt2) 1 = psi ... 0 fails to elaborate, and its negation is kernel-proved.",
+   "observed": "Mutant: exit 1, 'unsolved goals: psi ![1, 1] ![1, sqrt 2] 1 = ![1, 1]'. Companion: exit 0, negation proved from recurrence_without_period part (ii). The mutant failure alone shows only that simp cannot prove it; the companion is the evidence of falsity.",
+   "mutant_source": "import PhysProof.Physics.Cosmology.CyclicUniverse.QuantumRecurrence\nopen PhysProof.CyclicUniverse\n-- Mutant: the (1, √2) universe returns exactly at t = 1 (false claim).\nexample : psi ![(1 : ℂ), 1] ![1, Real.sqrt 2] 1 = psi ![(1 : ℂ), 1] ![1, Real.sqrt 2] 0 := by\n  simp [psi]\n",
+   "companion_source": "import PhysProof.Physics.Cosmology.CyclicUniverse.QuantumRecurrence\nopen PhysProof.CyclicUniverse\n-- Kernel negation of mutant 1: the (1, √2) universe does NOT return exactly at t = 1.\nexample : psi ![(1 : ℂ), 1] ![1, Real.sqrt 2] 1 ≠ psi ![(1 : ℂ), 1] ![1, Real.sqrt 2] 0 :=\n  (recurrence_without_period _ _ 0 1 (by simp) (by simp)\n    (by simpa using irrational_sqrt_two)).2 1 one_ne_zero\n"
+  },
+  {
+   "name": "populated qualifier dropped from exact_return_iff_populated_commensurable",
+   "kind": "kernel example (negation of the mutant) plus compile mutant",
+   "expected": "'Exact return at some T != 0 forces the whole spectrum to be Commensurable' is false; the compile mutant stating the iff with Commensurable E omega fails where the populated hypothesis is needed.",
+   "observed": "Kernel example in the module proves the negation over Fin 2 from exact_return_without_commensurable (alpha = (1, 0), E = (1, sqrt 2)). Compile mutant: exit 1, 'Tactic assumption failed ... goal alpha k != 0' at the phase_one_of_period step; the backward direction elaborates. The mutant failure only shows the proof needs the hypothesis; the kernel example is the evidence that the mutant statement is false."
+  },
+  {
+   "name": "exact_return_iff_populated_commensurable, backward direction on (1, 2)",
+   "kind": "kernel example (positive instance)",
+   "expected": "Amplitudes (1, 1), spectrum (1, 2), omega = 1: an exact return at some T != 0 exists.",
+   "observed": "Example in the module elaborates via (exact_return_iff_populated_commensurable _ _).mpr."
+  }
+ ],
+ "declarations": [
+  "PhysProof.CyclicUniverse.simultaneous_dirichlet",
+  "PhysProof.CyclicUniverse.simultaneous_dirichlet_scaled",
+  "PhysProof.CyclicUniverse.phase_recurrence_quantitative",
+  "PhysProof.CyclicUniverse.phase_recurrence",
+  "PhysProof.CyclicUniverse.norm_psi_sub_initial",
+  "PhysProof.CyclicUniverse.psi_recurrence_quantitative",
+  "PhysProof.CyclicUniverse.psi_recurrence_coord",
+  "PhysProof.CyclicUniverse.psi_recurrence",
+  "PhysProof.CyclicUniverse.psi_recurrence_frequently",
+  "PhysProof.CyclicUniverse.psi_recurrence_l2",
+  "PhysProof.CyclicUniverse.observable_recurrence",
+  "PhysProof.CyclicUniverse.continuous_pa_vec",
+  "PhysProof.CyclicUniverse.continuous_sqb_state",
+  "PhysProof.CyclicUniverse.pa_recurrence",
+  "PhysProof.CyclicUniverse.SQB_recurrence",
+  "PhysProof.CyclicUniverse.SQB_recurrence_frequently",
+  "PhysProof.CyclicUniverse.quantum_recurrence_simultaneous",
+  "PhysProof.CyclicUniverse.exact_recurrence_of_commensurable",
+  "PhysProof.CyclicUniverse.ne_zero_of_irrational_ratio",
+  "PhysProof.CyclicUniverse.recurrence_without_period",
+  "PhysProof.CyclicUniverse.recurrence_distance_pos_of_irrational",
+  "PhysProof.CyclicUniverse.psi_recurrence_eps_zero_false",
+  "PhysProof.CyclicUniverse.psi_return_of_populated_commensurable",
+  "PhysProof.CyclicUniverse.exact_recurrence_of_populated_commensurable",
+  "PhysProof.CyclicUniverse.exact_return_iff_populated_commensurable",
+  "PhysProof.CyclicUniverse.exact_return_without_commensurable"
+ ],
+ "root_import": "PhysProof.Physics.Cosmology.CyclicUniverse.QuantumRecurrence",
+ "targets": {
+  "simultaneous_dirichlet": "proved, with strict < 1/M (stronger than the <= in the item). The K-scaled form is simultaneous_dirichlet_scaled; the item's K > 0 hypothesis does no work there and is not carried.",
+  "psi_recurrence": "proved in the sup norm (Mathlib's Pi norm, which is the sup norm; coordinatewise form psi_recurrence_coord), the squared l2 form psi_recurrence_l2, and the filter form psi_recurrence_frequently. Also psi_recurrence_quantitative with time bound t in [K, M^D K].",
+  "SQB_recurrence": "proved, plus pa_recurrence, SQB_recurrence_frequently and quantum_recurrence_simultaneous (state, all p_a and S_QB at one late time).",
+  "recurrence_without_period": "proved (conjunction of recurrence and no exact period). Repair round: the dichotomy is now stated exactly by exact_return_iff_populated_commensurable (exact return at a nonzero time iff the populated energies are commensurable), with exact_return_without_commensurable showing the full-spectrum Commensurable predicate is sufficient but not necessary.",
+  "control eps = 0": "proved as psi_recurrence_eps_zero_false, with the commensurable contrast."
+ },
+ "limitations": [
+  "Finite dimension D, the paper's diagonal energy-basis model, real energies only. No infinite-dimensional or continuous-spectrum statement.",
+  "psi_recurrence_quantitative gives only an upper bound on a recurrence time (t <= M^D K for per-coordinate accuracy 2 pi ||alpha_k|| / M). No lower bound on recurrence times, and no estimate of physical (e.g. doubly exponential in entropy) recurrence times, is proved.",
+  "SQB and p_a recurrence use only continuity of the quadratic forms. They hold for any Coarsegraining record; they say nothing about the size or shape of the entropy excursion.",
+  "Periodicity.lean's no_period_of_irrational still carries an E_j != 0 binder that its irrationality hypothesis already implies (x/0 = 0 is rational). This module derives it (ne_zero_of_irrational_ratio) instead of carrying it; Periodicity.lean is outside the owned paths and was not edited.",
+  "Nothing here touches the conjectural state-to-spacetime map (permanent by design) or any pillar count.",
+  "The @dashboard block omits the integrity/findings/contagion fields that neighbouring modules carry, since those are audit outputs this worker cannot produce.",
+  "Checked in isolation against main's build at the base commit (lean-check.sh); not yet built inside the root import, which is the integrator's step.",
+  "exact_return_iff_populated_commensurable characterises exact return at a single nonzero time; it does not compute the minimal period or relate it to the paper's T_* = 2 pi / omega beyond the sufficient direction.",
+  "exact_return_without_commensurable refutes the literal Commensurable reading of sibling prose that says exact periodicity needs a commensurable spectrum: Periodicity.lean:10 (dashboard relevance, 'Commensurability is therefore necessary, not decorative'), :26 (PLAIN, 'only if their lap times are whole-number multiples of one shared beat'), :53-56 (header, 'exactly the condition for exact periodicity'), and CommensurabilityOrigin.lean:10 (relevance, no_period_of_irrational 'shows exact periodicity demands it') and :22 (NARRATIVE, 'recurs exactly only when its energy spectrum is commensurable'). Two further sites of the same reading, found while checking these: Periodicity.lean:22 (NARRATIVE, exact recurrence 'demands this commensurate-spectrum condition') and CommensurabilityOrigin.lean:26 (PLAIN, 'only then does the whole song loop back perfectly'). Line numbers are at base 1b787c6a0 and unchanged on origin/main 32349eeb4. Counterexample in the tree: alpha = (1, 0), E = (1, sqrt 2) returns exactly at arbitrarily late times (exact_return_without_commensurable; for instance at every t = 2 pi n), yet no omega makes (1, sqrt 2) Commensurable. These files are outside the owned paths and were not edited. The integrator or a follow-up claim should reword them to: commensurability of the populated energies (alpha_k != 0) is necessary and sufficient for exact return (exact_return_iff_populated_commensurable); the full-spectrum Commensurable predicate is sufficient but not necessary. Read as being about populated energies, each of these sentences is exactly what exact_return_iff_populated_commensurable proves; the theorems in those files (psi_periodic, period_forces_rational_ratio, no_period_of_irrational) are correct as stated."
+ ],
+ "uncertainty": "Low for the mathematics: every theorem is kernel-checked with only the standard axioms. simultaneous_dirichlet is new in this tree as a stated specialization, not as mathematics: Mathlib's general compact-group Dirichlet theorem NormedAddCommGroup.exists_norm_nsmul_le (Mathlib/NumberTheory/WellApproximable.lean) would give the non-strict form on the torus Fin D -> AddCircle after a Haar-volume computation for sup-balls, which this run did not carry out in Lean. The Bocchieri-Loinger citation (Phys. Rev. 107 (1957) 337-338, doi:10.1103/PhysRev.107.337) was checked against bibliographic records by web search in the first round; the paper's full text was not read, and it is cited for context only.",
+ "process_notes": [
+  "The orchestrator's scratchpad directory is shared by all workers. My first commit message file there (msg1.txt) was overwritten by another worker's message (subject 'Continuum white noise on S'(R) as the Hermite shadow of discrete white noise (WIP module)') between write and commit. The local commit was amended before any push; message files now live in the worktree's untracked .scratch-work/. The white-noise worker may want to confirm its own commit message.",
+  "Repair round: the two repair-round discovery/insight events were emitted with --plg-conf 0.8 (a fraction), which emit.sh reads as a missing 0-100 rating and flags with SCHEMA_WARN; the events landed in JOURNAL/activity.log (22:10:28, 22:10:29) without a confidence rating. Later events use integer ratings."
+ ],
+ "events_emitted": 16,
+ "review_repairs": [
+  {
+   "finding": "claims, minor: prose (dashboard relevance line 10, section header, first commit subject 409d93c0d, first-round explain event) said exact return happens only for commensurable spectra. False in the model: Commensurable constrains zero-amplitude modes; verifier's kernel counterexample alpha = (1, 0), E = (1, sqrt 2).",
+   "fix": "Reworded the relevance line and the section header. Added exact_return_iff_populated_commensurable (exact return at some T != 0 iff the populated energies are integer multiples of one omega > 0), psi_return_of_populated_commensurable, exact_recurrence_of_populated_commensurable (generalizes exact_recurrence_of_commensurable), and exact_return_without_commensurable (the verifier's counterexample, credited). The pushed commit subject of 409d93c0d is not rewritten; this correction stands for it: the accurate statement is 'exact return iff the populated spectrum is commensurable; never with an irrational ratio between populated modes'. The integrator may wish to word the merge message accordingly."
+  },
+  {
+   "finding": "claims, minor: header said a grep found no D-dimensional Dirichlet, omitting Mathlib's general NormedAddCommGroup.exists_norm_nsmul_le.",
+   "fix": "Header now cites it and says the lemma is new as a stated specialization, not as mathematics; the Haar-volume step that would derive it from Mathlib is named as not done here."
+  }
+ ],
+ "events_note": "Measured 2026-11-18 from /home/mischa/projects/PhysProof/JOURNAL/events/1062 by investigation_id = claude-quantum-recurrence-psi-2026-11-19: 16 events. First round 11 (strategy, code x2, insight, discovery, pattern, explain, connection, struggle, proved, figure), repair round 5 (discovery, insight, pattern, proved, figure). The two 'figure' events (target celebration_QuantumRecurrence) are emitted automatically after a 'proved' event; the earlier receipt's 14 counted only the hand-emitted events. No event was emitted in review round 2: its one finding is about the receipt, not about an event.",
+ "review_round_2": {
+  "submitted_head_reviewed": "98d22f96ebf2d3f0c35cf970fd778a32d68cb421",
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "finding": "The repair round's kernel theorem exact_return_without_commensurable contradicts the literal wording of sibling records (Periodicity.lean:10, :26, :53-56; CommensurabilityOrigin.lean:10, :22) that say exact periodicity needs a Commensurable spectrum. The receipt recorded only the lesser Periodicity.lean defect (the redundant E_j != 0 binder), so nothing pointed the integrator to this correction.",
+    "fix": "Added a limitations entry naming every site, the counterexample, and the replacement wording (commensurability of the populated energies is necessary and sufficient, exact_return_iff_populated_commensurable). It also names two further sites of the same reading found while checking (Periodicity.lean:22 NARRATIVE, CommensurabilityOrigin.lean:26 PLAIN). Those files are outside the owned paths and were not edited. No theorem changed."
+   }
+  ],
+  "also_fixed_in_this_round": [
+   {
+    "source": "lean-check.sh with weak.linter.mathlibStandardSet (new in this round's check)",
+    "finding": "One warning: 'The module doc-string for a file should be the first command after the imports' at QuantumRecurrence.lean:113 (the set_option line). The module's exposition sat in a plain /- -/ comment above the imports, so the module had no /-! doc.",
+    "fix": "Comment reorder only: the Copyright lines stay in a /- -/ block above the imports; the exposition (title through References, text unchanged) moved into a /-! -/ module doc placed directly after the imports and before set_option. Imports, declarations, statements and proofs are byte-identical; the file grew from 683 to 685 lines (one extra -/ and one blank line). The check output now has no warning lines."
+   },
+   {
+    "source": "receipt measurement",
+    "finding": "events_emitted was 14; the event log holds 16 events under this investigation id.",
+    "fix": "events_emitted set to 16 with the breakdown in events_note."
+   }
+  ],
+  "unchanged": "All 26 theorem statements, all proofs, and the guards. #print axioms still gives propext, Classical.choice, Quot.sound for all 26. No sorry (the only 'sorry' token in the file is in the prose 'No axiom, no sorry.')."
+ }
+}
