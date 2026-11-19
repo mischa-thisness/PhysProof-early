@@ -1,0 +1,208 @@
+{
+ "task": "claude-qcu-bounce-symmetry-fourier-iff-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/qcu-bounce-symmetry-fourier-iff-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetryFourier.lean",
+   "sha256": "97c6e052faad6cc54d40f12b97a299056718fb01a5dee79f955d53094eb4948b",
+   "lines": 492
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcu-bounce-symmetry-fourier-iff-2026-11-19 PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetryFourier.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings (output is only the six #check lines); 13 assert_no_sorry and 15 assert_pure_kernel guards pass. Last #check: SQB_even_without_eq25 : (∀ (t : ℝ), SQB plusMinusCoarsegraining ![1, I] ![0, 1] t = 0) ∧ |   (∀ (t : ℝ), SQB plusMinusCoarsegraining ![1, I] ![0, 1] (-t) = SQB plusMinusCoarsegraining ![1, I] ![0, 1] t) ∧ |     (¬∀ (t : ℝ), pa plusMinusCoarsegraining ![1, I] ![0, 1] 0 (-t) = pa plusMinusCoarsegraining ![1, I] ![0, 1] 0 t) ∧ |       (freqCoeff plusMinusCoarsegraining ![1, I] ![0, 1] 0 (-1)).im = 1 / 2"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcu-bounce-symmetry-fourier-iff-2026-11-19 PhysProof/Physics/Cosmology/CyclicUniverse/TimeSymmetryFourier.lean --olean  (then) /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcu-bounce-symmetry-fourier-iff-2026-11-19 .scratch-work/Axioms.lean  (#print axioms for the 15 public declarations; scratch file, not committed)",
+   "exit_code": 0,
+   "output_tail": "15 entries, every one: [propext, Classical.choice, Quot.sound] (the only other output is the header-linter warning for the scratch file's missing module docstring)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcu-bounce-symmetry-fourier-iff-2026-11-19 .scratch-work/Mutants.lean  (five mutants; scratch file, not committed)",
+   "exit_code": 1,
+   "output_tail": "5 errors, one per mutant: Mutants.lean:14:2: error: linarith failed to find a contradiction | Mutants.lean:17:79: error: unsolved goals | Mutants.lean:28:2: error: unsolved goals | Mutants.lean:33:76: error: unsolved goals | Mutants.lean:41:2: error: linarith failed to find a contradiction (goal states recorded under controls)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcu-bounce-symmetry-fourier-iff-2026-11-19 .scratch-work/Positive.lean  (kernel refutations of mutants M2 and M3; scratch file, not committed)",
+   "exit_code": 0,
+   "output_tail": "no output: both refutations check"
+  },
+  {
+   "command": "python3 -I (stdlib cmath, off the proof path): control p_0 and c_0(-1); random D = 4 Hermitian M, random alpha and E, compare p(t) - p(-t) with -2 sum_w Im c(w) sin(wt)",
+   "exit_code": 0,
+   "output_tail": "p_0(t) vs 1 + sin t at t = 0.3, 1.1, -2.0: 1.295520206661/1.295520206661, 1.891207360061/1.891207360061, 0.090702573174/0.090702573174 | c_0(-1) = 0.5j | random D = 4: -14.08211709904606 vs -14.082117099048858, -2.391654283132077 vs -2.391654283116809"
+  }
+ ],
+ "axioms": {
+  "PhysProof.CyclicUniverse.freqSet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.freqCoeff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.freqCoeff_neg_eq_conj": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.qform_psi_eq_sum_freq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.pa_eq_sum_freq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.fourier_modes_independent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.weighted_pa_even_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.pa_even_iff_eq25": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.SQB_even_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.SQB_even_of_eq25": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.eq25_of_real_gauge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.plusMinusCoarsegraining": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.plusMinus_rankOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.plusMinus_pa_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.SQB_even_without_eq25": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "M1 mutant_SQB_necessary: 'an even S_QB forces Im c_a(w) = 0 for every a' (attempted from SQB_even_iff by linarith)",
+   "kind": "mutant (must fail)",
+   "expected": "fails: the weighted condition sum_a log d_a Im c_a(w) = 0 does not give each Im c_a(w) = 0",
+   "observed": "error: linarith failed to find a contradiction; context hw : sum_a Real.log (C.dim a) * (freqCoeff C alpha E a w).im = 0, a: (freqCoeff C alpha E a w).im < 0, goal False"
+  },
+  {
+   "name": "M1' the same false claim at the witness: (freqCoeff plusMinusCoarsegraining ![1, I] ![0, 1] 0 (-1)).im = 0, by direct computation",
+   "kind": "mutant (must fail)",
+   "expected": "fails: the coefficient's imaginary part is 1/2",
+   "observed": "error: unsolved goals, goal False after simp and norm_num evaluate the coefficient (before norm_num the residual goal was 2^-1 + (if 1 = -1 then ... else 0).im = 0)"
+  },
+  {
+   "name": "M2 mutant_full_coeff: drop 'Im', claim p_a even forces the whole coefficient c_a(w) = 0",
+   "kind": "mutant (must fail) + positive refutation",
+   "expected": "fails on the real part; refuted at trivialCoarsegraining 1, alpha = (1), E = (0), where p_0 is constant but c_0(0) = 1",
+   "observed": "mutant: error: unsolved goals, goal (freqCoeff C alpha E a w).re = 0 (the imaginary half closed from pa_even_iff_eq25). Positive.lean proves the negation of the universal variant (exit 0)"
+  },
+  {
+   "name": "M3 repeated frequencies: an indexed family with w = (0, 0), g = (1, -1) has sum g_i e^{i w_i t} = 0 for all t, claim g_0 = 0",
+   "kind": "mutant (must fail) + positive refutation",
+   "expected": "fails: distinctness of the frequencies (a Finset in fourier_modes_independent) is load-bearing",
+   "observed": "mutant: error: unsolved goals, goal False (simp reduces ![1, -1] 0 = 0 to False). Positive.lean proves the negation of the indexed-family variant (exit 0)"
+  },
+  {
+   "name": "M4 the control's p_0 is even",
+   "kind": "mutant (must fail)",
+   "expected": "fails: p_0(t) = 1 + sin t",
+   "observed": "error: linarith failed to find a contradiction; context 1 + -Real.sin t < 1 + Real.sin t"
+  },
+  {
+   "name": "in-module example: not (forall C alpha E, even S_QB -> forall a w, Im c_a(w) = 0) for Coarsegraining 2 2",
+   "kind": "kernel negative control (must pass)",
+   "expected": "checks, from SQB_even_without_eq25",
+   "observed": "checks (module compiles with no errors)"
+  },
+  {
+   "name": "in-module example: pa_even_iff_eq25 applied to the odd p_0 reports eq. 25 failing for a = 0, agreeing with the direct value Im c_0(-1) = 1/2",
+   "kind": "cross-check of two routes",
+   "expected": "checks",
+   "observed": "checks"
+  },
+  {
+   "name": "plusMinus_rankOne: the control's projectors are |v_a><v_a|/2 with v = (1, 1), (1, -1), and idempotent",
+   "kind": "inhabitation / risk-note guard",
+   "expected": "checks (Coarsegraining has no idempotency field, so the control must prove it)",
+   "observed": "checks"
+  }
+ ],
+ "declarations": [
+  "PhysProof.CyclicUniverse.freqSet (def)",
+  "PhysProof.CyclicUniverse.freqCoeff (def)",
+  "PhysProof.CyclicUniverse.freqCoeff_neg_eq_conj",
+  "PhysProof.CyclicUniverse.qform_psi_eq_sum_freq",
+  "PhysProof.CyclicUniverse.pa_eq_sum_freq",
+  "PhysProof.CyclicUniverse.phaseChar (private def)",
+  "PhysProof.CyclicUniverse.phaseChar_injective (private)",
+  "PhysProof.CyclicUniverse.fourier_modes_independent",
+  "PhysProof.CyclicUniverse.pa_sub_pa_neg (private)",
+  "PhysProof.CyclicUniverse.weighted_pa_even_iff",
+  "PhysProof.CyclicUniverse.pa_even_iff_eq25",
+  "PhysProof.CyclicUniverse.SQB_even_iff",
+  "PhysProof.CyclicUniverse.SQB_even_of_eq25",
+  "PhysProof.CyclicUniverse.eq25_of_real_gauge",
+  "example: real-gauge pa_even and SQB_even of TimeSymmetry.lean re-derived through the criterion",
+  "PhysProof.CyclicUniverse.plusMinusCoarsegraining (def)",
+  "PhysProof.CyclicUniverse.plusMinus_rankOne",
+  "PhysProof.CyclicUniverse.plusMinus_pa_zero",
+  "PhysProof.CyclicUniverse.SQB_even_without_eq25",
+  "example: kernel refutation of 'even S_QB forces eq. 25 for every macrostate'",
+  "example: cross-check, pa_even_iff_eq25 also reports eq. 25 failing for a = 0 on the witness"
+ ],
+ "declarations_count": 21,
+ "declaration_cap": 22,
+ "root_import": "PhysProof.Physics.Cosmology.CyclicUniverse.TimeSymmetryFourier",
+ "limitations": [
+  "The witness that eq. 25 is not necessary for an even S_QB is degenerate: both macrostates of plusMinusCoarsegraining are one-dimensional, so log d_a = 0 and S_QB vanishes for every state. A non-constant even S_QB curve that violates eq. 25 is not constructed (gap). SQB_even_iff gives the exact entropy condition in general.",
+  "Evenness is about t = 0, as in TimeSymmetry.lean. Symmetry about another instant (for example the actual entropy minimum when it is not at t = 0) is not treated.",
+  "Eq. 25 is taken from the in-tree quotation in TimeSymmetry.lean (header, lines 52-54 of the file); the paper was not re-read in this run.",
+  "The paper's 'for all w, a' form is the conjunction over a of pa_even_iff_eq25; it is not stated as a separate declaration, to stay under the cap.",
+  "Only Coarsegraining.herm is used. The results therefore hold for every Hermitian family M_a, projector or not; idempotency and completeness are not needed and not used.",
+  "fourier_modes_independent is stated for complex coefficients on a finite set of real frequencies (finite Fourier sums only); no continuous-spectrum or almost-periodic version is proved.",
+  "The pre-commit sorry-db-guard printed a diagnosis-only WARN on both commits (it rebuilds .sorry-db on a snapshot; this worktree is a sparse checkout). .sorry-db is not an owned path and was not touched; the new module contains no sorry.",
+  "Root import into PhysProof.lean is left to the integrator."
+ ],
+ "uncertainty": "Low. Every claim in the module is kernel-checked (pure kernel axioms only) and the module compiles with no warnings; the numeric cross-check agrees. The residual risk is in prose: the connection to the paper rests on the in-tree quotation of eq. 25, and the live-feed connection event is an analogy (rated 55) to correlator spectral sums, which Dedekind's theorem covers only for finite sums.",
+ "events_emitted": 10,
+ "events_note": "Counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation_id: strategy, insight, code, discovery, explain, struggle, connection, pattern, proved, plus one 'figure' event that emit.sh generated automatically after the proved event."
+}
