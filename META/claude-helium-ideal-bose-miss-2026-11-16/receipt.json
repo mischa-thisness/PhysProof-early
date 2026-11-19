@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean",
-   "sha256": "1b10618ab7ee600e2f278441fe4f6ecbb3f03c4f88d2c0bf5610d49fe5031918",
-   "lines": 741
+   "sha256": "dc765cc147509165067dafd19edc29df6786813ebf26933877c4778a90cbac4a",
+   "lines": 744
   },
   {
    "path": "META/claude-helium-ideal-bose-miss-2026-11-16/axioms.log",
@@ -57,6 +57,16 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-helium-ideal-bose-miss-2026-11-16 .scratch-work/Mutants.lean  (4 negative-control mutants; copied to META/claude-helium-ideal-bose-miss-2026-11-16/Mutants.lean.txt)",
    "exit_code": 1,
    "output_tail": "4 errors, one per mutant, each at the false numeric claim: M1 'unsolved goals ... ⊢ False' (norm_num reduces 2.18^3*C <= 84^2*K to False), M2/M3/M4 'linarith failed to find a contradiction'. Full log: META/claude-helium-ideal-bose-miss-2026-11-16/mutants.log"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-helium-ideal-bose-miss-2026-11-16 PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean  (repair round, after the three text fixes)",
+   "exit_code": 0,
+   "output_tail": "No errors, no warnings, no sorry. The #check output is byte-identical to META/claude-helium-ideal-bose-miss-2026-11-16/module-check.log (diff empty), as expected for a docstring/dashboard-text-only change. Last line: unshifted_majorant_fails : ¬∀ (n : ℕ), zetaTerm n ≤ 2 / √(↑n + 1) - 2 / √(↑n + 2)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-helium-ideal-bose-miss-2026-11-16 PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean --olean ; then /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-helium-ideal-bose-miss-2026-11-16 .scratch-work/AxiomsReport.lean  (repair round)",
+   "exit_code": 0,
+   "output_tail": "olean exit 0; axioms report exit 0; 34 '#print axioms' lines, all [propext, Classical.choice, Quot.sound]; output identical to META/claude-helium-ideal-bose-miss-2026-11-16/axioms.log (diff empty)."
   }
  ],
  "axioms": {
@@ -325,9 +335,25 @@
   "The condensation criterion n lambda_T^3 = zeta(3/2) (equivalently London's T_BEC formula) is cited, not derived: idealBoseTc is the formula as a definition; the Bose-Einstein integral g_{3/2}(1) = zeta(3/2) and the thermodynamic limit are not formalized.",
   "Inputs are cited literals: SI-exact h and k_B; He-4 atom mass 6.6464791e-27 kg (same literal as nelson_kosterlitz_jump_constant_derived); liquid density 146.1049 kg/m^3 = Donnelly & Barenghi 1998 Table 1.2 at 2.20 K (the tabulated row nearest T_lambda; the lambda point is not a row). Uncertainties are not propagated; heliumIdealBoseTc_gt_of_density covers every density >= 85 kg/m^3 instead.",
   "Nothing derives T_lambda; the module proves the ideal-gas estimate misses. T_lambda stays in the roadmap's OPEN tier. No @experiment block and no TestablePrediction instance are added; CondensedMatterClassicsTest is unchanged.",
-  "The density table values (145.1397 at 0 K, 146.1049 at 2.20 K, 125.4075 at 4.20 K kg/m^3) were read from the Donnelly-Barenghi online tables (pages.uoregon.edu/rjd/vapor2.htm) through a web fetch summary, not from the printed paper.",
+  "The density table values (145.1397 at 0 K, 146.1049 at 2.20 K, 125.4075 at 4.20 K kg/m^3) were read from the Donnelly-Barenghi online tables (pages.uoregon.edu/rjd/vapor2.htm, 'Table 1.2' in that edition) through a web fetch summary, not from the printed paper; the module header and the helium4LiquidDensity docstring now say this. The result does not depend on the exact row: the miss is proved for every density >= 85 kg/m^3.",
   "Root import: the integrator adds the module to PhysProof.lean; the omnibus is not regenerated here."
  ],
  "uncertainty": "Low for the kernel content (all 34 theorems pure-kernel, std axioms only). Medium-low for the density citation detail (table row read via a web summary; the conclusion is insensitive to it: any density >= 85 kg/m^3 gives the miss). The 'about 45 %' overshoot is proved as ratio in (1.447, 1.448) at the cited density only.",
- "events_emitted": 9
+ "events_emitted": 12,
+ "repair_round": {
+  "base_head": "cd5314da10dff35f4cbb44d124cf873c34306bf1",
+  "statements_changed": false,
+  "fixes": [
+   "@dashboard desc: 'the CODATA ⁴He atom mass' replaced by 'the ⁴He atom mass (AME2020 × CODATA m_u)', matching the helium4AtomMass docstring.",
+   "Module header Inputs bullet and helium4LiquidDensity docstring: 'Table 1.2' now says it is the numbering of the authors' online edition of the Donnelly-Barenghi tables, where the value was read, not checked against the printed paper.",
+   "Live feed: the connection event c0a690a8 stated the Yang-Mills mass gap as fact and gave the measured lambda point as 2.18 K (the band's upper edge); events c0a690a8 and ef16d872 both used 2.18 K for the measured point. A correction event (explain, 7f927417) says the gap is conjectured, not established, that the analogy breaks down there, and that the measured point is 2.1768 K. Past events were not edited."
+  ],
+  "not_changed": "No theorem statement, proof, definition or hypothesis changed; the commit bd1e25250 message also says 'CODATA 4He atom mass', which is left as history (no rewrite of pushed commits); the correct description is in the module and in this receipt.",
+  "events": [
+   "7f927417-eafe-497c-848f-329c0573c0e9 (explain, correction)",
+   "discovery: provenance fixes",
+   "pattern: an analogy is a claim"
+  ]
+ },
+ "events_note": "12 explicit emissions (9 in the first round, 3 in the repair round); the emit pipeline also added one automatic figure event after the proved event."
 }

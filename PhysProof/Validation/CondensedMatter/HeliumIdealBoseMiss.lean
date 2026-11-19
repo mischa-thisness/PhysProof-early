@@ -6,7 +6,7 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: condensed_matter_classics_test, qed_two_loop_closed_form
-desc: Evaluates London's free-gas Bose–Einstein condensation temperature T_BEC = (2πħ²/(m k_B))·(n/ζ(3/2))^(2/3) for liquid ⁴He in the kernel and shows it misses the measured λ point. The cube T_BEC³ = (2πħ²/(m k_B))³·(n/ζ(3/2))² carries no fractional power; ζ(3/2), identified with Mathlib's riemannZeta (3/2), is bracketed in (2.6118, 2.6127) by eight explicit terms plus a telescoping midpoint majorant and trapezoid minorant. With SI-exact h and k_B, the CODATA ⁴He atom mass and the tabulated liquid density 0.1461049 g/cm³ (2.20 K, saturated vapour pressure), T_BEC lies in (3.150, 3.151) K, about 45 % above T_λ = 2.1768 K (ratio in (1.447, 1.448)). The miss holds for every density of at least 0.085 g/cm³, and fails at 0.084 g/cm³, where the same formula lands inside the [2.17, 2.18] K band.
+desc: Evaluates London's free-gas Bose–Einstein condensation temperature T_BEC = (2πħ²/(m k_B))·(n/ζ(3/2))^(2/3) for liquid ⁴He in the kernel and shows it misses the measured λ point. The cube T_BEC³ = (2πħ²/(m k_B))³·(n/ζ(3/2))² carries no fractional power; ζ(3/2), identified with Mathlib's riemannZeta (3/2), is bracketed in (2.6118, 2.6127) by eight explicit terms plus a telescoping midpoint majorant and trapezoid minorant. With SI-exact h and k_B, the ⁴He atom mass (AME2020 × CODATA m_u) and the tabulated liquid density 0.1461049 g/cm³ (2.20 K, saturated vapour pressure), T_BEC lies in (3.150, 3.151) K, about 45 % above T_λ = 2.1768 K (ratio in (1.447, 1.448)). The miss holds for every density of at least 0.085 g/cm³, and fails at 0.084 g/cm³, where the same formula lands inside the [2.17, 2.18] K band.
 relevance: The [2.17, 2.18] K band on Helium4LambdaTest is not derived in the tree (the derive-all roadmap lists T_λ as OPEN). This module shows the obvious candidate, the ideal Bose gas, cannot supply it; T_λ stays OPEN.
 diffRationale: Exact rational arithmetic on cited inputs; π enters through Mathlib's six-digit bounds; ζ(3/2) through a convexity (Hermite–Hadamard) bracket whose two telescoping steps reduce to (b − a)(a + b) = 1 for square roots one apart.
 ref: F. London, Nature 141, 643 (1938), doi:10.1038/141643a0; Donnelly & Barenghi, J. Phys. Chem. Ref. Data 27, 1217 (1998), doi:10.1063/1.556028; D. M. Ceperley, Rev. Mod. Phys. 67, 279 (1995), doi:10.1103/RevModPhys.67.279
@@ -69,9 +69,11 @@ definition is the condensation criterion: for positive `m`, `k_B`, `n` and `T`,
   times the CODATA atomic mass constant, the same literal that
   `nelson_kosterlitz_jump_constant_derived` uses.
 * `helium4LiquidDensity = 146.1049 kg/m³`, the density of liquid ⁴He at 2.20 K on the
-  saturated vapour curve (Donnelly & Barenghi 1998, Table 1.2). It is the tabulated
-  row nearest `T_λ`; the λ point itself is not a row of that table. The same table
-  gives 145.1397 kg/m³ at 0 K and 125.4075 kg/m³ at 4.20 K.
+  saturated vapour curve (Donnelly & Barenghi 1998, Table 1.2 as numbered in the
+  authors' online edition of the tables; the value was read there, not from the
+  printed paper). It is the tabulated row nearest `T_λ`; the λ point itself is not a
+  row of that table. The same table gives 145.1397 kg/m³ at 0 K and 125.4075 kg/m³ at
+  4.20 K.
 * `zetaThreeHalves = Σ_{k≥1} 1/(k√k)`; `riemannZeta_three_halves` shows it is Mathlib's
   `riemannZeta (3/2)`.
 
@@ -453,7 +455,8 @@ noncomputable def helium4AtomMass : ℝ := 66464791 / 10 ^ 34
 
 /-- Density of liquid ⁴He at 2.20 K on the saturated vapour curve, `146.1049 kg/m³`
 (`0.1461049 g/cm³`; Donnelly & Barenghi, J. Phys. Chem. Ref. Data 27, 1217 (1998),
-Table 1.2). It is the tabulated row nearest `T_λ = 2.1768 K`; the λ point itself is not a
+Table 1.2 as numbered in the authors' online edition of the tables, where the value was
+read; not checked against the printed paper). It is the tabulated row nearest `T_λ = 2.1768 K`; the λ point itself is not a
 row. Cited, not derived. -/
 noncomputable def helium4LiquidDensity : ℝ := 1461049 / 10 ^ 4
 
