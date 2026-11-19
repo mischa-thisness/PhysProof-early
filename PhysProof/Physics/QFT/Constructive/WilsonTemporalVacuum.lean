@@ -10,7 +10,7 @@ import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 
 /-!
-# The temporal-gauge slice ground state is gauge invariant, and is the constant state exactly when `ds < 2`
+# The temporal-gauge slice ground state is gauge invariant; for `2 ≤ N`, `2 ≤ L`, `β ≠ 0` it is the constant state exactly when `ds < 2`
 
 One-line answer: on one finite periodic spatial torus `(ZMod L)^ds`, the positive ground state
 `v₀` of the real temporal-gauge slice operator `T = realTemporalTransfer N ds L β` (unique up to
@@ -65,8 +65,11 @@ operator. It is not the Yang–Mills vacuum (see the scope list).
    for `β < 0` it is a direct real argument: `a = e^{-(β/2) S_sp} ≥ 1` peaks at a maximizer `U*`
    of `S_sp`, so the row mass at `U*` is at least `a(U*) · kineticMass`, while at the identity
    slice it is strictly less. `groundState_ne_realOne` (`2 ≤ N`, `2 ≤ ds`, `2 ≤ L`),
-   `realOne_eigen_iff` and `groundState_eq_realOne_iff` (`2 ≤ N`, `2 ≤ L`): the constant state is
-   an eigenvector, and the ground state, exactly when `ds < 2`.
+   `realOne_eigen_iff` and `groundState_eq_realOne_iff` (`2 ≤ N`, `2 ≤ L`, `β ≠ 0`): the constant
+   state is an eigenvector, and the ground state, exactly when `ds < 2`. The hypotheses `β ≠ 0`
+   and `2 ≤ N` are needed: at `β = 0` the constant state is the ground state at every `ds`
+   (`realTemporalTransfer_zero_groundState`), and at `N = 1` it is an eigenvector at every `ds`
+   (`realOne_eigen_at_N_one`). Whether `2 ≤ L` is needed is undecided (scope list).
 5. **The kinetic mass away from zero coupling** (`2 ≤ N`, `0 < ds`): `kineticMass_lt_one`
    (`β > 0`), `one_lt_kineticMass` (`β < 0`), `kineticMass_zero`. At `ds = 1`:
    `norm_realTemporalTransfer_ds_one_lt_one` (`β > 0`, the contraction bound is strict) and
@@ -115,8 +118,16 @@ operator. It is not the Yang–Mills vacuum (see the scope list).
 * **At `2 ≤ ds` the ground state is not identified** beyond "not the constant state", and `‖T‖`
   has no closed form here. At `ds < 2` the eigenvalue `kineticMass` is the stated Haar integral;
   it is not evaluated in closed form.
-* `realOne_eigen_iff` and `groundState_eq_realOne_iff` need `2 ≤ N`: at `N = 1` the constant
-  state is an eigenvector at every `ds` (`realOne_eigen_at_N_one`).
+* `realOne_eigen_iff` and `groundState_eq_realOne_iff` need `2 ≤ N`, `2 ≤ L` and `β ≠ 0`: at
+  `N = 1` the constant state is an eigenvector at every `ds` (`realOne_eigen_at_N_one`), at
+  `β = 0` it is the ground state at every `ds` (`realTemporalTransfer_zero_groundState`; the
+  instance at `N = ds = L = 2` is `groundState_ne_realOne_fails_at_zero_coupling`),
+  and at `L = 1` with `2 ≤ ds` nothing is decided.
+* **Integration note.** The complexification `T_β = (T)_ℂ` is the private
+  `isComplexificationOf_local`, and the complex gap clause of
+  `gaugeInvariantTransfer_groundState` is proved here, because a sibling module of the same wave
+  owns the public names. Once that module is on main, the private lemma and that clause duplicate
+  its public results and can be replaced by them.
 
 Provenance: session 1062 wave 3 worker, task `claude-wilson-temporal-vacuum-2026-11-19`,
 following the scope notes of `WilsonTemporalGroundState` ("the ground state is not identified"),

@@ -8,13 +8,18 @@
  "files": [
   {
    "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalVacuum.lean",
-   "sha256": "b80bb579a2f5e168c04769a443c845ae37918359aa4d5d332d87ee2932f8a98b",
-   "lines": 1121
+   "sha256": "987d20f5217046ba663b379c51fb5398b2073357041f678263c573e7888344a6",
+   "lines": 1132
   }
  ],
  "checks": [
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-vacuum-2026-11-19 PhysProof/Physics/QFT/Constructive/WilsonTemporalVacuum.lean",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-vacuum-2026-11-19 PhysProof/Physics/QFT/Constructive/WilsonTemporalVacuum.lean (repair round, after the header fixes)",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings; every assert_no_sorry and assert_pure_kernel guard passed; 30 '#print axioms' lines, each [propext, Classical.choice, Quot.sound], no sorryAx. Last lines:\n'PhysProof.WilsonTemporalVacuum.not_norm_le_one_at_negative_coupling' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTemporalVacuum.norm_realTemporalTransfer_zero_eq_kineticMass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-vacuum-2026-11-19 PhysProof/Physics/QFT/Constructive/WilsonTemporalVacuum.lean (first round, before the repair; the repair changed only the module docstring)",
    "exit_code": 0,
    "output_tail": "0 errors, 0 warnings; every assert_no_sorry and assert_pure_kernel guard passed; 30 '#print axioms' lines, each [propext, Classical.choice, Quot.sound], no sorryAx. Last lines:\n'PhysProof.WilsonTemporalVacuum.not_norm_le_one_at_negative_coupling' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTemporalVacuum.norm_realTemporalTransfer_zero_eq_kineticMass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
   },
@@ -327,10 +332,20 @@
   "Complex and compression statements need 0 ≤ beta (temporalTransfer exists only there); the real statements hold at every real beta.",
   "Side L = 1 with ds ≥ 2 is not decided (no positive-action slice is constructed at L = 1). Properness of the gauge-invariant subspace for N ≥ 3 at L = 1 is not proved (inherited).",
   "At ds ≥ 2 the ground state is not identified beyond 'not the constant state' and ‖T‖ has no closed form; at ds < 2 the eigenvalue kineticMass is the Haar integral (∫ exp(beta (ntr g − 1)) dg)^(ds·L^ds), not evaluated further.",
-  "realOne_eigen_iff and groundState_eq_realOne_iff need 2 ≤ N (control at N = 1).",
+  "realOne_eigen_iff and groundState_eq_realOne_iff need 2 ≤ N and β ≠ 0 (controls realOne_eigen_at_N_one and realTemporalTransfer_zero_groundState / groundState_ne_realOne_fails_at_zero_coupling); whether 2 ≤ L is needed is undecided.",
   "Checked only with the loop's single-file lean-check against main's build at 1b787c6a0; the root import and full build are the integrator's.",
-  "The pre-commit hook printed a .sorry-db drift WARN (not a block); .sorry-db is outside the owned paths and was not touched."
+  "The pre-commit hook printed a .sorry-db drift WARN (not a block); .sorry-db is outside the owned paths and was not touched.",
+  "The private isComplexificationOf_local and the complex gap clause of gaugeInvariantTransfer_groundState will duplicate the public results of the sibling wave-3 module (temporalTransfer_isComplexificationOf, temporalTransfer_complexGroundState) once it lands; the replacement is left to integration because that module is not on main."
  ],
  "uncertainty": "Low for the mathematics: every public declaration is kernel-checked with only propext, Classical.choice and Quot.sound, and the three planted mutants fail at the dropped hypothesis. Residual risk is in wording (docstrings and header) and in integration (an import-graph or name clash with the item-1 module WilsonTransferComplexGroundStates, which this file does not import; the only shared idea is the private complexification lemma).",
- "events_emitted": 10
+ "events_emitted": 13,
+ "repair_round": {
+  "review_findings_addressed": [
+   "Module title stated 'is the constant state exactly when ds < 2' with no conditions (false at beta = 0 and at N = 1, undecided at L = 1). Title now reads '...; for 2 ≤ N, 2 ≤ L, β ≠ 0 it is the constant state exactly when ds < 2'. Results item 4 and the scope list now name beta ≠ 0 alongside 2 ≤ N and 2 ≤ L for realOne_eigen_iff and groundState_eq_realOne_iff, cite the controls showing beta ≠ 0 and 2 ≤ N are needed, and say whether 2 ≤ L is needed is undecided.",
+   "Discovery event (ds = 1, beta < 0: norm T > 1; beta < 0, ds ≥ 2 closes) omitted 2 ≤ N and 2 ≤ L: corrected by a discovery event for this investigation id.",
+   "Explain event ('once plaquettes exist it is not') omitted beta ≠ 0, 2 ≤ N, 2 ≤ L, and pattern event ('a symmetry commuting with a positivity-improving operator fixes its Perron vector') was false as stated (-id): corrected by one explain event naming the positivity-preserving isometry hypothesis.",
+   "Integration note on the private complexification: recorded in the module scope list and here. Replacing isComplexificationOf_local with the sibling module's public temporalTransfer_isComplexificationOf is not possible in this branch, because that module is not on main at base 1b787c6a0 and workers may import only modules on main; moving the kineticMass lemmas into WilsonTemporalConstantState is outside the owned paths. Both are left to the integrator or a follow-up."
+  ],
+  "statements_changed": "none; only the module docstring changed"
+ }
 }
