@@ -17,7 +17,7 @@ links:
 -/
 
 /- PLAIN
-A gauge field is a rule for comparing internal "directions" (like colour charge) at neighbouring points of spacetime. A gauge transformation re-labels those internal directions differently at every point by a rotation g(x). This file proves that, when the rotation is a smoothly varying unitary matrix, the measurable twist of the field (the **field strength** F) simply rotates along with the labels, F becomes g F g†, so its size, tr F², does not change, and the Yang-Mills action is exactly the same. It also proves that the labels really do move F (the transformation is not secretly the identity), and that the result fails if g is not unitary or if the correction term carries the wrong sign.
+A gauge field is a rule for comparing internal "directions" (like colour charge) at neighbouring points of spacetime. A gauge transformation re-labels those internal directions differently at every point by a rotation g(x). This file proves that, when the rotation is a smoothly varying unitary matrix, the measurable twist of the field (the **field strength** F) simply rotates along with the labels, F becomes g F g†, so its size, tr F², does not change, and the Yang-Mills action is exactly the same. It also proves, with explicit counterexamples, that the labels really do move F (the transformation is not secretly the identity) and that the law can fail when g is not unitary or when the correction term carries the wrong sign.
 confidence: 80
 breaks: The picture of "rotating labels" hides that g must be analytic here (the in-tree GaugeField asks for ContDiff of order omega), that space is flat R^4 with one global frame, and that the field values are all n-by-n complex matrices rather than only the Lie algebra u(n).
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -49,6 +49,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Star
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Algebra.Star.Unitary
 import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.LinearAlgebra.Matrix.Trace
@@ -61,75 +62,98 @@ import PhysProof.Util.AssertPureKernel
 /-!
 # Gauge covariance of the Yang–Mills field strength under unitary matrix gauge transformations
 
-`YangMillsClassical.lean` defines a flat-space gauge field
-`GaugeField gAlg` (an analytic map `ℝ⁴ → (Fin 4 → gAlg)`), its field strength
+One-line answer: for an analytic gauge function `g` with unitary values (in particular
+`U(n)` matrices), `A' = g A g† − (∂g) g†` is again a gauge field, its field strength is
+`g F g†` at every point, the adjoint covariant derivative is conjugated the same way,
+`tr(F_{μν} F_{ρσ})` and the in-tree Yang–Mills action are unchanged, and explicit
+counterexamples show that unitarity and the minus sign are both needed.
+
+`YangMillsClassical.lean` defines a flat-space gauge field `GaugeField gAlg` (a
+`ContDiff ℝ ⊤`, i.e. analytic, map `ℝ⁴ → (Fin 4 → gAlg)`), its field strength
 `fieldStrength bracket A x μ ν = ∂_μ A_ν − ∂_ν A_μ + bracket A_μ A_ν`, the adjoint
 covariant derivative `covariantDerivative bracket A ω x μ = ∂_μ ω + bracket A_μ ω`, and
 the action `yangMillsAction`. Its covariance theorem `fieldStrength_gauge_covariant`
-binds `AdjointRep`, and the same file proves `AdjointRep.eq_trivial`: every
-inhabitant is the identity representation. So the tree had no covariance law for a
-gauge transformation that actually rotates the field.
+binds `AdjointRep`, and the same file proves `AdjointRep.eq_trivial`: every inhabitant
+is the identity representation. So the continuum, flat-space `fieldStrength` of that
+file had no covariance law for a gauge transformation that actually rotates the field.
+(Gauge invariance of lattice Wilson actions, `wilsonAction_gauge_invariant` in
+`LatticeGaugeTheory.lean`, is a separate, discrete statement; `BaseUnitaryFrame.gaugeForm`
+in `NormedBaseFrame.lean` uses the same transformation formula for
+`OpenBaseConnection` but states no curvature law.)
 
-This module proves that law for genuine unitary gauge transformations.
+**Convention.** `D = ∂ + A`, with the bracket the ring commutator
+`ringBracket a b = a * b − b * a` (`ringBracket_eq_lie`: Mathlib's `⁅a, b⁆` on an
+associative ring), and
 
-## Convention
+  `A'_μ = g A_μ g† − (∂_μ g) g†`.
 
-`D = ∂ + A`, with the bracket the ring commutator `ringBracket a b = a * b − b * a`
-(`ringBracket_eq_lie`: Mathlib's `⁅a, b⁆` on an associative ring). Under a gauge
-function `g : ℝ⁴ → 𝔸` with `g(x)` unitary,
+This is the sign for which the covariance laws below hold; with the plus sign they fail
+on explicit examples (`sign_mutant_core_fails`, `wrongSign_not_covariant`).
 
-  `A'_μ = g A_μ g† − (∂_μ g) g†`        (`unitaryGaugeTransform`, `matrixGaugeTransform`).
+## Main definitions
 
-This is the sign for which the covariance laws below hold; with the plus sign the
-algebraic core of the field-strength law is refuted (`sign_mutant_core_fails`).
+* `unitaryGaugeTransform g hg A` — the transformed `GaugeField 𝔸` over any normed
+  `ℝ`-algebra `𝔸` with `StarRing`, `StarModule ℝ` and `ContinuousStar` (the instance
+  list of the in-tree `BaseUnitaryFrame`); it needs only `hg : ContDiff ℝ ⊤ g`.
+* `matrixGaugeTransform` — the same for `𝔸 = Matrix (Fin n) (Fin n) ℂ` with the
+  ℓ²-operator (C*-) norm (`open scoped Matrix.Norms.L2Operator`, as `UnitaryMatrixAtlas`
+  in `NormedAtlasLegacyShape.lean` uses); `star = conjTranspose`.
+* `ringBracket` — the commutator; `traceForm n X Y = Re tr(X Y)` — an `ℝ`-bilinear form
+  for the Killing-form slot of `yangMillsAction`.
 
-## What is proved (kernel-checked; axioms `propext`, `Classical.choice`, `Quot.sound` only)
+## Main results
 
-Over any normed `ℝ`-algebra `𝔸` with a continuous star (`StarModule ℝ 𝔸`), so in
-particular for `Matrix (Fin n) (Fin n) ℂ` and for the quaternions:
+All kernel-checked; every declaration is guarded by `assert_pure_kernel` (axioms
+`propext`, `Classical.choice`, `Quot.sound` at most).
 
-1. `unitaryGaugeTransform g hg A` is a `GaugeField 𝔸` whenever `g` is
-   `ContDiff ℝ ⊤` — no unitarity is needed for this step.
-2. `fderiv_star_of_unitary`: if `g(y)` is unitary for every `y`, then
+1. `fderiv_star_of_unitary`: if `g(y)` is unitary for every `y`, then
    `∂_v (g†) = −g† (∂_v g) g†`, derived by differentiating `g g† = 1`.
-3. `fieldStrength_unitaryGaugeTransform`: for unitary-valued analytic `g`, at every
-   point and for all `μ ν`,
-   `fieldStrength ringBracket (unitaryGaugeTransform g hg A) x μ ν = g x * F x μ ν * star (g x)`.
-4. `covariantDerivative_unitaryGauge`: for `ω` differentiable at `x`,
-   `D_{A'} (g ω g†) x μ = g x * (D_A ω) x μ * star (g x)`.
-
-For `𝔸 = Matrix (Fin n) (Fin n) ℂ` with the ℓ²-operator (C*-) norm
-(`open scoped Matrix.Norms.L2Operator`, as `UnitaryMatrixAtlas` in
-`NormedAtlasLegacyShape.lean` uses), and `g x ∈ Matrix.unitaryGroup (Fin n) ℂ`:
-
-5. `matrixGaugeTransform`, `fieldStrength_matrixGaugeTransform`,
-   `covariantDerivative_matrixGauge`: items 1, 3, 4 with `star = conjTranspose`.
-6. `trace_fieldStrength_mul_gauge_invariant`:
-   `tr(F'_{μν} F'_{ρσ}) = tr(F_{μν} F_{ρσ})` pointwise, for all four indices.
-7. `yangMillsAction_matrixGauge_invariant`: the in-tree `yangMillsAction`, with the
-   real trace form `traceForm n X Y = Re tr(X Y)` in the Killing-form slot, takes the
-   same value on `A'` and `A` — for every coupling, with no integrability hypothesis
-   (the integrands agree pointwise, so both sides are the same Bochner integral,
-   whether or not it converges).
+2. `fieldStrength_unitaryGaugeTransform` (generic) and
+   `fieldStrength_matrixGaugeTransform` (`U(n)`): for analytic unitary-valued `g`, at
+   every point and for all `μ ν`, `F[A']_{μν}(x) = g(x) F[A]_{μν}(x) g(x)†`.
+3. `covariantDerivative_unitaryGauge` / `covariantDerivative_matrixGauge`: for `ω`
+   differentiable at `x`, `D_{A'} (g ω g†)(x)_μ = g(x) (D_A ω)(x)_μ g(x)†`.
+4. `trace_fieldStrength_mul_gauge_invariant`: `tr(F'_{μν} F'_{ρσ}) = tr(F_{μν} F_{ρσ})`
+   pointwise, for all four indices.
+5. `yangMillsAction_matrixGauge_invariant`: the in-tree `yangMillsAction` with
+   `traceForm n` takes the same value on `A'` and `A`, for every coupling, with no
+   integrability hypothesis (the integrands agree pointwise, so both sides are the same
+   Bochner integral, whether or not it converges).
 
 The algebraic hinge is isolated as two ring identities, `fieldStrength_conj_core` and
 `covariant_conj_core`, which use only `g† g = 1`.
 
 ## Controls (kernel-checked)
 
-* `fieldStrength_su2_transform_ne`: a constant `SU(2)` gauge `g = iσ_x` and the
-  constant `su(2)` field `A_0 = iσ_z`, `A_1 = iσ_x` give `F'_{01} = −F_{01} ≠ F_{01}`
+* `fieldStrength_su2_transform_ne`: a constant `SU(2)` gauge `g = iσ_x` and the constant
+  `su(2)` field `A_0 = iσ_z`, `A_1 = iσ_x` give `F'_{01} = −F_{01} ≠ F_{01}`
   (`fieldStrength_su2_transform_eq_neg`). The transformation moves the field strength,
   unlike the trivial-only `AdjointRep` of the older theorem.
-* `not_covariant_without_unitarity`: the constant non-unitary `g = 2·1` with the same
-  `A` gives `F'_{01} ≠ g F_{01} g†` (it is `16 F` against `4 F`). The unitarity
-  hypothesis does work.
+* `not_covariant_without_unitarity`: the constant non-unitary `g = 2·1` with the same `A`
+  gives `F'_{01} ≠ g F_{01} g†` (it is `16 F` against `4 F`, `twoId_transform_values`),
+  so the unitarity hypothesis cannot be dropped.
 * `sign_mutant_core_fails`: with the inhomogeneous term `+ (∂g) g†`, the ring identity
-  behind item 3 fails at `g = 1`, `A = 0`, `∂_μ g = iσ_x`, `∂_ν g = iσ_y` (it yields
-  `2[iσ_x, iσ_y] = −4iσ_z ≠ 0`). This control is at the level of the algebraic core,
-  not of a concrete `x`-dependent gauge function.
+  behind result 2 fails at `g = 1`, `A = 0`, `∂_μ g = iσ_x`, `∂_ν g = iσ_y`: the
+  expansion equals `2[iσ_x, iσ_y] = −4iσ_z ≠ 0` (`wrongSignCore_value`).
+* `wrongSign_not_covariant`: the same sign flip at function level. For the
+  `x`-dependent analytic `SU(2)` frame `rotFrame x = diag(e^{ix₀}, e^{−ix₀})`
+  (`rotFrame_contDiff`, `rotFrame_mem_specialUnitaryGroup`, `rotFrame_nonconstant`),
+  `A = 0` and `ω = iσ_x`, the wrong-sign transform `wrongSignGaugeTransform` gives
+  `D_{A''}(g ω g†)(0)_0 = !![0, -4; 4, 0]` (`wrongSign_covariantDerivative_value`),
+  while the correct sign gives `0 = g (D_0 ω) g†` (`covariantDerivative_rotFrame_zero`).
+* `fieldStrength_rotFrame`: result 2 instantiated at the non-constant `rotFrame`, so the
+  hypotheses (analytic, unitary at every `x`) are met by a genuinely `x`-dependent gauge.
 
-## What is NOT proved here (scope limits)
+## Why this matters
+
+Gauge covariance is the defining property of a Yang–Mills field strength: the local
+frame of the internal space is unobservable, so physical quantities built from `F`
+(the energy density `tr F²`, the action) must not depend on it. With
+`AdjointRep.eq_trivial` the older theorem covers only the identity adjoint action; here
+the law holds for every analytic `U(n)`-valued frame change, including non-commuting,
+`x`-dependent ones.
+
+## Where it breaks
 
 * **Analytic gauge functions only.** `GaugeField.smooth` is `ContDiff ℝ ⊤`, and in
   current Mathlib `⊤ : WithTop ℕ∞` is `ω` (analytic), so `g` must be analytic for `A'`
@@ -138,20 +162,26 @@ The algebraic hinge is isolated as two ring identities, `fieldStrength_conj_core
 * **Flat, local, one frame.** Everything is on `ℝ⁴` in a single global trivialisation;
   no principal bundle, no patching, no global topology (`Curvature.lean` and the
   `FiberBundle` modules are not touched).
-* **`gl(n, ℂ)`-valued fields.** `GaugeField (Matrix (Fin n) (Fin n) ℂ)` allows any
-  complex matrix, not only anti-Hermitian (`u(n)`) or traceless (`su(n)`) ones. The
-  covariance laws hold on all of it; preservation of `u(n)` by the transformation is
-  not stated here (the in-tree `BaseUnitaryFrame.gaugeForm_anti` in
-  `NormedBaseFrame.lean` proves it for the same formula on `OpenBaseConnection`).
+* **`gl(n, ℂ)`-valued fields.** `GaugeField (Matrix (Fin n) (Fin n) ℂ)` allows any complex
+  matrix, not only anti-Hermitian (`u(n)`) or traceless (`su(n)`) ones. The covariance
+  laws hold on all of it; preservation of `u(n)` by the transformation is not stated here
+  (the in-tree `BaseUnitaryFrame.gaugeForm_anti` in `NormedBaseFrame.lean` proves it for
+  the same formula on `OpenBaseConnection`).
 * **Norm choice.** The matrix statements use the ℓ²-operator norm instance. `fderiv`
   values do not depend on the norm mathematically (all norms on a finite-dimensional
   space are equivalent), but a caller must open the same scoped instance to apply the
-  matrix theorems verbatim; the generic `𝔸` theorems work under any instance.
+  matrix theorems verbatim; the generic theorems take the normed algebra as a parameter.
 * **The older theorem is untouched.** `fieldStrength_gauge_covariant` and
   `yangMillsAction_gauge_invariant` keep their names and statements; relabelling them
   is a separate decision.
 * The action invariance is a statement about the in-tree `yangMillsAction`, which
   integrates over all of `ℝ⁴`; it says nothing about finiteness of the action.
+* Not stated: the group-action law (transforming by `g₁` then `g₂` equals transforming
+  by `g₂ g₁`), the law `D_{A'}(g ψ) = g (D_A ψ)` for fundamental-representation matter
+  fields, and any statement about which `x`-dependent gauge functions exist beyond the
+  explicit `rotFrame`.
+
+Provenance: session 1062 worker task claude-yang-mills-matrix-gauge-covariance-2026-11-16.
 -/
 
 set_option autoImplicit false
@@ -470,7 +500,8 @@ theorem unitaryGaugeTransform_const (g₀ : 𝔸) (M : Fin 4 → 𝔸) :
 
 /-- **Mutant transformation** with the sign of the inhomogeneous term flipped,
 `A''_μ = g A_μ g† + (∂_μ g) g†`. It is still a `GaugeField` (same smoothness proof as
-`unitaryGaugeTransform`); `wrongSign_not_covariant` shows it is not covariant. -/
+`unitaryGaugeTransform`); `wrongSign_not_covariant` exhibits an explicit `x`-dependent
+`SU(2)` gauge function at which this transform violates the covariant-derivative law. -/
 def wrongSignGaugeTransform (g : (Fin 4 → ℝ) → 𝔸) (hg : ContDiff ℝ ⊤ g)
     (A : GaugeField 𝔸) : GaugeField 𝔸 where
   toFun := fun x μ => g x * A.toFun x μ * star (g x) +
@@ -750,7 +781,155 @@ theorem wrongSign_not_covariant :
 
 end SU2Controls
 
-end PhysProof.YangMillsMatrixGauge
+/-! ## Instantiation checks -/
 
-#print axioms PhysProof.YangMillsMatrixGauge.fieldStrength_matrixGaugeTransform
-#print axioms PhysProof.YangMillsMatrixGauge.yangMillsAction_matrixGauge_invariant
+section Checks
+
+open scoped Matrix Matrix.Norms.L2Operator
+
+/-- The trace invariant on the `SU(2)` control: `F'_{01} = −F_{01}`, and
+`tr(F'_{01} F'_{01}) = tr(F_{01} F_{01})` through the theorem. -/
+example (x : Fin 4 → ℝ) :
+    Matrix.trace
+        (fieldStrength ringBracket (matrixGaugeTransform (fun _ => isx) contDiff_const su2Field)
+            x 0 1 *
+          fieldStrength ringBracket (matrixGaugeTransform (fun _ => isx) contDiff_const su2Field)
+            x 0 1) =
+      Matrix.trace (fieldStrength ringBracket su2Field x 0 1 *
+        fieldStrength ringBracket su2Field x 0 1) :=
+  trace_fieldStrength_mul_gauge_invariant contDiff_const (fun _ => isx_mem_unitaryGroup) _ x 0 1 0 1
+
+/-- The action is invariant under the `x`-dependent rotating frame, for every field and
+every coupling. -/
+example (A : GaugeField (Matrix (Fin 2) (Fin 2) ℂ)) :
+    yangMillsAction ringBracket (traceForm 2) 1 one_pos
+        (matrixGaugeTransform rotFrame rotFrame_contDiff A) =
+      yangMillsAction ringBracket (traceForm 2) 1 one_pos A :=
+  yangMillsAction_matrixGauge_invariant rotFrame_contDiff rotFrame_mem_unitaryGroup A 1 one_pos
+
+end Checks
+
+#check @fieldStrength_unitaryGaugeTransform
+#check @covariantDerivative_unitaryGauge
+#check @fieldStrength_matrixGaugeTransform
+#check @covariantDerivative_matrixGauge
+#check @trace_fieldStrength_mul_gauge_invariant
+#check @yangMillsAction_matrixGauge_invariant
+#check @fieldStrength_su2_transform_ne
+#check @not_covariant_without_unitarity
+#check @sign_mutant_core_fails
+#check @wrongSign_not_covariant
+
+assert_no_sorry fieldStrength_conj_core
+assert_no_sorry covariant_conj_core
+assert_no_sorry ringBracket
+assert_no_sorry ringBracket_apply
+assert_no_sorry ringBracket_eq_lie
+assert_no_sorry fderiv_mul_apply_eq
+assert_no_sorry unitaryGaugeTransform
+assert_no_sorry unitaryGaugeTransform_toFun
+assert_no_sorry fderiv_star_of_unitary
+assert_no_sorry fderiv_conj_apply
+assert_no_sorry fderiv_unitaryGaugeTransform_apply
+assert_no_sorry fieldStrength_unitaryGaugeTransform
+assert_no_sorry covariantDerivative_unitaryGauge
+assert_no_sorry matrixGaugeTransform
+assert_no_sorry matrixGaugeTransform_toFun
+assert_no_sorry fieldStrength_matrixGaugeTransform
+assert_no_sorry covariantDerivative_matrixGauge
+assert_no_sorry trace_fieldStrength_mul_gauge_invariant
+assert_no_sorry traceForm
+assert_no_sorry traceForm_apply
+assert_no_sorry yangMillsAction_matrixGauge_invariant
+assert_no_sorry constGaugeField
+assert_no_sorry fieldStrength_const
+assert_no_sorry unitaryGaugeTransform_const
+assert_no_sorry wrongSignGaugeTransform
+assert_no_sorry wrongSignGaugeTransform_toFun
+assert_no_sorry isx
+assert_no_sorry isy
+assert_no_sorry isz
+assert_no_sorry isx_mem_specialUnitaryGroup
+assert_no_sorry isx_mem_unitaryGroup
+assert_no_sorry isx_isz_mem_su2
+assert_no_sorry su2Field
+assert_no_sorry fieldStrength_su2Field
+assert_no_sorry fieldStrength_su2_transform_eq_neg
+assert_no_sorry fieldStrength_su2_transform_ne
+assert_no_sorry twoId
+assert_no_sorry star_twoId
+assert_no_sorry twoId_not_mem_unitaryGroup
+assert_no_sorry not_covariant_without_unitarity
+assert_no_sorry twoId_transform_values
+assert_no_sorry wrongSignCore
+assert_no_sorry wrongSignCore_value
+assert_no_sorry sign_mutant_core_fails
+assert_no_sorry rotFrame
+assert_no_sorry rotFrame_contDiff
+assert_no_sorry rotFrame_mem_specialUnitaryGroup
+assert_no_sorry rotFrame_mem_unitaryGroup
+assert_no_sorry rotFrame_zero
+assert_no_sorry rotFrame_nonconstant
+assert_no_sorry fderiv_rotFrame_zero
+assert_no_sorry fieldStrength_rotFrame
+assert_no_sorry covariantDerivative_rotFrame_zero
+assert_no_sorry wrongSign_covariantDerivative_value
+assert_no_sorry wrongSign_not_covariant
+
+assert_pure_kernel fieldStrength_conj_core
+assert_pure_kernel covariant_conj_core
+assert_pure_kernel ringBracket
+assert_pure_kernel ringBracket_apply
+assert_pure_kernel ringBracket_eq_lie
+assert_pure_kernel fderiv_mul_apply_eq
+assert_pure_kernel unitaryGaugeTransform
+assert_pure_kernel unitaryGaugeTransform_toFun
+assert_pure_kernel fderiv_star_of_unitary
+assert_pure_kernel fderiv_conj_apply
+assert_pure_kernel fderiv_unitaryGaugeTransform_apply
+assert_pure_kernel fieldStrength_unitaryGaugeTransform
+assert_pure_kernel covariantDerivative_unitaryGauge
+assert_pure_kernel matrixGaugeTransform
+assert_pure_kernel matrixGaugeTransform_toFun
+assert_pure_kernel fieldStrength_matrixGaugeTransform
+assert_pure_kernel covariantDerivative_matrixGauge
+assert_pure_kernel trace_fieldStrength_mul_gauge_invariant
+assert_pure_kernel traceForm
+assert_pure_kernel traceForm_apply
+assert_pure_kernel yangMillsAction_matrixGauge_invariant
+assert_pure_kernel constGaugeField
+assert_pure_kernel fieldStrength_const
+assert_pure_kernel unitaryGaugeTransform_const
+assert_pure_kernel wrongSignGaugeTransform
+assert_pure_kernel wrongSignGaugeTransform_toFun
+assert_pure_kernel isx
+assert_pure_kernel isy
+assert_pure_kernel isz
+assert_pure_kernel isx_mem_specialUnitaryGroup
+assert_pure_kernel isx_mem_unitaryGroup
+assert_pure_kernel isx_isz_mem_su2
+assert_pure_kernel su2Field
+assert_pure_kernel fieldStrength_su2Field
+assert_pure_kernel fieldStrength_su2_transform_eq_neg
+assert_pure_kernel fieldStrength_su2_transform_ne
+assert_pure_kernel twoId
+assert_pure_kernel star_twoId
+assert_pure_kernel twoId_not_mem_unitaryGroup
+assert_pure_kernel not_covariant_without_unitarity
+assert_pure_kernel twoId_transform_values
+assert_pure_kernel wrongSignCore
+assert_pure_kernel wrongSignCore_value
+assert_pure_kernel sign_mutant_core_fails
+assert_pure_kernel rotFrame
+assert_pure_kernel rotFrame_contDiff
+assert_pure_kernel rotFrame_mem_specialUnitaryGroup
+assert_pure_kernel rotFrame_mem_unitaryGroup
+assert_pure_kernel rotFrame_zero
+assert_pure_kernel rotFrame_nonconstant
+assert_pure_kernel fderiv_rotFrame_zero
+assert_pure_kernel fieldStrength_rotFrame
+assert_pure_kernel covariantDerivative_rotFrame_zero
+assert_pure_kernel wrongSign_covariantDerivative_value
+assert_pure_kernel wrongSign_not_covariant
+
+end PhysProof.YangMillsMatrixGauge
