@@ -103,8 +103,8 @@ Cassini (LLR) 1σ interval the library records, and the Brans–Dicke value
   `γ = 999999/999998 ∈ [0.999998, 1.000044]` although `ω < 499998`.
 * `bransDicke_omega_threshold_sharp`: `ω = 499998` is in and `499997` is out at 1σ;
   `39998` is in and `39997` is out at 2σ.
-* `bransDicke_forty_thousand_two_sigma_only`: `ω = 40000` passes 2σ and fails 1σ, so the
-  round figure `ω > 4 × 10⁴` is a 2σ statement about these numbers.
+* `bransDicke_forty_thousand_two_sigma_only`: `ω = 40000` passes 2σ and fails 1σ, so for
+  these numbers the round threshold `4 × 10⁴` matches the 2σ interval, not the 1σ one.
 * `without_lapse_gamma_not_mem_cassini`: dropping Schwarzschild's `1/f` from `g_ρρ` forces
   `γ = 0` (`SchwarzschildPPN.isotropic_grr_without_lapse_gamma_iff`), which the Cassini
   interval excludes.
@@ -128,10 +128,11 @@ scalar-tensor alternative.
   (Schwarzschild 1916), not solved from Einstein's equations; the PPN identification
   `−g_tt = 1 − 2U + 2βU² + …`, `g_ij = (1 + 2γU)δ_ij + …` with `U = M/ρ` in the standard
   gauge is **cited** (Will 2014). The `u → 0⁺` γ theorem is a statement about
-  `B(u) = (1 + u/2)⁴`; that `B` is the Schwarzschild spatial factor is
-  `SchwarzschildPPN.isotropic_spatial_conformal`. Its `g_θθ/ρ²` reading is fixed by the
-  chart alone; the Schwarzschild input enters through `g_ρρ`, which is why part A states the
-  `ρ → ∞` γ tie on `g_ρρ`.
+  `B(u) = (1 + u/2)⁴`. On the exterior `B(M/ρ)` equals both `g_θθ/ρ² = (r/ρ)²`, which the
+  chart `r = ρ(1 + M/(2ρ))²` fixes alone, and `g_ρρ = (dr/dρ)²/f`, which carries
+  Schwarzschild's `g_rr = 1/f` (`SchwarzschildPPN.isotropic_spatial_conformal`). The
+  Schwarzschild input therefore enters the γ tie through `g_ρρ`, which is why part A also
+  states the `ρ → ∞` γ tie on `g_ρρ`.
 * The Brans–Dicke formula `γ = (1 + ω)/(2 + ω)` is **cited** (Brans–Dicke 1961; Will 2014),
   not derived from the Brans–Dicke field equations. Brans–Dicke also has `β = 1`, so LLR's
   `β` interval puts no bound on `ω`; no theorem here is stated about it.
@@ -337,8 +338,9 @@ theorem bransDickeGamma_eq (ω : ℝ) (hω : 2 + ω ≠ 0) :
   field_simp
   ring
 
-/-- For `ω > −2`, `γ(ω) < 1`: Brans–Dicke in this range always predicts less light
-    bending and Shapiro delay than the Schwarzschild value. -/
+/-- For `ω > −2`, `γ(ω) < 1`. Through the cited PPN factor `(1 + γ)/2` of light deflection
+    and Shapiro delay (not formalised here), Brans–Dicke in this range predicts less of both
+    than the Schwarzschild value `γ = 1`. -/
 theorem bransDickeGamma_lt_one (ω : ℝ) (hω : -2 < ω) : bransDickeGamma ω < 1 := by
   have h2 : 0 < 2 + ω := by linarith
   rw [bransDickeGamma, div_lt_one h2]
@@ -347,7 +349,8 @@ theorem bransDickeGamma_lt_one (ω : ℝ) (hω : -2 < ω) : bransDickeGamma ω <
 /-- **Cassini 1σ bound on the Brans–Dicke coupling, exact.** For `−2 < ω`:
     `γ(ω) ∈ ppn_gamma.interval ↔ 499998 ≤ ω`, i.e. `2 + ω ≥ 500000`, because the encoded
     lower edge is `0.999998 = 1 − 1/500000`. The upper edge `1.000044` never binds here
-    (`bransDickeGamma_lt_one`). The ghost-free range `ω > −3/2` lies inside `ω > −2`. -/
+    (`bransDickeGamma_lt_one`). The range `ω > −3/2` in which the Brans–Dicke scalar has
+    positive kinetic energy (cited, not formalised) lies inside `ω > −2`. -/
 theorem bransDickeGamma_mem_cassini_iff (ω : ℝ) (hω : -2 < ω) :
     bransDickeGamma ω ∈ ppn_gamma.interval ↔ 499998 ≤ ω := by
   have h2 : 0 < 2 + ω := by linarith
@@ -489,8 +492,9 @@ theorem bransDicke_omega_threshold_sharp :
   · rw [bransDickeGamma_mem_cassiniTwoSigma_iff _ (by norm_num)]
     norm_num
 
-/-- **Control: `ω = 40000` passes 2σ and fails 1σ.** The round figure `ω > 4 × 10⁴` is a
-    `2σ` statement about these encoded numbers; read as a 1σ statement it is false. -/
+/-- **Control: `ω = 40000` passes 2σ and fails 1σ.** For these encoded numbers the round
+    threshold `4 × 10⁴` matches the `2σ` interval (`2 + ω ≥ 40000`); a 1σ reading of it is
+    false. -/
 theorem bransDicke_forty_thousand_two_sigma_only :
     bransDickeGamma 40000 ∈ cassiniTwoSigma ∧ bransDickeGamma 40000 ∉ ppn_gamma.interval := by
   refine ⟨?_, ?_⟩
