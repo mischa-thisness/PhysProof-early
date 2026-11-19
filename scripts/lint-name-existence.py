@@ -76,8 +76,22 @@ stdout the scan prints the text report, the one-line `--summary`, or, with
 finding, count or exit code. `--report` applies to the whole-tree scan only:
 `--check-records` and `--self-test` write no report.
 
-Exit codes: 0 clean (or advisory-only), 1 on any critical finding under
-`--strict`. Stdlib only.
+Exit codes:
+
+* 0: clean or advisory-only, and a whole-tree scan with critical findings
+  when `--strict` is absent.
+* 1: a whole-tree scan with any critical finding under `--strict`; any
+  fabricated citation under `--check-records`, with or without `--strict`;
+  any `--self-test` failure. A `--report` directory the user may not write to
+  is not checked in advance: the write fails after the scan, with a traceback
+  and exit 1.
+* 2: a usage error, reported by argparse before any scan. On the whole-tree
+  scan this includes a `--report` that is empty, names an existing directory
+  (a symlink to a directory is not refused: the atomic rename replaces the
+  link with the report, as it always has), or lies in a directory that does
+  not exist.
+
+Stdlib only.
 """
 
 from __future__ import annotations
@@ -1312,8 +1326,11 @@ def main() -> int:
                     help="exit 1 when any critical finding survives the allowlist")
     ap.add_argument("--summary", action="store_true", help="one-line output")
     ap.add_argument("--json", action="store_true",
-                    help="emit the JSON report on stdout instead of the text "
-                         "report (whole-tree scan and --check-records)")
+                    help="print the result as JSON on stdout instead of text: "
+                         "on the whole-tree scan, the report object it also "
+                         "writes to --report; under --check-records, the "
+                         "citation check's result (findings and counts); "
+                         "ignored by --self-test")
     ap.add_argument("--report", metavar="PATH", default=REPORT,
                     help="where the whole-tree scan writes its JSON report "
                          f"(default: {os.path.relpath(REPORT, ROOT)}); point it "
@@ -1358,10 +1375,19 @@ def main() -> int:
                 )
         return 1 if rec["findings"] else 0
 
+    # Fail before the scan, not after it: a scan costs seconds to minutes, and
+    # the atomic write (tmp file + os.replace) fails on each input refused
+    # here. os.replace cannot put a file over a directory (IsADirectoryError).
+    # An empty string resolves to the working directory, which the directory
+    # check would refuse too; its own check names the actual mistake. A
+    # symlink to a directory passes: os.replace swaps the link itself for the
+    # report, which succeeds, so refusing it would change a run that works.
+    if args.report == "":
+        ap.error("--report: the path is empty")
     report_path = os.path.abspath(args.report)
+    if os.path.isdir(report_path) and not os.path.islink(report_path):
+        ap.error(f"--report: names a directory, not a file: {report_path}")
     if not os.path.isdir(os.path.dirname(report_path)):
-        # Fail before the scan, not after it: the atomic write needs the
-        # directory to exist, and a scan costs seconds to minutes.
         ap.error(f"--report: directory does not exist: {os.path.dirname(report_path)}")
 
     res = scan(verbose=args.verbose)
