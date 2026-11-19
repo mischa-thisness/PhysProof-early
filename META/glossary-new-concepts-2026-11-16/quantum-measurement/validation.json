@@ -1,0 +1,358 @@
+{
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "existing_entries": 637,
+ "new_entries": 3,
+ "checks": {
+  "ids-are-new": {
+   "ok": true,
+   "detail": {
+    "existing_overlap": [],
+    "sibling_overlap": []
+   }
+  },
+  "match-term-collisions": {
+   "ok": true,
+   "detail": {
+    "collisions": [],
+    "duplicates": [],
+    "terms_checked": 24
+   }
+  },
+  "audit-entries-introduced-errors": {
+   "ok": true,
+   "detail": {
+    "introduced": [],
+    "baseline_errors_environment_only": 3200,
+    "combined_match_terms": 1633,
+    "baseline_match_terms": 1616
+   }
+  },
+  "fragments-count-as-evidence-bound": {
+   "ok": true,
+   "detail": {
+    "bound": [
+     "povm",
+     "trace-distance-helstrom",
+     "holevo-quantity"
+    ]
+   }
+  },
+  "review-freshness": {
+   "ok": true,
+   "detail": {
+    "povm": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "trace-distance-helstrom": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "holevo-quantity": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    }
+   }
+  },
+  "snapshots-equal-base": {
+   "ok": true,
+   "detail": []
+  },
+  "popup-definition": {
+   "ok": true,
+   "detail": {
+    "povm": 1522,
+    "trace-distance-helstrom": 1692,
+    "holevo-quantity": 1620
+   }
+  },
+  "popup-length-within-base-range": {
+   "ok": true,
+   "detail": {
+    "base_max": 1720,
+    "base_median": 531,
+    "base_p99": 1500,
+    "new": {
+     "povm": 1522,
+     "trace-distance-helstrom": 1692,
+     "holevo-quantity": 1620
+    }
+   }
+  },
+  "semantic-links": {
+   "ok": true,
+   "detail": []
+  },
+  "code-names-resolve": {
+   "ok": true,
+   "detail": {
+    "unresolved": [],
+    "code_spans_checked": 37
+   }
+  },
+  "prose-module-mentions-bound": {
+   "ok": true,
+   "detail": []
+  },
+  "external-citations-fetched": {
+   "ok": true,
+   "detail": []
+  },
+  "dependency-files-match-findings": {
+   "ok": true,
+   "detail": {
+    "manifest_pin": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+    "files": {
+     "QuantumInfo/Finite/POVM.lean": {
+      "sha256_ok": true,
+      "text_ok": true,
+      "in_receipt_findings": true
+     },
+     "QuantumInfo/Finite/Distance/TraceDistance.lean": {
+      "sha256_ok": true,
+      "text_ok": true,
+      "in_receipt_findings": true
+     },
+     "QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean": {
+      "sha256_ok": true,
+      "text_ok": true,
+      "in_receipt_findings": true
+     },
+     "QuantumInfo/Finite/Entropy/VonNeumann.lean": {
+      "sha256_ok": true,
+      "text_ok": true,
+      "in_receipt_findings": true
+     },
+     "QuantumInfo/Finite/Entropy/SSA.lean": {
+      "sha256_ok": true,
+      "text_ok": true,
+      "in_receipt_findings": true
+     }
+    }
+   }
+  },
+  "coverage-proposal": {
+   "ok": true,
+   "detail": {
+    "added_errors": [],
+    "hard_errors_before": 0,
+    "hard_errors_after": 0
+   }
+  },
+  "mutation-controls-all-rejected": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "coverage_proposal": {
+  "source_domain": "PhysProof/Foundations/QuantumDarwinism",
+  "terms_after": [
+   "quantum-darwinism",
+   "einselection-pointer-states",
+   "spectrum-broadcast-structure",
+   "redundancy",
+   "objectivity-bound",
+   "povm",
+   "trace-distance-helstrom",
+   "holevo-quantity"
+  ],
+  "scope_unchanged": "Redundant environmental records and operational objectivity bounds."
+ },
+ "controls": [
+  {
+   "name": "collision-mutant: add 'projective measurement' (owned by observable-measurement) to povm",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "ambiguous-match-term",
+     "term": "observable-measurement, povm",
+     "detail": "projective measurement"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "wording-mutant: trace-distance 'equal-prior' -> 'general-prior' after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "matching-mutant: add 'accessible information' to holevo-quantity after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "receipt-tamper-mutant: povm receipt disposition edited after hashing (clean copy first)",
+   "expected": "rejected",
+   "observed": {
+    "clean_copy_ok": true,
+    "tampered": [
+     "authored review receipt changed",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+     "source snapshot differs from authored evidence: lake-manifest.json",
+     "source snapshots must cover every authored local source",
+     "review source lacks authored evidence: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+     "review source lacks authored evidence: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+     "review source lacks authored evidence: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+     "review source lacks authored evidence: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+     "review source lacks authored evidence: lake-manifest.json",
+     "review source lacks authored evidence: https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf",
+     "review source lacks authored evidence: https://en.wikipedia.org/wiki/POVM"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "source-drift-mutant: change the Helstrom effect projLE -> projLT in FiniteQuantumRecordDiscrimination.lean",
+   "expected": "rejected",
+   "observed": [
+    "source changed: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "dependency-pin-mutant: move the quantumInfo pin in lake-manifest.json; all three reviews must go stale",
+   "expected": "rejected",
+   "observed": {
+    "povm": [
+     "source changed: lake-manifest.json"
+    ],
+    "trace-distance-helstrom": [
+     "source changed: lake-manifest.json"
+    ],
+    "holevo-quantity": [
+     "source changed: lake-manifest.json"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "unbound-mention-mutant: drop lake-manifest.json from the povm snapshots ('Lean-QuantumInfo' unbound)",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "povm",
+     "mention": "QuantumInfo",
+     "needs_bound_source_matching": "lake-manifest.json"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "unbound-name-mutant: drop ObjectivitySharpness.lean from holevo-quantity (hHolevo must not resolve)",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "holevo-quantity",
+     "name": "hHolevo"
+    },
+    {
+     "entry": "holevo-quantity",
+     "name": "redundancy_le_of_capacity_classical"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent traceDistance_le_two in trace-distance-helstrom",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "trace-distance-helstrom",
+     "name": "traceDistance_le_two"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "semantic-mutant: 'projective measurement' linked to #povm",
+   "expected": "rejected",
+   "observed": [
+    [
+     "projective measurement",
+     "povm",
+     "observable-measurement",
+     "high"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "length-mutant: repeat the trace-distance scope paragraph (popup must exceed the base maximum)",
+   "expected": "rejected",
+   "observed": {
+    "chars": 2304,
+    "base_max": 1720
+   },
+   "rejected": true
+  },
+  {
+   "name": "markup-mutant: remove the holevo-quantity entry-definition paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "definition-count",
+     "term": "holevo-quantity",
+     "detail": "expected exactly one nonempty entry-definition paragraph"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "citation-mutant: add an unfetched DOI link to holevo-quantity",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "holevo-quantity",
+     "unfetched": "https://doi.org/10.0000/unfetched"
+    },
+    {
+     "entry": "holevo-quantity",
+     "identifier": "10.0000/unfetched\\\""
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "coverage-order-mutant: merge the domain proposal without inserting the fragments",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "missing-required-concept",
+     "detail": "PhysProof/Foundations/QuantumDarwinism",
+     "term": "povm"
+    },
+    {
+     "code": "missing-required-concept",
+     "detail": "PhysProof/Foundations/QuantumDarwinism",
+     "term": "trace-distance-helstrom"
+    },
+    {
+     "code": "missing-required-concept",
+     "detail": "PhysProof/Foundations/QuantumDarwinism",
+     "term": "holevo-quantity"
+    }
+   ],
+   "rejected": true
+  }
+ ],
+ "corpus_reach": {
+  "povm": 88,
+  "trace-distance-helstrom": 7,
+  "holevo-quantity": 12
+ },
+ "corpus_files": 1508,
+ "failures": []
+}

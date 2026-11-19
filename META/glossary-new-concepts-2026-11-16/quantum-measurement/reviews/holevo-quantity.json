@@ -1,0 +1,98 @@
+{
+ "id": "holevo-quantity",
+ "entry": {
+  "id": "holevo-quantity",
+  "title": "Holevo quantity (Holevo χ) and the Holevo bound",
+  "category": {
+   "id": "sec-infocs",
+   "title": "Information & computation"
+  },
+  "aliases": [
+   "Holevo chi",
+   "Holevo information",
+   "accessible information",
+   "Holevo's theorem"
+  ],
+  "match_terms": [
+   "Holevo quantity",
+   "Holevo information",
+   "Holevo bound",
+   "Holevo’s theorem",
+   "Holevo's theorem",
+   "Holevo χ"
+  ],
+  "code_terms": [
+   "holevoInformation",
+   "measuredInformation"
+  ],
+  "html": "<p class=\"entry-definition\">For an ensemble preparing $\\rho_i$ with probability $p_i$, the <strong>Holevo quantity</strong> is $\\chi=S\\big(\\sum_ip_i\\rho_i\\big)-\\sum_ip_iS(\\rho_i)$, with $S$ the <a href=\"#vn-entropy\">von Neumann entropy</a>; it is the quantum <a href=\"#mutual-information\">mutual information</a> between label and system in $\\sum_ip_i|i\\rangle\\langle i|\\otimes\\rho_i$. <strong>Holevo’s theorem</strong>: the classical mutual information between the label and the outcome of any measurement is at most $\\chi$, which is itself at most $\\log d$ in dimension $d$.</p>\n<p class=\"entry-scope\">PhysProof defines <code>holevoInformation</code> for finite ensembles in nats and proves it equals the cq mutual information (<code>cq_mutualInfo_eq_holevo</code>). For every finite POVM the label–outcome information $I$ obeys $0\\le I\\le\\chi\\le H(p)$, with $H(p)$ the prior’s <a href=\"#shannon-entropy\">Shannon entropy</a> (<code>measuredInformation_bounds</code>; the Holevo step uses an explicit dilation and the dependency’s strong subadditivity). Accessible information is not defined. The top end is characterized: $\\chi=H(p)$, equivalently some POVM reads out $H(p)$, exactly when records with nonzero prior have orthogonal supports (<code>cq_mutualInfo_eq_pointerEntropy_iff</code>, <code>exists_saturating_povm_iff</code>). When a measurement attains $\\chi$ itself is not characterized. The <code>hHolevo</code> premise of <code>redundancy_le_of_capacity_classical</code> is an assumed profile inequality, not this theorem.</p>\n<!--P:holevo-quantity--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A sender writes a message by choosing which state to prepare. The Holevo quantity is how much the uncertainty of the mixture drops once the label is known, and Holevo’s theorem says no reading of the system recovers more than that drop: a qubit is a one-page letter that carries at most one bit. The picture hides that the best reading can fall short of the bound and that the bound does not name the best reading. Fidelity: 72/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> Two orthogonal qubit records with equal priors have $\\chi=\\ln2$; choosing a $Z$ or $X$ readout by a fair coin extracts only $\\tfrac12\\ln2$ (<code>halfZX_information_control</code>).</p>\n<p class=\"entry-references\">Source review: <code>FiniteQuantumHolevoSaturation.lean</code>, <code>FiniteQuantumPOVMInformation.lean</code>, <code>ObjectivitySharpness.lean</code>; <a href=\"https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf\" target=\"_blank\" rel=\"noopener\">Watrous, TQI ch. 5</a>; <a href=\"https://en.wikipedia.org/wiki/Holevo%27s_theorem\" target=\"_blank\" rel=\"noopener\">Holevo’s theorem</a>.</p><p>Related: <a href=\"#quantum-darwinism\">quantum Darwinism</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+   "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+   "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from what is not formalized."
+  },
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+   "sources": [
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+    "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+    "lake-manifest.json",
+    "https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf",
+    "https://en.wikipedia.org/wiki/Holevo%27s_theorem"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements, docstrings and module headers at the recorded revision, of the Lean-QuantumInfo dependency files at the revision pinned in lake-manifest.json (read from the local package checkout), plus the external pages fetched on 2026-11-18 for the general definitions. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+    "sha256_if_local": "de6d6102fb28974c1a351250f9006747bde0e1a5ee3a4e07bace5c451156d191",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; ensembleMean (line 114); cq_entropy (line 332); holevoInformation (line 339); cq_mutualInfo_eq_holevo (line 342); cq_mutualInfo_le_pointerEntropy (line 350); cq_mutualInfo_eq_pointerEntropy_iff (line 420); cq_saturation_iff_perfect_readout (line 430); noncommuting_information_control (line 542)",
+    "supports": "holevoInformation p rho = S(ensembleMean) - sum p_i S(rho_i) (natural log); equals qMutualInfo of the cq state; at most Hs p; equality with Hs p iff pairwise products of active records vanish. Header: saturation means chi equals pointer entropy; it does not mean accessible information merely attains chi."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+    "sha256_if_local": "982f1d4920a9ecc4c7e6931a9bca83e5883a29527fc399a7117487bf8f9dbbdb",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; measuredInformation (line 234); measuredInformation_le_holevo (line 276); measuredInformation_bounds (line 286); measuredInformation_shannon (line 331); exists_saturating_povm_iff (line 391); halfZX (line 483); halfZX_information_control (line 577); noisy_information_control (line 619); noncommuting_povm_control (line 668)",
+    "supports": "measuredInformation = qMutualInfo of the label-outcome readout state = Shannon mutual information of the Born joint law; Holevo bound for every finite POVM via povmDilation and qMutualInfo_strong_subadditivity; existence of a POVM reading out Hs p iff active records are orthogonal. Controls: halfZX on orthogonal qubit records gives log 2 / 2 versus chi = log 2; coordinatePOVM attains chi < Hs p on commuting noisy records; every POVM gives < log 2 on the noncommuting pair. Header: finite ensemble theorem, not a general CPTP data-processing or optimizer theorem."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean",
+    "sha256_if_local": "b95faa466b0eba08799f921f7d2e390ada78e08b5f63d3a63cb301add87b7eb0",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; redundancy_le_of_capacity_classical (line 143); hHolevo (line 157)",
+    "supports": "hHolevo is a hypothesis I(S:F) <= S(rho_F) on proper fragments of an abstract QDarwinismSetup profile, called the Holevo classicality premise; it is assumed, not derived from the theorem."
+   },
+   {
+    "path_or_url": "lake-manifest.json",
+    "sha256_if_local": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "entry quantumInfo rev 9eed7dc (line 8)",
+    "supports": "Pins the quantumInfo package at revision 9eed7dc0387f, which supplies Sᵥₙ, qMutualInfo and qMutualInfo_strong_subadditivity (see findings)."
+   },
+   {
+    "path_or_url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "Section 5.3.3: accessible information eq. 5.248, Theorem 5.47; Holevo information eqs. 5.257-5.262; Theorem 5.49 (Holevo's theorem); eq. 5.277",
+    "supports": "chi as I(X:Y) of the cq state and as S(mean) - sum p S(rho); I_acc <= chi; chi <= log dim."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Holevo%27s_theorem",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "Statement (Setting; Precise statement)",
+    "supports": "Holevo information chi(eta) = S(sum p rho) - sum p S(rho); accessible information is bounded by chi; no general formula for accessible information."
+   }
+  ],
+  "findings": "New entry. The definition follows Watrous Section 5.3.3 and the fetched Holevo's theorem page (Watrous uses base-2 logarithms; PhysProof uses natural logarithms, stated as nats). The work item's phrase 'the bound those modules prove saturated' is refined: the modules characterize when chi reaches the pointer entropy H(p) (and when some POVM reads out H(p)), not when a measurement attains chi; one commuting instance (noisy_information_control) attains chi, and no theorem relates commutativity to attaining chi. Accessible information (a supremum over measurements) is not defined in the tree (grep). The library also uses 'Holevo' for the hHolevo classicality premise of ObjectivitySharpness.lean (an assumed inequality on an abstract profile) and for the validation band holevo_qubit_bound in PhysProof/Validation/InformationTheoryBenchmarksTest.lean (a textbook value with a recorded citation defect, not cited on the page); the entry separates the first and omits the second. Kernel purity of measuredInformation_le_holevo rests on the assert_pure_kernel guard in the source, not on a fresh check in this review. Dependency files read from the local package checkout at the lake-manifest.json pin 9eed7dc0387f29f24f6f746163d4d9613de0c680: .lake/packages/quantumInfo/QuantumInfo/Finite/Entropy/VonNeumann.lean (sha256 9e1fd24732caf9752bed82a5dd2ef2cdcb1fd56e225b460e41effb1c927adac0): Sᵥₙ (line 70) is the Shannon entropy Hₛ of the spectrum (natural log via negMulLog); qMutualInfo (line 78) = S(A) + S(B) - S(AB); .lake/packages/quantumInfo/QuantumInfo/Finite/Entropy/SSA.lean (sha256 ef63c6d8a577a59b44b02a44d4dd1ef784e5da411430e301811b5eb6e1edc017): qMutualInfo_strong_subadditivity (line 1338); the file contains no `sorry` token.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}

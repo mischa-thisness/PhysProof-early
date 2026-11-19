@@ -1,0 +1,107 @@
+{
+ "id": "povm",
+ "entry": {
+  "id": "povm",
+  "title": "POVM (positive operator-valued measure)",
+  "category": {
+   "id": "sec-phys-found",
+   "title": "Physical foundations"
+  },
+  "aliases": [
+   "generalized quantum measurement",
+   "positive operator-valued measure",
+   "effect operators",
+   "Naimark dilation"
+  ],
+  "match_terms": [
+   "POVM",
+   "POVMs",
+   "positive operator-valued measure",
+   "positive operator-valued measures",
+   "generalized measurement",
+   "generalized measurements"
+  ],
+  "code_terms": [
+   "effectPOVM",
+   "coarsePOVM"
+  ],
+  "html": "<p class=\"entry-definition\">A <strong>POVM</strong> with finitely many outcomes is a family of positive semidefinite operators $E_x$ (effects) with $\\sum_x E_x=1$; measuring a <a href=\"#density-operator\">density operator</a> $\\rho$ gives outcome $x$ with probability $\\operatorname{tr}(\\rho E_x)$. A <a href=\"#observable-measurement\">projective measurement</a> is the case where every effect is a projection. A POVM may have more outcomes than the dimension, and Naimark’s theorem realizes it as a projective measurement on a larger space. The effects fix the outcome law, not the state after measurement.</p>\n<p class=\"entry-scope\">PhysProof uses the Lean-QuantumInfo structure <code>POVM X d</code>: a finite outcome type, a finite dimension, and <code>POVM.measure</code> for the outcome law. The quantum Darwinism modules build binary POVMs from one effect (<code>effectPOVM</code>), merge outcomes through a function (<code>coarsePOVM</code>) and prove a square-root isometric dilation whose outcome marginal is the Born law (<code>povmDilation_isometry</code>, <code>povmEmbedded_retained</code>). <code>projectiveDiscord</code> optimizes over rank-one projective bases only, not POVMs. Continuous outcome spaces are not covered.</p>\n<!--P:povm--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A POVM turns a quantum state into weighted dice: each outcome owns a positive weight operator, the weights add up to the whole, and the state sets the odds. A sharp question splits the space into perpendicular rooms; a POVM may use overlapping, blurred rooms, which can serve some tasks better. The picture leaves out what happens to the system afterwards. Fidelity: 75/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> Flip a fair coin, then measure a qubit in the $Z$ or $X$ basis: the four effects $\\tfrac12|0\\rangle\\langle0|$, $\\tfrac12|1\\rangle\\langle1|$, $\\tfrac12|{+}\\rangle\\langle{+}|$, $\\tfrac12|{-}\\rangle\\langle{-}|$ form a POVM that is neither projective nor commuting (<code>halfZX_operator_control</code>).</p>\n<p class=\"entry-references\">Source review: <code>FiniteQuantumRecordDiscrimination.lean</code>, <code>FiniteQuantumPOVMInformation.lean</code>, <code>FiniteQuantumPOVMDecoding.lean</code>, <code>FiniteQuantumProjectiveDiscord.lean</code>; <a href=\"https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf\" target=\"_blank\" rel=\"noopener\">Watrous, TQI ch. 2</a>; <a href=\"https://en.wikipedia.org/wiki/POVM\" target=\"_blank\" rel=\"noopener\">POVM</a>.</p><p>Related: <a href=\"#born-rule\">Born rule</a> · <a href=\"#cptp-map\">quantum channel</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+   "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+   "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+   "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from what is not formalized."
+  },
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+   "sources": [
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+    "lake-manifest.json",
+    "https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf",
+    "https://en.wikipedia.org/wiki/POVM"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements, docstrings and module headers at the recorded revision, of the Lean-QuantumInfo dependency files at the revision pinned in lake-manifest.json (read from the local package checkout), plus the external pages fetched on 2026-11-18 for the general definitions. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+    "sha256_if_local": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; effectPOVM (line 45); helstromPOVM (line 109); basisPOVM (line 321)",
+    "supports": "effectPOVM turns one Hermitian effect 0 <= E <= 1 into the binary POVM ![E, 1 - E] with nonnegativity and normalization proved; the module imports QuantumInfo.Finite.POVM, so POVM here is the dependency's structure."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+    "sha256_if_local": "982f1d4920a9ecc4c7e6931a9bca83e5883a29527fc399a7117487bf8f9dbbdb",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; effectRoot (line 167); povmDilation (line 182); povmDilation_isometry (line 185); povmEmbedded (line 238); povmEmbedded_retained (line 260); coordinatePOVM (line 412); uninformativePOVM (line 433); halfZX (line 483); halfZX_operator_control (line 555)",
+    "supports": "Square-root dilation V with V^H V = 1 that copies the outcome; tracing out the remnant gives the diagonal Born state (povmEmbedded_retained). halfZX: four effects (1/2) of the Z and the Hadamard-rotated basis projectors; halfZX_operator_control proves E(0,0)^2 != E(0,0) and E(0,0)E(1,0) != E(1,0)E(0,0). The module header limits the claims to finite ensembles."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+    "sha256_if_local": "d74f76c243e4b588036c1ac4aebb5818284b87c2bdb22042c96fec1adf7ac266",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; coarsePOVM (line 217)",
+    "supports": "Classical post-processing g : X -> iota of a POVM's outcomes is again a normalized POVM."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+    "sha256_if_local": "d2e0bf78c1ccc09d421ab6543b772f2aa3f2f61687e2589803885009f880ba46",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; projectiveInformation (line 110); projectiveDiscord (line 209)",
+    "supports": "Header: the optimization is over complete rank-one projective measurements, not arbitrary POVMs; projectiveDiscord docstring: no arbitrary-POVM identification."
+   },
+   {
+    "path_or_url": "lake-manifest.json",
+    "sha256_if_local": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "entry quantumInfo rev 9eed7dc (line 8)",
+    "supports": "Pins the quantumInfo package (Lean-QuantumInfo) at revision 9eed7dc0387f, whose QuantumInfo/Finite/POVM.lean defines structure POVM (X d) [Fintype X] [Fintype d] with fields mats, nonneg, normalized and POVM.measure; read from the local package checkout (see findings)."
+   },
+   {
+    "path_or_url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "Section 2.3.1, Definition 2.34 (measurement, eqs. 2.199-2.201); 'Projective measurements and Naimark's theorem': Proposition 2.40, Theorem 2.42 (Naimark), Corollary 2.43",
+    "supports": "Finite measurement = positive semidefinite operators indexed by an alphabet summing to the identity, outcome probability <mu(a), rho>; projective case; Naimark isometry A = sum sqrt(mu(a)) (x) e_a."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/POVM",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "Definition; Naimark's dilation theorem; Post-measurement state",
+    "supports": "PVMs are the special case; number of elements can exceed the dimension; the post-measurement state is not determined by the POVM itself."
+   }
+  ],
+  "findings": "New entry. The general definition follows Watrous Definition 2.34 and Theorem 2.42 and the fetched POVM page. Every PhysProof clause names a declaration in a bound source: the POVM type is the dependency's structure (finite outcome type and dimension), effectPOVM and coarsePOVM are constructions, the dilation sentence claims only the isometry and the retained Born marginal that povmDilation_isometry and povmEmbedded_retained state (not the full Naimark identity E_x = V^H (P_x (x) 1) V), and halfZX_operator_control is quoted as 'neither projective nor commuting' exactly for one effect and one pair. The projectiveDiscord clause follows the risk note of the work item (projective discord is not POVM discord). The term 'projective measurement' links to observable-measurement, which owns it. A grep of PhysProof/ at the base finds no other POVM structure: every module that names POVM uses the dependency's type (PhysProof/Bridge/QuantumInfoBridge.lean is a scaffold that references no QuantumInfo term). Dependency files read from the local package checkout at the lake-manifest.json pin 9eed7dc0387f29f24f6f746163d4d9613de0c680: .lake/packages/quantumInfo/QuantumInfo/Finite/POVM.lean (sha256 3efb33dce8470e53b878a08d516004205c9298f49843ca04a372e8edd4576aad): structure POVM (line 37: fields mats, nonneg, normalized; [Fintype X] [Fintype d]); POVM.measure (line 118: outcome x has weight inner(mats x, rho.M)).",
+  "disposition": "new-source-reviewed-concept"
+ }
+}
