@@ -1,0 +1,241 @@
+#!/bin/bash
+# lean-check-file.sh — check ONE Lean file with the lakefile's own [leanOptions].
+#
+# `lake env lean FILE` runs lean in Lake's environment (LEAN_PATH over the
+# workspace's built .olean directories, and similar variables) and nothing
+# more. It applies none of lakefile.toml's [leanOptions], so a bare
+# single-file check runs with Lean's defaults where the build does not:
+#   - maxHeartbeats 200000 instead of 500000 (s904: deterministic heartbeat
+#     timeouts in long-green code that the build accepts);
+#   - autoImplicit / relaxedAutoImplicit true instead of false (an auto-bound
+#     implicit elaborates here and is an error in the build);
+#   - maxSynthPendingDepth 1 instead of 3 (nested instance problems the build
+#     solves can fail here);
+#   - weak.linter.mathlibStandardSet unset. In session 1061 a single-file check
+#     that passed the other five options but not this one let a 103-character
+#     line through with exit 0; the build reports such lines, because Mathlib's
+#     longLine linter is a member of that set (a warning, not an error).
+#
+# This script reads the package-level `leanOptions` (table or array form) with
+# Python's tomllib, flattens nested keys the way Lake's decodeLeanOptions does
+# (`pp.unicode.fun = true` becomes `-Dpp.unicode.fun=true`), and runs
+#     lake env lean <flags> FILE
+# from the project root, so Lean derives FILE's module name from its path the
+# way the build names it.
+#
+# LIMIT (s904): valid only for a change confined to ONE file. `lake env` builds
+# nothing, so FILE is elaborated against whatever .olean files are on disk. If
+# you edited a module that FILE imports, this checks FILE against the OLD
+# olean; an "unknown constant" for something you just defined upstream is that
+# trap, not a naming error. For a change spanning files, build them with
+# `bash scripts/lake-build.sh <Module>`.
+#
+# Scope. The build hands options to lean in a module setup file (`--setup`,
+# which also carries the package id and pre-resolved import artifacts); this
+# script passes the same options as -D flags. Lean merges both into one option
+# set and resolves it after the imports load (Lean.Language.Lean.reparseOptions),
+# which strips a `weak.` prefix and drops a weak option nothing registered, so a
+# weak option whose linter is not imported is ignored here as in the build.
+# Package-level weakLeanArgs and moreLeanArgs are passed too, in Lake's order
+# (weak first), followed by the -D flags; buildType = "debug" adds
+# -DdebugAssertions=true as Lake does. The script REFUSES (exit 2) rather than
+# guess when the lakefile uses something it does not model: per-library
+# ([[lean_lib]]) leanOptions, moreLeanArgs, weakLeanArgs or buildType, a quoted
+# key containing a dot, an option value other than a string, boolean or
+# non-negative integer (Lake rejects those too), or a lakefile.lean beside the
+# default lakefile.toml. moreServerOptions are editor-only and not applied.
+# Before running it also refuses when lake-manifest.json or any package
+# directory it lists is missing, because loading the workspace would then try
+# to clone the dependencies. Not a gate; read by no detector.
+#
+# Usage:
+#   bash scripts/lean-check-file.sh [--lakefile PATH] [--root DIR] FILE.lean [-- LEAN_ARGS...]
+#   bash scripts/lean-check-file.sh --print-flags [--lakefile PATH] [--root DIR]
+#
+#   --print-flags    print the lean arguments derived from the lakefile, one per
+#                    line, and exit 0 without running anything
+#   --lakefile PATH  read the options from PATH instead of <root>/lakefile.toml
+#                    (`lake env` still runs in <root>)
+#   --root DIR       project root to run `lake env` in (default: the repository
+#                    that contains this script)
+#   -h, --help       show this header
+#
+# LEAN_ARGS after `--` go to lean after the lakefile's flags and before FILE;
+# a later -D for the same option name replaces the earlier one, so a LEAN_ARGS
+# -D overrides the lakefile here (`lake lean FILE -- ARGS` would keep the
+# lakefile's value, because Lean lets setup-file options win).
+# Environment: LEAN_CHECK_FILE_LAKE names the lake executable (default: lake).
+# Exit status: lean's, or 2 for a usage or configuration refusal.
+
+set -uo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+LAKEFILE=""
+PRINT_FLAGS=0
+FILE=""
+EXTRA=()
+
+die() { echo "lean-check-file: $*" >&2; exit 2; }
+usage() { sed -n '2,/^$/{s/^# \{0,1\}//;p}' "${BASH_SOURCE[0]}"; }
+abspath() { case "$1" in /*) printf '%s\n' "$1" ;; *) printf '%s\n' "$PWD/$1" ;; esac; }
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --print-flags) PRINT_FLAGS=1; shift ;;
+        --lakefile) [ $# -ge 2 ] || die "--lakefile needs a path"; LAKEFILE="$(abspath "$2")"; shift 2 ;;
+        --lakefile=*) LAKEFILE="$(abspath "${1#*=}")"; shift ;;
+        --root) [ $# -ge 2 ] || die "--root needs a directory"; ROOT="$2"; shift 2 ;;
+        --root=*) ROOT="${1#*=}"; shift ;;
+        -h|--help) usage; exit 0 ;;
+        --) shift; EXTRA=("$@"); break ;;
+        -*) die "unknown option '$1' (pass lean arguments after --)" ;;
+        *) [ -z "$FILE" ] || die "one file at a time (got '$FILE' and '$1')"
+           FILE="$(abspath "$1")"; shift ;;
+    esac
+done
+
+[ -d "$ROOT" ] || die "no such project root: $ROOT"
+ROOT="$(cd "$ROOT" && pwd)"
+if [ -z "$LAKEFILE" ]; then
+    LAKEFILE="$ROOT/lakefile.toml"
+    [ -f "$ROOT/lakefile.lean" ] && die "$ROOT has a lakefile.lean; this script reads lakefile.toml only"
+fi
+[ -f "$LAKEFILE" ] || die "no lakefile at $LAKEFILE"
+
+# Flags, one per line. The Python half is the whole TOML interpretation.
+flags_out="$(python3 -I - "$LAKEFILE" <<'PY'
+import sys
+
+path = sys.argv[1]
+
+
+def die(msg):
+    print(f"lean-check-file: {path}: {msg}", file=sys.stderr)
+    sys.exit(2)
+
+
+try:
+    import tomllib
+except ModuleNotFoundError:
+    die("needs Python 3.11 or later (tomllib)")
+
+try:
+    with open(path, "rb") as fh:
+        cfg = tomllib.load(fh)
+except tomllib.TOMLDecodeError as exc:
+    die(f"invalid TOML: {exc}")
+
+
+def as_cli_value(name, value):
+    # Lake's LeanOptionValue: string, boolean or non-negative integer only.
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, int) and value >= 0:
+        return str(value)
+    if isinstance(value, str):
+        return value  # lean -D takes the raw string; Lake's trace label quotes it
+    die(f"option {name}: expected string, boolean, or nonnegative integer, "
+        f"got {type(value).__name__} {value!r} (Lake rejects it too)")
+
+
+options = {}  # name -> value; a repeated name keeps the last value, as Lake's NameMap does
+
+
+def add(name, value):
+    if not isinstance(name, str) or not name:
+        die(f"option name {name!r} is not a non-empty string")
+    options[name] = as_cli_value(name, value)
+
+
+def flatten(prefix, table):
+    for key, value in table.items():
+        if "." in key:
+            die(f"leanOptions key {key!r} is a quoted key containing '.'; Lake reads it "
+                "as one name component, which this script does not model")
+        name = f"{prefix}.{key}" if prefix else key
+        if isinstance(value, dict):
+            flatten(name, value)
+        else:
+            add(name, value)
+
+
+build_type = cfg.get("buildType", "release")
+if build_type not in ("debug", "relWithDebInfo", "minSizeRel", "release"):
+    die(f"buildType {build_type!r} is not one of debug, relWithDebInfo, minSizeRel, release")
+if build_type == "debug":
+    add("debugAssertions", True)  # BuildType.leanOptions; package options override it
+
+lean_options = cfg.get("leanOptions", {})
+if isinstance(lean_options, dict):
+    flatten("", lean_options)
+elif isinstance(lean_options, list):
+    for entry in lean_options:
+        if isinstance(entry, list) and len(entry) == 2:
+            add(entry[0], entry[1])
+        elif isinstance(entry, dict) and "name" in entry and "value" in entry:
+            add(entry["name"], entry["value"])
+        else:
+            die(f"leanOptions entry {entry!r} is neither [name, value] nor {{name, value}}")
+else:
+    die("leanOptions must be a table or an array")
+
+for lib in cfg.get("lean_lib", []):
+    for key in ("leanOptions", "moreLeanArgs", "weakLeanArgs", "buildType"):
+        if key in lib:
+            die(f"[[lean_lib]] {lib.get('name')!r} sets {key}; this script applies "
+                "package-level settings only and would diverge from the build")
+
+
+def string_list(key):
+    value = cfg.get(key, [])
+    if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
+        die(f"{key} must be an array of strings")
+    return value
+
+
+args = string_list("weakLeanArgs") + string_list("moreLeanArgs")
+args += [f"-D{name}={value}" for name, value in options.items()]
+for arg in args:
+    if "\n" in arg:
+        die(f"argument {arg!r} contains a newline")
+print("\n".join(args))
+PY
+)" || exit 2
+
+FLAGS=()
+[ -n "$flags_out" ] && mapfile -t FLAGS <<< "$flags_out"
+
+if [ "$PRINT_FLAGS" -eq 1 ]; then
+    [ ${#FLAGS[@]} -gt 0 ] && printf '%s\n' "${FLAGS[@]}"
+    exit 0
+fi
+
+[ -n "$FILE" ] || { usage >&2; die "no FILE given"; }
+[ -f "$FILE" ] || die "no such file: $FILE"
+
+# `lake env` loads the workspace, and loading it clones any dependency the
+# manifest lists but the packages directory lacks. Refuse instead.
+python3 -I - "$ROOT" <<'PY' || exit 2
+import json, os, sys
+
+root = sys.argv[1]
+manifest = os.path.join(root, "lake-manifest.json")
+if not os.path.isfile(manifest):
+    sys.exit(f"lean-check-file: no {manifest}; `lake env` would resolve and clone "
+             "every dependency. Run this from a checkout with a built .lake.")
+with open(manifest) as fh:
+    data = json.load(fh)
+pkg_dir = data.get("packagesDir") or ".lake/packages"
+missing = []
+for pkg in data.get("packages", []):
+    rel = pkg.get("dir") if pkg.get("type") == "path" else os.path.join(pkg_dir, pkg["name"])
+    if not os.path.isdir(os.path.join(root, rel)):
+        missing.append(rel)
+if missing:
+    sys.exit(f"lean-check-file: {root} lacks {', '.join(missing)}; `lake env` would "
+             "clone them. Run this from a checkout with a built .lake.")
+PY
+
+cd "$ROOT" || die "cannot enter $ROOT"
+exec "${LEAN_CHECK_FILE_LAKE:-lake}" env lean "${FLAGS[@]}" "${EXTRA[@]}" "$FILE"

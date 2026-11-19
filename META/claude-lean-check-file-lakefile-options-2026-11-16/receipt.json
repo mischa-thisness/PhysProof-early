@@ -1,0 +1,192 @@
+{
+ "task": "claude-lean-check-file-lakefile-options-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/lean-check-file-lakefile-options-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "tooling fix (DIRECTIVES.md s837 level-2 infrastructure); no Lean source, statement, count, detector verdict or stored data changes",
+ "files": [
+  {
+   "path": "scripts/lean-check-file.sh",
+   "sha256": "bb0c0bd6841bb9bb1e69c35cf0045002e7275dff41407fb2ce8b3a759fc6a02b",
+   "lines": 241
+  },
+  {
+   "path": "tests/test-lean-check-file.py",
+   "sha256": "27bd2c172761ce25968ffa3b6a648e412357c90672245f90289180919c81a171",
+   "lines": 303
+  },
+  {
+   "path": "docs/SESSION-PROTOCOL.md",
+   "sha256": "b3f617e81e618701156fcefe53ebe98f3c2507c9977a24a11cd463573f3a8492",
+   "lines": 505
+  },
+  {
+   "path": "META/claude-lean-check-file-lakefile-options-2026-11-16/mutate-script.py",
+   "sha256": "8336cb311320aee6e6287e9fc108995474cf014d37552ddf0234aea9c1527f2f",
+   "lines": 30
+  },
+  {
+   "path": "META/claude-lean-check-file-lakefile-options-2026-11-16/fixtures/LongLineFixture.lean.txt",
+   "sha256": "a835894eaa29af9177d9474a59e246369a527edebe92d2c399afc4338d48b23f",
+   "lines": 4
+  },
+  {
+   "path": "META/claude-lean-check-file-lakefile-options-2026-11-16/fixtures/LongLineFixtureSetOn.lean.txt",
+   "sha256": "cd3c10f0e632519bb369fdeef7931104feb9e7f9c22bb51026510ed5eb62a3f7",
+   "lines": 6
+  }
+ ],
+ "checks": [
+  {
+   "command": "bash -n scripts/lean-check-file.sh",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "command": "bash scripts/lean-check-file.sh --print-flags",
+   "exit_code": 0,
+   "output_tail": "-Dpp.unicode.fun=true\n-DautoImplicit=false\n-DrelaxedAutoImplicit=false\n-Dweak.linter.mathlibStandardSet=true\n-DmaxSynthPendingDepth=3\n-DmaxHeartbeats=500000"
+  },
+  {
+   "command": "python3 tests/test-lean-check-file.py -v",
+   "exit_code": 0,
+   "output_tail": "test_mutant_lakefile_reaches_lean_without_the_weak_flag (__main__.InvocationTests.test_mutant_lakefile_reaches_lean_without_the_weak_flag) ... ok\ntest_refuses_lakefile_lean_beside_default (__main__.InvocationTests.test_refuses_lakefile_lean_beside_default) ... ok\ntest_refuses_missing_file_and_second_file (__main__.InvocationTests.test_refuses_missing_file_and_second_file) ... ok\ntest_refuses_when_a_manifest_package_is_missing (__main__.InvocationTests.test_refuses_when_a_manifest_package_is_missing) ... ok\ntest_refuses_without_manifest (__main__.InvocationTests.test_refuses_without_manifest) ... ok\ntest_runs_lake_env_lean_from_root_with_flags_then_file (__main__.InvocationTests.test_runs_lake_env_lean_from_root_with_flags_then_file) ... ok\ntest_long_line_is_reported_only_with_the_weak_entry (__main__.LiveLongLineTests.test_long_line_is_reported_only_with_the_weak_entry) ... skipped 'live Lean check is opt-in: PHYSPROOF_LIVE_LEAN=1'\n\n----------------------------------------------------------------------\nRan 16 tests in 0.523s\n\nOK (skipped=2)"
+  },
+  {
+   "command": "env PHYSPROOF_LAKE_TRACE=/home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof/Linter.trace python3 tests/test-lean-check-file.py -v FlagDerivationTests.test_flags_match_lake_build_trace",
+   "exit_code": 0,
+   "output_tail": "test_flags_match_lake_build_trace (__main__.FlagDerivationTests.test_flags_match_lake_build_trace) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.019s\n\nOK"
+  },
+  {
+   "command": "env PHYSPROOF_LAKE_TRACE=/home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof.trace python3 tests/test-lean-check-file.py -v FlagDerivationTests.test_flags_match_lake_build_trace",
+   "exit_code": 0,
+   "output_tail": "test_flags_match_lake_build_trace (__main__.FlagDerivationTests.test_flags_match_lake_build_trace) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.032s\n\nOK"
+  },
+  {
+   "command": "bash scripts/lean-check-file.sh PhysProof/Linter.lean",
+   "exit_code": 2,
+   "output_tail": "lean-check-file: /home/mischa/projects/PhysProof-worktrees/claude-lean-check-file-lakefile-options-2026-11-16 lacks .lake/packages/quantumInfo, .lake/packages/mathlib, .lake/packages/plausible, .lake/packages/LeanSearchClient, .lake/packages/importGraph, .lake/packages/proofwidgets, .lake/packages/aesop, .lake/packages/Qq, .lake/packages/batteries, .lake/packages/Cli; `lake env` would clone them. Run this from a checkout with a built .lake."
+  },
+  {
+   "command": "python3 tests/test-briefing-pipeline.py",
+   "exit_code": 0,
+   "output_tail": "...........................................\n----------------------------------------------------------------------\nRan 43 tests in 2.231s\n\nOK"
+  },
+  {
+   "command": "python3 scripts/check-doc-freshness.py docs/SESSION-PROTOCOL.md",
+   "exit_code": 0,
+   "output_tail": "docs/SESSION-PROTOCOL.md: fresh\n\n{scanned: 1} of 1 listed doc files\nAll doc files pass numeric-freshness check"
+  },
+  {
+   "command": "python3 tests/test-doc-freshness-selftest.py",
+   "exit_code": 1,
+   "output_tail": "  File \"/home/mischa/projects/PhysProof-worktrees/claude-lean-check-file-lakefile-options-2026-11-16/tests/test-doc-freshness-selftest.py\", line 89, in test_update_doc_state_check_mode_is_readonly_and_catches_drift\n    self.assertEqual(uds.render_papers(), '24')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '(paper count unavailable)' != '24'\n- (paper count unavailable)\n+ 24\n\n\n----------------------------------------------------------------------\nRan 7 tests in 0.069s\n\nFAILED (failures=1)"
+  },
+  {
+   "command": "python3 META/claude-lean-check-file-lakefile-options-2026-11-16/mutate-script.py  (five script mutants; script sha256 identical before/after: True)",
+   "exit_code": 0,
+   "output_tail": "[{\"name\": \"M1 weak.-prefixed options dropped (the session-1061 wrapper bug)\", \"exit\": 1, \"failed\": [\"test_default_lakefile_is_the_repository_one\", \"test_flags_from_real_lakefile_are_exactly_the_pinned_set\", \"test_runs_lake_env_lean_from_root_with_flags_then_file\"]}, {\"name\": \"M2 bare lake env lean (no lakefile flags)\", \"exit\": 1, \"failed\": [\"test_mutant_lakefile_reaches_lean_without_the_weak_flag\", \"test_runs_lake_env_lean_from_root_with_flags_then_file\"]}, {\"name\": \"M3 nested tables not flattened\", \"exit\": 1, \"failed\": [\"test_default_lakefile_is_the_repository_one\", \"test_flags_from_real_lakefile_are_exactly_the_pinned_set\", \"test_models_array_form_args_build_type_and_nesting\", \"test_mutant_lakefile_reaches_lean_without_the_weak_flag\", \"test_mutant_without_weak_entry_fails_the_pin\", \"test_runs_lake_env_lean_from_root_with_flags_then_file\"]}, {\"name\": \"M4 clone guard ignored\", \"exit\": 1, \"failed\": [\"test_refuses_when_a_manifest_package_is_missing\", \"test_refuses_without_manifest\"]}, {\"name\": \"M5 lake runs from the caller cwd, not the project root\", \"exit\": 1, \"failed\": [\"test_runs_lake_env_lean_from_root_with_flags_then_file\"]}]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lean-check-file-lakefile-options-2026-11-16 .scratch-work/LongLineFixture.lean  (fixture text: META/claude-lean-check-file-lakefile-options-2026-11-16/fixtures/LongLineFixture.lean.txt)",
+   "exit_code": 0,
+   "output_tail": "(no output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lean-check-file-lakefile-options-2026-11-16 .scratch-work/LongLineFixtureSetOn.lean  (fixture text: META/claude-lean-check-file-lakefile-options-2026-11-16/fixtures/LongLineFixtureSetOn.lean.txt)",
+   "exit_code": 0,
+   "output_tail": ".scratch-work/LongLineFixtureSetOn.lean:3:0: warning: The module doc-string for a file should be the first command after the imports\nand any necessary `set_option` commands.\nPlease, add a module doc-string (`/-! ... -/`) before `set_option linter.mathlibStandardSet true`.\n\nHint: Type `m(odule docstring) + [tab]` to insert a template via snippet.\n\nNote: This linter can be disabled with `set_option linter.style.header false`\n.scratch-work/LongLineFixtureSetOn.lean:6:100: warning: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`"
+  }
+ ],
+ "axioms": {},
+ "axioms_note": "No Lean declarations: this task adds a shell script, a Python test and a doc edit.",
+ "controls": [
+  {
+   "name": "lakefile copy without the weak.linter.mathlibStandardSet line (flag derivation)",
+   "kind": "mutation of input",
+   "expected": "derived set = pinned six minus the weak flag; the pin assertion rejects it",
+   "observed": "FlagDerivationTests.test_mutant_without_weak_entry_fails_the_pin passes: set(flags) == EXPECTED - {WEAK} and != EXPECTED"
+  },
+  {
+   "name": "same mutant lakefile through the stub lake (invocation)",
+   "kind": "mutation of input",
+   "expected": "argv reaching lake lacks -Dweak.linter.mathlibStandardSet=true and carries the other five",
+   "observed": "InvocationTests.test_mutant_lakefile_reaches_lean_without_the_weak_flag passes"
+  },
+  {
+   "name": "M1 weak.-prefixed options dropped (the session-1061 wrapper bug)",
+   "kind": "mutation of scripts/lean-check-file.sh",
+   "expected": "at least one named test fails on the false behaviour, not on a crash",
+   "observed": "suite exit 1; failed: test_default_lakefile_is_the_repository_one, test_flags_from_real_lakefile_are_exactly_the_pinned_set, test_runs_lake_env_lean_from_root_with_flags_then_file"
+  },
+  {
+   "name": "M2 bare lake env lean (no lakefile flags)",
+   "kind": "mutation of scripts/lean-check-file.sh",
+   "expected": "at least one named test fails on the false behaviour, not on a crash",
+   "observed": "suite exit 1; failed: test_mutant_lakefile_reaches_lean_without_the_weak_flag, test_runs_lake_env_lean_from_root_with_flags_then_file"
+  },
+  {
+   "name": "M3 nested tables not flattened",
+   "kind": "mutation of scripts/lean-check-file.sh",
+   "expected": "at least one named test fails on the false behaviour, not on a crash",
+   "observed": "suite exit 1; failed: test_default_lakefile_is_the_repository_one, test_flags_from_real_lakefile_are_exactly_the_pinned_set, test_models_array_form_args_build_type_and_nesting, test_mutant_lakefile_reaches_lean_without_the_weak_flag, test_mutant_without_weak_entry_fails_the_pin, test_runs_lake_env_lean_from_root_with_flags_then_file"
+  },
+  {
+   "name": "M4 clone guard ignored",
+   "kind": "mutation of scripts/lean-check-file.sh",
+   "expected": "at least one named test fails on the false behaviour, not on a crash",
+   "observed": "suite exit 1; failed: test_refuses_when_a_manifest_package_is_missing, test_refuses_without_manifest"
+  },
+  {
+   "name": "M5 lake runs from the caller cwd, not the project root",
+   "kind": "mutation of scripts/lean-check-file.sh",
+   "expected": "at least one named test fails on the false behaviour, not on a crash",
+   "observed": "suite exit 1; failed: test_runs_lake_env_lean_from_root_with_flags_then_file"
+  },
+  {
+   "name": "Lake build trace as an independent oracle",
+   "kind": "cross-check against the build's own record",
+   "expected": "the six -D options Lake recorded in main's PhysProof/Linter.trace and PhysProof.trace equal --print-flags",
+   "observed": "test_flags_match_lake_build_trace passes against both traces (read-only from the main checkout)"
+  },
+  {
+   "name": "live-test fixture validated with the loop wrapper (instrument check, not the script)",
+   "kind": "fixture validation",
+   "expected": "the fixture's 143-character line is silent without the linter set and reported with it",
+   "observed": "lean-check.sh (which lacks the weak flag): LongLineFixture exit 0, no output; LongLineFixtureSetOn (set_option linter.mathlibStandardSet true) exit 0 with 'This line exceeds the 100 character limit' at 6:100"
+  },
+  {
+   "name": "clone guard on a worktree without .lake",
+   "kind": "negative control (real environment)",
+   "expected": "refuses with exit 2 before lake runs",
+   "observed": "bash scripts/lean-check-file.sh PhysProof/Linter.lean in this worker worktree: exit 2, lists the ten missing .lake/packages dirs"
+  }
+ ],
+ "declarations": [],
+ "root_import": null,
+ "premise_verification": [
+  "lakefile.toml:6-12 [leanOptions] has six entries; tomllib parses the dotted keys as nested tables (pp.unicode.fun, weak.linter.mathlibStandardSet), flattened by the script as Lake's decodeLeanOptionsAux does (Lake/Load/Toml.lean).",
+  "lake env (Lake/CLI/Main.lean env) only loads the workspace and spawns the command with its env vars; no lean option reaches lean. The build passes options in the --setup JSON (Lake/Build/Module.lean mkModuleSetup; main's PhysProof/Linter.setup.json carries all six).",
+  "Lean 4.36 accepts -Dweak.X=v on the command line: Lean/Shell.lean setConfigOption stores an unregistered name as a string, Lean/Language/Lean.lean reparseOptions strips the weak prefix after imports and parses the value against the now-registered decl.",
+  "Lake records the options as -D{name}={value} only in its trace (traceOptions in Lake/Build/Module.lean); string values are quoted there, so the script passes strings raw, the form lean -D expects.",
+  "Lean defaults (4.36 source): maxHeartbeats 200000, autoImplicit true, relaxedAutoImplicit true, maxSynthPendingDepth 1.",
+  "The loop wrapper /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh passes five -D options and not -Dweak.linter.mathlibStandardSet=true (read; out of this task's paths).",
+  "The build lints long lines: main's .last-build-output (2026-11-15) holds 3080 'exceeds the 100 character limit' warnings. They are warnings; lake build does not fail on them.",
+  "No in-tree script reads [leanOptions] (grep of scripts/, tests/, Makefile for leanOptions/mathlibStandardSet/DmaxHeartbeats found only a comment in scripts/run-lint.sh). Upstream `lake lean FILE` does apply the options, but it builds the file's imports first, outside the project's .lake-build.lock, so it is not a lock-free single-file check.",
+  "Lake materializes (clones) manifest packages missing from .lake/packages when it loads a workspace (Lake/Load/Workspace.lean loadWorkspace -> materializeDeps); the script refuses before that."
+ ],
+ "limitations": [
+  "The opt-in live test (PHYSPROOF_LIVE_LEAN=1, LiveLongLineTests) was NOT run: worker rules forbid running lake, and the script runs `lake env lean`. The link 'lean -Dweak.linter.mathlibStandardSet=true turns the set on' rests on the Lean source read above plus the build's own behaviour, not on a run of this script. Run it in the main checkout: PHYSPROOF_LIVE_LEAN=1 python3 tests/test-lean-check-file.py LiveLongLineTests",
+  "Valid only for a change confined to one file (s904): lake env builds nothing, so imports are read as built.",
+  "Package-level settings only. The script refuses (exit 2) on [[lean_lib]] leanOptions/moreLeanArgs/weakLeanArgs/buildType, quoted dotted keys, values other than string/bool/non-negative integer, and a lakefile.lean beside the default lakefile.toml. It does not pass the module setup's package id or pre-resolved import artifacts, which the build passes via --setup.",
+  "LEAN_ARGS after -- override lakefile options on the command line; Lake's `lake lean FILE -- ARGS` would keep the lakefile's values.",
+  "Not wired into `make test` (the Makefile is outside this task's paths); run directly.",
+  "The loop wrapper lean-check.sh still lacks -Dweak.linter.mathlibStandardSet=true; the integrator owns it. It could derive its flags from `bash scripts/lean-check-file.sh --print-flags` instead of a hand-kept list.",
+  "Other bare `lake env lean` uses were left alone: scripts/axiom-audit.sh, scripts/proof-metrics.sh, scripts/run-lint.sh, Makefile lint targets, docs/AXIOM-LEDGER.md:110, and the `lake env lean --run Mathlib/Tactic/Find.lean` line at docs/SESSION-PROTOCOL.md:59 (not examined).",
+  "tests/test-doc-freshness-selftest.py fails one test (render_papers returns '(paper count unavailable)' instead of '24') both with and without this branch's doc edit; pre-existing and unrelated."
+ ],
+ "uncertainty": "Low for the flag set (pinned, mutation-checked, and equal to Lake's own trace record). Moderate-low for the end-to-end lint behaviour, which is source-verified but not run through this script here.",
+ "events_emitted": 9
+}
