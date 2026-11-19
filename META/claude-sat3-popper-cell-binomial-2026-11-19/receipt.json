@@ -1,0 +1,581 @@
+{
+ "task": "claude-sat3-popper-cell-binomial-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/sat3-popper-cell-binomial-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "module_commit": "the review-round-2 commit that carries this receipt version (parent 80a95caf9); repair-round commit 80a95caf9; round-1 module commit c0168bebd",
+ "files": [
+  {
+   "path": "PhysProof/Validation/SATPopperCellBinomial.lean",
+   "sha256": "6d368cfe6e67ac2a27edf7b4d97e26f2bb8eba5d56420b34017b92de36e5a48c",
+   "lines": 949
+  }
+ ],
+ "root_import": "PhysProof.Validation.SATPopperCellBinomial",
+ "premise_verification": [
+  "SATHardnessTest.lean:672-678 (sat3_markov_falsifier) on main 1b787c6a0 proves only the arithmetic E/k < 1/1000 and says 'Markov's inequality itself is cited, not formalized'; confirmed.",
+  "No in-tree iid-sampling / union-bound-over-samples lemma: grep of PhysProof/ for satProb users (RandomSAT, SATHardnessTest, PvsNPCompiled), one_add_mul_le_pow (one unrelated use in DiracBerryPhase) and union-bound wording found none; SATHardnessTest has exactly one TestablePrediction (Sat3FirstMomentN60Test, alpha = 5.5 fraction), none for the alpha = 7 count.",
+  "Existing in-tree facts reused, not reproved: RandomSAT.satProb (exact card ratio), satProb_le, first_moment_n60_alpha7, first_moment_n60_alpha55, SATHardnessTest.sat3_bound_edge_is_theorem_backed, sat3_expected_sat_count_n60_a70, sat3_expected_count_tiny, sat_hardness_popper_cell_markov_matches_derived already had 200 * satProb 60 420 < 1/1000 (expectation level, not a sample probability).",
+  "Sampler checked by reading scripts/sat-hardness.py:99-122: one random.Random(f'{seed}|{model}|{n}|{m}|{i}') per instance; model W clause = three randrange(1, n+1) variables with random() < 0.5 signs; m = round(alpha n) = 420 at alpha = 7. Matches Literal = Fin n x Bool uniform; independence across instances is the pseudo-random idealization stated as an assumption.",
+  "Numeric premises: 200 * 2^60 * (7/8)^420 = 1.0144e-4 (so 1e-3 holds, 1e-4 does not); 2^60 (7/8)^330 = 0.08403; min k with C(200,k) 0.085^k < 1e-3 is 45 (computed in Python with exact fractions, then proved in Lean)."
+ ],
+ "declarations": [
+  "hitCount",
+  "hitTuples",
+  "missTuples",
+  "missTuples_card",
+  "hitTuples_eq_compl",
+  "hitTuples_card",
+  "hitFraction",
+  "hitFraction_eq",
+  "one_sub_one_sub_pow_le",
+  "hitFraction_le",
+  "tailTuples",
+  "card_piFinset_ite",
+  "tailTuples_card_le",
+  "tailFraction",
+  "tailFraction_le",
+  "tailTuples_one",
+  "hitCount_eq_zero_iff",
+  "count_mem_popper_band_iff",
+  "popper_band_exit_iff",
+  "tail_band_exit_iff",
+  "satProb_eq_ratio",
+  "satProb_nonneg",
+  "hitFraction_satisfiable_eq",
+  "hitFraction_satisfiable_le",
+  "tailFraction_satisfiable_le",
+  "popper_hitFraction_eq",
+  "popper_hitFraction_le_first_moment",
+  "popper_hitFraction_lt",
+  "sat3_expected_sat_count_n60_a70_nonneg",
+  "popper_tail_le_pow",
+  "popper_tail_lt_pow",
+  "popper_tail_le_markov_form",
+  "Sat3PopperCellTest",
+  "sat3PopperCellTest_consistent",
+  "popper_band_exit_fraction_lt",
+  "popper_band_excludes_any_sat",
+  "choose_200_45_bound",
+  "a55_tailFraction_lt",
+  "Sat3TailBandN60A55Test",
+  "sat3TailBandN60A55Test_consistent",
+  "a55_tail_band_exit_fraction_lt",
+  "a55_tail_band_excludes",
+  "bernoulli_needs_hypothesis",
+  "union_bound_strict_example",
+  "popper_level_1e4_not_certified",
+  "tail_band_43_not_certified",
+  "tail_bands_le_43_not_certified",
+  "a55_first_moment_k1_vacuous",
+  "sat_popper_cell_binomial_verdict"
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sat3-popper-cell-binomial-2026-11-19 PhysProof/Validation/SATPopperCellBinomial.lean",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings; #print axioms lines: hitFraction_eq, tailFraction_le, popper_hitFraction_lt, popper_tail_le_markov_form, sat_popper_cell_binomial_verdict each depend on axioms: [propext, Classical.choice, Quot.sound]; all 45 assert_no_sorry and 45 assert_pure_kernel guards pass silently"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sat3-popper-cell-binomial-2026-11-19 PhysProof/Validation/SATPopperCellBinomial.lean --olean && /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sat3-popper-cell-binomial-2026-11-19 .scratch-work/AxiomsDump.lean (imports the module, #print axioms for all 45 declarations)",
+   "exit_code": 0,
+   "output_tail": "45 of 45 declarations: depends on axioms: [propext, Classical.choice, Quot.sound]; last line: 'PhysProof.SatPopperCell.sat_popper_cell_binomial_verdict' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sat3-popper-cell-binomial-2026-11-19 .scratch-work/Mutants1.lean (four false variants, see controls)",
+   "exit_code": 1,
+   "output_tail": "Mutants1.lean:9:66: error: unsolved goals ⊢ False | 12:67: error: unsolved goals ⊢ False | 17:49: error: unsolved goals ⊢ False | 20:65: error: unsolved goals ⊢ False"
+  },
+  {
+   "command": "python3 scripts/detect-unfalsifiable-prediction.py --root <scratch copy of SATPopperCellBinomial.lean + SATHardnessTest.lean> --json (corpus mode, writes no report)",
+   "exit_code": 0,
+   "output_tail": "critical 0, high 0, medium 3 (uncited-measurement: Sat3FirstMomentN60Test [pre-existing], Sat3PopperCellTest, Sat3TailBandN60A55Test; the rows are self-measurements with doi := \"\", the SATHardnessTest idiom), informational 2 (construction-floor-edge: lower edge 0 of both new count bands, disclosed in the instance docstrings)"
+  },
+  {
+   "command": "python3 scripts/generate-validation-omnibus.py --stats (writes nothing)",
+   "exit_code": 0,
+   "output_tail": "registers SatPopperCell.sat3PopperCellTest_consistent (measurement sat3_sat_count_n60_a70) and SatPopperCell.sat3TailBandN60A55Test_consistent (measurement sat3_sat_count_n60_a55) as predictions; no refutations or band claims from this file"
+  },
+  {
+   "command": "git commit -F .scratch-work/msg1.txt -- PhysProof/Validation/SATPopperCellBinomial.lean (normal hooks)",
+   "exit_code": 0,
+   "output_tail": "gitleaks: no secrets; bound-widening check passed (new file); sorry-db-guard printed a WARN about .sorry-db drift for the new file (warn-only; .sorry-db is not an owned path and was not touched; the module has zero sorrys); 'Pre-commit checks passed'"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sat3-popper-cell-binomial-2026-11-19 PhysProof/Validation/SATPopperCellBinomial.lean (repair round)",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings; #print axioms lines for hitFraction_eq, tailFraction_le, popper_hitFraction_lt, popper_tail_le_markov_form, sat_popper_cell_binomial_verdict: [propext, Classical.choice, Quot.sound]; #check count_mem_popper_band_iff : ∀ (c : ℕ), ↑c ∈ Set.Icc 0 (999 / 1000) ↔ c = 0; #check tail_bands_le_43_not_certified : ∀ K ≤ 43, ¬↑(Nat.choose 200 (K + 1)) * (85 / 1000) ^ (K + 1) < 1 / 1000; all 47 assert_no_sorry and 47 assert_pure_kernel guards pass silently"
+  },
+  {
+   "command": "lean-check.sh <worktree> PhysProof/Validation/SATPopperCellBinomial.lean --olean && lean-check.sh <worktree> .scratch-work/AxiomsDump.lean (repair round; #print axioms for all 47 guarded declarations)",
+   "exit_code": 0,
+   "output_tail": "47 of 47 declarations depend on axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "lean-check.sh <worktree> .scratch-work/Mutants2.lean (repair round; three false variants)",
+   "exit_code": 1,
+   "output_tail": "Mutants2.lean:5:71: error: unsolved goals ⊢ False | 10:61: error: unsolved goals ⊢ False | 14:83: error: unsolved goals ⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sat3-popper-cell-binomial-2026-11-19 PhysProof/Validation/SATPopperCellBinomial.lean (review round 2; the check now applies weak.linter.mathlibStandardSet)",
+   "exit_code": 0,
+   "output_tail": "no warning lines and no error lines (grep -ci 'warning' = 0, grep -ci 'error' = 0). #print axioms lines: hitFraction_eq, tailFraction_le, popper_hitFraction_lt, popper_tail_le_markov_form, sat_popper_cell_binomial_verdict each depend on axioms: [propext, Classical.choice, Quot.sound]; last lines: 'count_mem_popper_band_iff : ∀ (c : ℕ), ↑c ∈ Set.Icc 0 (999 / 1000) ↔ c = 0' and 'tail_bands_le_43_not_certified : ∀ K ≤ 43, ¬↑(Nat.choose 200 (K + 1)) * (85 / 1000) ^ (K + 1) < 1 / 1000'; all 47 assert_no_sorry and 47 assert_pure_kernel guards pass silently"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sat3-popper-cell-binomial-2026-11-19 PhysProof/Validation/SATPopperCellBinomial.lean --olean && /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sat3-popper-cell-binomial-2026-11-19 .scratch-work/AxiomsDump3.lean (review round 2; imports the module, #print axioms for all 47 guarded declarations, plus #check @union_bound_strict_example)",
+   "exit_code": 0,
+   "output_tail": "olean run: no warning lines; dump run: no warning or error lines; 47 of 47 declarations depend on axioms [propext, Classical.choice, Quot.sound]; union_bound_strict_example : hitFraction {true} 2 = 3 / 4 ∧ hitFraction {true} 2 < ↑2 * (↑{true}.card / ↑(Fintype.card Bool)) (statement unchanged by the line break)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sat3-popper-cell-binomial-2026-11-19 .scratch-work/ll/NoLongLineSuppr.lean (scratch copy with `set_option linter.style.longLine false` deleted; measurement only, not committed)",
+   "exit_code": 0,
+   "output_tail": "13 longLine warnings, all at lines 3-147, i.e. inside the /- @dashboard -/, /- PLAIN -/ and /- REFERENCES -/ header blocks (one field per line, read by scripts; desc is one line of about 2.9k characters); no longLine warning at any line from the module docstring onward"
+  }
+ ],
+ "axioms": {
+  "PhysProof.SatPopperCell.hitCount": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.hitTuples": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.missTuples": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.missTuples_card": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.hitTuples_eq_compl": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.hitTuples_card": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.hitFraction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.hitFraction_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.one_sub_one_sub_pow_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.hitFraction_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.tailTuples": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.card_piFinset_ite": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.tailTuples_card_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.tailFraction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.tailFraction_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.tailTuples_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.hitCount_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.popper_band_exit_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.tail_band_exit_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.satProb_eq_ratio": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.satProb_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.hitFraction_satisfiable_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.hitFraction_satisfiable_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.tailFraction_satisfiable_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.popper_hitFraction_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.popper_hitFraction_le_first_moment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.popper_hitFraction_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.sat3_expected_sat_count_n60_a70_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.popper_tail_le_pow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.popper_tail_lt_pow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.popper_tail_le_markov_form": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.sat3PopperCellTest_consistent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.popper_band_exit_fraction_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.popper_band_excludes_any_sat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.choose_200_45_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.a55_tailFraction_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.sat3TailBandN60A55Test_consistent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.a55_tail_band_exit_fraction_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.a55_tail_band_excludes": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.bernoulli_needs_hypothesis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.union_bound_strict_example": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.popper_level_1e4_not_certified": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.tail_band_43_not_certified": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.a55_first_moment_k1_vacuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.sat_popper_cell_binomial_verdict": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.count_mem_popper_band_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SatPopperCell.tail_bands_le_43_not_certified": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "bernoulli_needs_hypothesis",
+   "kind": "in-file kernel proof of a negation (drop the hypothesis p <= 2)",
+   "expected": "¬ ∀ (p : ℚ) (N : ℕ), 1 - (1 - p)^N ≤ N p is provable (counterexample p = 4, N = 3: 28 > 12)",
+   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "union_bound_strict_example",
+   "kind": "in-file kernel proof (the naive equality variant is false)",
+   "expected": "hitFraction {true} 2 = 3/4 < 1 = 2 * (1/2)",
+   "observed": "proved via hitFraction_eq + norm_num; axioms clean"
+  },
+  {
+   "name": "popper_level_1e4_not_certified",
+   "kind": "in-file kernel proof of a negation (sharpness of the level)",
+   "expected": "¬ (200 * 2^60 * (7/8)^420 < 1/10000)",
+   "observed": "proved by norm_num (exponentiation.threshold 1000); the 1e-3 level is within one decade of what the first-moment route supports"
+  },
+  {
+   "name": "tail_band_43_not_certified",
+   "kind": "in-file kernel proof of a negation (sharpness of the band)",
+   "expected": "¬ (C(200,44) * 0.085^44 < 1/1000)",
+   "observed": "proved by norm_num after Nat.choose_eq_descFactorial_div_factorial (the single case k = 44, C(200,44)*0.085^44 ~ 3.1e-3). Round 1 claimed from this case alone that [0, 44] is the narrowest band; repair round proves that separately as tail_bands_le_43_not_certified."
+  },
+  {
+   "name": "a55_first_moment_k1_vacuous",
+   "kind": "in-file kernel proof (scope: the k = 1 construction does not transfer to alpha = 5.5)",
+   "expected": "1 < 200 * 0.085",
+   "observed": "proved by norm_num"
+  },
+  {
+   "name": "popper_band_excludes_any_sat / a55_tail_band_excludes",
+   "kind": "falsifier: refuting readings written down",
+   "expected": "any count c ≥ 1 (alpha = 7) or c ≥ 45 (alpha = 5.5) lies outside the registered band",
+   "observed": "proved; inline examples instantiate c = 1 and c = 45 (outside) and 44 (inside)"
+  },
+  {
+   "name": "Mutants1.lean M1",
+   "kind": "mutant that must fail for the false claim",
+   "expected": "example : 200 * (2^60 * (7/8)^420) < 1/10000 := by norm_num fails",
+   "observed": "error: unsolved goals ⊢ False (norm_num reduced the claim to False, not a type error)"
+  },
+  {
+   "name": "Mutants1.lean M2",
+   "kind": "mutant that must fail for the false claim",
+   "expected": "C(200,44) * (85/1000)^44 < 1/1000 fails",
+   "observed": "error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "Mutants1.lean M3",
+   "kind": "mutant that must fail for the false claim",
+   "expected": "1 - (1 - 4)^3 ≤ 3 * 4 fails (Bernoulli outside p ≤ 2)",
+   "observed": "error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "Mutants1.lean M4",
+   "kind": "mutant that must fail for the false claim",
+   "expected": "1 - (1 - 1/2)^2 = 2 * (1/2) fails (union bound as equality)",
+   "observed": "error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "guards are load-bearing",
+   "kind": "observed during development (not planted)",
+   "expected": "an elaboration failure inside a declaration must trip the guards",
+   "observed": "an intermediate version whose simpa hit max recursion in a55_tail_band_exit_fraction_lt produced 'error: a55_tail_band_exit_fraction_lt contains sorry' (assert_no_sorry) and 'assert_pure_kernel failed: ... depends on non-standard axiom(s) [sorryAx]'; fixed with an explicit change to Set.Icc 0 ((44:ℕ):ℝ)"
+  },
+  {
+   "name": "tail_bands_le_43_not_certified",
+   "kind": "in-file kernel proof of a negation for every K <= 43 (sharpness of the band, all cases)",
+   "expected": "forall K <= 43, not (C(200, K+1) * 0.085^(K+1) < 1/1000)",
+   "observed": "proved by interval_cases K <;> rw [Nat.choose_eq_descFactorial_div_factorial] <;> norm_num (44 cases, exact rationals, no monotonicity argument); axioms [propext, Classical.choice, Quot.sound]; inline example instantiates K = 15 (near the peak of C(200,k)*0.085^k) and K = 43"
+  },
+  {
+   "name": "Mutants2.lean M5/M7",
+   "kind": "mutant that must fail for the false claim (extend the narrowness control to K = 44, i.e. k = 45, which IS certified)",
+   "expected": "not (C(200,45) * 0.085^45 < 1/1000) fails",
+   "observed": "Mutants2.lean:5:71 and 14:83: error: unsolved goals ⊢ False (norm_num reduced the false claim to False, not a type error)"
+  },
+  {
+   "name": "Mutants2.lean M6",
+   "kind": "mutant that must fail for the false claim (widen the Popper band to [0, 1])",
+   "expected": "((1:N):R) in Icc 0 1 iff 1 = 0 fails",
+   "observed": "Mutants2.lean:10:61: error: unsolved goals ⊢ False"
+  }
+ ],
+ "targets": [
+  {
+   "target": "Exact iid count and fraction",
+   "status": "proved",
+   "decls": [
+    "hitTuples_card",
+    "hitFraction_eq",
+    "missTuples_card"
+   ],
+   "note": "no hypotheses; the brief's |A|^N − (|A| − |S|)^N and 1 − (1 − |S|/|A|)^N, including empty A and N = 0"
+  },
+  {
+   "target": "Bernoulli 1 − (1 − p)^N ≤ N p",
+   "status": "proved",
+   "decls": [
+    "one_sub_one_sub_pow_le",
+    "hitFraction_le"
+   ],
+   "note": "for p ≤ 2 in any linearly ordered commutative ring (covers [0,1]); hypothesis shown necessary"
+  },
+  {
+   "target": "Specialization: fraction ≤ 200 satProb 60 420 ≤ 200·2^60·(7/8)^420 < 1/1000",
+   "status": "proved",
+   "decls": [
+    "popper_hitFraction_eq",
+    "popper_hitFraction_le_first_moment",
+    "popper_hitFraction_lt"
+   ],
+   "note": "also every k ≥ 1: popper_tail_le_markov_form (P(count ≥ k) ≤ E/k) and popper_tail_lt_pow (< (1/1000)^k), beyond the brief's k = 1"
+  },
+  {
+   "target": "Sat3PopperCellTest, band [0, 999/1000], measurement sat3_sat_count_n60_a70, closed isConsistent",
+   "status": "proved",
+   "decls": [
+    "Sat3PopperCellTest",
+    "sat3PopperCellTest_consistent",
+    "popper_band_exit_fraction_lt",
+    "popper_band_excludes_any_sat"
+   ],
+   "note": "namespace PhysProof.SatPopperCell as requested; band exit tied to the sample probability"
+  },
+  {
+   "target": "Optional alpha = 5.5 union-bound tail band",
+   "status": "proved",
+   "decls": [
+    "choose_200_45_bound",
+    "a55_tailFraction_lt",
+    "Sat3TailBandN60A55Test",
+    "sat3TailBandN60A55Test_consistent",
+    "a55_tail_band_exit_fraction_lt",
+    "a55_tail_band_excludes"
+   ],
+   "note": "level 1e-3, band [0, 44]; the [0, 16.81] expectation band is NOT registered"
+  }
+ ],
+ "limitations": [
+  "The theorems are about model W with iid uniform sampling. That scripts/sat-hardness.py realizes it (seeded per-instance Mersenne Twister streams treated as independent uniform draws) is an empirical assumption, stated in the NARRATIVE, the PLAIN breaks line and the verdict docstring.",
+  "The recorded counts assume the script's DPLL solver is correct (self-tested against brute force on 300 small instances: evidence, not proof).",
+  "Markov's inequality is formalized in Mathlib (MeasureTheory.mul_meas_ge_le_lintegral₀, measure-theoretic) but is not invoked here: this finite counting model is not connected to Mathlib's measure theory. For this cell the union bound replaces the Markov step and yields the same inequality P(count ≥ k) ≤ E/k (E the first-moment ceiling) and the stronger P(count ≥ k) ≤ E^k. (Round 1 said 'Markov's inequality is not formalized', which is false as a general statement; corrected in the module, here, and in a live-feed calibration event. The round-1 commit message c0168bebd carries the old wording and is not rewritten, since the branch is pushed.)",
+  "Only ceilings are proved: the exact satisfiable probability satProb 60 420, the exact expected count 200·satProb 60 420 and the exact sample probabilities are not evaluated.",
+  "The alpha = 5.5 tail band [0, 44] is a weak test (a count of 45 is far from anything observed). With the constant satProb 60 330 ≤ 0.085 it is the narrowest band [0, K] certified at 1e-3: tail_bands_le_43_not_certified proves every K ≤ 43 fails. A sharper ceiling on satProb 60 330 or a different tail inequality could certify a narrower band; not examined.",
+  "SATHardnessTest.lean is unchanged (not an owned path): sat3_markov_falsifier's docstring still says the Markov step is cited, and the alpha = 7 row's YAML theory_bound_name still names the Markov falsifier. Pointing those at popper_tail_le_markov_form / Sat3PopperCellTest is left to the file's owner or the integrator.",
+  "Integrator / SATHardnessTest owner handoff for the alpha = 5.5 row: the YAML row sat3_sat_count_n60_a55 in PhysProof/Validation/SATHardnessTest.lean still reads theory_bound \"[0, 16.81]\" with theory_bound_name saying a count above 16 would not be consistent. That contradicts this module (the expectation ceiling is not a prediction interval) and the new TestablePrediction Sat3TailBandN60A55Test, which registers [0, 44] on the same measurement. Suggested correction: drop 'a count above 16 would not be', and either point the row at Sat3TailBandN60A55Test / a55_tailFraction_lt or label [0, 16.81] as an expectation ceiling, not a prediction band. Not edited here (not an owned path); no detector compares YAML bands with TestablePrediction bounds, so this will not be flagged automatically.",
+  "Not added to PhysProof.lean (integrator: root_import above); Omnibus.lean / data/validation-omnibus.json not regenerated (integrator); .sorry-db untouched (pre-commit sorry-db-guard WARN only)."
+ ],
+ "uncertainty": "Low for the kernel content: every declaration is closed, sorry-free and depends only on propext, Classical.choice and Quot.sound. The empirical reading (that the 200 sampled formulas were iid model W and the solver counted correctly) carries whatever uncertainty attaches to Python's seeded PRNG and the self-tested DPLL; the module states it and proves nothing about it.",
+ "events_emitted": 15,
+ "events": [
+  "strategy SATPopperCellBinomial",
+  "insight SATPopperCellBinomial",
+  "discovery SATPopperCellBinomial",
+  "code SATPopperCellBinomial",
+  "explain SATPopperCellBinomial (depth 1)",
+  "connection SATPopperCellBinomial (depth 1)",
+  "pattern SATPopperCellBinomial",
+  "struggle SATPopperCellBinomial (depth 1; emit.sh printed SCHEMA_WARN 'struggle is deprecated', rc 0)",
+  "proved sat_popper_cell_binomial_verdict (local check, pending integration)",
+  "figure celebration_sat_popper_cell_binomial_verdict (added by emit.sh after the proved event)",
+  "discovery SATPopperCellBinomial (repair round: dangling count_mem_popper_band_iff promoted to a named guarded theorem)",
+  "calibration SATPopperCellBinomial (repair round: correction, Mathlib formalizes Markov; this module does not invoke it)",
+  "proved tail_bands_le_43_not_certified (repair round; local check, pending integration)",
+  "figure celebration_tail_bands_le_43_not_certified (added by emit.sh after the proved event)",
+  "discovery SATPopperCellBinomial (review round 2, event e3f08154-a22d-4f61-8a88-a071ba97ca5d, 492 characters, --plg-conf 80: correction of the struggle event's 'a first moment gives no tail')"
+ ],
+ "module_commit_round1": "c0168bebd0ae24749684fdec9d4ede576f759b76",
+ "repair_round": {
+  "base_commit": "e6621cc6c8d8dd5ed89a126015ee0c9fcf36cf09",
+  "fixes": [
+   "kernel/claims minor: NARRATIVE cited `count_mem_popper_band_iff`, which did not exist (the fact was an anonymous `have key` in popper_band_exit_iff). Promoted to the named theorem count_mem_popper_band_iff (c : ℕ) : (c : ℝ) ∈ Set.Icc 0 (999/1000) ↔ c = 0 with assert_no_sorry and assert_pure_kernel guards; popper_band_exit_iff now rewrites with it; inline example at c = 0 and c = 1.",
+   "claims minor: 'Markov's inequality is not formalized' reworded in the NARRATIVE, the header's 'What is not claimed', the popper_tail_le_markov_form docstring, the dashboard desc and the receipt limitation: Mathlib formalizes it (MeasureTheory.mul_meas_ge_le_lintegral₀, verified at Mathlib/MeasureTheory/Integral/Lebesgue/Markov.lean:52); this module does not invoke it.",
+   "claims minor: alpha = 5.5 YAML row handoff added to limitations (row sat3_sat_count_n60_a55 still reads [0, 16.81] / 'a count above 16 would not be').",
+   "claims minor: 'narrowest band' was concluded from the k = 44 case alone. Strengthened rather than weakened: new theorem tail_bands_le_43_not_certified proves all 44 cases K ≤ 43; tail_band_43_not_certified's docstring now says it is the single case k = 44; NARRATIVE and desc point to the new theorem and scope the claim to the constant 0.085."
+  ]
+ },
+ "declarations_note": "49 declarations: 47 guarded by assert_no_sorry and assert_pure_kernel (listed in axioms); the two empty inductive test types Sat3PopperCellTest and Sat3TailBandN60A55Test carry no guards and depend on no axioms.",
+ "module_commit_repair_round": "80a95caf93a9218dbab8d1741e2fc01a472cb358",
+ "events_emitted_measurement": "15 JSON files in /home/mischa/projects/PhysProof/JOURNAL/events/1062 whose investigation_id is claude-sat3-popper-cell-binomial-2026-11-19: strategy 1, insight 1, discovery 3, code 1, explain 1, connection 1, pattern 1, struggle 1, proved 2, figure 2, calibration 1. The repair-round receipt said 12: it omitted the two figure events (celebration_sat_popper_cell_binomial_verdict, celebration_tail_bands_le_43_not_certified) that emit.sh adds after a proved event, and the review-round-2 correction did not exist yet.",
+ "review_round_2": {
+  "base_commit": "80a95caf93a9218dbab8d1741e2fc01a472cb358",
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "Dashboard desc (line 9) and the Sat3TailBandN60A55Test instance docstring said the [0, 16.81] expectation ceiling is something 'a first moment does not turn/convert into a tail bound'. Read literally that is false: Markov's inequality is exactly such a conversion, it only gives a useless level here. It also contradicted the popper_tail_le_markov_form docstring.",
+    "fix": "Both passages reworded, and the same clause added to the NARRATIVE THE BANDS paragraph: from the ceiling 16.81, Markov's inequality gives only P(count ≥ 17) ≤ 16.81/17 ≈ 0.99, a tail bound at a useless level, and at 10⁻³ no band [0, K] with K < 200, since 16.81/k ≥ 0.084 for every k ≤ 200. The desc marks this as arithmetic only (Markov is not invoked in the module). Numbers checked with exact fractions: 16.81/17 = 0.98882, 16.81/200 = 0.08405, the true ceiling 200·2^60·(7/8)^330 = 16.8069 < 16.81 (sat3_expected_count_n60_a55_lt). No theorem changed. The struggle event (95e0504c-79d7-40aa-b86c-24bb2c3c457f) carries the same wording and is append-only; the reviewer said it needs no action, but one discovery correction was emitted anyway (e3f08154-a22d-4f61-8a88-a071ba97ca5d, 492 characters), so the feed does not keep the false absolute uncorrected."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "receipt.json axioms map keyed count_mem_popper_band_iff and tail_bands_le_43_not_certified by bare names; the other 45 keys are fully qualified.",
+    "fix": "Renamed to PhysProof.SatPopperCell.count_mem_popper_band_iff and PhysProof.SatPopperCell.tail_bands_le_43_not_certified, values unchanged; all 47 keys now start with PhysProof.SatPopperCell. and match the #print axioms names of the AxiomsDump3 run."
+   }
+  ],
+  "check_warning_fixes": [
+   "The updated lean-check.sh (weak.linter.mathlibStandardSet) reported one warning on 80a95caf9: linter.style.header at line 153, the module docstring must come before the set_option lines. Fixed by moving the three set_option lines (autoImplicit, relaxedAutoImplicit, linter.style.longLine) to just after the module docstring, before the namespace. The check output on the committed file has no warning lines.",
+   "The file keeps `set_option linter.style.longLine false`, the idiom carried by 266 files under PhysProof/ including SATHardnessTest.lean. Measured with the suppression deleted in a scratch copy: all 13 longLine hits fall in the script-read header blocks (lines 3-147), which are one field per line. Three lines after the header ran past 100 characters (two module-docstring table rows and one statement line of union_bound_strict_example); they were shortened (table text) or broken (statement, whitespace only; #check shows the same type), so from the module docstring onward no line exceeds 100 characters."
+  ],
+  "commit_messages": "No issue concerned a commit message; pushed messages c0168bebd, e6621cc6c and 80a95caf9 stand as written.",
+  "events_count_correction": "The repair-round receipt recorded events_emitted 12; measured by investigation_id it was 14 at that point (two emit.sh figure events uncounted). Now 15 with the review-round-2 correction.",
+  "not_changed": "No theorem statement, proof, guard or declaration was added, removed or changed in meaning; no sorry; SATHardnessTest.lean and other non-owned paths untouched."
+ }
+}
