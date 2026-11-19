@@ -145,6 +145,7 @@ import PhysProof.Validation.CondensedMatter.GrapheneQHETest
 import PhysProof.Validation.InformationTheoryBenchmarksTest
 import PhysProof.Validation.QuantumInfo.QuantumAlgorithmBenchmarksTest
 import PhysProof.Validation.QuantumGravity.LoopQuantumCosmologyBounceTest
+import PhysProof.Validation.QuantumGravity.MeissnerImmirziRoot
 import PhysProof.Validation.InformationEngineTest
 import PhysProof.Validation.QuantumSpeedLimitTest
 import PhysProof.Validation.QuantumSpeedLimitDatumTest
@@ -173,6 +174,7 @@ import PhysProof.Validation.CondensedMatter.CasimirPotentialBridge
 import PhysProof.Validation.CondensedMatter.CasimirLocalGapBridge
 import PhysProof.Validation.CondensedMatter.JosephsonDynamicsBridge
 import PhysProof.Validation.CondensedMatter.ThermalPartitionBridge
+import PhysProof.Validation.CondensedMatter.HeliumIdealBoseMiss
 import PhysProof.Validation.MetrologySensitivityBridge
 import PhysProof.Validation.MetrologyOptimalPhaseBridge
 import PhysProof.Validation.MetrologyDetectionBridge
@@ -205,6 +207,7 @@ import PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate
 import PhysProof.Foundations.InformationThermodynamics.GaiaSimulation
 import PhysProof.Foundations.InformationThermodynamics.MargolusLevitin
 import PhysProof.Foundations.InformationThermodynamics.LandauerErasure
+import PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure
 import PhysProof.Foundations.Holography.BekensteinBousso
 import PhysProof.Foundations.Holography.AreaTheorem
 import PhysProof.Foundations.Holography.AreaTheoremGW250114
@@ -363,6 +366,7 @@ import PhysProof.Physics.Classical.Hamiltonian
 import PhysProof.Physics.Classical.Noether
 import PhysProof.Physics.Classical.YangMillsClassical
 import PhysProof.Physics.Classical.Maxwell
+import PhysProof.Physics.Classical.YangMillsMatrixGaugeCovariance
 
 -- Physics: Quantum Mechanics
 import PhysProof.Physics.Quantum.HilbertSpaceQM
@@ -1020,13 +1024,21 @@ import PhysProof.Foundations.Complexity.RandomSAT
 import PhysProof.Foundations.Complexity.PhysicalSearchBudget
 import PhysProof.Validation.SATHardnessTest
 import PhysProof.Validation.QuantumInfo.CHSHCorpusTest
+import PhysProof.Validation.QuantumInfo.MagicStateDistillationThreshold
 import PhysProof.Validation.CosmologyGravity.GW250114MassesTest
 import PhysProof.Validation.CosmologyGravity.HulseTaylorPetersMathews
+import PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie
 import PhysProof.Validation.ParticlePhysics.ChargeAndUnitarityTest
 import PhysProof.Validation.LandauerLadderTest
 import PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest
 import PhysProof.Validation.ParticlePhysics.QEDTwoLoopClosedForm
 import PhysProof.Validation.ParticlePhysics.ZBosonWidthDerivation
+import PhysProof.Validation.ParticlePhysics.MuonDecayRadiativeCorrection
+import PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius
+import PhysProof.Validation.ParticlePhysics.NeutronLifetimeMasterFormula
+import PhysProof.Validation.ParticlePhysics.QCDTwoLoopRunning
+import PhysProof.Validation.ParticlePhysics.QEDThreeLoopClosedForm
+import PhysProof.Validation.ParticlePhysics.WMassRadiativeWindow
 import PhysProof.Validation.Omnibus
 import PhysProof.Validation.Unified
 import PhysProof.Foundations.Metatheory.PvsNPCompiled
@@ -1132,18 +1144,27 @@ import PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners
 import PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity
 import PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan
 import PhysProof.Algebra.LieGroup.SpecialLinearKilling
+import PhysProof.Algebra.LieGroup.SpecialUnitaryAdjoint
+import PhysProof.Algebra.LieGroup.SpecialUnitaryRealKilling
 import PhysProof.Analysis.CStarAlgebra.FourExponentialDecomposition
 import PhysProof.Analysis.CStarAlgebra.StrongExponentialApproximation
 import PhysProof.Analysis.ComplexAnalysis.RealCenteredBallGluing
 import PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension
 import PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplace
+import PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceUniqueness
 import PhysProof.Analysis.Distribution.SchwartzCutoffApproximation
 import PhysProof.Analysis.Measure.GaussianTimeLocalization
 import PhysProof.Analysis.Measure.GaussianCylindrical
 import PhysProof.Analysis.Measure.RapidDecreaseNuclear
 import PhysProof.Analysis.Measure.RapidDecreaseWhiteNoise
+import PhysProof.Analysis.Measure.GaussianCylindricalMoments
+import PhysProof.Analysis.Measure.RapidDecreaseDiagonalGaussian
+import PhysProof.Analysis.Measure.RapidDecreaseWhiteNoiseCoordinates
 import PhysProof.Analysis.ContinuousKernelCompact
 import PhysProof.Analysis.JentzschSimplicity
+import PhysProof.Analysis.ContinuousKernelHilbertSchmidt
+import PhysProof.Analysis.ContinuousKernelJentzsch
+import PhysProof.Analysis.RealComplexL2Jentzsch
 import PhysProof.Foundations.Pregeometry.FourQutritPerfectTensor
 import PhysProof.Foundations.Pregeometry.MyrheimMeyerConcentration
 import PhysProof.Foundations.Pregeometry.MyrheimMeyerDimensionConsistency
@@ -1165,6 +1186,10 @@ import PhysProof.Physics.QFT.Constructive.WilsonTransferL2Compact
 import PhysProof.Physics.QFT.Constructive.WilsonTransferL2Real
 import PhysProof.Physics.QFT.Constructive.WilsonGramPerronFrobenius
 import PhysProof.Physics.QFT.Constructive.WilsonTransferL2Strict
+import PhysProof.Physics.QFT.Constructive.KernelTransferJentzsch
+import PhysProof.Physics.QFT.Constructive.WilsonTemporalConstantState
+import PhysProof.Physics.QFT.Constructive.WilsonTemporalGaugeCovariance
+import PhysProof.Physics.QFT.Constructive.WilsonTemporalGroundState
 import PhysProof.Physics.QFT.FreeField.FreeScalarCompactSmearingApproximation
 import PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction
 import PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeGeometry
@@ -1231,6 +1256,9 @@ import PhysProof.Physics.QFT.HKClustering.FreeRealizedNotHasMassGap
 import PhysProof.Physics.QFT.SU3ColorFactors
 import PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian
 import PhysProof.Physics.Quantum.CHSHLocalSharpness
+import PhysProof.Physics.Quantum.HermiteCompleteness
+import PhysProof.Physics.Quantum.HermiteFunctionSchwartz
+import PhysProof.Physics.Quantum.HermiteRapidDecrease
 import PhysProof.Physics.Gravity.SchwarzschildPPN
 
 -- ============================================================
