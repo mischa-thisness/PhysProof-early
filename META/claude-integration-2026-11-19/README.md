@@ -90,7 +90,7 @@ The loop's main checkout is the integrator. Before the landing, main = origin = 
   - The three tooling tests from wave 2 pass, and the omnibus is in sync.
   - Fail, all from the missing Node runtime (exit 127): `atlas-roundtrip`, `worker-memos`, `import-overlay`, and three Node-backed cases in `test-infra-audit-fixes.py`.
   - `check-glossary-coverage.py`: 55 hard findings (see above).
-- **Kernel trust.** 1,266 of 1,356 modules kernel-pure (93.4%), including all 25 new modules.
+- **Kernel trust.** 1,266 of 1,356 modules kernel-pure (93.4%). 23 of the 25 new modules are kernel-pure. The other two, `Foundations/Awareness/ThermoBekensteinSI` and `Foundations/Awareness/ThermoQuantumLandauer`, import the existing `PhysProof.Foundations.Awareness.Thermo`, which the report rates compiler-trusted-transitive, so they inherit that module tier. Their own public theorems carry `assert_pure_kernel` guards, which the build checks, so the tier comes from the import closure, not from their proofs. (The first version of this receipt, 2bba46ffd, and the wave-3 landing message said all 25 were kernel-pure. That was wrong: the 1,266 count was compared against the wrong baseline.)
 - **Diff scan.** No new `axiom`, `opaque` or `sorry` in landed Lean. Counts unchanged: 8 open, 32 permanent, 91 live axioms.
 - **Not done.** Kernel replay (envcheck) of the new modules, and a fresh-clone exact-commit receipt.
 
