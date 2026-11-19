@@ -7,8 +7,8 @@ blocks:
 blockedBy: awareness_thermo
 witness_level: intended
 desc: Kernel proof that the stored Bekenstein coefficient 2.5×10⁴³ bit·kg⁻¹·m⁻¹ of Thermo.lean is a lower bracket of the real coefficient 2πc/(ħ ln 2), with c and h the exact SI values and ħ = h/(2π) the in-tree reducedPlanckJouleSeconds. Brackets the real coefficient two-sidedly in (2.5767×10⁴³, 2.577×10⁴³), so the stored value is under 3.1% below it. Lifts WithinBekenstein to the real-valued Bekenstein bound in bits, storedBits ≤ 2πR(Mc²)/(ħc ln 2), and instantiates it on the 295 K dossier bfThermo.
-relevance: Thermo.lean derived its Bekenstein coefficient only in a docstring, so the claim "fitting under the stored bracket means fitting under the physical formula" rested on prose. Here the kernel checks it, as LandauerAccounted.real_bound already did for the Landauer half. Controls show the bracket direction matters (a coefficient rounded up to 2.6×10⁴³ is not a lower bracket), the positivity of M and R does work (one concrete counterexample to the variant without it), the real bound rejects an over-capacity dossier, and the implication is one-way (a dossier in the 3% slack band passes the real bound but fails WithinBekenstein).
-diffRationale: Two exact ℚ constants (c, h), one bridge to the in-tree ħ, one noncomputable real coefficient, its closed form 4π²c/(h ln 2), a formula-to-coefficient identity, a two-sided numeric bracket from Mathlib's π and ln 2 brackets, the lower-bracket theorem, the lift of WithinBekenstein, the 295 K corollary, and four negative controls. Zero axioms beyond propext/Classical.choice/Quot.sound, zero sorrys, no native_decide.
+relevance: Thermo.lean derived its Bekenstein coefficient only in a docstring, so the claim "fitting under the stored bracket means fitting under the physical formula" rested on prose. Here the kernel checks it, as LandauerAccounted.real_bound already did for the Landauer half. Controls show the bracket direction matters (a coefficient rounded up to 2.6×10⁴³ is not a lower bracket), the lift needs exactly M·R ≥ 0 (an iff; the positivity of M and R is one route to it and a nonnegative bit count is another, and the one concrete counterexample to the variant with no sign hypothesis has a negative bit count), the real bound rejects an over-capacity dossier, and the implication is one-way (a dossier in the 3% slack band passes the real bound but fails WithinBekenstein).
+diffRationale: Two exact ℚ constants (c, h), one bridge to the in-tree ħ, one noncomputable real coefficient, its closed form 4π²c/(h ln 2), a formula-to-coefficient identity, a two-sided numeric bracket from Mathlib's π and ln 2 brackets, the lower-bracket theorem, the lift of WithinBekenstein, the 295 K corollary, the exact condition for the lift (M·R ≥ 0, an iff), the lift for nonnegative bit counts with no sign hypotheses on M or R (generic and dossier forms), and four negative controls. Zero axioms beyond propext/Classical.choice/Quot.sound, zero sorrys, no native_decide.
 ref: Bekenstein, Phys. Rev. D 23, 287 (1981) (bound S ≤ 2πkRE/(ħc), as cited in Physics/Quantum/BekensteinBound.lean); BIPM SI Brochure, 9th ed. (2019) (h and c exact); Mathlib Real.pi_gt_d4, Real.pi_lt_d6, Real.log_two_lt_d9, Real.log_two_gt_d9
 url: https://physproof.thisness.us/awareness
 links:
@@ -31,8 +31,14 @@ uses) and proving it equals h_SI/(2π). The 2π in the numerator then squares in
 coefficient in (2.5767×10⁴³, 2.577×10⁴³); the stored 2.5×10⁴³ is therefore a lower
 bracket, under 3.1% below the true value. WithinBekenstein.real_bound then lifts the
 rational check to the real Bekenstein bound in bits with E = Mc²: storedBits ≤
-2πR(Mc²)/(ħc ln 2). The positivity of M and R in WithinBekenstein is used, and a
-concrete counterexample shows the variant without it is false. The real bound
+2πR(Mc²)/(ħc ln 2). The proof uses WithinBekenstein's 0 < M and 0 < R only to get
+M·R ≥ 0, and that is exactly the condition: for fixed M and R the lift holds for
+every bit count iff M·R ≥ 0. A nonnegative bit count gives M·R ≥ 0 by itself, so
+the sign hypotheses exclude only sign-degenerate dossiers; the counterexample to
+the variant with no sign hypothesis (M = -1, R = 1) needs a negative bit count.
+The precision of the π bracket matters, though less than one might fear: Mathlib's
+3 < π cannot certify the 2.5×10⁴³ bracket, while any lower bracket above 3.0944
+(already 3.1 < π) can. The real bound
 rejects a 3×10⁴² bit claim for the 1 kg, 0.1 m device, and a 2.575×10⁴² bit claim
 passes the real bound while failing the bracket, so the implication is one-way. What
 the kernel does not prove: that any physical system obeys Bekenstein's bound (that is
@@ -92,12 +98,18 @@ kernel and lifts `WithinBekenstein` to the real-valued Bekenstein bound in bits.
   `storedBits ≤ 2π·R·(M c²)/(ħ c ln 2)`, the Bekenstein bound in bits with `E = Mc²`.
 * `bfThermo_bekenstein_real`: the 295 K dossier's `10¹²` bits fit under the real
   bound for its 1 kg, 0.1 m enclosure.
+* `real_lift_iff`: for fixed `M`, `R`, the rational check implies the real one for
+  every bit count iff `M · R ≥ 0`.
+* `real_bound_of_nonneg_bits`, `ThermoAccounting.real_bound_of_nonneg_storedBits`:
+  a nonnegative bit count lifts with no sign hypotheses on `M` or `R`.
 
 ## Negative controls
 
 * `bekensteinCoef_roundedUp_not_lb`: `2.6 × 10⁴³` is not a lower bracket.
-* `real_bound_needs_positivity`: without `0 < M` and `0 < R` the lift is false
-  (one concrete counterexample, `M = -1`, `R = 1`).
+* `real_bound_false_without_sign_hypotheses`: with no sign hypothesis at all (no
+  `0 < M`, no `0 < R`, bit count of either sign) the lift is false (one concrete
+  counterexample, `M = -1`, `R = 1`, `storedBits = -2.55 × 10⁴³`; it needs the
+  negative bit count, by `real_bound_of_nonneg_bits`).
 * `superBekenstein_fails_real`: a dossier claiming `3 × 10⁴²` bits in 1 kg, 0.1 m
   violates the real bound.
 * `slackBand_real_not_bracket`: a dossier claiming `2.575 × 10⁴²` bits in 1 kg,
@@ -232,11 +244,16 @@ theorem bekensteinCoefReal_lt_lb_mul :
     the Bekenstein bound in bits with `E = Mc²` and exact SI constants:
     `storedBits ≤ 2π·R·(M c²)/(ħ c ln 2)`.
 
-    The hypotheses `0 < R` and `0 < M` carried by `WithinBekenstein` are used:
-    they make `M · R ≥ 0`, so raising the coefficient to its real value raises the
-    right-hand side. `real_bound_needs_positivity` shows the lift fails without
-    them. The theorem says the declared numbers fit under Bekenstein's formula; it
-    does not prove that physics obeys that formula. -/
+    The proof uses the hypotheses `0 < R` and `0 < M` carried by
+    `WithinBekenstein` to get `M · R ≥ 0`, so raising the coefficient to its real
+    value raises the right-hand side. `M · R ≥ 0` is exactly what the lift needs
+    (`real_lift_iff`), and the sign hypotheses are not the only route to it: for a
+    nonnegative bit count the rational inequality already forces it
+    (`ThermoAccounting.real_bound_of_nonneg_storedBits`). The sign hypotheses
+    therefore exclude only sign-degenerate dossiers; the counterexample in
+    `real_bound_false_without_sign_hypotheses` has a negative bit count. The
+    theorem says the declared numbers fit under Bekenstein's formula; it does not
+    prove that physics obeys that formula. -/
 theorem WithinBekenstein.real_bound {P : PhysicalSystem} {T : ThermoAccounting P}
     (h : WithinBekenstein T) :
     (T.storedBits : ℝ) ≤ 2 * Real.pi * (T.radius_m : ℝ) * ((T.mass_kg : ℝ) * (c_SI : ℝ) ^ 2)
@@ -273,6 +290,73 @@ theorem bfThermo_bekenstein_real :
   rw [e1, e2, e3] at h
   exact h
 
+/-! ## What the lift needs: `M · R ≥ 0`, and nothing more -/
+
+/-- **The exact condition for the lift.** For fixed rationals `M` and `R`, the
+    rational check `s ≤ 2.5×10⁴³ · M · R` implies the real one
+    `s ≤ (2πc/(ħ ln 2)) · M · R` for **every** rational bit count `s` if and only if
+    `M · R ≥ 0`. Forward direction: if `M · R < 0`, the bit count
+    `s = 2.5×10⁴³ · M · R` passes the rational check and fails the real one,
+    because the real coefficient is strictly larger than the stored one. Backward
+    direction: with `M · R ≥ 0`, raising the coefficient raises the right side.
+    So `0 < M ∧ 0 < R` (carried by `WithinBekenstein`) is one sufficient route to
+    the lift, not a necessary one. -/
+theorem real_lift_iff (M R : ℚ) :
+    (∀ s : ℚ, s ≤ bekensteinCoef_lb_bits_per_kg_m * M * R →
+        (s : ℝ) ≤ bekensteinCoefReal * (M : ℝ) * (R : ℝ)) ↔ 0 ≤ M * R := by
+  have hlb := bekensteinCoef_lb_le_real
+  have hgt := bekensteinCoefReal_gt
+  have he : ((bekensteinCoef_lb_bits_per_kg_m : ℚ) : ℝ) = 25 * 10 ^ 42 := by
+    norm_num [bekensteinCoef_lb_bits_per_kg_m]
+  constructor
+  · intro hall
+    by_contra hneg
+    have hneg' : M * R < 0 := lt_of_not_ge hneg
+    have hMR : (M : ℝ) * (R : ℝ) < 0 := by exact_mod_cast hneg'
+    have h := hall (bekensteinCoef_lb_bits_per_kg_m * M * R) le_rfl
+    push_cast at h
+    rw [he] at h
+    nlinarith [mul_pos (sub_pos.mpr hgt) (neg_pos.mpr hMR)]
+  · intro hMR s hs
+    have hMR' : (0 : ℝ) ≤ (M : ℝ) * (R : ℝ) := by exact_mod_cast hMR
+    have hq : (s : ℝ) ≤ ((bekensteinCoef_lb_bits_per_kg_m : ℚ) : ℝ) * (M : ℝ) * (R : ℝ) := by
+      exact_mod_cast hs
+    have hc := mul_le_mul_of_nonneg_right hlb hMR'
+    calc (s : ℝ) ≤ ((bekensteinCoef_lb_bits_per_kg_m : ℚ) : ℝ) * (M : ℝ) * (R : ℝ) := hq
+      _ = ((bekensteinCoef_lb_bits_per_kg_m : ℚ) : ℝ) * ((M : ℝ) * (R : ℝ)) := by ring
+      _ ≤ bekensteinCoefReal * ((M : ℝ) * (R : ℝ)) := hc
+      _ = bekensteinCoefReal * (M : ℝ) * (R : ℝ) := by ring
+
+/-- **A nonnegative bit count needs no sign hypotheses on `M` and `R`.** For
+    rationals `s, M, R` with `0 ≤ s`, the rational check `s ≤ 2.5×10⁴³ · M · R`
+    implies the real one `s ≤ (2πc/(ħ ln 2)) · M · R`. The stored coefficient is
+    positive, so `0 ≤ s ≤ 2.5×10⁴³ · M · R` already forces `M · R ≥ 0`, and
+    `real_lift_iff` finishes. -/
+theorem real_bound_of_nonneg_bits (s M R : ℚ) (hs : 0 ≤ s)
+    (h : s ≤ bekensteinCoef_lb_bits_per_kg_m * M * R) :
+    (s : ℝ) ≤ bekensteinCoefReal * (M : ℝ) * (R : ℝ) := by
+  have hMR : 0 ≤ M * R := by
+    have h' : s ≤ 25 * 10 ^ 42 * (M * R) := by
+      rw [← mul_assoc]; simpa [bekensteinCoef_lb_bits_per_kg_m] using h
+    by_contra hneg
+    have hneg' : M * R < 0 := lt_of_not_ge hneg
+    linarith
+  exact (real_lift_iff M R).mpr hMR s h
+
+/-- **Dossier form of the nonnegative-bits lift.** A `ThermoAccounting` whose
+    declared bit count is nonnegative and fits under the stored bracket,
+    `0 ≤ storedBits ≤ 2.5×10⁴³ · M · R`, satisfies the real Bekenstein bound in
+    bits, `storedBits ≤ 2π·R·(M c²)/(ħ c ln 2)`, with no hypothesis on the signs
+    of `M` or `R`. Compare `WithinBekenstein.real_bound`, which reaches the same
+    conclusion from `0 < R ∧ 0 < M` instead of `0 ≤ storedBits`. -/
+theorem ThermoAccounting.real_bound_of_nonneg_storedBits {P : PhysicalSystem}
+    {T : ThermoAccounting P} (hs : 0 ≤ T.storedBits)
+    (h : T.storedBits ≤ bekensteinCoef_lb_bits_per_kg_m * T.mass_kg * T.radius_m) :
+    (T.storedBits : ℝ) ≤ 2 * Real.pi * (T.radius_m : ℝ) * ((T.mass_kg : ℝ) * (c_SI : ℝ) ^ 2)
+        / (reducedPlanckJouleSeconds * (c_SI : ℝ) * Real.log 2) := by
+  rw [bekenstein_bits_eq_coef]
+  exact real_bound_of_nonneg_bits _ _ _ hs h
+
 /-! ## Negative controls -/
 
 /-- **Control: the bracket direction matters.** A coefficient rounded *up* to
@@ -284,12 +368,19 @@ theorem bekensteinCoef_roundedUp_not_lb :
   intro h'
   linarith
 
-/-- **Control: the positivity hypotheses do work.** The variant of
-    `WithinBekenstein.real_bound` that drops `0 < M` and `0 < R` is false. One
-    counterexample: `M = -1`, `R = 1`, `storedBits = -2.55 × 10⁴³` satisfies the
-    rational inequality (`-2.55 × 10⁴³ ≤ -2.5 × 10⁴³`) but not the real one
-    (the real right side is below `-2.5767 × 10⁴³`). -/
-theorem real_bound_needs_positivity :
+/-- **Control: the lift is false with no sign hypothesis at all.** The variant of
+    `WithinBekenstein.real_bound` that drops `0 < M` and `0 < R` **and** allows a
+    negative bit count is false. One counterexample: `M = -1`, `R = 1`,
+    `storedBits = -2.55 × 10⁴³` satisfies the rational inequality
+    (`-2.55 × 10⁴³ ≤ -2.5 × 10⁴³`) but not the real one (the real right side is
+    below `-2.5767 × 10⁴³`).
+
+    The counterexample needs `storedBits < 0`: by `real_bound_of_nonneg_bits`, a
+    nonnegative bit count lifts with no sign hypotheses on `M` or `R`. So the
+    positivity of `M` and `R` in `WithinBekenstein` rules out only sign-degenerate
+    dossiers (negative bits with `M · R < 0`); `real_lift_iff` gives the exact
+    condition, `M · R ≥ 0`. -/
+theorem real_bound_false_without_sign_hypotheses :
     ¬ ∀ s M R : ℚ, s ≤ bekensteinCoef_lb_bits_per_kg_m * M * R →
         (s : ℝ) ≤ bekensteinCoefReal * (M : ℝ) * (R : ℝ) := by
   intro hall
@@ -379,11 +470,25 @@ example : (h_SI : ℝ) = 662607015 / 10 ^ 42 := by norm_num [h_SI]
 -- The π bracket's precision is load-bearing: Mathlib's coarse `3 < π` yields only
 -- `4·3²·c/(h·0.6931471808) ≈ 2.35 × 10⁴³`, below the stored `2.5 × 10⁴³`, so it
 -- cannot certify `bekensteinCoef_lb_le_real`; a lower bracket `3.0944 < π` would
--- (second example: `2.5 × 10⁴³ ≤ 4·3.0944²·c/(h·0.6931471808)`).
+-- (second example: `2.5 × 10⁴³ ≤ 4·3.0944²·c/(h·0.6931471808)`), so one decimal,
+-- `3.1 < π`, already suffices (third example, `≈ 2.509 × 10⁴³`). The two-sided
+-- bracket `(2.5767 × 10⁴³, 2.577 × 10⁴³)` is what needs `3.1415 < π < 3.141593`.
 example : 4 * 3 ^ 2 * c_SI / (h_SI * ln2_ub) < bekensteinCoef_lb_bits_per_kg_m := by
   norm_num [c_SI, h_SI, ln2_ub, bekensteinCoef_lb_bits_per_kg_m]
 example : bekensteinCoef_lb_bits_per_kg_m ≤ 4 * (30944 / 10000) ^ 2 * c_SI / (h_SI * ln2_ub) := by
   norm_num [c_SI, h_SI, ln2_ub, bekensteinCoef_lb_bits_per_kg_m]
+example : bekensteinCoef_lb_bits_per_kg_m ≤ 4 * (31 / 10) ^ 2 * c_SI / (h_SI * ln2_ub) := by
+  norm_num [c_SI, h_SI, ln2_ub, bekensteinCoef_lb_bits_per_kg_m]
+-- The sign-free lift applies to the 295 K dossier too (10¹² ≥ 0 bits).
+example : (bfThermo.storedBits : ℝ) ≤ 2 * Real.pi * (bfThermo.radius_m : ℝ)
+    * ((bfThermo.mass_kg : ℝ) * (c_SI : ℝ) ^ 2)
+    / (reducedPlanckJouleSeconds * (c_SI : ℝ) * Real.log 2) :=
+  ThermoAccounting.real_bound_of_nonneg_storedBits (by norm_num [bfThermo])
+    bfThermo_bekenstein.2.2
+-- At `M · R = 0` the lift holds for every bit count (the boundary case of `real_lift_iff`).
+example : ∀ s : ℚ, s ≤ bekensteinCoef_lb_bits_per_kg_m * 0 * 1 →
+    (s : ℝ) ≤ bekensteinCoefReal * ((0 : ℚ) : ℝ) * ((1 : ℚ) : ℝ) :=
+  (real_lift_iff 0 1).mpr (by norm_num)
 -- The real bound applies to the rich A2 dossier through A2Rich's second conjunct.
 example : (bfThermo.storedBits : ℝ) ≤ 2 * Real.pi * (bfThermo.radius_m : ℝ)
     * ((bfThermo.mass_kg : ℝ) * (c_SI : ℝ) ^ 2)
@@ -405,8 +510,11 @@ assert_no_sorry bekensteinCoef_lb_le_real
 assert_no_sorry bekensteinCoefReal_lt_lb_mul
 assert_no_sorry WithinBekenstein.real_bound
 assert_no_sorry bfThermo_bekenstein_real
+assert_no_sorry real_lift_iff
+assert_no_sorry real_bound_of_nonneg_bits
+assert_no_sorry ThermoAccounting.real_bound_of_nonneg_storedBits
 assert_no_sorry bekensteinCoef_roundedUp_not_lb
-assert_no_sorry real_bound_needs_positivity
+assert_no_sorry real_bound_false_without_sign_hypotheses
 assert_no_sorry superBekenstein_fails_real
 assert_no_sorry slackBand_real_not_bracket
 assert_pure_kernel reducedPlanckJouleSeconds_eq_h_SI
@@ -418,8 +526,11 @@ assert_pure_kernel bekensteinCoef_lb_le_real
 assert_pure_kernel bekensteinCoefReal_lt_lb_mul
 assert_pure_kernel WithinBekenstein.real_bound
 assert_pure_kernel bfThermo_bekenstein_real
+assert_pure_kernel real_lift_iff
+assert_pure_kernel real_bound_of_nonneg_bits
+assert_pure_kernel ThermoAccounting.real_bound_of_nonneg_storedBits
 assert_pure_kernel bekensteinCoef_roundedUp_not_lb
-assert_pure_kernel real_bound_needs_positivity
+assert_pure_kernel real_bound_false_without_sign_hypotheses
 assert_pure_kernel superBekenstein_fails_real
 assert_pure_kernel slackBand_real_not_bracket
 end PhysProof.Awareness
@@ -434,7 +545,10 @@ end PhysProof.Awareness
 #print axioms PhysProof.Awareness.bekensteinCoefReal_lt_lb_mul
 #print axioms PhysProof.Awareness.WithinBekenstein.real_bound
 #print axioms PhysProof.Awareness.bfThermo_bekenstein_real
+#print axioms PhysProof.Awareness.real_lift_iff
+#print axioms PhysProof.Awareness.real_bound_of_nonneg_bits
+#print axioms PhysProof.Awareness.ThermoAccounting.real_bound_of_nonneg_storedBits
 #print axioms PhysProof.Awareness.bekensteinCoef_roundedUp_not_lb
-#print axioms PhysProof.Awareness.real_bound_needs_positivity
+#print axioms PhysProof.Awareness.real_bound_false_without_sign_hypotheses
 #print axioms PhysProof.Awareness.superBekenstein_fails_real
 #print axioms PhysProof.Awareness.slackBand_real_not_bracket
