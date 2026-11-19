@@ -1,0 +1,68 @@
+{
+ "id": "cartan-subalgebra",
+ "title": "Cartan subalgebra",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "splitting Cartan subalgebra",
+  "maximal toral subalgebra",
+  "root space decomposition"
+ ],
+ "match_terms": [
+  "Cartan subalgebra",
+  "Cartan subalgebras"
+ ],
+ "code_terms": [
+  "IsCartanSubalgebra"
+ ],
+ "html": "<p class=\"entry-definition\">A <strong>Cartan subalgebra</strong> $\\mathfrak h$ of a Lie algebra $\\mathfrak g$ is a nilpotent subalgebra equal to its own normalizer. If $\\mathfrak g$ is finite-dimensional semisimple over an algebraically closed field of characteristic zero, $\\mathfrak h$ is maximal abelian with $\\operatorname{ad}$ diagonalizable, all choices are conjugate, $\\dim\\mathfrak h$ is the rank, and $\\mathfrak g=\\mathfrak h\\oplus\\bigoplus_{\\alpha}\\mathfrak g_\\alpha$ with one-dimensional root spaces whose weights form a root system. Over $\\mathbb R$ a <em>split</em> one acts with real eigenvalues, like the traceless diagonal matrices in $\\mathfrak{sl}_n(\\mathbb R)$.</p>\n<p class=\"entry-scope\">Mathlib’s <code>IsCartanSubalgebra</code> is this definition. <code>E8GeckConstruction.Cartan</code> is an 8-dimensional abelian one in the split real E8 algebra; <code>cartan_triangularizable</code> proves it splits over $\\mathbb R$ by self-adjointness, and its 240 one-dimensional root spaces give dimension 248. <code>compactCartan_isCartan</code> puts $i\\mathfrak h$ in the compact form, self-centralizing, its exponential rotating the simple-root planes.</p>\n<p class=\"entry-scope\">The su(3) generators $T_3,T_8$ that the <a href=\"#killing-form\">Killing form</a> entry calls Cartan directions span a Cartan subalgebra in the textbook sense; <code>gellMann_cartan_maximality</code> proves anything commuting with $T_3$ lies in their span, without Mathlib’s predicate.</p>\n<!--P:cartan-subalgebra--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A Cartan subalgebra is a largest set of symmetry generators that can all be diagonalized at once, like isospin and hypercharge for su(3): their eigenvalues label the states, and every other generator shifts those labels by a root. The picture fits semisimple and compact algebras; for general Lie algebras the definition is nilpotent and self-normalizing, not abelian. Fidelity: 72/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> In $\\mathfrak{sl}_2$, $\\mathfrak h=\\{\\operatorname{diag}(a,-a)\\}$; $\\operatorname{ad}\\operatorname{diag}(1,-1)$ has eigenvalues $2,0,-2$ on $e,h,f$.</p>\n<p class=\"entry-references\">Source review: <code>E8GeckConstruction.lean</code>, <code>E8GeckRootIdentification.lean</code>, <code>E8GeckCompactCartan.lean</code>, <code>Curvature.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Algebra/Lie/CartanSubalgebra.lean\" target=\"_blank\" rel=\"noopener\">Mathlib Lie/CartanSubalgebra.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Cartan_subalgebra\" target=\"_blank\" rel=\"noopener\">Cartan subalgebra</a>.</p><p>Related: <a href=\"#lie-group-algebra\">Lie algebra</a> · <a href=\"#killing-form\">Killing form</a> · <a href=\"#e8-root-system\">E8 root system</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+  "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+  "PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean",
+  "PhysProof/Geometry/FiberBundle/Curvature.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets; no bare 'Cartan' matching form."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+  "sources": [
+   "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+   "PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean",
+   "PhysProof/Geometry/FiberBundle/Curvature.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Algebra/Lie/CartanSubalgebra.lean",
+   "https://en.wikipedia.org/wiki/Cartan_subalgebra"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "486154f4fe9c567bb01c7d267910a6d69ad55c0e8e0ec644b80382c3000b379d",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/reviews/cartan-subalgebra.json",
+   "sha256": "8d07a7456d61b87b144474e85d219ef62d6869b3e13dd6a587ed60665cbf3531"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+    "sha256": "df689f7b6bf1dcaf9a558f015b9b4127d2384728c9b8d873cc85858f856d9db5"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+    "sha256": "466d8cd01793ecc5ee4eaff011e44f05d95e6026bc88783107a080365144ad6a"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean",
+    "sha256": "f0496be79cf325bbe917c8c08e42879802863aa419c445ea0188a613e7ffc864"
+   },
+   {
+    "path": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "sha256": "f35805d30cf4dad793aa4bc2b8dd6d01916639c5810787d4072f8ea4a2fcbd14"
+   }
+  ]
+ }
+}

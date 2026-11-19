@@ -1,0 +1,81 @@
+{
+ "id": "simple-lie-algebra",
+ "title": "Simple and semisimple Lie algebra (Lie ideal)",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "ideal of a Lie algebra",
+  "radical of a Lie algebra"
+ ],
+ "match_terms": [
+  "simple Lie algebra",
+  "simple Lie algebras",
+  "semisimple Lie algebra",
+  "semisimple Lie algebras",
+  "Lie ideal",
+  "Lie ideals"
+ ],
+ "code_terms": [
+  "LieIdeal",
+  "LieAlgebra.IsSimple",
+  "LieAlgebra.IsSemisimple"
+ ],
+ "html": "<p class=\"entry-definition\">A <strong>Lie ideal</strong> of a Lie algebra $\\mathfrak g$ is a subspace $I$ with $[\\mathfrak g,I]\\subseteq I$. $\\mathfrak g$ is <strong>simple</strong> if it is non-abelian with no ideals but $0$ and $\\mathfrak g$, which excludes dimension one. A finite-dimensional $\\mathfrak g$ is <strong>semisimple</strong> if its only solvable ideal is $0$; in characteristic zero this is equivalent to being a direct sum of simple ideals, and to a nondegenerate <a href=\"#killing-form\">Killing form</a>. The finite-dimensional simple complex Lie algebras form four infinite families and five exceptional ones, $\\mathfrak e_8$ the largest.</p>\n<p class=\"entry-scope\">Mathlib’s <code>LieAlgebra.IsSimple</code> is the two-ideal definition and <code>IsSemisimple</code> the direct-sum form. <code>E8GeckKillingForm.isSemisimple</code> proves the split real E8 algebra semisimple from its zero center and a positive trace form; <code>E8GeckSimplicity.isSimple</code> proves it simple from its irreducible root system, and <code>E8GeckCompactSimplicity.isSimple</code> the compact form simple by another route, each with <code>product_not_simple</code> as control. <code>E8GeckScalarCentroid</code>: every adjoint-module endomorphism is a real scalar.</p>\n<p class=\"entry-scope\">A <a href=\"#compact-simple-lie-group\">compact simple Lie group</a> is simple in a different, group-level sense.</p>\n<!--P:simple-lie-algebra--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">An ideal is a part of the algebra that bracketing with anything cannot leave, the Lie analogue of a normal subgroup. A simple Lie algebra has no such part, so it cannot be split into independent symmetry factors; a semisimple one is a sum of such indivisible factors with no abelian, U(1)-like piece. The picture fits compact gauge algebras and says nothing about global group topology. Fidelity: 78/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> Traceless matrices form an ideal of $\\mathfrak{gl}_n$ (<code>slIdeal</code>); <code>isSemisimple_sl</code> proves $\\mathfrak{sl}_n$ semisimple in characteristic zero, while the identity lies in the Killing radical of $\\mathfrak{gl}_n$ (<code>not_isKilling_matrix</code>). Simplicity of $\\mathfrak{sl}_n$ is not proved there.</p>\n<p class=\"entry-references\">Source review: <code>E8GeckKillingForm.lean</code>, <code>E8GeckSimplicity.lean</code>, <code>E8GeckCompactSimplicity.lean</code>, <code>E8GeckScalarCentroid.lean</code>, <code>SpecialLinearKilling.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Algebra/Lie/Semisimple/Defs.lean\" target=\"_blank\" rel=\"noopener\">Mathlib Lie/Semisimple/Defs.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Simple_Lie_algebra\" target=\"_blank\" rel=\"noopener\">Simple Lie algebra</a>, <a href=\"https://en.wikipedia.org/wiki/Semisimple_Lie_algebra\" target=\"_blank\" rel=\"noopener\">Semisimple Lie algebra</a>, <a href=\"https://en.wikipedia.org/wiki/Lie_algebra\" target=\"_blank\" rel=\"noopener\">Lie algebra</a>.</p><p>Related: <a href=\"#lie-group-algebra\">Lie algebra</a> · <a href=\"#killing-form\">Killing form</a> · <a href=\"#e8-root-system\">E8 root system</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+  "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+  "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean",
+  "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean",
+  "PhysProof/Algebra/LieGroup/SpecialLinearKilling.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets; no bare 'Cartan' matching form."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+  "sources": [
+   "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+   "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean",
+   "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean",
+   "PhysProof/Algebra/LieGroup/SpecialLinearKilling.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Algebra/Lie/Semisimple/Defs.lean",
+   "https://en.wikipedia.org/wiki/Simple_Lie_algebra",
+   "https://en.wikipedia.org/wiki/Semisimple_Lie_algebra",
+   "https://en.wikipedia.org/wiki/Lie_algebra"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "080fe424fe214ead2241050f1bb2f71afe5aa2fde1068b981a3115f3ed036a8e",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/reviews/simple-lie-algebra.json",
+   "sha256": "e71a91fdc748cb37b910a385aead449fcd7af54303a012a6ca4a0e207a5716c4"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+    "sha256": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+    "sha256": "e1839b7f5ffa338155ff44966b34c6ef43282e3416697b079652728ef906f93c"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean",
+    "sha256": "90a4ab0931fff731f375a39a47ea52f017cf37b5a9997e62d1869786675be949"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean",
+    "sha256": "a7545df98e7e23bc772c7019ec5d4f59f2a49ce5a633b65976c18162fae4b355"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/SpecialLinearKilling.lean",
+    "sha256": "60c0976dc240f49967c3251cc81919fb048b091fe166fd4acf275321953913df"
+   }
+  ]
+ }
+}

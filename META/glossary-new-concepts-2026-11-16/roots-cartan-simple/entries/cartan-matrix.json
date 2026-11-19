@@ -1,0 +1,77 @@
+{
+ "id": "cartan-matrix",
+ "title": "Cartan matrix (Dynkin diagram)",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "Cartan integers",
+  "Coxeter–Dynkin diagram"
+ ],
+ "match_terms": [
+  "Cartan matrix",
+  "Cartan matrices",
+  "Dynkin diagram",
+  "Dynkin diagrams"
+ ],
+ "code_terms": [
+  "CartanMatrix"
+ ],
+ "html": "<p class=\"entry-definition\">The <strong>Cartan matrix</strong> of a reduced crystallographic root system with simple roots $\\alpha_i$ has integer entries $A_{ij}=2(\\alpha_i,\\alpha_j)/(\\alpha_j,\\alpha_j)$ (some texts transpose it): 2 on the diagonal, $0,-1,-2$ or $-3$ elsewhere, positive definite after a positive diagonal rescaling. The <strong>Dynkin diagram</strong> draws a node per simple root, $A_{ij}A_{ji}$ edges between nodes $i$ and $j$, and an arrow toward the shorter root; diagram, matrix and root system determine one another up to isomorphism.</p>\n<p class=\"entry-scope\">Not the Cartan subalgebra, Cartan involution, Killing–Cartan classification or modular-representation Cartan matrix.</p>\n<p class=\"entry-scope\"><code>E8SimpleBase.cartan_matrix</code> shows the constructed E8 base has Mathlib’s Bourbaki matrix <code>CartanMatrix.E₈</code>; <code>E8CartanGeometry</code> rederives its determinant one (Mathlib also proves it) and proves it positive definite by an explicit LDL <code>factorization</code>. <code>rootEquivalence</code> identifies the E8 Lie algebra’s root system with the constructed one because the matrices agree; <code>treeSign</code> two-colours the E8 Dynkin tree, $DAD=4I-A$ for its sign matrix $D$.</p>\n<p class=\"entry-scope\"><code>DynkinType</code> in <code>CompactSimple.lean</code> lists nine type labels, not graphs; <code>HasDynkinType</code> records only rank and root count, which cannot separate $B_n$ from $C_n$ or $E_6$ from $B_6$, $C_6$ (<code>dynkinType_dimCollision_sound</code>), though their Cartan matrices differ.</p>\n<!--P:cartan-matrix--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The Cartan matrix is the root system compressed to a table of angles and length ratios between its simple roots, and the Dynkin diagram is the same table drawn as a graph: no edge for a right angle, one, two or three edges as the angle opens, an arrow toward the shorter root. From the table alone the whole root system can be rebuilt. The image hides the choice of base and of numbering, and the transpose convention. Fidelity: 82/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> $A_2$ has $\\begin{pmatrix}2&amp;-1\\\\-1&amp;2\\end{pmatrix}$, determinant 3; its Dynkin diagram is two nodes and one edge.</p>\n<p class=\"entry-references\">Source review: <code>E8SimpleBase.lean</code>, <code>E8CartanGeometry.lean</code>, <code>E8GeckConstruction.lean</code>, <code>E8GeckRootIdentification.lean</code>, <code>CompactSimple.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/CartanMatrix.lean\" target=\"_blank\" rel=\"noopener\">Mathlib RootSystem/CartanMatrix.lean</a>, <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean\" target=\"_blank\" rel=\"noopener\">Matrix/Cartan/Basic.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Cartan_matrix\" target=\"_blank\" rel=\"noopener\">Cartan matrix</a>.</p><p>Related: <a href=\"#e8-root-system\">E8 root system</a> · <a href=\"#matrix\">matrix</a> · <a href=\"#determinant\">determinant</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+  "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+  "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+  "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+  "PhysProof/Algebra/LieGroup/CompactSimple.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets; no bare 'Cartan' matching form."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+  "sources": [
+   "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+   "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+   "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+   "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/CartanMatrix.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean",
+   "https://en.wikipedia.org/wiki/Cartan_matrix",
+   "https://en.wikipedia.org/wiki/Root_system"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "69759a2c01430aaccfe2a90ecd092e676ebd9efee1d93ba4336bed4dd90356b5",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/reviews/cartan-matrix.json",
+   "sha256": "a7f9ffe4d81fbd74daced2e82ff9ed62913388719de3516848867ab76a47b033"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+    "sha256": "efda4a48e6588034ad478c91fb952847854ae3013cbf8dd6bf436998e813acd8"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+    "sha256": "eae6646a6e79601c8238ac5d05cdb876e5f985a9de49833671787bbef296f914"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+    "sha256": "df689f7b6bf1dcaf9a558f015b9b4127d2384728c9b8d873cc85858f856d9db5"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+    "sha256": "466d8cd01793ecc5ee4eaff011e44f05d95e6026bc88783107a080365144ad6a"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7"
+   }
+  ]
+ }
+}
