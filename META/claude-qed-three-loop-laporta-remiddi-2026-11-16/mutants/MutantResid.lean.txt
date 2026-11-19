@@ -1,0 +1,57 @@
+import PhysProof.Validation.ParticlePhysics.QEDThreeLoopClosedForm
+
+set_option linter.style.longLine false
+
+namespace PhysProof.QEDThreeLoop
+
+open PhysProof.QEDTwoLoop
+
+/-- MUTANT: residual upper end moved from -4.9e-11 to -5.1e-11 (below the true -5.065e-11). -/
+theorem three_loop_residual_window_mutant :
+    (-52 / 10 ^ 12 : ℝ) <
+        (electron_ae_measured.value : ℝ) -
+          (alphaCODATA2022 / (2 * Real.pi)
+            + petermannSommerfield * (alphaCODATA2022 / Real.pi) ^ 2
+            + laportaRemiddi * (alphaCODATA2022 / Real.pi) ^ 3) ∧
+    (electron_ae_measured.value : ℝ) -
+          (alphaCODATA2022 / (2 * Real.pi)
+            + petermannSommerfield * (alphaCODATA2022 / Real.pi) ^ 2
+            + laportaRemiddi * (alphaCODATA2022 / Real.pi) ^ 3)
+        < -51 / 10 ^ 12 := by
+  have hval : (electron_ae_measured.value : ℝ) = 115965218059 / 100000000000000 := by
+    simp [electron_ae_measured]
+  have ha1 : alphaCODATA2022 / (2 * Real.pi) = alphaCODATA2022 / Real.pi / 2 := by ring
+  obtain ⟨hxlo, hxhi⟩ := alpha_over_pi_bracket
+  obtain ⟨hAlo, hAhi⟩ := petermannSommerfield_bracket
+  obtain ⟨hBlo, hBhi⟩ := laportaRemiddi_bracket
+  rw [ha1, hval]
+  set x := alphaCODATA2022 / Real.pi with hx
+  have hx0 : 0 < x := lt_trans (by norm_num) hxlo
+  have hx2pos : 0 < x ^ 2 := by positivity
+  have hx3pos : 0 < x ^ 3 := by positivity
+  have hx2lo : (2322819464195320 / 10 ^ 18 : ℝ) ^ 2 < x ^ 2 :=
+    pow_lt_pow_left₀ hxlo (by norm_num) (by norm_num)
+  have hx2hi : x ^ 2 < (2322819464195340 / 10 ^ 18 : ℝ) ^ 2 :=
+    pow_lt_pow_left₀ hxhi hx0.le (by norm_num)
+  have hx3lo : (2322819464195320 / 10 ^ 18 : ℝ) ^ 3 < x ^ 3 :=
+    pow_lt_pow_left₀ hxlo (by norm_num) (by norm_num)
+  have hx3hi : x ^ 3 < (2322819464195340 / 10 ^ 18 : ℝ) ^ 3 :=
+    pow_lt_pow_left₀ hxhi hx0.le (by norm_num)
+  -- `A₁⁽⁴⁾ < 0`, so its product with `x² > 0` pairs opposite ends.
+  have hA2lo : (-32847900 / 10 ^ 8 : ℝ) * (2322819464195340 / 10 ^ 18) ^ 2 <
+      petermannSommerfield * x ^ 2 := by
+    nlinarith [mul_pos (sub_pos.mpr hAlo) hx2pos,
+      mul_pos (by norm_num : (0 : ℝ) < 32847900 / 10 ^ 8) (sub_pos.mpr hx2hi)]
+  have hA2hi : petermannSommerfield * x ^ 2 <
+      (-32847895 / 10 ^ 8 : ℝ) * (2322819464195320 / 10 ^ 18) ^ 2 := by
+    nlinarith [mul_pos (sub_pos.mpr hAhi) hx2pos,
+      mul_pos (by norm_num : (0 : ℝ) < 32847895 / 10 ^ 8) (sub_pos.mpr hx2lo)]
+  have hB3lo : (118124140 / 10 ^ 8 : ℝ) * (2322819464195320 / 10 ^ 18) ^ 3 <
+      laportaRemiddi * x ^ 3 :=
+    mul_lt_mul'' hBlo hx3lo (by norm_num) (by positivity)
+  have hB3hi : laportaRemiddi * x ^ 3 <
+      (118124150 / 10 ^ 8 : ℝ) * (2322819464195340 / 10 ^ 18) ^ 3 :=
+    mul_lt_mul'' hBhi hx3hi (by linarith) hx3pos.le
+  constructor <;> linarith
+
+end PhysProof.QEDThreeLoop
