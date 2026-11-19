@@ -10,14 +10,15 @@ import PhysProof.Util.AssertPureKernel
 # One-loop β-coefficients assembled from the Standard Model field content
 
 One-line answer: the typed literals `betaCoeff_SM = (-41/10, 19/6, 7)` and
-`betaCoeff_MSSM = (-33/5, -1, 3)` of `CouplingUnification`, the hypercharge normalisation
-`3/5` and the unification-scale Weinberg angle `3/8` all follow from one cited one-loop formula
+`betaCoeff_MSSM = (-33/5, -1, 3)` of `CouplingUnification` follow from one cited one-loop formula
 applied to the fields of `StandardModelGroup.SMFieldType`, with the group factors `C_A` and
-`T_F` pinned by the Gell-Mann and Pauli generators of `SU3ColorFactors`.
+`T_F` pinned by the Gell-Mann and Pauli generators of `SU3ColorFactors`. The same fields give
+the hypercharge normalisation `3/5` and the unification-scale Weinberg angle `3/8`, through the
+cited equal-normalisation condition and the Georgi-Glashow trace relation.
 
 ## Sign convention
 
-The tree's convention (`CouplingUnification`, lines 25-35): `d(1/αᵢ)/d(ln μ) = bᵢ/(2π)`, so
+The tree's convention (`CouplingUnification`, lines 26 and 35): `d(1/αᵢ)/d(ln μ) = bᵢ/(2π)`, so
 `bᵢ > 0` means asymptotic freedom. This is opposite to Martin's primer, whose `b_a` multiplies
 `+g³/(16π²)` and reads `(41/10, -19/6, -7)` for the SM and `(33/5, 1, -3)` for the MSSM.
 
@@ -48,7 +49,8 @@ The tree's convention (`CouplingUnification`, lines 25-35): `d(1/αᵢ)/d(ln μ)
   `b = 3 C₂ - ∑T_chiral` follows from the same one-loop formula, with each gaugino counted as
   an adjoint Weyl fermion (adjoint index `= C_A`, cited) and each chiral multiplet as one Weyl
   fermion plus one complex scalar.
-* `generation_traces`: per generation `∑T₃ = 2`, `∑T₂ = 2`, `∑Y² = 10/3`, `∑Q² = 16/3`.
+* `generation_traces`: per generation the `SU(3)` index sum is `2`, the `SU(2)` index sum is
+  `2`, `∑Y² = 10/3` and `∑Q² = 16/3`.
 * `smBetaFromContent_formula` (for every `nGen` and `nH`):
   `b = (-4/3 nGen - 1/10 nH, 22/3 - 4/3 nGen - 1/6 nH, 11 - 4/3 nGen)`;
   `smBetaFromContent_eq_betaCoeff_SM`: at `(3, 1)` this is `betaCoeff_SM`.
@@ -57,14 +59,16 @@ The tree's convention (`CouplingUnification`, lines 25-35): `d(1/αᵢ)/d(ln μ)
 * `neutrinoR_contributes_nothing`: dropping `ν_R` from the generation leaves all four traces
   unchanged, so summing over the whole `Fintype SMFieldType` is the SM sum.
 * `gut_normalization_and_weinberg`: `gutNormalization = 3/5`,
-  `weinbergFromContent = 3/8 = weinbergAngle_GUT`, and `weinbergFromContent = k/(1 + k)`.
+  `weinbergFromContent = 3/8 = weinbergAngle_GUT`, `weinbergFromContent = k/(1 + k)`, and the
+  ratio `∑T₃²/∑Y²` is also `3/5` on each `SU(5)` multiplet of the generation separately:
+  `5̄ = {d_R, L}` and `10 = {Q, u_R, e_R}`.
 * `weinbergAngle_running_eq_content`: for all inverse couplings, the `3` and `5` in
   `weinbergAngle_running` are `k = gutNormalization`: `sin²θ = k a₂ / (a₁ + k a₂)`.
 * `b3_asymptoticallyFree_iff`: `b₃ > 0 ↔ nGen ≤ 8`, for every `nGen` and `nH`.
 * `beta_controls`: no Higgs gives `b₂ = 10/3`; without the `3/5`, `b₁ = -41/6 ≠ -41/10`;
   Weyl sums with the Dirac weight `4/3` give `b₃ = 3 ≠ 7`; four generations give
-  `b₃ = 17/3`; the ratio `∑T₃²/∑Y²` is `1` on the Higgs alone and `9` on the quark doublet
-  alone, so `3/5` is a property of the complete generation, not of a single field.
+  `b₃ = 17/3`; the ratio `∑T₃²/∑Y²` is `1` on the Higgs doublet alone and `9` on the quark
+  doublet alone, so `3/5` is not a per-field value.
 
 ## Why this matters
 
@@ -87,11 +91,15 @@ formula itself stays cited.
   its own index.
 * `∑T₃²` is computed as the `SU(2)` index sum: for a doublet `tr(T₃²) = T_F`, which is
   `su2_trace_normalization 2 2` with `T₃ = su2Gen 2 = σ_z/2`.
-* `weinbergFromContent = tr T₃² / tr Q²` is the Georgi-Glashow tree-level relation at the
-  unification scale (cited). It assumes the generation fills complete multiplets of a simple
-  group; the controls show the ratio is not `3/5` on incomplete multiplets.
-* `CouplingUnification.lean` is not edited. Its "NOT assembled from Dynkin/Casimir group
-  theory" notes (around lines 428-433) become stale once this module lands.
+* `gutNormalization = ∑T₃²/∑Y²` rests on the cited condition that a simple group normalises all
+  its generators alike on a complete multiplet, and `weinbergFromContent = tr T₃² / tr Q²` is
+  the cited Georgi-Glashow tree-level relation at the unification scale. Neither is derived
+  here, and no `SU(5)` representation is constructed: the `5̄` and `10` subsets are named by
+  their SM fields only. The controls show the ratio is not `3/5` on the Higgs doublet or on the
+  quark doublet alone.
+* `CouplingUnification.lean` is not edited. Its notes that the β-coefficients are not
+  assembled from Dynkin/Casimir group theory (lines 337-338 and 430-431) become stale once
+  this module lands.
 
 ## References
 
@@ -286,9 +294,10 @@ theorem neutrinoR_contributes_nothing :
 
 /-! ## Hypercharge normalisation and the Weinberg angle -/
 
-/-- **GUT normalisation of hypercharge**, `k = ∑T₃² / ∑Y²` over one generation. Inside a simple
-    group all generators are normalised alike on a complete multiplet, so the `U(1)` generator is
-    `√k · Y`, and `α₁ = α'/k`. The numerator is the `SU(2)` index sum, which equals `∑T₃²`. -/
+/-- **GUT normalisation of hypercharge**, `k = ∑T₃² / ∑Y²` over one generation. The physics
+    premise (cited, not derived): a simple group normalises all its generators alike on a
+    complete multiplet, so the `U(1)` generator is `√k · Y` and `α₁ = α'/k`. The numerator is the
+    `SU(2)` index sum, which equals `∑T₃²` because a doublet has `tr(T₃²) = T_F`. -/
 def gutNormalization : ℚ := (∑ f, su2Index (ofField f)) / ∑ f, ySq (ofField f)
 
 /-- **Weinberg angle from the content**, `sin²θ_W = ∑T₃² / ∑Q²` over one generation: the
@@ -296,19 +305,28 @@ def gutNormalization : ℚ := (∑ f, su2Index (ofField f)) / ∑ f, ySq (ofFiel
 def weinbergFromContent : ℚ := (∑ f, su2Index (ofField f)) / ∑ f, qSq f
 
 /-- **`k = 3/5` and `sin²θ_W = 3/8`.** `gutNormalization = 2/(10/3) = 3/5`;
-    `weinbergFromContent = 2/(16/3) = 3/8`, which is `weinbergAngle_GUT`, and which also equals
-    `k/(1 + k)`, the value obtained from `g'² = k g²` at equal couplings. -/
+    `weinbergFromContent = 2/(16/3) = 3/8`, which is `weinbergAngle_GUT`, and which here also
+    equals `k/(1 + k)`, the value `g'² = k g²` gives at equal couplings. The ratio
+    `∑T₃²/∑Y²` is `3/5` on each `SU(5)` multiplet separately, `5̄ = {d_R, L}` and
+    `10 = {Q, u_R, e_R}` (named by their SM fields; no `SU(5)` representation is built). -/
 theorem gut_normalization_and_weinberg :
     gutNormalization = 3 / 5 ∧ weinbergFromContent = weinbergAngle_GUT ∧
-      weinbergFromContent = gutNormalization / (1 + gutNormalization) := by
+      weinbergFromContent = gutNormalization / (1 + gutNormalization) ∧
+      (∑ f ∈ {.downQuarkR, .leptonDoubletL}, su2Index (ofField f)) /
+          (∑ f ∈ {.downQuarkR, .leptonDoubletL}, ySq (ofField f)) = 3 / 5 ∧
+      (∑ f ∈ {.quarkDoubletL, .upQuarkR, .electronR}, su2Index (ofField f)) /
+          (∑ f ∈ {.quarkDoubletL, .upQuarkR, .electronR}, ySq (ofField f)) = 3 / 5 := by
   obtain ⟨-, h2, hY, hQ⟩ := generation_traces
   have hk : gutNormalization = 3 / 5 := by
     rw [gutNormalization, h2, hY]
     norm_num
-  refine ⟨hk, ?_, ?_⟩
+  refine ⟨hk, ?_, ?_, ?_, ?_⟩
   · rw [weinbergFromContent, h2, hQ, weinbergAngle_GUT]
     norm_num
   · rw [weinbergFromContent, h2, hQ, hk]
+    norm_num
+  all_goals
+    simp [su2Index, ySq, ofField, su2Factors, colorDim, weakIsospinDim, hypercharge]
     norm_num
 
 /-- **The `3` and `5` of `weinbergAngle_running` are `k`.** For all real inverse couplings
@@ -408,7 +426,9 @@ theorem b3_asymptoticallyFree_iff (nGen nH : ℕ) :
     `b₁ = -41/6`, not `-41/10`. (3) Weyl sums weighted with the Dirac coefficient `4/3`
     (equivalently, every Weyl fermion counted twice) give `b₃ = 3`, not `7`. (4) Four generations
     give `b₃ = 17/3`. (5) `∑T₃²/∑Y²` is `1` on the Higgs doublet alone and `9` on the quark
-    doublet alone: the `3/5` needs the complete generation. -/
+    doublet alone, so `3/5` is not a per-field value (it holds on the `5̄` and `10` subsets,
+    `gut_normalization_and_weinberg`). The `b₃ = 3` of (3) equals the MSSM `b₃` by
+    arithmetic coincidence (`11 - 8 = 9 - 6`); no physical link is claimed. -/
 theorem beta_controls :
     (smBetaFromContent 3 0).b2 = 10 / 3 ∧
     nonAbelianB 0 (3 * ∑ f, ySq (ofField f)) (ySq higgs) = -41 / 6 ∧
