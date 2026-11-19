@@ -27,10 +27,19 @@ script's own on-disk fixtures (`tests/fixtures/module-header/`):
   tracked report         on this checkout, a partial `--dir` run leaves
                          `.module-header-report.json`'s sha256 unchanged
 
-and a mutation control: five planted mutants of the CURRENT script, each of
-which must run cleanly (exit as a working script would) and fail exactly the
-property it targets. A mutant that crashed would prove nothing about the
-property, so a crash counts as a failed control.
+and a mutation control: five planted mutants of the CURRENT script. Each must
+fail its own check as a property failure, not a crash: a mutant that only
+crashed would prove nothing about the property, so a crash on its own check
+counts as a failed control. A mutant may also trip checks it does not target.
+Those incidental trips are not hidden: the full mutant-by-check table is
+pinned in CROSS_MATRIX and asserted by a second test. Three mutants fail only
+their own check. Two also trip another one:
+  - "--file prints CONFORMING for every file" also fails the file-mode
+    no-write check as a property failure, because that check reads the
+    printed classes too;
+  - "the full run stops writing the default report" makes the partial --dir
+    check return a crash, because that check's setup needs the full run's
+    report.
 
 The base script is read from git (`BASE_REV`, overridable with
 PHYSPROOF_MODULE_HEADER_BASE). If that revision is unavailable the comparison
@@ -333,6 +342,27 @@ MUTANTS = [
      check_full_run_matches_base),
 ]
 
+# Every check, in the column order of CROSS_MATRIX.
+CHECKS = (check_file_mode_classes, check_file_mode_writes_nothing,
+          check_partial_dir_leaves_report, check_full_run_matches_base,
+          check_dir_json_matches_base)
+
+# What each mutant does to EVERY check (kind per check), measured and pinned.
+# A mutant's own check is "property" by construction (MUTANTS); the other
+# entries record the incidental trips so that no prose has to claim them.
+CROSS_MATRIX = {
+    "partial --dir writes the default report again":
+        ("pass", "pass", "property", "pass", "pass"),
+    "--file writes the default report":
+        ("pass", "property", "pass", "pass", "pass"),
+    "--file prints CONFORMING for every file":
+        ("property", "property", "pass", "pass", "pass"),
+    "the full run stops writing the default report":
+        ("pass", "pass", "crash", "property", "pass"),
+    "the population root is compared as a string, not a resolved path":
+        ("pass", "pass", "pass", "property", "pass"),
+}
+
 
 class FileMode(unittest.TestCase):
     def assertPass(self, result):
@@ -447,6 +477,26 @@ class MutationControl(unittest.TestCase):
                                  "mutant %r: expected a property failure, got %s (%s)"
                                  % (name, kind, detail))
                 print("mutant killed: %s -> %s" % (name, detail), file=sys.stderr)
+
+    def test_cross_matrix_is_as_pinned(self):
+        """Run every mutant against every check and compare with CROSS_MATRIX,
+        so the docstring's account of incidental trips is asserted, not prose.
+        The table must name exactly the mutants in MUTANTS, and each mutant's
+        own column must say "property"."""
+        src = current_source()
+        self.assertEqual(set(CROSS_MATRIX), {m[0] for m in MUTANTS})
+        for name, anchor, planted, own in MUTANTS:
+            with self.subTest(mutant=name):
+                want = CROSS_MATRIX[name]
+                self.assertEqual(want[CHECKS.index(own)], "property",
+                                 "CROSS_MATRIX row for %r must mark its own check" % name)
+                mutated = src.replace(anchor, planted)
+                got = tuple(check(mutated)[0] for check in CHECKS)
+                print("cross matrix: %s -> %s" % (
+                    name, ", ".join("%s=%s" % (c.__name__[len("check_"):], k)
+                                    for c, k in zip(CHECKS, got))), file=sys.stderr)
+                self.assertEqual(got, want, "mutant %r: matrix row %s, pinned %s"
+                                 % (name, got, want))
 
 
 if __name__ == "__main__":
