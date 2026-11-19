@@ -96,9 +96,11 @@ cross-checks; the absence of any `unsafe` project axiom; in `CENSUS-BASE-SORRY` 
 Lean's `collectAxioms`), that no project axiom or `native_decide` auxiliary has `sorryAx`
 in its closure, that no project constant names directly a non-project constant whose
 closure contains `sorryAx`, and that no project constant depends on a safe axiom outside T
-(defined below); controls C1, C4 and C5. Printed, not enforced: the classification counts,
-item 3's observer lists, the field and default-function lists, the user counts and the
-rest of the `CENSUS-BASE` and `CENSUS-BASE-SORRY` measurements.
+(defined below) other than `sorryAx`, i.e. on `sandwichedRenyiEntropy_DPI_ax` (51 project
+constants do depend on `sorryAx`, which is outside T; printed, not enforced); controls C1,
+C4 and C5. Printed, not enforced: the classification counts, item 3's observer lists, the
+field and default-function lists, the user counts and the rest of the `CENSUS-BASE` and
+`CENSUS-BASE-SORRY` measurements.
 
 ## What is argued, not checked
 
@@ -789,13 +791,13 @@ run_cmd liftTermElabM do
     ("projectDeclsBuiltOnThem", toJson builtOn.size),
     ("projectDeclsBuiltOnThemList", jstrs (srt builtOn)),
     ("projectDeclsUsingASorryDependentNonProjectConstant", toJson viaNonProject),
-    ("projectDeclsDependingOnAnAxiomOutsideT", toJson usesExcluded)]).compress)
+    ("projectDeclsDependingOnAnAxiomOutsideTOtherThanSorryAx", toJson usesExcluded)]).compress)
   unless excludedProject.isEmpty do
     throwError "a project axiom depends on sorryAx, so T is not as described: {excludedProject}"
   unless viaNonProject.isEmpty do
     throwError "a project declaration uses a sorry-dependent non-project constant: {viaNonProject.map (·.compress)}"
   unless usesExcluded.isEmpty do
-    throwError "a project declaration depends on an axiom outside T: {usesExcluded.map (·.compress)}"
+    throwError "a project declaration depends on an axiom outside T other than sorryAx: {usesExcluded.map (·.compress)}"
 
 /-! ## Controls (each must behave as stated, or the file fails) -/
 
