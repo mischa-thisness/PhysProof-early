@@ -1,0 +1,266 @@
+{
+ "task": "claude-wilson-temporal-side-one-every-sun-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/wilson-temporal-side-one-every-sun-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalSideOne.lean",
+   "sha256": "f33662742ea03bfc9d301df7ae4cfbf02be3f56a268b07d08af6c8bab9481c41",
+   "lines": 660
+  },
+  {
+   "path": "META/claude-wilson-temporal-side-one-every-sun-2026-11-19/mutants.lean.txt",
+   "sha256": "27013cbfd943ee51261344d782a7e45dc574f8935bb1d31c1601865d54a7b23d",
+   "lines": 56
+  },
+  {
+   "path": "META/claude-wilson-temporal-side-one-every-sun-2026-11-19/mutants-output.txt",
+   "sha256": "400b44a10226cc8ae88da4c3d23097095c79e6b97dca573cb9236b7309c0aa2e",
+   "lines": 13
+  },
+  {
+   "path": "META/claude-wilson-temporal-side-one-every-sun-2026-11-19/lean-check-output.txt",
+   "sha256": "a9136fe4af75583a95d4578e7b7b61278aefb9da6d3cf3e781cdfbe3b72b9add",
+   "lines": 68
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-side-one-every-sun-2026-11-19 PhysProof/Physics/QFT/Constructive/WilsonTemporalSideOne.lean",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warning lines; every assert_no_sorry (21) and assert_pure_kernel (22) guard passed; 22 '#print axioms' lines, each [propext, Classical.choice, Quot.sound], no sorryAx. Full output in META/claude-wilson-temporal-side-one-every-sun-2026-11-19/lean-check-output.txt. Last lines:\n'PhysProof.WilsonTemporalSideOne.realOne_eigen_iff_fails_at_zero_coupling_side_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTemporalSideOne.realOne_eigen_iff_fails_at_N_one_side_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Physics/QFT/Constructive/WilsonTemporalSideOne.lean --olean, then lean-check.sh <worktree> .scratch-work/Mutants.lean (source copied to META/claude-wilson-temporal-side-one-every-sun-2026-11-19/mutants.lean.txt)",
+   "exit_code": 1,
+   "output_tail": "Expected failure (planted mutants). Errors only at the five mutant examples; the two in-file refutation examples (lines 18 and 51) compile:\n.scratch-work/Mutants.lean:12:93: error: unsolved goals\ncase «0».«0»\n⊢ -1 = 1\ncase «1».«1»\n⊢ -1 = 1\n.scratch-work/Mutants.lean:26:77: error: unsolved goals\n⊢ False\n.scratch-work/Mutants.lean:38:46: error: unsolved goals\n⊢ False\n.scratch-work/Mutants.lean:42:37: error: unsolved goals\n⊢ False\n.scratch-work/Mutants.lean:48:4: error: `simp` made no progress"
+  }
+ ],
+ "axioms": {
+  "embedTwo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "trace_embedTwo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "commutator_dElt_jElt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_normalizedTrace_commutator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "plaqHolonomy_side_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_spatialAction_pos_of_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_spatialAction_pos_side_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "spatialAction_side_one_eq_zero_of_commute": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "groundState_ne_realOne_of_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realOne_eigen_iff_of_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "groundState_eq_realOne_iff_of_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_unitState_eigen_iff_of_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_hasEigenvector_unitState_iff_of_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realSliceState_not_line_of_two_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_ne_zero_inner_eq_zero_of_two_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalSlice_groundState_gap_nonvacuous_of_two_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_negative_gapBound_of_two_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realSliceState_line_of_subsingleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeInvariantSubspace_ne_top_of_two_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "vacuum_gaugeInvariance_nonvacuous_of_two_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realOne_eigen_iff_fails_at_zero_coupling_side_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realOne_eigen_iff_fails_at_N_one_side_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "spatialAction_side_one_eq_zero_of_commute",
+   "kind": "negative (kernel theorem)",
+   "expected": "at L = 1 any slice with pairwise commuting links has zero spatial action, so the isolated-link / diagonal witnesses cannot work there",
+   "observed": "proved; example instance: the slice with every link flipTwo has spatialAction 0 on (ZMod 1)^2 for SU(3)"
+  },
+  {
+   "name": "realOne_eigen_iff_fails_at_zero_coupling_side_one",
+   "kind": "negative (hypothesis beta != 0)",
+   "expected": "at beta = 0, N = ds = 2, L = 1 the iff with ds < 2 is false",
+   "observed": "proved: the constant state is fixed (realTemporalTransfer_zero_groundState); complex example temporalTransfer 2 2 1 at beta = 0 fixes unitState"
+  },
+  {
+   "name": "realOne_eigen_iff_fails_at_N_one_side_one",
+   "kind": "negative (hypothesis 2 <= N)",
+   "expected": "at N = 1, ds = 2, L = 1, beta = 1 the iff is false",
+   "observed": "proved via realOne_eigen_of_subsingleton; complex example via temporalTransfer_unitState_eigen_of_subsingleton"
+  },
+  {
+   "name": "realSliceState_line_of_subsingleton",
+   "kind": "negative (hypothesis 2 <= N of non-degeneracy)",
+   "expected": "with a one-point gauge group real L2 of the slice is a line",
+   "observed": "proved for every Subsingleton gauge group; example at N = 1, ds = 2, L = 1"
+  },
+  {
+   "name": "not_negative_gapBound_of_two_le",
+   "kind": "control (mutant refuted)",
+   "expected": "no delta < 0 bounds T on v0-perp for N >= 2, ds != 0; the same mutant is true at ds = 0",
+   "observed": "proved; contrasting WilsonTemporalGroundState.negative_gapBound_of_ds_zero"
+  },
+  {
+   "name": "example: no positive action at ds = 1, L = 1",
+   "kind": "negative (hypothesis 2 <= ds)",
+   "expected": "no plaquettes, action 0",
+   "observed": "compiles"
+  },
+  {
+   "name": "example: gaugeInvariantSubspace 1 1 1 = top",
+   "kind": "negative (hypothesis 2 <= N of properness)",
+   "expected": "SU(1) acts trivially",
+   "observed": "compiles (gaugeInvariantSubspace_N_one)"
+  },
+  {
+   "name": "mutant M1 (scratch): commutator of dElt, jElt equals 1",
+   "kind": "negative (planted mutant)",
+   "expected": "fails on the false entries",
+   "observed": "error: unsolved goals case 0.0 -1 = 1, case 1.1 -1 = 1; refutation (commutator != 1) compiles"
+  },
+  {
+   "name": "mutant M2 (scratch): the flipTwo-diagonal slice has positive action on (ZMod 1)^2, SU(3)",
+   "kind": "negative (planted mutant)",
+   "expected": "holonomy collapses to 1 and the goal 0 < 0 is false",
+   "observed": "error: unsolved goals |- False (after rw plaqHolonomy_side_one, mul_inv_cancel_right, mul_inv_cancel; norm_num)"
+  },
+  {
+   "name": "mutant M3 (scratch): realOne_eigen_iff_of_ne_zero at beta = 0, L = 1",
+   "kind": "negative (planted mutant)",
+   "expected": "hypothesis (0:R) != 0 cannot be discharged",
+   "observed": "error: unsolved goals |- False"
+  },
+  {
+   "name": "mutant M4 (scratch): realSliceState_not_line_of_two_le at N = 1",
+   "kind": "negative (planted mutant)",
+   "expected": "hypothesis 2 <= 1 cannot be discharged",
+   "observed": "error: unsolved goals |- False"
+  },
+  {
+   "name": "mutant M5 (scratch): every slice of (ZMod 1)^2, SU(3), has zero action",
+   "kind": "negative (planted mutant)",
+   "expected": "commutation obligation unprovable; claim refuted",
+   "observed": "error: simp made no progress on Commute (U e) (U e'); refutation via exists_spatialAction_pos_side_one compiles"
+  }
+ ],
+ "declarations": [
+  "embedTwo",
+  "trace_embedTwo",
+  "commutator_dElt_jElt",
+  "exists_normalizedTrace_commutator",
+  "plaqHolonomy_side_one",
+  "exists_spatialAction_pos_of_ne_zero",
+  "exists_spatialAction_pos_side_one",
+  "spatialAction_side_one_eq_zero_of_commute",
+  "groundState_ne_realOne_of_ne_zero",
+  "realOne_eigen_iff_of_ne_zero",
+  "groundState_eq_realOne_iff_of_ne_zero",
+  "temporalTransfer_unitState_eigen_iff_of_ne_zero",
+  "temporalTransfer_hasEigenvector_unitState_iff_of_ne_zero",
+  "realSliceState_not_line_of_two_le",
+  "exists_ne_zero_inner_eq_zero_of_two_le",
+  "temporalSlice_groundState_gap_nonvacuous_of_two_le",
+  "not_negative_gapBound_of_two_le",
+  "realSliceState_line_of_subsingleton",
+  "gaugeInvariantSubspace_ne_top_of_two_le",
+  "vacuum_gaugeInvariance_nonvacuous_of_two_le",
+  "realOne_eigen_iff_fails_at_zero_coupling_side_one",
+  "realOne_eigen_iff_fails_at_N_one_side_one"
+ ],
+ "declarations_count": 32,
+ "declarations_note": "22 named declarations (1 def, 21 theorems; none private) plus 10 examples = 32, under the hard cap of 40.",
+ "root_import": "PhysProof.Physics.QFT.Constructive.WilsonTemporalSideOne",
+ "limitations": [
+  "Finite volume, one slice operator; temporal links fixed at 1; 'Gauss law' is invariance under time-independent site gauges (group-level), not a Gauss-law reduction of the Wilson Gibbs measure. The ground state is the Jentzsch ground state of the slice operator, not the Yang-Mills vacuum; no mass gap, no continuum statement.",
+  "At 2 <= ds the ground state is identified only as 'not the constant state'; the gap constant delta is not estimated and nothing is uniform in L, N or beta.",
+  "Complex statements need 0 < beta (temporalTransfer is defined for 0 <= beta; beta = 0 is a counterexample to the iff). Real statements hold at every beta != 0.",
+  "exists_normalizedTrace_commutator is existential and records only the trace (N-4)/N; the witness pair appears only inside its proof.",
+  "exists_spatialAction_pos_of_ne_zero computes the holonomy of the origin plaquette of the (0,1) plane only; the witness is translation invariant but no statement about the other plaquettes is made.",
+  "The Eguchi-Kawai remark in the header is motivation only; no statement concerns that model, large N or volume independence."
+ ],
+ "uncertainty": "Low. All results are kernel-checked locally against main's build at the base commit (lean-check, exit 0, no warning lines, axioms clean). The module is not yet in the root import or the integrator's full build. emit.sh truncates stored messages; event texts are summaries.",
+ "events_emitted": 11,
+ "events_note": "Counted from the main checkout's JOURNAL/events/1062 by investigation_id: 10 authored (strategy, insight, code, pattern, explain, connection, struggle, discovery, attempt, proved) plus 1 celebration figure that emit.sh generated automatically on the proved event. The strategy and insight events carry analogy_conf 4 because the flag was given on a 1-5 reading; the scale is 0-100."
+}

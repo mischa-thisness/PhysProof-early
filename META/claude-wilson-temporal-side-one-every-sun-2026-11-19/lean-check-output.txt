@@ -1,0 +1,68 @@
+@exists_normalizedTrace_commutator : ∀ {N : ℕ}, 2 ≤ N → ∃ a b, normalizedTrace (a * b * a⁻¹ * b⁻¹) = (↑N - 4) / ↑N
+@exists_spatialAction_pos_of_ne_zero : ∀ {N ds L : ℕ} [inst : NeZero L], 2 ≤ N → 2 ≤ ds → ∃ U₀, 0 < spatialAction U₀
+@realOne_eigen_iff_of_ne_zero : ∀ {N ds L : ℕ} [inst : NeZero L],
+  2 ≤ N → ∀ {β : ℝ}, β ≠ 0 → ((∃ r, (realTemporalTransfer N ds L β) (realOne N ds L) = r • realOne N ds L) ↔ ds < 2)
+@temporalTransfer_unitState_eigen_iff_of_ne_zero : ∀ {N ds L : ℕ} [inst : NeZero L],
+  2 ≤ N → ∀ {β : ℝ} (hβ : 0 < β), (∃ c, (temporalTransfer N ds L ⋯) (unitState N ds L) = c • unitState N ds L) ↔ ds < 2
+@realSliceState_not_line_of_two_le : ∀ {N ds L : ℕ} [inst : NeZero L] [NeZero ds],
+  2 ≤ N → ¬∃ v, ∀ (w : ↥(RealSliceState N ds L)), ∃ a, w = a • v
+@gaugeInvariantSubspace_ne_top_of_two_le : ∀ {N ds L : ℕ} [inst : NeZero L],
+  2 ≤ N → 0 < ds → gaugeInvariantSubspace N ds L ≠ ⊤
+'PhysProof.WilsonTemporalSideOne.embedTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalSideOne.trace_embedTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalSideOne.commutator_dElt_jElt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalSideOne.exists_normalizedTrace_commutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.plaqHolonomy_side_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalSideOne.exists_spatialAction_pos_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.exists_spatialAction_pos_side_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.spatialAction_side_one_eq_zero_of_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.groundState_ne_realOne_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.realOne_eigen_iff_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.groundState_eq_realOne_iff_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.temporalTransfer_unitState_eigen_iff_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.temporalTransfer_hasEigenvector_unitState_iff_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.realSliceState_not_line_of_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.exists_ne_zero_inner_eq_zero_of_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.temporalSlice_groundState_gap_nonvacuous_of_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.not_negative_gapBound_of_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.realSliceState_line_of_subsingleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.gaugeInvariantSubspace_ne_top_of_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.vacuum_gaugeInvariance_nonvacuous_of_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.realOne_eigen_iff_fails_at_zero_coupling_side_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalSideOne.realOne_eigen_iff_fails_at_N_one_side_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
