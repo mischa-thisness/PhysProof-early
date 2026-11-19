@@ -1,0 +1,3398 @@
+{
+ "B": {
+  "L_axioms_closure_after": {
+   "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition": [],
+   "PhysProof.Constructive.mathlib_debt_limit_temperedness": [],
+   "PhysProof.Constructive.transferMatrix_spectral_square_root_exists": [],
+   "PhysProof.Metatheory.typeCheck_sound": [
+    "PhysProof.Metatheory.IsDefEq"
+   ],
+   "PhysProof.ReflPos.OSHamiltonian_axiom": [],
+   "PhysProof.compact_simple_classification": [],
+   "PhysProof.wightman_forward_tube_analyticity_axiom": []
+  },
+  "census": {
+   "impure_after_B": 588,
+   "impure_before": 623,
+   "project_constants": 79215,
+   "pure_after_B": 78627,
+   "pure_before": 78592
+  },
+  "dependents_becoming_pure": [
+   "PhysProof.Constructive.constructInfiniteVolumeLimit",
+   "PhysProof.Constructive.thermodynamic_limit_exists_unconditional",
+   "PhysProof.Constructive.thermodynamic_limit_preserves_OS_unconditional",
+   "PhysProof.Constructive.thermodynamic_limit_preserves_gap_unconditional",
+   "PhysProof.Constructive.transferMatrix_positive_unconditional",
+   "PhysProof.OS_Hamiltonian",
+   "PhysProof.ReflPos.OSHamiltonian",
+   "PhysProof.constructive_yang_mills_existence_unbounded_action_yields_false",
+   "PhysProof.grand_unified_bootstrap_unconditional.match_1_1",
+   "PhysProof.grand_unified_proof_spin10",
+   "PhysProof.grand_unified_proof_spin10_unconditional.match_1_1",
+   "PhysProof.grand_unified_proof_su5",
+   "PhysProof.grand_unified_proof_su5_unconditional.match_1_1",
+   "PhysProof.lattice_to_wightman",
+   "PhysProof.lieDim",
+   "PhysProof.lieDim_pos",
+   "PhysProof.mass_gap_universality",
+   "PhysProof.mass_gap_universality_unconditional.match_1_1",
+   "PhysProof.mass_gap_universality_unconditional.match_1_3",
+   "PhysProof.mass_gap_universality_unconditional.match_1_5",
+   "PhysProof.os_reconstruction_with_mass_gap",
+   "PhysProof.yangMillsFieldContent",
+   "PhysProof.yangMillsFieldContent_decidableEq",
+   "PhysProof.yangMillsFieldContent_fintype",
+   "PhysProof.yang_mills_3d_mass_gap",
+   "PhysProof.yang_mills_existence_and_mass_gap",
+   "PhysProof.yang_mills_it_from_bit",
+   "PhysProof.yang_mills_it_from_bit_of_hasMassGap",
+   "PhysProof.ym_wightman_from_os"
+  ],
+  "dependents_by_kind": {
+   "axiom": 1,
+   "def": 12,
+   "theorem": 30
+  },
+  "dependents_by_module": {
+   "PhysProof.Algebra.LieGroup.CompactSimple": 2,
+   "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity": 1,
+   "PhysProof.Physics.QFT.Axioms.CPTTheorem": 3,
+   "PhysProof.Physics.QFT.Axioms.Reconstruction": 1,
+   "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit": 4,
+   "PhysProof.Physics.QFT.Constructive.TransferMatrix": 1,
+   "PhysProof.Targets.GrandUnification": 14,
+   "PhysProof.Targets.MassGapFromLattice": 3,
+   "PhysProof.Targets.MassGapFromOS": 3,
+   "PhysProof.Targets.YangMillsMassGap": 11
+  },
+  "dependents_shrinking": {
+   "PhysProof.constructive_yang_mills_existence_axiom": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "PhysProof.cpt_implies_equal_masses_unconditional": [
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "PhysProof.cpt_theorem_unconditional": [
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "PhysProof.grand_unified_bootstrap": [
+    "PhysProof.BekensteinVerificationBoundHolds.placeholder"
+   ],
+   "PhysProof.grand_unified_bootstrap_unconditional": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "PhysProof.grand_unified_proof_spin10_unconditional": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "PhysProof.grand_unified_proof_su5_unconditional": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "PhysProof.jost_cpt_theorem": [
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "PhysProof.lattice_to_wightman_unconditional": [
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "PhysProof.lattice_to_wightman_unconditional_strong": [
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "PhysProof.mass_gap_universality_unconditional": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "PhysProof.os_reconstruction_with_mass_gap_unconditional": [
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "PhysProof.yang_mills_3d_mass_gap_unconditional": [
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "PhysProof.yang_mills_existence_and_mass_gap_unconditional": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  },
+  "dependents_total": 43,
+  "headline": {
+   "distinct_axioms_after": [
+    "PhysProof.constructive_yang_mills_existence_axiom",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "distinct_axioms_before": [
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof.wightman_forward_tube_analyticity_axiom",
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "lines_to_edit": [
+    "PhysProof.Constructive.transferMatrix_positive_unconditional",
+    "PhysProof.cpt_theorem_unconditional",
+    "PhysProof.grand_unified_bootstrap_unconditional",
+    "PhysProof.grand_unified_proof_spin10_unconditional",
+    "PhysProof.grand_unified_proof_su5_unconditional",
+    "PhysProof.mass_gap_universality_unconditional",
+    "PhysProof.yang_mills_3d_mass_gap_unconditional",
+    "PhysProof.yang_mills_existence_and_mass_gap",
+    "PhysProof.yang_mills_existence_and_mass_gap_unconditional"
+   ],
+   "negative_controls": [
+    {
+     "closure_after_B": [
+      "PhysProof.wightman_reconstruction_antiunitary_axiom"
+     ],
+     "closure_before": [
+      "PhysProof.wightman_forward_tube_analyticity_axiom",
+      "PhysProof.wightman_reconstruction_antiunitary_axiom"
+     ],
+     "decl": "PhysProof.cpt_theorem_unconditional",
+     "error_after_B": "footprint",
+     "error_before": "footprint",
+     "expected_message_changes": true,
+     "written": []
+    },
+    {
+     "closure_after_B": [],
+     "closure_before": [],
+     "decl": "PhysProof.stones_theorem_unconditional",
+     "error_after_B": "footprint",
+     "error_before": "footprint",
+     "expected_message_changes": false,
+     "written": [
+      "PhysProof.compact_simple_classification"
+     ]
+    },
+    {
+     "closure_after_B": [
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ],
+     "closure_before": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ],
+     "decl": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+     "error_after_B": "footprint",
+     "error_before": "whole",
+     "expected_message_changes": true,
+     "written": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ]
+    }
+   ],
+   "split_pure_vs_axiom_after": [
+    19,
+    7
+   ],
+   "split_pure_vs_axiom_before": [
+    17,
+    9
+   ]
+  },
+  "other_axioms_whose_closure_shrinks": [
+   "PhysProof.constructive_yang_mills_existence_axiom"
+  ],
+  "project_axioms": {
+   "after": 84,
+   "before": 91,
+   "native_decide_auxiliaries": 32
+  },
+  "sorry_db": {
+   "axiom_discharge_findings_naming_L": [],
+   "conclusion_defeq_findings_naming_L": [
+    {
+     "axioms": "wightman_forward_tube_analyticity_axiom+wightman_reconstruction_antiunitary_axiom",
+     "severity": "high",
+     "theorem": "jost_cpt_theorem"
+    }
+   ],
+   "dependents_without_sorry_db_entry": [
+    "PhysProof.Constructive.constructInfiniteVolumeLimit",
+    "PhysProof.constructive_yang_mills_existence_axiom",
+    "PhysProof.constructive_yang_mills_existence_unbounded_action_yields_false",
+    "PhysProof.grand_unified_bootstrap",
+    "PhysProof.grand_unified_bootstrap_unconditional.match_1_1",
+    "PhysProof.grand_unified_proof_spin10_unconditional.match_1_1",
+    "PhysProof.grand_unified_proof_su5_unconditional.match_1_1",
+    "PhysProof.lieDim",
+    "PhysProof.mass_gap_universality",
+    "PhysProof.mass_gap_universality_unconditional.match_1_1",
+    "PhysProof.mass_gap_universality_unconditional.match_1_3",
+    "PhysProof.mass_gap_universality_unconditional.match_1_5",
+    "PhysProof.yangMillsFieldContent",
+    "PhysProof.yangMillsFieldContent_decidableEq",
+    "PhysProof.yangMillsFieldContent_fintype",
+    "PhysProof.yang_mills_it_from_bit_of_hasMassGap"
+   ],
+   "evidence_status_after": {
+    "non-kernel-axioms": 152,
+    "pure-kernel-census": 552,
+    "unverified": 162
+   },
+   "evidence_status_before": {
+    "non-kernel-axioms": 168,
+    "pure-kernel-census": 536,
+    "unverified": 162
+   },
+   "flips_by_proof_kind": {
+    "genuine": 11,
+    "specified": 4,
+    "stale": 1
+   },
+   "rows": [
+    {
+     "decl": "PhysProof.compact_simple_classification",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification"
+     ],
+     "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+     "name": "theorem compact_simple_classification",
+     "proof_kind": "stale",
+     "provenance": "axiomatized",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification"
+     ]
+    },
+    {
+     "decl": "PhysProof.lieDim_pos",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification"
+     ],
+     "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+     "name": "theorem lieDim_pos",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification"
+     ]
+    },
+    {
+     "decl": "PhysProof.ReflPos.OSHamiltonian",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.ReflPos.OSHamiltonian_axiom"
+     ],
+     "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+     "name": "def OSHamiltonian",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.ReflPos.OSHamiltonian_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.jost_cpt_theorem",
+     "evidence_flips_to_pure_under_B": false,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [
+      "PhysProof.wightman_reconstruction_antiunitary_axiom"
+     ],
+     "extra_axioms": [
+      "PhysProof.wightman_forward_tube_analyticity_axiom",
+      "PhysProof.wightman_reconstruction_antiunitary_axiom"
+     ],
+     "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+     "name": "theorem jost_cpt_theorem",
+     "proof_kind": "axiom_discharged",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.wightman_forward_tube_analyticity_axiom",
+      "PhysProof.wightman_reconstruction_antiunitary_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.cpt_theorem_unconditional",
+     "evidence_flips_to_pure_under_B": false,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [
+      "PhysProof.wightman_reconstruction_antiunitary_axiom"
+     ],
+     "extra_axioms": [
+      "PhysProof.wightman_forward_tube_analyticity_axiom",
+      "PhysProof.wightman_reconstruction_antiunitary_axiom"
+     ],
+     "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+     "name": "theorem cpt_theorem_unconditional",
+     "proof_kind": "axiom_discharged",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.wightman_forward_tube_analyticity_axiom",
+      "PhysProof.wightman_reconstruction_antiunitary_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.cpt_implies_equal_masses_unconditional",
+     "evidence_flips_to_pure_under_B": false,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [
+      "PhysProof.wightman_reconstruction_antiunitary_axiom"
+     ],
+     "extra_axioms": [
+      "PhysProof.wightman_forward_tube_analyticity_axiom",
+      "PhysProof.wightman_reconstruction_antiunitary_axiom"
+     ],
+     "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+     "name": "theorem cpt_implies_equal_masses_unconditional",
+     "proof_kind": "axiom_discharged",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.wightman_forward_tube_analyticity_axiom",
+      "PhysProof.wightman_reconstruction_antiunitary_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.OS_Hamiltonian",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.ReflPos.OSHamiltonian_axiom"
+     ],
+     "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+     "name": "def OS_Hamiltonian",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.ReflPos.OSHamiltonian_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.Constructive.thermodynamic_limit_exists_unconditional",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+      "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+     ],
+     "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+     "name": "theorem thermodynamic_limit_exists_unconditional",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+      "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+     ]
+    },
+    {
+     "decl": "PhysProof.Constructive.thermodynamic_limit_preserves_OS_unconditional",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+      "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+     ],
+     "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+     "name": "theorem thermodynamic_limit_preserves_OS_unconditional",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+      "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+     ]
+    },
+    {
+     "decl": "PhysProof.Constructive.thermodynamic_limit_preserves_gap_unconditional",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+      "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+     ],
+     "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+     "name": "theorem thermodynamic_limit_preserves_gap_unconditional",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+      "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+     ]
+    },
+    {
+     "decl": "PhysProof.Constructive.transferMatrix_positive_unconditional",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+     ],
+     "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+     "name": "theorem transferMatrix_positive_unconditional",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+     ]
+    },
+    {
+     "decl": "PhysProof.grand_unified_proof_su5",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification"
+     ],
+     "file": "PhysProof/Targets/GrandUnification.lean",
+     "name": "theorem grand_unified_proof_su5",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification"
+     ]
+    },
+    {
+     "decl": "PhysProof.grand_unified_proof_spin10",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification"
+     ],
+     "file": "PhysProof/Targets/GrandUnification.lean",
+     "name": "theorem grand_unified_proof_spin10",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification"
+     ]
+    },
+    {
+     "decl": "PhysProof.grand_unified_proof_su5_unconditional",
+     "evidence_flips_to_pure_under_B": false,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ],
+     "file": "PhysProof/Targets/GrandUnification.lean",
+     "name": "theorem grand_unified_proof_su5_unconditional",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.grand_unified_proof_spin10_unconditional",
+     "evidence_flips_to_pure_under_B": false,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ],
+     "file": "PhysProof/Targets/GrandUnification.lean",
+     "name": "theorem grand_unified_proof_spin10_unconditional",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.mass_gap_universality_unconditional",
+     "evidence_flips_to_pure_under_B": false,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ],
+     "file": "PhysProof/Targets/GrandUnification.lean",
+     "name": "theorem mass_gap_universality_unconditional",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.grand_unified_bootstrap_unconditional",
+     "evidence_flips_to_pure_under_B": false,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ],
+     "file": "PhysProof/Targets/GrandUnification.lean",
+     "name": "theorem grand_unified_bootstrap_unconditional",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.lattice_to_wightman",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification"
+     ],
+     "file": "PhysProof/Targets/MassGapFromLattice.lean",
+     "name": "theorem lattice_to_wightman",
+     "proof_kind": "specified",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification"
+     ]
+    },
+    {
+     "decl": "PhysProof.lattice_to_wightman_unconditional",
+     "evidence_flips_to_pure_under_B": false,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [
+      "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+     ],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+     ],
+     "file": "PhysProof/Targets/MassGapFromLattice.lean",
+     "name": "theorem lattice_to_wightman_unconditional",
+     "proof_kind": "axiom_discharged",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.lattice_to_wightman_unconditional_strong",
+     "evidence_flips_to_pure_under_B": false,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [
+      "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+     ],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+     ],
+     "file": "PhysProof/Targets/MassGapFromLattice.lean",
+     "name": "theorem lattice_to_wightman_unconditional_strong",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.os_reconstruction_with_mass_gap",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification"
+     ],
+     "file": "PhysProof/Targets/MassGapFromOS.lean",
+     "name": "theorem os_reconstruction_with_mass_gap",
+     "proof_kind": "specified",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification"
+     ]
+    },
+    {
+     "decl": "PhysProof.os_reconstruction_with_mass_gap_unconditional",
+     "evidence_flips_to_pure_under_B": false,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [
+      "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+     ],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+     ],
+     "file": "PhysProof/Targets/MassGapFromOS.lean",
+     "name": "theorem os_reconstruction_with_mass_gap_unconditional",
+     "proof_kind": "axiom_discharged",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.ym_wightman_from_os",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification"
+     ],
+     "file": "PhysProof/Targets/MassGapFromOS.lean",
+     "name": "theorem ym_wightman_from_os",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification"
+     ]
+    },
+    {
+     "decl": "PhysProof.yang_mills_existence_and_mass_gap",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification"
+     ],
+     "file": "PhysProof/Targets/YangMillsMassGap.lean",
+     "name": "theorem yang_mills_existence_and_mass_gap",
+     "proof_kind": "specified",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification"
+     ]
+    },
+    {
+     "decl": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+     "evidence_flips_to_pure_under_B": false,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ],
+     "file": "PhysProof/Targets/YangMillsMassGap.lean",
+     "name": "theorem yang_mills_existence_and_mass_gap_unconditional",
+     "proof_kind": "axiom_discharged",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.constructive_yang_mills_existence_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.yang_mills_3d_mass_gap",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification"
+     ],
+     "file": "PhysProof/Targets/YangMillsMassGap.lean",
+     "name": "theorem yang_mills_3d_mass_gap",
+     "proof_kind": "specified",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification"
+     ]
+    },
+    {
+     "decl": "PhysProof.yang_mills_3d_mass_gap_unconditional",
+     "evidence_flips_to_pure_under_B": false,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [
+      "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+     ],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+     ],
+     "file": "PhysProof/Targets/YangMillsMassGap.lean",
+     "name": "theorem yang_mills_3d_mass_gap_unconditional",
+     "proof_kind": "axiom_discharged",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification",
+      "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+     ]
+    },
+    {
+     "decl": "PhysProof.yang_mills_it_from_bit",
+     "evidence_flips_to_pure_under_B": true,
+     "evidence_matches_walk": true,
+     "evidence_status": "non-kernel-axioms",
+     "extra_after_B": [],
+     "extra_axioms": [
+      "PhysProof.compact_simple_classification"
+     ],
+     "file": "PhysProof/Targets/YangMillsMassGap.lean",
+     "name": "theorem yang_mills_it_from_bit",
+     "proof_kind": "genuine",
+     "provenance": "present",
+     "status": "done",
+     "walk": [
+      "PhysProof.compact_simple_classification"
+     ]
+    }
+   ],
+   "stale_now_axiom_entries": [
+    "theorem compact_simple_classification"
+   ]
+  },
+  "stratification": {
+   "avg_axiom_level_after_B": 3.6,
+   "avg_axiom_level_before": 3.52,
+   "by_level_after_B": {
+    "2": 17,
+    "3": 1,
+    "4": 65,
+    "5": 1
+   },
+   "by_level_before": {
+    "2": 20,
+    "3": 5,
+    "4": 65,
+    "5": 1
+   },
+   "cached_by_level": {
+    "2": 20,
+    "3": 5,
+    "4": 65,
+    "5": 1
+   },
+   "cached_trust": {
+    "avg_node_trust_level": 1.64,
+    "nodes_at_level_0_1": 535,
+    "nodes_at_level_3_plus": 97,
+    "nodes_total": 653
+   },
+   "kernel_project_axioms": 91,
+   "levels_of_L": {
+    "OSHamiltonian_axiom": 3,
+    "compact_simple_classification": 3,
+    "mathlib_debt_limit_cluster_decomposition": 3,
+    "mathlib_debt_limit_temperedness": 3,
+    "transferMatrix_spectral_square_root_exists": 2,
+    "typeCheck_sound": 2,
+    "wightman_forward_tube_analyticity_axiom": 2
+   },
+   "names_agree": true,
+   "nodes_changing_trust": [
+    [
+     "lattice_gap",
+     2,
+     1
+    ],
+    [
+     "os_axioms",
+     3,
+     1
+    ],
+    [
+     "os_halfspace_bridge",
+     3,
+     1
+    ],
+    [
+     "refl_pos",
+     3,
+     1
+    ],
+    [
+     "schwartz_yukawa_o4_control",
+     3,
+     1
+    ],
+    [
+     "thermo_limit",
+     3,
+     1
+    ],
+    [
+     "transfer",
+     2,
+     1
+    ],
+    [
+     "transfer_matrix_kernel_audit",
+     2,
+     1
+    ]
+   ],
+   "source_regex_axioms": 91,
+   "trust_after_B": {
+    "avg_node_trust_level": 1.62,
+    "by_trust_level": {
+     "1": 543,
+     "2": 18,
+     "4": 31,
+     "5": 13,
+     "6": 48
+    },
+    "nodes_at_level_0_1": 543,
+    "nodes_at_level_3_plus": 92,
+    "nodes_total": 653
+   },
+   "trust_before": {
+    "avg_node_trust_level": 1.64,
+    "by_trust_level": {
+     "1": 535,
+     "2": 21,
+     "3": 5,
+     "4": 31,
+     "5": 13,
+     "6": 48
+    },
+    "nodes_at_level_0_1": 535,
+    "nodes_at_level_3_plus": 97,
+    "nodes_total": 653
+   }
+  }
+ },
+ "L": [
+  "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+  "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+  "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+  "PhysProof.Metatheory.typeCheck_sound",
+  "PhysProof.ReflPos.OSHamiltonian_axiom",
+  "PhysProof.compact_simple_classification",
+  "PhysProof.wightman_forward_tube_analyticity_axiom"
+ ],
+ "cached_census": {
+  "carriers": {
+   "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition": {
+    "cached": 5,
+    "cached_only": [],
+    "walk_incl_axiom": 5,
+    "walk_only": []
+   },
+   "PhysProof.Constructive.mathlib_debt_limit_temperedness": {
+    "cached": 5,
+    "cached_only": [],
+    "walk_incl_axiom": 5,
+    "walk_only": []
+   },
+   "PhysProof.Constructive.transferMatrix_spectral_square_root_exists": {
+    "cached": 2,
+    "cached_only": [],
+    "walk_incl_axiom": 2,
+    "walk_only": []
+   },
+   "PhysProof.Metatheory.typeCheck_sound": {
+    "cached": 1,
+    "cached_only": [],
+    "walk_incl_axiom": 1,
+    "walk_only": []
+   },
+   "PhysProof.ReflPos.OSHamiltonian_axiom": {
+    "cached": 3,
+    "cached_only": [],
+    "walk_incl_axiom": 3,
+    "walk_only": []
+   },
+   "PhysProof.compact_simple_classification": {
+    "cached": 34,
+    "cached_only": [],
+    "walk_incl_axiom": 34,
+    "walk_only": []
+   },
+   "PhysProof.wightman_forward_tube_analyticity_axiom": {
+    "cached": 4,
+    "cached_only": [],
+    "walk_incl_axiom": 4,
+    "walk_only": []
+   }
+  },
+  "generated": "2026-11-16T03:38:50.088263+00:00",
+  "impure_count": 623,
+  "pure": 74036,
+  "scanned": 74659,
+  "table_check_mismatches": 0
+ },
+ "checks": [
+  {
+   "check": "register has 9 entries",
+   "detail": "9",
+   "ok": true
+  },
+  {
+   "check": "7 items resolved",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "compact_simple_classification: cached own closure = itself + type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "typeCheck_sound: cached own closure = itself + type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "transferMatrix_spectral_square_root_exists: cached own closure = itself + type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "wightman_forward_tube_analyticity_axiom: cached own closure = itself + type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "OSHamiltonian_axiom: cached own closure = itself + type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "mathlib_debt_limit_cluster_decomposition: cached own closure = itself + type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "mathlib_debt_limit_temperedness: cached own closure = itself + type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "witness of compact_simple_classification: non-standard closure inside the axiom's type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "witness of typeCheck_sound: non-standard closure inside the axiom's type closure",
+   "detail": "PhysProof.Metatheory.IsDefEq",
+   "ok": true
+  },
+  {
+   "check": "witness of transferMatrix_spectral_square_root_exists: non-standard closure inside the axiom's type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "witness of wightman_forward_tube_analyticity_axiom: non-standard closure inside the axiom's type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "witness of OSHamiltonian_axiom: non-standard closure inside the axiom's type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "witness of mathlib_debt_limit_cluster_decomposition: non-standard closure inside the axiom's type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "witness of mathlib_debt_limit_temperedness: non-standard closure inside the axiom's type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "walk = collectAxioms on every node",
+   "detail": "0 of 82966 nodes",
+   "ok": true
+  },
+  {
+   "check": "reach(compact_simple_classification): walk = cache",
+   "detail": "33/33",
+   "ok": true
+  },
+  {
+   "check": "reach(typeCheck_sound): walk = cache",
+   "detail": "0/0",
+   "ok": true
+  },
+  {
+   "check": "reach(transferMatrix_spectral_square_root_exists): walk = cache",
+   "detail": "1/1",
+   "ok": true
+  },
+  {
+   "check": "reach(wightman_forward_tube_analyticity_axiom): walk = cache",
+   "detail": "3/3",
+   "ok": true
+  },
+  {
+   "check": "reach(OSHamiltonian_axiom): walk = cache",
+   "detail": "2/2",
+   "ok": true
+  },
+  {
+   "check": "reach(mathlib_debt_limit_cluster_decomposition): walk = cache",
+   "detail": "4/4",
+   "ok": true
+  },
+  {
+   "check": "reach(mathlib_debt_limit_temperedness): walk = cache",
+   "detail": "4/4",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.yang_mills_3d_mass_gap: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.mass_gap_universality_unconditional.match_1_5: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.grand_unified_proof_su5_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.lieDim: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.os_reconstruction_with_mass_gap: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.ReflPos.OSHamiltonian_axiom: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.Constructive.thermodynamic_limit_preserves_gap_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.Constructive.transferMatrix_spectral_square_root_exists: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.yang_mills_3d_mass_gap_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.grand_unified_bootstrap: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.lattice_to_wightman: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.Constructive.thermodynamic_limit_exists_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.grand_unified_proof_spin10: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.yang_mills_it_from_bit_of_hasMassGap: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.mass_gap_universality_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.grand_unified_proof_spin10_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.Constructive.mathlib_debt_limit_temperedness: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.compact_simple_classification: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.ReflPos.OSHamiltonian: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.cpt_theorem_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.Constructive.constructInfiniteVolumeLimit: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.yang_mills_existence_and_mass_gap_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.Metatheory.typeCheck_sound: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.Constructive.transferMatrix_positive_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.yang_mills_it_from_bit: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.cpt_implies_equal_masses_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.yangMillsFieldContent_fintype: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.jost_cpt_theorem: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.constructive_yang_mills_existence_unbounded_action_yields_false: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.constructive_yang_mills_existence_axiom: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.ym_wightman_from_os: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.grand_unified_proof_su5: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.lattice_to_wightman_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.Constructive.thermodynamic_limit_preserves_OS_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.mass_gap_universality_unconditional.match_1_1: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.grand_unified_proof_su5_unconditional.match_1_1: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.grand_unified_proof_spin10_unconditional.match_1_1: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.OS_Hamiltonian: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.grand_unified_bootstrap_unconditional.match_1_1: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.wightman_forward_tube_analyticity_axiom: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.grand_unified_bootstrap_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.os_reconstruction_with_mass_gap_unconditional: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.mass_gap_universality_unconditional.match_1_3: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.yang_mills_existence_and_mass_gap: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.lattice_to_wightman_unconditional_strong: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.yangMillsFieldContent_decidableEq: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.lieDim_pos: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.mass_gap_universality: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP PhysProof.yangMillsFieldContent: walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP rows reaching mathlib_debt_limit_cluster_decomposition = REACH count",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP rows reaching mathlib_debt_limit_temperedness = REACH count",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP rows reaching transferMatrix_spectral_square_root_exists = REACH count",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP rows reaching typeCheck_sound = REACH count",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP rows reaching OSHamiltonian_axiom = REACH count",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP rows reaching compact_simple_classification = REACH count",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP rows reaching wightman_forward_tube_analyticity_axiom = REACH count",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "census delta = pure dependents + L axioms with empty type closure",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "cached census carriers(mathlib_debt_limit_cluster_decomposition) = walk",
+   "detail": "5 vs 5",
+   "ok": true
+  },
+  {
+   "check": "cached census carriers(mathlib_debt_limit_temperedness) = walk",
+   "detail": "5 vs 5",
+   "ok": true
+  },
+  {
+   "check": "cached census carriers(transferMatrix_spectral_square_root_exists) = walk",
+   "detail": "2 vs 2",
+   "ok": true
+  },
+  {
+   "check": "cached census carriers(typeCheck_sound) = walk",
+   "detail": "1 vs 1",
+   "ok": true
+  },
+  {
+   "check": "cached census carriers(OSHamiltonian_axiom) = walk",
+   "detail": "3 vs 3",
+   "ok": true
+  },
+  {
+   "check": "cached census carriers(compact_simple_classification) = walk",
+   "detail": "34 vs 34",
+   "ok": true
+  },
+  {
+   "check": "cached census carriers(wightman_forward_tube_analyticity_axiom) = walk",
+   "detail": "4 vs 4",
+   "ok": true
+  },
+  {
+   "check": "ledger has 26 pinned lines",
+   "detail": "26",
+   "ok": true
+  },
+  {
+   "check": "HEADLINE rows = ledger names",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin yang_mills_existence_and_mass_gap = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin yang_mills_existence_and_mass_gap_unconditional = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin yang_mills_3d_mass_gap_unconditional = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin yang_mills_continuum_limit_unconditional = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin OS_reconstruction_unconditional = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin stones_theorem_unconditional = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin transferMatrix_positive_unconditional = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin cpt_theorem_unconditional = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin anomaly_cancels_su5 = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin gravitational_anomaly_cancels = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin grand_unified_proof_su5_unconditional = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin grand_unified_proof_spin10_unconditional = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin mass_gap_universality_unconditional = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin grand_unified_bootstrap_unconditional = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin it_from_bit = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin kernel_simulable_by_bf = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin gapDetectorUnary_correct = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin berryKeatingConjecture = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin berryKeatingConjecture_unconditional = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin physproof_isAware = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin physproof_isAware_unconditional = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin psi_periodic = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin no_period_of_irrational = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin SQB_periodic = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin quantum_cyclic_universe_periodic_and_BB_safe = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "pin bb_window_nonempty = walk = cache",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem compact_simple_classification: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem compact_simple_classification: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem lieDim_pos: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem lieDim_pos: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db def OSHamiltonian: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db def OSHamiltonian: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem jost_cpt_theorem: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem jost_cpt_theorem: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem cpt_theorem_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem cpt_theorem_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem cpt_implies_equal_masses_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem cpt_implies_equal_masses_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db def OS_Hamiltonian: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db def OS_Hamiltonian: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem thermodynamic_limit_exists_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem thermodynamic_limit_exists_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem thermodynamic_limit_preserves_OS_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem thermodynamic_limit_preserves_OS_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem thermodynamic_limit_preserves_gap_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem thermodynamic_limit_preserves_gap_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem transferMatrix_positive_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem transferMatrix_positive_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem grand_unified_proof_su5: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem grand_unified_proof_su5: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem grand_unified_proof_spin10: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem grand_unified_proof_spin10: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem grand_unified_proof_su5_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem grand_unified_proof_su5_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem grand_unified_proof_spin10_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem grand_unified_proof_spin10_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem mass_gap_universality_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem mass_gap_universality_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem grand_unified_bootstrap_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem grand_unified_bootstrap_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem lattice_to_wightman: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem lattice_to_wightman: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem lattice_to_wightman_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem lattice_to_wightman_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem lattice_to_wightman_unconditional_strong: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem lattice_to_wightman_unconditional_strong: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem os_reconstruction_with_mass_gap: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem os_reconstruction_with_mass_gap: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem os_reconstruction_with_mass_gap_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem os_reconstruction_with_mass_gap_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem ym_wightman_from_os: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem ym_wightman_from_os: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem yang_mills_existence_and_mass_gap: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem yang_mills_existence_and_mass_gap: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem yang_mills_existence_and_mass_gap_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem yang_mills_existence_and_mass_gap_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem yang_mills_3d_mass_gap: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem yang_mills_3d_mass_gap: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem yang_mills_3d_mass_gap_unconditional: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem yang_mills_3d_mass_gap_unconditional: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem yang_mills_it_from_bit: joined to one DEP row",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "sorry-db theorem yang_mills_it_from_bit: cached evidence = walk",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "PROJECT_AXIOMS count = rows",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "source census and kernel census name the same project axioms",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "recomputed by_level = cached",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "recomputed trust = cached",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "real twin of typeCheck_sound: predicted = landed",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "real twin of OSHamiltonian_axiom: predicted = landed",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "two real twins",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "ledger allLiveAxiomItems lists all 7",
+   "detail": "",
+   "ok": true
+  }
+ ],
+ "decision": "s919-degenerate-restatement-queue",
+ "dependents": {
+  "PhysProof.Constructive.constructInfiniteVolumeLimit": {
+   "cached": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "post": [],
+   "reaches": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ],
+   "walk": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ]
+  },
+  "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition": {
+   "cached": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition"
+   ],
+   "in_L": true,
+   "kind": "axiom",
+   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "post": [],
+   "reaches": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition"
+   ],
+   "walk": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition"
+   ]
+  },
+  "PhysProof.Constructive.mathlib_debt_limit_temperedness": {
+   "cached": [
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ],
+   "in_L": true,
+   "kind": "axiom",
+   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "post": [],
+   "reaches": [
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ],
+   "walk": [
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ]
+  },
+  "PhysProof.Constructive.thermodynamic_limit_exists_unconditional": {
+   "cached": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "post": [],
+   "reaches": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ],
+   "walk": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ]
+  },
+  "PhysProof.Constructive.thermodynamic_limit_preserves_OS_unconditional": {
+   "cached": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "post": [],
+   "reaches": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ],
+   "walk": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ]
+  },
+  "PhysProof.Constructive.thermodynamic_limit_preserves_gap_unconditional": {
+   "cached": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "post": [],
+   "reaches": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ],
+   "walk": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ]
+  },
+  "PhysProof.Constructive.transferMatrix_positive_unconditional": {
+   "cached": [
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+   "post": [],
+   "reaches": [
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+   ],
+   "walk": [
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+   ]
+  },
+  "PhysProof.Constructive.transferMatrix_spectral_square_root_exists": {
+   "cached": [
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+   ],
+   "in_L": true,
+   "kind": "axiom",
+   "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+   "post": [],
+   "reaches": [
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+   ],
+   "walk": [
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+   ]
+  },
+  "PhysProof.Metatheory.typeCheck_sound": {
+   "cached": [
+    "PhysProof.Metatheory.IsDefEq",
+    "PhysProof.Metatheory.typeCheck_sound"
+   ],
+   "in_L": true,
+   "kind": "axiom",
+   "module": "PhysProof.Foundations.Metatheory.Soundness",
+   "post": [
+    "PhysProof.Metatheory.IsDefEq"
+   ],
+   "reaches": [
+    "PhysProof.Metatheory.typeCheck_sound"
+   ],
+   "walk": [
+    "PhysProof.Metatheory.IsDefEq",
+    "PhysProof.Metatheory.typeCheck_sound"
+   ]
+  },
+  "PhysProof.OS_Hamiltonian": {
+   "cached": [
+    "PhysProof.ReflPos.OSHamiltonian_axiom"
+   ],
+   "in_L": false,
+   "kind": "def",
+   "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "post": [],
+   "reaches": [
+    "PhysProof.ReflPos.OSHamiltonian_axiom"
+   ],
+   "walk": [
+    "PhysProof.ReflPos.OSHamiltonian_axiom"
+   ]
+  },
+  "PhysProof.ReflPos.OSHamiltonian": {
+   "cached": [
+    "PhysProof.ReflPos.OSHamiltonian_axiom"
+   ],
+   "in_L": false,
+   "kind": "def",
+   "module": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+   "post": [],
+   "reaches": [
+    "PhysProof.ReflPos.OSHamiltonian_axiom"
+   ],
+   "walk": [
+    "PhysProof.ReflPos.OSHamiltonian_axiom"
+   ]
+  },
+  "PhysProof.ReflPos.OSHamiltonian_axiom": {
+   "cached": [
+    "PhysProof.ReflPos.OSHamiltonian_axiom"
+   ],
+   "in_L": true,
+   "kind": "axiom",
+   "module": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+   "post": [],
+   "reaches": [
+    "PhysProof.ReflPos.OSHamiltonian_axiom"
+   ],
+   "walk": [
+    "PhysProof.ReflPos.OSHamiltonian_axiom"
+   ]
+  },
+  "PhysProof.compact_simple_classification": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": true,
+   "kind": "axiom",
+   "module": "PhysProof.Algebra.LieGroup.CompactSimple",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.constructive_yang_mills_existence_axiom": {
+   "cached": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "in_L": false,
+   "kind": "axiom",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "post": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  },
+  "PhysProof.constructive_yang_mills_existence_unbounded_action_yields_false": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.cpt_implies_equal_masses_unconditional": {
+   "cached": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom",
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+   "post": [
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "reaches": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom"
+   ],
+   "walk": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom",
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ]
+  },
+  "PhysProof.cpt_theorem_unconditional": {
+   "cached": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom",
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+   "post": [
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "reaches": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom"
+   ],
+   "walk": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom",
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ]
+  },
+  "PhysProof.grand_unified_bootstrap": {
+   "cached": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.BekensteinVerificationBoundHolds.placeholder"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [
+    "PhysProof.BekensteinVerificationBoundHolds.placeholder"
+   ],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.BekensteinVerificationBoundHolds.placeholder"
+   ]
+  },
+  "PhysProof.grand_unified_bootstrap_unconditional": {
+   "cached": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  },
+  "PhysProof.grand_unified_bootstrap_unconditional.match_1_1": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "def",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.grand_unified_proof_spin10": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.grand_unified_proof_spin10_unconditional": {
+   "cached": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  },
+  "PhysProof.grand_unified_proof_spin10_unconditional.match_1_1": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "def",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.grand_unified_proof_su5": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.grand_unified_proof_su5_unconditional": {
+   "cached": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  },
+  "PhysProof.grand_unified_proof_su5_unconditional.match_1_1": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "def",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.jost_cpt_theorem": {
+   "cached": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom",
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+   "post": [
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "reaches": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom"
+   ],
+   "walk": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom",
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ]
+  },
+  "PhysProof.lattice_to_wightman": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.MassGapFromLattice",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.lattice_to_wightman_unconditional": {
+   "cached": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.MassGapFromLattice",
+   "post": [
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ]
+  },
+  "PhysProof.lattice_to_wightman_unconditional_strong": {
+   "cached": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.MassGapFromLattice",
+   "post": [
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ]
+  },
+  "PhysProof.lieDim": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "def",
+   "module": "PhysProof.Algebra.LieGroup.CompactSimple",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.lieDim_pos": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Algebra.LieGroup.CompactSimple",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.mass_gap_universality": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.mass_gap_universality_unconditional": {
+   "cached": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  },
+  "PhysProof.mass_gap_universality_unconditional.match_1_1": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "def",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.mass_gap_universality_unconditional.match_1_3": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "def",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.mass_gap_universality_unconditional.match_1_5": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "def",
+   "module": "PhysProof.Targets.GrandUnification",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.os_reconstruction_with_mass_gap": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.MassGapFromOS",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.os_reconstruction_with_mass_gap_unconditional": {
+   "cached": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.MassGapFromOS",
+   "post": [
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ]
+  },
+  "PhysProof.wightman_forward_tube_analyticity_axiom": {
+   "cached": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom"
+   ],
+   "in_L": true,
+   "kind": "axiom",
+   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+   "post": [],
+   "reaches": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom"
+   ],
+   "walk": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom"
+   ]
+  },
+  "PhysProof.yangMillsFieldContent": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "def",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.yangMillsFieldContent_decidableEq": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "def",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.yangMillsFieldContent_fintype": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "def",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.yang_mills_3d_mass_gap": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.yang_mills_3d_mass_gap_unconditional": {
+   "cached": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "post": [
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ]
+  },
+  "PhysProof.yang_mills_existence_and_mass_gap": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.yang_mills_existence_and_mass_gap_unconditional": {
+   "cached": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "post": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  },
+  "PhysProof.yang_mills_it_from_bit": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.yang_mills_it_from_bit_of_hasMassGap": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.ym_wightman_from_os": {
+   "cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "in_L": false,
+   "kind": "theorem",
+   "module": "PhysProof.Targets.MassGapFromOS",
+   "post": [],
+   "reaches": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  }
+ },
+ "dependents_by_axiom": {
+  "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition": [
+   "PhysProof.Constructive.constructInfiniteVolumeLimit",
+   "PhysProof.Constructive.thermodynamic_limit_exists_unconditional",
+   "PhysProof.Constructive.thermodynamic_limit_preserves_OS_unconditional",
+   "PhysProof.Constructive.thermodynamic_limit_preserves_gap_unconditional"
+  ],
+  "PhysProof.Constructive.mathlib_debt_limit_temperedness": [
+   "PhysProof.Constructive.constructInfiniteVolumeLimit",
+   "PhysProof.Constructive.thermodynamic_limit_exists_unconditional",
+   "PhysProof.Constructive.thermodynamic_limit_preserves_OS_unconditional",
+   "PhysProof.Constructive.thermodynamic_limit_preserves_gap_unconditional"
+  ],
+  "PhysProof.Constructive.transferMatrix_spectral_square_root_exists": [
+   "PhysProof.Constructive.transferMatrix_positive_unconditional"
+  ],
+  "PhysProof.Metatheory.typeCheck_sound": [],
+  "PhysProof.ReflPos.OSHamiltonian_axiom": [
+   "PhysProof.OS_Hamiltonian",
+   "PhysProof.ReflPos.OSHamiltonian"
+  ],
+  "PhysProof.compact_simple_classification": [
+   "PhysProof.constructive_yang_mills_existence_axiom",
+   "PhysProof.constructive_yang_mills_existence_unbounded_action_yields_false",
+   "PhysProof.grand_unified_bootstrap",
+   "PhysProof.grand_unified_bootstrap_unconditional",
+   "PhysProof.grand_unified_bootstrap_unconditional.match_1_1",
+   "PhysProof.grand_unified_proof_spin10",
+   "PhysProof.grand_unified_proof_spin10_unconditional",
+   "PhysProof.grand_unified_proof_spin10_unconditional.match_1_1",
+   "PhysProof.grand_unified_proof_su5",
+   "PhysProof.grand_unified_proof_su5_unconditional",
+   "PhysProof.grand_unified_proof_su5_unconditional.match_1_1",
+   "PhysProof.lattice_to_wightman",
+   "PhysProof.lattice_to_wightman_unconditional",
+   "PhysProof.lattice_to_wightman_unconditional_strong",
+   "PhysProof.lieDim",
+   "PhysProof.lieDim_pos",
+   "PhysProof.mass_gap_universality",
+   "PhysProof.mass_gap_universality_unconditional",
+   "PhysProof.mass_gap_universality_unconditional.match_1_1",
+   "PhysProof.mass_gap_universality_unconditional.match_1_3",
+   "PhysProof.mass_gap_universality_unconditional.match_1_5",
+   "PhysProof.os_reconstruction_with_mass_gap",
+   "PhysProof.os_reconstruction_with_mass_gap_unconditional",
+   "PhysProof.yangMillsFieldContent",
+   "PhysProof.yangMillsFieldContent_decidableEq",
+   "PhysProof.yangMillsFieldContent_fintype",
+   "PhysProof.yang_mills_3d_mass_gap",
+   "PhysProof.yang_mills_3d_mass_gap_unconditional",
+   "PhysProof.yang_mills_existence_and_mass_gap",
+   "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+   "PhysProof.yang_mills_it_from_bit",
+   "PhysProof.yang_mills_it_from_bit_of_hasMassGap",
+   "PhysProof.ym_wightman_from_os"
+  ],
+  "PhysProof.wightman_forward_tube_analyticity_axiom": [
+   "PhysProof.cpt_implies_equal_masses_unconditional",
+   "PhysProof.cpt_theorem_unconditional",
+   "PhysProof.jost_cpt_theorem"
+  ]
+ },
+ "excluded": [
+  "borchers_wightman_hk_net",
+  "borchers_wightman_hk_gap_transfer"
+ ],
+ "graph": {
+  "edges": 621816,
+  "nodes": 82966,
+  "project_constants": 79215,
+  "seeds": 126
+ },
+ "headline_lines": {
+  "PhysProof.Awareness.physproof_isAware": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.Awareness.physproof_isAware_unconditional": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.Constructive.transferMatrix_positive_unconditional": {
+   "must_edit_under_B": true,
+   "pinned": [
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+   ],
+   "post_B": [],
+   "walk": [
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+   ]
+  },
+  "PhysProof.Constructive.yang_mills_continuum_limit_unconditional": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.CyclicUniverse.SQB_periodic": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.CyclicUniverse.bb_window_nonempty": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.CyclicUniverse.no_period_of_irrational": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.CyclicUniverse.psi_periodic": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.CyclicUniverse.quantum_cyclic_universe_periodic_and_BB_safe": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.OS_reconstruction_unconditional": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.RiemannHypothesis.berryKeatingConjecture": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.anomaly_cancels_su5": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.cpt_theorem_unconditional": {
+   "must_edit_under_B": true,
+   "pinned": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom",
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "post_B": [
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "walk": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom",
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ]
+  },
+  "PhysProof.gapDetectorUnary_correct": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.grand_unified_bootstrap_unconditional": {
+   "must_edit_under_B": true,
+   "pinned": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "post_B": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  },
+  "PhysProof.grand_unified_proof_spin10_unconditional": {
+   "must_edit_under_B": true,
+   "pinned": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "post_B": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  },
+  "PhysProof.grand_unified_proof_su5_unconditional": {
+   "must_edit_under_B": true,
+   "pinned": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "post_B": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  },
+  "PhysProof.gravitational_anomaly_cancels": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.it_from_bit": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.kernel_simulable_by_bf": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.mass_gap_universality_unconditional": {
+   "must_edit_under_B": true,
+   "pinned": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "post_B": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  },
+  "PhysProof.stones_theorem_unconditional": {
+   "must_edit_under_B": false,
+   "pinned": [],
+   "post_B": [],
+   "walk": []
+  },
+  "PhysProof.yang_mills_3d_mass_gap_unconditional": {
+   "must_edit_under_B": true,
+   "pinned": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "post_B": [
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ]
+  },
+  "PhysProof.yang_mills_existence_and_mass_gap": {
+   "must_edit_under_B": true,
+   "pinned": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "post_B": [],
+   "walk": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
+  "PhysProof.yang_mills_existence_and_mass_gap_unconditional": {
+   "must_edit_under_B": true,
+   "pinned": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "post_B": [
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "walk": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  }
+ },
+ "homonyms": [],
+ "inputs": {
+  ".axiom-closure-census.json": "7ecd6296adafcc03d2a9e753c1b5a72c335405fedab607f7c2b6f0a566455a09",
+  ".axiom-discharge-report.json": "e1d60644c7ad1e249dae99f84f83f2b7d1011904b328933392d8e9410851265e",
+  ".axiom-stratification.json": "cfb6d56f51c328dbf886c6c1b98dfbe8ce2acc0f092ac4ae43592156a47c8006",
+  ".conclusion-defeq-report.json": "34d80dca6eafdb6da2e32cd1eebc6b170dc0df5ceb12ce2513b60e3f6456841b",
+  ".sorry-db": "964a6ea763e0e99e6e4a28d9766834536e5c055cfc25cd8a66bba8e3103ab463",
+  "PhysProof/Axioms/DegenerateStatements.lean": "ee02363b690d5d260171fb1b6d70fd87a9720d533567bf30c7c7084482389fdf",
+  "PhysProof/Validation/HeadlineScopeLedger.lean": "0a457bb5792fbdd0038e5345fa9f142c0985ee138f4a8c19d96e094be70e9d52",
+  "census.out": "2e31cafc543e33ea43fafbe0219dd507a2fdf77742c829515a1b53d187be4ddd"
+ },
+ "items": {
+  "OSHamiltonian_axiom": {
+   "full": "PhysProof.ReflPos.OSHamiltonian_axiom",
+   "module": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+   "own_cached": [
+    "PhysProof.ReflPos.OSHamiltonian_axiom"
+   ],
+   "sort": "data",
+   "type_axioms": [],
+   "uparams": 0
+  },
+  "compact_simple_classification": {
+   "full": "PhysProof.compact_simple_classification",
+   "module": "PhysProof.Algebra.LieGroup.CompactSimple",
+   "own_cached": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "sort": "prop",
+   "type_axioms": [],
+   "uparams": 1
+  },
+  "mathlib_debt_limit_cluster_decomposition": {
+   "full": "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "own_cached": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition"
+   ],
+   "sort": "prop",
+   "type_axioms": [],
+   "uparams": 0
+  },
+  "mathlib_debt_limit_temperedness": {
+   "full": "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "own_cached": [
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+   ],
+   "sort": "prop",
+   "type_axioms": [],
+   "uparams": 0
+  },
+  "transferMatrix_spectral_square_root_exists": {
+   "full": "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+   "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+   "own_cached": [
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+   ],
+   "sort": "prop",
+   "type_axioms": [],
+   "uparams": 1
+  },
+  "typeCheck_sound": {
+   "full": "PhysProof.Metatheory.typeCheck_sound",
+   "module": "PhysProof.Foundations.Metatheory.Soundness",
+   "own_cached": [
+    "PhysProof.Metatheory.IsDefEq",
+    "PhysProof.Metatheory.typeCheck_sound"
+   ],
+   "sort": "prop",
+   "type_axioms": [
+    "PhysProof.Metatheory.IsDefEq"
+   ],
+   "uparams": 0
+  },
+  "wightman_forward_tube_analyticity_axiom": {
+   "full": "PhysProof.wightman_forward_tube_analyticity_axiom",
+   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+   "own_cached": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom"
+   ],
+   "sort": "prop",
+   "type_axioms": [],
+   "uparams": 2
+  }
+ },
+ "ledgers": {
+  "activeFrontierResearchItems": {
+   "L_members": [],
+   "length": 57,
+   "length_after_B": 57
+  },
+  "activeMathlibDebtItems": {
+   "L_members": [
+    "wightman_forward_tube_analyticity_axiom",
+    "transferMatrix_spectral_square_root_exists"
+   ],
+   "length": 14,
+   "length_after_B": 12
+  },
+  "allLiveAxiomItems": {
+   "L_members": [
+    "wightman_forward_tube_analyticity_axiom",
+    "transferMatrix_spectral_square_root_exists",
+    "OSHamiltonian_axiom",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness",
+    "compact_simple_classification",
+    "typeCheck_sound"
+   ],
+   "length": 91,
+   "length_after_B": 84
+  },
+  "constructiveQftUnlistedAxioms": {
+   "L_members": [
+    "OSHamiltonian_axiom",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness"
+   ],
+   "length": 3,
+   "length_after_B": 0
+  },
+  "degenerateStatementItems": {
+   "L_members": [
+    "compact_simple_classification",
+    "typeCheck_sound",
+    "transferMatrix_spectral_square_root_exists",
+    "wightman_forward_tube_analyticity_axiom",
+    "OSHamiltonian_axiom",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness"
+   ],
+   "length": 9,
+   "length_after_B": 2
+  },
+  "foundationsUnlistedAxioms": {
+   "L_members": [],
+   "length": 3,
+   "length_after_B": 3
+  },
+  "frontierResearchItems": {
+   "L_members": [],
+   "length": 59,
+   "length_after_B": 59
+  },
+  "gaugePrivateUnlistedAxioms": {
+   "L_members": [],
+   "length": 1,
+   "length_after_B": 1
+  },
+  "lieGutUnlistedAxioms": {
+   "L_members": [
+    "compact_simple_classification"
+   ],
+   "length": 2,
+   "length_after_B": 1
+  },
+  "mathlibDebtItems": {
+   "L_members": [
+    "wightman_forward_tube_analyticity_axiom",
+    "transferMatrix_spectral_square_root_exists"
+   ],
+   "length": 43,
+   "length_after_B": 43
+  },
+  "metatheoryUnlistedAxioms": {
+   "L_members": [
+    "typeCheck_sound"
+   ],
+   "length": 11,
+   "length_after_B": 10
+  },
+  "retiredMathlibDebtItems": {
+   "L_members": [],
+   "length": 29,
+   "length_after_B": 31
+  },
+  "unlistedLiveAxiomItems": {
+   "L_members": [
+    "OSHamiltonian_axiom",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness",
+    "compact_simple_classification",
+    "typeCheck_sound"
+   ],
+   "length": 20,
+   "length_after_B": 15
+  }
+ },
+ "planted": [
+  [
+   "reach",
+   "18",
+   "mutant_missed",
+   "PhysProofMeta.DegenerateLandingImpact.Planted.plantedUse,PhysProofMeta.DegenerateLandingImpact.Planted.PlantedCarrier,PhysProofMeta.DegenerateLandingImpact.Planted.PlantedCarrier.ctorIdx"
+  ],
+  [
+   "twin",
+   "Planted.plantedVal",
+   "PhysProofMeta.DegenerateLandingImpact.Planted.plantedAxiom",
+   "predicted",
+   "",
+   "landed",
+   ""
+  ],
+  [
+   "twin",
+   "Planted.plantedVal_eq",
+   "PhysProofMeta.DegenerateLandingImpact.Planted.plantedAxiom",
+   "predicted",
+   "",
+   "landed",
+   ""
+  ],
+  [
+   "twin",
+   "Planted.PlantedCarrier",
+   "PhysProofMeta.DegenerateLandingImpact.Planted.plantedAxiom",
+   "predicted",
+   "",
+   "landed",
+   ""
+  ],
+  [
+   "twin",
+   "Planted.plantedUse",
+   "PhysProofMeta.DegenerateLandingImpact.Planted.plantedAxiom",
+   "predicted",
+   "",
+   "landed",
+   ""
+  ]
+ ],
+ "reach": {
+  "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition": {
+   "cache": 4,
+   "cache_only": [],
+   "walk": 4,
+   "walk_only": []
+  },
+  "PhysProof.Constructive.mathlib_debt_limit_temperedness": {
+   "cache": 4,
+   "cache_only": [],
+   "walk": 4,
+   "walk_only": []
+  },
+  "PhysProof.Constructive.transferMatrix_spectral_square_root_exists": {
+   "cache": 1,
+   "cache_only": [],
+   "walk": 1,
+   "walk_only": []
+  },
+  "PhysProof.Metatheory.typeCheck_sound": {
+   "cache": 0,
+   "cache_only": [],
+   "walk": 0,
+   "walk_only": []
+  },
+  "PhysProof.ReflPos.OSHamiltonian_axiom": {
+   "cache": 2,
+   "cache_only": [],
+   "walk": 2,
+   "walk_only": []
+  },
+  "PhysProof.compact_simple_classification": {
+   "cache": 33,
+   "cache_only": [],
+   "walk": 33,
+   "walk_only": []
+  },
+  "PhysProof.wightman_forward_tube_analyticity_axiom": {
+   "cache": 3,
+   "cache_only": [],
+   "walk": 3,
+   "walk_only": []
+  }
+ },
+ "real_twins": [
+  {
+   "axiom": "PhysProof.Metatheory.typeCheck_sound",
+   "landed": [
+    "PhysProof.Metatheory.IsDefEq"
+   ],
+   "predicted": [
+    "PhysProof.Metatheory.IsDefEq"
+   ],
+   "twin": "PhysProofMeta.DegenerateLandingImpact.RealTwins.typeCheckSoundLanded"
+  },
+  {
+   "axiom": "PhysProof.ReflPos.OSHamiltonian_axiom",
+   "landed": [],
+   "predicted": [],
+   "twin": "PhysProofMeta.DegenerateLandingImpact.RealTwins.osHamiltonianLanded"
+  }
+ ],
+ "witness_closures_cited": {
+  "OSHamiltonian_axiom": {
+   "closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "inside_type_closure": true,
+   "non_standard": [],
+   "receipt": "META/s1062-degenerate-witness-reverify/receipt.json",
+   "receipt_base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "receipt_sha256": "a08163095957ff75d62d9ee5b78d9f5dd926dbf0d6e13840f78b779148524bf1",
+   "toolchain": "leanprover/lean4:v4.36.0-rc2",
+   "witness": "S919QFT.osHamiltonian_model"
+  },
+  "compact_simple_classification": {
+   "closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "inside_type_closure": true,
+   "non_standard": [],
+   "receipt": "META/s1062-degenerate-witness-reverify/receipt.json",
+   "receipt_base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "receipt_sha256": "a08163095957ff75d62d9ee5b78d9f5dd926dbf0d6e13840f78b779148524bf1",
+   "toolchain": "leanprover/lean4:v4.36.0-rc2",
+   "witness": "PhysProof.S919LieGutCSC.compact_simple_classification_as_stated"
+  },
+  "mathlib_debt_limit_cluster_decomposition": {
+   "closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "inside_type_closure": true,
+   "non_standard": [],
+   "receipt": "META/s1062-degenerate-witness-reverify/receipt.json",
+   "receipt_base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "receipt_sha256": "a08163095957ff75d62d9ee5b78d9f5dd926dbf0d6e13840f78b779148524bf1",
+   "toolchain": "leanprover/lean4:v4.36.0-rc2",
+   "witness": "S919QFT.cluster_decomposition_provable"
+  },
+  "mathlib_debt_limit_temperedness": {
+   "closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "inside_type_closure": true,
+   "non_standard": [],
+   "receipt": "META/s1062-degenerate-witness-reverify/receipt.json",
+   "receipt_base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "receipt_sha256": "a08163095957ff75d62d9ee5b78d9f5dd926dbf0d6e13840f78b779148524bf1",
+   "toolchain": "leanprover/lean4:v4.36.0-rc2",
+   "witness": "S919QFT.temperedness_provable"
+  },
+  "transferMatrix_spectral_square_root_exists": {
+   "closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "inside_type_closure": true,
+   "non_standard": [],
+   "receipt": "META/s1062-transfer-sqrt-reverify/receipt.json",
+   "receipt_base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "receipt_sha256": "525aaf421a74bfcd1c653058d103fb0a93280e8a3b2a61c70f2601659867af49",
+   "toolchain": "leanprover/lean4:v4.36.0-rc2",
+   "witness": "PhysProof.S1062TransferSqrt.transferMatrix_spectral_square_root_exists_proved"
+  },
+  "typeCheck_sound": {
+   "closure": [
+    "propext",
+    "PhysProof.Metatheory.IsDefEq"
+   ],
+   "inside_type_closure": true,
+   "non_standard": [
+    "PhysProof.Metatheory.IsDefEq"
+   ],
+   "receipt": "META/s1062-degenerate-witness-reverify/receipt.json",
+   "receipt_base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "receipt_sha256": "a08163095957ff75d62d9ee5b78d9f5dd926dbf0d6e13840f78b779148524bf1",
+   "toolchain": "leanprover/lean4:v4.36.0-rc2",
+   "witness": "S919.TargetsMeta.typeCheck_sound_free"
+  },
+  "wightman_forward_tube_analyticity_axiom": {
+   "closure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "inside_type_closure": true,
+   "non_standard": [],
+   "receipt": "META/s1062-degenerate-witness-reverify/receipt.json",
+   "receipt_base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "receipt_sha256": "a08163095957ff75d62d9ee5b78d9f5dd926dbf0d6e13840f78b779148524bf1",
+   "toolchain": "leanprover/lean4:v4.36.0-rc2",
+   "witness": "S919QFT.wightman_forward_tube_analyticity_provable"
+  }
+ }
+}
