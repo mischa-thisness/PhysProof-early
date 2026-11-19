@@ -27,6 +27,11 @@ vector spaces and about the cylinder σ-algebra.
   `∑ₙ fₙ δₙ` in the topology of `s`. The error of the finite sum over `s₀` in `pₖ` is the
   weighted tail `∑_{n ∉ s₀} ((n+1)^k fₙ)²` (`rapidSeminorm_sq_sub_finset_sum`), which tends to
   `0` (Mathlib's `tendsto_tsum_compl_atTop_zero`).
+* `unitSeq_coeff_unique_of_tendsto`: if the partial sums `∑_{n<N} aₙ δₙ` converge to `f` in
+  `s`, then `a = (fₙ)ₙ` (apply the continuous coefficient functional `coordFunctional m`,
+  `f ↦ fₘ`). With the expansion this gives `hasSum_smul_unitSeq_iff`:
+  `HasSum (fun n => aₙ • δₙ) f ↔ a = (fₙ)ₙ`, i.e. `(δₙ)` is an unconditional (Schauder-type,
+  not algebraic) basis of `s`.
 * `hasSum_coord`: for every `ω ∈ s′` and `f ∈ s`, `ω f = ∑ₙ fₙ ω(δₙ)` (continuity of `ω` applied
   to the expansion). `ext_coord`: two elements of `s′` with the same coordinates are equal.
 * `exists_polyBound_of_weakDual`: for every `ω ∈ s′` there are `C ≥ 0` and `k` with
@@ -68,6 +73,8 @@ vector spaces and about the cylinder σ-algebra.
 * `exists_linearMap_coord_expansion_fails`: some linear functional on `s` (obtained by choice)
   vanishes on every `δₙ` but not on `halfPow`; the coordinate expansion fails for it, and it is
   not continuous. Continuity of `ω` is what `hasSum_coord` uses.
+* `exists_ne_zero_hasSum_smul_unitSeq_zero`: for the repeated system `(δ₀, δ₀, …)` nonzero
+  coefficients sum to `0`, so coefficient uniqueness is a property of the distinct `δₙ`.
 
 ## Scope and what is not proved
 
@@ -94,7 +101,7 @@ namespace PhysProof.RapidDecreaseDual
 
 open RapidDecrease RapidDecreaseDiagonalGaussian
 
-/-! ### The unit sequences are an unconditional basis of `s` -/
+/-! ### The unit-sequence expansion converges unconditionally in `s` -/
 
 /-- The `m`-th entry of a finite unit-sequence expansion `∑_{n ∈ s} fₙ δₙ` is `fₘ` if `m ∈ s`
 and `0` otherwise. -/
@@ -124,11 +131,13 @@ theorem rapidSeminorm_sq_sub_finset_sum (f : RapidDecrease) (k : ℕ) (s : Finse
   rw [← tsum_subtype]
   rfl
 
-/-- **The unit sequences are an unconditional basis of `s`.** For every `f ∈ s`,
+/-- **The unit-sequence expansion converges unconditionally in `s`.** For every `f ∈ s`,
 `f = ∑ₙ fₙ δₙ` as an unconditionally convergent series (`HasSum`, limit along finite sets) in
 the topology of `s`, i.e. in every seminorm `pₖ` simultaneously. The error in `pₖ` is the
 weighted tail `∑_{n ∉ s} ((n+1)^k fₙ)²` (`rapidSeminorm_sq_sub_finset_sum`), which tends to `0`
-because the weighted sequence is in `ℓ²`. -/
+because the weighted sequence is in `ℓ²`. This is the existence half of "`(δₙ)` is an
+unconditional basis of `s`"; the uniqueness half (the coefficients of any convergent
+expansion are the `fₙ`) is `unitSeq_coeff_unique_of_tendsto` below. -/
 theorem hasSum_unitSeq_expansion (f : RapidDecrease) :
     HasSum (fun n => f.seq n • unitSeq n) f := by
   unfold HasSum
@@ -227,7 +236,10 @@ theorem tempered_coord (ω : WeakDual ℝ RapidDecrease) : Tempered fun n => ω 
 
 /-! ### The slowly increasing sequences -/
 
-theorem Tempered.add {c d : ℕ → ℝ} (hc : Tempered c) (hd : Tempered d) : Tempered (c + d) := by
+/-- Tempered sequences are closed under addition. Declared in the namespace of the predicate
+(`RapidDecreaseDiagonalGaussian.Tempered`), so `hc.add hd` resolves by dot notation. -/
+theorem _root_.PhysProof.RapidDecreaseDiagonalGaussian.Tempered.add {c d : ℕ → ℝ}
+    (hc : Tempered c) (hd : Tempered d) : Tempered (c + d) := by
   obtain ⟨C, hC0, k, hC⟩ := hc.exists_nonneg
   obtain ⟨D, hD0, j, hD⟩ := hd.exists_nonneg
   refine ⟨C + D, max k j, fun n => ?_⟩
@@ -241,7 +253,10 @@ theorem Tempered.add {c d : ℕ → ℝ} (hc : Tempered c) (hd : Tempered d) : T
         add_le_add (mul_le_mul_of_nonneg_left hk2 hC0) (mul_le_mul_of_nonneg_left hj2 hD0)
     _ = (C + D) * rapidWeight (max k j) n ^ 2 := by ring
 
-theorem Tempered.const_smul {c : ℕ → ℝ} (hc : Tempered c) (r : ℝ) : Tempered (r • c) := by
+/-- Tempered sequences are closed under scalar multiplication (same namespace as
+`Tempered.add`). -/
+theorem _root_.PhysProof.RapidDecreaseDiagonalGaussian.Tempered.const_smul {c : ℕ → ℝ}
+    (hc : Tempered c) (r : ℝ) : Tempered (r • c) := by
   obtain ⟨C, k, hC⟩ := hc
   refine ⟨|r| * C, k, fun n => ?_⟩
   rw [Pi.smul_apply, smul_eq_mul, abs_mul, mul_assoc]
@@ -352,6 +367,71 @@ theorem pairing_unitSeq (c : ℕ → ℝ) (hc : Tempered c) (m : ℕ) :
   · simp
   · intro n hn
     simp [hn]
+
+/-! ### Uniqueness of the coefficients: `(δₙ)` is an unconditional basis of `s` -/
+
+/-- The indicator sequence of `{m}` is tempered (`C = 1`, `k = 0`). -/
+theorem tempered_single (m : ℕ) : Tempered (Pi.single m (1 : ℝ) : ℕ → ℝ) :=
+  ⟨1, 0, fun n => by
+    by_cases h : n = m
+    · subst h; simp [rapidWeight]
+    · simp [h, rapidWeight]⟩
+
+/-- The `m`-th coefficient functional `f ↦ fₘ` as an element of `s′`: the pairing with the
+indicator sequence of `{m}`. In particular the coefficient functionals of the unit-sequence
+expansion are continuous on `s`. -/
+def coordFunctional (m : ℕ) : WeakDual ℝ RapidDecrease :=
+  pairing _ (tempered_single m)
+
+theorem coordFunctional_apply (m : ℕ) (f : RapidDecrease) : coordFunctional m f = f.seq m := by
+  rw [coordFunctional, pairing_apply, tsum_eq_single m]
+  · simp
+  · intro n hn
+    simp [hn]
+
+theorem coordFunctional_unitSeq (m n : ℕ) :
+    coordFunctional m (unitSeq n) = if n = m then 1 else 0 := by
+  rw [coordFunctional, pairing_unitSeq, Pi.single_apply]
+
+/-- **The coefficients of a convergent unit-sequence expansion are unique.** If the partial
+sums `∑_{n<N} aₙ δₙ` converge to `f` in `s` (convergence along initial segments, the weakest of
+the usual notions), then `aₙ = fₙ` for every `n`. Apply the continuous coefficient functional
+`coordFunctional m`: the image of the `N`-th partial sum is `aₘ` as soon as `N > m`, and limits in
+`ℝ` are unique. -/
+theorem unitSeq_coeff_unique_of_tendsto {a : ℕ → ℝ} {f : RapidDecrease}
+    (h : Tendsto (fun N => ∑ n ∈ Finset.range N, a n • unitSeq n) atTop (𝓝 f)) :
+    a = f.seq := by
+  funext m
+  have h2 := ((map_continuous (coordFunctional m)).tendsto f).comp h
+  have hev : ∀ᶠ N in atTop,
+      coordFunctional m (∑ n ∈ Finset.range N, a n • unitSeq n) = a m := by
+    filter_upwards [eventually_gt_atTop m] with N hN
+    rw [map_sum]
+    simp only [map_smul, coordFunctional_unitSeq, smul_eq_mul, mul_ite, mul_one, mul_zero]
+    rw [Finset.sum_ite_eq' (Finset.range N) m a]
+    simp [hN]
+  have h3 : Tendsto (fun N => coordFunctional m (∑ n ∈ Finset.range N, a n • unitSeq n)) atTop
+      (𝓝 (a m)) :=
+    tendsto_const_nhds.congr' (hev.mono fun _ h => h.symm)
+  rw [← coordFunctional_apply m f]
+  exact tendsto_nhds_unique h3 h2
+
+/-- Uniqueness for unconditionally convergent expansions (`HasSum` implies convergence of the
+partial sums along `Finset.range`). -/
+theorem hasSum_unitSeq_unique {a : ℕ → ℝ} {f : RapidDecrease}
+    (h : HasSum (fun n => a n • unitSeq n) f) : a = f.seq :=
+  unitSeq_coeff_unique_of_tendsto h.tendsto_sum_nat
+
+/-- **`(δₙ)` is an unconditional basis of `s`:** `∑ₙ aₙ δₙ` converges unconditionally to `f`
+if and only if `a = (fₙ)ₙ` (`hasSum_unitSeq_expansion` and `hasSum_unitSeq_unique`), and the
+coefficients are unique even among expansions converging only along initial segments
+(`unitSeq_coeff_unique_of_tendsto`), with continuous coefficient functionals
+(`coordFunctional`). This is a topological (Schauder-type) basis, not an algebraic one: no
+Mathlib `Basis` is constructed, and `(2⁻ⁿ)ₙ` is not a finite combination of the `δₙ`
+(`halfPow_not_mem_span_unitSeq`). -/
+theorem hasSum_smul_unitSeq_iff {a : ℕ → ℝ} {f : RapidDecrease} :
+    HasSum (fun n => a n • unitSeq n) f ↔ a = f.seq :=
+  ⟨hasSum_unitSeq_unique, fun h => h ▸ hasSum_unitSeq_expansion f⟩
 
 /-! ### The identification `s′ ≃ₗ slowly increasing sequences` -/
 
@@ -538,7 +618,8 @@ theorem halfPow_not_mem_span_unitSeq : halfPow ∉ Submodule.span ℝ (Set.range
 functional `φ` on `s` (obtained by choice from a linear complement of the span of the unit
 sequences) with `φ(δₙ) = 0` for every `n` but `φ(2⁻ⁿ)ₙ ≠ 0`, so `φ f = ∑ₙ fₙ φ(δₙ)` fails at
 `f = halfPow`; consequently `φ` is not continuous. The algebraic dual of `s` is strictly larger
-than `s′`, and `hasSum_coord` would be false for all linear functionals. -/
+than `s′`, and the statement of `hasSum_coord` becomes false if it is extended from continuous
+to arbitrary linear functionals. -/
 theorem exists_linearMap_coord_expansion_fails :
     ∃ φ : RapidDecrease →ₗ[ℝ] ℝ, (∀ n, φ (unitSeq n) = 0) ∧ φ halfPow ≠ 0 ∧
       ¬ HasSum (fun n => halfPow.seq n * φ (unitSeq n)) (φ halfPow) ∧ ¬ Continuous φ := by
@@ -552,6 +633,25 @@ theorem exists_linearMap_coord_expansion_fails :
   refine ⟨φ, hδ, hφ, hns, fun hc => hns ?_⟩
   exact hasSum_coord (StrongDual.toWeakDual ⟨φ, hc⟩) halfPow
 
+/-- **Negative control: uniqueness is a property of the system `(δₙ)`, not of convergence.**
+For the repeated system `(δ₀, δ₀, δ₀, …)` the analogue of `hasSum_unitSeq_unique` fails: the
+nonzero coefficients `(1, -1, 0, 0, …)` give an (unconditionally) convergent expansion of `0`.
+`hasSum_unitSeq_unique` uses that the coefficient functionals `coordFunctional m` separate the
+distinct `δₙ`. -/
+theorem exists_ne_zero_hasSum_smul_unitSeq_zero :
+    ∃ a : ℕ → ℝ, a ≠ 0 ∧ HasSum (fun n => a n • unitSeq 0) 0 := by
+  refine ⟨fun n => if n = 0 then 1 else if n = 1 then -1 else 0, fun h => ?_, ?_⟩
+  · have h0 := congrFun h 0
+    simp at h0
+  · set F : ℕ → RapidDecrease :=
+      fun n => (if n = 0 then (1 : ℝ) else if n = 1 then -1 else 0) • unitSeq 0 with hF
+    have h : HasSum F (∑ b ∈ ({0, 1} : Finset ℕ), F b) := by
+      refine hasSum_sum_of_ne_finset_zero fun n hn => ?_
+      simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hn
+      simp [hF, hn.1, hn.2]
+    convert h using 1
+    simp [hF]
+
 /-! ### Checks -/
 
 -- The functional of `c ≡ 1` sends `δ₃` to `1`, and the equivalence recovers its coordinates.
@@ -559,6 +659,21 @@ example : pairing (fun _ => 1) tempered_one (unitSeq 3) = 1 := pairing_unitSeq _
 
 example (c : slowlyIncreasing) : slowlyIncreasingEquiv (slowlyIncreasingEquiv.symm c) = c :=
   slowlyIncreasingEquiv.apply_symm_apply c
+
+-- The coefficient functional reads off coordinates: `coordFunctional 4 (δ₄ + 2 δ₇) = 1`.
+example : coordFunctional 4 (unitSeq 4 + (2 : ℝ) • unitSeq 7) = 1 := by
+  rw [coordFunctional_apply, seq_add, seq_smul, Pi.add_apply, Pi.smul_apply, unitSeq_seq,
+    unitSeq_seq]
+  simp
+
+-- Uniqueness on a concrete case: the only `HasSum` expansion of `δ₃` has coefficients `δ₃`.
+example {a : ℕ → ℝ} (h : HasSum (fun n => a n • unitSeq n) (unitSeq 3)) : a 3 = 1 := by
+  rw [hasSum_unitSeq_unique h, unitSeq_seq]
+  simp
+
+-- Dot notation on the in-tree predicate now resolves.
+example {c d : ℕ → ℝ} (hc : Tempered c) (hd : Tempered d) : Tempered (c + (2 : ℝ) • d) :=
+  hc.add (hd.const_smul 2)
 
 -- A concrete expansion: `ω(δ₂ + 3 δ₅) = ω(δ₂) + 3 ω(δ₅)` read off from the coordinate series.
 example (ω : WeakDual ℝ RapidDecrease) :
@@ -569,6 +684,8 @@ example (ω : WeakDual ℝ RapidDecrease) :
 #check @hasSum_coord
 #check @exists_polyBound_of_weakDual
 #check @slowlyIncreasingEquiv
+#check @unitSeq_coeff_unique_of_tendsto
+#check @hasSum_smul_unitSeq_iff
 #check @measurableSpace_eq_comap_coords
 #check @extends_whiteNoise_iff_coords
 
@@ -578,6 +695,7 @@ namespace PhysProof.RapidDecreaseDual
 
 assert_no_sorry hasSum_unitSeq_expansion
 assert_no_sorry slowlyIncreasingEquiv
+assert_no_sorry hasSum_smul_unitSeq_iff
 assert_no_sorry extends_whiteNoise_iff_coords
 
 assert_pure_kernel seq_finset_sum_smul_unitSeq
@@ -592,8 +710,8 @@ assert_pure_kernel rapidWeight_sq
 assert_pure_kernel exists_polyBound_of_weakDual
 assert_pure_kernel tempered_iff_exists_polyBound
 assert_pure_kernel tempered_coord
-assert_pure_kernel Tempered.add
-assert_pure_kernel Tempered.const_smul
+assert_pure_kernel PhysProof.RapidDecreaseDiagonalGaussian.Tempered.add
+assert_pure_kernel PhysProof.RapidDecreaseDiagonalGaussian.Tempered.const_smul
 assert_pure_kernel slowlyIncreasing
 assert_pure_kernel mem_slowlyIncreasing
 assert_pure_kernel memℓp_div_rapidWeight
@@ -606,6 +724,13 @@ assert_pure_kernel continuous_pairingLinear
 assert_pure_kernel pairing
 assert_pure_kernel pairing_apply
 assert_pure_kernel pairing_unitSeq
+assert_pure_kernel tempered_single
+assert_pure_kernel coordFunctional
+assert_pure_kernel coordFunctional_apply
+assert_pure_kernel coordFunctional_unitSeq
+assert_pure_kernel unitSeq_coeff_unique_of_tendsto
+assert_pure_kernel hasSum_unitSeq_unique
+assert_pure_kernel hasSum_smul_unitSeq_iff
 assert_pure_kernel slowlyIncreasingEquiv
 assert_pure_kernel slowlyIncreasingEquiv_apply
 assert_pure_kernel slowlyIncreasingEquiv_symm_apply
@@ -620,11 +745,14 @@ assert_pure_kernel not_exists_weakDual_coord_two_pow
 assert_pure_kernel finiteSupport
 assert_pure_kernel halfPow_not_mem_span_unitSeq
 assert_pure_kernel exists_linearMap_coord_expansion_fails
+assert_pure_kernel exists_ne_zero_hasSum_smul_unitSeq_zero
 
 #print axioms hasSum_unitSeq_expansion
 #print axioms hasSum_coord
 #print axioms ext_coord
 #print axioms exists_polyBound_of_weakDual
+#print axioms unitSeq_coeff_unique_of_tendsto
+#print axioms hasSum_smul_unitSeq_iff
 #print axioms slowlyIncreasingEquiv
 #print axioms measurableSpace_eq_comap_coords
 #print axioms measure_ext_of_map_coords
@@ -633,5 +761,6 @@ assert_pure_kernel exists_linearMap_coord_expansion_fails
 #print axioms not_exists_uniform_exponent
 #print axioms not_exists_weakDual_coord_two_pow
 #print axioms exists_linearMap_coord_expansion_fails
+#print axioms exists_ne_zero_hasSum_smul_unitSeq_zero
 
 end PhysProof.RapidDecreaseDual
