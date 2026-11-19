@@ -71,9 +71,6 @@
 'PhysProof.WilsonTemporalGaugeCovariance.gaugeInvariantTransfer' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'PhysProof.WilsonTemporalGaugeCovariance.coe_gaugeInvariantTransfer_apply' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.norm_gaugeInvariantTransfer_le_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -86,24 +83,35 @@
 'PhysProof.WilsonTemporalGaugeCovariance.sqrtTemporalTransfer_mem_gaugeInvariantSubspace' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'PhysProof.WilsonTemporalGaugeCovariance.memLp_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PhysProof.WilsonTemporalGaugeCovariance.gaugeOp_toLp_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PhysProof.WilsonTemporalGaugeCovariance.toLp_mem_gaugeInvariantSubspace_iff' depends on axioms: [propext,
+'PhysProof.WilsonTemporalGaugeCovariance.coe_gaugeInvariantTransfer_apply' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.memLp_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.plaquetteTraceFn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.continuous_plaquetteTraceFn' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.plaquetteState' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PhysProof.WilsonTemporalGaugeCovariance.plaquetteState_mem_gaugeInvariantSubspace' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.linkTraceFn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.continuous_linkTraceFn' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.linkTraceState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.originFlipGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.originLink' depends on axioms: [propext, Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.siteGauge_eq_self_of_ds_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.siteGauge_eq_self_of_N_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.gaugeOp_toLp_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.toLp_mem_gaugeInvariantSubspace_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.plaquetteState_mem_gaugeInvariantSubspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.normalizedTrace_one_of_ne_zero' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -111,8 +119,6 @@
  Classical.choice,
  Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.shift_zero_ne_zero' depends on axioms: [propext, Quot.sound]
-'PhysProof.WilsonTemporalGaugeCovariance.originFlipGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PhysProof.WilsonTemporalGaugeCovariance.originLink' depends on axioms: [propext, Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.siteGauge_originFlipGauge_one_originLink' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -128,16 +134,10 @@
 'PhysProof.WilsonTemporalGaugeCovariance.gaugeInvariantSubspace_ne_top' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'PhysProof.WilsonTemporalGaugeCovariance.siteGauge_eq_self_of_ds_zero' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.gaugeOp_eq_id_of_ds_zero' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.gaugeInvariantSubspace_ds_zero' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'PhysProof.WilsonTemporalGaugeCovariance.siteGauge_eq_self_of_N_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.gaugeOp_eq_id_of_N_one' depends on axioms: [propext,
@@ -147,6 +147,35 @@
  Classical.choice,
  Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.siteGauge_one_config_of_L_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.flipTwo_two_mul_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.gaugeOp_originFlipGauge_eq_id_of_L_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.jMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.dMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.jMat_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.dMat_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.jElt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.dElt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.conj_dElt_jElt_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.linkEntryFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.continuous_linkEntryFn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.linkEntryState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.linkEntryFn_const_dElt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.linkEntryState_not_mem_gaugeInvariantSubspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGaugeCovariance.gaugeInvariantSubspace_two_ne_top' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'PhysProof.WilsonTemporalGaugeCovariance.kineticAction_one_one' depends on axioms: [propext,

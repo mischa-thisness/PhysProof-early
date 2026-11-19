@@ -33,9 +33,14 @@ example : ¬ (gaugeInvariantSubspace 1 3 4 ≠ ⊤) := fun h => h gaugeInvariant
 theorem mutantD : gaugeOp 2 1 1 (originFlipGauge (le_refl 2)) ≠ LinearIsometry.id :=
   gaugeOp_originFlipGauge_ne_id (le_refl 2) (by norm_num) (by norm_num)
 
--- At L = 1 the witness evaluation point is fixed (must compile).
-example (g : Site 1 1 → GaugeGroup 2) : siteGauge g (1 : Slice 2 1 1) = 1 :=
-  siteGauge_one_config_of_L_one g
+-- Refutation of D (must compile): at N = 2, L = 1 the witness gauge conjugates every link by
+-- flipTwo = -1, which is central, so the operator IS the identity.
+example : ¬ (gaugeOp 2 1 1 (originFlipGauge (le_refl 2)) ≠ LinearIsometry.id) :=
+  fun h => h gaugeOp_originFlipGauge_eq_id_of_L_one
+
+-- 2 ≤ L belongs to the witness, not the subspace: at SU(2), L = 1 the subspace is still proper,
+-- by the constant gauge diag(i, -i) acting on a link's (0, 1) entry (must compile).
+example : gaugeInvariantSubspace 2 1 1 ≠ ⊤ := gaugeInvariantSubspace_two_ne_top (by norm_num)
 
 -- Claim E: "the gauge-invariant states are just the constants" at SU(2), (ZMod 4)^2.
 -- Its negation is kernel-checked (must compile).

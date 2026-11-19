@@ -71,9 +71,14 @@ variables `V ↦ g · V` (`measurePreserving_siteGauge_haar`) turns that into an
    * The hypotheses `0 < ds` and `2 ≤ N` do work: at `ds = 0` (no links) and at `N = 1` (`SU(1)` is
      trivial) every `G_g` is the identity and the subspace is everything
      (`gaugeInvariantSubspace_ds_zero`, `gaugeInvariantSubspace_N_one`). The hypothesis `2 ≤ L` is
-     used by the witness: at `L = 1` every site gauge fixes the identity configuration
-     (`siteGauge_one_config_of_L_one`), where the witness is evaluated. This does not say the
-     action is trivial at `L = 1`; that case is not decided here.
+     needed by the witness gauge, not by the subspace. At `L = 1` every site gauge fixes the
+     identity configuration (`siteGauge_one_config_of_L_one`), where the witness is evaluated,
+     and for `N = 2` the witness gauge acts trivially at `L = 1`: it conjugates every link by
+     `flipTwo = -1`, which is central (`gaugeOp_originFlipGauge_eq_id_of_L_one`). The gauge action
+     itself is not trivial at `L = 1`: for `SU(2)` the `(0, 1)` matrix entry of a link is moved by
+     the constant, non-central gauge `diag(i, -i)` (`linkEntryState_not_mem_gaugeInvariantSubspace`),
+     so `gaugeInvariantSubspace 2 ds L ≠ ⊤` for every `0 < ds` and every `L ≠ 0`
+     (`gaugeInvariantSubspace_two_ne_top`). For `N ≥ 3` at `L = 1` properness is not proved here.
    * The same gauge on both slices is needed: different gauges on the two slices (a
      time-dependent gauge transformation) change the kinetic action and, at `β > 0`, the kernel
      (`not_forall_kineticAction_twoGauges`, `not_forall_temporalKernel_twoGauges`).
@@ -94,9 +99,12 @@ variables `V ↦ g · V` (`measurePreserving_siteGauge_haar`) turns that into an
   compactness and Perron–Frobenius results for `T_β`, which is not done in this file.
 * Finite volume, isotropic coupling, unnormalized kernel; no Hamiltonian, spectral gap or continuum
   statement.
-* Related in-tree objects. `WilsonGaugeAveraging.gaugeAverage` averages real observables over
-  site gauges on the full `d`-dimensional torus under the Wilson Gibbs law (function level, no
-  `L²` operator). `WilsonTorusGaugeMeasure` proves that `siteGauge g` preserves product Haar and
+* Related in-tree objects. `WilsonGaugeAveraging.gaugeAverage` is the Haar average over site
+  gauges of a real function of the links of a `d`-dimensional torus, defined for every `d`, so at
+  `d = ds` it already acts on real slice functions (`Slice N ds L` is `ConfigSpace N (Edge ds L)`).
+  Its theorems also show it preserves Wilson Gibbs expectations. It works on functions, with no
+  `L²` operator, and its relation to `gaugeProjection` (the natural route to identifying
+  `gaugeProjection` with `∫ G_g dg`) is not proved here. `WilsonTorusGaugeMeasure` proves that `siteGauge g` preserves product Haar and
   the Wilson Gibbs law; this module uses the former. `TransferMatrixL2` has its own temporal-gauge
   operators, also without a Gauss-law projection; they are not touched here.
 -/
@@ -668,6 +676,113 @@ theorem siteGauge_one_config_of_L_one (g : Site ds 1 → GaugeGroup N) :
   funext e
   simp [siteGauge, Subsingleton.elim (shift e.1 e.2) e.1]
 
+omit [NeZero L] in
+/-- At `N = 2` the element `flipTwo = diag(-1, -1)` is `-1`, so it is central in `SU(2)`. -/
+theorem flipTwo_two_mul_comm (U : GaugeGroup 2) :
+    WilsonTransferL2Strict.flipTwo (le_refl 2) * U =
+      U * WilsonTransferL2Strict.flipTwo (le_refl 2) := by
+  apply Subtype.ext
+  have h : ((WilsonTransferL2Strict.flipTwo (le_refl 2) : GaugeGroup 2) :
+      Matrix (Fin 2) (Fin 2) ℂ) = -1 := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [WilsonTransferL2Strict.flipTwo, WilsonTransferL2Strict.flipTwoDiag]
+  simp only [Submonoid.coe_mul, h]
+  simp
+
+/-- **Control for `2 ≤ L` in the witness: at `N = 2`, `L = 1` the witness gauge acts trivially.**
+On a one-site torus the witness gauge conjugates every link by `flipTwo`, which at `N = 2` is the
+central element `-1`. So `2 ≤ L` cannot be dropped from `gaugeOp_originFlipGauge_ne_id`. The
+subspace is still proper at `L = 1` for `SU(2)`, by another witness
+(`gaugeInvariantSubspace_two_ne_top`). -/
+theorem gaugeOp_originFlipGauge_eq_id_of_L_one :
+    gaugeOp 2 ds 1 (originFlipGauge (le_refl 2)) = LinearIsometry.id := by
+  ext1 f
+  apply Lp.ext
+  filter_upwards [gaugeOp_coeFn 2 ds 1 (originFlipGauge (le_refl 2)) f] with U hU
+  rw [hU]
+  congr 1
+  funext e
+  obtain ⟨x, μ⟩ := e
+  obtain rfl : x = 0 := Subsingleton.elim _ _
+  have hs : shift (0 : Site ds 1) μ = 0 := Subsingleton.elim _ _
+  simp only [siteGauge, originFlipGauge, hs, Function.update_self]
+  rw [flipTwo_two_mul_comm, mul_assoc, mul_inv_cancel, mul_one]
+
+/-- The matrix `[[0, 1], [-1, 0]]`. -/
+def jMat : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; -1, 0]
+
+/-- The matrix `diag(i, -i)`. -/
+def dMat : Matrix (Fin 2) (Fin 2) ℂ := !![Complex.I, 0; 0, -Complex.I]
+
+theorem jMat_mem : jMat ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+  rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff]
+  refine ⟨?_, ?_⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [jMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply]
+  · simp [jMat, Matrix.det_fin_two]
+
+theorem dMat_mem : dMat ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+  rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff]
+  refine ⟨?_, ?_⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [dMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply]
+  · simp [dMat, Matrix.det_fin_two]
+
+/-- `[[0, 1], [-1, 0]]` as an element of `SU(2)`. -/
+def jElt : GaugeGroup 2 := ⟨jMat, jMat_mem⟩
+
+/-- `diag(i, -i)` as an element of `SU(2)`; it is not central. -/
+def dElt : GaugeGroup 2 := ⟨dMat, dMat_mem⟩
+
+/-- Conjugating `jElt` by `dElt` flips the sign of the `(0, 1)` entry. -/
+theorem conj_dElt_jElt_entry :
+    ((dElt * jElt * dElt⁻¹ : GaugeGroup 2) : Matrix (Fin 2) (Fin 2) ℂ) 0 1 = -1 := by
+  have hinv : ((dElt⁻¹ : GaugeGroup 2) : Matrix (Fin 2) (Fin 2) ℂ) = star dMat := rfl
+  simp only [Submonoid.coe_mul, hinv]
+  change (dMat * jMat * star dMat) 0 1 = -1
+  simp [dMat, jMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply]
+
+/-- The `(0, 1)` matrix entry of one spatial `SU(2)` link. Unlike the link trace, it is moved by
+a constant (site-independent) gauge. -/
+def linkEntryFn (e : Edge ds L) (U : Slice 2 ds L) : ℂ :=
+  ((U e : GaugeGroup 2) : Matrix (Fin 2) (Fin 2) ℂ) 0 1
+
+omit [NeZero L] in
+theorem continuous_linkEntryFn (e : Edge ds L) :
+    Continuous (linkEntryFn (ds := ds) (L := L) e) :=
+  (continuous_subtype_val.comp (continuous_apply e)).matrix_elem 0 1
+
+/-- The `L²` state of one `SU(2)` link's `(0, 1)` entry. -/
+def linkEntryState (e : Edge ds L) : State 2 ds L :=
+  (memLp_of_continuous (continuous_linkEntryFn (ds := ds) (L := L) e)).toLp _
+
+omit [NeZero L] in
+/-- The constant gauge `dElt` moves the `(0, 1)` entry of every link at the configuration
+`U ≡ jElt`, for every torus side `L`. -/
+theorem linkEntryFn_const_dElt (e : Edge ds L) :
+    linkEntryFn e (siteGauge (fun _ => dElt) (fun _ => jElt : Slice 2 ds L)) ≠
+      linkEntryFn e (fun _ => jElt : Slice 2 ds L) := by
+  simp only [linkEntryFn, siteGauge]
+  rw [conj_dElt_jElt_entry]
+  change (-1 : ℂ) ≠ jMat 0 1
+  norm_num [jMat]
+
+/-- **For `SU(2)` the link-entry state is not gauge invariant, on every torus side.** The witness
+is the constant gauge `diag(i, -i)`, so `L = 1` is included. -/
+theorem linkEntryState_not_mem_gaugeInvariantSubspace (e : Edge ds L) :
+    linkEntryState e ∉ gaugeInvariantSubspace 2 ds L :=
+  fun hmem => linkEntryFn_const_dElt e
+    ((toLp_mem_gaugeInvariantSubspace_iff (continuous_linkEntryFn e)).mp hmem _ _)
+
+/-- **For `SU(2)` and `0 < ds` the gauge-invariant subspace is proper for every `L ≠ 0`**,
+`L = 1` included. -/
+theorem gaugeInvariantSubspace_two_ne_top (hds : 0 < ds) : gaugeInvariantSubspace 2 ds L ≠ ⊤ :=
+  fun h => linkEntryState_not_mem_gaugeInvariantSubspace (L := L) (originLink hds)
+    (h ▸ Submodule.mem_top)
+
 /-- The kinetic action of the identity slice against itself is zero, for `N ≠ 0`. -/
 theorem kineticAction_one_one (hN : N ≠ 0) : kineticAction (1 : Slice N ds L) 1 = 0 := by
   unfold kineticAction
@@ -791,6 +906,13 @@ example (f : State 3 1 2) (hf : f ∈ gaugeInvariantSubspace 3 1 2) :
 example : gaugeInvariantSubspace 2 0 4 = ⊤ := gaugeInvariantSubspace_ds_zero
 example : gaugeInvariantSubspace 1 3 4 = ⊤ := gaugeInvariantSubspace_N_one
 
+-- The `2 ≤ L` hypothesis of the witness: at `SU(2)`, `L = 1` the witness gauge is the identity,
+-- yet the subspace is still proper there by the constant gauge `diag(i, -i)`.
+example : gaugeOp 2 1 1 (originFlipGauge (le_refl 2)) = LinearIsometry.id :=
+  gaugeOp_originFlipGauge_eq_id_of_L_one
+example : gaugeInvariantSubspace 2 1 1 ≠ ⊤ := gaugeInvariantSubspace_two_ne_top (by norm_num)
+example : gaugeInvariantSubspace 2 3 1 ≠ ⊤ := gaugeInvariantSubspace_two_ne_top (by norm_num)
+
 -- A time-dependent gauge is not a symmetry of the `SU(2)` kernel on `(ZMod 2)^1` at `β = 1`.
 example : ¬ ∀ (g h : Site 1 2 → GaugeGroup 2) (U V : Slice 2 1 2),
     temporalKernel 1 (siteGauge g U) (siteGauge h V) = temporalKernel 1 U V :=
@@ -815,6 +937,8 @@ assert_no_sorry sqrtTemporalTransfer_gaugeOp
 assert_no_sorry toLp_mem_gaugeInvariantSubspace_iff
 assert_no_sorry gaugeOp_originFlipGauge_ne_id
 assert_no_sorry gaugeInvariantSubspace_ne_top
+assert_no_sorry gaugeOp_originFlipGauge_eq_id_of_L_one
+assert_no_sorry gaugeInvariantSubspace_two_ne_top
 assert_no_sorry not_forall_temporalKernel_twoGauges
 assert_no_sorry plaquetteState_originSquare_ne_smul_unitState
 
@@ -881,6 +1005,21 @@ assert_pure_kernel gaugeInvariantSubspace_ds_zero
 assert_pure_kernel gaugeOp_eq_id_of_N_one
 assert_pure_kernel gaugeInvariantSubspace_N_one
 assert_pure_kernel siteGauge_one_config_of_L_one
+assert_pure_kernel flipTwo_two_mul_comm
+assert_pure_kernel gaugeOp_originFlipGauge_eq_id_of_L_one
+assert_pure_kernel jMat
+assert_pure_kernel dMat
+assert_pure_kernel jMat_mem
+assert_pure_kernel dMat_mem
+assert_pure_kernel jElt
+assert_pure_kernel dElt
+assert_pure_kernel conj_dElt_jElt_entry
+assert_pure_kernel linkEntryFn
+assert_pure_kernel continuous_linkEntryFn
+assert_pure_kernel linkEntryState
+assert_pure_kernel linkEntryFn_const_dElt
+assert_pure_kernel linkEntryState_not_mem_gaugeInvariantSubspace
+assert_pure_kernel gaugeInvariantSubspace_two_ne_top
 assert_pure_kernel kineticAction_one_one
 assert_pure_kernel kineticAction_originFlipGauge_pos
 assert_pure_kernel not_forall_kineticAction_twoGauges
@@ -902,6 +1041,8 @@ assert_pure_kernel not_forall_mem_gaugeInvariantSubspace_eq_smul_unitState
 #print axioms toLp_mem_gaugeInvariantSubspace_iff
 #print axioms gaugeOp_originFlipGauge_ne_id
 #print axioms gaugeInvariantSubspace_ne_top
+#print axioms gaugeOp_originFlipGauge_eq_id_of_L_one
+#print axioms gaugeInvariantSubspace_two_ne_top
 #print axioms gaugeInvariantSubspace_ds_zero
 #print axioms gaugeInvariantSubspace_N_one
 #print axioms not_forall_temporalKernel_twoGauges

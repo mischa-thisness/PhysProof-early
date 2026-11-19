@@ -8,13 +8,13 @@
  "files": [
   {
    "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalGaugeCovariance.lean",
-   "sha256": "0002181f124c47f8490431800d037bd6f9261fa9aff34d89568eed0637a8ed5e",
-   "lines": 911
+   "sha256": "0613e59eae292c7785f0f1e6f3d4d9de4c69e6037a4729c2b15b4492d54406d3",
+   "lines": 1052
   },
   {
    "path": "META/claude-wilson-temporal-gauge-covariance-2026-11-16/mutants.lean.txt",
-   "sha256": "5e072979b444a78ae6b8e3ac9bccc73a9c82fb40b90a1ff9685140441b7c5bd5",
-   "lines": 43
+   "sha256": "2f3507fb8ad570b6dfd2497fdd283522fdf5cfea527f1bcbc6fa877b6098733d",
+   "lines": 48
   },
   {
    "path": "META/claude-wilson-temporal-gauge-covariance-2026-11-16/mutants-output.txt",
@@ -23,8 +23,8 @@
   },
   {
    "path": "META/claude-wilson-temporal-gauge-covariance-2026-11-16/print-axioms-output.txt",
-   "sha256": "4d19cf08df8812e980ef4aa9de307cc891292a1df3df8ac12dd15a43fa637467",
-   "lines": 172
+   "sha256": "ddd81b03e44d07aa13564a23d085c60a08ad40d7fdfef01a11a8831232ed0a76",
+   "lines": 201
   }
  ],
  "checks": [
@@ -38,13 +38,13 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-gauge-covariance-2026-11-16 .scratch-work/TGCAxioms.lean  (one #print axioms line per declaration of the module, importing the --olean build)",
    "exit_code": 0,
    "output_tail": "'PhysProof.WilsonTemporalGaugeCovariance.plaquetteState_originSquare_ne_smul_unitState' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTemporalGaugeCovariance.not_forall_mem_gaugeInvariantSubspace_eq_smul_unitState' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
-   "note": "70 of 70 declarations depend on a subset of [propext, Classical.choice, Quot.sound]; full log in print-axioms-output.txt"
+   "note": "85 of 85 declarations depend on a subset of [propext, Classical.choice, Quot.sound]; full log in print-axioms-output.txt"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-gauge-covariance-2026-11-16 .scratch-work/TGCMutants.lean  (source copied to mutants.lean.txt)",
    "exit_code": 1,
    "output_tail": ".scratch-work/TGCMutants.lean:11:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  siteGauge ?g ?U ?e * (siteGauge ?g ?V ?e)⁻¹\nin the target expression\n  1 - WilsonTorusSymmetry.normalizedTrace (siteGauge g U e * (siteGauge h V e)⁻¹) =\n    1 - WilsonTorusSymmetry.normalizedTrace (U e * (V e)⁻¹)\n\nN ds L : ℕ\ninst✝ : NeZero L\ng h : Site ds L → ↥(GaugeGroup N)\nU V : Slice N ds L\ne : Edge ds L\nx✝ : e ∈ Finset.univ\n⊢ 1 - WilsonTorusSymmetry.normalizedTrace (siteGauge g U e * (siteGauge h V e)⁻¹) =\n    1 - WilsonTorusSymmetry.normalizedTrace (U e * (V e)⁻¹)\n.scratch-work/TGCMutants.lean:20:47: error: unsolved goals\n⊢ False\n.scratch-work/TGCMutants.lean:27:33: error: unsolved goals\n⊢ False\n.scratch-work/TGCMutants.lean:34:59: error: unsolved goals\n⊢ False",
-   "note": "Exactly the four mutant declarations fail (lines 11, 20, 27, 34); every refutation example in the same file compiles."
+   "note": "Exactly the four mutant declarations fail (lines 11, 20, 27, 34); every refutation example in the same file compiles (lines 14, 23, 30, 38, 43, 47), including the refutation of mutant D added in the repair round."
   },
   {
    "command": "python3 scripts/lint-name-claim.py --root <worktree>; python3 scripts/detect-docstring-kind-mismatch.py",
@@ -208,11 +208,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "coe_gaugeInvariantTransfer_apply": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "norm_gaugeInvariantTransfer_le_one": [
    "propext",
    "Classical.choice",
@@ -233,17 +228,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "coe_gaugeInvariantTransfer_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "memLp_of_continuous": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "gaugeOp_toLp_eq_iff": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "toLp_mem_gaugeInvariantSubspace_iff": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -263,11 +253,6 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "plaquetteState_mem_gaugeInvariantSubspace": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "linkTraceFn": [
    "propext",
    "Classical.choice",
@@ -283,6 +268,40 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "originFlipGauge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "originLink": [
+   "propext",
+   "Quot.sound"
+  ],
+  "siteGauge_eq_self_of_ds_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "siteGauge_eq_self_of_N_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeOp_toLp_eq_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "toLp_mem_gaugeInvariantSubspace_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "plaquetteState_mem_gaugeInvariantSubspace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "normalizedTrace_one_of_ne_zero": [
    "propext",
    "Classical.choice",
@@ -294,15 +313,6 @@
    "Quot.sound"
   ],
   "shift_zero_ne_zero": [
-   "propext",
-   "Quot.sound"
-  ],
-  "originFlipGauge": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "originLink": [
    "propext",
    "Quot.sound"
   ],
@@ -331,22 +341,12 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "siteGauge_eq_self_of_ds_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "gaugeOp_eq_id_of_ds_zero": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
   "gaugeInvariantSubspace_ds_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "siteGauge_eq_self_of_N_one": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -362,6 +362,81 @@
    "Quot.sound"
   ],
   "siteGauge_one_config_of_L_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "flipTwo_two_mul_comm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeOp_originFlipGauge_eq_id_of_L_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "jMat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "dMat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "jMat_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "dMat_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "jElt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "dElt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "conj_dElt_jElt_entry": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "linkEntryFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_linkEntryFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "linkEntryState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "linkEntryFn_const_dElt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "linkEntryState_not_mem_gaugeInvariantSubspace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeInvariantSubspace_two_ne_top": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -424,8 +499,20 @@
   {
    "name": "mutantD: gaugeOp_originFlipGauge_ne_id at L = 1",
    "kind": "mutant (drop 2 ≤ L)",
-   "expected": "fail on the false hypothesis 2 ≤ 1; at L = 1 the witness evaluation point is fixed (siteGauge_one_config_of_L_one)",
-   "observed": "error at mutants line 34: unsolved goals ⊢ False; the siteGauge_one_config_of_L_one example compiles. Not claimed: that the gauge action is trivial at L = 1."
+   "expected": "fail on the false hypothesis 2 ≤ 1; the claim itself is false: at N = 2, L = 1 the witness gauge conjugates every link by flipTwo = -1, which is central, so G_g = id",
+   "observed": "error at mutants line 34: unsolved goals ⊢ False. Refutation `fun h => h gaugeOp_originFlipGauge_eq_id_of_L_one` compiles (line 38). Line 43 compiles gaugeInvariantSubspace 2 1 1 ≠ ⊤ (gaugeInvariantSubspace_two_ne_top): 2 ≤ L is needed by the witness gauge, not by properness of the subspace for SU(2). (Before the repair round this mutant was paired only with the evaluation-point fact siteGauge_one_config_of_L_one, which refutes nothing.)"
+  },
+  {
+   "name": "witness gauge is the identity at N = 2, L = 1",
+   "kind": "in-file control (theorem)",
+   "expected": "gaugeOp 2 ds 1 (originFlipGauge (le_refl 2)) = LinearIsometry.id for every ds",
+   "observed": "gaugeOp_originFlipGauge_eq_id_of_L_one proved (flipTwo_two_mul_comm: flipTwo = -1 is central in SU(2)), pure kernel"
+  },
+  {
+   "name": "SU(2) subspace is proper on every torus side",
+   "kind": "in-file control (theorem)",
+   "expected": "gaugeInvariantSubspace 2 ds L ≠ ⊤ for 0 < ds and every L ≠ 0, L = 1 included",
+   "observed": "gaugeInvariantSubspace_two_ne_top proved: the (0, 1) entry of a link (linkEntryState) is moved by the constant non-central gauge diag(i, -i) at U ≡ [[0, 1], [-1, 0]] (linkEntryFn_const_dElt, conj_dElt_jElt_entry), pure kernel"
   },
   {
    "name": "time-dependent gauge breaks the kernel",
@@ -516,6 +603,21 @@
   "PhysProof.WilsonTemporalGaugeCovariance.gaugeOp_eq_id_of_N_one",
   "PhysProof.WilsonTemporalGaugeCovariance.gaugeInvariantSubspace_N_one",
   "PhysProof.WilsonTemporalGaugeCovariance.siteGauge_one_config_of_L_one",
+  "PhysProof.WilsonTemporalGaugeCovariance.flipTwo_two_mul_comm",
+  "PhysProof.WilsonTemporalGaugeCovariance.gaugeOp_originFlipGauge_eq_id_of_L_one",
+  "PhysProof.WilsonTemporalGaugeCovariance.jMat",
+  "PhysProof.WilsonTemporalGaugeCovariance.dMat",
+  "PhysProof.WilsonTemporalGaugeCovariance.jMat_mem",
+  "PhysProof.WilsonTemporalGaugeCovariance.dMat_mem",
+  "PhysProof.WilsonTemporalGaugeCovariance.jElt",
+  "PhysProof.WilsonTemporalGaugeCovariance.dElt",
+  "PhysProof.WilsonTemporalGaugeCovariance.conj_dElt_jElt_entry",
+  "PhysProof.WilsonTemporalGaugeCovariance.linkEntryFn",
+  "PhysProof.WilsonTemporalGaugeCovariance.continuous_linkEntryFn",
+  "PhysProof.WilsonTemporalGaugeCovariance.linkEntryState",
+  "PhysProof.WilsonTemporalGaugeCovariance.linkEntryFn_const_dElt",
+  "PhysProof.WilsonTemporalGaugeCovariance.linkEntryState_not_mem_gaugeInvariantSubspace",
+  "PhysProof.WilsonTemporalGaugeCovariance.gaugeInvariantSubspace_two_ne_top",
   "PhysProof.WilsonTemporalGaugeCovariance.kineticAction_one_one",
   "PhysProof.WilsonTemporalGaugeCovariance.kineticAction_originFlipGauge_pos",
   "PhysProof.WilsonTemporalGaugeCovariance.not_forall_kineticAction_twoGauges",
@@ -530,7 +632,7 @@
   "gaugeOp g : State →ₗᵢ[ℂ] State via Lp.compMeasurePreservingₗᵢ": "proved: gaugeOp, with group laws, gaugeEquiv and adjoint_gaugeOp",
   "temporalTransfer_comp_gaugeOp (0 ≤ β)": "proved (temporalTransfer_gaugeOp pointwise form too)",
   "gaugeInvariantSubspace closed, T-invariant, contains unitState": "proved (isClosed_gaugeInvariantSubspace, gaugeInvariantClosedSubmodule, temporalTransfer_mapsTo_gaugeInvariantSubspace, unitState_mem_gaugeInvariantSubspace)",
-  "gaugeOp_ne_one control (2 ≤ N, 1 ≤ ds, 2 ≤ L)": "proved as gaugeOp_originFlipGauge_ne_id for the explicit witness originFlipGauge, and gaugeInvariantSubspace_ne_top",
+  "gaugeOp_ne_one control (2 ≤ N, 1 ≤ ds, 2 ≤ L)": "proved as gaugeOp_originFlipGauge_ne_id for the explicit witness originFlipGauge, and gaugeInvariantSubspace_ne_top; for SU(2) also without 2 ≤ L (gaugeInvariantSubspace_two_ne_top)",
   "beyond the item": "commute_gaugeProjection_temporalTransfer, gaugeInvariantTransfer (positive contraction), sqrtTemporalTransfer_gaugeOp, toLp_mem_gaugeInvariantSubspace_iff, plaquetteState_mem_gaugeInvariantSubspace"
  },
  "limitations": [
@@ -538,10 +640,34 @@
   "gaugeProjection is defined as the orthogonal projection onto the closed subspace; its equality with the Haar average ∫ G_g dg, or with Haar integration over temporal links, is not proved.",
   "Gauss's law is used in its group form (invariance under all site gauges); the infinitesimal (electric-field divergence) form is not stated.",
   "No ground state, eigenvector, simplicity or gap for the compression of T to the gauge-invariant subspace; that needs this module composed with compactness / Perron-Frobenius results for T, which is the integrator's composition and is not done here.",
-  "The hypothesis 2 ≤ L in the proper-subspace control is a hypothesis of the chosen witness; whether the gauge action is trivial at L = 1 is not decided here (only that the witness's evaluation point is fixed).",
+  "The general proper-subspace control gaugeInvariantSubspace_ne_top assumes 2 ≤ N, 0 < ds, 2 ≤ L; 2 ≤ L is needed by its flipTwo witness (at N = 2, L = 1 that witness acts as the identity, gaugeOp_originFlipGauge_eq_id_of_L_one). For SU(2) the subspace is proper at every L (gaugeInvariantSubspace_two_ne_top). For N ≥ 3 at L = 1, properness is not proved here.",
   "The 'more than constants' control is proved for one case only: SU(2) on (ZMod 4)^2 with the origin plaquette.",
   "Finite volume, isotropic coupling, unnormalized kernel; no Hamiltonian, spectral gap or continuum statement."
  ],
- "uncertainty": "Low. All 70 declarations elaborate against main's build with the lakefile options (lean-check.sh) with no errors or warnings, every declaration carries assert_pure_kernel, and a separate #print axioms sweep shows only propext, Classical.choice, Quot.sound. Residual risk is integration-side: the root import and any repo-wide gates (glossary, header freshness) were not run here because they belong to the integrator.",
- "events_emitted": 9
+ "uncertainty": "Low. All 85 declarations elaborate against main's build with the lakefile options (lean-check.sh) with no errors or warnings, every declaration carries assert_pure_kernel, and a separate #print axioms sweep shows only propext, Classical.choice, Quot.sound. Residual risk is integration-side: the root import and any repo-wide gates (glossary, header freshness) were not run here because they belong to the integrator.",
+ "events_emitted": 12,
+ "repair_round": {
+  "findings_addressed": [
+   "claims/minor: commit 6229df80f's message says all four META mutants come with a compiling refutation, but mutant D (drop 2 ≤ L) was paired only with an evaluation-point fact. Fixed: the module now proves gaugeOp_originFlipGauge_eq_id_of_L_one (mutant D's statement is false), mutants.lean.txt carries the refutation, and the rerun output is in mutants-output.txt. The old commit message is not rewritten (no force-push); this round's commit message states the correction.",
+   "claims/minor: the header described WilsonGaugeAveraging.gaugeAverage as acting 'on the full d-dimensional torus under the Wilson Gibbs law'. Fixed: it is the Haar average over site gauges for any d, so it applies to slice functions at d = ds; preservation of Wilson Gibbs expectations is a theorem about it, not part of its definition; its relation to gaugeProjection is not proved."
+  ],
+  "beyond_the_findings": "gaugeInvariantSubspace_two_ne_top: for SU(2) the gauge-invariant subspace is proper for every L ≠ 0, which settles for N = 2 the L = 1 case that the first round left undecided.",
+  "new_declarations": [
+   "flipTwo_two_mul_comm",
+   "gaugeOp_originFlipGauge_eq_id_of_L_one",
+   "jMat",
+   "dMat",
+   "jMat_mem",
+   "dMat_mem",
+   "jElt",
+   "dElt",
+   "conj_dElt_jElt_entry",
+   "linkEntryFn",
+   "continuous_linkEntryFn",
+   "linkEntryState",
+   "linkEntryFn_const_dElt",
+   "linkEntryState_not_mem_gaugeInvariantSubspace",
+   "gaugeInvariantSubspace_two_ne_top"
+  ]
+ }
 }
