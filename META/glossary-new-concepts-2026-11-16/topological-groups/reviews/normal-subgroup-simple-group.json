@@ -1,0 +1,116 @@
+{
+ "id": "normal-subgroup-simple-group",
+ "entry": {
+  "id": "normal-subgroup-simple-group",
+  "title": "Normal subgroup / quotient group / simple group",
+  "category": {
+   "id": "sec-math",
+   "title": "Mathematical foundations"
+  },
+  "aliases": [
+   "normal subgroups",
+   "quotient group",
+   "simple group",
+   "abstractly simple group",
+   "kernel of a homomorphism",
+   "center of a group"
+  ],
+  "match_terms": [
+   "normal subgroup",
+   "normal subgroups",
+   "quotient group",
+   "quotient groups",
+   "simple group",
+   "simple groups"
+  ],
+  "code_terms": [
+   "IsSimpleGroup"
+  ],
+  "html": "<p class=\"entry-definition\">A subgroup N of a <a href=\"#group\">group</a> G is <strong>normal</strong> when gNg⁻¹ = N for every g in G; exactly then the cosets of N form the <strong>quotient group</strong> G/N. Kernels of homomorphisms are normal, and every normal subgroup is one; the center, the elements commuting with all others, is normal. A <strong>simple group</strong> is a nontrivial group whose only normal subgroups are {1} and G (Mathlib’s <code>IsSimpleGroup</code>). For Lie groups “simple” usually means a weaker condition, used by the <a href=\"#compact-simple-lie-group\">compact simple Lie group</a> entry: no proper nontrivial normal subgroup that is connected and closed. A finite center is then allowed.</p>\n<p class=\"entry-scope\">Spin(10) shows the gap. <code>spin10_compactSimple</code> proves the connected-closed condition, yet the kernel {1, −1} of its map to SO(10) is a proper nontrivial normal subgroup (<code>spin10_kernel_nontrivial_proper_control</code>), so Spin(10) is not simple as an abstract group. Likewise SU(2) meets the interface (<code>instCompactSimpleLieGroupSU</code>) while its two-element center is a proper nontrivial normal subgroup (<code>su2_center_ne_bot_and_ne_top</code>). For PSU(n) = SU(n)/center, n ≥ 2, every normal subgroup is trivial or the whole group (<code>psu_algebraically_simple</code>); no <code>IsSimpleGroup</code> instance is stated for it. The compact E8 group has one (<code>groupSimple</code>), with trivial center (<code>center_eq_bot</code>). The classical <code>YMGaugeGroup</code> class asks for <code>IsSimpleGroup</code>, so by the SU(2) center fact it excludes SU(2), an example its docstring lists.</p>\n<!--P:normal-subgroup-simple-group--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A normal subgroup is a sub-collection of symmetries that looks the same from every vantage point, so collapsing it to a single point leaves a smaller group behind. A simple group admits no such collapse. The image cannot show the topological filter that the Lie-group convention adds: a finite, scattered normal subgroup is ignored there. Fidelity: 70/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>CompactSimple.lean</code>, <code>EuclideanSpinSimple.lean</code>, <code>SOConnectivity.lean</code>, <code>E8GeckCompactGroupSimplicity.lean</code>, <code>YangMillsClassical.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/GroupTheory/Subgroup/Simple.lean\" target=\"_blank\" rel=\"noopener\">Mathlib Subgroup/Simple.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Normal_subgroup\" target=\"_blank\" rel=\"noopener\">Normal subgroup</a>, <a href=\"https://en.wikipedia.org/wiki/Simple_group\" target=\"_blank\" rel=\"noopener\">Simple group</a>.</p><p>Related: <a href=\"#group\">group</a> · <a href=\"#compact-simple-lie-group\">compact simple Lie group</a> · <a href=\"#su-n\">SU(N)</a> · <a href=\"#spin-group-spinor\">spin group</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean",
+   "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+   "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+   "PhysProof/Physics/Classical/YangMillsClassical.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-19",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+  },
+  "review": {
+   "date": "2026-11-19",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+   "sources": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+    "PhysProof/Physics/Classical/YangMillsClassical.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/GroupTheory/Subgroup/Simple.lean",
+    "https://en.wikipedia.org/wiki/Normal_subgroup",
+    "https://en.wikipedia.org/wiki/Simple_group"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-19 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "sha256_if_local": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "CompactSimpleLieGroup (line 237); simple (line 251)",
+    "supports": "The interface's simplicity field quantifies only over normal subgroups that are closed and connected; its docstring says finite normal subgroups such as the center are allowed."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean",
+    "sha256_if_local": "df267f1efea64da5baead8350daff23c96f016f2524f40ed12f61844e9a53783",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; spin_connected_closed_normal_eq_bot_or_top (line 66); spin10_compactSimple (line 111); spin10_kernel_nontrivial_proper_control (line 122); spin10_kernel_not_connected_control (line 142)",
+    "supports": "Spin(10) satisfies all CompactSimpleLieGroup fields; the kernel of toSpecialOrthogonal 10 is {1, minusOne 0}, neither bottom nor top, and not connected; header: 'not abstract-group simplicity'."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "sha256_if_local": "0ab446439eba1dd3b050bfa2bb9b7354a9a006c56900def3e9b3e6709636fdb9",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "su2_center_ncard (line 2834); su2_center_ne_bot_and_ne_top (line 2855); psu_algebraically_simple (line 3076); psu2_non_abelian (line 2953); instCompactSimpleLieGroupSU (line 3434)",
+    "supports": "The center of SU(2) has two elements and is a proper nontrivial (normal) subgroup; every normal subgroup of SU(n)/center is bottom or top for n >= 2 (psu_algebraically_simple states this dichotomy only, not the nontriviality conjunct of IsSimpleGroup; psu2_non_abelian gives PSU(2) non-abelian); SU(n) satisfies the compact-simple interface."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+    "sha256_if_local": "1f62ddec35bed73235f57541020d1b8ecb4543bd54c35186e8f18c4e30fc693e",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; normal_subgroup_dichotomy (line 346); groupSimple (line 355); center_eq_bot (line 392)",
+    "supports": "Every normal subgroup of the compact E8 identity component is bottom or top, with no closedness premise; IsSimpleGroup instance; trivial center."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+    "sha256_if_local": "6b111892195535bd81ebcb8fc79a2a9c645e11adac1b325de23f19253132ed08",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "YMGaugeGroup (line 206); isSimple (line 212)",
+    "supports": "The classical gauge-group class has the field isSimple : IsSimpleGroup G (abstract simplicity) and a docstring listing SU(2), SU(3), SO(3), G2 as examples; it has no instances at the base revision."
+   },
+   {
+    "path_or_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/GroupTheory/Subgroup/Simple.lean",
+    "revision_or_access_date": "Accessed 2026-11-19 (fetched in this review)",
+    "lines_or_sections": "class IsSimpleGroup",
+    "supports": "A group is simple when it is nontrivial and every normal subgroup is bottom or top."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Normal_subgroup",
+    "revision_or_access_date": "Accessed 2026-11-19 (fetched in this review)",
+    "lines_or_sections": "lead; definitions; quotient group; normal subgroups and homomorphisms; center",
+    "supports": "Normal = invariant under conjugation; cosets form G/N; normal subgroups are exactly kernels of homomorphisms; subgroups of the center are normal."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Simple_group",
+    "revision_or_access_date": "Accessed 2026-11-19 (fetched in this review)",
+    "lines_or_sections": "lead",
+    "supports": "A simple group is a nontrivial group whose only normal subgroups are the trivial group and itself."
+   }
+  ],
+  "findings": "New entry. The page says abstract simplicity and the Lie-group convention differ, and anchors the difference in two proved in-tree facts (Spin(10)'s sign kernel, SU(2)'s center) rather than in prose alone. The fetched Simple group page does not discuss Lie groups; the Lie-convention sentence rests on CompactSimple.lean's simple field and the existing compact-simple-lie-group entry. Match terms avoid bare 'kernel' (Lean kernel, stochastic and integral kernels). 'simple group' is used in the corpus for unifying GUT groups such as SU(5), which are simple only in the Lie sense; the definition paragraph names both senses so the popup is not misleading there. The E8 group is the in-tree IsSimpleGroup result found by grep (IsSimpleGroup occurs as an instance only in E8GeckCompactGroupSimplicity.lean, plus the class field YMGaugeGroup.isSimple in YangMillsClassical.lean). For PSU(n) the tree proves the normal-subgroup dichotomy only (psu_algebraically_simple); the nontriviality conjunct of IsSimpleGroup has no lemma for n >= 3 (psu2_non_abelian covers n = 2), so the entry states the dichotomy and says no IsSimpleGroup instance is stated. Repair round: the first version said 'abstract simplicity is proved for PSU(n)', one conjunct more than the Lean statement; an independent verifier caught it. That field asks for abstract simplicity although the class docstring lists SU(2) and SU(3); the entry's sentence derives the exclusion of SU(2) from the bound facts su2_center_ne_bot_and_ne_top and IsSimpleGroup, and a scratch Lean check in this review (not committed) proved not YMGaugeGroup (SpecialUnitaryGroup 2) with axioms propext, Classical.choice, Quot.sound, plus a positive control that the compact E8 group inhabits the class.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}

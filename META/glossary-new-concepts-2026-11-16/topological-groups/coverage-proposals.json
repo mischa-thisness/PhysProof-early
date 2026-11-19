@@ -1,0 +1,169 @@
+{
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "status": "advisory; the integrator decides; no dashboard data edited",
+ "source_domain_term_additions": {
+  "PhysProof/Algebra/LieGroup": {
+   "add_terms": [
+    "topological-group",
+    "normal-subgroup-simple-group",
+    "no-small-subgroups",
+    "covering-map"
+   ],
+   "why": "The domain's modules state compactness, connectedness, identity components, normal-subgroup dichotomies, the NSS field and the Spin(n) -> SO(n) covering; its current terms (lie-group-algebra, compact-simple-lie-group, su-n, su2-irrep, killing-form) use these words without defining them."
+  },
+  "PhysProof/Topology": {
+   "add_terms": [
+    "covering-map"
+   ],
+   "why": "The domain scope reads 'Topological covering and fundamental-group presentation ingredients'; TwoChartSimplyConnected and SphereCover prove SimplyConnectedSpace results, which covering-map defines. (SphereCover's two caps are an open cover, not a covering map.)"
+  }
+ },
+ "advisory_module_concept_links": [
+  {
+   "path": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+   "sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+   "concepts": [
+    "topological-group",
+    "normal-subgroup-simple-group",
+    "no-small-subgroups"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+   "sha256": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+   "concepts": [
+    "topological-group"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean",
+   "sha256": "3086e2f8d537a5201833d09739dbfd8012f4bb623744fb7aef6a9567a7f23692",
+   "concepts": [
+    "topological-group"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean",
+   "sha256": "d64f9eb4af5325cc25846bc8c3fd46bcdb22eff3130fb1b434289e1ebb7c2957",
+   "concepts": [
+    "topological-group"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+   "sha256": "bcefc80112d1850d550d6bc4f9d42c8368a33d93e320344bf1bb7e4ac6070d10",
+   "concepts": [
+    "normal-subgroup-simple-group"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+   "sha256": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649",
+   "concepts": [
+    "covering-map",
+    "topological-group"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean",
+   "sha256": "00644966e30ee8379b81d675a0c4f8301ffdf2a64ff9b78273b9d506cc73e2bc",
+   "concepts": [
+    "no-small-subgroups"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean",
+   "sha256": "df267f1efea64da5baead8350daff23c96f016f2524f40ed12f61844e9a53783",
+   "concepts": [
+    "normal-subgroup-simple-group",
+    "topological-group"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+   "sha256": "0ab446439eba1dd3b050bfa2bb9b7354a9a006c56900def3e9b3e6709636fdb9",
+   "concepts": [
+    "normal-subgroup-simple-group",
+    "no-small-subgroups",
+    "topological-group"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+   "sha256": "9b42caeb5febe5a35accfad609f74d3281589971958307805e9d3c86f6f0e8ab",
+   "concepts": [
+    "no-small-subgroups"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean",
+   "sha256": "fc13bd77b5e6a0b436bb475306d282e09e64c85e44cc5c8b4966e91be633e7cf",
+   "concepts": [
+    "topological-group"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+   "sha256": "1f62ddec35bed73235f57541020d1b8ecb4543bd54c35186e8f18c4e30fc693e",
+   "concepts": [
+    "normal-subgroup-simple-group",
+    "topological-group"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+   "sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+   "concepts": [
+    "no-small-subgroups",
+    "normal-subgroup-simple-group"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
+   "sha256": "89b29df9c35fd49f7ef1a80b9b1cc0aa4dfa36eea389c9803efd4a6b23bb7739",
+   "concepts": [
+    "covering-map"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+   "sha256": "ec268e08e9e9b742d50b24087034e9ac1ebeb160a3199b289f85915434fe2a40",
+   "concepts": [
+    "covering-map"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+   "sha256": "b5334413f0df00cef57330f0482dd844660e890e284080a5b2e93a1a2eb5224f",
+   "concepts": [
+    "covering-map"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  },
+  {
+   "path": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+   "sha256": "6b111892195535bd81ebcb8fc79a2a9c645e11adac1b325de23f19253132ed08",
+   "concepts": [
+    "normal-subgroup-simple-group",
+    "topological-group"
+   ],
+   "basis": "statements and headers read in this review at BASE"
+  }
+ ],
+ "limits": "Union, do not replace: other wave-2 glossary packages may add terms to the same domain records. The module links cover only modules read here; they are not a module-inventory review and do not by themselves clear a coverage finding."
+}

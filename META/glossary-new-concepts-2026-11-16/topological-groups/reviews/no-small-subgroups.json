@@ -1,0 +1,98 @@
+{
+ "id": "no-small-subgroups",
+ "entry": {
+  "id": "no-small-subgroups",
+  "title": "No small subgroups (NSS)",
+  "category": {
+   "id": "sec-math",
+   "title": "Mathematical foundations"
+  },
+  "aliases": [
+   "NSS",
+   "no-small-subgroups property",
+   "Hilbert's fifth problem",
+   "Gleason–Montgomery–Zippin theorem"
+  ],
+  "match_terms": [
+   "no small subgroups",
+   "no-small-subgroups",
+   "NSS",
+   "Hilbert's fifth problem"
+  ],
+  "code_terms": [
+   "noSmallSubgroups"
+  ],
+  "html": "<p class=\"entry-definition\">A <a href=\"#group\">group</a> with a topology has <strong>no small subgroups</strong> (NSS) when some neighbourhood of the identity contains no subgroup except {1}. The circle group has NSS; the additive p-adic integers do not, since every neighbourhood of 0 contains a subgroup $p^k\\mathbb Z_p$. Gleason, Montgomery–Zippin and Yamabe showed that among locally compact groups the <a href=\"#lie-group-algebra\">Lie groups</a> are exactly those with NSS, which answered <strong>Hilbert’s fifth problem</strong>.</p>\n<p class=\"entry-scope\"><code>CompactSimpleLieGroup</code> has NSS as a field (<code>noSmallSubgroups</code>) in place of a smooth structure. The Gleason–Montgomery–Zippin–Yamabe theorem is not formalized in PhysProof or the pinned Mathlib, so in Lean the field supplies no smooth or Lie-group structure, although mathematically a compact Hausdorff group with NSS is a Lie group. Inside the interface, with compactness and simplicity, it gives a finite center (<code>center_finite</code>). NSS is proved for SU(n) and SO(n) through the matrix exponential (<code>SOConnectivity</code>), for any group with a faithful continuous homomorphism into a real Banach algebra (<code>noSmallSubgroups_of_faithful_hom</code>, used for octonion automorphisms and E8), and for Spin(n), whose vector action is not faithful, by also excluding −1 (<code>spin_noSmallSubgroups</code>).</p>\n<!--P:no-small-subgroups--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">In a Lie group, any element close enough to the identity eventually walks away when you keep repeating it, so no subgroup can hide inside a tiny ball. In a p-adic group whole subgroups live arbitrarily close to the identity. The picture says nothing about the deep converse, that this property already forces smooth structure. Fidelity: 70/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>CompactSimple.lean</code>, <code>OctonionAutomorphismNSS.lean</code>, <code>SOConnectivity.lean</code>, <code>EuclideanSpinNSS.lean</code>, <code>E8GeckCompactSimple.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Hilbert%27s_fifth_problem\" target=\"_blank\" rel=\"noopener\">Hilbert’s fifth problem</a>.</p><p>Related: <a href=\"#compact-simple-lie-group\">compact simple Lie group</a> · <a href=\"#lie-group-algebra\">Lie group</a> · <a href=\"#manifold\">manifold</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+   "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+   "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean",
+   "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-19",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+  },
+  "review": {
+   "date": "2026-11-19",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+   "sources": [
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+    "https://en.wikipedia.org/wiki/Hilbert%27s_fifth_problem"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-19 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "sha256_if_local": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; CompactSimpleLieGroup (line 237); compact (line 241); t2 (line 245); noSmallSubgroups (line 270); center_finite (line 486)",
+    "supports": "The interface also has the fields CompactSpace and T2Space, so mathematically (by the theorem cited on the fetched page) every carrier is a Lie group, although Lean derives no such structure. NSS is the interface field exists U in nhds 1, every subgroup inside U is bottom; its docstring says it replaces a former 'smooth_structure : True' placeholder and names Gleason-Yamabe; center_finite combines NSS, compactness, center_totallyDisconnected (from simplicity) and van Dantzig's theorem."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+    "sha256_if_local": "9b42caeb5febe5a35accfad609f74d3281589971958307805e9d3c86f6f0e8ab",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; exists_power_neighborhood (line 27); noSmallSubgroups_of_faithful_hom (line 131); noSmallSubgroups (line 161)",
+    "supports": "In any real Banach algebra some neighbourhood of 1 keeps no nonidentity element with all its powers; a faithful continuous homomorphism transfers NSS; octonion automorphisms have NSS."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "sha256_if_local": "0ab446439eba1dd3b050bfa2bb9b7354a9a006c56900def3e9b3e6709636fdb9",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "matrix_noSmallSubgroups_real (line 3215); matrix_noSmallSubgroups_complex (line 3323); su_noSmallSubgroups (line 3407); so_noSmallSubgroups (line 3496)",
+    "supports": "Section 'No-small-subgroups for matrix groups': matrix exponential local homeomorphism; SU(n) and SO(n) NSS by pullback (private lemmas used by the compact-simple instances)."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean",
+    "sha256_if_local": "00644966e30ee8379b81d675a0c4f8301ffdf2a64ff9b78273b9d506cc73e2bc",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; spin_exists_power_neighborhood (line 69); spin_noSmallSubgroups (line 97); spin_power_neighborhood_excludes_kernel_control (line 106)",
+    "supports": "Spin(n) NSS for every n from a continuous, not necessarily faithful vector action plus an open set excluding Clifford value -1; header: no simplicity or covering claimed there."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+    "sha256_if_local": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; noSmallSubgroups (line 25); compactSimple (line 31)",
+    "supports": "The compact E8 carrier earns NSS from its faithful continuous operator homomorphism and satisfies the interface."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Hilbert%27s_fifth_problem",
+    "revision_or_access_date": "Accessed 2026-11-19 (fetched in this review)",
+    "lines_or_sections": "No small subgroups; Solution",
+    "supports": "NSS definition; circle group satisfies it; additive p-adic integers do not (subgroups p^k Z_p); Gleason, Montgomery and Zippin characterized Lie groups among locally compact groups as those with no small subgroups; Yamabe's connected-group statement."
+   }
+  ],
+  "findings": "New entry. The definition matches the interface field verbatim in meaning (neighbourhood of 1, every subgroup inside it trivial). The converse theorem is attributed as on the fetched page (Gleason, Montgomery-Zippin, Yamabe) without a DOI or arXiv identifier. A grep of the pinned Mathlib (9d581dfff2e4) for 'small subgroup', 'NoSmallSubgroup' and 'Hilbert's fifth' finds nothing (the 'Gleason' hits are a different Gleason: projective spaces and a Haar-measure write-up); a grep of PhysProof finds the theorem only named in docstrings. The center_finite sentence is phrased with its real hypotheses (compactness, simplicity) rather than NSS alone. Private matrix lemmas are cited by module name only. Repair round: the first version said the unformalized theorem means 'the field does not make a carrier a Lie group', which reads as a false mathematical claim (the interface also requires compactness and T2Space, and by the theorem the definition paragraph cites such a group is a Lie group). The scope paragraph now says the formal point, that Lean derives no smooth or Lie structure from the field, and states the mathematical fact beside it.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}

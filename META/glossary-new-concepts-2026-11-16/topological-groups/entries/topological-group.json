@@ -1,0 +1,105 @@
+{
+ "id": "topological-group",
+ "title": "Topological group / identity component",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "topological groups",
+  "compact group",
+  "identity component",
+  "connected component of the identity"
+ ],
+ "match_terms": [
+  "topological group",
+  "topological groups",
+  "compact group",
+  "compact groups",
+  "identity component",
+  "identity components"
+ ],
+ "code_terms": [
+  "IsTopologicalGroup",
+  "connectedComponentOfOne"
+ ],
+ "html": "<p class=\"entry-definition\">A <strong>topological group</strong> is a <a href=\"#group\">group</a> with a topology in which multiplication and inversion are continuous; a <strong>compact group</strong> is one whose space is compact. Its <strong>identity component</strong>, the largest connected set containing the identity, is always a closed normal subgroup. An open subgroup is automatically closed, since its complement is a union of open cosets, so a connected group has no open subgroup but itself.</p>\n<p class=\"entry-scope\">PhysProof uses Mathlib’s <code>IsTopologicalGroup</code>. The <code>CompactSimpleLieGroup</code> interface lists it beside compactness, connectedness and the Hausdorff property as separate fields. Concrete carriers take subspace topologies: SU(n) and SO(n) from matrices (<code>instIsTopologicalGroupSU</code>), Spin(n) from its Clifford algebra (<code>spinTopologicalGroup</code>, <code>spinCompactSpace</code>; connected for n ≥ 2 by <code>spin_connected_of_two_le</code>). The compact E8 group is the identity component <code>IdentityAut</code> of an automorphism group, and its simplicity proof uses that an open subgroup is the whole group (<code>open_subgroup_eq_top</code>).</p>\n<!--P:topological-group--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Picture the rotations of a ball: you can compose and undo them, and two rotations that differ by a tiny twist count as close. The identity component is everything you can reach from “do nothing” by turning continuously. The picture hides that topology and algebra are separate data that must be checked to fit, field by field. Fidelity: 75/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> Spin(1) has exactly two elements, 1 and −1 (<code>spin_one_two_elements</code>): a compact group that is not connected (<code>spin_one_covering_disconnected_control</code>).</p>\n<p class=\"entry-references\">Source review: <code>CompactSimple.lean</code>, <code>EuclideanSpin.lean</code>, <code>EuclideanSpinCompact.lean</code>, <code>EuclideanSpinConnected.lean</code>, <code>EuclideanSpinActionKernel.lean</code>, <code>EuclideanSpinCovering.lean</code>, <code>SOConnectivity.lean</code>, <code>E8GeckCompactExponential.lean</code>, <code>E8GeckCompactGroupSimplicity.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Algebra/Group/Defs.lean\" target=\"_blank\" rel=\"noopener\">Mathlib Group/Defs.lean</a>, <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Algebra/Group/Subgroup.lean\" target=\"_blank\" rel=\"noopener\">Group/Subgroup.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Topological_group\" target=\"_blank\" rel=\"noopener\">Topological group</a>.</p><p>Related: <a href=\"#group\">group</a> · <a href=\"#lie-group-algebra\">Lie group</a> · <a href=\"#compact-simple-lie-group\">compact simple Lie group</a> · <a href=\"#manifold\">manifold</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+  "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+  "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean",
+  "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-19",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+ },
+ "review": {
+  "date": "2026-11-19",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+  "sources": [
+   "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+   "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+   "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean",
+   "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Algebra/Group/Defs.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Algebra/Group/Subgroup.lean",
+   "https://en.wikipedia.org/wiki/Topological_group"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-19 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "02d766d1a37f00590cd3c13734e40f3d9e46f7410ea78db2d86f5cd43557e73f",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/reviews/topological-group.json",
+   "sha256": "816968129e878ea77936c65893c60ff1da8dd36e750431a57b2e8b454f155e1f"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+    "sha256": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean",
+    "sha256": "3086e2f8d537a5201833d09739dbfd8012f4bb623744fb7aef6a9567a7f23692"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean",
+    "sha256": "d64f9eb4af5325cc25846bc8c3fd46bcdb22eff3130fb1b434289e1ebb7c2957"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+    "sha256": "bcefc80112d1850d550d6bc4f9d42c8368a33d93e320344bf1bb7e4ac6070d10"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+    "sha256": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "sha256": "0ab446439eba1dd3b050bfa2bb9b7354a9a006c56900def3e9b3e6709636fdb9"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean",
+    "sha256": "fc13bd77b5e6a0b436bb475306d282e09e64c85e44cc5c8b4966e91be633e7cf"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+    "sha256": "1f62ddec35bed73235f57541020d1b8ecb4543bd54c35186e8f18c4e30fc693e"
+   }
+  ]
+ }
+}
