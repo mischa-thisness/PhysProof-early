@@ -34,8 +34,8 @@ Everything here is a finite sum. There is no measure theory, no infinite-volume 
 * `gaugeTransform G g σ`: the `ℤ₂` gauge action `σ_e ↦ g(src e) σ_e g(tgt e)` of a site gauge
   `g : V → ℤˣ` on link configurations `σ : E → ℤˣ`. In `ℤˣ = {±1}` every element is its own
   inverse, so this is the `ℤ₂` case of the `g_x U_e g_y⁻¹` action that
-  `WilsonGaugeAveraging.siteGauge` uses for `SU(N)`. `IsGaugeInvariant G S` means `S` is
-  invariant under every site gauge.
+  `WilsonTorusGauge.siteGauge` (as used by `WilsonGaugeAveraging`) defines for `SU(N)`.
+  `IsGaugeInvariant G S` means `S` is invariant under every site gauge.
 * `z2GaugeAt G v u`: the gauge transformation equal to `u` at the site `v` and `1` elsewhere,
   as a permutation of configurations. `u = -1` is the gauge flip at `v`.
 * `linkSpin e σ = σ_e` (as a real number) and `linkSource σ = -∑_e σ_e`, the uniform source on
@@ -87,7 +87,9 @@ All controls are on `twoLinkGraph`: two sites `0, 1` and two links, both running
   site `0` is `2` at every configuration, and its expectation at `J = 0` (with the zero action)
   is positive. The cancellation hypothesis is
   the operative one; this agrees with `WilsonGaugeAveraging`'s note that noninvariance alone
-  does not force zero expectation.
+  does not force zero expectation. The opaque `ElitzurTheoremHolds` itself asserts nothing
+  checkable; it is its docstring, read literally ("⟨O⟩ = 0 for O not gauge-invariant"), that
+  this control refutes.
 * `control_source_polarizes`: the quantity being bounded is not identically zero. With the zero
   action and any `J > 0`, `⟨σ_0⟩_J > 0`: at finite volume the source does polarise the link, and
   the theorem bounds the size of that polarisation.
