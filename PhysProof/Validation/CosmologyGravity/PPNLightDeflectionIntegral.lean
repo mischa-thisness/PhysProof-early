@@ -1,13 +1,13 @@
 /- @dashboard
 id: ppn_light_deflection_integral
-label: PPN light deflection as an integral — the (1 + γ)/2 factor and Eddington's 1.75″
+label: PPN light deflection as an integral — the 4M/b normalisation and Einstein's 1.75″
 domain: cosmology_gravity
 phase: 10
 difficulty: medium
 blocks:
 blockedBy: precision_gr_test, ppn_schwarzschild_cassini_tie, classical_and_pta_test, solar_compute_substrate, fundamental_constants_test
 desc: Evaluates the line-of-sight integral behind weak-field light bending. For every b ≠ 0, ∫_ℝ b/(b² + z²)^{3/2} dz = 2/b (primitive z/(b²√(b² + z²)), Mathlib's whole-line fundamental theorem of calculus; the half-line z > 0 alone gives 1/b). The transverse gradient ∂U/∂b of U = M/√(b² + z²) is computed as a derivative, and the cited weak-field eikonal formula α = (1 + γ)∫(−∂U/∂b)dz then evaluates to 2(1 + γ)M/b = (4M/b)·ppnShapiroFactor(γ − 1). The deflection ratio to general relativity over Cassini's γ interval is exactly [1 − 10⁻⁶, 1 + 2.2 × 10⁻⁵]. At the solar limb, from the in-tree GM☉, c and R☉, the GR value lies in (1.75118″, 1.75120″); over Cassini's γ interval in (1.75118″, 1.75123″); the γ = 0 value in (0.87559″, 0.87560″); and from CODATA G times the in-tree M☉, over G's whole 1σ interval, in (1.75167″, 1.75175″).
-relevance: The PPN tie and PrecisionGRTest cite the light-deflection factor (1 + γ)/2 without computing it. Here it comes out of an integral the kernel evaluates, and Eddington's 1.75 arcseconds follows from encoded solar data. The weak-field eikonal formula itself remains cited.
+relevance: The PPN tie and PrecisionGRTest cite the light-deflection factor (1 + γ)/2 without computing it. Evaluating the line-of-sight integral in the kernel fixes the normalisation 4M/b, so the cited prefactor (1 + γ) becomes the factor (1 + γ)/2 on Einstein's value, and Einstein's 1.75 arcseconds (the value the 1919 Eddington expeditions tested) follows from encoded solar data. The γ dependence itself enters through the cited weak-field eikonal formula, and the ratio α(γ)/α(1) = (1 + γ)/2 needs only that the integral is nonzero.
 diffRationale: Whole-line FTC (integral_of_hasDerivAt_of_tendsto) with integrability from integrable_rpow_neg_one_add_norm_sq rescaled by z ↦ z/b; derivative of √ by HasDerivAt.sqrt; the solar brackets are rational inequalities plus Real.pi_gt_d6 / pi_lt_d6.
 ref: C. M. Will, Living Rev. Relativ. 17, 4 (2014); F. W. Dyson, A. S. Eddington, C. Davidson, Phil. Trans. R. Soc. A 220, 291 (1920); A. Einstein, Ann. Phys. 354, 769 (1916)
 url: https://doi.org/10.12942/lrr-2014-4
@@ -57,7 +57,7 @@ import PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate
 import PhysProof.Util.AssertPureKernel
 
 /-!
-# PPN light deflection: the (1 + γ)/2 factor as the value of an integral
+# PPN light deflection: the eikonal integral and the normalisation of the (1 + γ)/2 factor
 
 One-line answer: for every `b ≠ 0`, `∫_ℝ b/(b² + z²)^{3/2} dz = 2/b`. With this integral the
 cited weak-field eikonal formula `α = (1 + γ) ∫ (−∂U/∂b) dz` for `U = M/√(b² + z²)` evaluates
@@ -97,7 +97,11 @@ the solar limb the in-tree literals give `1.75118″ < α_GR < 1.75120″`.
 * `deflection_eq_shapiroFactor`: `= (4M/b) · ppnShapiroFactor (γ − 1)`; and
   `deflection_eq_ppnDeflectionFactor`: `= (4M/b) · pgr_s995_ppnDeflectionFactor γ`. The
   factor PrecisionGRTest defines and calls the "light-deflection / Shapiro factor" is
-  the value of the integral divided by its GR value.
+  the eikonal deflection divided by its GR value. Division of labour: the γ dependence
+  `(1 + γ)` is the cited formula's prefactor, and the ratio `α(γ)/α(1) = (1 + γ)/2` needs
+  only that the integral is nonzero; the kernel-evaluated integral fixes the absolute
+  normalisation `4M/b` at `γ = 1`, hence the coefficient `(1 + γ)/2` on `4M/b` and the
+  1.75″.
 * `deflection_gr`: `γ = 1` gives `4M/b`. `deflection_gamma_zero`: `γ = 0` gives `2M/b`, half.
 * `schwarzschild_admitted_deflection`: every `γ` admitted by the isotropic Schwarzschild
   spatial expansion (`SchwarzschildPPN.ppn_gamma_iff`) gives `4M/b`.
@@ -147,10 +151,17 @@ the solar limb the in-tree literals give `1.75118″ < α_GR < 1.75120″`.
   source note says the source was not re-checked and that it differs from the fetched DE430
   value by `≈ 1.8 × 10⁻¹⁰` relative, far below the precision used here.
   `R☉ = 6.957 × 10⁸ m` is the IAU 2015 nominal value in SolarComputeSubstrate.
-  `M☉ = 1.989 × 10³⁰ kg` has 4 significant figures. The CODATA `G` record carries the
-  s921 dimension-tag defect noted in FundamentalConstantsTest, which does not change its
-  number. The `G · M☉` bracket sits `≈ 3 × 10⁻⁴` above the `GM☉` one, because `M☉` is
-  rounded. That is why `GM☉` is the primary input.
+  `M☉ = 1.989 × 10³⁰ kg` (SolarComputeSubstrate) has 4 significant figures. The CODATA `G`
+  record carries the s921 dimension-tag defect noted in FundamentalConstantsTest, which
+  does not change its number. The `G · M☉` bracket sits `≈ 3 × 10⁻⁴` above the `GM☉` one.
+  The cause is the `M☉` literal, not rounding as such: over CODATA's 1σ interval of `G`,
+  `GM☉/G` lies strictly between `1.988 × 10³⁰` and `1.9885 × 10³⁰` kg (kernel-checked in
+  an `example` after `solar_limb_deflection_from_G_mass`; `≈ 1.98841 × 10³⁰` at the
+  central `G`), so its 4-figure rounding is `1.988 × 10³⁰`. The in-tree `1.989 × 10³⁰` is
+  `≈ 2.97 × 10⁻⁴` above `GM☉/G`, more than half a unit in the 4th figure: a legacy
+  4-figure value, not the 4-figure rounding of `GM☉/G` with CODATA 2022 `G`. (The
+  docstring of `solarMass_kg`, "`M☉ = GM☉/G`", therefore holds only to `≈ 3 × 10⁻⁴`
+  with that `G`.) That is why `GM☉` is the primary input.
 * **No measured deflection is encoded.** There is no deflection measurement literal in the
   tree, so no `Measurement`, `@experiment` or `TestablePrediction` instance is added. The
   1919 and VLBI values are not compared with anything here. The Cassini window is the
@@ -503,8 +514,9 @@ theorem arcsec_bracket {x lo hi : ℝ} (hlo0 : 0 ≤ lo) (hhi0 : 0 ≤ hi)
   · rw [div_lt_iff₀ Real.pi_pos]
     nlinarith
 
-/-- **Eddington's 1.75″ from the encoded solar data.** The GR (`γ = 1`) deflection of a ray
-    grazing the solar limb lies in `(1.75118″, 1.75120″)`. -/
+/-- **Einstein's 1.75″ from the encoded solar data** (the value the 1919 Eddington
+    expeditions tested against the half value). The GR (`γ = 1`) deflection of a ray grazing
+    the solar limb lies in `(1.75118″, 1.75120″)`. -/
 theorem solar_limb_deflection_bracket :
     (175118 / 100000 : ℝ) < solarLimbDeflection_arcsec 1 ∧
       solarLimbDeflection_arcsec 1 < 175120 / 100000 := by
@@ -557,8 +569,11 @@ theorem solarLimbDeflectionGM_arcsec_eq (g : ℝ) :
 /-- **Cross-check from `G` and `M☉`, over CODATA's whole 1σ interval of `G`.** For every
     `g ∈ gravitational_constant_scaled.interval = [6.67415, 6.67445]`, the GR limb deflection
     computed from `G = g × 10⁻¹¹`, the 4-significant-figure `M☉ = 1.989 × 10³⁰ kg`, `c` and
-    `R☉` lies in `(1.75167″, 1.75175″)`. This is about `3 × 10⁻⁴` above the `GM☉` bracket,
-    because `M☉` is rounded to 4 figures. -/
+    `R☉` lies in `(1.75167″, 1.75175″)`. This is about `3 × 10⁻⁴` above the `GM☉` bracket
+    because the in-tree `M☉ = 1.989 × 10³⁰ kg` is `≈ 2.97 × 10⁻⁴` above
+    `GM☉/G ≈ 1.98841 × 10³⁰ kg`. It is a legacy 4-figure value, not the 4-figure rounding
+    of `GM☉/G`, which is `1.988 × 10³⁰` over the whole 1σ interval of `G` (the `example`
+    below). -/
 theorem solar_limb_deflection_from_G_mass (g : ℝ)
     (hg : g ∈ gravitational_constant_scaled.interval) :
     (175167 / 100000 : ℝ) < solarLimbDeflectionGM_arcsec g ∧
@@ -577,6 +592,29 @@ theorem solar_limb_deflection_from_G_mass (g : ℝ)
       InformationThermodynamics.solarRadius_m
     push_cast
     linarith
+
+/-- Why the `G · M☉` bracket sits above the `GM☉` one: for every `G` in CODATA's 1σ
+    interval, `1.988 × 10³⁰ < GM☉/G < 1.9885 × 10³⁰` kg. The 4-figure rounding of `GM☉/G` is
+    therefore `1.988 × 10³⁰`, and the in-tree `solarMass_kg = 1.989 × 10³⁰` lies more than
+    half a unit in the 4th figure above it. -/
+example (g : ℝ) (hg : g ∈ gravitational_constant_scaled.interval) :
+    (1988 * 10 ^ 27 : ℝ) < (sunGravParam_m3_s2 : ℝ) / (g / 10 ^ 11) ∧
+      (sunGravParam_m3_s2 : ℝ) / (g / 10 ^ 11) < 19885 * 10 ^ 26 ∧
+      (19885 * 10 ^ 26 : ℝ) < (InformationThermodynamics.solarMass_kg : ℝ) := by
+  rw [Measurement.interval, Set.mem_Icc] at hg
+  simp only [gravitational_constant_scaled] at hg
+  push_cast at hg
+  obtain ⟨hg1, hg2⟩ := hg
+  have hpos : (0 : ℝ) < g / 10 ^ 11 := by
+    apply div_pos _ (by norm_num)
+    linarith
+  unfold sunGravParam_m3_s2 InformationThermodynamics.solarMass_kg
+  push_cast
+  refine ⟨?_, ?_, by norm_num⟩
+  · rw [lt_div_iff₀ hpos]
+    nlinarith
+  · rw [div_lt_iff₀ hpos]
+    nlinarith
 
 /-! ## 6. Controls -/
 
