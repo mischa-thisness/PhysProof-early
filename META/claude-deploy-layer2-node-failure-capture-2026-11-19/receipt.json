@@ -1,0 +1,143 @@
+{
+  "task": "claude-deploy-layer2-node-failure-capture-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1062",
+  "branch": "claude/deploy-layer2-node-failure-capture-2026-11-19",
+  "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "kind": "tooling fix (DIRECTIVES.md s837 level-2 infrastructure); no Lean",
+  "change": "scripts/deploy-dashboard.sh post-deploy Layer 2: JS_NODE_RC=0; JS_CHECK=$(node - \"$JS_TMP_DIR\" <<'LAYER2_NODE_JS' 2>&1 ... ) || JS_NODE_RC=$?; a nonzero status prints '❌ Layer 2 (JS syntax): node checker exited N (missing node, a kill or a crash); its output is not a verdict, so the client JS is unverified' plus the last 5 output lines, sets LAYER2_OK=false and PROD_OK=false, and falls through to the unchanged cleanup, Layer 3, the data sync, Layer 4 and the verdict (exit 2). Status 0 takes the unchanged PASS/FAIL case parse. The cut markers 'LAYER2_OK=true' and 'rm -f \"$JS_TMP\"' and all existing output strings are kept.",
+  "premise_verified": "Yes. At 2bba46ffd the call had no capture and sat inside an if/else body (not a condition), so set -e applied; reproduced with stub node: rc 127, 137, 1 and nothing after Layer 2 ran. The Layer 3 capture pattern the item cites is at deploy-dashboard.sh:1217-1221 (base numbering).",
+  "files": [
+    {
+      "path": "scripts/deploy-dashboard.sh",
+      "sha256": "591c33293d5c416859b2b75b9f2a4d206f3b8f857a7f15dbd30cb4146bf5a595",
+      "lines": 1600
+    },
+    {
+      "path": "tests/test-deploy-layer2-node-failure.py",
+      "sha256": "b02990902fbeaba5b86a61fb1ccc5dd79fee5fb76c3e3f15ddfba47bdc89429f",
+      "lines": 339
+    }
+  ],
+  "checks": [
+    {
+      "command": "bash -n scripts/deploy-dashboard.sh",
+      "exit_code": 0,
+      "output_tail": "(no output)"
+    },
+    {
+      "command": "python3 tests/test-deploy-layer2-node-failure.py   # host /usr/bin/node broken: libsimdjson.so.36 missing, exit 127",
+      "exit_code": 0,
+      "output_tail": "----------------------------------------------------------------------\nRan 13 tests in 0.373s\n\nOK (skipped=2)"
+    },
+    {
+      "command": "DEPLOY_TEST_NODE=/home/mischa/.cache/uv/archive-v0/rFwhUXerbDfRPPZt/playwright/driver/node python3 tests/test-deploy-layer2-node-failure.py   # working node v26.13.0 from the user's playwright cache",
+      "exit_code": 0,
+      "output_tail": "----------------------------------------------------------------------\nRan 13 tests in 0.419s\n\nOK"
+    },
+    {
+      "command": "same test file run against the base script (git show 2bba46ffd:scripts/deploy-dashboard.sh copied into .scratch-work/base/scripts/), DEPLOY_TEST_NODE=/home/mischa/.cache/uv/archive-v0/rFwhUXerbDfRPPZt/playwright/driver/node",
+      "exit_code": 1,
+      "output_tail": "FAIL: test_each_node_death_reaches_layer4_and_exits_2 (__main__.DeployContinuesToTheVerdict.test_each_node_death_reaches_layer4_and_exits_2) (mode='exit127')\nAssertionError: 127 != 2 : \nFAIL: test_each_node_death_reaches_layer4_and_exits_2 (__main__.DeployContinuesToTheVerdict.test_each_node_death_reaches_layer4_and_exits_2) (mode='sigkill')\nAssertionError: 137 != 2 : \nFAIL: test_each_node_death_reaches_layer4_and_exits_2 (__main__.DeployContinuesToTheVerdict.test_each_node_death_reaches_layer4_and_exits_2) (mode='pass-then-1')\nAssertionError: 1 != 2 : \nFAIL: test_without_the_status_check_pass_then_exit_1_passes (__main__.Mutants.test_without_the_status_check_pass_then_exit_1_passes)\nAssertionError: 1 != 0 : \nFAIL: test_node_missing_from_path_is_127_and_recorded (__main__.NodeDiesInLayer2.test_node_missing_from_path_is_127_and_recorded)\nAssertionError: 127 != 0 : \nFAIL: test_pass_then_exit_1_is_not_a_pass (__main__.NodeDiesInLayer2.test_pass_then_exit_1_is_not_a_pass)\nAssertionError: 1 != 0 : \nFAIL: test_sigkilled_node_is_137_and_recorded (__main__.NodeDiesInLayer2.test_sigkilled_node_is_137_and_recorded)\nAssertionError: 137 != 0 : \nFAIL: test_the_node_call_is_captured_once_and_checked (__main__.SourceShape.test_the_node_call_is_captured_once_and_checked)\nAssertionError: 0 != 1\nRan 13 tests in 0.375s\nFAILED (failures=8)"
+    },
+    {
+      "command": "premise at base: Layer 2 block (LAYER2_OK=true .. rm -f \"$JS_TMP\") from 2bba46ffd under set -euo pipefail, stub node modes 127 / kill -9 self / PASS then exit 1, followed by 'echo REACHED_LAYER3'",
+      "exit_code": 127,
+      "output_tail": "mode=127 rc=127\nmode=137 rc=137\nmode=pass1 rc=1\n(no STATE or REACHED_LAYER3 line in any mode)"
+    },
+    {
+      "command": "python3 tests/deploy-verdict.py   # fixed; base gives the same single failure as '127 != 0'",
+      "exit_code": 1,
+      "output_tail": "FAIL: test_a_checked_client_js_adds_no_warning (__main__.DeploymentRecording.test_a_checked_client_js_adds_no_warning)\nAssertionError: 2 != 0 : \nRan 33 tests in 0.374s\nFAILED (failures=1)\n[base 2bba46ffd: FAIL test_a_checked_client_js_adds_no_warning, AssertionError: 127 != 0; environment: its PATH is fixed to /usr/bin:/bin, where node is broken]"
+    },
+    {
+      "command": "python3 tests/test-infra-audit-fixes.py DeployLayer2ExternalJsTests   # host node broken",
+      "exit_code": 1,
+      "output_tail": "fixed: 3 failures, each output '  ❌ Layer 2 (JS syntax): node checker exited 127 (missing node, a kill or a crash); ...' then the loader error, then STATE:LAYER2_OK=false:LAYER2_CHECKED=true:PROD_OK=false (shell rc 0)\nbase 2bba46ffd: 3 failures, each 'AssertionError: 127 != 0' (shell aborted)\n\nFAILED (failures=3)"
+    },
+    {
+      "command": "PATH=.scratch-work/goodbin:$PATH python3 tests/test-infra-audit-fixes.py DeployLayer2ExternalJsTests   # goodbin/node -> working node v26.13.0",
+      "exit_code": 0,
+      "output_tail": "Ran 3 tests in 0.221s\n\nOK\n[base 2bba46ffd with the same PATH: Ran 3 tests, OK]"
+    },
+    {
+      "command": "python3 tests/deploy-browser-gate.py   # cuts the Layer 3 gate that follows the edit",
+      "exit_code": 0,
+      "output_tail": "Ran 15 tests in 0.208s\n\nOK"
+    },
+    {
+      "command": "python3 tests/deploy-smoke-teardown.py; python3 tests/test-deploy-ordering-guard.py; python3 tests/live-event-metadata.py; python3 tests/push-dashboard-prerequisites.py",
+      "exit_code": 0,
+      "output_tail": "Ran 9 OK; Ran 16 OK; Ran 18 OK; Ran 18 OK"
+    },
+    {
+      "command": "python3 tests/push-dashboard-journals.py; python3 tests/test_glossary_publication.py   # identical result on base 2bba46ffd",
+      "exit_code": 1,
+      "output_tail": "push-dashboard-journals: FAIL SyncEnvelopeCap.test_the_worker_refuses_one_unit_over_the_same_cap, 127 != 0 (node broken on host), base the same\ntest_glossary_publication: ERROR test_deploy_gate_precedes_credentials_and_uploads, ValueError: substring 'if ! REQUIRE_DASHBOARD_SYNC=1 SKIP_BUILD=1' not found (0 hits in base deploy-dashboard.sh), base the same"
+    },
+    {
+      "command": "find /tmp -maxdepth 1 -name 'deploy-js-check-*' -mmin -5   # after the fixed-branch reruns above",
+      "exit_code": 0,
+      "output_tail": "0 entries (the base runs of the same tests leave a file and a directory per aborted run; this worker removed the 14 it created, by name, and left the 38 older ones, dated before this run, that it did not create)"
+    }
+  ],
+  "axioms": {},
+  "controls": [
+    {
+      "name": "no-capture mutant (Mutants.test_without_the_capture_the_deploy_aborts_with_node_status)",
+      "kind": "mutant",
+      "expected": "with ') || JS_NODE_RC=$?' replaced by ')': bash -n passes and a clean stub node passes (rc 0, LAYER2_OK=true), but modes exit127/sigkill/pass-then-1 abort the shell with node's own status and no STATE line; the through-sync run never writes the sync sentinel",
+      "observed": "rc 127, 137, 1 respectively; no AFTER:LAYER2/STATE; through-sync sigkill rc 137, sync sentinel absent, no Layer 3 line (test passes)"
+    },
+    {
+      "name": "no-status-check mutant (Mutants.test_without_the_status_check_pass_then_exit_1_passes)",
+      "kind": "mutant",
+      "expected": "with the rc check replaced by 'if false; then', PASS-then-exit-1 is reported as a pass",
+      "observed": "'✅ Layer 2 (JS syntax)' and STATE:LAYER2_OK=true:PROD_OK=true (test passes), so the rc check is load-bearing"
+    },
+    {
+      "name": "base script under the new test file",
+      "kind": "regression",
+      "expected": "the 127/137/PASS-then-1 cases and the shape check fail on 2bba46ffd",
+      "observed": "FAILED (failures=8): rc 127/137/1 where 0 or 2 was required; capture count 0 != 1"
+    },
+    {
+      "name": "real missing node (NodeDiesInLayer2.test_node_missing_from_path_is_127_and_recorded)",
+      "kind": "positive",
+      "expected": "PATH with python3, mktemp, rm, tail, sed, cat and no node: bash reports 'command not found', Layer 2 records exit 127 and continues",
+      "observed": "rc 0, 'node checker exited 127', 'command not found' in the tail, STATE:LAYER2_OK=false:PROD_OK=false, AFTER:LAYER2, no temp leftovers"
+    },
+    {
+      "name": "real SIGKILL (stub kills itself with kill -9)",
+      "kind": "positive",
+      "expected": "Layer 2 records exit 137, shows the checker's last line, continues; through-sync run reaches Layer 4 and exits 2",
+      "observed": "as expected"
+    },
+    {
+      "name": "clean controls",
+      "kind": "control",
+      "expected": "stub PASS exit 0 -> ✅ and, through the verdict, '✅ Dashboard verified and live', exit 0; stub FAIL line exit 0 -> the old '❌ Layer 2 (JS syntax): FAIL:...' path; real node (v26.13.0) passes valid inline JS and fails broken JS by its own FAIL verdict",
+      "observed": "all as expected"
+    }
+  ],
+  "declarations": [],
+  "declarations_count": 0,
+  "root_import": null,
+  "limitations": [
+    "Layer 4 itself is not run by the test: the through-sync test shows control reaches the first line of Layer 4 with PROD_OK=false and that the final verdict then exits 2; Layer 4's probes are independent of Layer 2 and not exercised.",
+    "A node checker that hangs still blocks the deploy: no timeout was added (out of scope).",
+    "A dead checker is reported as a failed check, so the final verdict prints the generic 'POST-DEPLOY VERIFICATION FAILED ... The site may be broken' text for what is an instrument failure; that matches the fetch-failure and missing-Puppeteer branches. LAYER2_CHECKED stays true because its warning text says 'could not extract it', which would be false here.",
+    "On this host /usr/bin/node is broken (libsimdjson.so.36 missing), and in that state the deploy's pre-deploy steps (bundlers, npm run build, wrangler dev) would stop it before the upload. The fix matters when node dies after the upload (an OOM kill, a crash, an upgrade during the run).",
+    "tests/test-deploy-layer2-node-failure.py is not wired into a make target: the Makefile is outside this claim. Suggested line next to 'python3 tests/deploy-verdict.py' in test-dashboard.",
+    "The real-node controls skip unless a working node is on PATH or DEPLOY_TEST_NODE is set; on this host they were run with the playwright driver node v26.13.0.",
+    "Pre-existing, unrelated failures (identical on base): tests/test_glossary_publication.py looks for a deploy-script string absent at base; tests/push-dashboard-journals.py and one tests/deploy-verdict.py case need a working /usr/bin/node."
+  ],
+  "uncertainty": "Low. The test cuts the shipped block and runs it under set -euo pipefail; the mutants show each half of the change is load-bearing. Not checked against a real Cloudflare deploy.",
+  "events_emitted": 10,
+  "events_count_method": "grep -l for the investigation id in /home/mischa/projects/PhysProof/JOURNAL/events/1062/*.json; 10 files (strategy, discovery, code, insight, pattern, explain, connection, struggle, discovery, code). The first two were sent with --plg-conf 4 on a 0-100 scale (a mistake; they carry a low-confidence tag).",
+  "commits": [
+    "6f1c22ed1",
+    "c3d2c07a6"
+  ]
+}
