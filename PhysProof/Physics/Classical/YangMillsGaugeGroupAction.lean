@@ -6,9 +6,9 @@ phase: 2
 difficulty: medium
 blocks:
 blockedBy: ym_matrix_gauge_covariance
-desc: For the unitary gauge transformation A' = g A g^dagger - (dg) g^dagger of a flat-space GaugeField with analytic g, transforming by g1 and then g2 equals transforming by g2 g1 (only g1 unitary is used), the constant gauge 1 acts as the identity, g^dagger undoes g for unitary-valued g, -g acts like g, anti-Hermitian (u(n)) fields stay anti-Hermitian under unitary-valued g, anti-Hermitian traceless (su(n)) fields stay in su(n) under SU(n)-valued g, a unitary-valued g maps solutions of the in-tree Yang-Mills equation sum_mu D_mu F_{mu nu} = 0 to solutions and back, and a fundamental matter field psi differentiable at x with D_mu psi = d_mu psi + A_mu psi transforms as D_{A'}(g psi) = g D_A psi at x. Kernel-checked controls show that the order of composition matters, that unitarity is needed for the group, inverse, u(n) and matter laws and det g = 1 for the trace law, that pure gauges are nonzero solutions, and that the constant su(2) field of the covariance module is not a solution.
+desc: For the unitary gauge transformation A' = g A g^dagger - (dg) g^dagger of a flat-space GaugeField with analytic g, transforming by g1 and then g2 equals transforming by g2 g1 (only g1 unitary is used), the constant gauge 1 acts as the identity, g^dagger undoes g for unitary-valued g, -g acts like g, anti-Hermitian (u(n)) fields stay anti-Hermitian under unitary-valued g, anti-Hermitian traceless (su(n)) fields stay in su(n) under SU(n)-valued g (more generally under unitary-valued g of constant determinant), a unitary-valued g maps solutions of the in-tree Yang-Mills equation sum_mu D_mu F_{mu nu} = 0 to solutions and back, and a fundamental matter field psi differentiable at x with D_mu psi = d_mu psi + A_mu psi transforms as D_{A'}(g psi) = g D_A psi at x. Kernel-checked controls show that the order of composition matters, that the group, inverse, u(n) and matter laws fail for particular non-unitary g, that U(n)-valuedness alone is not enough for the trace law (a varying determinant breaks it; det g = 1 or any constant determinant suffices), that pure gauges are nonzero solutions, and that the constant su(2) field of the covariance module is not a solution.
 relevance: The covariance module proved F' = g F g^dagger but left out the group-action law, preservation of u(n), the Yang-Mills equations and matter fields. This module adds them for the same GaugeField, fieldStrength, covariantDerivative and isYangMillsSolution definitions; before this module a grep of the tree found no theorem about isYangMillsSolution.
-diffRationale: One product rule, the identity g g^dagger = 1 and its derivative, the field-strength covariance law from the covariance module, a finite sum conjugated by an invertible g, the product rule for a continuous bilinear map (Matrix.mulVec), and the in-tree Liouville determinant formula for su(n).
+diffRationale: One product rule, the identity g g^dagger = 1 and its derivative, the field-strength covariance law from the covariance module, a finite sum conjugated by an invertible g, the product rule for a continuous bilinear map (Matrix.mulVec), and, for su(n), the in-tree Maurer-Cartan trace lemma SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero (Liouville's determinant formula), applied by packaging g as a BaseUnitaryFrame.
 ref: C. N. Yang, R. L. Mills, Phys. Rev. 96, 191 (1954); M. E. Peskin, D. V. Schroeder, An Introduction to Quantum Field Theory (1995), Sec. 15.1-15.2
 links:
   - Yang-Mills theory (Wikipedia) | https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory | wiki
@@ -17,7 +17,7 @@ links:
 -/
 
 /- PLAIN
-A gauge transformation re-labels the internal directions of a field differently at every point, by a unitary matrix g(x). This file proves four things about those re-labellings. Doing one re-labelling and then another is the same as doing their product once, so the re-labellings form a group acting on fields, and undoing one gives back the field you started with. Fields that live in the Lie algebra u(n) (anti-Hermitian matrices) stay there, and fields in su(n) (also traceless) stay there when g has determinant 1. A field that solves the Yang-Mills equations still solves them after any analytic unitary re-labelling, and only then. Matter fields that carry the defining (vector) representation, like a quark's colour vector, are rotated along with the field and their covariant derivative is rotated the same way. Explicit counterexamples show that the order of re-labellings matters, that the group, inverse, u(n) and matter laws fail for particular non-unitary g, that tracelessness can fail for a unitary g whose determinant varies, and that the test field of the earlier module is not a Yang-Mills solution.
+A gauge transformation re-labels the internal directions of a field differently at every point, by a unitary matrix g(x). This file proves four things about those re-labellings. Doing one re-labelling and then another is the same as doing their product once, so the re-labellings form a group acting on fields, and undoing one gives back the field you started with. Fields that live in the Lie algebra u(n) (anti-Hermitian matrices) stay there, and fields in su(n) (also traceless) stay there when the determinant of g is constant, for instance 1. A field that solves the Yang-Mills equations still solves them after any analytic unitary re-labelling, and a re-labelled field solves them only if the original did. Matter fields that carry the defining (vector) representation, like a quark's colour vector, are rotated along with the field and their covariant derivative is rotated the same way. Explicit counterexamples show that the order of re-labellings matters, that the group, inverse, u(n) and matter laws fail for particular non-unitary g, that tracelessness can fail for a unitary g whose determinant varies, and that the test field of the earlier module is not a Yang-Mills solution.
 confidence: 80
 breaks: The picture hides that g must be analytic (the in-tree GaugeField asks for ContDiff of order omega), that space is flat R^4 in one global frame, and that the in-tree Yang-Mills equation sums the index mu without a Minkowski metric.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -38,14 +38,14 @@ PAPER: C. N. Yang, R. L. Mills, "Conservation of Isotopic Spin and Isotopic Gaug
   doi: 10.1103/PhysRev.96.191
   note: The gauge transformation of the isotopic gauge field and the covariant transformation of the field equations; here written with D = d + A, A' = g A g^dagger - (dg) g^dagger.
 
-TEXTBOOK: M. E. Peskin, D. V. Schroeder, An Introduction to Quantum Field Theory, Addison-Wesley (1995), Sec. 15.1-15.2
+TEXTBOOK: M. E. Peskin, D. V. Schroeder, An Introduction to Quantum Field Theory, CRC Press (2018 reissue of the 1995 Addison-Wesley edition), Sec. 15.1-15.2
   url: https://doi.org/10.1201/9780429503559
   doi: 10.1201/9780429503559
   note: Non-abelian gauge transformations of the connection and of fundamental matter fields, psi -> V psi with D psi -> V D psi; physics conventions with a coupling and factors of i differ from the anti-Hermitian D = d + A convention used here.
 -/
 
 import PhysProof.Physics.Classical.YangMillsMatrixGaugeCovariance
-import PhysProof.Analysis.Matrix.DeterminantDerivative
+import PhysProof.Geometry.FiberBundle.NormedAtlasSpecialUnitary
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import Mathlib.Analysis.Calculus.FDeriv.Star
 import Mathlib.LinearAlgebra.Matrix.ToLin
@@ -59,7 +59,8 @@ import PhysProof.Util.AssertPureKernel
 One-line answer: for the unitary gauge transformation
 `A' = g A g† − (∂g) g†` of `YangMillsMatrixGaugeCovariance.lean`, transforming by `g₁` and
 then by `g₂` is transforming by `x ↦ g₂ x * g₁ x`; anti-Hermitian fields stay
-anti-Hermitian, and `su(n)` fields stay in `su(n)` under `SU(n)` gauges; an analytic
+anti-Hermitian, and `su(n)` fields stay in `su(n)` under `SU(n)` gauges (more generally
+under unitary-valued gauges of constant determinant); an analytic
 unitary-valued `g` maps solutions of the in-tree Yang–Mills equation to solutions and
 back; and fundamental matter transforms as `D_{A'}(g ψ) = g (D_A ψ)`.
 
@@ -82,11 +83,15 @@ All kernel-checked; every declaration is guarded by `assert_pure_kernel` (axioms
    `g` (unitary or not), `−g` acts exactly like `g`.
 2. **`u(n)` and `su(n)` are preserved.** `unitaryGaugeTransform_skewAdjoint`: if
    `A_μ(x)† = −A_μ(x)` for every `x, μ` and `g` is unitary-valued, the same holds for `A'`
-   (matrix form `matrixGaugeTransform_skewAdjoint`). `trace_fderiv_mul_star_eq_zero`: for
-   analytic `SU(n)`-valued `g`, `tr((∂_v g) g†) = 0`, obtained from the in-tree Liouville
-   formula `MatrixDeterminantDerivative.hasDerivAt_det_of_mulLeft` along `τ ↦ g(x + τ v)`.
-   Hence `matrixGaugeTransform_trace` (`tr A'_μ = tr A_μ`) and
-   `matrixGaugeTransform_mem_su` (anti-Hermitian and traceless components stay so).
+   (matrix form `matrixGaugeTransform_skewAdjoint`).
+   `trace_fderiv_mul_star_eq_zero_of_det_const`: for analytic `U(n)`-valued `g` whose
+   determinant is constant, `tr((∂_v g) g†) = 0`. This is not a new proof: it is the in-tree
+   `UnitaryBundleLift.SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero`
+   (`NormedAtlasSpecialUnitary.lean`, Liouville along `τ ↦ g(x + τ v)`) applied to `g`
+   packaged as a `BaseUnitaryFrame (Fin 4 → ℝ)`. `trace_fderiv_mul_star_eq_zero` is the
+   `SU(n)` case. Hence `matrixGaugeTransform_trace_of_det_const` and its `SU(n)` case
+   `matrixGaugeTransform_trace` (`tr A'_μ = tr A_μ`), and `matrixGaugeTransform_mem_su`
+   (anti-Hermitian and traceless components stay so under `SU(n)` gauges).
 3. **Yang–Mills equations.** `isYangMillsSolution_unitaryGaugeTransform_iff` and
    `isYangMillsSolution_matrixGaugeTransform_iff`: for analytic unitary-valued `g`,
    `A'` solves `∑_μ D_μ F_{μν} = 0` (the in-tree `isYangMillsSolution`) iff `A` does. The
@@ -123,7 +128,11 @@ All kernel-checked; every declaration is guarded by `assert_pure_kernel` (axioms
 * `trace_ne_zero_for_U2_phase`: the phase frame `e^{ix₀}·1`, which is `U(2)`-valued but
   not `SU(2)`-valued (`phaseFrame_not_mem_specialUnitaryGroup`), sends the zero field to a
   field with `tr A'_0(0) = −2i`
-  (`trace_fails_for_U2_phase`), so the trace law needs `det g = 1`.
+  (`trace_fails_for_U2_phase`). So `U(n)`-valuedness alone is not enough: a varying
+  determinant breaks the trace law. This does not show that `det g = 1` is necessary:
+  any constant determinant suffices (`matrixGaugeTransform_trace_of_det_const`), and an
+  `example` applies it to the constant gauge `i·1`, which has determinant `−1`
+  (`iId_mem_unitaryGroup`, `iId_det`).
 * `fundamental_not_covariant_without_unitarity`: for `g = 2·1`, `su2Field` and
   `ψ = (1, 0)`, entry `0` of `D_{A'}(g ψ)(0)_0` is `8i` and of `g (D_A ψ)(0)_0` is `2i`
   (`fundamental_fails_without_unitarity`).
@@ -149,6 +158,17 @@ and `isYangMillsSolution` are defined, with `g₂` not required to be unitary in
 law. `gaugeAction_comp` (`GaugeTransformation.lean`) is a bundle-level placeholder
 composition law (pullback along a bundle map), with no inhomogeneous term.
 
+The `su(n)` part also has in-tree neighbours, in `NormedAtlasSpecialUnitary.lean`:
+`UnitaryBundleLift.SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero` proves
+`tr(du · u*) = 0` for a `BaseUnitaryFrame` of constant determinant over any real normed
+base, and `SpecialUnitaryAtlas.trace_gaugeForm` is the matching trace law for
+`OpenBaseConnection`. This module does not re-prove the first: its
+`trace_fderiv_mul_star_eq_zero_of_det_const` applies that lemma to `g` packaged as a
+`BaseUnitaryFrame (Fin 4 → ℝ) (Matrix (Fin n) (Fin n) ℂ)` (the same scoped L2 operator
+norm). What is new here is only the restatement for the `GaugeField` transformation
+`matrixGaugeTransform` (`matrixGaugeTransform_trace_of_det_const`,
+`matrixGaugeTransform_trace`, `matrixGaugeTransform_mem_su`).
+
 ## Where it breaks
 
 * **Analytic gauge functions only.** `GaugeField.smooth` is `ContDiff ℝ ⊤`, which is
@@ -159,14 +179,20 @@ composition law (pullback along a bundle map), with no inhomogeneous term.
   metric (a Euclidean index sum), as defined in `YangMillsClassical.lean`; this module
   proves its gauge covariance and says nothing about a Minkowski-signature version or about
   existence of solutions beyond the pure gauges.
-* **`su(n)` needs `SU(n)`.** The trace law uses `det g ≡ 1`; for merely `U(n)`-valued `g`
-  it fails (`trace_ne_zero_for_U2_phase`). It is proved for matrices only, not for a
-  generic normed star-algebra.
+* **`su(n)` needs a constant determinant.** The trace law is proved for `U(n)`-valued `g`
+  of constant determinant (`SU(n)` is the case `det g ≡ 1`); for a `U(n)`-valued `g` whose
+  determinant varies it fails (`trace_ne_zero_for_U2_phase`). It is proved for matrices
+  only, not for a generic normed star-algebra.
 * **No semantic mutant for the Yang–Mills `iff` without unitarity** is included; the
   related inverse-law and group-law mutants are.
 * **Matter in one representation at a time.** `repCovariantDerivative_gauge` takes the
   representation as a continuous bilinear map with the multiplicativity hypothesis; the
   fundamental case is `Matrix.mulVec`. No matter action or Dirac operator is defined.
+  `ρ` acts by the same map on the group element `g` and on the Lie-algebra element `A_μ`,
+  so the law covers `𝔸`-module matter (the fundamental representation, its direct sums,
+  left multiplication), not representations whose group and Lie-algebra actions differ,
+  such as the adjoint (`Ad` against `ad`) or tensor products. Adjoint-type fields are
+  covered by `covariantDerivative_unitaryGauge` in the covariance module.
 * The older `fieldStrength_gauge_covariant` and `AdjointRep` in `YangMillsClassical.lean`
   are untouched.
 
@@ -347,9 +373,11 @@ theorem isYangMillsSolution_unitaryGaugeTransform_iff {g : (Fin 4 → ℝ) → �
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Covariant derivative of a matter field** in the representation given by a
-continuous bilinear map `ρ` (`ρ a v` is the action of `a` on `v`):
-`(D_A ψ)(x)_μ = ∂_μ ψ(x) + ρ(A_μ(x)) ψ(x)`. -/
+/-- **Covariant derivative of a matter field** for the action given by a continuous
+bilinear map `ρ` (`ρ a v` is the action of `a` on `v`):
+`(D_A ψ)(x)_μ = ∂_μ ψ(x) + ρ(A_μ(x)) ψ(x)`. The same `ρ` acts on `A_μ(x)` here and on the
+gauge element in `repCovariantDerivative_gauge`, so this models `𝔸`-module matter (such as
+the fundamental representation), not the adjoint or tensor representations. -/
 def repCovariantDerivative (ρ : 𝔸 →L[ℝ] V →L[ℝ] V) (A : GaugeField 𝔸)
     (ψ : (Fin 4 → ℝ) → V) (x : Fin 4 → ℝ) (μ : Fin 4) : V :=
   fderiv ℝ ψ x (Pi.single μ 1) + ρ (A.toFun x μ) (ψ x)
@@ -364,8 +392,9 @@ theorem fderiv_rep_apply (ρ : 𝔸 →L[ℝ] V →L[ℝ] V) {g : (Fin 4 → ℝ
   rw [ρ.fderiv_of_bilinear hg hψ]
   simp
 
-/-- **Gauge covariance of matter.** For a representation `ρ` (continuous bilinear,
-`ρ (a * b) v = ρ a (ρ b v)`), analytic unitary-valued `g` and `ψ` differentiable at `x`,
+/-- **Gauge covariance of matter.** For an `𝔸`-module action `ρ` (continuous bilinear,
+`ρ (a * b) v = ρ a (ρ b v)`, the same map acting on the gauge element and on the field
+`A_μ`), analytic unitary-valued `g` and `ψ` differentiable at `x`,
 `D_{A'} (ρ(g) ψ)(x)_μ = ρ(g(x)) (D_A ψ)(x)_μ`. -/
 theorem repCovariantDerivative_gauge (ρ : 𝔸 →L[ℝ] V →L[ℝ] V)
     (hρ : ∀ a b : 𝔸, ∀ v : V, ρ (a * b) v = ρ a (ρ b v)) {g : (Fin 4 → ℝ) → 𝔸}
@@ -422,56 +451,65 @@ theorem isYangMillsSolution_matrixGaugeTransform_iff
       isYangMillsSolution ringBracket A :=
   isYangMillsSolution_unitaryGaugeTransform_iff hg hu A
 
-/-! ### `su(n)`: tracelessness is preserved by `SU(n)` gauges -/
+/-! ### `su(n)`: tracelessness is preserved by gauges of constant determinant -/
+
+/-- **Maurer–Cartan trace for `U(n)` gauges of constant determinant**: if `g` is analytic,
+`U(n)`-valued and `det g(y) = det g(x)` for every `y`, then `tr((∂_v g)(x) g(x)†) = 0` for
+every direction `v`. No new proof: this is the in-tree
+`UnitaryBundleLift.SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero`
+(`NormedAtlasSpecialUnitary.lean`; Liouville's formula along `τ ↦ g(x + τ v)`) applied to
+`g` packaged as a `BaseUnitaryFrame (Fin 4 → ℝ) (Matrix (Fin n) (Fin n) ℂ)`. -/
+theorem trace_fderiv_mul_star_eq_zero_of_det_const
+    {g : (Fin 4 → ℝ) → Matrix (Fin n) (Fin n) ℂ} (hg : ContDiff ℝ ⊤ g)
+    (hu : ∀ x, g x ∈ Matrix.unitaryGroup (Fin n) ℂ) (x : Fin 4 → ℝ)
+    (hdet : ∀ y, (g y).det = (g x).det) (v : Fin 4 → ℝ) :
+    Matrix.trace (fderiv ℝ g x v * star (g x)) = 0 :=
+  UnitaryBundleLift.SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero
+    (⟨g, hu, hg⟩ : UnitaryBundleLift.BaseUnitaryFrame (Fin 4 → ℝ) (Matrix (Fin n) (Fin n) ℂ))
+    x hdet v
 
 /-- **Jacobi's identity for `SU(n)` gauges**: if `g` is analytic with values in `SU(n)`,
-then `tr((∂_v g)(x) g(x)†) = 0` for every direction `v`. The derivative of
-`τ ↦ det g(x + τ v)` is `tr((∂_v g) g†) · det g(x)` by the in-tree Liouville formula
-`MatrixDeterminantDerivative.hasDerivAt_det_of_mulLeft`; it vanishes because
-`det g ≡ 1`. -/
+then `tr((∂_v g)(x) g(x)†) = 0` for every direction `v`. The case `det g ≡ 1` of
+`trace_fderiv_mul_star_eq_zero_of_det_const`. -/
 theorem trace_fderiv_mul_star_eq_zero {g : (Fin 4 → ℝ) → Matrix (Fin n) (Fin n) ℂ}
     (hg : ContDiff ℝ ⊤ g) (hu : ∀ x, g x ∈ Matrix.specialUnitaryGroup (Fin n) ℂ)
     (x v : Fin 4 → ℝ) :
-    Matrix.trace (fderiv ℝ g x v * star (g x)) = 0 := by
-  set γ : ℝ → Matrix (Fin n) (Fin n) ℂ := fun τ => g (x + τ • v) with hγdef
-  have hline : HasDerivAt (fun τ : ℝ => x + τ • v) v 0 := by
-    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add x
-  have hgx : HasFDerivAt g (fderiv ℝ g x) (x + (0 : ℝ) • v) := by
-    rw [zero_smul, add_zero]
-    exact (hg.differentiable (by simp) x).hasFDerivAt
-  have hγ : HasDerivAt γ (fderiv ℝ g x v) 0 := hgx.comp_hasDerivAt (0 : ℝ) hline
-  have hγ0 : γ 0 = g x := by simp [hγdef]
-  have hsg : star (g x) * g x = 1 :=
-    Unitary.star_mul_self_of_mem (Matrix.mem_specialUnitaryGroup_iff.1 (hu x)).1
-  have hX : fderiv ℝ g x v * star (g x) * γ 0 = fderiv ℝ g x v := by
-    rw [hγ0, mul_assoc, hsg, mul_one]
-  have hentry : ∀ i j, HasDerivAt (fun τ => γ τ i j)
-      ((fderiv ℝ g x v * star (g x) * γ 0) i j) 0 := by
-    intro i j
-    rw [hX]
-    exact (LinearMap.toContinuousLinearMap
-      (Matrix.entryLinearMap ℝ ℂ i j :
-        Matrix (Fin n) (Fin n) ℂ →ₗ[ℝ] ℂ)).hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ
-  have hdet := MatrixDeterminantDerivative.hasDerivAt_det_of_mulLeft γ
-    (fderiv ℝ g x v * star (g x)) 0 hentry
-  have hconst : (fun τ => (γ τ).det) = fun _ => (1 : ℂ) :=
-    funext fun τ => (Matrix.mem_specialUnitaryGroup_iff.1 (hu _)).2
-  rw [hconst, hγ0, (Matrix.mem_specialUnitaryGroup_iff.1 (hu x)).2, mul_one] at hdet
-  exact hdet.unique (hasDerivAt_const (0 : ℝ) (1 : ℂ))
+    Matrix.trace (fderiv ℝ g x v * star (g x)) = 0 :=
+  trace_fderiv_mul_star_eq_zero_of_det_const hg
+    (fun y => (Matrix.mem_specialUnitaryGroup_iff.1 (hu y)).1) x
+    (fun y => by
+      rw [(Matrix.mem_specialUnitaryGroup_iff.1 (hu y)).2,
+        (Matrix.mem_specialUnitaryGroup_iff.1 (hu x)).2]) v
 
-/-- **The trace of each component is gauge invariant under `SU(n)` gauges**:
-`tr A'_μ(x) = tr A_μ(x)` for analytic `SU(n)`-valued `g`. -/
-theorem matrixGaugeTransform_trace {g : (Fin 4 → ℝ) → Matrix (Fin n) (Fin n) ℂ}
-    (hg : ContDiff ℝ ⊤ g) (hu : ∀ x, g x ∈ Matrix.specialUnitaryGroup (Fin n) ℂ)
+/-- **The trace of each component is gauge invariant under `U(n)` gauges of constant
+determinant**: `tr A'_μ(x) = tr A_μ(x)` for analytic `U(n)`-valued `g` with
+`det g(y) = det g(z)` for all `y z`. -/
+theorem matrixGaugeTransform_trace_of_det_const
+    {g : (Fin 4 → ℝ) → Matrix (Fin n) (Fin n) ℂ} (hg : ContDiff ℝ ⊤ g)
+    (hu : ∀ x, g x ∈ Matrix.unitaryGroup (Fin n) ℂ) (hdet : ∀ y z, (g y).det = (g z).det)
     (A : GaugeField (Matrix (Fin n) (Fin n) ℂ)) (x : Fin 4 → ℝ) (μ : Fin 4) :
     Matrix.trace ((matrixGaugeTransform g hg A).toFun x μ) = Matrix.trace (A.toFun x μ) := by
   have hsg : (g x)ᴴ * g x = 1 := by
     rw [← Matrix.star_eq_conjTranspose]
-    exact Unitary.star_mul_self_of_mem (Matrix.mem_specialUnitaryGroup_iff.1 (hu x)).1
-  have hJ := trace_fderiv_mul_star_eq_zero hg hu x (Pi.single μ 1)
+    exact Unitary.star_mul_self_of_mem (hu x)
+  have hJ := trace_fderiv_mul_star_eq_zero_of_det_const hg hu x (fun y => hdet y x)
+    (Pi.single μ 1)
   rw [Matrix.star_eq_conjTranspose] at hJ
   rw [matrixGaugeTransform_toFun, Matrix.trace_sub, hJ, sub_zero, Matrix.trace_mul_comm,
     ← mul_assoc, hsg, one_mul]
+
+/-- **The trace of each component is gauge invariant under `SU(n)` gauges**:
+`tr A'_μ(x) = tr A_μ(x)` for analytic `SU(n)`-valued `g` (the case `det g ≡ 1` of
+`matrixGaugeTransform_trace_of_det_const`). -/
+theorem matrixGaugeTransform_trace {g : (Fin 4 → ℝ) → Matrix (Fin n) (Fin n) ℂ}
+    (hg : ContDiff ℝ ⊤ g) (hu : ∀ x, g x ∈ Matrix.specialUnitaryGroup (Fin n) ℂ)
+    (A : GaugeField (Matrix (Fin n) (Fin n) ℂ)) (x : Fin 4 → ℝ) (μ : Fin 4) :
+    Matrix.trace ((matrixGaugeTransform g hg A).toFun x μ) = Matrix.trace (A.toFun x μ) :=
+  matrixGaugeTransform_trace_of_det_const hg
+    (fun y => (Matrix.mem_specialUnitaryGroup_iff.1 (hu y)).1)
+    (fun y z => by
+      rw [(Matrix.mem_specialUnitaryGroup_iff.1 (hu y)).2,
+        (Matrix.mem_specialUnitaryGroup_iff.1 (hu z)).2]) A x μ
 
 /-- **`su(n)` is preserved by `SU(n)` gauges.** If every component of `A` is
 anti-Hermitian and traceless and `g` is analytic with values in `SU(n)`, every component
@@ -793,10 +831,30 @@ theorem pureGauge_rotFrame_ne_zero :
   have h00 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 0) h1
   simp [constGaugeField, isz] at h00
 
-/-! ### `SU(n)` rather than `U(n)` is needed for `su(n)` -/
+/-! ### `U(n)` alone does not give `su(n)`: a varying determinant breaks the trace law -/
 
 /-- `i · 1` in `2 × 2` matrices. -/
 def iId : Matrix (Fin 2) (Fin 2) ℂ := !![Complex.I, 0; 0, Complex.I]
+
+/-- `i·1 ∈ U(2)`. -/
+theorem iId_mem_unitaryGroup : iId ∈ Matrix.unitaryGroup (Fin 2) ℂ := by
+  rw [Matrix.mem_unitaryGroup_iff]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [iId, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply]
+
+/-- `det (i·1) = −1`, so `i·1 ∉ SU(2)`. -/
+theorem iId_det : iId.det = -1 := by
+  simp [iId, Matrix.det_fin_two]
+
+/-- **Positive control: the trace law does not need `det g = 1`.** The constant gauge
+`i·1` is `U(2)`-valued with determinant `−1` (`iId_det`), and
+`matrixGaugeTransform_trace_of_det_const` applies to it. -/
+example (A : GaugeField (Matrix (Fin 2) (Fin 2) ℂ)) (x : Fin 4 → ℝ) (μ : Fin 4) :
+    Matrix.trace ((matrixGaugeTransform (fun _ => iId) contDiff_const A).toFun x μ) =
+      Matrix.trace (A.toFun x μ) :=
+  matrixGaugeTransform_trace_of_det_const contDiff_const (fun _ => iId_mem_unitaryGroup)
+    (fun _ _ => rfl) A x μ
 
 /-- The `U(2)` phase frame `g(x) = cos x₀ · 1 + sin x₀ · (i·1) = e^{ix₀} · 1`. It is
 `U(2)`-valued (`phaseFrame_mem_unitaryGroup`) but not `SU(2)`-valued
@@ -850,8 +908,11 @@ theorem fderiv_phaseFrame_zero : fderiv ℝ phaseFrame 0 (Pi.single 0 1) = iId :
   simp
 
 /-- **Mutant: replace `SU(2)` by `U(2)` in the `su(n)` law.** The zero field is traceless,
-but its transform by the `U(2)`-valued phase frame has `tr A'_0(0) = −2i`: the trace law
-`matrixGaugeTransform_trace` needs `det g = 1`. -/
+but its transform by the `U(2)`-valued phase frame has `tr A'_0(0) = −2i`. So
+`U(n)`-valuedness alone is not enough for the trace law: the phase frame's determinant
+`e^{2ix₀}` varies. `det g = 1` suffices, as does any constant determinant
+(`matrixGaugeTransform_trace_of_det_const`); this control does not show that `det g = 1`
+is necessary. -/
 theorem trace_fails_for_U2_phase :
     Matrix.trace ((matrixGaugeTransform phaseFrame phaseFrame_contDiff
       (constGaugeField 0)).toFun 0 0) = -2 * Complex.I := by
@@ -991,6 +1052,8 @@ end Checks
 #check @repCovariantDerivative_gauge
 #check @fundamentalCovariantDerivative_gauge
 #check @trace_fderiv_mul_star_eq_zero
+#check @trace_fderiv_mul_star_eq_zero_of_det_const
+#check @matrixGaugeTransform_trace_of_det_const
 #check @matrixGaugeTransform_mem_su
 #check @pureGauge_isYangMillsSolution
 #check @gauge_order_matters
@@ -1023,6 +1086,8 @@ assert_no_sorry matrixGaugeTransform_mul
 assert_no_sorry matrixGaugeTransform_skewAdjoint
 assert_no_sorry isYangMillsSolution_matrixGaugeTransform_iff
 assert_no_sorry trace_fderiv_mul_star_eq_zero
+assert_no_sorry trace_fderiv_mul_star_eq_zero_of_det_const
+assert_no_sorry matrixGaugeTransform_trace_of_det_const
 assert_no_sorry matrixGaugeTransform_trace
 assert_no_sorry matrixGaugeTransform_mem_su
 assert_no_sorry mulVecCLM
@@ -1060,6 +1125,8 @@ assert_no_sorry su2Field_not_isYangMillsSolution
 assert_no_sorry pureGauge_rotFrame_value
 assert_no_sorry pureGauge_rotFrame_ne_zero
 assert_no_sorry iId
+assert_no_sorry iId_mem_unitaryGroup
+assert_no_sorry iId_det
 assert_no_sorry phaseFrame
 assert_no_sorry phaseFrame_contDiff
 assert_no_sorry phaseFrame_mem_unitaryGroup
@@ -1092,6 +1159,8 @@ assert_pure_kernel matrixGaugeTransform_mul
 assert_pure_kernel matrixGaugeTransform_skewAdjoint
 assert_pure_kernel isYangMillsSolution_matrixGaugeTransform_iff
 assert_pure_kernel trace_fderiv_mul_star_eq_zero
+assert_pure_kernel trace_fderiv_mul_star_eq_zero_of_det_const
+assert_pure_kernel matrixGaugeTransform_trace_of_det_const
 assert_pure_kernel matrixGaugeTransform_trace
 assert_pure_kernel matrixGaugeTransform_mem_su
 assert_pure_kernel mulVecCLM
@@ -1129,6 +1198,8 @@ assert_pure_kernel su2Field_not_isYangMillsSolution
 assert_pure_kernel pureGauge_rotFrame_value
 assert_pure_kernel pureGauge_rotFrame_ne_zero
 assert_pure_kernel iId
+assert_pure_kernel iId_mem_unitaryGroup
+assert_pure_kernel iId_det
 assert_pure_kernel phaseFrame
 assert_pure_kernel phaseFrame_contDiff
 assert_pure_kernel phaseFrame_mem_unitaryGroup
