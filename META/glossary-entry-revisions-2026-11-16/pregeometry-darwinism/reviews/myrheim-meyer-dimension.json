@@ -1,0 +1,132 @@
+{
+ "id": "myrheim-meyer-dimension",
+ "entry": {
+  "id": "myrheim-meyer-dimension",
+  "title": "Myrheim-Meyer dimension",
+  "category": {
+   "id": "sec-extended",
+   "title": "Physics & information theory (extended)"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">The Myrheim–Meyer estimator infers dimension from the fraction of distinct comparable pairs in a causal set sampled from a suitable Minkowski interval. If R is the number of related pairs among N points, the ordering fraction is 2R/[N(N−1)].</p>\n<p class=\"entry-scope\">The expected-pair ratio E[R]/E[N]² uses a different normalization: Γ(d+1)Γ(d/2)/[4Γ(3d/2)], half the large-N ordering fraction. It is 1/4 in two dimensions, versus ordering fraction 1/2. PhysProof’s generic-dimension statement <code>MyrheimMeyerDimensionHolds</code> remains an opaque placeholder asserted by axiom. The 1+1-dimensional <code>myrheimMeyer_2d</code> is instead a proved concrete statement for every nondegenerate causal diamond: comparable-pair probability 1/2, mean ordering fraction 1/2 for N ≥ 2 iid uniform points, mean related-pair count r²/4 for a Poisson sample of mean size r, and mean fraction 1/2 given at least two points but below 1/2 unconditionally.</p>\n<p class=\"entry-scope\">The implemented <code>estimate</code> clips a positive observed R/N² at 1/4 before inverting the Gamma formula, so it never reports d &lt; 2; a nonpositive ratio returns no estimate. Along an iid uniform stream of points in a 2D diamond, its estimates converge almost surely to 2 (<code>ae_dimension_consistency</code>). No sampling law for the ordering fraction, and no estimator consistency, is proved for d &gt; 2. Fluctuations and manifold assumptions remain essential.</p>\n<!--P:myrheim-meyer-dimension--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A narrow queue has more comparable pairs than a broad crowd. That comparison is only a guide; dimension inference needs a specified statistical model and consistent counting convention.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>, <code>PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean</code>, <code>PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean</code>, <a href=\"https://arxiv.org/html/1903.11544\" target=\"_blank\" rel=\"noopener\">1903.11544</a>.</p>\n",
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+   "sources": [
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+    "https://arxiv.org/html/1903.11544"
+   ],
+   "scope": "Direct inspection, at the recorded Git revision, of the cited local definitions, theorem statements, docstrings and module headers for every PhysProof-scope sentence of the entry, changed or unchanged, plus a scratch #print axioms census of each declaration the entry calls proved or placeholder, elaborated against the main checkout's build of that revision. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay of the sources, an axiom census of the whole project or independent confirmation of imported dependencies."
+  },
+  "match_terms": [
+   "Myrheim-Meyer dimension",
+   "Myrheim-Meyer estimator"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Revision of an existing entry: sentences that the source at the recorded revision contradicts were replaced, and statements of separately proved finite constructions were added beside the unchanged placeholder admissions; every change is listed with old and new text in the receipt. Definition, scope, analogy and matching phrases were re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+  },
+  "source_references": [
+   "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+   "PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean",
+   "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+   "PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+   "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+   "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+   "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+   "https://arxiv.org/html/1903.11544"
+  ]
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+    "sha256_if_local": "dd1bc94233c1be7e8ae72735c377355a48ed1318f157106f46af37eac52af4e3",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; MyrheimMeyerDimensionHolds (line 308); MyrheimMeyerDimensionHolds.placeholder (line 309); myrheimMeyerDimension (line 311); MyrheimMeyer2dHolds (line 335); MyrheimMeyer2dHolds.placeholder (line 353); myrheimMeyer_2d (line 363); myrheimMeyer_2d_finite_poisson_bias (line 367)",
+    "supports": "MyrheimMeyerDimensionHolds is opaque and asserted by axiom MyrheimMeyerDimensionHolds.placeholder (census: myrheimMeyerDimension depends on that axiom). MyrheimMeyer2dHolds is a concrete def over every Diamond: comparable-pair probability 1/2, mean causalFraction 1/2 under iidLaw n for n ≥ 2, mean pairCount r²/4 and mean fraction (1-exp(-r)(1+r))/2 under poissonLaw D r, and conditional mean 1/2 given at least two points for r > 0; it is proved (census: propext, Classical.choice, Quot.sound). The unconditional mean is strictly below 1/2 for every r."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean",
+    "sha256_if_local": "d3495a351f4190157e2199a9abaad0fc3658d84660abf0992b8ca808abb41e41",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; estimate (line 35); estimate_none_iff (line 39); estimate_some_iff (line 45); estimate_above_cap (line 66); ae_dimension_consistency (line 120); ae_eventually_estimate_exists (line 128)",
+    "supports": "estimate r is none iff r ≤ 0, and some d iff 0 < r, 2 ≤ d and ratio d = min r (1/4): values above 1/4 are clipped to d = 2, so no estimate is below 2. ae_dimension_consistency: under placementLaw D.law (an iid uniform stream in a 2D diamond), almost surely every ε has eventually an estimate of prefixCount n ω / n² within ε of 2. The module header states only the 2D endpoint is linked to actual sprinkling statistics."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+    "sha256_if_local": "8ec6e332683d9991c8d90d2461cacc68e541782e0de80ff492e35b7a47934668",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; ratio (line 20); ratio_two (line 137); ratio_strictAnti (line 126); ratio_image (line 204)",
+    "supports": "ratio d = Γ(d+1)Γ(d/2)/(4Γ(3d/2)) in the directed-pair over squared-count convention; ratio 2 = 1/4; strictly decreasing on [2, ∞) with image (0, 1/4]. Header: the formula alone does not establish higher-dimensional sprinkling statistics."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+    "sha256_if_local": "3a8f7a1ef031ede31cd581ef488c398ee6f73bf104f6fd39505eff6d642cc4ee",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; prefixCount (line 35); ae_normalized_count_tendsto (line 203)",
+    "supports": "prefixCount n ω is the raw directed causal pair count of the first n points (R); R/n² → 1/4 almost surely under the iid placement law."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+    "sha256_if_local": "3b95074804e35a6af6fb86cd9f3231b2aee8f1ec0479bab27f37f95b93ba4f4d",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; Diamond (line 19); law_uniform (line 155); iidLaw (line 229); expected_causalFraction (line 282)",
+    "supports": "Diamond is an arbitrary nondegenerate 1+1 Alexandrov interval; law is normalized ambient volume (uniform); iidLaw n is its n-fold product; mean causalFraction is 1/2 for n ≥ 2."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+    "sha256_if_local": "2b59593ab290266a8a930be116e2f57d6a0153684f9990d0ff7848a540c377e4",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; poissonLaw (line 45); pairCount (line 51); expected_pairCount (line 157); expected_fraction (line 226); expected_fraction_conditioned (line 246); unconditional_fraction_lt_half (line 359)",
+    "supports": "poissonLaw D r is spatialLaw r D.law (Poisson(r) many iid uniform points); expected pairCount r²/4; unconditional mean fraction (1-exp(-r)(1+r))/2 < 1/2; conditional on at least two points, 1/2."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+    "sha256_if_local": "eb5fd01aecb61bc5fe92367be7add7e9dbe19c5bb307eff7b7d2d2f23ec765b5",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "placementLaw (line 58); spatialLaw (line 66)",
+    "supports": "placementLaw μ is the infinite iid product of μ (the 'iid uniform stream' when μ = D.law)."
+   },
+   {
+    "path_or_url": "https://arxiv.org/html/1903.11544",
+    "revision_or_access_date": "Accessed 2026-10-11 (carried forward from the 2026-10-11 receipt; not re-fetched in this revision)",
+    "lines_or_sections": "Sections 3 and 4.1, equations 14–18",
+    "supports": "Comparable-pair ordering fraction and the Myrheim–Meyer normalization (general-concept sentences, unchanged)."
+   }
+  ],
+  "findings": "Revision. Contradicted at BASE: 'PhysProof’s two named dimension results are opaque placeholder axioms, with no implemented estimator or convergence statement in their types.' Since commit dc418fc7a (2026-10-27, 'Refine 2D Myrheim-Meyer axiom to approved concrete diamond statistics') MyrheimMeyer2dHolds is a concrete def and MyrheimMeyer2dHolds.placeholder a pure-kernel theorem (PhysProof/Axioms/LiveAxiomInventory.lean lists it among retired frontier items); only MyrheimMeyerDimensionHolds remains opaque with its axiom, and the entry now says exactly that, with no project-wide axiom count. The estimator sentence follows estimate_some_iff (clipping at 1/4, so d ≥ 2) and ae_dimension_consistency (iid stream, d = 2 only). 'No sampling law for the ordering fraction, and no estimator consistency, is proved for d > 2' rests on a BASE git grep for causalFraction, prefixFraction and ordering-fraction: hits are the 2D MyrheimMeyer* modules, Sprinkling.lean and the two Validation/QuantumGravity MyrheimMeyer tests, which evaluate closed-form ratio values (their own PLAIN text: not the sprinkling-to-ratio derivation). The 4D PoissonMinkowski expected diamond count is a count statistic, not an ordering fraction, so the sentence is not widened to all sampling statistics. Unchanged and re-checked: the E[R]/E[N]² normalization and the values 1/4 and 1/2 (ratio_two; Sprinkling.lean docstring), the analogy and the match terms.",
+  "disposition": "corrected-and-source-reviewed",
+  "changes": [
+   {
+    "kind": "source-contradiction",
+    "old": "PhysProof’s two named dimension results are opaque placeholder axioms, with no implemented estimator or convergence statement in their types. Fluctuations and manifold assumptions remain essential.</p>",
+    "new": "PhysProof’s generic-dimension statement <code>MyrheimMeyerDimensionHolds</code> remains an opaque placeholder asserted by axiom. The 1+1-dimensional <code>myrheimMeyer_2d</code> is instead a proved concrete statement for every nondegenerate causal diamond: comparable-pair probability 1/2, mean ordering fraction 1/2 for N ≥ 2 iid uniform points, mean related-pair count r²/4 for a Poisson sample of mean size r, and mean fraction 1/2 given at least two points but below 1/2 unconditionally.</p>\n<p class=\"entry-scope\">The implemented <code>estimate</code> clips a positive observed R/N² at 1/4 before inverting the Gamma formula, so it never reports d &lt; 2; a nonpositive ratio returns no estimate. Along an iid uniform stream of points in a 2D diamond, its estimates converge almost surely to 2 (<code>ae_dimension_consistency</code>). No sampling law for the ordering fraction, and no estimator consistency, is proved for d &gt; 2. Fluctuations and manifold assumptions remain essential.</p>",
+    "reason": "At BASE only MyrheimMeyerDimensionHolds is opaque with an axiom; MyrheimMeyer2dHolds is a def proved by MyrheimMeyer2dHolds.placeholder (a theorem), and estimate plus its almost-sure 2D consistency are implemented in MyrheimMeyerDimensionConsistency.lean."
+   },
+   {
+    "kind": "reference-line",
+    "old": "Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>",
+    "new": "Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>, <code>PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean</code>, <code>PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean</code>",
+    "reason": "Names the two sources of the new sentences in the visible source line."
+   }
+  ],
+  "replaces": {
+   "base_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "base_content_sha256": "b211ab4df133c84d55b418a7cd66544a136dcd62c4214c5246123f622696a685",
+   "base_review_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/myrheim-meyer-dimension.json",
+    "sha256": "ceaca39a10f957870c9f80f72a8ae757719a48256a9a97185d0162b350cbf41f"
+   },
+   "base_review_date": "2026-10-11",
+   "base_review_source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  },
+  "verification_limit": "Source inspection at the recorded Git revision and a scratch axiom census of the cited declarations; not a fresh kernel replay of the sources, a whole-project axiom census, an experimental replication or a proof of empirical premises."
+ }
+}

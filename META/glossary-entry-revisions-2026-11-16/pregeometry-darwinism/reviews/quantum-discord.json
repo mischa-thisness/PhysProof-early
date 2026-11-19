@@ -1,0 +1,92 @@
+{
+ "id": "quantum-discord",
+ "entry": {
+  "id": "quantum-discord",
+  "title": "Quantum discord",
+  "category": {
+   "id": "sec-physics",
+   "title": "Physics"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">Quantum discord compares quantum mutual information with classical correlation obtained through an optimized class of local measurements; it is generally asymmetric in the measured subsystem. PhysProof’s original quantumDiscord is a different proxy: it subtracts a supremum constrained by joint entropy from joint entropy, without the standard conditional-entropy optimization. Results about that proxy must not be presented as proofs about standard discord. Standard zero discord on one side does not by itself establish a spectrum broadcast structure.</p>\n<p class=\"entry-scope\">The separate <code>projectiveDiscord</code> (FiniteQuantumProjectiveDiscord.lean) is the optimized one-sided quantity for finite density matrices: mutual information minus the largest mutual information that survives a complete rank-one projective measurement of the first factor, the optimum over all unitary bases being attained. It lies between zero and the mutual information, vanishes on product states and on states classical on the measured factor, and equals log 2 (natural log) for a Bell pair. General POVMs are not optimized over, and the original proxy is unchanged.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean</a></p>\n<p><a href=\"https://arxiv.org/html/quant-ph/0105072v3\" rel=\"noopener\" target=\"_blank\">Source: https://arxiv.org/html/quant-ph/0105072v3</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean</a></p>",
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+   "sources": [
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+    "https://arxiv.org/html/quant-ph/0105072v3"
+   ],
+   "scope": "Direct inspection, at the recorded Git revision, of the cited local definitions, theorem statements, docstrings and module headers for every PhysProof-scope sentence of the entry, changed or unchanged, plus a scratch #print axioms census of each declaration the entry calls proved or placeholder, elaborated against the main checkout's build of that revision. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay of the sources, an axiom census of the whole project or independent confirmation of imported dependencies."
+  },
+  "match_terms": [
+   "quantum discord"
+  ],
+  "source_references": [
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+   "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+   "https://arxiv.org/html/quant-ph/0105072v3"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Revision of an existing entry: sentences that the source at the recorded revision contradicts were replaced, and statements of separately proved finite constructions were added beside the unchanged placeholder admissions; every change is listed with old and new text in the receipt. Definition, scope, analogy and matching phrases were re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+    "sha256_if_local": "cdde44b1b06817e99c8a2f2504d7c1f1d081e1b8de7be57803c4cc8a91cb9e70",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; classicalCorrelation (line 293); quantumDiscord (line 343); quantumDiscord_nonneg (line 369)",
+    "supports": "Unchanged sentence re-checked: classicalCorrelation is an sSup over values bounded by the joint entropy, and quantumDiscord subtracts it from the joint entropy, with no conditional-entropy optimization. Between 1b243a5 (the linked revision) and BASE the file changed only in one import line and its REFERENCES block, so the pinned link shows the same definitions."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+    "sha256_if_local": "d2e0bf78c1ccc09d421ab6543b772f2aa3f2f61687e2589803885009f880ba46",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; projectiveInformation (line 110); projectiveClassicalCorrelation (line 205); projectiveDiscord (line 209); exists_optimal_basis (line 195); correlation_attained (line 212); discord_bounds (line 235); product_control (line 248); cq_zero_discord (line 261); bell_all_bases_control (line 344)",
+    "supports": "projectiveInformation ρ U is the mutual information after dephasing the first factor in the basis U; projectiveDiscord = qMutualInfo − sup over all unitaries, the sup attained (compact unitary group); 0 ≤ projectiveDiscord ≤ qMutualInfo; zero on products and on cq states classical on the first factor; log 2 for the Bell density. Header: complete rank-one projective measurements on the first factor, not arbitrary POVMs; natural logarithms."
+   },
+   {
+    "path_or_url": "https://arxiv.org/html/quant-ph/0105072v3",
+    "revision_or_access_date": "Accessed 2026-10-11 (carried forward from the 2026-10-11 receipt; not re-fetched in this revision)",
+    "lines_or_sections": "Equations 7–12 and minimization paragraph",
+    "supports": "Standard one-sided measurement-optimized discord (general-concept sentence, unchanged)."
+   }
+  ],
+  "findings": "Revision. One word changed in the definition paragraph ('current' to 'original'), because a second, optimized discord now exists at BASE; the proxy warning is otherwise verbatim. A scope paragraph names projectiveDiscord and its limits, and a source link to its module is added. Observation not acted on: the SpectrumBroadcast.lean audit note (2026-08-06) says the original quantumDiscord equals zero for every state; the entry's existing wording does not contradict that, so it is left for a later editorial pass rather than added here. No in-tree POVM-optimized discord was found (grep 'def .*[dD]iscord'), but the entry only states that projectiveDiscord does not optimize over POVMs.",
+  "disposition": "corrected-and-source-reviewed",
+  "changes": [
+   {
+    "kind": "source-contradiction",
+    "old": "PhysProof’s current quantumDiscord is a different proxy",
+    "new": "PhysProof’s original quantumDiscord is a different proxy",
+    "reason": "'current' implied it is the only discord in PhysProof; FiniteQuantumProjectiveDiscord.lean now defines the optimized projectiveDiscord. 'original' is the word the new module's header uses for the unchanged interface."
+   },
+   {
+    "kind": "added-source",
+    "old": "does not by itself establish a spectrum broadcast structure.</p>",
+    "new": "does not by itself establish a spectrum broadcast structure.</p>\n<p class=\"entry-scope\">The separate <code>projectiveDiscord</code> (FiniteQuantumProjectiveDiscord.lean) is the optimized one-sided quantity for finite density matrices: mutual information minus the largest mutual information that survives a complete rank-one projective measurement of the first factor, the optimum over all unitary bases being attained. It lies between zero and the mutual information, vanishes on product states and on states classical on the measured factor, and equals log 2 (natural log) for a Bell pair. General POVMs are not optimized over, and the original proxy is unchanged.</p>",
+    "reason": "Names the optimized projective discord and its scope limit (projective, first factor)."
+   },
+   {
+    "kind": "reference-line",
+    "old": "Source: https://arxiv.org/html/quant-ph/0105072v3</a></p>",
+    "new": "Source: https://arxiv.org/html/quant-ph/0105072v3</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean</a></p>",
+    "reason": "Adds a source link in the entry's existing link style, pinned to BASE, which sourcehut/main contains."
+   }
+  ],
+  "replaces": {
+   "base_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "base_content_sha256": "9979c1af274a9640229b05fd093e15579aec729fe62b08450f5742463186c4b9",
+   "base_review_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/quantum-discord.json",
+    "sha256": "33c8cf2289420bb5bb96bef0cce73ebe47654bfdfce7eb476aab0a166eddf0ad"
+   },
+   "base_review_date": "2026-10-11",
+   "base_review_source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  },
+  "verification_limit": "Source inspection at the recorded Git revision and a scratch axiom census of the cited declarations; not a fresh kernel replay of the sources, a whole-project axiom census, an experimental replication or a proof of empirical premises."
+ }
+}

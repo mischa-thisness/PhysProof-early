@@ -1,0 +1,546 @@
+{
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "existing_entries": 637,
+ "revised_entries": 6,
+ "checks": {
+  "ids-exist": {
+   "ok": true,
+   "detail": {
+    "myrheim-meyer-dimension": 1,
+    "sprinkling": 1,
+    "tensor-network": 1,
+    "quantum-discord": 1,
+    "spectrum-broadcast-structure": 1,
+    "holographic-entropy": 1
+   }
+  },
+  "identity-and-match-terms-unchanged": {
+   "ok": true,
+   "detail": []
+  },
+  "change-log-reproduces-html": {
+   "ok": true,
+   "detail": {
+    "mismatch": [],
+    "changes": {
+     "myrheim-meyer-dimension": [
+      "source-contradiction",
+      "reference-line"
+     ],
+     "sprinkling": [
+      "added-source",
+      "reference-line"
+     ],
+     "tensor-network": [
+      "added-source",
+      "reference-line"
+     ],
+     "quantum-discord": [
+      "source-contradiction",
+      "added-source",
+      "reference-line"
+     ],
+     "spectrum-broadcast-structure": [
+      "added-source",
+      "reference-line"
+     ],
+     "holographic-entropy": [
+      "editorial",
+      "added-source",
+      "reference-line"
+     ]
+    }
+   }
+  },
+  "receipt-entry-matches-row": {
+   "ok": true,
+   "detail": "html in each authored receipt equals the bound row"
+  },
+  "contradicted-wording-removed": {
+   "ok": true,
+   "detail": {
+    "myrheim-meyer-dimension: two named dimension results are opaque placeholder axioms": {
+     "at_base": true,
+     "after": false
+    },
+    "myrheim-meyer-dimension: with no implemented estimator or convergence statement": {
+     "at_base": true,
+     "after": false
+    },
+    "quantum-discord: PhysProof’s current quantumDiscord": {
+     "at_base": true,
+     "after": false
+    },
+    "holographic-entropy: by4G": {
+     "at_base": true,
+     "after": false
+    }
+   }
+  },
+  "admissions-kept": {
+   "ok": true,
+   "detail": {
+    "missing": [],
+    "phrases_checked": 12
+   }
+  },
+  "premise-placeholder-forms": {
+   "ok": true,
+   "detail": {
+    "base_mismatches": [],
+    "old_review_2d_forms": [
+     "axiom",
+     "opaque"
+    ],
+    "estimate_clipping_statement": true,
+    "premises_checked": 10
+   }
+  },
+  "claimed-proved-are-guarded": {
+   "ok": true,
+   "detail": {
+    "unguarded": [],
+    "names_checked": 31
+   }
+  },
+  "negative-claims-at-base": {
+   "ok": true,
+   "detail": {
+    "ordering_fraction_hits": [
+     "PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean",
+     "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+     "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+     "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoissonConsistency.lean",
+     "PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+     "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+     "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+     "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean"
+    ],
+    "outside_allowed": [],
+    "happy_hits": [
+     "PhysProof/Axioms/MathLibDebt.lean",
+     "PhysProof/Foundations/Pregeometry/TensorNetwork.lean"
+    ],
+    "sprinkling_values_in_poisson_modules": [],
+    "finite_codes_importing_TensorNetwork": []
+   }
+  },
+  "base-review-status-recorded": {
+   "ok": true,
+   "detail": {
+    "myrheim-meyer-dimension": {
+     "PhysProof/Foundations/Pregeometry/Sprinkling.lean": "stale"
+    },
+    "sprinkling": {
+     "PhysProof/Foundations/Pregeometry/Sprinkling.lean": "stale"
+    },
+    "tensor-network": {
+     "PhysProof/Foundations/Pregeometry/TensorNetwork.lean": "fresh"
+    },
+    "quantum-discord": {
+     "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean": "stale"
+    },
+    "spectrum-broadcast-structure": {
+     "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean": "stale"
+    },
+    "holographic-entropy": {
+     "PhysProof/Targets/HolographicEntropy.lean": "stale"
+    }
+   }
+  },
+  "audit-entries-introduced-errors": {
+   "ok": true,
+   "detail": {
+    "introduced": [],
+    "baseline_errors_environment_only": 3200,
+    "combined_match_terms": 1616,
+    "baseline_match_terms": 1616
+   }
+  },
+  "rows-count-as-evidence-bound": {
+   "ok": true,
+   "detail": {
+    "bound": [
+     "myrheim-meyer-dimension",
+     "sprinkling",
+     "tensor-network",
+     "quantum-discord",
+     "spectrum-broadcast-structure",
+     "holographic-entropy"
+    ]
+   }
+  },
+  "match-term-collisions": {
+   "ok": true,
+   "detail": []
+  },
+  "review-freshness": {
+   "ok": true,
+   "detail": {
+    "myrheim-meyer-dimension": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "sprinkling": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "tensor-network": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "quantum-discord": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "spectrum-broadcast-structure": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "holographic-entropy": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    }
+   }
+  },
+  "disposition": {
+   "ok": true,
+   "detail": {
+    "myrheim-meyer-dimension": "corrected-and-source-reviewed",
+    "sprinkling": "corrected-and-source-reviewed",
+    "tensor-network": "corrected-and-source-reviewed",
+    "quantum-discord": "corrected-and-source-reviewed",
+    "spectrum-broadcast-structure": "corrected-and-source-reviewed",
+    "holographic-entropy": "corrected-and-source-reviewed"
+   }
+  },
+  "snapshots-equal-base": {
+   "ok": true,
+   "detail": {
+    "drift": [],
+    "snapshots": 34
+   }
+  },
+  "popup-definition": {
+   "ok": true,
+   "detail": {
+    "myrheim-meyer-dimension": {
+     "chars": 1547,
+     "base_chars": 704,
+     "has_intuition": false
+    },
+    "sprinkling": {
+     "chars": 1526,
+     "base_chars": 517,
+     "has_intuition": false
+    },
+    "tensor-network": {
+     "chars": 1316,
+     "base_chars": 575,
+     "has_intuition": false
+    },
+    "quantum-discord": {
+     "chars": 1322,
+     "base_chars": 672,
+     "has_intuition": false
+    },
+    "spectrum-broadcast-structure": {
+     "chars": 1461,
+     "base_chars": 467,
+     "has_intuition": false
+    },
+    "holographic-entropy": {
+     "chars": 1345,
+     "base_chars": 742,
+     "has_intuition": false
+    }
+   }
+  },
+  "popup-length-within-base-range": {
+   "ok": true,
+   "detail": {
+    "base_max": 1720,
+    "base_median": 531,
+    "base_p99": 1500,
+    "revised": {
+     "myrheim-meyer-dimension": 1547,
+     "sprinkling": 1526,
+     "tensor-network": 1316,
+     "quantum-discord": 1322,
+     "spectrum-broadcast-structure": 1461,
+     "holographic-entropy": 1345
+    }
+   }
+  },
+  "semantic-links": {
+   "ok": true,
+   "detail": []
+  },
+  "cross-references-exist-at-base": {
+   "ok": true,
+   "detail": []
+  },
+  "code-names-resolve": {
+   "ok": true,
+   "detail": {
+    "unresolved": [],
+    "code_spans_checked": 33
+   }
+  },
+  "prose-module-mentions-bound": {
+   "ok": true,
+   "detail": []
+  },
+  "sourcehut-links-resolve": {
+   "ok": true,
+   "detail": {
+    "bad": [],
+    "links_checked": 2
+   }
+  },
+  "mutation-controls-all-rejected": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "controls": [
+  {
+   "name": "wording-mutant: myrheim placeholder 'remains ... asserted by axiom' -> 'is proved' after review",
+   "expected": "rejected",
+   "observed": {
+    "stale": [
+     "entry wording or matching forms changed after review"
+    ],
+    "kept_missing": [
+     "myrheim-meyer-dimension: <code>MyrheimMeyerDimensionHolds</code> remains an opaque placeholder asserted by axiom"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "contradiction-reinsertion-mutant: myrheim row reintroduces the BASE claim",
+   "expected": "rejected",
+   "observed": {
+    "myrheim-meyer-dimension: two named dimension results are opaque placeholder axioms": {
+     "at_base": true,
+     "after": true
+    },
+    "myrheim-meyer-dimension: with no implemented estimator or convergence statement": {
+     "at_base": true,
+     "after": false
+    }
+   },
+   "rejected": true
+  },
+  {
+   "name": "matching-mutant: add 'broadcast structure' to spectrum-broadcast-structure",
+   "expected": "rejected",
+   "observed": {
+    "stale": [
+     "entry wording or matching forms changed after review"
+    ],
+    "drift": [
+     {
+      "entry": "spectrum-broadcast-structure",
+      "field": "match_terms"
+     }
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "change-log-mutant: omit holographic-entropy's editorial 'by 4G' change from its log",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "holographic-entropy",
+     "problems": [],
+     "reproduces": false
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "premise-instrument-mutant: Sprinkling.lean with MyrheimMeyer2dHolds re-declared opaque plus axiom",
+   "expected": "rejected",
+   "observed": [
+    {
+     "path": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+     "name": "MyrheimMeyer2dHolds",
+     "expected": "def",
+     "found": [
+      "opaque"
+     ]
+    },
+    {
+     "path": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+     "name": "MyrheimMeyer2dHolds.placeholder",
+     "expected": "theorem",
+     "found": [
+      "axiom",
+      "theorem"
+     ]
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "guard-mutant: call the placeholder-backed myrheimMeyerDimension proved",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "myrheim-meyer-dimension",
+     "name": "myrheimMeyerDimension"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent ae_dimension_consistency_four",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "myrheim-meyer-dimension",
+     "name": "ae_dimension_consistency_four",
+     "why": "declaration not found"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "unbound-mention-mutant: drop every PoissonMinkowski snapshot from sprinkling",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "sprinkling",
+     "mention": "PoissonMinkowski",
+     "needs_bound_source_matching": "PoissonMinkowski"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "negative-claim-instrument-mutant: a synthetic 4D causalFraction module outside the allowed set",
+   "expected": "rejected",
+   "observed": [
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiOrderingFraction4D.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "sprinkling-value-instrument-mutant: the pattern sees a constructed Sprinkling value",
+   "expected": "rejected",
+   "observed": [
+    ": Sprinkling",
+    "trivialSprinkling"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "cross-reference-mutant: link tensor-network to the absent id #perfect-tensor",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "tensor-network",
+     "href": "perfect-tensor"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "link-mutant: pin the projectiveDiscord link to a nonexistent revision",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "quantum-discord",
+     "rev": "ffffffffffffffffffffffffffffffffffffffff",
+     "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+     "in_sourcehut_main": false,
+     "exists": false
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "receipt-tamper-mutant: myrheim receipt disposition edited after hashing (clean copy first)",
+   "expected": "rejected",
+   "observed": {
+    "clean_copy": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "tampered": [
+     "authored review receipt changed",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+     "source snapshots must cover every authored local source",
+     "review source lacks authored evidence: PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+     "review source lacks authored evidence: PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean",
+     "review source lacks authored evidence: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+     "review source lacks authored evidence: PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+     "review source lacks authored evidence: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+     "review source lacks authored evidence: PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+     "review source lacks authored evidence: PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+     "review source lacks authored evidence: https://arxiv.org/html/1903.11544"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "source-drift-mutant: append a comment to MyrheimMeyerDimensionConsistency.lean",
+   "expected": "rejected",
+   "observed": [
+    "source changed: PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "semantic-mutant: 'mass gap' linked to #spectral-gap",
+   "expected": "rejected",
+   "observed": [
+    [
+     "mass gap",
+     "spectral-gap",
+     "mass-gap",
+     "high"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "length-mutant: repeat sprinkling's new scope paragraph (popup must exceed the base maximum)",
+   "expected": "rejected",
+   "observed": {
+    "chars": 2350,
+    "base_max": 1720
+   },
+   "rejected": true
+  },
+  {
+   "name": "markup-mutant: remove quantum-discord's entry-definition paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "definition-count",
+     "term": "quantum-discord",
+     "detail": "expected exactly one nonempty entry-definition paragraph"
+    }
+   ],
+   "rejected": true
+  }
+ ],
+ "failures": []
+}

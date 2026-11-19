@@ -1,0 +1,55 @@
+{
+ "id": "holographic-entropy",
+ "title": "Ryu-Takayanagi / holographic entropy",
+ "category": {
+  "id": "sec-extended",
+  "title": "Physics & information theory (extended)"
+ },
+ "aliases": [],
+ "html": "<p class=\"entry-definition\">In suitable static holographic theories, the Ryu–Takayanagi prescription relates boundary-region entanglement entropy to the area of a bulk minimal surface anchored on its boundary and homologous to the region, with leading classical-gravity factor $1/(4G)$ in natural units.</p>\n<p class=\"entry-scope\">Covariant, quantum and higher-curvature settings require appropriate extensions. PhysProof’s RTSetup stores only a boundary size and positive Newton constant; ryuTakayanagiEntropy divides an independently supplied real area by 4G. Its positivity and subadditivity results follow from supplied area inequalities. They do not construct the surface, calculate a boundary density matrix or prove AdS/CFT.</p>\n<p class=\"entry-scope\">Separate finite qutrit codes compute boundary entropies from actual partial traces and prove they equal minimal cut costs on small fixed graphs: two contracted four-qutrit perfect tensors for two boundary regions (<code>two_cut_entropy_identity</code>), and a three-qutrit code whose cut cost adds the logical state’s entropy when the cut encloses the bulk vertex, for all eight boundary regions (<code>entropy_eq_min_generalizedCost</code>). These are finite instances, not a general RT theorem.</p>\n<!--P:holographic-entropy--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A special duality can translate an entropy calculation into a geometric one. In the current record, the geometric answer is supplied as a number, so the formal result checks the subsequent arithmetic.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/HolographicEntropy.lean</code>, <code>PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean</code>, <code>PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean</code>, <a href=\"https://arxiv.org/html/hep-th/0603001\" target=\"_blank\" rel=\"noopener\">0603001</a>.</p>\n",
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Targets/HolographicEntropy.lean",
+  "sources": [
+   "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+   "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean",
+   "https://arxiv.org/html/hep-th/0603001"
+  ],
+  "scope": "Direct inspection, at the recorded Git revision, of the cited local definitions, theorem statements, docstrings and module headers for every PhysProof-scope sentence of the entry, changed or unchanged, plus a scratch #print axioms census of each declaration the entry calls proved or placeholder, elaborated against the main checkout's build of that revision. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay of the sources, an axiom census of the whole project or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "48bb28e6d442ffcbf56fac2cfcf076f2e533661e7c0f17c7d92fe0e4aee7836c",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/holographic-entropy.json",
+   "sha256": "a88d2a962c57cd4cf01bfd73e3447afadce4db653c715d68db8423ad4e35dc13"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Targets/HolographicEntropy.lean",
+    "sha256": "005763f1196a3771cd3372333639d9474fe18927daed5a3e536597685bd27c2d"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+    "sha256": "fafe7d322bf6490fd613af0a9f8f8381ee88d99c9a34c01a67358da1c1a1b6fc"
+   },
+   {
+    "path": "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean",
+    "sha256": "08beebfba289d9d5bbdf2257d62b62f5a3b7339195e70775b5ce45316efa9a5f"
+   }
+  ]
+ },
+ "match_terms": [
+  "Ryu-Takayanagi",
+  "holographic entropy"
+ ],
+ "source_references": [
+  "PhysProof/Targets/HolographicEntropy.lean",
+  "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+  "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean",
+  "https://arxiv.org/html/hep-th/0603001"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Revision of an existing entry: sentences that the source at the recorded revision contradicts were replaced, and statements of separately proved finite constructions were added beside the unchanged placeholder admissions; every change is listed with old and new text in the receipt. Definition, scope, analogy and matching phrases were re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+ }
+}
