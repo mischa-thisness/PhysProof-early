@@ -14,7 +14,7 @@ url: https://doi.org/10.12942/lrr-2014-4
 -/
 
 /- PLAIN
-Two numbers, **γ** and **β**, summarize how gravity stretches space and slows clocks near the Sun. An earlier file in the library proved that the Schwarzschild exterior, rewritten in the coordinates the solar-system tests use, leaves room for exactly one value of each: γ = 1 and β = 1. This file sets those forced values beside the measured windows the library already records, from the Cassini radio link (γ) and from lunar laser ranging (β), and checks that both land inside. Then it takes a rival theory, Brans–Dicke gravity, whose γ = (1 + ω)/(2 + ω) depends on a coupling knob ω, and asks how large ω must be before the rival's γ fits the Cassini window. The exact answer, from the window's own numbers, is ω ≥ 499,998 for the one-standard-deviation window and ω ≥ 39,998 for two standard deviations. One surprise: the formula also lands in the window for very negative ω (below about −22,729), because there γ sits just above 1, so the clean threshold needs ω > −2, which every physically sensible Brans–Dicke theory satisfies.
+Two numbers, **γ** and **β**, summarize how gravity stretches space and slows clocks near the Sun. An earlier file in the library proved that the Schwarzschild exterior, rewritten in the coordinates the solar-system tests use, leaves room for exactly one value of each: γ = 1 and β = 1. This file sets those forced values beside the measured windows the library already records, from the Cassini radio link (γ) and from lunar laser ranging (β), and checks that both land inside. Then it takes a rival theory, Brans–Dicke gravity, whose γ = (1 + ω)/(2 + ω) depends on a coupling knob ω, and asks how large ω must be before the rival's γ fits the Cassini window. The exact answer, from the window's own numbers, is ω ≥ 499,998 for the one-standard-deviation window and ω ≥ 39,998 for two standard deviations. The bound usually quoted for Cassini, ω above about 40,000, is the two-standard-deviation one; the one-standard-deviation number is larger because the measured centre sits 2.1 × 10⁻⁵ above 1, so that window's lower edge is only 2 × 10⁻⁶ below 1. One surprise: the formula also lands in the window for very negative ω (below about −22,729), because there γ sits just above 1, so the clean threshold needs ω > −2, which every physically sensible Brans–Dicke theory satisfies.
 confidence: 80
 breaks: The Schwarzschild metric, the PPN reading of its expansion and the Brans–Dicke formula for γ are cited, not derived. The windows are the library's encoded numbers (the β number's published source is flagged as unidentified in PrecisionGRTest). A window that contains 1 does not single out general relativity: Brans–Dicke with a large enough ω fits it too.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -55,7 +55,12 @@ import PhysProof.Util.AssertPureKernel
 One-line answer: every γ (β) that the isotropic Schwarzschild expansion admits lies in the
 Cassini (LLR) 1σ interval the library records, and the Brans–Dicke value
 `γ(ω) = (1 + ω)/(2 + ω)` lies in the Cassini 1σ interval iff `ω ≥ 499998` (2σ iff
-`ω ≥ 39998`) for `ω > −2`, with the exact all-`ω` sets also proved.
+`ω ≥ 39998`) for `ω > −2`, with the exact all-`ω` sets also proved. Without `ω > −2` the
+iff is false (the 1σ window also admits every `ω ≤ −250022/11`). The commonly quoted Cassini
+bound `ω > 4 × 10⁴` (Will 2014, cited) matches the 2σ threshold here (`2 + ω ≥ 40000`), not
+the 1σ one. The 1σ threshold is an order of magnitude larger because the encoded central
+value `1.000021` sits `2.1 × 10⁻⁵` above 1, which leaves the 1σ lower edge only `2 × 10⁻⁶`
+below 1.
 
 ## Main definitions
 
@@ -80,7 +85,8 @@ Cassini (LLR) 1σ interval the library records, and the Brans–Dicke value
   the admitted sets are exactly `{1}`, so the tie is not vacuous.
 * `schwarzschild_gamma_mem_ppnGammaTest_bound`, `schwarzschild_beta_mem_ppnBetaTest_bound`:
   the admitted values also lie in the `[0.999, 1.001]` bands of the `PPNGammaTest` and
-  `PPNBetaTest` instances, whose label "GR: γ = 1" this derivation now backs.
+  `PPNBetaTest` instances, whose labels "GR: γ = 1" and "GR: β = 1" this derivation now
+  backs.
 * `schwarzschild_ppn_cassini_llr_tie`: the package.
 
 ### B. Brans–Dicke against the Cassini interval
@@ -144,7 +150,8 @@ scalar-tensor alternative.
   of the same record; no confidence level or likelihood is formalised.
 * The tie runs one way: a value inside the interval need not be admitted
   (`cassini_does_not_force_schwarzschild`). The measurement does not single out the
-  Schwarzschild values; it is consistent with them, and with Brans–Dicke at `ω ≥ 499998`.
+  Schwarzschild values; it is consistent with them, and, for `ω > −2`, with Brans–Dicke
+  exactly when `ω ≥ 499998` (1σ) or `ω ≥ 39998` (2σ).
 * No `TestablePrediction` instance is added. `isConsistent` asks whether a measurement
   interval lies inside a theory band; the results here are about a predicted point lying
   inside the measurement interval, the form `PrecisionGRTest` uses for

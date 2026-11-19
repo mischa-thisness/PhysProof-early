@@ -8,8 +8,8 @@
   "files": [
     {
       "path": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
-      "sha256": "f5a32b1d60a13e93a04c47ede9bc9a6ea2b5e217ee0d5e1245a1c17215d6ef3e",
-      "lines": 582
+      "sha256": "23f03945f28a3757708416bfa4a6c7bfb6f315e75cf70ee6c1a4c72731c8b4cd",
+      "lines": 589
     }
   ],
   "checks": [
@@ -42,6 +42,21 @@
       "command": "git commit (pre-commit hooks)",
       "exit_code": 0,
       "output_tail": "Pre-commit checks passed - proceeding with commit"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ppn-cassini-brans-dicke-tie-2026-11-16 PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean --olean  (repair round, after the docstring-only edits)",
+      "exit_code": 0,
+      "output_tail": "0 errors, 0 warnings; same #check output as before. Last lines:\nbransDickeGamma_mem_cassini_iff_all : ∀ (ω : ℝ), bransDickeGamma ω ∈ ppn_gamma.interval ↔ 499998 ≤ ω ∨ ω ≤ -250022 / 11\nbransDickeGamma_mem_cassiniTwoSigma_iff_all : ∀ (ω : ℝ),\n  bransDickeGamma ω ∈ cassiniTwoSigma ↔ 39998 ≤ ω ∨ ω ≤ -1000134 / 67\nexit 0"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ppn-cassini-brans-dicke-tie-2026-11-16 .scratch-work/Axioms.lean  (repair round, against the fresh overlay olean)",
+      "exit_code": 0,
+      "output_tail": "30 of 30 declarations depend on [propext, Classical.choice, Quot.sound]; output identical (whitespace-normalised) to the first round"
+    },
+    {
+      "command": "python3 scripts/check-module-header.py --dir <copy of the edited module> --gate --verbose  (repair round)",
+      "exit_code": 0,
+      "output_tail": "--gate: 0 non-conforming file(s)"
     }
   ],
   "axioms": {
@@ -309,8 +324,38 @@
     "The 2-sigma interval is value +- 2 * uncertainty of the same record; no confidence level, likelihood or posterior is formalised.",
     "The tie is one-way; Cassini does not single out the Schwarzschild values (cassini_does_not_force_schwarzschild).",
     "No TestablePrediction instance is added: isConsistent compares a measurement interval to a theory band, while these results place a predicted point inside the measurement interval. The omnibus registry is therefore unchanged by this module.",
-    "Reference DOIs were not re-fetched in this session; Brans-Dicke 1961 DOI is from memory and marked as not re-fetched in the REFERENCES block."
+    "Reference DOIs were not re-fetched in this session; Brans-Dicke 1961 DOI is from memory and marked as not re-fetched in the REFERENCES block.",
+    "Integrator notes (outside the owned paths): the pushed commit 8b6f59361's subject omits w > -2 and the sigma level; docs/AXIOM-LEDGER.md:437's example 'every w <= 400' needs a domain qualifier. Neither is changed here.",
+    "The original live-feed explain event (fc81b91f) remains in the journal; a correction event (dd235f77) follows it."
   ],
   "uncertainty": "Low for the kernel content (all 30 declarations pure-kernel, checked against main's build at base d1e7780fc). Moderate for the physics framing: the w-bounds are exact for the encoded numbers, not a statistical analysis of the Cassini data.",
-  "events_emitted": 9
+  "events_emitted": 12,
+  "repair_round": {
+    "prior_commit": "8b6f593617095f74d926fc8beca3f62a2550bc77",
+    "statements_changed": false,
+    "summary": "Docstring and header text only; no theorem statement, proof or declaration changed. Axiom report re-run and identical.",
+    "findings": [
+      {
+        "finding": "Live-feed explain event (fc81b91f) said Cassini admits Brans-Dicke only if w >= 499998, with no domain and no sigma level.",
+        "action": "Correction emitted as a discovery event (dd235f77) with the proved, qualified form: for w > -2, 1-sigma iff w >= 499998, 2-sigma iff w >= 39998; false without w > -2 (w = -10^6). A depth-1 explain event says why the 1-sigma figure exceeds the quoted 4e4 bound. The original event is not editable from a worker."
+      },
+      {
+        "finding": "Commit 8b6f59361 subject states the threshold without w > -2 or a sigma level.",
+        "action": "Pushed history not rewritten. Integrator: please carry the qualified form into the merge or squash message, e.g. 'admits Brans-Dicke (w > -2) at 1 sigma only from w = 499998, at 2 sigma from 39998'. The repair commit's subject carries the qualified form."
+      },
+      {
+        "finding": "Module header said the PPNGammaTest and PPNBetaTest bands share the label 'GR: gamma = 1'.",
+        "action": "Fixed: 'whose labels \"GR: gamma = 1\" and \"GR: beta = 1\" this derivation now backs' (PrecisionGRTest lines 29 and 42)."
+      },
+      {
+        "finding": "docs/AXIOM-LEDGER.md:437 example 'excludes Brans-Dicke for every w <= 400' is false over all real w (w = -10^6 is in the 1-sigma window by bransDickeGamma_mem_cassini_iff_all).",
+        "action": "Outside the owned paths, not changed. Integrator: qualify it with the domain ('for every -2 < w <= 400', or w > -3/2) or cite bransDicke_cassini_iff_needs_domain beside it."
+      }
+    ],
+    "extra_edits": [
+      "One-line answer in the module header now states that the iff fails without w > -2, that the commonly quoted Cassini bound w > 4e4 (Will 2014, cited) matches the 2-sigma threshold here, and why the 1-sigma threshold is an order of magnitude larger (encoded centre 1.000021 sits 2.1e-5 above 1, so the 1-sigma lower edge is only 2e-6 below 1).",
+      "'Where it breaks' bullet now reads: consistent, for w > -2, with Brans-Dicke exactly when w >= 499998 (1-sigma) or w >= 39998 (2-sigma).",
+      "PLAIN block adds the same 2-sigma / 4e4 explanation for lay readers."
+    ]
+  }
 }
