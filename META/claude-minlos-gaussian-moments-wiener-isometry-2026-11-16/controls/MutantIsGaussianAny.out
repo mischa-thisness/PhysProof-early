@@ -1,0 +1,12 @@
+META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantIsGaussianAny.lean:9:76: error: unsolved goals
+E : Type u_1
+inst✝³ : AddCommGroup E
+inst✝² : Module ℝ E
+inst✝¹ : TopologicalSpace E
+ν : Measure (WeakDual ℝ E)
+inst✝ : IsProbabilityMeasure ν
+L : StrongDual ℝ (WeakDual ℝ E)
+f : E
+hf : ∀ (ω : WeakDual ℝ E), L ω = ω f
+hL : ⇑L = fun ω ↦ ω f
+⊢ Measure.map (fun ω ↦ ω f) ν = gaussianReal (∫ (x : WeakDual ℝ E), (fun ω ↦ ω f) x ∂ν) Var[fun ω ↦ ω f; ν].toNNReal

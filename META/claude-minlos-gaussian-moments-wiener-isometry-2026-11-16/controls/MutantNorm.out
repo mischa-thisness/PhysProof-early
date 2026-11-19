@@ -1,0 +1,15 @@
+META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantNorm.lean:13:5: error: linarith failed to find a contradiction
+case h1
+E : Type u_1
+inst✝² : AddCommGroup E
+inst✝¹ : Module ℝ E
+inst✝ : TopologicalSpace E
+B : LinearMap.BilinForm ℝ E
+hsymm : ∀ (f g : E), (B f) g = (B g) f
+hpos : ∀ (f : E), 0 ≤ (B f) f
+ν : Measure (WeakDual ℝ E)
+hν : Extends ν (gaussian B hsymm hpos)
+f : E
+a✝ : √((B f) f) < (B f) f
+⊢ False
+failed

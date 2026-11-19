@@ -1,0 +1,13 @@
+META/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16/controls/MutantNoExtends.lean:9:33: error: unsolved goals
+case hν
+E : Type u_1
+inst✝³ : AddCommGroup E
+inst✝² : Module ℝ E
+inst✝¹ : TopologicalSpace E
+B : LinearMap.BilinForm ℝ E
+hsymm : ∀ (f g : E), (B f) g = (B g) f
+hpos : ∀ (f : E), 0 ≤ (B f) f
+ν : Measure (WeakDual ℝ E)
+inst✝ : IsProbabilityMeasure ν
+f g : E
+⊢ Extends ν (gaussian B hsymm hpos)
