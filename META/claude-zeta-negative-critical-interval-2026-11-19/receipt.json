@@ -1,0 +1,337 @@
+{
+ "task": "claude-zeta-negative-critical-interval-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/zeta-negative-critical-interval-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/ComplexAnalysis/ZetaRealAxisNegative.lean",
+   "sha256": "f2b9eba2ecc4ccd7f7a5304c9b310a85c7d096da0b437f834d002e69044ccb91",
+   "lines": 563
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-zeta-negative-critical-interval-2026-11-19 PhysProof/Analysis/ComplexAnalysis/ZetaRealAxisNegative.lean",
+   "exit_code": 0,
+   "output_tail": "@riemannZeta_eq_inv_sub_add_one_sub_mul_termTSumC : ∀ {s : ℂ},\n  0 < s.re → s ≠ 1 → riemannZeta s = 1 / (s - 1) + 1 - s * termTSumC s\n@riemannZeta_ofReal_eq : ∀ {σ : ℝ}, 0 < σ → σ ≠ 1 → riemannZeta ↑σ = ↑(1 / (σ - 1) + 1 - σ * ZetaAsymptotics.termTSum σ)\n@riemannZeta_neg_of_mem_Ioo : ∀ {σ : ℝ}, 0 < σ → σ < 1 → (riemannZeta ↑σ).re < 0 ∧ (riemannZeta ↑σ).im = 0\n@riemannZeta_ne_zero_of_real_mem_Ioo : ∀ {σ : ℝ}, 0 < σ → σ < 1 → riemannZeta ↑σ ≠ 0\n@im_ne_zero_of_riemannZeta_eq_zero : ∀ {s : ℂ}, riemannZeta s = 0 → 0 ≤ s.re → s.im ≠ 0\n'PhysProof.ZetaRealAxisNegative.riemannZeta_eq_inv_sub_add_one_sub_mul_termTSumC' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ZetaRealAxisNegative.termTSumC_ofReal_eq_termTSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZetaRealAxisNegative.riemannZeta_ofReal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZetaRealAxisNegative.riemannZeta_neg_of_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZetaRealAxisNegative.riemannZeta_ne_zero_of_real_mem_Ioo' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ZetaRealAxisNegative.riemannZeta_ofReal_ne_zero_of_nonneg' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ZetaRealAxisNegative.im_ne_zero_of_riemannZeta_eq_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ZetaRealAxisNegative.identity_fails_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "note": "No errors, no warnings. Every theorem/def in the file is under assert_pure_kernel, which fails elaboration on any axiom outside propext, Classical.choice, Quot.sound; the #print axioms lines above are the printed subset."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-zeta-negative-critical-interval-2026-11-19 .scratch-work/ZetaMutants.lean",
+   "exit_code": 1,
+   "output_tail": "  0 < s.re → s ≠ 1 → riemannZeta s = 1 / (s - 1) + 1 - s * termTSumC s\n'PhysProof.ZetaRealAxisNegative.riemannZeta_eq_inv_sub_add_one_sub_mul_termTSumC' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ZetaRealAxisNegative.termTSumC_ofReal_eq_termTSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZetaRealAxisNegative.riemannZeta_ofReal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZetaRealAxisNegative.riemannZeta_neg_of_mem_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZetaRealAxisNegative.riemannZeta_ne_zero_of_real_mem_Ioo' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ZetaRealAxisNegative.riemannZeta_ofReal_ne_zero_of_nonneg' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ZetaRealAxisNegative.im_ne_zero_of_riemannZeta_eq_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ZetaRealAxisNegative.identity_fails_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n.scratch-work/ZetaMutants.lean:567:25: error: linarith failed to find a contradiction\nσ : ℝ\nh0 : 0 < σ\nh1 : σ < 2\na✝ : σ = 1\n⊢ False\nfailed\n.scratch-work/ZetaMutants.lean:570:62: error: linarith failed to find a contradiction\nσ : ℝ\nh0 : 0 < σ\nh1 : σ < 2\nhne : σ ≠ 1\nthis : 0 ≤ σ * termTSumR σ\na✝ : 0 ≤ σ - 1\n⊢ False\nfailed\n.scratch-work/ZetaMutants.lean:577:80: error: linarith failed to find a contradiction\ns : ℂ\nhs : 0 ≤ s.re\nhs1 : s ≠ 1\na✝ : s.re ≤ 0\n⊢ False\nfailed\n'PhysProof.ZetaRealAxisNegative.mutantA_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "note": "Untracked scratch copy of the module with three mutants appended (text recorded under controls). Expected failures: mutant A at the steps sigma != 1 and sigma - 1 < 0 (lines 567, 570), mutant B at 0 < re s (line 577); mutant C (kernel refutation of mutant A at sigma = 3/2) compiles pure-kernel."
+  }
+ ],
+ "axioms": {
+  "PhysProof.ZetaRealAxisNegative.fractWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.termTSumC": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.termTSumR": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.measurable_fractWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.norm_fract_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.norm_fractWeight_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.termTSumC_eq_mellin": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.locallyIntegrable_fractWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.fractWeight_isBigO_atTop": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.fractWeight_isBigO_nhdsGT": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.differentiableAt_termTSumC": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.analyticOnNhd_termTSumC": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.integrableOn_fract_mul_cpow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.natFloor_eq_sub_fract": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.integral_Ioi_one_cpow_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_eq_of_one_lt_re": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.riemannZeta₀_eq_one_sub_mul_termTSumC": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_eq_inv_sub_add_one_sub_mul_termTSumC": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.termTSumR_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.termTSumC_ofReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.integrableOn_fract_mul_rpow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.intervalIntegral_fract_eq_term": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.hasSum_term_termTSumR": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.termTSumR_eq_termTSum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.termTSumC_ofReal_eq_termTSum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_ofReal_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_ofReal_eq_termTSumR": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_re_le_of_mem_Ioo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_neg_of_mem_Ioo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_ofReal_lt_zero_of_mem_Ioo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_neg_of_mem_Ico": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_ne_zero_of_real_mem_Ioo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_ofReal_ne_zero_of_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.im_ne_zero_of_riemannZeta_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.negativity_fails_above_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.negativity_fails_at_neg_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.identity_fails_at_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ZetaRealAxisNegative.identity_fails_at_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "PhysProof.ZetaRealAxisNegative.negativity_fails_above_one",
+   "kind": "kernel refutation (drop sigma < 1)",
+   "expected": "proves not (forall sigma > 0, (zeta sigma).re < 0) from Mathlib's riemannZeta_re_pos_of_one_lt at sigma = 2",
+   "observed": "compiles, assert_pure_kernel passes"
+  },
+  {
+   "name": "PhysProof.ZetaRealAxisNegative.negativity_fails_at_neg_two",
+   "kind": "kernel refutation (drop 0 < sigma)",
+   "expected": "proves not (forall sigma < 1, (zeta sigma).re < 0) from the trivial zero zeta(-2) = 0",
+   "observed": "compiles, assert_pure_kernel passes"
+  },
+  {
+   "name": "PhysProof.ZetaRealAxisNegative.identity_fails_at_zero",
+   "kind": "kernel refutation (weaken 0 < re s to 0 <= re s)",
+   "expected": "zeta 0 = -1/2 differs from 1/(0-1) + 1 - 0 * termTSumC 0 = 0",
+   "observed": "compiles, assert_pure_kernel passes"
+  },
+  {
+   "name": "PhysProof.ZetaRealAxisNegative.identity_fails_at_one",
+   "kind": "kernel refutation (drop s != 1)",
+   "expected": "Mathlib's junk value zeta 1 = (gamma - log(4 pi))/2 differs from the right side gamma (uses termTSumC 1 = termTSum 1 = 1 - gamma, gamma > 1/2, log(4 pi) > 0)",
+   "observed": "compiles, assert_pure_kernel passes"
+  },
+  {
+   "name": "mutantA_neg_of_lt_two (scratch)",
+   "kind": "mutant must fail (widen sigma < 1 to sigma < 2, same proof route)",
+   "expected": "failure at the mathematical steps sigma != 1 and sigma - 1 < 0, not a type error",
+   "observed": "lines 567 and 570: linarith failed (goals: sigma = 1 |- False; 0 <= sigma - 1 |- False)"
+  },
+  {
+   "name": "mutantB_identity_nonneg (scratch)",
+   "kind": "mutant must fail (0 <= re s in the continuation identity)",
+   "expected": "failure at the step needing 0 < re s",
+   "observed": "line 577: linarith failed (goal: s.re <= 0 |- False)"
+  },
+  {
+   "name": "mutantA_refuted (scratch)",
+   "kind": "kernel refutation of mutant A",
+   "expected": "not (forall sigma, 0 < sigma -> sigma < 2 -> (zeta sigma).re < 0), witness sigma = 3/2",
+   "observed": "compiles; axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "example at sigma = 1/2 (three examples in the module)",
+   "kind": "positive instance",
+   "expected": "(zeta (1/2)).re <= -1; zeta(1/2) real and negative; zeta(1/2) = -1 - termTSum(1/2)/2",
+   "observed": "all compile. The cited numerical value zeta(1/2) ~ -1.4604 is consistent with the bound; it is cited, not derived"
+  },
+  {
+   "name": "example in NontrivialZetaZero shape",
+   "kind": "positive instance",
+   "expected": "a zero with 0 < re s < 1 has im s != 0 via im_ne_zero_of_riemannZeta_eq_zero hz h0.le",
+   "observed": "compiles"
+  }
+ ],
+ "declarations": [
+  "PhysProof.ZetaRealAxisNegative.fractWeight",
+  "PhysProof.ZetaRealAxisNegative.termTSumC",
+  "PhysProof.ZetaRealAxisNegative.termTSumR",
+  "PhysProof.ZetaRealAxisNegative.measurable_fractWeight",
+  "PhysProof.ZetaRealAxisNegative.norm_fract_le_one",
+  "PhysProof.ZetaRealAxisNegative.norm_fractWeight_le",
+  "PhysProof.ZetaRealAxisNegative.termTSumC_eq_mellin",
+  "PhysProof.ZetaRealAxisNegative.locallyIntegrable_fractWeight",
+  "PhysProof.ZetaRealAxisNegative.fractWeight_isBigO_atTop",
+  "PhysProof.ZetaRealAxisNegative.fractWeight_isBigO_nhdsGT",
+  "PhysProof.ZetaRealAxisNegative.differentiableAt_termTSumC",
+  "PhysProof.ZetaRealAxisNegative.analyticOnNhd_termTSumC",
+  "PhysProof.ZetaRealAxisNegative.integrableOn_fract_mul_cpow",
+  "PhysProof.ZetaRealAxisNegative.natFloor_eq_sub_fract",
+  "PhysProof.ZetaRealAxisNegative.integral_Ioi_one_cpow_neg",
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_eq_of_one_lt_re",
+  "PhysProof.ZetaRealAxisNegative.riemannZeta₀_eq_one_sub_mul_termTSumC",
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_eq_inv_sub_add_one_sub_mul_termTSumC",
+  "PhysProof.ZetaRealAxisNegative.termTSumR_nonneg",
+  "PhysProof.ZetaRealAxisNegative.termTSumC_ofReal",
+  "PhysProof.ZetaRealAxisNegative.integrableOn_fract_mul_rpow",
+  "PhysProof.ZetaRealAxisNegative.intervalIntegral_fract_eq_term",
+  "PhysProof.ZetaRealAxisNegative.hasSum_term_termTSumR",
+  "PhysProof.ZetaRealAxisNegative.termTSumR_eq_termTSum",
+  "PhysProof.ZetaRealAxisNegative.termTSumC_ofReal_eq_termTSum",
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_ofReal_eq",
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_ofReal_eq_termTSumR",
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_re_le_of_mem_Ioo",
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_neg_of_mem_Ioo",
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_ofReal_lt_zero_of_mem_Ioo",
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_neg_of_mem_Ico",
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_ne_zero_of_real_mem_Ioo",
+  "PhysProof.ZetaRealAxisNegative.riemannZeta_ofReal_ne_zero_of_nonneg",
+  "PhysProof.ZetaRealAxisNegative.im_ne_zero_of_riemannZeta_eq_zero",
+  "PhysProof.ZetaRealAxisNegative.negativity_fails_above_one",
+  "PhysProof.ZetaRealAxisNegative.negativity_fails_at_neg_two",
+  "PhysProof.ZetaRealAxisNegative.identity_fails_at_zero",
+  "PhysProof.ZetaRealAxisNegative.identity_fails_at_one"
+ ],
+ "root_import": "PhysProof.Analysis.ComplexAnalysis.ZetaRealAxisNegative",
+ "targets_status": {
+  "termTSumC complex extension of ZetaAsymptotics.termTSum, analytic on {Re s > 0}": "proved: termTSumC, differentiableAt_termTSumC, analyticOnNhd_termTSumC, termTSumC_ofReal_eq_termTSum (sigma > 0). Built as a Mellin transform of 1_{t>1} frac(t), not as a termwise series; equality with Mathlib's series is proved for every real sigma > 0.",
+  "riemannZeta_eq_inv_sub_add_one_sub_mul_termTSumC": "proved, hypotheses 0 < re s and s != 1 (both shown necessary by controls)",
+  "riemannZeta_ofReal_eq": "proved for all real 0 < sigma, sigma != 1 (stated with Mathlib's termTSum; riemannZeta_ofReal_eq_termTSumR states it with the integral)",
+  "riemannZeta_neg_of_mem_Ioo": "proved (re < 0 and im = 0); plus riemannZeta_re_le_of_mem_Ioo (re <= sigma/(sigma-1)), riemannZeta_ofReal_lt_zero_of_mem_Ioo (ComplexOrder form), riemannZeta_neg_of_mem_Ico ([0,1))",
+  "riemannZeta_ne_zero_of_real_mem_Ioo": "proved; plus riemannZeta_ofReal_ne_zero_of_nonneg (all real sigma >= 0, the part sigma >= 1 from Mathlib)",
+  "nontrivial zeros have im != 0": "proved over Mathlib's riemannZeta as im_ne_zero_of_riemannZeta_eq_zero with the weaker hypothesis 0 <= re s (re s < 1 not needed). Optional NontrivialZetaZero.im_ne_zero bridge NOT added: it belongs in PhysProof/Targets/RiemannHypothesis.lean (outside owned paths; that file imports all of Mathlib). It is the one-liner im_ne_zero_of_riemannZeta_eq_zero z.isZero z.re_pos.le."
+ },
+ "limitations": [
+  "Nothing is proved about zeros off the real axis; nothing toward the Riemann hypothesis beyond excluding real zeros with re s >= 0.",
+  "Negativity on (-2, 0) is classical (functional equation) and is not proved here; the module covers [0, 1) only.",
+  "The bound (zeta sigma).re <= sigma/(sigma-1) is proved non-strict; strictness (termTSumR sigma > 0) is true but not proved.",
+  "termTSumC s for re s <= 0 is the Bochner value of a non-integrable integrand (junk); no statement is made there, and the continuation identity is claimed only on re s > 0, s != 1.",
+  "The NontrivialZetaZero bridge is left to the integrator or a follow-up in Targets/RiemannHypothesis.lean (outside owned paths).",
+  "The scouts' plan (termwise holomorphy of a series of parametric interval integrals) was not followed; the Mellin route replaces it. Mathlib's ZetaAsymptotics.termTSum is connected by the proved equality termTSumR_eq_termTSum for sigma > 0."
+ ],
+ "uncertainty": "Low for the kernel content: all 38 declarations elaborate sorry-free against main's build (base 1b787c6a0) with assert_pure_kernel guards, and the identity theorem, Abel summation and Mellin holomorphy are Mathlib lemmas applied with all side conditions discharged. Soundness of the check depends on main's oleans matching origin/main at check time (lean-check.sh caveat). Duplication: grep of Mathlib 9d581dff (riemannZeta with neg/lt_zero/sign patterns) and of /home/mischa/projects/PhysProof/PhysProof (riemannZeta, ZetaAsymptotics, termTSum) found no sign result for zeta on (0,1) and no prior in-tree continuation of termTSum. The numerical value zeta(1/2) ~ -1.4604 in the docstring is cited, not derived.",
+ "events_emitted": 11
+}
