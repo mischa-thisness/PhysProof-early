@@ -21,10 +21,11 @@ META evidence about the four Mathlib-debt placeholder pairs of
 
 `GlobHypSpacetime` (line 151) uses the first two as default proofs of its fields, and
 `LocMorphism` (line 202) uses the last two. None of the four opaques takes a metric, a
-causal order or a topology as an argument. So no definition of any of them can mention
-the causal structure that the tree attaches to a spacetime (`CausalOrderOn`,
-`CausalGlobHyp.order`). This file shows that this blindness is fatal for each textbook
-reading, on spacetimes and maps that are already in the tree.
+causal order or a topology as an argument. So a definition of any of them cannot refer to
+the particular causal structure that the tree attaches to a spacetime (`CausalOrderOn`,
+`CausalGlobHyp.order`). It can only ignore that structure or quantify over all choices of
+it. This file shows that this blindness is fatal for each textbook reading, on spacetimes
+and maps that are already in the tree.
 
 Every result has the form "every reading that entails X is refuted", never "the axiom is
 false". With the opaques left opaque, the environment has the model in which each opaque is
@@ -61,7 +62,11 @@ axiom list with `#guard_msgs` on `#print axioms`.
   predicate `P` on maps into `minkowskiGlobHyp` can both entail causal convexity of the image
   and hold on every injective map, which is what the axiom asserts. Its only project axioms
   are the two `GlobHypSpacetime` ones. `causallyConvexM_convexityReading_false` is the
-  instance at the opaque (it adds `CausallyConvexM.placeholder`).
+  instance at the opaque (it adds `CausallyConvexM.placeholder`). Also: the in-tree
+  `CausalEmbedding.regionEmbed pairAB` preserves and reflects the order, and its image is
+  still not causally convex (`causalEmbedding_reflects_but_image_not_convex`). So order
+  reflection, which `LCQFTCausalLocality` calls the "shadow" of convexity, is strictly
+  weaker than convexity.
 * **Part C (`PreservesOrientationM`, time orientation).** `x ↦ -x` reverses
   `MinkowskiPrecedes` for every pair (`neg_precedes_iff`, PK). It is an injective Lorentz map
   (in-tree `isLorentzMap_neg`), hence a `LocMorphism` (`negMorphism`) and an in-tree-typed
@@ -275,6 +280,23 @@ theorem pairEmbed_image_not_causallyConvex :
   rw [pairEmbed_range]
   exact pairAB_not_causallyConvex
 
+/-- **Order reflection does not give causal convexity.** The in-tree causal embedding
+`CausalEmbedding.regionEmbed pairAB` (`LCQFTCausalLocality`) preserves and reflects the
+causal order, which that file's docstring calls "the order-theoretic shadow of causal
+convexity". Its image `{0, e₀}` is still not causally convex in `CausalGlobHyp.mink`'s
+order. So the shadow is strictly weaker than convexity. This does not contradict the
+docstring, which claims no equivalence. -/
+theorem causalEmbedding_reflects_but_image_not_convex :
+    (∀ x y, CausalGlobHyp.mink.Prec ((CausalEmbedding.regionEmbed pairAB).map x)
+        ((CausalEmbedding.regionEmbed pairAB).map y) →
+      (CausalGlobHyp.region pairAB).Prec x y) ∧
+    ¬ @IsCausallyConvex CausalGlobHyp.mink.carrier CausalGlobHyp.mink.order
+        (Set.range (CausalEmbedding.regionEmbed pairAB).map) := by
+  refine ⟨(CausalEmbedding.regionEmbed pairAB).reflect_prec, ?_⟩
+  have hr : Set.range (CausalEmbedding.regionEmbed pairAB).map = pairAB := Subtype.range_val
+  rw [hr]
+  exact pairAB_not_causallyConvex
+
 /-- Existential packaging: some `LocMorphism` into Minkowski space carries
 `CausallyConvexM` and has a causally non-convex image. -/
 theorem exists_locMorphism_causallyConvexM_not_causallyConvex :
@@ -368,9 +390,10 @@ theorem negMorphism_isLorentzMap : IsLorentzMap negMorphism.map :=
   isLorentzMap_neg
 
 /-- Minkowski space as an in-tree `LorentzianGlobHypSpacetime`: squared interval
-`σ(x, y) = ⟪x - y, x - y⟫`, signature `(-,+,+,+)`, negative for timelike separation. The tree
-has no such object yet. It is built here so that the isometric companion
-`IsometricLocMorphism` can be tested. -/
+`σ(x, y) = ⟪x - y, x - y⟫`, signature `(-,+,+,+)`, negative for timelike separation. The
+tree's only `LorentzianGlobHypSpacetime` is the one-dimensional `timelikeLine`. This one is
+built here so that the isometric companion `IsometricLocMorphism` can be tested on
+Minkowski space. -/
 abbrev minkLorentzian : LorentzianGlobHypSpacetime.{0} where
   toGlobHypSpacetime := minkowskiGlobHyp
   interval x y := lorentzInner (x - y) (x - y)
@@ -1047,6 +1070,18 @@ info: 'PhysProof.S1063LCQFTReadings.exists_locMorphism_causallyConvexM_not_causa
 -/
 #guard_msgs in
 #print axioms PhysProof.S1063LCQFTReadings.exists_locMorphism_causallyConvexM_not_causallyConvex
+
+/--
+info: 'PhysProof.S1063LCQFTReadings.causalEmbedding_reflects_but_image_not_convex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+-/
+#guard_msgs in
+#print axioms PhysProof.S1063LCQFTReadings.causalEmbedding_reflects_but_image_not_convex
 
 /--
 info: 'PhysProof.S1063LCQFTReadings.convexityReading_not_universal' depends on axioms: [propext,
