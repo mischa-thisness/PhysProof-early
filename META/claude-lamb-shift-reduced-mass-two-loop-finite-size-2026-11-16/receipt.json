@@ -1,0 +1,620 @@
+{
+ "task": "claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
+   "sha256": "129f96a866cf37b8d77c4f8b826019ab6ef8070ba48344ad386f99f321f4541b",
+   "lines": 975
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings (0 matches for error|warning); output is the #check lines only. Last lines:\nPhysProof.lambShiftRecoilTwoLoopTest_consistent : TestablePrediction.isConsistent\nPhysProof.lamb_infinite_mass_two_term_band_refuted :\n  ¬lamb_shift_2s_2p.consistentWith (Set.Icc (10590337 / 10 ^ 4) (10596342 / 10 ^ 4))"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean --olean",
+   "exit_code": 0,
+   "output_tail": "olean written to the worker overlay (used by the axiom report and mutant files below)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 .scratch-work/AxiomsReport.lean  (untracked scratch: imports the module, #print axioms for all 40 theorems, plus a deliberate sorry theorem guarded by assert_pure_kernel)",
+   "exit_code": 1,
+   "output_tail": "40/40 theorems: [propext, Classical.choice, Quot.sound]. The only error is the planted control:\n.scratch-work/AxiomsReport.lean:44:0: error: assert_pure_kernel failed: 'bogusSorryCheck' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 .scratch-work/LambMutants.lean  (untracked scratch: 7 false claims, each proved with the pattern the true claim uses)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/LambMutants.lean:19:11: error: linarith failed to find a contradiction\n.scratch-work/LambMutants.lean:27:2: error: linarith failed to find a contradiction\n.scratch-work/LambMutants.lean:34:2: error: linarith failed to find a contradiction\n.scratch-work/LambMutants.lean:40:31: error: linarith failed to find a contradiction\n.scratch-work/LambMutants.lean:46:2: error: unsolved goals\n.scratch-work/LambMutants.lean:54:2: error: linarith failed to find a contradiction\n.scratch-work/LambMutants.lean:60:31: error: linarith failed to find a contradiction"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 .scratch-work/LambMutantNegations.lean  (negations of mutants M1-M3 proved from the module's theorems)",
+   "exit_code": 0,
+   "output_tail": "'M1_neg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'M2_neg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'M3_neg' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "python3 scripts/check-module-header.py --dir <scratch copy of the module> --json <scratch>",
+   "exit_code": 0,
+   "output_tail": "PRESENT (no ABSENT / PRESENT_LATE / PRESENT_PARTIAL); first run reported missing=why_matters, fixed in commit 8c7d106bb"
+  },
+  {
+   "command": "python3 scripts/lint-name-claim.py --root <scratch copy> --json",
+   "exit_code": 0,
+   "output_tail": "files_scanned 1, total_findings 0"
+  },
+  {
+   "command": "python3 -I -c 'import scripts/generate-validation-omnibus.py as module; scan()' (in-process, writes nothing)",
+   "exit_code": 0,
+   "output_tail": "predictions: lambShiftRecoilTwoLoopTest_consistent (alpha LambShiftRecoilTwoLoopTest), lambShiftRecoilTwoLoopQedTest_consistent (alpha LambShiftRecoilTwoLoopQedTest), skipped None; refutations: lamb_infinite_mass_two_term_band_refuted (lamb_shift_2s_2p, bound (Set.Icc (10590337 / 10 ^ 4 : ℝ) (10596342 / 10 ^ 4)))"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean  (repair round)",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; output is the #check lines only (re-run after the repair edits)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean --olean  (repair round)",
+   "exit_code": 0,
+   "output_tail": "olean rewritten in the worker overlay; used by the axiom report and mutant files below"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 .scratch-work/AxiomsReport.lean  (repair round: 41 #print axioms, plus the planted sorry control)",
+   "exit_code": 1,
+   "output_tail": "41/41 theorems: [propext, Classical.choice, Quot.sound] (new: PhysProof.bezginov2019_interval_in_band; lamb_recoil_two_loop_decomposition re-checked with its four added conjuncts). Only error is the planted control: assert_pure_kernel failed: 'bogusSorryCheck' depends on non-standard axiom(s) [sorryAx]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 .scratch-work/LambRepairMutants.lean  (repair round: 3 false claims, each proved with the pattern the true claim uses)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/LambRepairMutants.lean:12:28: error: unsolved goals ⊢ False\n.scratch-work/LambRepairMutants.lean:19:2: error: linarith failed to find a contradiction (h1 : 13818/10^5 < finiteSize2SAt r, h2 : finiteSize2SAt r < 13819/10^5, a : finiteSize2SAt r ≤ 1382/10^4)\n.scratch-work/LambRepairMutants.lean:26:2: error: linarith failed to find a contradiction"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 .scratch-work/LambRepairNegations.lean  (negations of R1-R3 proved)",
+   "exit_code": 0,
+   "output_tail": "'R1_neg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R2_neg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'R3_neg' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 .scratch-work/LambMutants.lean and LambMutantNegations.lean  (repair round re-run against the new olean)",
+   "exit_code": 1,
+   "output_tail": "same 7 mutant failures at the same lines (19, 27, 34, 40, 46, 54, 60); M1_neg-M3_neg still proved with standard axioms"
+  },
+  {
+   "command": "python3 scripts/check-module-header.py --dir .scratch-work/hdrdir2/PhysProof --json .scratch-work/hdr2.json --gate -v  (scratch copy; the tracked report is not touched)",
+   "exit_code": 0,
+   "output_tail": "CONFORMING 1 (100.0%); --gate: 0 non-conforming file(s)"
+  },
+  {
+   "command": "python3 scripts/lint-name-claim.py --root .scratch-work/hdrdir2 --json",
+   "exit_code": 0,
+   "output_tail": "files_scanned 1, total_findings 0"
+  },
+  {
+   "command": "python3 -I (in-process) scripts/generate-validation-omnibus.py scan()  (repair round; writes nothing)",
+   "exit_code": 0,
+   "output_tail": "predictions: lambShiftRecoilTwoLoopTest_consistent, lambShiftRecoilTwoLoopQedTest_consistent (namespace PhysProof, skipped None); refutations: lamb_infinite_mass_two_term_band_refuted. bezginov2019_interval_in_band is not picked up as a registry row (it is a plain subset theorem)."
+  },
+  {
+   "command": "python3 .scratch-work/budget.py  (outside-kernel omitted-term budget from CODATA 2010 eqs. 26-80, Tables VI-X)",
+   "exit_code": 0,
+   "output_tail": "Salpeter +0.35837, SE6 -0.39015, VP6 -0.01113, B50 -0.03711, ER (Za)^6 recoil -0.00140, Barker-Glover -0.00216, radiative recoil -0.00154, B6x +0.00136, muon+had VP -0.00106, nucleus SE +0.00058, finite-size higher +0.00007, polarizability -0.00001; net -0.08417; derived+net - QED = +0.0103. Radiative recoil with 448/135 instead of eq. 79's 448/27: -2.5e-5. Finite size at r_p 0.862 fm: +0.00707 MHz vs 0.84075 fm."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean  (review round 2)",
+   "exit_code": 0,
+   "output_tail": "0 matches for error|warning in 22 output lines; the output is the #check lines only. Last lines:\nPhysProof.LambShiftRecoilTwoLoop.lamb_recoil_two_loop_gap_matches_derived :\n  3 / 2 < lamb_w6_twoTerm2S2P_MHz - ↑lamb_shift_qed_prediction.value ∧\n    lamb_w6_twoTerm2S2P_MHz - ↑lamb_shift_qed_prediction.value < 1502 / 1000 ∧\n      94 / 1000 < lambShiftRecoilTwoLoop_MHz - ↑lamb_shift_qed_prediction.value ∧\n        lambShiftRecoilTwoLoop_MHz - ↑lamb_shift_qed_prediction.value < 95 / 1000 ∧\n          82 / 1000 < lambShiftRecoilTwoLoop_MHz - ↑lamb_shift_2s_2p.value ∧\n            lambShiftRecoilTwoLoop_MHz - ↑lamb_shift_2s_2p.value < 83 / 1000\nPhysProof.lambShiftRecoilTwoLoopTest_consistent : TestablePrediction.isConsistent\nPhysProof.lamb_infinite_mass_two_term_band_refuted :\n  ¬lamb_shift_2s_2p.consistentWith (Set.Icc (10590337 / 10 ^ 4) (10596342 / 10 ^ 4))"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean --olean  (review round 2)",
+   "exit_code": 0,
+   "output_tail": "no output (0 matches for error|warning); olean rewritten in the worker overlay for the axiom report and mutants below"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 .scratch-work/AxiomsReport.lean  (review round 2: 41 #print axioms, plus the planted sorry control)",
+   "exit_code": 1,
+   "output_tail": "41/41 theorems: [propext, Classical.choice, Quot.sound], parsed from the (line-wrapped) output; lamb_recoil_two_loop_gap_matches_derived re-checked with its new signed conjuncts. The only diagnostics are the planted control: AxiomsReport.lean:44:8: warning: declaration uses `sorry`; AxiomsReport.lean:45:0: error: assert_pure_kernel failed: 'bogusSorryCheck' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16 .scratch-work/LambRound2Mutants.lean  (review round 2: 3 false claims drawn from the strengthened statement, plus the old |.| < 0.1 conclusions recovered from it)",
+   "exit_code": 1,
+   "output_tail": "LambRound2Mutants.lean:7:2: error: linarith failed to find a contradiction (S1: derived below QED)\nLambRound2Mutants.lean:12:2: error: linarith failed to find a contradiction (S2: QED residual above 0.095)\nLambRound2Mutants.lean:17:2: error: linarith failed to find a contradiction (S3: LP residual above 0.094)\n'S_old_abs' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "python3 scripts/check-module-header.py --dir .scratch-work/hdrdir3/PhysProof --json .scratch-work/hdr3.json --gate -v  (scratch copy of the round-2 module; the tracked report is not touched)",
+   "exit_code": 0,
+   "output_tail": "--gate: 0 non-conforming file(s)"
+  },
+  {
+   "command": "python3 scripts/lint-name-claim.py --root .scratch-work/hdrdir3 --json",
+   "exit_code": 0,
+   "output_tail": "files_scanned 1, total_findings 0"
+  }
+ ],
+ "axioms": {
+  "PhysProof.LambShiftRecoilTwoLoop.reducedMassRatio_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.reducedMassRatio_matches_hydrogenSpectrum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.log_invReducedMass_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.log_alphaInv_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.pi_sq_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.lambShiftLeadingOrder_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.oneLoopUnit_eq_codata": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.bbf_eq_codata": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.comptonBar_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.oneLoop2SAt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.oneLoop2P12At_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.twoTerm_at_infinite_mass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.b40P12_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.b40S_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.b40S_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.b40P12_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.twoLoopUnit_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.finiteSizeUnit_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.oneLoop2S_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.oneLoop2P12_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.bbf2S_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.twoLoopSplitting_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.finiteSize2S_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.twoTerm_infinite_mass_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.lambShiftRecoilTwoLoop_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.lambShiftRecoilTwoLoop_vs_qed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.lambShiftRecoilTwoLoop_vs_lundeenPipkin": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.lambShiftRecoilTwoLoop_vs_bezginov2019": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.lamb_recoil_two_loop_gap_matches_derived": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.lamb_recoil_two_loop_decomposition": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.control_residual_exceeds_nine_hundredths": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.control_infinite_mass_with_b40_finite_size_misses": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.control_b40_finite_size_unresolved_at_tolerance": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.control_magnetic_moment_prescription": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.LambShiftRecoilTwoLoop.control_log_argument_piece": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.lambShiftRecoilTwoLoopTest_consistent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.lambShiftRecoilTwoLoopQedTest_consistent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.lamb_recoil_two_loop_band_matches_derived": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.lamb_infinite_mass_two_term_band_refuted": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.lamb_infinite_mass_band_matches_derived": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.bezginov2019_interval_in_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "control_residual_exceeds_nine_hundredths",
+   "kind": "kernel theorem (negation of an over-claim)",
+   "expected": "¬ |derived − QED| < 0.09 proved",
+   "observed": "proved; standard axioms"
+  },
+  {
+   "name": "control_infinite_mass_with_b40_finite_size_misses",
+   "kind": "kernel theorem (drop the reduced-mass factors)",
+   "expected": "lambShiftAt 1 − QED > 1.7 MHz",
+   "observed": "proved; the reduced-mass factors are what close the gap"
+  },
+  {
+   "name": "control_b40_finite_size_unresolved_at_tolerance",
+   "kind": "kernel theorem (honesty control on the tolerance)",
+   "expected": "value without B40 and proton size also within 0.3 MHz of QED and LP; QED − it ∈ (0.144, 0.146)",
+   "observed": "proved; the 0.3 MHz registry bands do not test B40 or r_p"
+  },
+  {
+   "name": "control_magnetic_moment_prescription",
+   "kind": "kernel theorem (size of the r^2 vs r^3 choice)",
+   "expected": "C(r²−r³)/8 ∈ (0.0092, 0.00922) MHz",
+   "observed": "proved; 9x the 0.001 MHz window"
+  },
+  {
+   "name": "control_log_argument_piece",
+   "kind": "kernel theorem (size of the m_e/m_r log argument)",
+   "expected": "r³ C ln r⁻¹ ∈ (0.0737, 0.0738) MHz",
+   "observed": "proved"
+  },
+  {
+   "name": "lamb_infinite_mass_two_term_band_refuted",
+   "kind": "kernel refutation (same 0.3 MHz band around the infinite-mass value)",
+   "expected": "¬ lamb_shift_2s_2p.consistentWith [1059.0337, 1059.6342]",
+   "observed": "proved"
+  },
+  {
+   "name": "M1 magnetic term scaled by r^3, same window (1057.927 <)",
+   "kind": "mutant (must fail)",
+   "expected": "linarith fails; negation M1_neg provable",
+   "observed": ".scratch-work/LambMutants.lean:19:11: error: linarith failed to find a contradiction; M1_neg proved (standard axioms)"
+  },
+  {
+   "name": "M2 log argument (Za)^-2 instead of (m_e/m_r)(Za)^-2, same window",
+   "kind": "mutant (must fail)",
+   "expected": "linarith fails; negation provable",
+   "observed": ".scratch-work/LambMutants.lean:27:2: error: linarith failed to find a contradiction; M2_neg proved"
+  },
+  {
+   "name": "M3 B40 sign flipped, same window",
+   "kind": "mutant (must fail)",
+   "expected": "linarith fails; negation provable",
+   "observed": ".scratch-work/LambMutants.lean:34:2: error: linarith failed to find a contradiction; M3_neg proved"
+  },
+  {
+   "name": "M4 |derived − QED| < 0.09",
+   "kind": "mutant (tighter tolerance, must fail)",
+   "expected": "linarith fails on the upper side; negation is control_residual_exceeds_nine_hundredths",
+   "observed": ".scratch-work/LambMutants.lean:40:31: error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "M5 Lundeen–Pipkin consistent with the infinite-mass 0.3 MHz band",
+   "kind": "mutant (must fail)",
+   "expected": "lower-edge goal reduces to False",
+   "observed": ".scratch-work/LambMutants.lean:46:2: error: unsolved goals (case hlo ⊢ False)"
+  },
+  {
+   "name": "M6 the 0.3 MHz band resolves B40 + proton size",
+   "kind": "mutant (must fail)",
+   "expected": "linarith fails; negation is control_b40_finite_size_unresolved_at_tolerance",
+   "observed": ".scratch-work/LambMutants.lean:54:2: error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "M7 infinite proton mass within 0.3 MHz of QED",
+   "kind": "mutant (must fail)",
+   "expected": "linarith fails; negation is control_infinite_mass_with_b40_finite_size_misses",
+   "observed": ".scratch-work/LambMutants.lean:60:31: error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "planted sorry under assert_pure_kernel",
+   "kind": "guard self-test",
+   "expected": "assert_pure_kernel rejects sorryAx",
+   "observed": "assert_pure_kernel failed: 'bogusSorryCheck' depends on non-standard axiom(s) [sorryAx]"
+  },
+  {
+   "name": "R1 Bezginov 2019 interval inside a narrower band, derived ± 0.09 MHz",
+   "kind": "mutant (must fail; repair round)",
+   "expected": "lower-edge goal reduces to False (1057.837 > 1057.8266); negation R1_neg provable",
+   "observed": ".scratch-work/LambRepairMutants.lean:12:28: error: unsolved goals ⊢ False; R1_neg proved (standard axioms)"
+  },
+  {
+   "name": "R2 proton-size piece of the strengthened decomposition claimed above 0.1382 MHz",
+   "kind": "mutant (must fail; repair round)",
+   "expected": "linarith fails from the decomposition's own bracket (0.13818, 0.13819); negation provable",
+   "observed": ".scratch-work/LambRepairMutants.lean:19:2: error: linarith failed to find a contradiction; R2_neg proved. (A first draft failed on a projection type error instead; it was fixed so the failure is the false claim.)"
+  },
+  {
+   "name": "R3 residual below 0.09 MHz against a same-r_p QED reference (QED - 0.0071)",
+   "kind": "mutant (must fail; repair round)",
+   "expected": "linarith fails: the same-r_p residual is larger, not smaller; negation provable",
+   "observed": ".scratch-work/LambRepairMutants.lean:26:2: error: linarith failed to find a contradiction; R3_neg proved"
+  },
+  {
+   "name": "S1 derived splitting below the Eides 2001 value",
+   "kind": "mutant (must fail; review round 2)",
+   "expected": "linarith fails from the strengthened statement's signed conjuncts",
+   "observed": ".scratch-work/LambRound2Mutants.lean:7:2: error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "S2 QED residual above 0.095 MHz",
+   "kind": "mutant (must fail; review round 2)",
+   "expected": "linarith fails",
+   "observed": ".scratch-work/LambRound2Mutants.lean:12:2: error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "S3 Lundeen–Pipkin residual above 0.094 MHz (the QED window)",
+   "kind": "mutant (must fail; review round 2)",
+   "expected": "linarith fails",
+   "observed": ".scratch-work/LambRound2Mutants.lean:17:2: error: linarith failed to find a contradiction"
+  }
+ ],
+ "declarations": [
+  "PhysProof.LambShiftRecoilTwoLoop.protonElectronMassRatio",
+  "PhysProof.LambShiftRecoilTwoLoop.reducedMassRatio",
+  "PhysProof.LambShiftRecoilTwoLoop.reducedMassRatio_eq",
+  "PhysProof.LambShiftRecoilTwoLoop.reducedMassRatio_matches_hydrogenSpectrum",
+  "PhysProof.LambShiftRecoilTwoLoop.log_invReducedMass_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.log_alphaInv_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.pi_sq_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.alphaLamb",
+  "PhysProof.LambShiftRecoilTwoLoop.rydbergFreq_MHz",
+  "PhysProof.LambShiftRecoilTwoLoop.electronRestFreq_MHz",
+  "PhysProof.LambShiftRecoilTwoLoop.oneLoopUnit_MHz",
+  "PhysProof.LambShiftRecoilTwoLoop.lambShiftLeadingOrder_eq",
+  "PhysProof.LambShiftRecoilTwoLoop.oneLoopUnit_eq_codata",
+  "PhysProof.LambShiftRecoilTwoLoop.bbf_eq_codata",
+  "PhysProof.LambShiftRecoilTwoLoop.twoLoopUnit_MHz",
+  "PhysProof.LambShiftRecoilTwoLoop.comptonBar_m",
+  "PhysProof.LambShiftRecoilTwoLoop.protonRadius_m",
+  "PhysProof.LambShiftRecoilTwoLoop.comptonBar_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.oneLoop2SAt",
+  "PhysProof.LambShiftRecoilTwoLoop.oneLoop2P12At",
+  "PhysProof.LambShiftRecoilTwoLoop.bbf2SAt",
+  "PhysProof.LambShiftRecoilTwoLoop.b40S",
+  "PhysProof.LambShiftRecoilTwoLoop.b40P12",
+  "PhysProof.LambShiftRecoilTwoLoop.twoLoopSplittingAt",
+  "PhysProof.LambShiftRecoilTwoLoop.finiteSizeUnit_MHz",
+  "PhysProof.LambShiftRecoilTwoLoop.finiteSize2SAt",
+  "PhysProof.LambShiftRecoilTwoLoop.lambShiftAt",
+  "PhysProof.LambShiftRecoilTwoLoop.lambShiftRecoilTwoLoop_MHz",
+  "PhysProof.LambShiftRecoilTwoLoop.oneLoop2SAt_one",
+  "PhysProof.LambShiftRecoilTwoLoop.oneLoop2P12At_one",
+  "PhysProof.LambShiftRecoilTwoLoop.twoTerm_at_infinite_mass",
+  "PhysProof.LambShiftRecoilTwoLoop.b40P12_eq",
+  "PhysProof.LambShiftRecoilTwoLoop.b40S_eq",
+  "PhysProof.LambShiftRecoilTwoLoop.b40S_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.b40P12_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.twoLoopUnit_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.finiteSizeUnit_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.oneLoop2S_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.oneLoop2P12_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.bbf2S_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.twoLoopSplitting_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.finiteSize2S_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.twoTerm_infinite_mass_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.lambShiftRecoilTwoLoop_bracket",
+  "PhysProof.LambShiftRecoilTwoLoop.lambShiftRecoilTwoLoop_vs_qed",
+  "PhysProof.LambShiftRecoilTwoLoop.lambShiftRecoilTwoLoop_vs_lundeenPipkin",
+  "PhysProof.LambShiftRecoilTwoLoop.lambShiftRecoilTwoLoop_vs_bezginov2019",
+  "PhysProof.LambShiftRecoilTwoLoop.lamb_recoil_two_loop_gap_matches_derived",
+  "PhysProof.LambShiftRecoilTwoLoop.lamb_recoil_two_loop_decomposition",
+  "PhysProof.LambShiftRecoilTwoLoop.control_residual_exceeds_nine_hundredths",
+  "PhysProof.LambShiftRecoilTwoLoop.control_infinite_mass_with_b40_finite_size_misses",
+  "PhysProof.LambShiftRecoilTwoLoop.control_b40_finite_size_unresolved_at_tolerance",
+  "PhysProof.LambShiftRecoilTwoLoop.control_magnetic_moment_prescription",
+  "PhysProof.LambShiftRecoilTwoLoop.control_log_argument_piece",
+  "PhysProof.LambShiftRecoilTwoLoopTest",
+  "instance PhysProof.TestablePrediction LambShiftRecoilTwoLoopTest",
+  "PhysProof.lambShiftRecoilTwoLoopTest_consistent",
+  "PhysProof.LambShiftRecoilTwoLoopQedTest",
+  "instance PhysProof.TestablePrediction LambShiftRecoilTwoLoopQedTest",
+  "PhysProof.lambShiftRecoilTwoLoopQedTest_consistent",
+  "PhysProof.lamb_recoil_two_loop_band_matches_derived",
+  "PhysProof.lamb_infinite_mass_two_term_band_refuted",
+  "PhysProof.lamb_infinite_mass_band_matches_derived",
+  "PhysProof.bezginov2019_interval_in_band"
+ ],
+ "root_import": "PhysProof.Validation.ParticlePhysics.LambShiftRecoilTwoLoop",
+ "results": {
+  "derived_MHz": "(1057.927, 1057.928)",
+  "minus_QED_Eides2001": "(0.094, 0.095)",
+  "minus_LundeenPipkin1981": "(0.082, 0.083)",
+  "minus_Bezginov2019_central": "(0.097, 0.099) (plain literal 1057.8298, not a Measurement row)",
+  "infinite_mass_two_term_minus_QED": "(1.500, 1.502)",
+  "reduced_mass_change": "(-1.647, -1.645)",
+  "B40_splitting": "(0.1013, 0.10131)",
+  "finite_size_2S": "(0.13818, 0.13819)",
+  "B40_S": "(0.53894, 0.53895)",
+  "B40_2P12": "(0.10949298, 0.10949301)",
+  "registry": "LambShiftRecoilTwoLoopTest (lamb_shift_2s_2p) and LambShiftRecoilTwoLoopQedTest (lamb_shift_qed_prediction), band Set.Icc 1057.627 1058.228 = derived window ± 0.3; refutation lamb_infinite_mass_two_term_band_refuted (in namespace PhysProof, so the omnibus scanner registers it)",
+  "gap_theorem": "lamb_recoil_two_loop_gap_matches_derived (review round 2): 1.5 < twoTerm − QED < 1.502, 0.094 < derived − QED < 0.095, 0.082 < derived − LP < 0.083, all signed"
+ },
+ "premise_check": {
+  "in_tree_search": "grep of PhysProof/ for B40, reduced-mass Lamb shift, finite-size Lamb term: none. HydrogenSpectrumTest.reducedMassFactor (m_r/m_e from MeV masses) exists and is cross-checked (agrees to 1e-14); HydrogenLikeLadderTest has a 1S Lamb band from a residual, not this computation.",
+  "formulas_verified_against": "CODATA 2010 (arXiv:1203.5425) text: self-energy reduced-mass sentence after eq. 44, VP after eq. 49, A40/A50 eq. 38, V40/V50 eq. 48, B40 eq. 54, finite size eqs. 73-74, Salpeter recoil eq. 28, G_SE table VI; CODATA 2006 (arXiv:0801.0028): B40 eq. 31 and the two-photon reduced-mass sentence. CODATA 2018 was not re-read.",
+  "item_claims": "'~1.5 MHz to ~0.1 MHz' holds (1.500-1.502 to 0.094-0.095). 'within <0.3 MHz' holds against QED, LP and Bezginov; < 0.1 MHz also holds against all three."
+ },
+ "limitations": [
+  "Bethe logarithms betheLog2S, betheLog2P are asserted inputs (Drake & Swainson 1990) from LambShiftTest.",
+  "Every coefficient formula (A40, A41, A50, V40, V50, B40, finite-size) and the reduced-mass prescription are cited from CODATA 2006/2010, not derived from QED; the kernel checks their arithmetic and which mass power multiplies which term.",
+  "Inputs: alpha^-1 = 137.035999 and R_inf c = 3289841960 MHz (LambShiftTest literals); m_p/m_e, R_inf (m^-1) and r_p from FundamentalConstantsTest (CODATA 2022). Input uncertainties are not propagated.",
+  "The +0.094 MHz residual is not a bound on omitted physics. Omitted terms on the 2S-2P1/2 splitting, evaluated outside the kernel from the CODATA 2010 formulas (.scratch-work/budget.py, not committed): Salpeter recoil +0.358, alpha(Z alpha)^6 self-energy -0.390, alpha(Z alpha)^6 VP -0.011, B50 -0.037, Barker-Glover -0.0022, radiative recoil (eq. 79, constant -448/27) -0.0015, (Z alpha)^6 recoil -0.0014, B6x +0.0014, muonic+hadronic VP -0.0011, nucleus self-energy +0.0006 MHz; C40, nuclear-size corrections incl. the 2P1/2 term, polarizability each < 0.001 MHz. Net -0.084 MHz; about 0.010 MHz of the residual is left unaccounted for and its source is not identified.",
+  "The Eides 2001 reference 1057.833 MHz was computed for r_p = 0.862(12) fm (Eides-Grotch-Shelyuto Table XX); this module uses 0.84075 fm, where the finite-size term is 0.0071 MHz smaller. Rescaled to the same r_p the QED value is about 1057.826 MHz, the residual about +0.101 MHz and the unaccounted part about 0.017 MHz: the input convention widens the remainder, it does not explain it.",
+  "At the 0.3 MHz registry tolerance, B40 and the proton-size term are not resolved (kernel control). The tolerance is a comparison band chosen in the work item before computation.",
+  "LambShiftRecoilTwoLoopTest uses lamb_shift_2s_2p, which carries the open s921 superseded-datum flag; bezginov2019_interval_in_band proves the 2019 interval also lies in the band, so the pass does not depend on the datum. No Measurement row is added for Bezginov 2019.",
+  "The 2P1/2 finite-size shift (order (Z alpha)^6, about 1e-6 MHz) is not included in the kernel value.",
+  "Integrator steps outside this worker's paths: add the root import to PhysProof.lean; regenerate Validation/Omnibus.lean (two consistency theorems and one refutation in namespace PhysProof); scripts/check-glossary-coverage.py --gate flags every new module as new-module-review until dashboard/src/data/glossary-coverage.json module_inventory lists it."
+ ],
+ "uncertainty": "The kernel results are exact interval statements. The omitted-term magnitudes in the docstrings and this receipt are my own evaluations of the cited CODATA 2010 formulas (Python, outside the kernel), checked this round against rendered pages 9 and 11-15 of arXiv:1203.5425; a slip there would change prose, not any theorem. B60(2S) = -66.2(19.7) carries a large uncertainty (about +-0.0002 MHz here), so B6x is uncertain at that level. The ~0.010 MHz unaccounted remainder is not explained; candidates I could not rule out are my own evaluation of the alpha(Z alpha)^6 self-energy (the largest omitted term) and differences between the 2001 and later theory at fixed r_p. The reduced-mass prescription is CODATA's leading-order treatment; the full recoil is not just these factors (that is what the omitted Salpeter and radiative-recoil terms are).",
+ "events_emitted": 12,
+ "repair_round": {
+  "reviewer_findings": [
+   {
+    "finding": "'Why this matters' and the @dashboard relevance line said LambShiftTest named a 1.5 MHz gap",
+    "verdict": "confirmed (grep: LambShiftTest's tightest two-term enclosure is [1054, 1061.5] MHz, lamb_w18_...)",
+    "fix": "both reworded to cite the [1054, 1061.5] enclosure and say twoTerm_infinite_mass_bracket pins the 1.500-1.502 MHz figure"
+   },
+   {
+    "finding": "twoTerm_infinite_mass_bracket docstring understated the existing record as [1050, 1065]",
+    "verdict": "confirmed",
+    "fix": "now cites the [1054, 1061.5] enclosure by name"
+   },
+   {
+    "finding": "lamb_recoil_two_loop_decomposition docstring credited it with B40 and proton-size brackets it did not state",
+    "verdict": "confirmed",
+    "fix": "statement strengthened: four conjuncts added (twoLoopSplitting in (0.1013, 0.10131), finiteSize2S in (0.13818, 0.13819)); docstring cites the source theorems"
+   },
+   {
+    "finding": "(a) radiative recoil should be ~-0.0002 MHz, not -0.002",
+    "verdict": "not confirmed: CODATA 2010 eq. 79 (rendered p. 15) has -448/27, not -448/135; with it the term is -0.00154 MHz (with the (2/3)pi Z alpha ln^2 term), so the earlier '-0.002' was right to one figure",
+    "fix": "sharpened to -0.0015 MHz and the -448/27 constant named"
+   },
+   {
+    "finding": "(b) the named terms leave ~0.01 MHz unexplained; the Eides r_p convention (+0.007 to +0.013) is a candidate",
+    "verdict": "first half confirmed (budget net -0.084 vs residual +0.094, 0.010 left); the r_p half has the wrong sign: Eides used 0.862 fm (Table XX), and a larger r_p raises the Lamb shift, so the same-r_p QED value is ~1057.826 and the remainder grows to ~0.017 MHz",
+    "fix": "'Where it breaks' now states the 0.010 MHz unaccounted remainder and a new bullet on the r_p convention with the correct sign; NARRATIVE, PLAIN and the dashboard desc no longer say the named terms make up the rest; the budget list adds the (Z alpha)^6 recoil, B6x, muonic/hadronic VP and nucleus self-energy terms"
+   },
+   {
+    "finding": "registry instance docstring did not disclose the s921 superseded-datum flag",
+    "verdict": "confirmed",
+    "fix": "docstring discloses the flag; new kernel theorem bezginov2019_interval_in_band shows the 2019 interval also lies in the band"
+   }
+  ],
+  "statements_weakened": "none; one statement strengthened (lamb_recoil_two_loop_decomposition) and one theorem added (bezginov2019_interval_in_band)"
+ },
+ "review_round_2": {
+  "base_head": "79137df4f86643ab7d7060913a999cc05de3528c",
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "lamb_recoil_two_loop_gap_matches_derived: the docstring headline said the gap shrinks to 0.094–0.095 MHz and the body said the new value sits less than 0.1 MHz 'above' both references, but the statement proved only |derived − QED| < 1/10 and |derived − LP| < 1/10 (no direction, no 0.094–0.095).",
+    "fix": "The reviewer's preferred fix. The last two conjuncts are replaced by the signed two-sided forms already proved in lambShiftRecoilTwoLoop_vs_qed and _vs_lundeenPipkin: 94/1000 < derived − QED < 95/1000 and 82/1000 < derived − LP < 83/1000, closed by h3 h4 h5 h6. The statement is strengthened, not weakened: the old |.| < 1/10 conclusions follow from it (S_old_abs in the round-2 mutant file, standard axioms). The docstring now names both windows and says all six bounds are signed; the 'Main results' bullet is updated to match. No other file names this theorem."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "(1) bezginov2019_interval_in_band's docstring ended 'as does Lundeen–Pipkin's', which this theorem does not state. (2) The last 'Where it breaks' bullet named only lambShiftRecoilTwoLoop_vs_bezginov2019 as using the Bezginov literal.",
+    "fix": "(1) '(lambShiftRecoilTwoLoopTest_consistent)' appended, naming the theorem that states it. (2) The bullet now names lambShiftRecoilTwoLoop_vs_bezginov2019 and bezginov2019_interval_in_band."
+   }
+  ],
+  "statements_changed": "one statement strengthened (lamb_recoil_two_loop_gap_matches_derived: two |.| < 1/10 conjuncts replaced by four signed bounds that imply them); none weakened; no new sorry",
+  "events": "no issue concerned a live-feed event; no correction emitted",
+  "commit_messages": "no issue concerned a pushed commit message"
+ }
+}
