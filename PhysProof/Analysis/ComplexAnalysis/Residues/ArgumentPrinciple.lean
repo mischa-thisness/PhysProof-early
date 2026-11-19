@@ -35,10 +35,10 @@ Rectangle facts:
 
 * `meromorphicOrderAt_ne_top_of_rectangleBorder`: the border hypothesis forces `ord_p f ≠ ⊤` at
   every `p ∈ R` (the rectangle is convex, hence preconnected, and its corner `z` lies on the
-  border). The "order `≠ ⊤`" hypothesis listed for this work item is therefore derived, not assumed.
+  border). No separate "order `≠ ⊤`" hypothesis is needed.
 * `finite_rectangle_inter_meromorphicOrderAt_ne_zero`: if the order is never `⊤` on `R`, then `f`
   has finitely many zeros and poles in `R` (`R` is compact; Mathlib's `MeromorphicOn.divisor` has
-  locally finite support). The finiteness hypothesis listed for this work item is also derived.
+  locally finite support). No separate finiteness hypothesis is needed.
 
 Main theorems, under `z.re ≤ w.re`, `z.im ≤ w.im`, `MeromorphicOn f (Rectangle z w)` and
 `∀ p ∈ RectangleBorder z w, meromorphicOrderAt f p = 0`:
@@ -60,10 +60,11 @@ Main theorems, under `z.re ≤ w.re`, `z.im ≤ w.im`, `MeromorphicOn f (Rectang
 ## The border hypothesis
 
 The hypothesis is `meromorphicOrderAt f p = 0` on the border, not `f p ≠ 0`. The two differ at
-removable singularities, where the junk value `f p` may be `0` while the order is `0`; the ported
-residue theorem passes through `toMeromorphicNFOn`, so such junk values do not change the
-integral. `MeromorphicOn f R` asks for `MeromorphicAt f p` at each `p ∈ R`, a condition on a
-neighbourhood of `p`. The hypothesis is needed: if it is dropped, the conclusion can fail
+removable singularities, where the junk value `f p` may be `0` while the order is `0`. The
+theorems hold whatever the junk values are: the ported residue theorem first replaces its
+integrand (here `logDeriv f`) by its meromorphic normal form `toMeromorphicNFOn`, which changes it
+only on a discrete set and leaves the boundary integral unchanged. `MeromorphicOn f R` asks for
+`MeromorphicAt f p` at each `p ∈ R`, a condition on a neighbourhood of `p`. The hypothesis is needed: if it is dropped, the conclusion can fail
 (control 7 below).
 
 ## Controls (end of file)
@@ -76,7 +77,7 @@ neighbourhood of `p`. The hypothesis is needed: if it is dropped, the conclusion
 3. `rectangleIntegral'_logDeriv_sq_square_ne_one`: the integral is not `1`, the number of distinct
    zeros, so multiplicity matters.
 4. `rectangleIntegral'_logDeriv_inv_square`: `f = 1/s` on the same square gives `-1`; a pole
-   counts negatively.
+   counts negatively (`rectangleIntegral'_logDeriv_inv_square_ne_one`: not `+1`).
 5. `not_hasSimplePolesOn_inv_sq` together with `residue_logDeriv_inv_sq`: `1/s²` does not have
    simple poles, while `logDeriv (1/s²)` does, with residue `-2` at the double pole.
 6. `cauchyIntegralFormula_rectangle_exp`: `exp` at `p = 0` on the square gives `exp 0 = 1`.
@@ -84,6 +85,8 @@ neighbourhood of `p`. The hypothesis is needed: if it is dropped, the conclusion
    the function `f = s` has its zero at the corner `0`, which is on the border, so the border
    hypothesis fails. `not_argumentPrinciple_without_border_hypothesis`: there, every other
    hypothesis holds and the conclusion of `rectangleIntegral'_logDeriv_eq_finsum_order` is false.
+   `not_forall_argumentPrinciple_without_border_hypothesis`: so the variant without the border
+   hypothesis is false as a universal statement.
    The integral is `1/4` (`rectangleIntegral'_logDeriv_id_corner`): the two edges through `0` meet
    the non-integrable `1/s`, so Lean's interval integrals give them `0`, and the other two edges
    contribute `iπ/2`, a quarter of `2πi`. The order sum is `1` (`finsum_order_id_corner`).
@@ -97,7 +100,7 @@ neighbourhood of `p`. The hypothesis is needed: if it is dropped, the conclusion
 * The integral is the ported `RectangleIntegral'` (four interval integrals of the boundary
   values), not a general contour integral.
 
-Every theorem is guarded by `assert_pure_kernel` at the end of the file.
+Every public declaration is guarded by `assert_pure_kernel` at the end of the file.
 -/
 
 noncomputable section
@@ -411,30 +414,30 @@ private lemma finsum_mem_eq_of_eq_zero_off {s : Set ℂ} {g : ℂ → ℂ} {a : 
     exact ⟨ha, hne⟩
 
 /-- `0` is in the interior of the square with corners `-1 - i`, `1 + i`. -/
-lemma square_mem_nhds_zero : Rectangle (-1 - I) (1 + I) ∈ 𝓝 (0 : ℂ) := by
+private lemma square_mem_nhds_zero : Rectangle (-1 - I) (1 + I) ∈ 𝓝 (0 : ℂ) := by
   rw [rectangle_mem_nhds_iff, mem_reProdIm]
   simp only [sub_re, neg_re, one_re, I_re, sub_zero, add_re, add_zero, sub_im, neg_im, one_im,
     I_im, add_im, zero_add, zero_re, zero_im]
   rw [uIoo_of_le (by norm_num), uIoo_of_le (by norm_num)]
   norm_num
 
-lemma zero_mem_square : (0 : ℂ) ∈ Rectangle (-1 - I) (1 + I) :=
+private lemma zero_mem_square : (0 : ℂ) ∈ Rectangle (-1 - I) (1 + I) :=
   mem_of_mem_nhds square_mem_nhds_zero
 
 /-- The border of the square with corners `-1 - i`, `1 + i` avoids `0`. -/
-lemma ne_zero_of_mem_squareBorder {p : ℂ} (hp : p ∈ RectangleBorder (-1 - I) (1 + I)) :
+private lemma ne_zero_of_mem_squareBorder {p : ℂ} (hp : p ∈ RectangleBorder (-1 - I) (1 + I)) :
     p ≠ 0 := by
   rintro rfl
   simp [RectangleBorder, mem_reProdIm] at hp
 
 /-- Control: the order of `s²` at `0` is `2`. -/
-lemma meromorphicOrderAt_sq_zero : meromorphicOrderAt (fun s : ℂ => s ^ 2) 0 = ((2 : ℤ) : WithTop ℤ) := by
+private lemma meromorphicOrderAt_sq_zero : meromorphicOrderAt (fun s : ℂ => s ^ 2) 0 = ((2 : ℤ) : WithTop ℤ) := by
   have h := meromorphicOrderAt_pow_id_sub_const (x := (0 : ℂ)) (n := 2)
   have he : ((· - (0 : ℂ)) ^ 2 : ℂ → ℂ) = fun s => s ^ 2 := by funext s; simp
   rw [he] at h; exact_mod_cast h
 
 /-- Control: the order of `s⁻¹` at `0` is `-1`. -/
-lemma meromorphicOrderAt_inv_zero : meromorphicOrderAt (fun s : ℂ => s⁻¹) 0 = ((-1 : ℤ) : WithTop ℤ) := by
+private lemma meromorphicOrderAt_inv_zero : meromorphicOrderAt (fun s : ℂ => s⁻¹) 0 = ((-1 : ℤ) : WithTop ℤ) := by
   have h := meromorphicOrderAt_zpow_id_sub_const (x := (0 : ℂ)) (n := -1)
   have he : ((· - (0 : ℂ)) ^ (-1 : ℤ) : ℂ → ℂ) = fun s => s⁻¹ := by funext s; simp
   rw [he] at h; exact_mod_cast h
@@ -476,6 +479,12 @@ theorem rectangleIntegral'_logDeriv_inv_square :
     finsum_mem_eq_of_eq_zero_off zero_mem_square (fun p _ hp => by simp [hord p hp]),
     meromorphicOrderAt_inv_zero, WithTop.untop₀_coe]
   norm_num
+
+/-- Control 4b (negative): the integral for `1/s` is not `1`, so a pole is not counted like a
+zero. -/
+theorem rectangleIntegral'_logDeriv_inv_square_ne_one :
+    RectangleIntegral' (logDeriv (fun s : ℂ => s⁻¹)) (-1 - I) (1 + I) ≠ 1 := by
+  rw [rectangleIntegral'_logDeriv_inv_square]; norm_num
 
 /-- Control 5a (negative): `1/s²` does not have simple poles: its order at `0` is `-2`. -/
 theorem not_hasSimplePolesOn_inv_sq : ¬ HasSimplePolesOn (fun s : ℂ => (s ^ 2)⁻¹) {0} := by
@@ -580,10 +589,22 @@ theorem not_argumentPrinciple_without_border_hypothesis :
   rw [rectangleIntegral'_logDeriv_id_corner, finsum_order_id_corner]
   norm_num
 
+/-- Control 7e (negative): the variant of `rectangleIntegral'_logDeriv_eq_finsum_order` without
+the border hypothesis is false as a statement about all meromorphic `f` and all rectangles;
+`f = s` on the square with corners `0`, `1 + i` refutes it. -/
+theorem not_forall_argumentPrinciple_without_border_hypothesis :
+    ¬ ∀ (f : ℂ → ℂ) (z w : ℂ), z.re ≤ w.re → z.im ≤ w.im → MeromorphicOn f (Rectangle z w) →
+      RectangleIntegral' (logDeriv f) z w =
+        ∑ᶠ p ∈ Rectangle z w, ((meromorphicOrderAt f p).untop₀ : ℂ) := by
+  intro h
+  obtain ⟨h1, h2, h3, h4⟩ := not_argumentPrinciple_without_border_hypothesis
+  exact h4 (h _ _ _ h1 h2 h3)
+
 end Controls
 
 /-! ## Kernel guards -/
 
+assert_pure_kernel logDeriv_eventuallyEq_zero_of_meromorphicOrderAt_eq_top
 assert_pure_kernel meromorphicOrderAt_logDeriv_eq_top
 assert_pure_kernel neg_one_le_meromorphicOrderAt_logDeriv
 assert_pure_kernel hasSimplePolesOn_logDeriv
@@ -605,6 +626,7 @@ assert_pure_kernel rectangleIntegral'_logDeriv_sq_square
 assert_pure_kernel rectangleIntegral'_logDeriv_sq_square_direct
 assert_pure_kernel rectangleIntegral'_logDeriv_sq_square_ne_one
 assert_pure_kernel rectangleIntegral'_logDeriv_inv_square
+assert_pure_kernel rectangleIntegral'_logDeriv_inv_square_ne_one
 assert_pure_kernel not_hasSimplePolesOn_inv_sq
 assert_pure_kernel residue_logDeriv_inv_sq
 assert_pure_kernel cauchyIntegralFormula_rectangle_exp
@@ -612,6 +634,7 @@ assert_pure_kernel not_border_order_zero_corner
 assert_pure_kernel rectangleIntegral'_logDeriv_id_corner
 assert_pure_kernel finsum_order_id_corner
 assert_pure_kernel not_argumentPrinciple_without_border_hypothesis
+assert_pure_kernel not_forall_argumentPrinciple_without_border_hypothesis
 
 #print axioms residue_logDeriv_eq_order
 #print axioms hasSimplePolesOn_logDeriv
