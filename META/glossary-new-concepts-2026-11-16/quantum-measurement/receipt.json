@@ -156,7 +156,7 @@
   {
    "command": "python3 META/glossary-new-concepts-2026-11-16/quantum-measurement/author-entries.py",
    "exit_code": 0,
-   "output_tail": "povm f2cf89a524db 88155abb831b\ntrace-distance-helstrom feaf255f767b cac51c64845f\nholevo-quantity 535aae70b067 b9e6ac9d45fa"
+   "output_tail": "fourier-transform dbe27d825c34 7c4aca705b79\nl2-function-space e9eef0a283e3 64f855911462\nstrong-operator-topology 12609612fb65 46c452a239b4"
   },
   {
    "command": "python3 META/glossary-new-concepts-2026-11-16/quantum-measurement/validate-fragments.py --main /home/mischa/projects/PhysProof",
@@ -280,7 +280,7 @@
   "The Lean-QuantumInfo dependency files were read from the main checkout's .lake/packages/quantumInfo directory with plain file reads; they are not hash-bound as review snapshots (snapshots must be repository files). Their identity is bound indirectly by the lake-manifest.json snapshot and their sha256 values are recorded in the review findings and re-checked by validate-fragments.py --main.",
   "External pages (Watrous, The Theory of Quantum Information, chapters 2, 3 and 5 as PDFs from cs.uwaterloo.ca, and three Wikipedia articles) were fetched on 2026-11-18 (local MST; 2026-11-19 UTC). The PDFs were read as rendered pages and pdftotext output; the Wikipedia pages through a summarizing fetch tool, so their quotations were not byte-compared. No DOI or arXiv identifier was written (validator check external-citations-fetched).",
   "Validation ran the repository's checkers on the base catalogue plus the fragments in a sparse worktree; build-glossary.py generation, make glossary-test and browser reader checks were not run (they write generated dashboard files outside the owned path).",
-  "Popup lengths (povm 1522, trace-distance-helstrom 1692, holevo-quantity 1607 characters) are within the catalogue maximum 1720 but above its 99th percentile 1500; shortening further would remove scope admissions (equal priors only, admitted upstream lemma, accessible information undefined, the hHolevo premise).",
+  "Popup lengths (povm 1522, trace-distance-helstrom 1692, holevo-quantity 1620 characters; an earlier live-feed code event quoted 1607 for holevo-quantity before the final wording fix) are within the catalogue maximum 1720 but above its 99th percentile 1500; shortening further would remove scope admissions (equal priors only, admitted upstream lemma, accessible information undefined, the hHolevo premise).",
   "Procedural: one read-only command, `git -C .lake/packages/quantumInfo rev-parse HEAD`, was run inside the main checkout's .lake directory while identifying the dependency revision, contrary to the never-run-git-in-.lake rule; it changed nothing and its answer (9eed7dc) is the lake-manifest.json pin used here. No other command touched .lake except plain reads and sha256sum.",
   "The audience event for the hard part was sent with type 'struggle', which emit.sh accepts with a deprecation warning (it prefers 'stuck' with a named blocker)."
  ],
