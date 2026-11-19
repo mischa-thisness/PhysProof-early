@@ -49,6 +49,23 @@
    "PhysProof.yang_mills_it_from_bit_of_hasMassGap",
    "PhysProof.ym_wightman_from_os"
   ],
+  "dependents_by_kind": {
+   "axiom": 1,
+   "def": 12,
+   "theorem": 30
+  },
+  "dependents_by_module": {
+   "PhysProof.Algebra.LieGroup.CompactSimple": 2,
+   "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity": 1,
+   "PhysProof.Physics.QFT.Axioms.CPTTheorem": 3,
+   "PhysProof.Physics.QFT.Axioms.Reconstruction": 1,
+   "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit": 4,
+   "PhysProof.Physics.QFT.Constructive.TransferMatrix": 1,
+   "PhysProof.Targets.GrandUnification": 14,
+   "PhysProof.Targets.MassGapFromLattice": 3,
+   "PhysProof.Targets.MassGapFromOS": 3,
+   "PhysProof.Targets.YangMillsMassGap": 11
+  },
   "dependents_shrinking": {
    "PhysProof.constructive_yang_mills_existence_axiom": [
     "PhysProof.constructive_yang_mills_existence_axiom"
@@ -787,6 +804,8 @@
    ]
   },
   "stratification": {
+   "avg_axiom_level_after_B": 3.6,
+   "avg_axiom_level_before": 3.52,
    "by_level_after_B": {
     "2": 17,
     "3": 1,
@@ -1037,7 +1056,7 @@
   },
   {
    "check": "walk = collectAxioms on every node",
-   "detail": "0 of 82963 nodes",
+   "detail": "0 of 82966 nodes",
    "ok": true
   },
   {
@@ -1326,22 +1345,7 @@
    "ok": true
   },
   {
-   "check": "DEP rows reaching transferMatrix_spectral_square_root_exists = REACH count",
-   "detail": "",
-   "ok": true
-  },
-  {
-   "check": "DEP rows reaching wightman_forward_tube_analyticity_axiom = REACH count",
-   "detail": "",
-   "ok": true
-  },
-  {
-   "check": "DEP rows reaching typeCheck_sound = REACH count",
-   "detail": "",
-   "ok": true
-  },
-  {
-   "check": "DEP rows reaching compact_simple_classification = REACH count",
+   "check": "DEP rows reaching mathlib_debt_limit_cluster_decomposition = REACH count",
    "detail": "",
    "ok": true
   },
@@ -1356,7 +1360,22 @@
    "ok": true
   },
   {
-   "check": "DEP rows reaching mathlib_debt_limit_cluster_decomposition = REACH count",
+   "check": "DEP rows reaching typeCheck_sound = REACH count",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP rows reaching compact_simple_classification = REACH count",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP rows reaching transferMatrix_spectral_square_root_exists = REACH count",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "DEP rows reaching wightman_forward_tube_analyticity_axiom = REACH count",
    "detail": "",
    "ok": true
   },
@@ -1837,6 +1856,26 @@
   },
   {
    "check": "recomputed trust = cached",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "real twin of typeCheck_sound: predicted = landed",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "real twin of OSHamiltonian_axiom: predicted = landed",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "two real twins",
+   "detail": "",
+   "ok": true
+  },
+  {
+   "check": "ledger allLiveAxiomItems lists all 7",
    "detail": "",
    "ok": true
   }
@@ -2733,8 +2772,8 @@
   "borchers_wightman_hk_gap_transfer"
  ],
  "graph": {
-  "edges": 621779,
-  "nodes": 82963,
+  "edges": 621816,
+  "nodes": 82966,
   "project_constants": 79215,
   "seeds": 126
  },
@@ -2969,7 +3008,7 @@
   ".sorry-db": "964a6ea763e0e99e6e4a28d9766834536e5c055cfc25cd8a66bba8e3103ab463",
   "PhysProof/Axioms/DegenerateStatements.lean": "ee02363b690d5d260171fb1b6d70fd87a9720d533567bf30c7c7084482389fdf",
   "PhysProof/Validation/HeadlineScopeLedger.lean": "0a457bb5792fbdd0038e5345fa9f142c0985ee138f4a8c19d96e094be70e9d52",
-  "census.out": "7a401528cb1d838db2da7ba061a71ad97122cc990d61ee9d8ddff7f84dd1ec53"
+  "census.out": "2e31cafc543e33ea43fafbe0219dd507a2fdf77742c829515a1b53d187be4ddd"
  },
  "items": {
   "OSHamiltonian_axiom": {
@@ -3044,6 +3083,109 @@
    "sort": "prop",
    "type_axioms": [],
    "uparams": 2
+  }
+ },
+ "ledgers": {
+  "activeFrontierResearchItems": {
+   "L_members": [],
+   "length": 57,
+   "length_after_B": 57
+  },
+  "activeMathlibDebtItems": {
+   "L_members": [
+    "wightman_forward_tube_analyticity_axiom",
+    "transferMatrix_spectral_square_root_exists"
+   ],
+   "length": 14,
+   "length_after_B": 12
+  },
+  "allLiveAxiomItems": {
+   "L_members": [
+    "wightman_forward_tube_analyticity_axiom",
+    "transferMatrix_spectral_square_root_exists",
+    "OSHamiltonian_axiom",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness",
+    "compact_simple_classification",
+    "typeCheck_sound"
+   ],
+   "length": 91,
+   "length_after_B": 84
+  },
+  "constructiveQftUnlistedAxioms": {
+   "L_members": [
+    "OSHamiltonian_axiom",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness"
+   ],
+   "length": 3,
+   "length_after_B": 0
+  },
+  "degenerateStatementItems": {
+   "L_members": [
+    "compact_simple_classification",
+    "typeCheck_sound",
+    "transferMatrix_spectral_square_root_exists",
+    "wightman_forward_tube_analyticity_axiom",
+    "OSHamiltonian_axiom",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness"
+   ],
+   "length": 9,
+   "length_after_B": 2
+  },
+  "foundationsUnlistedAxioms": {
+   "L_members": [],
+   "length": 3,
+   "length_after_B": 3
+  },
+  "frontierResearchItems": {
+   "L_members": [],
+   "length": 59,
+   "length_after_B": 59
+  },
+  "gaugePrivateUnlistedAxioms": {
+   "L_members": [],
+   "length": 1,
+   "length_after_B": 1
+  },
+  "lieGutUnlistedAxioms": {
+   "L_members": [
+    "compact_simple_classification"
+   ],
+   "length": 2,
+   "length_after_B": 1
+  },
+  "mathlibDebtItems": {
+   "L_members": [
+    "wightman_forward_tube_analyticity_axiom",
+    "transferMatrix_spectral_square_root_exists"
+   ],
+   "length": 43,
+   "length_after_B": 43
+  },
+  "metatheoryUnlistedAxioms": {
+   "L_members": [
+    "typeCheck_sound"
+   ],
+   "length": 11,
+   "length_after_B": 10
+  },
+  "retiredMathlibDebtItems": {
+   "L_members": [],
+   "length": 29,
+   "length_after_B": 31
+  },
+  "unlistedLiveAxiomItems": {
+   "L_members": [
+    "OSHamiltonian_axiom",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness",
+    "compact_simple_classification",
+    "typeCheck_sound"
+   ],
+   "length": 20,
+   "length_after_B": 15
   }
  },
  "planted": [
@@ -3134,6 +3276,24 @@
    "walk_only": []
   }
  },
+ "real_twins": [
+  {
+   "axiom": "PhysProof.Metatheory.typeCheck_sound",
+   "landed": [
+    "PhysProof.Metatheory.IsDefEq"
+   ],
+   "predicted": [
+    "PhysProof.Metatheory.IsDefEq"
+   ],
+   "twin": "PhysProofMeta.DegenerateLandingImpact.RealTwins.typeCheckSoundLanded"
+  },
+  {
+   "axiom": "PhysProof.ReflPos.OSHamiltonian_axiom",
+   "landed": [],
+   "predicted": [],
+   "twin": "PhysProofMeta.DegenerateLandingImpact.RealTwins.osHamiltonianLanded"
+  }
+ ],
  "witness_closures_cited": {
   "OSHamiltonian_axiom": {
    "closure": [

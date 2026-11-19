@@ -51,16 +51,28 @@ inductive-to-constructor edge must miss `PlantedCarrier` and `plantedUse`, so th
 can fail. The landed twin (`Landed.*`, the same chain over a proved statement) must have the
 `collectAxioms` closure the landing arithmetic predicts from the axiom version.
 
+The same check runs on two members of `L` (`RealTwins.*`): `typeCheck_sound`'s exact type,
+proved, must rest on exactly `PhysProof.Metatheory.IsDefEq` (its type closure, which the walk
+predicts), and `OSHamiltonian_axiom`'s exact type, inhabited by the identity, on nothing beyond
+the standard three.
+
+## Ledgers
+
+The `LEDGER` rows give the length of each in-tree axiom list of `PhysProof.Axioms` and the
+members of `L` it names, read by evaluating the lists in this environment.
+
 ## Output
 
 Tab-separated tagged lines on standard output (`ITEM`, `REACH`, `DEP`, `HEADLINE`, `CENSUS`,
-`PROJECT_AXIOM`, `MISMATCH`, `PLANTED`, ...), read by `join.py` in this directory.
+`PROJECT_AXIOM`, `MISMATCH`, `PLANTED`, `TWIN`, `LEDGER`, ...), read by `join.py` in this
+directory.
 
 ## What this file does not establish
 
-* That a witness *lands*: no in-tree declaration changes here, and no theorem of `L`'s type is
-  proved in this file (the sibling jobs `META/s1062-degenerate-witness-reverify/` and
-  `META/s1062-transfer-sqrt-reverify/` re-checked the witnesses on this toolchain).
+* That a witness *lands*: no in-tree declaration changes here. Only two of the seven types are
+  inhabited in this file (`RealTwins`); the other five witnesses are cited from the sibling jobs
+  `META/s1062-degenerate-witness-reverify/` and `META/s1062-transfer-sqrt-reverify/`, which
+  re-checked them on this toolchain.
 * Anything about the two Haag-Kastler entries.
 * Coverage of constants that `getModuleIdxFor?` attributes to an upstream module although a
   project module also declares them (the repository census in
@@ -123,6 +135,33 @@ inductive PlantedCarrier : Type
 def plantedUse : PlantedCarrier → Nat := fun _ => 0
 
 end Landed
+
+/-! ## Landed twins of two register axioms
+
+Two members of `L` whose s919 witnesses are one-liners, proved here at the axiom's exact type
+(`type_of%`) the way the s919 witnesses prove them, so the landing arithmetic is also checked
+on real axioms: one whose type closure is empty and the one whose type closure is not. -/
+
+namespace RealTwins
+
+/-- `PhysProof.Metatheory.typeCheck_sound`'s exact type, proved as s919's
+`typeCheck_sound_free` proves it: `typeCheck` is the constant `.outOfFuel` stub, so the
+hypothesis `typeCheck env decl fuel = .accepted` is false. Its kernel closure contains the
+project axiom `PhysProof.Metatheory.IsDefEq` (through `HasType`, which the statement names), so
+it is deliberately not guarded by `assert_pure_kernel`; control C4 shows that guard fails. -/
+theorem typeCheckSoundLanded : type_of% @PhysProof.Metatheory.typeCheck_sound := by
+  intro env decl fuel h
+  exact absurd h (by simp [PhysProof.Metatheory.typeCheck])
+
+/-- `PhysProof.ReflPos.OSHamiltonian_axiom`'s exact type (a bare endofunction of each OS
+Hilbert space), inhabited by the identity, as s919's `osHamiltonian_model` inhabits it. -/
+def osHamiltonianLanded : type_of% @PhysProof.ReflPos.OSHamiltonian_axiom := fun _ v => v
+
+end RealTwins
+
+#print axioms RealTwins.typeCheckSoundLanded
+#print axioms RealTwins.osHamiltonianLanded
+assert_pure_kernel PhysProofMeta.DegenerateLandingImpact.RealTwins.osHamiltonianLanded
 
 #print axioms Planted.plantedVal_eq
 #print axioms Planted.plantedUse
@@ -352,6 +391,33 @@ run_cmd do
       throwError "landing arithmetic failed on {p}: predicted {predicted}, landed twin {actual}"
     emit <| row ["PLANTED", "twin", s!"{p}", csv (walked.getD (pre ++ p) #[]), "predicted",
       csv predicted, "landed", csv actual]
+  -- 11. Landing arithmetic on the two real landed twins.
+  let realTwins : List (Name × Name) :=
+    [(`PhysProof.Metatheory.typeCheck_sound, pre ++ `RealTwins.typeCheckSoundLanded),
+     (`PhysProof.ReflPos.OSHamiltonian_axiom, pre ++ `RealTwins.osHamiltonianLanded)]
+  for (a, t) in realTwins do
+    let predicted := (walked.getD a #[]).filter (· != a)
+    let actual := cached.getD t #[]
+    unless predicted == actual do
+      throwError "landing arithmetic failed on {a}: predicted {predicted}, landed twin {actual}"
+    emit <| row ["TWIN", s!"{a}", s!"{t}", csv predicted, csv actual]
+  -- 12. In-tree axiom ledgers: length and the members of `L` each one lists.
+  let ledgers : List (String × List String) :=
+    [("degenerateStatementItems", PhysProof.Axioms.degenerateStatementItems),
+     ("allLiveAxiomItems", PhysProof.Axioms.allLiveAxiomItems),
+     ("unlistedLiveAxiomItems", PhysProof.Axioms.unlistedLiveAxiomItems),
+     ("constructiveQftUnlistedAxioms", PhysProof.Axioms.constructiveQftUnlistedAxioms),
+     ("lieGutUnlistedAxioms", PhysProof.Axioms.lieGutUnlistedAxioms),
+     ("gaugePrivateUnlistedAxioms", PhysProof.Axioms.gaugePrivateUnlistedAxioms),
+     ("metatheoryUnlistedAxioms", PhysProof.Axioms.metatheoryUnlistedAxioms),
+     ("foundationsUnlistedAxioms", PhysProof.Axioms.foundationsUnlistedAxioms),
+     ("mathlibDebtItems", PhysProof.Axioms.mathlibDebtItems),
+     ("activeMathlibDebtItems", PhysProof.Axioms.activeMathlibDebtItems),
+     ("retiredMathlibDebtItems", PhysProof.Axioms.retiredMathlibDebtItems),
+     ("frontierResearchItems", PhysProof.Axioms.frontierResearchItems),
+     ("activeFrontierResearchItems", PhysProof.Axioms.activeFrontierResearchItems)]
+  for (nm, xs) in ledgers do
+    emit <| row ["LEDGER", nm, s!"{xs.length}", ",".intercalate (xs.filter lShort.contains)]
   for line in ← out.get do IO.println line
 
 end PhysProofMeta.DegenerateLandingImpact

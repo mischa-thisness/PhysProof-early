@@ -1,3 +1,8 @@
+'PhysProofMeta.DegenerateLandingImpact.RealTwins.typeCheckSoundLanded' depends on axioms: [propext,
+ PhysProof.Metatheory.IsDefEq]
+'PhysProofMeta.DegenerateLandingImpact.RealTwins.osHamiltonianLanded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'PhysProofMeta.DegenerateLandingImpact.Planted.plantedVal_eq' depends on axioms: [Classical.choice,
  Planted.plantedAxiom]
 'PhysProofMeta.DegenerateLandingImpact.Planted.plantedUse' depends on axioms: [Classical.choice, Planted.plantedAxiom]
@@ -6,8 +11,8 @@
 'PhysProofMeta.DegenerateLandingImpact.Landed.plantedUse' depends on axioms: [Classical.choice]
 REGISTER	9	compact_simple_classification,typeCheck_sound,transferMatrix_spectral_square_root_exists,wightman_forward_tube_analyticity_axiom,OSHamiltonian_axiom,mathlib_debt_limit_cluster_decomposition,mathlib_debt_limit_temperedness,borchers_wightman_hk_net,borchers_wightman_hk_gap_transfer
 EXCLUDED	borchers_wightman_hk_net,borchers_wightman_hk_gap_transfer
-GRAPH	82963	79215	126	621779
-MISMATCH_TOTAL	0	0	82963
+GRAPH	82966	79215	126	621816
+MISMATCH_TOTAL	0	0	82966
 ITEM	compact_simple_classification	PhysProof.compact_simple_classification	PhysProof.Algebra.LieGroup.CompactSimple	prop	1		PhysProof.compact_simple_classification
 REACH	PhysProof.compact_simple_classification	33	33		
 ITEM	typeCheck_sound	PhysProof.Metatheory.typeCheck_sound	PhysProof.Foundations.Metatheory.Soundness	prop	0	PhysProof.Metatheory.IsDefEq	PhysProof.Metatheory.IsDefEq,PhysProof.Metatheory.typeCheck_sound
@@ -196,3 +201,18 @@ PLANTED	twin	Planted.plantedVal	PhysProofMeta.DegenerateLandingImpact.Planted.pl
 PLANTED	twin	Planted.plantedVal_eq	PhysProofMeta.DegenerateLandingImpact.Planted.plantedAxiom	predicted		landed	
 PLANTED	twin	Planted.PlantedCarrier	PhysProofMeta.DegenerateLandingImpact.Planted.plantedAxiom	predicted		landed	
 PLANTED	twin	Planted.plantedUse	PhysProofMeta.DegenerateLandingImpact.Planted.plantedAxiom	predicted		landed	
+TWIN	PhysProof.Metatheory.typeCheck_sound	PhysProofMeta.DegenerateLandingImpact.RealTwins.typeCheckSoundLanded	PhysProof.Metatheory.IsDefEq	PhysProof.Metatheory.IsDefEq
+TWIN	PhysProof.ReflPos.OSHamiltonian_axiom	PhysProofMeta.DegenerateLandingImpact.RealTwins.osHamiltonianLanded		
+LEDGER	degenerateStatementItems	9	compact_simple_classification,typeCheck_sound,transferMatrix_spectral_square_root_exists,wightman_forward_tube_analyticity_axiom,OSHamiltonian_axiom,mathlib_debt_limit_cluster_decomposition,mathlib_debt_limit_temperedness
+LEDGER	allLiveAxiomItems	91	wightman_forward_tube_analyticity_axiom,transferMatrix_spectral_square_root_exists,OSHamiltonian_axiom,mathlib_debt_limit_cluster_decomposition,mathlib_debt_limit_temperedness,compact_simple_classification,typeCheck_sound
+LEDGER	unlistedLiveAxiomItems	20	OSHamiltonian_axiom,mathlib_debt_limit_cluster_decomposition,mathlib_debt_limit_temperedness,compact_simple_classification,typeCheck_sound
+LEDGER	constructiveQftUnlistedAxioms	3	OSHamiltonian_axiom,mathlib_debt_limit_cluster_decomposition,mathlib_debt_limit_temperedness
+LEDGER	lieGutUnlistedAxioms	2	compact_simple_classification
+LEDGER	gaugePrivateUnlistedAxioms	1	
+LEDGER	metatheoryUnlistedAxioms	11	typeCheck_sound
+LEDGER	foundationsUnlistedAxioms	3	
+LEDGER	mathlibDebtItems	43	wightman_forward_tube_analyticity_axiom,transferMatrix_spectral_square_root_exists
+LEDGER	activeMathlibDebtItems	14	wightman_forward_tube_analyticity_axiom,transferMatrix_spectral_square_root_exists
+LEDGER	retiredMathlibDebtItems	29	
+LEDGER	frontierResearchItems	59	
+LEDGER	activeFrontierResearchItems	57	

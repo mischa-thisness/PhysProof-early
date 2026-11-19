@@ -327,6 +327,9 @@ def main() -> int:
         "source_regex_axioms": len(classified), "kernel_project_axioms": len(proj_axioms),
         "names_agree": names_agree,
         "by_level_before": lvl(classified), "by_level_after_B": lvl(post_cls),
+        "avg_axiom_level_before": round(sum(a["level"] for a in classified) /
+                                        len(classified), 2),
+        "avg_axiom_level_after_B": round(sum(a["level"] for a in post_cls) / len(post_cls), 2),
         "levels_of_L": {a["name"]: a["level"] for a in classified if a["name"] in item},
         "cached_by_level": strat_cached["stats"]["by_level"],
         "trust_before": trust_stats(ts0), "trust_after_B": trust_stats(ts1),
@@ -343,8 +346,30 @@ def main() -> int:
           all(strat["trust_before"][k] == strat["cached_trust"][k]
               for k in strat["cached_trust"]))
 
-    # ---- 9. Planted control rows ----
+    # ---- 9. Planted control rows and the two real landed twins ----
     planted = [r[1:] for r in rows.get("PLANTED", [])]
+    twins = [{"axiom": r[1], "twin": r[2], "predicted": split_csv(r[3]),
+              "landed": split_csv(r[4])} for r in rows.get("TWIN", [])]
+    for t in twins:
+        check(f"real twin of {short(t['axiom'])}: predicted = landed",
+              t["predicted"] == t["landed"] == item[short(t["axiom"])]["type_axioms"])
+    check("two real twins", len(twins) == 2)
+
+    # ---- 10. In-tree ledgers (lengths now; lengths if the L names leave the live lists) ----
+    ledgers = {}
+    for r in rows.get("LEDGER", []):
+        members = split_csv(r[3])
+        live_list = r[1] not in ("retiredMathlibDebtItems", "mathlibDebtItems",
+                                 "frontierResearchItems")
+        after = int(r[2]) - (len(members) if live_list else 0)
+        if r[1] == "retiredMathlibDebtItems":
+            # Repository convention for a retired Mathlib-debt axiom (MathLibDebt.lean:2069):
+            # it moves from the active to the retired list; mathlibDebtItems keeps the string.
+            after = int(r[2]) + len([m for m in split_csv(
+                next(x for x in rows["LEDGER"] if x[1] == "activeMathlibDebtItems")[3])])
+        ledgers[r[1]] = {"length": int(r[2]), "L_members": members, "length_after_B": after}
+    check("ledger allLiveAxiomItems lists all 7", len(ledgers["allLiveAxiomItems"]["L_members"])
+          == 7)
 
     impact = {
         "decision": "s919-degenerate-restatement-queue",
@@ -357,6 +382,9 @@ def main() -> int:
                                "native_decide_auxiliaries": int(rows["PROJECT_AXIOMS"][0][2])},
             "L_axioms_closure_after": l_after,
             "dependents_total": len(others),
+            "dependents_by_module": dict(sorted(Counter(d["module"] for d in
+                                                        others.values()).items())),
+            "dependents_by_kind": dict(sorted(Counter(d["kind"] for d in others.values()).items())),
             "dependents_becoming_pure": become_pure,
             "dependents_shrinking": {n: others[n]["post"] for n in shrink},
             "other_axioms_whose_closure_shrinks": other_axioms_shrinking,
@@ -384,7 +412,7 @@ def main() -> int:
         },
         "headline_lines": headline,
         "cached_census": cached_census,
-        "planted": planted,
+        "planted": planted, "real_twins": twins, "ledgers": ledgers,
         "checks": [{"check": c, "ok": ok, "detail": d} for c, ok, d in checks],
         "inputs": {p: sha256(os.path.join(M, p)) for p in (
             ".sorry-db", ".axiom-closure-census.json", ".axiom-stratification.json",
