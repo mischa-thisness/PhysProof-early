@@ -1,0 +1,104 @@
+{
+ "id": "anomaly",
+ "entry": {
+  "id": "anomaly",
+  "title": "anomaly cancellation",
+  "category": {
+   "id": "sec-extended",
+   "title": "Physics & information theory (extended)"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">An anomaly is a failure of a classical symmetry relation in the quantized theory. An uncancelled anomaly in a required gauge symmetry obstructs a consistent gauge theory; anomalies of global symmetries can instead carry physical information.</p>\n<p class=\"entry-scope\">Cancellation conditions depend on the symmetry, representations and dimension; perturbative chiral coefficients alone are not a complete check of every global or mixed anomaly. PhysProof’s SU(5) check adds predefined coefficients −1 and N−4 at N=5. It verifies that arithmetic, not a derivation of the coefficients from representation traces. For Spin(10) it does compute traces on constructed representations: <code>anomaly_cancels_spin10_spinor</code> proves that both 16-dimensional chiral spinor representations are irreducible and that, for the $\\mathfrak{so}(10)$ action $\\rho$ on each, $\\operatorname{tr}(\\rho(A)\\{\\rho(B),\\rho(C)\\})=0$ for all $A,B,C$. That is a group-theory identity, not a derivation of the anomaly from a quantized chiral gauge theory. The older name <code>Spin10SpinorAnomalyFreeHolds.placeholder</code> now labels a theorem, not an axiom.</p>\n<!--P:anomaly--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A symmetry needed to remove unphysical descriptions must survive the quantum calculation. Checking a supplied list of contributions sums to zero is one step; obtaining the right contributions and considering other obstructions are additional steps.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code> with <code>EuclideanSpin10Spinor.lean</code>, <code>EuclideanSpin10SpinorIrreducible.lean</code> and <code>EuclideanSpin10LieAction.lean</code>, <a href=\"https://arxiv.org/html/0802.0634\" target=\"_blank\" rel=\"noopener\">0802.0634</a>.</p>\n",
+  "match_terms": [
+   "gauge anomaly",
+   "gauge anomalies"
+  ],
+  "source_references": [
+   "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+   "https://arxiv.org/html/0802.0634",
+   "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-16",
+   "scope": "Revision of an existing entry: the scope sentences that called proved results axioms were replaced and checked against the cited local sources for overclaim (trace identity versus quantum anomaly, constructed representations versus classification, retained 'placeholder' and '_axiom' names); the definition paragraph, analogy and matching phrases are unchanged."
+  },
+  "review": {
+   "date": "2026-11-16",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+   "sources": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+    "https://arxiv.org/html/0802.0634"
+   ],
+   "scope": "Direct inspection, at the recorded revision, of the local definitions, theorem statements, docstrings and assert_pure_kernel guards cited in the per-entry evidence, plus single-file Lean elaboration of AnomalyCancellation.lean and SU2Irreps.lean against the main build at that revision, with their #print axioms output recorded in the package receipt. Only sentences that the local sources contradict were rewritten, and the reference line names the files read. External citations support the unchanged general definition and are carried forward from the 2026-10-11 review without re-fetching. No physical validation or axiom census beyond the printed declarations is claimed."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+    "sha256_if_local": "95ea612111387811637118d374942691052f75667081544a85bbd418a7538820",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; anomaly_antifundamental (line 190); anomaly_antisymmetric (line 197); anomaly_cancels_su5 (line 239); Spin10SpinorAnomalyFreeHolds (line 335); anomaly_cancels_spin10_spinor (line 349); Spin10SpinorAnomalyFreeHolds.placeholder (line 358)",
+    "supports": "SU(5): recorded coefficients -1 (anti-fundamental) and N-4 (antisymmetric square) summed at N=5 by simp; the docstring discloses a construction tautology. Spin(10): Spin10SpinorAnomalyFreeHolds is a def (a concrete Prop): for each chirality b, finrank 16, Representation.IsIrreducible of chiralRep b, and trace(rho(A)(rho(B)rho(C)+rho(C)rho(B)))=0 for all A,B,C in So10 with rho = chiralMatrixAction b. anomaly_cancels_spin10_spinor proves it from the three constructed facts; Spin10SpinorAnomalyFreeHolds.placeholder is a theorem equal to it ('introduces no assumption'). No axiom line in the file; assert_pure_kernel guards both. Lean elaboration in this review printed [propext, Classical.choice, Quot.sound] for anomaly_cancels_spin10_spinor and for .placeholder. "
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "sha256_if_local": "6cb91ae3476818d3908998a72954e814a2759406e4d8fc57a8dfa7a12818a58e",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; DiracSpace (line 16); chiral (line 188); chiralRep (line 216); chiral_dimension (line 244)",
+    "supports": "The 32-dimensional complex Dirac space from signed bit flips, the two chiral subspaces, the group representations chiralRep b of EuclideanSpin.Spin 10 on them, and finrank 16 of each chirality."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "sha256_if_local": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; chiralRep_isIrreducible (line 156)",
+    "supports": "Representation.IsIrreducible (chiralRep b) for both chiralities, guarded by assert_pure_kernel; the header line about the 'original opaque anomaly interface' predates AnomalyCancellation's migration."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+    "sha256_if_local": "f0374cd304924785c339f4ee9eeb01ca644fe403920aaaf4a59fc22a6bc94446",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; So10 (line 28); chiralLieHom (line 222); chiralMatrixAction (line 256); chiralMatrixAction_cubic (line 278); chiral_quadratic_control (line 407); chiral_rotation_derivative (line 420)",
+    "supports": "So10 is Mathlib's real skew-symmetric 10x10 Lie algebra; chiralLieHom b is a real Lie algebra homomorphism into the endomorphisms of chirality b and chiralMatrixAction b its 16x16 matrix; the symmetric cubic trace vanishes for all A,B,C; a coordinate generator has quadratic trace -4; the generator is the derivative of the constructed Spin rotation curve. The header says no canonical tangent identification of the Spin group is asserted, and its 'original anomaly interface remains unchanged' line is stale with respect to AnomalyCancellation.lean."
+   },
+   {
+    "path_or_url": "https://arxiv.org/html/0802.0634",
+    "revision_or_access_date": "accessed 2026-10-11 (prior review META/glossary-source-verification-2026-10-11/batches/math/entries/anomaly.json); carried forward, not re-fetched in this review",
+    "lines_or_sections": "Sections1,4.2 and7.1–7.3",
+    "supports": "Unchanged general definition, as recorded by the prior review: Anomaly meaning, gauge consistency and representation-dependent cancellation."
+   }
+  ],
+  "findings": [
+   "Stale claim corrected: the entry said the Spin(10) anomaly-freedom headline is an opaque proposition supplied by a named axiom. At the base revision AnomalyCancellation.lean has no axiom line; Spin10SpinorAnomalyFreeHolds is a concrete def proved by anomaly_cancels_spin10_spinor, and the compatibility name Spin10SpinorAnomalyFreeHolds.placeholder is a theorem. Lean elaboration printed [propext, Classical.choice, Quot.sound] for both.",
+   "Kept the honest boundary in the replacement: the result is a vanishing symmetric cubic trace of a constructed so(10) action on two constructed irreducible 16-dimensional spinor spaces, a group-theory identity, not a derivation of the anomaly from a quantized chiral gauge theory.",
+   "Re-verified, unchanged: the SU(5) sentence. anomaly_antifundamental is -1, anomaly_antisymmetric N is N-4, and anomaly_cancels_su5 adds them at N=5 by simp; no trace is computed for SU(5).",
+   "Previous review was already stale at the base revision (AnomalyCancellation.lean hash a725c6d5 at 1b243a50 versus 95ea6121 at the base)."
+  ],
+  "disposition": "corrected-and-source-reviewed",
+  "changes": [
+   {
+    "old": "Its Spin(10) anomaly-freedom headline is an opaque proposition supplied by a named axiom.",
+    "new": "For Spin(10) it does compute traces on constructed representations: <code>anomaly_cancels_spin10_spinor</code> proves that both 16-dimensional chiral spinor representations are irreducible and that, for the $\\mathfrak{so}(10)$ action $\\rho$ on each, $\\operatorname{tr}(\\rho(A)\\{\\rho(B),\\rho(C)\\})=0$ for all $A,B,C$. That is a group-theory identity, not a derivation of the anomaly from a quantized chiral gauge theory. The older name <code>Spin10SpinorAnomalyFreeHolds.placeholder</code> now labels a theorem, not an axiom."
+   },
+   {
+    "old": "Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code>, ",
+    "new": "Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code> with <code>EuclideanSpin10Spinor.lean</code>, <code>EuclideanSpin10SpinorIrreducible.lean</code> and <code>EuclideanSpin10LieAction.lean</code>, "
+   }
+  ],
+  "supersedes": {
+   "receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/anomaly.json",
+    "sha256": "d4342dd9b29dfbecef61449593a9fbb1aabd604d2df42ef8df0dd0550674302c"
+   },
+   "content_sha256": "2f51423db8a09310b92858885b3c0d969ee6838a8c8f8735ba10efc3915efb60",
+   "review_date": "2026-10-11",
+   "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+ }
+}

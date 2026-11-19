@@ -1,0 +1,484 @@
+{
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "existing_entries": 637,
+ "revised_entries": [
+  "anomaly",
+  "anomaly-cancellation",
+  "su2-irrep",
+  "lie-group-algebra",
+  "symmetric-exterior-power"
+ ],
+ "checks": {
+  "premise-source-facts": {
+   "ok": true,
+   "detail": {
+    "anomaly_axiom_lines": 0,
+    "su2irreps_axiom_lines": 0,
+    "spin10_prop_is_def": true,
+    "spin10_theorem": true,
+    "spin10_placeholder_is_theorem": true,
+    "spin10_guards": true,
+    "cg_iso_is_structure": true,
+    "cg_inhabited_is_theorem": true,
+    "cg_guards": true,
+    "no_opaque_decl": true
+   }
+  },
+  "premise-old-text-contradicted": {
+   "ok": true,
+   "detail": {
+    "anomaly": [
+     "opaque proposition supplied by a named axiom"
+    ],
+    "anomaly-cancellation": [
+     "is an opaque axiom"
+    ],
+    "su2-irrep": [
+     "opaque type, with inhabitation supplied by an axiom",
+     "does not yet state or construct"
+    ],
+    "lie-group-algebra": [
+     "still relies on a declared axiom"
+    ]
+   }
+  },
+  "no-contradicted-phrase-remains": {
+   "ok": true,
+   "detail": {
+    "anomaly": [],
+    "anomaly-cancellation": [],
+    "su2-irrep": [],
+    "lie-group-algebra": [],
+    "symmetric-exterior-power": []
+   }
+  },
+  "only-recorded-spans-changed": {
+   "ok": true,
+   "detail": []
+  },
+  "audit-entries-introduced-errors": {
+   "ok": true,
+   "detail": {
+    "introduced": [],
+    "errors_on_revised_entries": [],
+    "baseline_errors_environment_only": 3200
+   }
+  },
+  "revised-entries-evidence-bound": {
+   "ok": true,
+   "detail": {
+    "bound": [
+     "anomaly",
+     "anomaly-cancellation",
+     "su2-irrep",
+     "lie-group-algebra",
+     "symmetric-exterior-power"
+    ]
+   }
+  },
+  "review-freshness": {
+   "ok": true,
+   "detail": {
+    "anomaly": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "anomaly-cancellation": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "su2-irrep": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "lie-group-algebra": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "symmetric-exterior-power": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    }
+   }
+  },
+  "receipt-disposition": {
+   "ok": true,
+   "detail": {
+    "anomaly": "corrected-and-source-reviewed",
+    "anomaly-cancellation": "corrected-and-source-reviewed",
+    "su2-irrep": "corrected-and-source-reviewed",
+    "lie-group-algebra": "corrected-and-source-reviewed",
+    "symmetric-exterior-power": "corrected-and-source-reviewed"
+   }
+  },
+  "snapshots-equal-base": {
+   "ok": true,
+   "detail": []
+  },
+  "popup-length-within-base-range": {
+   "ok": true,
+   "detail": {
+    "base_max": 1720,
+    "base_median": 531,
+    "base_p99": 1500,
+    "entries": {
+     "anomaly": {
+      "old": 748,
+      "new": 1262
+     },
+     "anomaly-cancellation": {
+      "old": 728,
+      "new": 1296
+     },
+     "su2-irrep": {
+      "old": 687,
+      "new": 1370
+     },
+     "lie-group-algebra": {
+      "old": 657,
+      "new": 802
+     },
+     "symmetric-exterior-power": {
+      "old": 672,
+      "new": 1114
+     }
+    }
+   }
+  },
+  "semantic-links": {
+   "ok": true,
+   "detail": []
+  },
+  "code-names-resolve": {
+   "ok": true,
+   "detail": {
+    "unresolved": [],
+    "code_spans_checked": 27
+   }
+  },
+  "reference-files-bound": {
+   "ok": true,
+   "detail": []
+  },
+  "prose-module-mentions-bound": {
+   "ok": true,
+   "detail": []
+  },
+  "lie-group-algebra: SU(2) chain builds no Lie-algebra object": {
+   "ok": true,
+   "detail": {
+    "files": [
+     "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+     "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+     "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+     "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+     "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+     "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+     "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean"
+    ],
+    "tokens": "\\bLieAlgebra\\b|\\bLieRing\\b|\\bLieModule\\b|\\bLieHom\\b|→ₗ⁅|⁅",
+    "hits": {}
+   }
+  },
+  "su2-irrep: IsIrreducible with SU(2) only in the polynomial chain": {
+   "ok": true,
+   "detail": {
+    "files": [
+     "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+     "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+     "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+     "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean"
+    ]
+   }
+  },
+  "anomaly-cancellation: hypercharge sums (unsigned as proved; signed also zero)": {
+   "ok": true,
+   "detail": {
+    "hypercharge": {
+     "quarkDoubletL": "1/6",
+     "upQuarkR": "2/3",
+     "downQuarkR": "-1/3",
+     "leptonDoubletL": "-1/2",
+     "electronR": "-1",
+     "neutrinoR": "0"
+    },
+    "unsigned_sum": "0",
+    "left_minus_right_sum": "0",
+    "left_handed": [
+     "quarkDoubletL",
+     "leptonDoubletL"
+    ]
+   }
+  },
+  "anomaly: SU(5) recorded coefficients -1 and N-4 cancel at N=5": {
+   "ok": true,
+   "detail": {
+    "antifundamental": -1,
+    "antisymmetric_shift": 4,
+    "sum_at_5": 0
+   }
+  },
+  "symmetric-exterior-power: kernel statement is exactly {1, -I} and the map lands in SO(6)": {
+   "ok": true,
+   "detail": {
+    "kernel_iff": true,
+    "negative_identity_is_minus_I": true,
+    "action_into_SO6": true,
+    "compound_is_minors": true,
+    "kernel_guarded": true
+   }
+  },
+  "symmetric-exterior-power: source permalink names the reviewed revision (local sourcehut ref)": {
+   "ok": true,
+   "detail": {
+    "permalink_revisions": [
+     "d1e7780fc2626629b561abfc788240c4de5af4c3"
+    ],
+    "remote_branches_containing_base": [
+     "origin/HEAD",
+     "->",
+     "origin/main",
+     "origin/main",
+     "sourcehut/HEAD",
+     "->",
+     "sourcehut/main",
+     "sourcehut/main"
+    ],
+    "note": "remote-tracking refs as of the last fetch; the URL was not fetched"
+   }
+  },
+  "whole-catalogue-audit (main receipts)": {
+   "ok": true,
+   "detail": {
+    "errors_base": 0,
+    "errors_revised": 0,
+    "introduced": [],
+    "stale_reviews_base": 352,
+    "stale_reviews_revised": 347,
+    "evidence_bound_base": 285,
+    "evidence_bound_revised": 290,
+    "targets_stale_at_base": [
+     "anomaly",
+     "anomaly-cancellation",
+     "lie-group-algebra",
+     "su2-irrep",
+     "symmetric-exterior-power"
+    ]
+   }
+  },
+  "mutation-controls": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "controls": [
+  {
+   "name": "regression-mutant: anomaly text says the name is 'supplied by a named axiom' after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "contradicted-phrase-mutant: reinsert the old su2-irrep wording",
+   "expected": "rejected",
+   "observed": [
+    "opaque type, with inhabitation supplied by an axiom",
+    "opaque"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "matching-mutant: add 'Lie theory' to lie-group-algebra after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "axiom-reintroduction-mutant: make .placeholder an axiom again (clean copy first); premise and review must both fail",
+   "expected": "rejected",
+   "observed": {
+    "clean_copy": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "mutant_stale": [
+     "source changed: PhysProof/Physics/GUT/AnomalyCancellation.lean"
+    ],
+    "mutant_facts": {
+     "anomaly_axiom_lines": 1,
+     "su2irreps_axiom_lines": 0,
+     "spin10_prop_is_def": true,
+     "spin10_theorem": true,
+     "spin10_placeholder_is_theorem": false,
+     "spin10_guards": true,
+     "cg_iso_is_structure": true,
+     "cg_inhabited_is_theorem": true,
+     "cg_guards": true,
+     "no_opaque_decl": true
+    }
+   },
+   "rejected": true
+  },
+  {
+   "name": "receipt-tamper-mutant: anomaly receipt disposition edited after hashing",
+   "expected": "rejected",
+   "observed": [
+    "authored review receipt changed",
+    "source snapshot differs from authored evidence: PhysProof/Physics/GUT/AnomalyCancellation.lean",
+    "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+    "source snapshots must cover every authored local source",
+    "review source lacks authored evidence: PhysProof/Physics/GUT/AnomalyCancellation.lean",
+    "review source lacks authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "review source lacks authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "review source lacks authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+    "review source lacks authored evidence: https://arxiv.org/html/0802.0634"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "source-drift-mutant: append a line to EuclideanSpin10LieAction.lean",
+   "expected": "rejected",
+   "observed": [
+    "source changed: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "snapshot-drop-mutant: drop EuclideanSpin10LieAction.lean from anomaly snapshots",
+   "expected": "rejected",
+   "observed": [
+    "source snapshots must cover every authored local source"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "reference-unbound-mutant: same drop, reference line still names the file",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "anomaly",
+     "reference": "EuclideanSpin10LieAction.lean"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent clebschGordan_equivariant_iso_inhabited",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "su2-irrep",
+     "name": "clebschGordan_equivariant_iso_inhabited"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "lie-token-mutant: add an su(2)-style Lie hom to SU2PolynomialClebschGordan.lean",
+   "expected": "rejected",
+   "observed": {
+    "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean": [
+     "LieAlgebra",
+     "→ₗ⁅"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "lie-token-docstring-control: a LieAlgebra mention inside a docstring is not code (must pass)",
+   "expected": "accepted",
+   "observed": {},
+   "rejected": false
+  },
+  {
+   "name": "classification-mutant: an SU(2) irreducibility theorem outside the polynomial chain",
+   "expected": "rejected",
+   "observed": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "kernel-mutant: kernel statement weakened to {1}",
+   "expected": "rejected",
+   "observed": {
+    "kernel_iff": false,
+    "negative_identity_is_minus_I": true,
+    "action_into_SO6": true,
+    "compound_is_minors": true,
+    "kernel_guarded": true
+   },
+   "rejected": true
+  },
+  {
+   "name": "hypercharge-mutant: electronR hypercharge +1 instead of -1",
+   "expected": "rejected",
+   "observed": {
+    "hypercharge": {
+     "quarkDoubletL": "1/6",
+     "upQuarkR": "2/3",
+     "downQuarkR": "-1/3",
+     "leptonDoubletL": "-1/2",
+     "electronR": "1",
+     "neutrinoR": "0"
+    },
+    "unsigned_sum": "2",
+    "left_minus_right_sum": "-2",
+    "left_handed": [
+     "quarkDoubletL",
+     "leptonDoubletL"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "su5-coefficient-mutant: antisymmetric coefficient N-3",
+   "expected": "rejected",
+   "observed": {
+    "antifundamental": -1,
+    "antisymmetric_shift": 3,
+    "sum_at_5": 1
+   },
+   "rejected": true
+  },
+  {
+   "name": "semantic-mutant: 'anomaly cancellation' linked to #anomaly-coefficient",
+   "expected": "rejected",
+   "observed": [
+    [
+     "anomaly cancellation",
+     "anomaly-coefficient",
+     "anomaly, anomaly-cancellation",
+     "high"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "length-mutant: triple the anomaly-cancellation scope paragraph",
+   "expected": "rejected",
+   "observed": {
+    "chars": 2992,
+    "base_max": 1720
+   },
+   "rejected": true
+  }
+ ],
+ "failures": []
+}

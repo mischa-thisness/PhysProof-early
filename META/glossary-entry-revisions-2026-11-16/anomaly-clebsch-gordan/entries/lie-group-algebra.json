@@ -1,0 +1,89 @@
+{
+ "id": "lie-group-algebra",
+ "title": "Lie group / Lie algebra",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [],
+ "html": "<p class=\"entry-definition\">A <strong>Lie group</strong> is a smooth manifold with smooth group multiplication and inversion. For a finite-dimensional real Lie group, its <strong>Lie algebra</strong> can be identified with the tangent space at the identity, equipped with the bracket induced by left-invariant vector fields.</p>\n<p class=\"entry-scope\">The Lie algebra describes infinitesimal structure; it does not by itself determine a group’s global topology. PhysProof’s SU2Irreps uses twice-spin natural-number labels; its equivariant Clebsch–Gordan isomorphism is built by a theorem rather than assumed by an axiom, from $SU(2)$ matrices acting on homogeneous polynomials, without constructing an $\\mathfrak{su}(2)$ Lie-algebra action.</p>\n<!--P:lie-group-algebra--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A group describes finite symmetry motions; its Lie algebra describes their infinitesimal directions and how those directions fail to commute. Locally similar motion rules can belong to globally different groups.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean\" target=\"_blank\" rel=\"noopener\">LieGroup.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean\" target=\"_blank\" rel=\"noopener\">LeftInvariantDerivation.lean</a>, <code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code> with the <code>SU2Polynomial*.lean</code> construction chain.</p>\n",
+ "match_terms": [
+  "Lie group",
+  "Lie groups",
+  "Lie algebra",
+  "Lie algebras"
+ ],
+ "source_references": [
+  "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean",
+  "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean",
+  "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+  "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+  "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+  "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+  "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+  "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+  "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+  "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-16",
+  "scope": "Revision of an existing entry: the scope sentences that called proved results axioms were replaced and checked against the cited local sources for overclaim (trace identity versus quantum anomaly, constructed representations versus classification, retained 'placeholder' and '_axiom' names); the definition paragraph, analogy and matching phrases are unchanged."
+ },
+ "review": {
+  "date": "2026-11-16",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean",
+  "sources": [
+   "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+   "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+   "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean"
+  ],
+  "scope": "Direct inspection, at the recorded revision, of the local definitions, theorem statements, docstrings and assert_pure_kernel guards cited in the per-entry evidence, plus single-file Lean elaboration of AnomalyCancellation.lean and SU2Irreps.lean against the main build at that revision, with their #print axioms output recorded in the package receipt. Only sentences that the local sources contradict were rewritten, and the reference line names the files read. External citations support the unchanged general definition and are carried forward from the 2026-10-11 review without re-fetching. No physical validation or axiom census beyond the printed declarations is claimed.",
+  "schema_version": 2,
+  "content_sha256": "bfe445b81c7857847658e69ba9f6f1b5ece269df695928c0c22bb751af48c190",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/reviews/lie-group-algebra.json",
+   "sha256": "9f45e99fe9bf50fd2864a220d7f3a20577b9bf7474b4497b45ed28712231e887"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+    "sha256": "d1c65915e89b0bbf569c45fd5ba5eddde703b0585dfa7053580fa7ed0a236288"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+    "sha256": "8f7eac94c67b4f25a39d6a291b6414abd868e5ebf833792b29ebf94532d138da"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+    "sha256": "1085768d67beda92de2a545ecbf10f82e584a252f060016e21e754ed1007063e"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+    "sha256": "c31b64826e55dffd2a363c76abfbe2af88d59ee6482e766e3a30cf3aa17038e9"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+    "sha256": "12832099e70cdda1288fbc30316ba224937e448ab652ecd5b816a28daae4a7d8"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+    "sha256": "ae7b990aba99c157920fd9e7eb84b81fcb7fa390b9db56306287560ab0cdec03"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+    "sha256": "528bfa34ed1459e927c80428ae80a5b862a3588cd82008ed17ff2988d4b512cd"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+    "sha256": "9c9b41a745c1bd76a78d2c2cb0027522c9c409ae118537b3edf29071458d98f8"
+   }
+  ]
+ }
+}

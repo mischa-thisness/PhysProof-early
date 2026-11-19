@@ -1,0 +1,615 @@
+{
+ "task": "claude-gloss-rev-anomaly-clebsch-gordan-2026-11-16",
+ "item": "gloss-rev-anomaly-clebsch-gordan",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/gloss-rev-anomaly-clebsch-gordan-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "glossary entry revisions (JSON data only; no Lean written)",
+ "status": "delivered: four required targets and the optional fifth",
+ "summary": {
+  "entries_revised": [
+   "anomaly",
+   "anomaly-cancellation",
+   "su2-irrep",
+   "lie-group-algebra",
+   "symmetric-exterior-power"
+  ],
+  "required_targets": [
+   "anomaly",
+   "anomaly-cancellation",
+   "su2-irrep",
+   "lie-group-algebra"
+  ],
+  "optional_target": "symmetric-exterior-power",
+  "v2_review_receipts": 5,
+  "validation_checks_passed": 22,
+  "validation_checks_total": 22,
+  "mutation_controls_rejected": 16,
+  "mutation_controls_total": 16,
+  "acceptance_controls_passed": 1,
+  "stale_reviews_whole_catalogue_base": 352,
+  "stale_reviews_whole_catalogue_if_merged": 347,
+  "evidence_bound_reviews_base": 285,
+  "evidence_bound_reviews_if_merged": 290,
+  "audit_errors_introduced": 0,
+  "popup_chars": {
+   "anomaly": {
+    "old": 748,
+    "new": 1262
+   },
+   "anomaly-cancellation": {
+    "old": 728,
+    "new": 1296
+   },
+   "su2-irrep": {
+    "old": 687,
+    "new": 1370
+   },
+   "lie-group-algebra": {
+    "old": 657,
+    "new": 802
+   },
+   "symmetric-exterior-power": {
+    "old": 672,
+    "new": 1114
+   }
+  },
+  "popup_chars_base_catalogue": {
+   "base_median": 531,
+   "base_p99": 1500,
+   "base_max": 1720
+  }
+ },
+ "premise_verification": {
+  "claim": "AnomalyCancellation.lean and SU2Irreps.lean contain no axiom at the base; the two results the entries called axioms are theorems.",
+  "result": "confirmed",
+  "evidence": [
+   "Spin10SpinorAnomalyFreeHolds is `def ... : Prop` (AnomalyCancellation.lean:335): for each chirality, finrank 16, Representation.IsIrreducible, and vanishing symmetric cubic trace of the so(10) action for all A, B, C.",
+   "anomaly_cancels_spin10_spinor (:349) and Spin10SpinorAnomalyFreeHolds.placeholder (:358) are theorems; #print axioms gives propext, Classical.choice, Quot.sound.",
+   "ClebschGordanEquivariantIso is a four-field structure (SU2Irreps.lean:796); clebschGordan_equivariant_iso_inhabited_axiom (:830) is a theorem with an explicit inhabitant; #print axioms gives the same three.",
+   "The work item's line numbers (335, 358, 796, 830) match the base revision.",
+   "No in-house or Mathlib result made the revision unnecessary: the entries are data, and the stale wording was present in dashboard/src/data/glossary-entries.json at the base."
+  ]
+ },
+ "integration": {
+  "how": "Replace the five objects with these ids in dashboard/src/data/glossary-entries.json by entries/<id>.json (same position), then run python3 scripts/build-glossary.py, python3 scripts/check-glossary-coverage.py --gate, python3 scripts/check-glossary-semantic.py and make glossary-test after the dashboard build.",
+  "not_run_here": "Those commands write or read generated dashboard data outside this package's owned path; the validator instead runs the same checker functions in-process on the replaced catalogue.",
+  "match_terms_changed": false,
+  "entry_ids_changed": false
+ },
+ "changes": {
+  "anomaly": {
+   "old_content_sha256": "2f51423db8a09310b92858885b3c0d969ee6838a8c8f8735ba10efc3915efb60",
+   "new_content_sha256": "442e71d5ec481c8b1a1da5ca41f370a049c44aa7feef09279dbbd8d4fcc6d9ef",
+   "changes": [
+    {
+     "old": "Its Spin(10) anomaly-freedom headline is an opaque proposition supplied by a named axiom.",
+     "new": "For Spin(10) it does compute traces on constructed representations: <code>anomaly_cancels_spin10_spinor</code> proves that both 16-dimensional chiral spinor representations are irreducible and that, for the $\\mathfrak{so}(10)$ action $\\rho$ on each, $\\operatorname{tr}(\\rho(A)\\{\\rho(B),\\rho(C)\\})=0$ for all $A,B,C$. That is a group-theory identity, not a derivation of the anomaly from a quantized chiral gauge theory. The older name <code>Spin10SpinorAnomalyFreeHolds.placeholder</code> now labels a theorem, not an axiom."
+    },
+    {
+     "old": "Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code>, ",
+     "new": "Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code> with <code>EuclideanSpin10Spinor.lean</code>, <code>EuclideanSpin10SpinorIrreducible.lean</code> and <code>EuclideanSpin10LieAction.lean</code>, "
+    }
+   ],
+   "unchanged_fields": [
+    "title",
+    "category",
+    "aliases",
+    "match_terms"
+   ],
+   "source_references_added": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean"
+   ]
+  },
+  "anomaly-cancellation": {
+   "old_content_sha256": "eb2688abc6d5bc3a687aa2b1a718d97bad9b0ebb06c2b559755a5544d6ac0a8b",
+   "new_content_sha256": "7748a964a38c3a4dc50bbe08b816b2e3b3b4dc35445afae03efe8f0de99d82ec",
+   "changes": [
+    {
+     "old": "PhysProof proves arithmetic over recorded coefficients, while the Spin(10) spinor result is an opaque axiom. Its hypercharge-sum identities alone do not derive the quantum anomaly coefficients or their applicability.",
+     "new": "PhysProof proves arithmetic over recorded SU(5) coefficients and Standard Model hypercharges. For Spin(10) it proves a trace identity on constructed representations: on both irreducible 16-dimensional chiral spinors the symmetric cubic trace of the $\\mathfrak{so}(10)$ action vanishes, while a coordinate generator has quadratic trace $-4$, so this is not the cancellation of a zero action (<code>anomaly_cancels_spin10_spinor</code>; <code>Spin10SpinorAnomalyFreeHolds.placeholder</code> keeps the name of a retired axiom but is a theorem). Neither that trace identity nor the hypercharge-sum identities derive the quantum anomaly or its applicability from a chiral gauge theory."
+    },
+    {
+     "old": "Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code>, ",
+     "new": "Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code> with <code>StandardModelGroup.lean</code>, <code>EuclideanSpin10Spinor.lean</code>, <code>EuclideanSpin10SpinorIrreducible.lean</code> and <code>EuclideanSpin10LieAction.lean</code>, "
+    }
+   ],
+   "unchanged_fields": [
+    "title",
+    "category",
+    "aliases",
+    "match_terms"
+   ],
+   "source_references_added": [
+    "PhysProof/Physics/GUT/StandardModelGroup.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean"
+   ]
+  },
+  "su2-irrep": {
+   "old_content_sha256": "8869ef5fca32dbfb109339ea182d8fc2dca6e5b46e83ca8576bcb17c9633fa5e",
+   "new_content_sha256": "b58915ba4898eeea2665ac1b318c48740db636cc4a984d93a66cd3cbb8e24bc3",
+   "changes": [
+    {
+     "old": "Its ClebschGordanEquivariantIso is an opaque type, with inhabitation supplied by an axiom: this does not yet state or construct the full equivariant isomorphism in concrete representation data.",
+     "new": "Its <code>ClebschGordanEquivariantIso</code> is a structure, built for every pair of labels by a theorem whose name, kept from the retired axiom, still ends in <code>_axiom</code> (<code>clebschGordan_equivariant_iso_inhabited_axiom</code>). It holds an $SU(2)$-equivariant isomorphism between a direct sum of homogeneous-polynomial representations (degree $2j$ carries spin $j$), one for each spin in the admissible range, and the tensor product of the spin-$j_1$ and spin-$j_2$ representations; a unitary version on the coordinate Hilbert spaces with its equivariance law; and the matching of summands to labels. The summands are proved irreducible; the inspected sources do not prove that every irreducible representation of $SU(2)$ is one of them."
+    },
+    {
+     "old": "<code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code>.</p>",
+     "new": "<code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code> with <code>SU2PolynomialRepresentation.lean</code>, <code>SU2PolynomialUnitarity.lean</code>, <code>SU2PolynomialClebschGordan.lean</code>, <code>SU2PolynomialUnitaryClebschGordan.lean</code> and <code>MatrixLieGroup.lean</code>.</p>"
+    }
+   ],
+   "unchanged_fields": [
+    "title",
+    "category",
+    "aliases",
+    "match_terms"
+   ],
+   "source_references_added": [
+    "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean"
+   ]
+  },
+  "lie-group-algebra": {
+   "old_content_sha256": "cef28b58c995088a7b4b6a198659e9a3a6045453a2cfadad2b873ed37d2fca28",
+   "new_content_sha256": "bfe445b81c7857847658e69ba9f6f1b5ece269df695928c0c22bb751af48c190",
+   "changes": [
+    {
+     "old": "PhysProof’s SU2Irreps uses twice-spin natural-number labels, and its named equivariant Clebsch–Gordan existence interface still relies on a declared axiom at the inspected revision.",
+     "new": "PhysProof’s SU2Irreps uses twice-spin natural-number labels; its equivariant Clebsch–Gordan isomorphism is built by a theorem rather than assumed by an axiom, from $SU(2)$ matrices acting on homogeneous polynomials, without constructing an $\\mathfrak{su}(2)$ Lie-algebra action."
+    },
+    {
+     "old": "<code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code>.</p>",
+     "new": "<code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code> with the <code>SU2Polynomial*.lean</code> construction chain.</p>"
+    }
+   ],
+   "unchanged_fields": [
+    "title",
+    "category",
+    "aliases",
+    "match_terms"
+   ],
+   "source_references_added": [
+    "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean"
+   ]
+  },
+  "symmetric-exterior-power": {
+   "old_content_sha256": "eaafda20870bc0eec41647017822ac740c64a6358deef8cd4af607cf9c93628c",
+   "new_content_sha256": "6e3629fb8e73c2681c5919a245c703e145ebaffe7a5a94c52f99ae17a1283263",
+   "changes": [
+    {
+     "old": "<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a></p>",
+     "new": "<p class=\"entry-scope\">Exterior powers also serve as plain representation spaces, with no particle-statistics reading. A $4\\times4$ matrix acts on $\\Lambda^2\\mathbb C^4$ by its matrix of $2\\times2$ minors; for $SU(4)$ this action preserves a real six-dimensional subspace, giving a homomorphism $SU(4)\\to SO(6)$ whose kernel is exactly $\\{I,-I\\}$ (<code>exteriorSquareAction_eq_one_iff</code>).</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a>; <code>SpecialUnitaryExteriorSquareAction.lean</code>, <code>SpecialUnitaryExteriorSquareKernel.lean</code>.</p>"
+    }
+   ],
+   "unchanged_fields": [
+    "title",
+    "category",
+    "aliases",
+    "match_terms"
+   ],
+   "source_references_added": [
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean"
+   ]
+  }
+ },
+ "files": [
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/author-revisions.py",
+   "sha256": "47f2683e57d5d5d048eeeede2f5ac3617ba2fa6adb9b6b16ba7e52457d56f0c3",
+   "lines": 502
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/changes.json",
+   "sha256": "1e919b58dc6391568b051b6ba3e0d0ef3196c026b77fda164adbd5ce60bd3d5f",
+   "lines": 133
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/entries/anomaly-cancellation.json",
+   "sha256": "2f7abd842361b926276ac93b6bd152451bbfb03120ff59c93620a10e9886a76a",
+   "lines": 66
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/entries/anomaly.json",
+   "sha256": "916df56f12849d940934cc0fefcc85f20e056ffae65e455f929a165e99c9d031",
+   "lines": 61
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/entries/lie-group-algebra.json",
+   "sha256": "4195fa0a201bac1af2ed329ab8f040e56696dd01169f52566346a0bf2a5930f0",
+   "lines": 89
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/entries/su2-irrep.json",
+   "sha256": "0ecea896efa8d5846107df683a673c5ee8ad039f768d92c97ef0467f38567e14",
+   "lines": 74
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/entries/symmetric-exterior-power.json",
+   "sha256": "6e1210636abefae2064b4067ecdea539b4ce55972b2f4ccf0818199ce40aecbe",
+   "lines": 53
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/reviews/anomaly-cancellation.json",
+   "sha256": "ea8df631e80e254e31ebf161ff20daa048d4c30f86404217fb87b976c317ab05",
+   "lines": 112
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/reviews/anomaly.json",
+   "sha256": "3846bf0e2ee1645a86f6ce5434f7e7efcf73680eac000c45209e887c52e77a51",
+   "lines": 104
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/reviews/lie-group-algebra.json",
+   "sha256": "9f45e99fe9bf50fd2864a220d7f3a20577b9bf7474b4497b45ed28712231e887",
+   "lines": 152
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/reviews/su2-irrep.json",
+   "sha256": "3e5419a1ffdd213fe0150fe8ab8c3226a2aaff88e0fae77c52d80c9abdf6a053",
+   "lines": 123
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/reviews/symmetric-exterior-power.json",
+   "sha256": "b2296b19d5458eda9aa9a849be4bffcaf038841a3c7c840e5c3e5d7cbf4596b9",
+   "lines": 83
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/validate-revisions.py",
+   "sha256": "3bd1e335142060ca25f78ce204f3bd742ff294694d4542e48bef712cc8bc39b6",
+   "lines": 546
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/validation.json",
+   "sha256": "3876873348763d27026250b56cf87ecf80bb72a2ff25e39b665de7b4638b0d2b",
+   "lines": 484
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Physics/GUT/AnomalyCancellation.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.anomaly_cancels_spin10_spinor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.spin10_anomaly_coordinate_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "seconds": 4,
+   "note": "existing file at the base revision, elaborated unchanged against main's build (main HEAD = base); its assert_pure_kernel guards passed"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.SU2Irreps.clebschGordanDecomp_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "seconds": 4,
+   "note": "existing file, elaborated unchanged; two deprecation warnings only (the Mathlib.Data.Real.Sqrt import and if_pos), no errors"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.SpecialUnitaryExteriorSquareKernel.exists_fixed_decomposition' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.SpecialUnitaryExteriorSquareKernel.matrix_eq_sign_of_compound_eq_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.SpecialUnitaryExteriorSquareKernel.exteriorSquareAction_eq_one_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.SpecialUnitaryExteriorSquareKernel.kernel_controls' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "seconds": 3,
+   "note": "existing file, elaborated unchanged (supports the optional symmetric-exterior-power paragraph)"
+  },
+  {
+   "command": "grep -c '^axiom\\b' AnomalyCancellation.lean SU2Irreps.lean SpecialUnitaryExteriorSquareKernel.lean SpecialUnitaryExteriorSquareAction.lean (at the base revision)",
+   "exit_code": 1,
+   "output_tail": "0 / 0 / 0 / 0 (grep exits 1 when every count is zero)"
+  },
+  {
+   "command": "python3 META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/author-revisions.py",
+   "exit_code": 0,
+   "output_tail": "anomaly 442e71d5ec48 3846bf0e2ee1\nanomaly-cancellation 7748a964a38c ea8df631e80e\nsu2-irrep b58915ba4898 3e5419a1ffdd\nlie-group-algebra bfe445b81c78 9f45e99fe9bf\nsymmetric-exterior-power 6e3629fb8e73 b2296b19d545",
+   "note": "deterministic: rerunning leaves the committed entries, reviews and changes.json byte-identical"
+  },
+  {
+   "command": "python3 META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/validate-revisions.py --main /home/mischa/projects/PhysProof",
+   "exit_code": 0,
+   "output_tail": "{\"failures\": [], \"checks_passed\": 22, \"checks_total\": 22, \"whole_catalogue\": {\"errors_base\": 0, \"errors_revised\": 0, \"introduced\": [], \"stale_reviews_base\": 352, \"stale_reviews_revised\": 347, \"evidence_bound_base\": 285, \"evidence_bound_revised\": 290, \"targets_stale_at_base\": [\"anomaly\", \"anomaly-cancellation\", \"lie-group-algebra\", \"su2-irrep\", \"symmetric-exterior-power\"]}}"
+  },
+  {
+   "command": "python3 scripts/check-glossary-semantic.py --self-test",
+   "exit_code": 0,
+   "output_tail": "SELF-TEST: 8 fixtures PASS"
+  },
+  {
+   "command": "python3 scripts/check-glossary-coverage.py --self-test",
+   "exit_code": 0,
+   "output_tail": "Ran 45 tests ... OK"
+  }
+ ],
+ "axioms": {
+  "PhysProof.anomaly_cancels_spin10_spinor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.spin10_anomaly_coordinate_derivative": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SU2Irreps.clebschGordanDecomp_unconditional": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryExteriorSquareKernel.exists_fixed_decomposition": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryExteriorSquareKernel.matrix_eq_sign_of_compound_eq_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryExteriorSquareKernel.exteriorSquareAction_eq_one_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryExteriorSquareKernel.kernel_controls": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "axioms_note": "Existing declarations whose #print axioms output this review captured; this package adds no Lean declaration.",
+ "controls": [
+  {
+   "name": "regression-mutant: anomaly text says the name is 'supplied by a named axiom' after review",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": [
+    "entry wording or matching forms changed after review"
+   ]
+  },
+  {
+   "name": "contradicted-phrase-mutant: reinsert the old su2-irrep wording",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": [
+    "opaque type, with inhabitation supplied by an axiom",
+    "opaque"
+   ]
+  },
+  {
+   "name": "matching-mutant: add 'Lie theory' to lie-group-algebra after review",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": [
+    "entry wording or matching forms changed after review"
+   ]
+  },
+  {
+   "name": "axiom-reintroduction-mutant: make .placeholder an axiom again (clean copy first); premise and review must both fail",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": {
+    "clean_copy": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "mutant_stale": [
+     "source changed: PhysProof/Physics/GUT/AnomalyCancellation.lean"
+    ],
+    "mutant_facts": {
+     "anomaly_axiom_lines": 1,
+     "su2irreps_axiom_lines": 0,
+     "spin10_prop_is_def": true,
+     "spin10_theorem": true,
+     "spin10_placeholder_is_theorem": false,
+     "spin10_guards": true,
+     "cg_iso_is_structure": true,
+     "cg_inhabited_is_theorem": true,
+     "cg_guards": true,
+     "no_opaque_decl": true
+    }
+   }
+  },
+  {
+   "name": "receipt-tamper-mutant: anomaly receipt disposition edited after hashing",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": [
+    "authored review receipt changed",
+    "source snapshot differs from authored evidence: PhysProof/Physics/GUT/AnomalyCancellation.lean",
+    "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+    "source snapshots must cover every authored local source",
+    "review source lacks authored evidence: PhysProof/Physics/GUT/AnomalyCancellation.lean",
+    "review source lacks authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "review source lacks authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "review source lacks authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+    "review source lacks authored evidence: https://arxiv.org/html/0802.0634"
+   ]
+  },
+  {
+   "name": "source-drift-mutant: append a line to EuclideanSpin10LieAction.lean",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": [
+    "source changed: PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean"
+   ]
+  },
+  {
+   "name": "snapshot-drop-mutant: drop EuclideanSpin10LieAction.lean from anomaly snapshots",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": [
+    "source snapshots must cover every authored local source"
+   ]
+  },
+  {
+   "name": "reference-unbound-mutant: same drop, reference line still names the file",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": [
+    {
+     "entry": "anomaly",
+     "reference": "EuclideanSpin10LieAction.lean"
+    }
+   ]
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent clebschGordan_equivariant_iso_inhabited",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": [
+    {
+     "entry": "su2-irrep",
+     "name": "clebschGordan_equivariant_iso_inhabited"
+    }
+   ]
+  },
+  {
+   "name": "lie-token-mutant: add an su(2)-style Lie hom to SU2PolynomialClebschGordan.lean",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": {
+    "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean": [
+     "LieAlgebra",
+     "→ₗ⁅"
+    ]
+   }
+  },
+  {
+   "name": "lie-token-docstring-control: a LieAlgebra mention inside a docstring is not code (must pass)",
+   "kind": "acceptance control",
+   "expected": "accepted",
+   "observed": "accepted",
+   "detail": {}
+  },
+  {
+   "name": "classification-mutant: an SU(2) irreducibility theorem outside the polynomial chain",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean"
+   ]
+  },
+  {
+   "name": "kernel-mutant: kernel statement weakened to {1}",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": {
+    "kernel_iff": false,
+    "negative_identity_is_minus_I": true,
+    "action_into_SO6": true,
+    "compound_is_minors": true,
+    "kernel_guarded": true
+   }
+  },
+  {
+   "name": "hypercharge-mutant: electronR hypercharge +1 instead of -1",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": {
+    "hypercharge": {
+     "quarkDoubletL": "1/6",
+     "upQuarkR": "2/3",
+     "downQuarkR": "-1/3",
+     "leptonDoubletL": "-1/2",
+     "electronR": "1",
+     "neutrinoR": "0"
+    },
+    "unsigned_sum": "2",
+    "left_minus_right_sum": "-2",
+    "left_handed": [
+     "quarkDoubletL",
+     "leptonDoubletL"
+    ]
+   }
+  },
+  {
+   "name": "su5-coefficient-mutant: antisymmetric coefficient N-3",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": {
+    "antifundamental": -1,
+    "antisymmetric_shift": 3,
+    "sum_at_5": 1
+   }
+  },
+  {
+   "name": "semantic-mutant: 'anomaly cancellation' linked to #anomaly-coefficient",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": [
+    [
+     "anomaly cancellation",
+     "anomaly-coefficient",
+     "anomaly, anomaly-cancellation",
+     "high"
+    ]
+   ]
+  },
+  {
+   "name": "length-mutant: triple the anomaly-cancellation scope paragraph",
+   "kind": "mutation",
+   "expected": "rejected",
+   "observed": "rejected",
+   "detail": {
+    "chars": 2992,
+    "base_max": 1720
+   }
+  }
+ ],
+ "declarations": [],
+ "root_import": null,
+ "limitations": [
+  "No Lean was changed. The names Spin10SpinorAnomalyFreeHolds.placeholder and clebschGordan_equivariant_iso_inhabited_axiom still carry the retired-axiom vocabulary; the revised entries say so. Renaming them is a Lean change outside this package.",
+  "External citations (arXiv 0802.0634, the UC Davis SU(2) lecture, the two pinned Mathlib files) were carried forward from the 2026-10-11 receipts without re-fetching; they support only the unchanged general definitions. The sourcehut permalink in symmetric-exterior-power was updated to the base revision on the strength of the local remote-tracking ref sourcehut/main, not fetched.",
+  "FockSpace.lean was read for the symmetric-exterior-power renewal, not re-elaborated; its header's zero-axiom statement was read, not re-measured.",
+  "The anomaly entries describe a group-theory trace identity on constructed representations. Nothing here derives the anomaly from a quantized chiral gauge theory, addresses global or mixed anomalies, or ties the so(10) action to the Spin group beyond the coordinate rotation curves of spin10_anomaly_coordinate_derivative.",
+  "The su2-irrep absence statement ('the inspected sources do not prove that every irreducible representation of SU(2) is one of them') is supported by reading and a grep of PhysProof/ at the base revision; a classification stated without the words IsIrreducible and SU2/SpecialUnitaryGroup 2 would escape that grep.",
+  "The lie-group-algebra statement that the construction builds no su(2) Lie-algebra action rests on reading the chain and on a token grep (LieAlgebra, LieRing, LieModule, LieHom, bracket) over the code of SU2Irreps.lean and the six SU2Polynomial*.lean files; SU2Irreps mentions su(2) only in docstrings of numeric ladder-norm formulas.",
+  "Advisory source notes, not edited (outside owned paths): the EuclideanSpin10LieAction.lean header still says 'The original anomaly interface remains unchanged'; the EuclideanSpin10SpinorIrreducible.lean and SU2PolynomialUnitaryClebschGordan.lean headers still refer to the opaque interfaces as not migrated; the AnomalyCancellation.lean docstring describes the gravitational condition as a sum over left-handed Weyl fermions while gravitational_anomaly_cancels' adds the right-handed hypercharges unsigned (both sums vanish, so the theorem is true, but the signed sum is not stated).",
+  "Other entries bound to the same changed sources and therefore stale at the base, not targets of this item: spin-spinor (SU2Irreps.lean) and anomaly-coefficient (AnomalyCancellation.lean). Their texts were not found contradicted on a read, but their reviews need renewal; spin-group-spinor belongs to gloss-rev-spin10-gut and was not touched."
+ ],
+ "uncertainty": "Low for the corrected facts (source text plus captured #print axioms). Moderate for wording judgments: whether 'computes traces' and 'a group-theory identity' read correctly to a physicist, and whether the two absence statements (no SU(2) classification, no su(2) action) survive a broader search than the greps recorded here.",
+ "events_emitted": 9
+}

@@ -1,0 +1,123 @@
+{
+ "id": "su2-irrep",
+ "entry": {
+  "id": "su2-irrep",
+  "title": "SU(2) spin-j irreducible representation",
+  "category": {
+   "id": "sec-phys-found",
+   "title": "Physical foundations"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">Finite-dimensional irreducible unitary representations of $SU(2)$ are labeled by $j=0,\\tfrac12,1,\\ldots$, have dimension $2j+1$, and angular-momentum Casimir $j(j+1)$ in units $\\hbar=1$. The tensor product of spins $j_1,j_2$ contains spins $|j_1-j_2|$ through $j_1+j_2$ in unit steps.</p>\n<p class=\"entry-scope\">PhysProof encodes twice-spin as a natural number and proves the dimension-sum identity for its admissible range. Its <code>ClebschGordanEquivariantIso</code> is a structure, built for every pair of labels by a theorem whose name, kept from the retired axiom, still ends in <code>_axiom</code> (<code>clebschGordan_equivariant_iso_inhabited_axiom</code>). It holds an $SU(2)$-equivariant isomorphism between a direct sum of homogeneous-polynomial representations (degree $2j$ carries spin $j$), one for each spin in the admissible range, and the tensor product of the spin-$j_1$ and spin-$j_2$ representations; a unitary version on the coordinate Hilbert spaces with its equivariance law; and the matching of summands to labels. The summands are proved irreducible; the inspected sources do not prove that every irreducible representation of $SU(2)$ is one of them.</p>\n<!--P:su2-irrep--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The label fixes the possible measurements of one spin component, not a finite set of all possible orientations of a classical top.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://www.math.ucdavis.edu/~bxn/introduction_to_qss-lecture4-su2.pdf\" target=\"_blank\" rel=\"noopener\">introduction_to_qss-lecture4-su2.pdf</a>, <code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code> with <code>SU2PolynomialRepresentation.lean</code>, <code>SU2PolynomialUnitarity.lean</code>, <code>SU2PolynomialClebschGordan.lean</code>, <code>SU2PolynomialUnitaryClebschGordan.lean</code> and <code>MatrixLieGroup.lean</code>.</p>\n",
+  "match_terms": [
+   "SU(2) representation",
+   "SU(2) irreducible representation",
+   "spin-j representation"
+  ],
+  "source_references": [
+   "https://www.math.ucdavis.edu/~bxn/introduction_to_qss-lecture4-su2.pdf",
+   "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+   "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-16",
+   "scope": "Revision of an existing entry: the scope sentences that called proved results axioms were replaced and checked against the cited local sources for overclaim (trace identity versus quantum anomaly, constructed representations versus classification, retained 'placeholder' and '_axiom' names); the definition paragraph, analogy and matching phrases are unchanged."
+  },
+  "review": {
+   "date": "2026-11-16",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+   "sources": [
+    "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+    "https://www.math.ucdavis.edu/~bxn/introduction_to_qss-lecture4-su2.pdf"
+   ],
+   "scope": "Direct inspection, at the recorded revision, of the local definitions, theorem statements, docstrings and assert_pure_kernel guards cited in the per-entry evidence, plus single-file Lean elaboration of AnomalyCancellation.lean and SU2Irreps.lean against the main build at that revision, with their #print axioms output recorded in the package receipt. Only sentences that the local sources contradict were rewritten, and the reference line names the files read. External citations support the unchanged general definition and are carried forward from the 2026-10-11 review without re-fetching. No physical validation or axiom census beyond the printed declarations is claimed."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+    "sha256_if_local": "d1c65915e89b0bbf569c45fd5ba5eddde703b0585dfa7053580fa7ed0a236288",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; ClebschGordanDecompHolds (line 682); clebschGordanDecomp (line 735); ClebschGordanEquivariantIso (line 796); algebraicEquiv (line 798); unitaryEquiv (line 804); unitary_equivariant (line 808); labelEquiv (line 818); clebschGordan_equivariant_iso_inhabited_axiom (line 830); clebschGordanDecomp_unconditional (line 846)",
+    "supports": "Twice-spin labels; the dimension-sum identity over clebschGordanRange; ClebschGordanEquivariantIso is a structure with four fields (algebraic Representation.Equiv from the sum representation to the tensor representation, a LinearIsometryEquiv CoupledHilbert to ProductHilbert, its SU(2)-equivariance law, and the bijection Component to clebschGordanRange). clebschGordan_equivariant_iso_inhabited_axiom is a theorem giving an explicit inhabitant for every j1 j2 despite its name. No axiom line in the file; assert_pure_kernel guards the structure and both theorems; Lean elaboration in this review printed [propext, Classical.choice, Quot.sound] for clebschGordan_equivariant_iso_inhabited_axiom and clebschGordanDecomp_unconditional."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+    "sha256_if_local": "8f7eac94c67b4f25a39d6a291b6414abd868e5ebf833792b29ebf94532d138da",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; SpinLabel (line 35); spinDim (line 41); clebschGordanRange (line 47); SU2 (line 63); Homogeneous (line 65); Vec (line 67); action (line 183)",
+    "supports": "SU2 = SpecialUnitaryGroup 2; degree-n homogeneous polynomials in two variables with the substitution action, identified with coefficient vectors Vec n = Fin (n+1) -> C in monomial coordinates; clebschGordanRange is |j1-j2|, |j1-j2|+2, ..., j1+j2 in twice-spin labels."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+    "sha256_if_local": "1085768d67beda92de2a545ecbf10f82e584a252f060016e21e754ed1007063e",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; normalizedRepresentation (line 210); normalizedRepresentation_irreducible (line 338)",
+    "supports": "The binomially normalized (unitary) polynomial representation and its irreducibility for every n."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+    "sha256_if_local": "c31b64826e55dffd2a363c76abfbe2af88d59ee6482e766e3a30cf3aa17038e9",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; tensorRepresentation (line 43); sumRepresentation (line 232); equivariantEquiv (line 253); componentLabelEquiv (line 302)",
+    "supports": "Tensor representation of degrees n and m; direct sum of normalized degree n+m-2r representations; the algebraic equivariant equivalence (bijective sum of intertwiners); the label bijection."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+    "sha256_if_local": "12832099e70cdda1288fbc30316ba224937e448ab652ecd5b816a28daae4a7d8",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; ProductHilbert (line 28); CoupledHilbert (line 29); productMatrix (line 45); unitaryEquiv (line 416); unitaryEquiv_equivariant (line 467)",
+    "supports": "Finite-dimensional Euclidean coordinate Hilbert spaces, the Kronecker product action, the unitary LinearIsometryEquiv and its equivariance. Its header sentence about a 'foreign-owned opaque CG interface' predates the SU2Irreps migration."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+    "sha256_if_local": "ae7b990aba99c157920fd9e7eb84b81fcb7fa390b9db56306287560ab0cdec03",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "SpecialUnitaryGroup (line 362)",
+    "supports": "SpecialUnitaryGroup n is the subtype of complex n x n matrices with A A^H = 1 and det A = 1."
+   },
+   {
+    "path_or_url": "https://www.math.ucdavis.edu/~bxn/introduction_to_qss-lecture4-su2.pdf",
+    "revision_or_access_date": "accessed 2026-10-11 (prior review META/glossary-source-verification-2026-10-11/batches/math/entries/su2-irrep.json); carried forward, not re-fetched in this review",
+    "lines_or_sections": "slides3–4,9–12",
+    "supports": "Unchanged general definition, as recorded by the prior review: Projective rotations lift to SU(2); spin labels, magnetic eigenvalues, finite irreducibles and Clebsch–Gordan series."
+   }
+  ],
+  "findings": [
+   "Stale claim corrected: the entry said ClebschGordanEquivariantIso is an opaque type inhabited by an axiom and that the full equivariant isomorphism is not constructed in concrete representation data. At the base revision it is a structure whose four fields carry the algebraic Representation.Equiv, the unitary LinearIsometryEquiv with its SU(2)-equivariance law and the label bijection, and clebschGordan_equivariant_iso_inhabited_axiom (a theorem despite its name) builds it for every pair. Lean elaboration printed [propext, Classical.choice, Quot.sound].",
+   "Scope boundary added in the replacement: the summands are the homogeneous-polynomial representations, proved irreducible (normalizedRepresentation_irreducible); no theorem in PhysProof/ at the base revision states that every irreducible SU(2) representation is isomorphic to one of them (grep for IsIrreducible over PhysProof/: SU(2) results only in the SU2Polynomial* chain; Representations.lean has general Schur and character-orthogonality statements, no SU(2) classification).",
+   "Re-verified, unchanged: twice-spin natural-number labels and the dimension-sum identity (ClebschGordanDecompHolds, clebschGordanDecomp).",
+   "Previous review was already stale at the base revision (SU2Irreps.lean hash 2652453a at 1b243a50 versus d1c65915 at the base)."
+  ],
+  "disposition": "corrected-and-source-reviewed",
+  "changes": [
+   {
+    "old": "Its ClebschGordanEquivariantIso is an opaque type, with inhabitation supplied by an axiom: this does not yet state or construct the full equivariant isomorphism in concrete representation data.",
+    "new": "Its <code>ClebschGordanEquivariantIso</code> is a structure, built for every pair of labels by a theorem whose name, kept from the retired axiom, still ends in <code>_axiom</code> (<code>clebschGordan_equivariant_iso_inhabited_axiom</code>). It holds an $SU(2)$-equivariant isomorphism between a direct sum of homogeneous-polynomial representations (degree $2j$ carries spin $j$), one for each spin in the admissible range, and the tensor product of the spin-$j_1$ and spin-$j_2$ representations; a unitary version on the coordinate Hilbert spaces with its equivariance law; and the matching of summands to labels. The summands are proved irreducible; the inspected sources do not prove that every irreducible representation of $SU(2)$ is one of them."
+   },
+   {
+    "old": "<code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code>.</p>",
+    "new": "<code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code> with <code>SU2PolynomialRepresentation.lean</code>, <code>SU2PolynomialUnitarity.lean</code>, <code>SU2PolynomialClebschGordan.lean</code>, <code>SU2PolynomialUnitaryClebschGordan.lean</code> and <code>MatrixLieGroup.lean</code>.</p>"
+   }
+  ],
+  "supersedes": {
+   "receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/su2-irrep.json",
+    "sha256": "25d2fa1a8696ee53ddb63117bcaece1229753141502ca9397bb0379ba727224b"
+   },
+   "content_sha256": "8869ef5fca32dbfb109339ea182d8fc2dca6e5b46e83ca8576bcb17c9633fa5e",
+   "review_date": "2026-10-11",
+   "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+ }
+}

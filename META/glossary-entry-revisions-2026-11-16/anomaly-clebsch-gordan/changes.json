@@ -1,0 +1,133 @@
+{
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "date": "2026-11-16",
+ "entries": {
+  "anomaly": {
+   "old_content_sha256": "2f51423db8a09310b92858885b3c0d969ee6838a8c8f8735ba10efc3915efb60",
+   "new_content_sha256": "442e71d5ec481c8b1a1da5ca41f370a049c44aa7feef09279dbbd8d4fcc6d9ef",
+   "changes": [
+    {
+     "old": "Its Spin(10) anomaly-freedom headline is an opaque proposition supplied by a named axiom.",
+     "new": "For Spin(10) it does compute traces on constructed representations: <code>anomaly_cancels_spin10_spinor</code> proves that both 16-dimensional chiral spinor representations are irreducible and that, for the $\\mathfrak{so}(10)$ action $\\rho$ on each, $\\operatorname{tr}(\\rho(A)\\{\\rho(B),\\rho(C)\\})=0$ for all $A,B,C$. That is a group-theory identity, not a derivation of the anomaly from a quantized chiral gauge theory. The older name <code>Spin10SpinorAnomalyFreeHolds.placeholder</code> now labels a theorem, not an axiom."
+    },
+    {
+     "old": "Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code>, ",
+     "new": "Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code> with <code>EuclideanSpin10Spinor.lean</code>, <code>EuclideanSpin10SpinorIrreducible.lean</code> and <code>EuclideanSpin10LieAction.lean</code>, "
+    }
+   ],
+   "unchanged_fields": [
+    "title",
+    "category",
+    "aliases",
+    "match_terms"
+   ],
+   "source_references_added": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean"
+   ]
+  },
+  "anomaly-cancellation": {
+   "old_content_sha256": "eb2688abc6d5bc3a687aa2b1a718d97bad9b0ebb06c2b559755a5544d6ac0a8b",
+   "new_content_sha256": "7748a964a38c3a4dc50bbe08b816b2e3b3b4dc35445afae03efe8f0de99d82ec",
+   "changes": [
+    {
+     "old": "PhysProof proves arithmetic over recorded coefficients, while the Spin(10) spinor result is an opaque axiom. Its hypercharge-sum identities alone do not derive the quantum anomaly coefficients or their applicability.",
+     "new": "PhysProof proves arithmetic over recorded SU(5) coefficients and Standard Model hypercharges. For Spin(10) it proves a trace identity on constructed representations: on both irreducible 16-dimensional chiral spinors the symmetric cubic trace of the $\\mathfrak{so}(10)$ action vanishes, while a coordinate generator has quadratic trace $-4$, so this is not the cancellation of a zero action (<code>anomaly_cancels_spin10_spinor</code>; <code>Spin10SpinorAnomalyFreeHolds.placeholder</code> keeps the name of a retired axiom but is a theorem). Neither that trace identity nor the hypercharge-sum identities derive the quantum anomaly or its applicability from a chiral gauge theory."
+    },
+    {
+     "old": "Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code>, ",
+     "new": "Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code> with <code>StandardModelGroup.lean</code>, <code>EuclideanSpin10Spinor.lean</code>, <code>EuclideanSpin10SpinorIrreducible.lean</code> and <code>EuclideanSpin10LieAction.lean</code>, "
+    }
+   ],
+   "unchanged_fields": [
+    "title",
+    "category",
+    "aliases",
+    "match_terms"
+   ],
+   "source_references_added": [
+    "PhysProof/Physics/GUT/StandardModelGroup.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean"
+   ]
+  },
+  "su2-irrep": {
+   "old_content_sha256": "8869ef5fca32dbfb109339ea182d8fc2dca6e5b46e83ca8576bcb17c9633fa5e",
+   "new_content_sha256": "b58915ba4898eeea2665ac1b318c48740db636cc4a984d93a66cd3cbb8e24bc3",
+   "changes": [
+    {
+     "old": "Its ClebschGordanEquivariantIso is an opaque type, with inhabitation supplied by an axiom: this does not yet state or construct the full equivariant isomorphism in concrete representation data.",
+     "new": "Its <code>ClebschGordanEquivariantIso</code> is a structure, built for every pair of labels by a theorem whose name, kept from the retired axiom, still ends in <code>_axiom</code> (<code>clebschGordan_equivariant_iso_inhabited_axiom</code>). It holds an $SU(2)$-equivariant isomorphism between a direct sum of homogeneous-polynomial representations (degree $2j$ carries spin $j$), one for each spin in the admissible range, and the tensor product of the spin-$j_1$ and spin-$j_2$ representations; a unitary version on the coordinate Hilbert spaces with its equivariance law; and the matching of summands to labels. The summands are proved irreducible; the inspected sources do not prove that every irreducible representation of $SU(2)$ is one of them."
+    },
+    {
+     "old": "<code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code>.</p>",
+     "new": "<code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code> with <code>SU2PolynomialRepresentation.lean</code>, <code>SU2PolynomialUnitarity.lean</code>, <code>SU2PolynomialClebschGordan.lean</code>, <code>SU2PolynomialUnitaryClebschGordan.lean</code> and <code>MatrixLieGroup.lean</code>.</p>"
+    }
+   ],
+   "unchanged_fields": [
+    "title",
+    "category",
+    "aliases",
+    "match_terms"
+   ],
+   "source_references_added": [
+    "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean"
+   ]
+  },
+  "lie-group-algebra": {
+   "old_content_sha256": "cef28b58c995088a7b4b6a198659e9a3a6045453a2cfadad2b873ed37d2fca28",
+   "new_content_sha256": "bfe445b81c7857847658e69ba9f6f1b5ece269df695928c0c22bb751af48c190",
+   "changes": [
+    {
+     "old": "PhysProof’s SU2Irreps uses twice-spin natural-number labels, and its named equivariant Clebsch–Gordan existence interface still relies on a declared axiom at the inspected revision.",
+     "new": "PhysProof’s SU2Irreps uses twice-spin natural-number labels; its equivariant Clebsch–Gordan isomorphism is built by a theorem rather than assumed by an axiom, from $SU(2)$ matrices acting on homogeneous polynomials, without constructing an $\\mathfrak{su}(2)$ Lie-algebra action."
+    },
+    {
+     "old": "<code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code>.</p>",
+     "new": "<code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code> with the <code>SU2Polynomial*.lean</code> construction chain.</p>"
+    }
+   ],
+   "unchanged_fields": [
+    "title",
+    "category",
+    "aliases",
+    "match_terms"
+   ],
+   "source_references_added": [
+    "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean"
+   ]
+  },
+  "symmetric-exterior-power": {
+   "old_content_sha256": "eaafda20870bc0eec41647017822ac740c64a6358deef8cd4af607cf9c93628c",
+   "new_content_sha256": "6e3629fb8e73c2681c5919a245c703e145ebaffe7a5a94c52f99ae17a1283263",
+   "changes": [
+    {
+     "old": "<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a></p>",
+     "new": "<p class=\"entry-scope\">Exterior powers also serve as plain representation spaces, with no particle-statistics reading. A $4\\times4$ matrix acts on $\\Lambda^2\\mathbb C^4$ by its matrix of $2\\times2$ minors; for $SU(4)$ this action preserves a real six-dimensional subspace, giving a homomorphism $SU(4)\\to SO(6)$ whose kernel is exactly $\\{I,-I\\}$ (<code>exteriorSquareAction_eq_one_iff</code>).</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a>; <code>SpecialUnitaryExteriorSquareAction.lean</code>, <code>SpecialUnitaryExteriorSquareKernel.lean</code>.</p>"
+    }
+   ],
+   "unchanged_fields": [
+    "title",
+    "category",
+    "aliases",
+    "match_terms"
+   ],
+   "source_references_added": [
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean"
+   ]
+  }
+ }
+}
