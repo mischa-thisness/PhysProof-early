@@ -10,8 +10,8 @@
  "files": [
   {
    "path": "PhysProof/Physics/QFT/Constructive/WilsonGaugeProjectionAverage.lean",
-   "sha256": "79f6bc9de7fd491bda705ab4b7f9543a3922b088038396880788f2b82c513813",
-   "lines": 480
+   "sha256": "e36ff09030f47cd105547cface361d5187023f5a34e457d218d0e8d2c42edfe3",
+   "lines": 488
   },
   {
    "path": "META/claude-wilson-gauge-projection-haar-average-2026-11-19/mutants.lean.txt",
@@ -160,7 +160,7 @@
    "name": "gaugeProjection_linkEntryState + linkEntryState_ne_zero",
    "kind": "the average does work (SU(2) (0,1) link entry, every ds and L != 0, including L = 1)",
    "expected": "P(linkEntryState e) = 0 and linkEntryState e != 0",
-   "observed": "proved, pure kernel; vanishing via a private sign identity under the constant gauge diag(i,-i), no Haar mean-zero lemma exported"
+   "observed": "proved, pure kernel; vanishing via a private sign identity under the constant gauge diag(i,-i); the one mean-zero statement proved is orbitAverage_linkEntryFn itself (for every U, the integral of (g_x U_e g_{x+mu}^-1)_01 over the site-gauge product Haar measure is 0); no mean-zero lemma for the single-group Haar measure suHaar (such as the Elitzur item's integral_suHaar_entry_eq_zero) is proved or exported"
   },
   {
    "name": "example on L = 1: averaged link-entry state invariant, original not",
@@ -234,19 +234,25 @@
   "gaugeProjection_toLp_eq_gaugeAverage": "proved as stated (continuous real F)",
   "inner_fluctuation_eq_zero": "proved (continuous complex F, every gauge-invariant h)",
   "gaugeProjection_toLp_complex": "proved (continuous complex F, with the complex orbit average orbitAverage)",
-  "controls": "plaquetteState and unitState fixed; averaged linkEntryState invariant while original is not; vanishing via private sign identity, no Haar mean-zero lemma exported",
+  "controls": "plaquetteState and unitState fixed; averaged linkEntryState invariant while original is not; vanishing via private sign identity; the one mean-zero statement proved is orbitAverage_linkEntryFn itself (for every U, the integral of (g_x U_e g_{x+mu}^-1)_01 over the site-gauge product Haar measure is 0); no mean-zero lemma for the single-group Haar measure suHaar (such as the Elitzur item's integral_suHaar_entry_eq_zero) is proved or exported",
   "beyond_targets": "gaugeProjection_eq_integral: P f = Bochner integral of G_g f over Haar for EVERY L2 state f, with strong continuity continuous_gaugeOp_apply; toLp_orbitAverage_eq_integral links the two levels"
  },
  "limitations": [
   "Temporal links stay fixed at 1. The average is over time-independent site gauges of one slice; nothing integrates over temporal links, reduces the Wilson Gibbs measure, or relates the average to Polyakov loops.",
   "The pointwise representative (orbitAverage / gaugeAverage) is identified only for continuous inputs; for a general L2 state only the L2 Bochner integral is identified.",
   "Finite volume; no transfer-matrix, ground-state, Hamiltonian, spectral-gap or continuum statement.",
-  "The critic note suggested the SU(2) centre flip for the vanishing statement. The centre flip cannot give vanishing at L = 1 (both ends of a link are the same site, -1 is central), so the private sign identity uses the constant non-central gauge diag(i,-i) (in-tree WilsonTemporalGaugeCovariance.dElt), which covers every L != 0. No Haar mean-zero lemma about matrix entries is exported.",
+  "The critic note suggested the SU(2) centre flip for the vanishing statement. The centre flip cannot give vanishing at L = 1 (both ends of a link are the same site, -1 is central), so the private sign identity uses the constant non-central gauge diag(i,-i) (in-tree WilsonTemporalGaugeCovariance.dElt), which covers every L != 0. The public orbitAverage_linkEntryFn is a mean-zero statement for the site-gauge product Haar measure; at L >= 2 and U = 1 it gives the N = 2, (0,1) case of the Elitzur item's integral_suHaar_entry_eq_zero after pushing the product measure forward along g -> g_x g_{x+mu}^-1, a step not taken here. No suHaar-level mean-zero lemma is proved or exported.",
   "Scope notes in WilsonTemporalGaugeCovariance (header lines 92-94, 102-107; gaugeProjection docstring line 359) and WilsonTemporalVacuum (line 103-104) say the identification is 'not proved here'; they remain literally true of those files but now have an answer in this module. Updating those cross-references is outside this worker's owned paths (suggestion for the integrator).",
   "The first three live-feed events (strategy, insight, error) were emitted with --plg-conf 4/4/3 on what is a 0-100 scale; intended as moderate confidence, they display as near-zero confidence. One event (connection) attached the Kogut-Susskind name to the Haar-integral projector from memory; a follow-up explain event marks that attribution as cited-unverified.",
   "The code event stated 25 declarations; the true count is 26 (21 named + 5 examples). A correction event was emitted; this receipt's count comes from a scan of the source."
  ],
  "uncertainty": "Low for the mathematics (kernel-checked, standard axioms only). The lean-check elaborates against main's build at the base commit; integration against a later main is the integrator's check.",
- "events_emitted": 13,
- "events_note": "Counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation_id: strategy, insight, error, discovery, pattern, explain (depth 1), connection (depth 1), explain correction (depth 1), struggle (depth 1), code, proved, figure (auto), explain correction of the declaration count (depth 1)."
+ "events_emitted": 16,
+ "events_note": "Counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation_id: strategy, insight, error, discovery, pattern, explain (depth 1), connection (depth 1), explain correction (depth 1), struggle (depth 1), code, proved, figure (auto), explain correction of the declaration count (depth 1); repair round: discovery (review finding), pattern (negative scope claims must be checked against every public statement), explain (depth 1, orbit form vs single-group form). Total 16, counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation_id.",
+ "repair_round": {
+  "finding": "claims lens (minor): the header sentence 'No Haar mean-zero statement about matrix entries is proved or exported here' was false as written, because orbitAverage_linkEntryFn is such a statement over the site-gauge product Haar measure; the receipt repeated it.",
+  "fix": "Narrowed the header sentence and the orbitAverage_linkEntryFn docstring to say exactly which mean-zero statement is proved (site-gauge product Haar, orbit form) and which is not (single-group suHaar); stated the pushforward relation to the Elitzur lemma as a step not taken here. Narrowed the same wording in receipt controls, targets.controls and limitations[3]. No theorem statement or proof changed; declaration count unchanged at 26.",
+  "recheck": "lean-check exit 0, no warning lines, 19 axiom reports [propext, Classical.choice, Quot.sound], output identical to the pre-repair log; --olean rerun exit 0; mutants file rerun gives the same three expected failures (exit 1, log identical); a planted false example appended to a scratch copy fails (exit 1, Type mismatch), so the checker elaborated the edited file.",
+  "second_finding": "Cross-references from WilsonTemporalGaugeCovariance and WilsonTemporalVacuum scope notes to this module are outside owned paths; left for the integrator as before (limitations[4])."
+ }
 }

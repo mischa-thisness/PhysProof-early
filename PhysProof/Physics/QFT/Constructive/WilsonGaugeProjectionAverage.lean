@@ -68,8 +68,14 @@ is continuous and gauge invariant. For every state `h`, Fubini gives
      the invariance hypothesis of `inner_fluctuation_eq_zero` cannot be dropped
      (`inner_linkEntry_fluctuation_ne_zero`). The
      vanishing uses one private sign identity: the constant gauge `diag(i, -i)` negates the
-     `(0, 1)` entry, since `diag(i, -i) · M · diag(i, -i)⁻¹` has `(0, 1)` entry `-M₀₁`. No Haar
-     mean-zero statement about matrix entries is proved or exported here. The `SU(2)` centre
+     `(0, 1)` entry, since `diag(i, -i) · M · diag(i, -i)⁻¹` has `(0, 1)` entry `-M₀₁`. The one
+     mean-zero statement proved here is `orbitAverage_linkEntryFn` itself: for every `U`,
+     `∫ (g_x · U_e · g_{x+μ}⁻¹)₀₁ dg = 0` over the site-gauge product Haar measure. No
+     mean-zero statement for the single-group Haar measure `suHaar` (such as the Elitzur item's
+     `integral_suHaar_entry_eq_zero`) is proved or exported here. At `L ≥ 2` and `U = 1` the
+     orbit statement does give that lemma's `N = 2`, `(0, 1)` case once one pushes the product
+     measure forward along `g ↦ g_x · g_{x+μ}⁻¹` (which is Haar distributed); that step is not
+     taken here. The `SU(2)` centre
      flip would not suffice at `L = 1`, where both ends of a link are the same site and the
      central `-1` conjugates trivially; the constant gauge covers every `L ≠ 0`.
 
@@ -337,8 +343,10 @@ private theorem linkEntryFn_const_dElt_neg (e : Edge ds L) (U : Slice 2 ds L) :
   simp [Complex.I_sq]
 
 /-- **The `(0, 1)` entry of an `SU(2)` link averages to zero at every configuration**, for every
-`L ≠ 0`: the average is unchanged by the constant gauge `diag(i, -i)` (left Haar invariance) and
-negated by it. -/
+`L ≠ 0`: for every `U`, `∫ (g_x · U_e · g_{x+μ}⁻¹)₀₁ dg = 0` over the site-gauge product Haar
+measure. This is a mean-zero statement for that product measure, not for the single-group
+measure `suHaar`. Proof: the average is unchanged by the constant gauge `diag(i, -i)` (left Haar
+invariance) and negated by it. -/
 theorem orbitAverage_linkEntryFn (e : Edge ds L) : orbitAverage (linkEntryFn e) = 0 := by
   funext U
   refine integral_eq_zero_of_mul_left_eq_neg (g := fun _ => dElt) fun g => ?_
