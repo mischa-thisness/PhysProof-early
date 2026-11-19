@@ -96,17 +96,20 @@ interval (it falls below it at the upper edge).
   `electron_ae_measured.interval`.
 * `full_root_overlaps_codata2022`, `full_root_at_lower_edge`,
   `full_root_at_upper_edge_below_codata2022` — the overlap with CODATA 2022 and its limit.
-* `full_root_volkov`, `full_root_volkov_overlaps_codata2022` — the same conclusions with
-  Volkov's five-loop number.
+* `full_root_volkov`, `full_root_volkov_at_lower_edge`,
+  `full_root_volkov_overlaps_codata2022` — the same conclusions with Volkov's five-loop
+  number.
 * `akn2019_inversion_reproduced` — at the Harvard 2008 value `a_e = 0.00115965218073`, the
   root lies in `(137.0359991485, 137.0359991510)`, around the published
   `α⁻¹(a_e) = 137.0359991496` of AKN 2019, eq. (17): a check on the transcription.
 * Controls: `without_four_loop_misses_codata2022`, `without_five_loop_misses_codata2022`,
   `without_hadronic_misses_codata2022`, `without_mass_dependent_misses_codata2022`,
   `without_muon_misses_codata2022` (each piece is needed, dropped one at a time),
-  `without_tau_still_overlaps_codata2022`,
-  `without_electroweak_still_overlaps_codata2022` (the tau terms and the electroweak term
-  are not resolved at 1σ), `aeSeries_not_strictMonoOn_of_large_c2` (a coefficient bound is needed), and
+  `without_tau_at_lower_edge`, `without_tau_still_overlaps_codata2022`,
+  `without_electroweak_at_lower_edge`, `without_electroweak_still_overlaps_codata2022`
+  (the tau terms and the electroweak term are not resolved at 1σ: at the lower edge of the
+  measurement interval the root, unique in `(0, 1/100)`, stays inside CODATA 2022),
+  `aeSeries_not_strictMonoOn_of_large_c2` (a coefficient bound is needed), and
   `twoLoopSeries_second_root` (the domain `(0, 1/100)` is needed for uniqueness).
 
 ## Where it breaks
@@ -119,12 +122,20 @@ interval (it falls below it at the upper edge).
   Table 2). They are transcribed central values; their quoted uncertainties are not carried.
   By external evaluation, the five-loop uncertainty `±0.159` moves the root by about
   `±1.3×10⁻⁹` and the hadronic uncertainty `±0.012×10⁻¹²` by about `±1.4×10⁻⁹`.
-* The five-loop coefficient is disputed: Volkov (arXiv:2404.00649) finds `5.891(61)`
-  against AKN's `6.737(159)`. Switching moves the root by about `−6.8×10⁻⁹`; the CODATA 2022
-  overlap and the CODATA 2018 exclusion hold with either value (`full_root_volkov`,
-  `full_root_volkov_overlaps_codata2022`). CODATA 2022 itself adopted `6.08(16)`, a
-  combination of AKN 2019 and Volkov 2019 with an expansion factor `2.1` (CODATA 2022,
-  eq. (81)); that value is not run here.
+* The five-loop coefficient: AKN's 2019 value `6.737(159)` was about `5σ` from Volkov's
+  `5.891(61)` (arXiv:2404.00649). Aoyama and Nio, with Hayakawa and Hirayama (Phys. Rev. D
+  111, L031902 (2025), arXiv:2412.06473), later traced the gap to 98 of their Set V
+  integrals, recomputed them, and revised Set V from AKN 2019's `7.668(159)` to
+  `6.800(128)`, consistent with Volkov. That paper states no new total; putting its Set V into AKN's
+  total gives about `5.87` (arithmetic here), which moves the root by about `−2×10⁻¹⁰`
+  from the Volkov-based one (external evaluation). `full_root_volkov` is therefore the
+  variant closer to the revised five-loop value. The AKN 2019 series stays the headline
+  because `akn2019_inversion_reproduced` checks the transcription against that paper.
+  Switching from AKN's to Volkov's number moves the root by about `−6.8×10⁻⁹`; the
+  CODATA 2022 overlap and the CODATA 2018 exclusion hold with either value
+  (`full_root_volkov`, `full_root_volkov_at_lower_edge`). CODATA 2022 itself adopted
+  `6.08(16)`, a combination of AKN 2019 and Volkov 2019 with an expansion factor `2.1`
+  (CODATA 2022, eq. (81)); that value is not run here.
 * The tenth-order tau and muon–tau mass-dependent terms, listed as `O(10⁻⁵)` by AKN, are
   omitted (at most about `10⁻¹⁸` in `a_e`). The hadronic and electroweak terms enter as
   fixed numbers, not as functions of `α`.
@@ -390,11 +401,17 @@ derived here. -/
 noncomputable def fourLoopLaporta2017 : ℝ := -1912245764926 / 10 ^ 12
 
 /-- Five-loop mass-independent coefficient `A₁⁽¹⁰⁾ = 6.737(159)`, Aoyama, Kinoshita and Nio,
-Atoms 7, 28 (2019), eq. (8). Central value; numerical integration. CITED. -/
+Atoms 7, 28 (2019), eq. (8). Central value; numerical integration. Its Set V part was
+revised in 2025 (see `fiveLoopVolkov2024` and the module header); this 2019 value is kept
+because `akn2019_inversion_reproduced` checks the transcription against that paper. CITED. -/
 noncomputable def fiveLoopAKN2019 : ℝ := 6737 / 1000
 
 /-- Volkov's five-loop mass-independent coefficient `A₁⁽¹⁰⁾ = 5.891(61)`, arXiv:2404.00649
-(2024), abstract; about `5σ` from AKN's value. Central value. CITED. -/
+(2024), abstract. AKN's 2019 value `6.737(159)` was about `5σ` from it; Aoyama, Hayakawa,
+Hirayama and Nio (Phys. Rev. D 111, L031902 (2025), arXiv:2412.06473) traced that gap to
+98 of their Set V integrals and revised Set V from `7.668(159)` to `6.800(128)`, consistent
+with Volkov. This is therefore the variant closer to the revised five-loop value. Central
+value. CITED. -/
 noncomputable def fiveLoopVolkov2024 : ℝ := 5891 / 1000
 
 /-- Fourth-order mass-dependent coefficients, AKN 2019 Table 1:
@@ -633,9 +650,9 @@ theorem full_root_at_lower_edge :
   exact ⟨hL, hU, by linarith, by linarith⟩
 
 /-- **The full root overlaps CODATA 2022:** some `a` in the 1σ interval of the Fan 2023
-measurement (its lower edge) has its unique perturbative root inside the CODATA 2022 1σ
-interval. This is a consistency check: CODATA 2022 uses the Fan 2023 `a_e` among its
-inputs. -/
+measurement (the proof uses its lower edge) has a root in `(0, 1/100)` inside the CODATA 2022
+1σ interval. Uniqueness of that root and its window are `full_root_at_lower_edge`. This is a
+consistency check: CODATA 2022 uses the Fan 2023 `a_e` among its inputs. -/
 theorem full_root_overlaps_codata2022 :
     ∃ a ∈ electron_ae_measured.interval, ∃ x ∈ Set.Ioo (0 : ℝ) (1 / 100),
       fullSeries x = a ∧ 1 / (Real.pi * x) ∈ alpha_inverse_codata2022.interval := by
@@ -714,26 +731,42 @@ theorem full_root_volkov {a : ℝ} (ha : a ∈ electron_ae_measured.interval) :
   rw [codata2018_interval_eq]
   exact ⟨hL, hU, fun h => by linarith [h.2]⟩
 
-/-- **With Volkov's five-loop coefficient the root still overlaps CODATA 2022:** at the lower
-edge `a = 0.00115965218046` the unique root has `α⁻¹ ∈ (137.035999165, 137.03599918)`, inside
-the CODATA 2022 1σ interval. -/
-theorem full_root_volkov_overlaps_codata2022 :
-    ∃ a ∈ electron_ae_measured.interval, ∃ x ∈ Set.Ioo (0 : ℝ) (1 / 100),
-      fullSeriesVolkov x = a ∧ 1 / (Real.pi * x) ∈ alpha_inverse_codata2022.interval := by
+/-- **With Volkov's five-loop coefficient, at the lower edge of the measurement interval the
+root is inside CODATA 2022.** At `a = 0.00115965218046`, `fullSeriesVolkov x = a` has a
+unique root in `(0, 1/100)`, and every root there has
+`α⁻¹ = 1/(πx) ∈ (137.035999165, 137.03599918)`, inside the CODATA 2022 1σ interval
+`[137.035999156, 137.035999198]`. External evaluation: `137.0359991749`. -/
+theorem full_root_volkov_at_lower_edge :
+    (∃! x, x ∈ Set.Ioo (0 : ℝ) (1 / 100) ∧ fullSeriesVolkov x = 115965218046 / 10 ^ 14) ∧
+    ∀ x ∈ Set.Ioo (0 : ℝ) (1 / 100), fullSeriesVolkov x = 115965218046 / 10 ^ 14 →
+      (137035999165 / 10 ^ 9 : ℝ) < 1 / (Real.pi * x) ∧
+      1 / (Real.pi * x) < 13703599918 / 10 ^ 8 ∧
+      1 / (Real.pi * x) ∈ alpha_inverse_codata2022.interval := by
   have ha : (115965218046 / 10 ^ 14 : ℝ) ∈ electron_ae_measured.interval := by
     rw [electron_ae_interval_eq]; constructor <;> norm_num
   obtain ⟨hex, hwin⟩ := full_root_volkov ha
-  obtain ⟨x, ⟨hx, hfx⟩, -⟩ := hex
   obtain ⟨b2, b3, b4, -, b5, -, -, -, -, -⟩ := full_coeff_bounds
   obtain ⟨hA1, hA2⟩ := petermannSommerfield_bracket_tight
   obtain ⟨hB1, hB2⟩ := laportaRemiddi_bracket
+  refine ⟨hex, fun x hx hfx => ?_⟩
   obtain ⟨-, hU, -⟩ := hwin x hx hfx
   have hL := aeSeries_root_lt_inv b2 b3 b4 b5 (rH := 23228194643987 / 10 ^ 16)
     (aH := 115965218046 / 10 ^ 14) (L := 137035999165 / 10 ^ 9) (by norm_num) (by norm_num)
     (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx
-  refine ⟨_, ha, x, hx, hfx, ?_⟩
   rw [codata2022_interval_eq]
-  exact ⟨by linarith, by linarith⟩
+  exact ⟨hL, hU, by linarith, by linarith⟩
+
+/-- **With Volkov's five-loop coefficient the root still overlaps CODATA 2022:** some `a` in
+the 1σ interval (the proof uses its lower edge) has a root in `(0, 1/100)` inside the CODATA
+2022 1σ interval. Uniqueness of that root and its window are
+`full_root_volkov_at_lower_edge`. -/
+theorem full_root_volkov_overlaps_codata2022 :
+    ∃ a ∈ electron_ae_measured.interval, ∃ x ∈ Set.Ioo (0 : ℝ) (1 / 100),
+      fullSeriesVolkov x = a ∧ 1 / (Real.pi * x) ∈ alpha_inverse_codata2022.interval := by
+  obtain ⟨hex, hwin⟩ := full_root_volkov_at_lower_edge
+  obtain ⟨x, ⟨hx, hfx⟩, -⟩ := hex
+  exact ⟨_, by rw [electron_ae_interval_eq]; constructor <;> norm_num, x, hx, hfx,
+    (hwin x hx hfx).2.2⟩
 
 /-! ## Controls: which pieces are load-bearing -/
 
@@ -890,15 +923,22 @@ theorem without_muon_misses_codata2022 {a : ℝ} (ha : a ∈ electron_ae_measure
 
 /-- **Control: the tau terms are not resolved at 1σ.** With every mass-dependent term that
 involves the tau dropped (the tau terms `A₂(m_e/m_τ)` and the muon–tau terms `A₃` at fourth,
-sixth and eighth order; only the electron–muon terms `A₂(m_e/m_μ)` kept), the root at the
-lower edge `a = 0.00115965218046` still has `α⁻¹ ∈ (137.035999170, 137.03599919)`, inside the
-CODATA 2022 1σ interval: the tau terms (`≈ 1.1×10⁻⁹` in `α⁻¹`, external evaluation) are too
-small to change the CODATA 2022 verdict. -/
-theorem without_tau_still_overlaps_codata2022 :
-    ∃ a ∈ electron_ae_measured.interval, ∃ x ∈ Set.Ioo (0 : ℝ) (1 / 100),
+sixth and eighth order; only the electron–muon terms `A₂(m_e/m_μ)` kept), at the lower edge
+`a = 0.00115965218046` the series has a unique root in `(0, 1/100)`, and every root there has
+`α⁻¹ = 1/(πx) ∈ (137.035999170, 137.03599919)`, inside the CODATA 2022 1σ interval: the tau
+terms (`≈ 1.1×10⁻⁹` in `α⁻¹`, external evaluation) are too small to change the CODATA 2022
+verdict. External evaluation: `137.0359991806`. -/
+theorem without_tau_at_lower_edge :
+    (∃! x, x ∈ Set.Ioo (0 : ℝ) (1 / 100) ∧
       aeSeries (hadronicAKN2019 + electroweakAKN2019) (petermannSommerfield + muonMassDependent4)
         (laportaRemiddi + muonMassDependent6) (fourLoopLaporta2017 + muonMassDependent8)
-        (fiveLoopAKN2019 + massDependent10) x = a ∧
+        (fiveLoopAKN2019 + massDependent10) x = 115965218046 / 10 ^ 14) ∧
+    ∀ x ∈ Set.Ioo (0 : ℝ) (1 / 100),
+      aeSeries (hadronicAKN2019 + electroweakAKN2019) (petermannSommerfield + muonMassDependent4)
+        (laportaRemiddi + muonMassDependent6) (fourLoopLaporta2017 + muonMassDependent8)
+        (fiveLoopAKN2019 + massDependent10) x = 115965218046 / 10 ^ 14 →
+      (137035999170 / 10 ^ 9 : ℝ) < 1 / (Real.pi * x) ∧
+      1 / (Real.pi * x) < 13703599919 / 10 ^ 8 ∧
       1 / (Real.pi * x) ∈ alpha_inverse_codata2022.interval := by
   obtain ⟨-, -, -, b5, -, -, -, -, -, -⟩ := full_coeff_bounds
   obtain ⟨hA1, hA2⟩ := petermannSommerfield_bracket_tight
@@ -912,44 +952,80 @@ theorem without_tau_still_overlaps_codata2022 :
   have b4 : |fourLoopLaporta2017 + muonMassDependent8| ≤ 2 := by
     simp only [fourLoopLaporta2017, muonMassDependent8]
     rw [abs_le]; constructor <;> norm_num
-  obtain ⟨x, ⟨hx, hfx⟩, -⟩ := aeSeries_existsUnique_root (a := 115965218046 / 10 ^ 14)
+  refine ⟨aeSeries_existsUnique_root (a := 115965218046 / 10 ^ 14)
     (c0 := hadronicAKN2019 + electroweakAKN2019) b2 b3 b4 b5 (by rw [full_c0_eq]; norm_num)
-    (by rw [full_c0_eq]; norm_num)
+    (by rw [full_c0_eq]; norm_num), fun x hx hfx => ?_⟩
   have hL := aeSeries_root_lt_inv b2 b3 b4 b5 (rH := 23228194643139 / 10 ^ 16)
     (aH := 115965218046 / 10 ^ 14) (L := 137035999170 / 10 ^ 9) (by norm_num) (by norm_num)
     (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx
   have hU := aeSeries_root_inv_lt b2 b3 b4 b5 (rL := 23228194639750 / 10 ^ 16)
     (aL := 115965218046 / 10 ^ 14) (U := 13703599919 / 10 ^ 8) (by norm_num) (by norm_num)
     (by unfold_cited; linarith) (by norm_num) le_rfl hx hfx
-  refine ⟨_, by rw [electron_ae_interval_eq]; constructor <;> norm_num, x, hx, hfx, ?_⟩
   rw [codata2022_interval_eq]
-  exact ⟨by linarith, by linarith⟩
+  exact ⟨hL, hU, by linarith, by linarith⟩
 
-/-- **Control: the electroweak term is not resolved at 1σ.** With `a_e(weak)` dropped, the root
-at the lower edge `a = 0.00115965218046` still has `α⁻¹ ∈ (137.035999170, 137.03599919)`,
-inside the CODATA 2022 1σ interval: the electroweak term (`≈ 3.6×10⁻⁹` in `α⁻¹`) is too small
-to change the CODATA 2022 verdict. -/
+/-- **Control, overlap form: without the tau terms the root still overlaps CODATA 2022.** Some
+`a` in the 1σ interval (the proof uses its lower edge) has a root in `(0, 1/100)` of the series
+with every tau-involving term dropped, inside the CODATA 2022 1σ interval. Uniqueness of that
+root and its window are `without_tau_at_lower_edge`. -/
+theorem without_tau_still_overlaps_codata2022 :
+    ∃ a ∈ electron_ae_measured.interval, ∃ x ∈ Set.Ioo (0 : ℝ) (1 / 100),
+      aeSeries (hadronicAKN2019 + electroweakAKN2019) (petermannSommerfield + muonMassDependent4)
+        (laportaRemiddi + muonMassDependent6) (fourLoopLaporta2017 + muonMassDependent8)
+        (fiveLoopAKN2019 + massDependent10) x = a ∧
+      1 / (Real.pi * x) ∈ alpha_inverse_codata2022.interval := by
+  obtain ⟨hex, hwin⟩ := without_tau_at_lower_edge
+  obtain ⟨x, ⟨hx, hfx⟩, -⟩ := hex
+  exact ⟨_, by rw [electron_ae_interval_eq]; constructor <;> norm_num, x, hx, hfx,
+    (hwin x hx hfx).2.2⟩
+
+/-- **Control: the electroweak term is not resolved at 1σ.** With `a_e(weak)` dropped, at the
+lower edge `a = 0.00115965218046` the series has a unique root in `(0, 1/100)`, and every root
+there has `α⁻¹ = 1/(πx) ∈ (137.035999170, 137.03599919)`, inside the CODATA 2022 1σ interval:
+the electroweak term (`≈ 3.6×10⁻⁹` in `α⁻¹`) is too small to change the CODATA 2022 verdict.
+External evaluation: `137.0359991781`. -/
+theorem without_electroweak_at_lower_edge :
+    (∃! x, x ∈ Set.Ioo (0 : ℝ) (1 / 100) ∧
+      aeSeries hadronicAKN2019 (petermannSommerfield + massDependent4)
+        (laportaRemiddi + massDependent6) (fourLoopLaporta2017 + massDependent8)
+        (fiveLoopAKN2019 + massDependent10) x = 115965218046 / 10 ^ 14) ∧
+    ∀ x ∈ Set.Ioo (0 : ℝ) (1 / 100),
+      aeSeries hadronicAKN2019 (petermannSommerfield + massDependent4)
+        (laportaRemiddi + massDependent6) (fourLoopLaporta2017 + massDependent8)
+        (fiveLoopAKN2019 + massDependent10) x = 115965218046 / 10 ^ 14 →
+      (137035999170 / 10 ^ 9 : ℝ) < 1 / (Real.pi * x) ∧
+      1 / (Real.pi * x) < 13703599919 / 10 ^ 8 ∧
+      1 / (Real.pi * x) ∈ alpha_inverse_codata2022.interval := by
+  obtain ⟨b2, b3, b4, b5, -, -, -, -, -, -⟩ := full_coeff_bounds
+  obtain ⟨hA1, hA2⟩ := petermannSommerfield_bracket_tight
+  obtain ⟨hB1, hB2⟩ := laportaRemiddi_bracket
+  have hc0 : hadronicAKN2019 = 1693 / 10 ^ 15 := rfl
+  refine ⟨aeSeries_existsUnique_root (a := 115965218046 / 10 ^ 14)
+    (c0 := hadronicAKN2019) b2 b3 b4 b5 (by rw [hc0]; norm_num) (by rw [hc0]; norm_num),
+    fun x hx hfx => ?_⟩
+  have hL := aeSeries_root_lt_inv b2 b3 b4 b5 (rH := 23228194643139 / 10 ^ 16)
+    (aH := 115965218046 / 10 ^ 14) (L := 137035999170 / 10 ^ 9) (by norm_num) (by norm_num)
+    (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx
+  have hU := aeSeries_root_inv_lt b2 b3 b4 b5 (rL := 23228194639750 / 10 ^ 16)
+    (aL := 115965218046 / 10 ^ 14) (U := 13703599919 / 10 ^ 8) (by norm_num) (by norm_num)
+    (by unfold_cited; linarith) (by norm_num) le_rfl hx hfx
+  rw [codata2022_interval_eq]
+  exact ⟨hL, hU, by linarith, by linarith⟩
+
+/-- **Control, overlap form: without the electroweak term the root still overlaps CODATA
+2022.** Some `a` in the 1σ interval (the proof uses its lower edge) has a root in `(0, 1/100)`
+of the series with `a_e(weak)` dropped, inside the CODATA 2022 1σ interval. Uniqueness of that
+root and its window are `without_electroweak_at_lower_edge`. -/
 theorem without_electroweak_still_overlaps_codata2022 :
     ∃ a ∈ electron_ae_measured.interval, ∃ x ∈ Set.Ioo (0 : ℝ) (1 / 100),
       aeSeries hadronicAKN2019 (petermannSommerfield + massDependent4)
         (laportaRemiddi + massDependent6) (fourLoopLaporta2017 + massDependent8)
         (fiveLoopAKN2019 + massDependent10) x = a ∧
       1 / (Real.pi * x) ∈ alpha_inverse_codata2022.interval := by
-  obtain ⟨b2, b3, b4, b5, -, -, -, -, -, -⟩ := full_coeff_bounds
-  obtain ⟨hA1, hA2⟩ := petermannSommerfield_bracket_tight
-  obtain ⟨hB1, hB2⟩ := laportaRemiddi_bracket
-  have hc0 : hadronicAKN2019 = 1693 / 10 ^ 15 := rfl
-  obtain ⟨x, ⟨hx, hfx⟩, -⟩ := aeSeries_existsUnique_root (a := 115965218046 / 10 ^ 14)
-    (c0 := hadronicAKN2019) b2 b3 b4 b5 (by rw [hc0]; norm_num) (by rw [hc0]; norm_num)
-  have hL := aeSeries_root_lt_inv b2 b3 b4 b5 (rH := 23228194643139 / 10 ^ 16)
-    (aH := 115965218046 / 10 ^ 14) (L := 137035999170 / 10 ^ 9) (by norm_num) (by norm_num)
-    (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx
-  have hU := aeSeries_root_inv_lt b2 b3 b4 b5 (rL := 23228194639750 / 10 ^ 16)
-    (aL := 115965218046 / 10 ^ 14) (U := 13703599919 / 10 ^ 8) (by norm_num) (by norm_num)
-    (by unfold_cited; linarith) (by norm_num) le_rfl hx hfx
-  refine ⟨_, by rw [electron_ae_interval_eq]; constructor <;> norm_num, x, hx, hfx, ?_⟩
-  rw [codata2022_interval_eq]
-  exact ⟨by linarith, by linarith⟩
+  obtain ⟨hex, hwin⟩ := without_electroweak_at_lower_edge
+  obtain ⟨x, ⟨hx, hfx⟩, -⟩ := hex
+  exact ⟨_, by rw [electron_ae_interval_eq]; constructor <;> norm_num, x, hx, hfx,
+    (hwin x hx hfx).2.2⟩
 
 /-- **Control: a coefficient bound is needed for monotonicity.** With `c₂ = −50` the series
 `x/2 − 50x²` takes the value `0` at both `x = 0` and `x = 1/100`, so it is not strictly
@@ -1015,6 +1091,7 @@ example {a x y : ℝ} (ha : a ∈ electron_ae_measured.interval)
 #check @akn2019_inversion_reproduced
 #check @without_muon_misses_codata2022
 #check @without_tau_still_overlaps_codata2022
+#check @without_tau_at_lower_edge
 
 assert_pure_kernel monomial_le_of_mem_Icc
 assert_pure_kernel aeSeries_strictMonoOn
@@ -1038,13 +1115,16 @@ assert_pure_kernel full_root_overlaps_codata2022
 assert_pure_kernel full_root_at_upper_edge_below_codata2022
 assert_pure_kernel akn2019_inversion_reproduced
 assert_pure_kernel full_root_volkov
+assert_pure_kernel full_root_volkov_at_lower_edge
 assert_pure_kernel full_root_volkov_overlaps_codata2022
 assert_pure_kernel without_four_loop_misses_codata2022
 assert_pure_kernel without_five_loop_misses_codata2022
 assert_pure_kernel without_hadronic_misses_codata2022
 assert_pure_kernel without_mass_dependent_misses_codata2022
 assert_pure_kernel without_muon_misses_codata2022
+assert_pure_kernel without_tau_at_lower_edge
 assert_pure_kernel without_tau_still_overlaps_codata2022
+assert_pure_kernel without_electroweak_at_lower_edge
 assert_pure_kernel without_electroweak_still_overlaps_codata2022
 assert_pure_kernel aeSeries_not_strictMonoOn_of_large_c2
 assert_pure_kernel twoLoopSeries_second_root
