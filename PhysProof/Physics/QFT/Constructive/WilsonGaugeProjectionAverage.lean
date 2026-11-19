@@ -14,10 +14,11 @@ import PhysProof.Util.AssertPureKernel
 `WilsonTemporalGaugeCovariance` defines `gaugeProjection N ds L` as the orthogonal projection of
 complex `L²` of the spatial `SU(N)` links of the periodic torus `(ZMod L)^ds` (normalized product
 Haar measure) onto the closed subspace `gaugeInvariantSubspace N ds L` of states fixed by every
-site-gauge operator `G_g`, `(G_g f)(U) = f(g · U)`. That module, and `WilsonTemporalVacuum`, state
-that the relation of this projection to the Haar average `∫ G_g dg`, and to
-`WilsonGaugeAveraging.gaugeAverage`, is not proved there. This module proves both relations, for
-every `N`, every `ds` and every torus side `L ≠ 0`.
+site-gauge operator `G_g`, `(G_g f)(U) = f(g · U)`. That module records that the relation of
+this projection to the Haar average `∫ G_g dg`, and to `WilsonGaugeAveraging.gaugeAverage`, is not
+proved there, and `WilsonTemporalVacuum` records that `gaugeProjection` is not identified there
+with `∫ G_g dg`. This module proves both relations, for every `N`, every `ds` and every torus side
+`L ≠ 0`.
 
 ## The mechanism
 

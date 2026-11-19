@@ -1,0 +1,252 @@
+{
+ "task": "claude-wilson-gauge-projection-haar-average-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/wilson-gauge-projection-haar-average-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "status": "delivered",
+ "root_import": "PhysProof.Physics.QFT.Constructive.WilsonGaugeProjectionAverage",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonGaugeProjectionAverage.lean",
+   "sha256": "79f6bc9de7fd491bda705ab4b7f9543a3922b088038396880788f2b82c513813",
+   "lines": 480
+  },
+  {
+   "path": "META/claude-wilson-gauge-projection-haar-average-2026-11-19/mutants.lean.txt",
+   "sha256": "777b28e8e6a118331eab01c8b415da72b43c34d7271363fa088cebfca78a2775",
+   "lines": 93
+  },
+  {
+   "path": "META/claude-wilson-gauge-projection-haar-average-2026-11-19/mutants.log",
+   "sha256": "2d4011218de0a59e2e8ab6e0873a4529d02628665f1f54042d6227b4e15c1ebc",
+   "lines": 25
+  },
+  {
+   "path": "META/claude-wilson-gauge-projection-haar-average-2026-11-19/lean-check-final.log",
+   "sha256": "ef4e40bc310eec4bbdaad69305d44b6098a155022d06afa807c1375ad77d7cb6",
+   "lines": 64
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-gauge-projection-haar-average-2026-11-19 PhysProof/Physics/QFT/Constructive/WilsonGaugeProjectionAverage.lean",
+   "exit_code": 0,
+   "output_tail": "no error or warning lines; 4 #check outputs; 19 '#print axioms' reports, each [propext, Classical.choice, Quot.sound]; all assert_no_sorry and assert_pure_kernel guards pass (full log: META/claude-wilson-gauge-projection-haar-average-2026-11-19/lean-check-final.log)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-gauge-projection-haar-average-2026-11-19 PhysProof/Physics/QFT/Constructive/WilsonGaugeProjectionAverage.lean --olean",
+   "exit_code": 0,
+   "output_tail": "same output; olean written to the worker overlay so the mutant file can import the module"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-gauge-projection-haar-average-2026-11-19 .scratch-work/Mutants.lean (copied to META/claude-wilson-gauge-projection-haar-average-2026-11-19/mutants.lean.txt)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants.lean:29:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  (Measure.dirac 1).IsMulRightInvariant\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n.scratch-work/Mutants.lean:54:4: error: Type mismatch\n  LinearIsometry.inner_map_map (gaugeOp N ds L g) ?m.96 ?m.97\nhas type\n  ⟪(gaugeOp N ds L g) ?m.96, (gaugeOp N ds L g) ?m.97⟫_ℂ = ⟪?m.96, ?m.97⟫_ℂ\nbut is expected to have type\n  ⟪h, (gaugeOp N ds L g) (MemLp.toLp F ⋯)⟫_ℂ = ⟪h, MemLp.toLp F ⋯⟫_ℂ\n.scratch-work/Mutants.lean:87:25: error: Type mismatch\n  rfl\nhas type\n  ?m.7 = ?m.7\nbut is expected to have type\n  1 = 2\n'PhysProof.WilsonGaugeProjectionAverageMutants.mutant_dirac_false' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonGaugeProjectionAverageMutants.mutant_no_invariance_false' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonGaugeProjectionAverageMutants.mutant_real_identity_false' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  }
+ ],
+ "axioms": {
+  "continuous_gaugeOp_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integrable_gaugeOp_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeProjection_eq_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_orbitAverage": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "orbitAverage_siteGauge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "orbitAverage_ofReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "toLp_orbitAverage_mem_gaugeInvariantSubspace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_toLp_orbitAverage_eq_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_toLp_orbitAverage": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_fluctuation_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeProjection_toLp_complex": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "toLp_orbitAverage_eq_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeProjection_toLp_eq_gaugeAverage": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeProjection_plaquetteState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "orbitAverage_linkEntryFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaugeProjection_linkEntryState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "linkEntryState_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_forall_gaugeProjection_toLp_eq_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_linkEntry_fluctuation_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "gaugeProjection_plaquetteState",
+   "kind": "positive (fixed state, computed through the real average and gaugeAverage_eq_self)",
+   "expected": "P(plaquetteState p) = plaquetteState p for every N, ds, L != 0, p",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "example: gaugeProjection 3 1 2 unitState = unitState",
+   "kind": "positive (constant state fixed, computed through the complex average)",
+   "expected": "fixed",
+   "observed": "proved (consistent with WilsonTemporalGaugeCovariance.gaugeProjection_unitState)"
+  },
+  {
+   "name": "gaugeProjection_linkEntryState + linkEntryState_ne_zero",
+   "kind": "the average does work (SU(2) (0,1) link entry, every ds and L != 0, including L = 1)",
+   "expected": "P(linkEntryState e) = 0 and linkEntryState e != 0",
+   "observed": "proved, pure kernel; vanishing via a private sign identity under the constant gauge diag(i,-i), no Haar mean-zero lemma exported"
+  },
+  {
+   "name": "example on L = 1: averaged link-entry state invariant, original not",
+   "kind": "control from the item (averaged linkEntryState gaugeOp-invariant while original is not)",
+   "expected": "both conjuncts",
+   "observed": "proved"
+  },
+  {
+   "name": "not_forall_gaugeProjection_toLp_eq_self",
+   "kind": "negative (naive variant 'P fixes every continuous state', SU(2), 0 < ds)",
+   "expected": "false",
+   "observed": "negation proved, pure kernel"
+  },
+  {
+   "name": "inner_linkEntry_fluctuation_ne_zero",
+   "kind": "negative (drop invariance hypothesis of inner_fluctuation_eq_zero)",
+   "expected": "variant false",
+   "observed": "concrete counterexample proved for every e, L != 0"
+  },
+  {
+   "name": "mutant_dirac (Haar replaced by Measure.dirac 1, same proof script)",
+   "kind": "mutant must fail",
+   "expected": "proof fails at the invariance step; claim false",
+   "observed": "error: failed to synthesize (Measure.dirac 1).IsMulRightInvariant; mutant_dirac_false (negation) proved with clean axioms"
+  },
+  {
+   "name": "mutant_no_invariance (inner_toLp_orbitAverage without hh, same proof script)",
+   "kind": "mutant must fail",
+   "expected": "proof fails where invariance is used; claim false",
+   "observed": "type mismatch at LinearIsometry.inner_map_map; mutant_no_invariance_false (negation, SU(2), L = 1) proved with clean axioms"
+  },
+  {
+   "name": "mutant_real_identity_false (real identity with the average deleted)",
+   "kind": "negative, kernel-checked",
+   "expected": "false for SU(3) on (ZMod 2)^1",
+   "observed": "negation proved with clean axioms via linkTraceState_not_mem_gaugeInvariantSubspace"
+  },
+  {
+   "name": "planted false example (1 : Nat) = 2 := rfl",
+   "kind": "live-checker control",
+   "expected": "error",
+   "observed": "Type mismatch error, as expected"
+  }
+ ],
+ "declarations": [
+  "continuous_gaugeOp_apply",
+  "integrable_gaugeOp_apply",
+  "gaugeProjection_eq_integral",
+  "orbitAverage",
+  "continuous_orbitAverage",
+  "orbitAverage_siteGauge",
+  "orbitAverage_ofReal",
+  "toLp_orbitAverage_mem_gaugeInvariantSubspace",
+  "inner_toLp_orbitAverage_eq_integral",
+  "inner_toLp_orbitAverage",
+  "inner_fluctuation_eq_zero",
+  "gaugeProjection_toLp_complex",
+  "toLp_orbitAverage_eq_integral",
+  "gaugeProjection_toLp_eq_gaugeAverage",
+  "gaugeProjection_plaquetteState",
+  "linkEntryFn_const_dElt_neg",
+  "orbitAverage_linkEntryFn",
+  "gaugeProjection_linkEntryState",
+  "linkEntryState_ne_zero",
+  "not_forall_gaugeProjection_toLp_eq_self",
+  "inner_linkEntry_fluctuation_ne_zero"
+ ],
+ "declarations_count": 26,
+ "declarations_note": "21 named declarations (one private: linkEntryFn_const_dElt_neg) + 5 examples = 26; hard cap 30",
+ "targets": {
+  "gaugeProjection_toLp_eq_gaugeAverage": "proved as stated (continuous real F)",
+  "inner_fluctuation_eq_zero": "proved (continuous complex F, every gauge-invariant h)",
+  "gaugeProjection_toLp_complex": "proved (continuous complex F, with the complex orbit average orbitAverage)",
+  "controls": "plaquetteState and unitState fixed; averaged linkEntryState invariant while original is not; vanishing via private sign identity, no Haar mean-zero lemma exported",
+  "beyond_targets": "gaugeProjection_eq_integral: P f = Bochner integral of G_g f over Haar for EVERY L2 state f, with strong continuity continuous_gaugeOp_apply; toLp_orbitAverage_eq_integral links the two levels"
+ },
+ "limitations": [
+  "Temporal links stay fixed at 1. The average is over time-independent site gauges of one slice; nothing integrates over temporal links, reduces the Wilson Gibbs measure, or relates the average to Polyakov loops.",
+  "The pointwise representative (orbitAverage / gaugeAverage) is identified only for continuous inputs; for a general L2 state only the L2 Bochner integral is identified.",
+  "Finite volume; no transfer-matrix, ground-state, Hamiltonian, spectral-gap or continuum statement.",
+  "The critic note suggested the SU(2) centre flip for the vanishing statement. The centre flip cannot give vanishing at L = 1 (both ends of a link are the same site, -1 is central), so the private sign identity uses the constant non-central gauge diag(i,-i) (in-tree WilsonTemporalGaugeCovariance.dElt), which covers every L != 0. No Haar mean-zero lemma about matrix entries is exported.",
+  "Scope notes in WilsonTemporalGaugeCovariance (header lines 92-94, 102-107; gaugeProjection docstring line 359) and WilsonTemporalVacuum (line 103-104) say the identification is 'not proved here'; they remain literally true of those files but now have an answer in this module. Updating those cross-references is outside this worker's owned paths (suggestion for the integrator).",
+  "The first three live-feed events (strategy, insight, error) were emitted with --plg-conf 4/4/3 on what is a 0-100 scale; intended as moderate confidence, they display as near-zero confidence. One event (connection) attached the Kogut-Susskind name to the Haar-integral projector from memory; a follow-up explain event marks that attribution as cited-unverified.",
+  "The code event stated 25 declarations; the true count is 26 (21 named + 5 examples). A correction event was emitted; this receipt's count comes from a scan of the source."
+ ],
+ "uncertainty": "Low for the mathematics (kernel-checked, standard axioms only). The lean-check elaborates against main's build at the base commit; integration against a later main is the integrator's check.",
+ "events_emitted": 13,
+ "events_note": "Counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation_id: strategy, insight, error, discovery, pattern, explain (depth 1), connection (depth 1), explain correction (depth 1), struggle (depth 1), code, proved, figure (auto), explain correction of the declaration count (depth 1)."
+}

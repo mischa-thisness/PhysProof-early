@@ -1,0 +1,25 @@
+.scratch-work/Mutants.lean:29:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (Measure.dirac 1).IsMulRightInvariant
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+.scratch-work/Mutants.lean:54:4: error: Type mismatch
+  LinearIsometry.inner_map_map (gaugeOp N ds L g) ?m.96 ?m.97
+has type
+  ⟪(gaugeOp N ds L g) ?m.96, (gaugeOp N ds L g) ?m.97⟫_ℂ = ⟪?m.96, ?m.97⟫_ℂ
+but is expected to have type
+  ⟪h, (gaugeOp N ds L g) (MemLp.toLp F ⋯)⟫_ℂ = ⟪h, MemLp.toLp F ⋯⟫_ℂ
+.scratch-work/Mutants.lean:87:25: error: Type mismatch
+  rfl
+has type
+  ?m.7 = ?m.7
+but is expected to have type
+  1 = 2
+'PhysProof.WilsonGaugeProjectionAverageMutants.mutant_dirac_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverageMutants.mutant_no_invariance_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverageMutants.mutant_real_identity_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
