@@ -378,7 +378,11 @@ ENTRIES.append(dict(
               "counterexample; the entry does not assert either negative, so it cannot go stale on them. "
               "'strongly continuous unitary group' remains a match term of one-parameter-unitary-group and is "
               "linked there, not claimed here. The one-parameter-unitary-group and pvm entries already use the "
-              "phrase 'strong operator topology'; this entry gives them a definition to point at."),
+              "phrase 'strong operator topology'; this entry gives them a definition to point at. 'Mathlib gives "
+              "continuous linear maps the operator-norm topology' was checked in the local Mathlib checkout, "
+              "Mathlib/Analysis/Normed/Operator/Basic.lean: the operator-norm PseudoMetricSpace instance is built "
+              "with .replaceUniformity and uniformity_eq_seminorm, so for normed spaces it induces the existing "
+              "(bounded-convergence) topology on E →SL[σ] F."),
 ))
 
 # --------------------------------------------------------------------------- write
