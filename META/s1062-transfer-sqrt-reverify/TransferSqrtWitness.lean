@@ -19,8 +19,8 @@ The s919 sweep proved, in
 That file, and its verifier copy and mutant, were last compiled on 2026-10-06, before the
 Lean 4.36.0-rc2 upgrade. Recompiled verbatim against main `d1e7780fc` (copies in
 `s919-verbatim/`), all three now FAIL: two `rw` steps (lines 75 and 250) are rejected
-because the goals mention `def Fib` / `def Comp`, which are not unfolded at instance
-transparency, so the closure picks up `sorryAx`. The proof idea is unaffected; the text
+because the goals mention `def Fib` / `def Comp`: Lean reports the rewritten target as not
+type-correct at the `implicit` transparency level, so the closure picks up `sorryAx`. The proof idea is unaffected; the text
 no longer checks.
 
 This file is the port. The mathematics is the s919 argument; the changes are listed below.
@@ -30,7 +30,7 @@ This file is the port. The mathematics is the s919 argument; the changes are lis
 * `homogeneous_has_sqrt`: every ℂ-homogeneous self-map `f` of a ℂ-module
   (`f (c • v) = c • f v` for all `c : ℂ`, `v`) has a functional square root: a bare
   function `g` with `f v = g (g v)` for all `v`. No linearity, continuity or positivity of
-  `g` is claimed, and none holds in general (see the nilpotent control below).
+  `g` is claimed, and a linear root need not exist (see the nilpotent control below).
 * `transferMatrix_homogeneous`: the in-tree `transferMatrix G d L β μ S` is ℂ-homogeneous
   for every `d L β μ S` (`integral_const_mul` needs no integrability hypothesis).
 * `transferMatrixSquareRootProperty_always`: `TransferMatrixSquareRootProperty d G L β μ S`
@@ -57,8 +57,10 @@ This file is the port. The mathematics is the s919 argument; the changes are lis
 * Nothing about a linear, positive or self-adjoint square root of the transfer matrix on
   L². That is the RQ-4 restatement, and `META/s1061-rq4-psd-necessity` shows its
   positivity hypothesis is necessary (a symmetric, nonnegative action with no symmetric
-  root). The bare-function root proved here exists for that action too; it is not
-  symmetric there (by s1061), and this file claims nothing about its symmetry.
+  root). The bare-function root proved here exists for that action too
+  (`s1061_action_squareRootProperty`). At s1061's instance it cannot be pairing-symmetric,
+  since s1061 shows no such root exists there; that follows from s1061 and is not
+  re-proved here.
 * No in-tree statement, axiom, `.sorry-db` label or count is changed. The `genuine`
   proof-kind label on `transferMatrix_positive_unconditional` is reported, not changed.
 * The witness `g` is built by choice (a fixed-point-free pairing of orbits of components,
@@ -67,11 +69,12 @@ This file is the port. The mathematics is the s919 argument; the changes are lis
 ## Changes relative to the s919 file (port notes)
 
 * `Fib` and `Comp` are `abbrev`s instead of `def`s, so `rw` goals stay type-correct at
-  instance transparency under 4.36 (the two s919 failures).
+  the `implicit` transparency level under 4.36 (the two s919 failures).
 * Deprecated `dif_pos`/`dif_neg`/`if_pos`/`if_neg` replaced by
   `dite_eq_left`/`dite_eq_right`/`ite_eq_left`/`ite_eq_right`; `haveI` on `Prop` by `have`.
 * New namespace `PhysProof.S1062TransferSqrt`; new declarations: the consumer's
-  `type_of%` proof, unfolded verbatim copies, the two bracket controls, guards.
+  `type_of%` proof, hand-written copies of both statements, the s1061-action instance, the
+  two bracket controls, `#print axioms` lines and `assert_pure_kernel` guards.
 -/
 
 namespace PhysProof.S1062TransferSqrt
@@ -85,7 +88,7 @@ section Pairing
 variable {α : Type*} (s : Setoid α)
 
 /-- The fibre of the quotient map over `q`. An `abbrev` (the s919 `def` broke `rw` under
-    4.36's instance-transparency type-correctness check). -/
+    4.36's type-correctness check at `implicit` transparency). -/
 abbrev Fib (q : Quotient s) : Type _ := {a : α // Quotient.mk s a = q}
 
 /-- If every class is infinite, every fibre is an infinite type. -/
@@ -667,7 +670,7 @@ example : ∃ A : PhysProof.Constructive.SpatialLatticeHilbert 2 1 Unit →
     (MeasureTheory.Measure.dirac ()) (fun _ _ => 0)
 
 -- The same instance through the general theorem, with `β = -1` (outside the consumer's
--- `0 < β`) and a non-symmetric action.
+-- `0 < β`) and the constant action `S ≡ 7`.
 example : PhysProof.Constructive.TransferMatrixSquareRootProperty 2 Unit 1 (-1)
     (MeasureTheory.Measure.dirac ()) (fun _ _ => 7) :=
   PhysProof.S1062TransferSqrt.transferMatrixSquareRootProperty_always 2 Unit 1 (-1) _ _

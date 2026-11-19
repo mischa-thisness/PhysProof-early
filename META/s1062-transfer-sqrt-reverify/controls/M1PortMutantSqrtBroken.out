@@ -1,0 +1,137 @@
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:400:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a⁻¹ * ?a
+in the target expression
+  f v = ↑(u (σ C) * (u (σ C))⁻¹) • f v
+
+case neg
+V : Type u_1
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+f : V → V
+hf : ∀ (c : ℂ) (v : V), f (c • v) = c • f v
+σ : Comp f → Comp f
+side : Comp f → Bool
+hσ : ∀ (a : Comp f), σ (σ a) = a ∧ (orbSetoid hf) (σ a) a ∧ side (σ a) = !side a
+u : Comp f → ℂˣ
+hu : ∀ (C : Comp f), cact hf (u C) C = σ C
+h0 : f 0 = 0
+g0 : sqrtFun f σ side u 0 = 0
+v : V
+hv : ¬v = 0
+hsF : ∀ (w : V) (hw : w ≠ 0), side ⟦⟨w, hw⟩⟧ = false → sqrtFun f σ side u w = ↑(u ⟦⟨w, hw⟩⟧) • w
+hsT : ∀ (w : V) (hw : w ≠ 0), side ⟦⟨w, hw⟩⟧ = true → sqrtFun f σ side u w = f (↑(u (σ ⟦⟨w, hw⟩⟧))⁻¹ • w)
+C : Quotient (compSetoid f) := ⟦⟨v, hv⟩⟧
+hs : side C = true
+hC : C = ⟦⟨v, hv⟩⟧
+hC0 : σ (σ C) = C
+hside0 : side (σ C) = false
+hfv : ¬f v = 0
+hw : ↑(u (σ C))⁻¹ • f v ≠ 0
+hfvC : ⟦⟨f v, hfv⟩⟧ = C
+hwC : ⟦⟨↑(u (σ C))⁻¹ • f v, hw⟩⟧ = σ C
+⊢ f v = ↑(u (σ C) * (u (σ C))⁻¹) • f v
+PhysProof.S1062TransferSqrt.homogeneous_has_sqrt : (∀ (c : ℂ) (v : ℂ × ℂ),
+    PhysProof.S1062TransferSqrt.nilShift (c • v) = c • PhysProof.S1062TransferSqrt.nilShift v) →
+  ∃ g, ∀ (v : ℂ × ℂ), PhysProof.S1062TransferSqrt.nilShift v = g (g v)
+PhysProof.S1062TransferSqrt.swap01_no_sqrt : ¬∃ g, ∀ (v : ℂ), PhysProof.S1062TransferSqrt.swap01 v = g (g v)
+PhysProof.S1062TransferSqrt.nilShift_no_linear_sqrt :
+  ¬∃ A, ∀ (v : ℂ × ℂ), PhysProof.S1062TransferSqrt.nilShift v = A (A v)
+PhysProof.Constructive.transferMatrix_spectral_square_root_exists : ∀ (d : ℕ) (G : Type u_1) [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [inst_3 : MeasurableSpace G] (L : ℕ) (β : ℝ),
+  0 < β →
+    1 ≤ L →
+      2 ≤ d →
+        ∀ (μ : MeasureTheory.Measure G)
+          (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ),
+          PhysProof.Constructive.TransferMatrixSquareRootProperty d G L β μ temporalAction
+PhysProof.Constructive.transferMatrix_positive_unconditional : ∀ (d : ℕ) (G : Type u_1) [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [IsTopologicalGroup G] [inst_4 : MeasurableSpace G] (L : ℕ)
+  (β : ℝ),
+  0 < β →
+    ∀ (μ : MeasureTheory.Measure G)
+      (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ),
+      ∃ A,
+        ∀ (ψ : PhysProof.Constructive.SpatialLatticeHilbert d L G),
+          PhysProof.Constructive.transferMatrix G d L β μ temporalAction ψ = A (A ψ)
+PhysProof.S1062TransferSqrt.transferMatrix_spectral_square_root_exists_proved : ∀ (d : ℕ) (G : Type u_1)
+  [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [inst_3 : MeasurableSpace G] (L : ℕ) (β : ℝ),
+  0 < β →
+    1 ≤ L →
+      2 ≤ d →
+        ∀ (μ : MeasureTheory.Measure G)
+          (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ),
+          PhysProof.Constructive.TransferMatrixSquareRootProperty d G L β μ temporalAction
+PhysProof.S1062TransferSqrt.transferMatrix_positive_unconditional_proved : ∀ (d : ℕ) (G : Type u_1) [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [IsTopologicalGroup G] [inst_4 : MeasurableSpace G] (L : ℕ)
+  (β : ℝ),
+  0 < β →
+    ∀ (μ : MeasureTheory.Measure G)
+      (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ),
+      ∃ A,
+        ∀ (ψ : PhysProof.Constructive.SpatialLatticeHilbert d L G),
+          PhysProof.Constructive.transferMatrix G d L β μ temporalAction ψ = A (A ψ)
+'PhysProof.S1062TransferSqrt.fib_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.swap_isRight' does not depend on any axioms
+'PhysProof.S1062TransferSqrt.exists_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.unit_smul_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.smul_left_cancel_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.R_trans' depends on axioms: [propext]
+'PhysProof.S1062TransferSqrt.compSetoid' depends on axioms: [propext]
+'PhysProof.S1062TransferSqrt.f_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.iterate_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.usmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.R_usmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.cact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.cact_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.cact_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.cact_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.orbSetoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.stab_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.units_complex_not_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.orbit_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.sqrtFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.homogeneous_has_sqrt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.Tf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.transferMatrix_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.transferMatrixSquareRootProperty_always' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.S1062TransferSqrt.transferMatrix_spectral_square_root_exists_proved' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.S1062TransferSqrt.transferMatrix_positive_unconditional_proved' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.S1062TransferSqrt.transferMatrix_positive_unconditional_verbatim' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.S1062TransferSqrt.transferMatrix_spectral_square_root_exists_verbatim' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.S1062TransferSqrt.s1061_action_squareRootProperty' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.S1062TransferSqrt.swap01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.swap01_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.swap01_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.swap01_not_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.swap01_no_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.not_every_selfMap_has_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.nilShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.nilShift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.nilShift_has_sqrt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.S1062TransferSqrt.nilShift_no_linear_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:754:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.homogeneous_has_sqrt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:757:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrixSquareRootProperty_always' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:758:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrix_spectral_square_root_exists_proved' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:759:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrix_positive_unconditional_proved' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:760:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrix_positive_unconditional_verbatim' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:761:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrix_spectral_square_root_exists_verbatim' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:762:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.s1061_action_squareRootProperty' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:771:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.nilShift_has_sqrt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
