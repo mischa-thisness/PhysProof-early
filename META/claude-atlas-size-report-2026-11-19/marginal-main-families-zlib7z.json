@@ -1,0 +1,111 @@
+{
+ "allPathsPreserved": true,
+ "full": {
+  "bytes": 951986,
+  "identicalToStored": false,
+  "tools": [
+   {
+    "bytes": 952051,
+    "returncode": 0,
+    "tool": "7z"
+   },
+   {
+    "bytes": 951986,
+    "returncode": 0,
+    "tool": "7z"
+   },
+   {
+    "bytes": 952367,
+    "returncode": 0,
+    "tool": "7z"
+   }
+  ],
+  "winner": "7z"
+ },
+ "groups": [
+  {
+   "compressorSwitched": false,
+   "group": "STRB+STRO",
+   "marginal": 340696,
+   "pathPreserved": true,
+   "rawBytes": 2395283,
+   "variantGz": 611290,
+   "winner": "7z"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "EOFF+ETGT",
+   "marginal": 170589,
+   "pathPreserved": true,
+   "rawBytes": 484690,
+   "variantGz": 781397,
+   "winner": "7z"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "DPTH+HGHT+REGN+CLUS+MODL+KIND+STAT+TRST+FLAG+LOC+FANI+FANO+BRTH+PROV+LINE+NAME",
+   "marginal": 154010,
+   "pathPreserved": true,
+   "rawBytes": 1049706,
+   "variantGz": 797976,
+   "winner": "7z"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "SOFF+STGT",
+   "marginal": 131455,
+   "pathPreserved": true,
+   "rawBytes": 630174,
+   "variantGz": 820531,
+   "winner": "7z"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "POLR",
+   "marginal": 121580,
+   "pathPreserved": true,
+   "rawBytes": 155512,
+   "variantGz": 830406,
+   "winner": "7z"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "MNAM+MFIL+MREG+MCLU+MPOS+MCNT+MTIR+MPHS+MBRT+MLST+MOFF+MEOF+METG+MEWT",
+   "marginal": 19434,
+   "pathPreserved": true,
+   "rawBytes": 64083,
+   "variantGz": 932552,
+   "winner": "7z"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "EMPR+EMPQ+EMPP+EMPX",
+   "marginal": 5302,
+   "pathPreserved": true,
+   "rawBytes": 155512,
+   "variantGz": 946684,
+   "winner": "7z"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "CNAM+CREG+CANG+CCNT+COFF+RNAM+RSLG+RGLS+RANG+RCNT+ROFF+RING",
+   "marginal": 1693,
+   "pathPreserved": true,
+   "rawBytes": 2176,
+   "variantGz": 950293,
+   "winner": "7z"
+  }
+ ],
+ "hash": "39d4c5ba85c8",
+ "method": "zero-fill one section (or a '+'-joined group) and rewrite its CRC; marginal = full - variant, both through the producer's compress_atlas_gzip",
+ "mode": "zlib+7z",
+ "remainder": null,
+ "sumOfSingleMarginals": 121580,
+ "switchedGroups": [],
+ "target": ".scratch-work/atlas-main/atlas-39d4c5ba85c8.bin",
+ "tools": {
+  "7z": "/usr/bin/7z",
+  "zopfliPython": "/home/mischa/projects/PhysProof-worktrees/claude-atlas-size-report-2026-11-19/.venv/atlas-compression/bin/python",
+  "zopfliPythonExecutable": false
+ }
+}

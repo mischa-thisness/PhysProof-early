@@ -1,0 +1,1741 @@
+{
+ "bytes": {
+  "bin": 4938572,
+  "binGz": 943305,
+  "binGzSource": "stored .bin.gz",
+  "budget": 1048576,
+  "gzPerNode": 24.263,
+  "headroom": 105271,
+  "manifestGzBytes": 943305,
+  "zopfliAbove": 786432
+ },
+ "counts": {
+  "clusters": 88,
+  "decls": 38661,
+  "edges": 164587,
+  "maxDepth": 89,
+  "moduleEdges": 5936,
+  "modules": 1301,
+  "nodes": 38878,
+  "plates": 25,
+  "regions": 13,
+  "starEdges": 237329,
+  "stars": 192
+ },
+ "directories": {
+  "PhysProof": {
+   "edges": 20,
+   "modules": 1,
+   "nameBytes": 713,
+   "nodes": 21,
+   "rawBytes": 1928,
+   "starEdges": 94
+  },
+  "PhysProof/Algebra": {
+   "edges": 13535,
+   "modules": 102,
+   "nameBytes": 185560,
+   "nodes": 3608,
+   "rawBytes": 424576,
+   "starEdges": 21185
+  },
+  "PhysProof/Analysis": {
+   "edges": 19084,
+   "modules": 168,
+   "nameBytes": 300660,
+   "nodes": 5517,
+   "rawBytes": 689273,
+   "starEdges": 45573
+  },
+  "PhysProof/Axioms": {
+   "edges": 114,
+   "modules": 3,
+   "nameBytes": 3441,
+   "nodes": 70,
+   "rawBytes": 7337,
+   "starEdges": 189
+  },
+  "PhysProof/Bridge": {
+   "edges": 10,
+   "modules": 1,
+   "nameBytes": 412,
+   "nodes": 9,
+   "rawBytes": 935,
+   "starEdges": 40
+  },
+  "PhysProof/CategoryTheory": {
+   "edges": 452,
+   "modules": 2,
+   "nameBytes": 10419,
+   "nodes": 157,
+   "rawBytes": 19448,
+   "starEdges": 373
+  },
+  "PhysProof/Combinatorics": {
+   "edges": 165,
+   "modules": 10,
+   "nameBytes": 3428,
+   "nodes": 75,
+   "rawBytes": 7915,
+   "starEdges": 316
+  },
+  "PhysProof/Computable": {
+   "edges": 8,
+   "modules": 2,
+   "nameBytes": 411,
+   "nodes": 11,
+   "rawBytes": 994,
+   "starEdges": 25
+  },
+  "PhysProof/Foundations": {
+   "edges": 25069,
+   "modules": 274,
+   "nameBytes": 395169,
+   "nodes": 7481,
+   "rawBytes": 876862,
+   "starEdges": 39974
+  },
+  "PhysProof/Geometry": {
+   "edges": 6471,
+   "modules": 60,
+   "nameBytes": 95826,
+   "nodes": 1739,
+   "rawBytes": 211351,
+   "starEdges": 10425
+  },
+  "PhysProof/Interactive": {
+   "edges": 6,
+   "modules": 1,
+   "nameBytes": 159,
+   "nodes": 5,
+   "rawBytes": 428,
+   "starEdges": 11
+  },
+  "PhysProof/Mathlib": {
+   "edges": 201,
+   "modules": 8,
+   "nameBytes": 3711,
+   "nodes": 110,
+   "rawBytes": 11083,
+   "starEdges": 900
+  },
+  "PhysProof/Physics": {
+   "edges": 48731,
+   "modules": 418,
+   "nameBytes": 575474,
+   "nodes": 11069,
+   "rawBytes": 1337761,
+   "starEdges": 72291
+  },
+  "PhysProof/Targets": {
+   "edges": 13003,
+   "modules": 84,
+   "nameBytes": 152811,
+   "nodes": 2353,
+   "rawBytes": 326996,
+   "starEdges": 18794
+  },
+  "PhysProof/Topology": {
+   "edges": 114,
+   "modules": 4,
+   "nameBytes": 2993,
+   "nodes": 62,
+   "rawBytes": 6921,
+   "starEdges": 393
+  },
+  "PhysProof/Util": {
+   "edges": 165,
+   "modules": 8,
+   "nameBytes": 5522,
+   "nodes": 132,
+   "rawBytes": 12640,
+   "starEdges": 292
+  },
+  "PhysProof/Validation": {
+   "edges": 37364,
+   "modules": 147,
+   "nameBytes": 346381,
+   "nodes": 6182,
+   "rawBytes": 764267,
+   "starEdges": 26302
+  },
+  "PhysProof/Wheeler": {
+   "edges": 75,
+   "modules": 8,
+   "nameBytes": 2303,
+   "nodes": 60,
+   "rawBytes": 5577,
+   "starEdges": 152
+  }
+ },
+ "generated": "2026-11-16T03:50:20.304600+00:00",
+ "hash": "39d4c5ba85c8",
+ "layout": {
+  "container": 4938572,
+  "directory": 1272,
+  "header": 16,
+  "ok": true,
+  "padding": 148,
+  "sectionBytes": 4937136
+ },
+ "manifestAgreement": {
+  "clusters": {
+   "decoded": 88,
+   "equal": true,
+   "manifest": 88
+  },
+  "decls": {
+   "decoded": 38661,
+   "equal": true,
+   "manifest": 38661
+  },
+  "edges": {
+   "decoded": 164587,
+   "equal": true,
+   "manifest": 164587
+  },
+  "maxDepth": {
+   "decoded": 89,
+   "equal": true,
+   "manifest": 89
+  },
+  "moduleEdges": {
+   "decoded": 5936,
+   "equal": true,
+   "manifest": 5936
+  },
+  "modules": {
+   "decoded": 1301,
+   "equal": true,
+   "manifest": 1301
+  },
+  "nodes": {
+   "decoded": 38878,
+   "equal": true,
+   "manifest": 38878
+  },
+  "plates": {
+   "decoded": 25,
+   "equal": true,
+   "manifest": 25
+  },
+  "regions": {
+   "decoded": 13,
+   "equal": true,
+   "manifest": 13
+  },
+  "starEdges": {
+   "decoded": 237329,
+   "equal": true,
+   "manifest": 237329
+  },
+  "stars": {
+   "decoded": 192,
+   "equal": true,
+   "manifest": 192
+  }
+ },
+ "manifestAgrees": true,
+ "modules": [
+  {
+   "directory": "PhysProof/Algebra",
+   "edges": 1847,
+   "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+   "mangledPrivate": 0,
+   "mcnt": 545,
+   "module": "PhysProof.Algebra.LieGroup.SU2Sphere",
+   "nameBytes": 32043,
+   "nodes": 545,
+   "private": 0,
+   "rawBytes": 67492,
+   "region": "Symmetry & Unification",
+   "starEdges": 3070
+  },
+  {
+   "directory": "PhysProof/Physics",
+   "edges": 1387,
+   "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+   "mangledPrivate": 0,
+   "mcnt": 371,
+   "module": "PhysProof.Physics.QFT.FreeField.FockSpace",
+   "nameBytes": 16626,
+   "nodes": 371,
+   "private": 172,
+   "rawBytes": 42775,
+   "region": "Quantum Field Theory",
+   "starEdges": 2969
+  },
+  {
+   "directory": "PhysProof/Analysis",
+   "edges": 864,
+   "file": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+   "mangledPrivate": 0,
+   "mcnt": 306,
+   "module": "PhysProof.Analysis.Measure.CylindricalExtension",
+   "nameBytes": 19134,
+   "nodes": 306,
+   "private": 0,
+   "rawBytes": 39500,
+   "region": "The Spectral Road",
+   "starEdges": 2128
+  },
+  {
+   "directory": "PhysProof/Targets",
+   "edges": 1227,
+   "file": "PhysProof/Targets/GridIsoperimetry/Core.lean",
+   "mangledPrivate": 0,
+   "mcnt": 234,
+   "module": "PhysProof.Targets.GridIsoperimetry.Core",
+   "nameBytes": 17104,
+   "nodes": 234,
+   "private": 0,
+   "rawBytes": 34440,
+   "region": "The Summits",
+   "starEdges": 1942
+  },
+  {
+   "directory": "PhysProof/Analysis",
+   "edges": 917,
+   "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+   "mangledPrivate": 0,
+   "mcnt": 233,
+   "module": "PhysProof.Analysis.UnboundedOperator.AnalyticVector",
+   "nameBytes": 14650,
+   "nodes": 233,
+   "private": 3,
+   "rawBytes": 31087,
+   "region": "The Spectral Road",
+   "starEdges": 1826
+  },
+  {
+   "directory": "PhysProof/Analysis",
+   "edges": 784,
+   "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+   "mangledPrivate": 0,
+   "mcnt": 232,
+   "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+   "nameBytes": 12756,
+   "nodes": 232,
+   "private": 19,
+   "rawBytes": 29522,
+   "region": "Unbounded Operators",
+   "starEdges": 2147
+  },
+  {
+   "directory": "PhysProof/Targets",
+   "edges": 1623,
+   "file": "PhysProof/Targets/GridIsoperimetry/CircuitAndFamilies.lean",
+   "mangledPrivate": 0,
+   "mcnt": 153,
+   "module": "PhysProof.Targets.GridIsoperimetry.CircuitAndFamilies",
+   "nameBytes": 14043,
+   "nodes": 153,
+   "private": 0,
+   "rawBytes": 29192,
+   "region": "The Summits",
+   "starEdges": 2356
+  },
+  {
+   "directory": "PhysProof/Physics",
+   "edges": 1077,
+   "file": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+   "mangledPrivate": 0,
+   "mcnt": 223,
+   "module": "PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions",
+   "nameBytes": 10676,
+   "nodes": 223,
+   "private": 0,
+   "rawBytes": 25739,
+   "region": "Quantum Field Theory",
+   "starEdges": 1214
+  },
+  {
+   "directory": "PhysProof/Targets",
+   "edges": 923,
+   "file": "PhysProof/Targets/GridIsoperimetry/PerturbationStability.lean",
+   "mangledPrivate": 0,
+   "mcnt": 156,
+   "module": "PhysProof.Targets.GridIsoperimetry.PerturbationStability",
+   "nameBytes": 12740,
+   "nodes": 156,
+   "private": 0,
+   "rawBytes": 25442,
+   "region": "The Summits",
+   "starEdges": 1762
+  },
+  {
+   "directory": "PhysProof/Targets",
+   "edges": 836,
+   "file": "PhysProof/Targets/GridIsoperimetry/AbsorptionAndTests.lean",
+   "mangledPrivate": 0,
+   "mcnt": 156,
+   "module": "PhysProof.Targets.GridIsoperimetry.AbsorptionAndTests",
+   "nameBytes": 13036,
+   "nodes": 156,
+   "private": 0,
+   "rawBytes": 25136,
+   "region": "The Summits",
+   "starEdges": 1548
+  },
+  {
+   "directory": "PhysProof/Analysis",
+   "edges": 767,
+   "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+   "mangledPrivate": 0,
+   "mcnt": 206,
+   "module": "PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction",
+   "nameBytes": 8522,
+   "nodes": 206,
+   "private": 2,
+   "rawBytes": 23128,
+   "region": "The Spectral Road",
+   "starEdges": 1695
+  },
+  {
+   "directory": "PhysProof/Targets",
+   "edges": 1085,
+   "file": "PhysProof/Targets/GridIsoperimetry/SeparateBoxUnions.lean",
+   "mangledPrivate": 0,
+   "mcnt": 113,
+   "module": "PhysProof.Targets.GridIsoperimetry.SeparateBoxUnions",
+   "nameBytes": 11319,
+   "nodes": 113,
+   "private": 0,
+   "rawBytes": 22150,
+   "region": "The Summits",
+   "starEdges": 1675
+  },
+  {
+   "directory": "PhysProof/Foundations",
+   "edges": 523,
+   "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+   "mangledPrivate": 0,
+   "mcnt": 200,
+   "module": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+   "nameBytes": 7952,
+   "nodes": 200,
+   "private": 2,
+   "rawBytes": 21442,
+   "region": "Computation & It from Bit",
+   "starEdges": 1522
+  },
+  {
+   "directory": "PhysProof/Analysis",
+   "edges": 559,
+   "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+   "mangledPrivate": 0,
+   "mcnt": 163,
+   "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+   "nameBytes": 9313,
+   "nodes": 163,
+   "private": 84,
+   "rawBytes": 21178,
+   "region": "Unbounded Operators",
+   "starEdges": 1543
+  },
+  {
+   "directory": "PhysProof/Analysis",
+   "edges": 991,
+   "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+   "mangledPrivate": 0,
+   "mcnt": 174,
+   "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+   "nameBytes": 7447,
+   "nodes": 174,
+   "private": 19,
+   "rawBytes": 20393,
+   "region": "Unbounded Operators",
+   "starEdges": 1393
+  },
+  {
+   "directory": "PhysProof/Analysis",
+   "edges": 1047,
+   "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+   "mangledPrivate": 0,
+   "mcnt": 150,
+   "module": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
+   "nameBytes": 6954,
+   "nodes": 150,
+   "private": 0,
+   "rawBytes": 18466,
+   "region": "The Spectral Road",
+   "starEdges": 1184
+  },
+  {
+   "directory": "PhysProof/Geometry",
+   "edges": 389,
+   "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+   "mangledPrivate": 0,
+   "mcnt": 146,
+   "module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+   "nameBytes": 8011,
+   "nodes": 146,
+   "private": 1,
+   "rawBytes": 17749,
+   "region": "Geometry & Bundles",
+   "starEdges": 1049
+  },
+  {
+   "directory": "PhysProof/Physics",
+   "edges": 496,
+   "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+   "mangledPrivate": 0,
+   "mcnt": 136,
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
+   "nameBytes": 8833,
+   "nodes": 136,
+   "private": 0,
+   "rawBytes": 17573,
+   "region": "Quantum Field Theory",
+   "starEdges": 678
+  },
+  {
+   "directory": "PhysProof/Physics",
+   "edges": 721,
+   "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
+   "mangledPrivate": 0,
+   "mcnt": 133,
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection",
+   "nameBytes": 8440,
+   "nodes": 133,
+   "private": 0,
+   "rawBytes": 17545,
+   "region": "Quantum Field Theory",
+   "starEdges": 706
+  },
+  {
+   "directory": "PhysProof/Foundations",
+   "edges": 427,
+   "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+   "mangledPrivate": 0,
+   "mcnt": 159,
+   "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+   "nameBytes": 5250,
+   "nodes": 159,
+   "private": 27,
+   "rawBytes": 16191,
+   "region": "Computation & It from Bit",
+   "starEdges": 1307
+  },
+  {
+   "directory": "PhysProof/Geometry",
+   "edges": 451,
+   "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+   "mangledPrivate": 0,
+   "mcnt": 143,
+   "module": "PhysProof.Geometry.FiberBundle.Curvature",
+   "nameBytes": 6283,
+   "nodes": 143,
+   "private": 19,
+   "rawBytes": 15162,
+   "region": "Geometry & Bundles",
+   "starEdges": 628
+  },
+  {
+   "directory": "PhysProof/Physics",
+   "edges": 511,
+   "file": "PhysProof/Physics/QFT/Axioms/SchwartzYukawaControl.lean",
+   "mangledPrivate": 0,
+   "mcnt": 110,
+   "module": "PhysProof.Physics.QFT.Axioms.SchwartzYukawaControl",
+   "nameBytes": 6243,
+   "nodes": 110,
+   "private": 0,
+   "rawBytes": 14175,
+   "region": "Quantum Field Theory",
+   "starEdges": 870
+  },
+  {
+   "directory": "PhysProof/Physics",
+   "edges": 321,
+   "file": "PhysProof/Physics/QFT/Constructive/TransferMatrixL2.lean",
+   "mangledPrivate": 0,
+   "mcnt": 104,
+   "module": "PhysProof.Physics.QFT.Constructive.TransferMatrixL2",
+   "nameBytes": 6834,
+   "nodes": 104,
+   "private": 0,
+   "rawBytes": 14008,
+   "region": "Quantum Field Theory",
+   "starEdges": 822
+  },
+  {
+   "directory": "PhysProof/Physics",
+   "edges": 324,
+   "file": "PhysProof/Physics/CondensedMatter/DiracBerryPhase.lean",
+   "mangledPrivate": 0,
+   "mcnt": 107,
+   "module": "PhysProof.Physics.CondensedMatter.DiracBerryPhase",
+   "nameBytes": 6491,
+   "nodes": 107,
+   "private": 0,
+   "rawBytes": 13726,
+   "region": "Quantum Mechanics",
+   "starEdges": 779
+  },
+  {
+   "directory": "PhysProof/Algebra",
+   "edges": 460,
+   "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+   "mangledPrivate": 0,
+   "mcnt": 133,
+   "module": "PhysProof.Algebra.LieGroup.SU2Irreps",
+   "nameBytes": 5719,
+   "nodes": 133,
+   "private": 5,
+   "rawBytes": 13718,
+   "region": "Symmetry & Unification",
+   "starEdges": 414
+  },
+  {
+   "directory": "PhysProof/Analysis",
+   "edges": 413,
+   "file": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean",
+   "mangledPrivate": 0,
+   "mcnt": 115,
+   "module": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplace",
+   "nameBytes": 5507,
+   "nodes": 115,
+   "private": 0,
+   "rawBytes": 13420,
+   "region": "The Summits",
+   "starEdges": 841
+  },
+  {
+   "directory": "PhysProof/Validation",
+   "edges": 576,
+   "file": "PhysProof/Validation/VericodingTest.lean",
+   "mangledPrivate": 0,
+   "mcnt": 130,
+   "module": "PhysProof.Validation.VericodingTest",
+   "nameBytes": 5242,
+   "nodes": 130,
+   "private": 0,
+   "rawBytes": 12848,
+   "region": "Validation against Experiment",
+   "starEdges": 172
+  },
+  {
+   "directory": "PhysProof/Targets",
+   "edges": 542,
+   "file": "PhysProof/Targets/GridAGSP.lean",
+   "mangledPrivate": 0,
+   "mcnt": 96,
+   "module": "PhysProof.Targets.GridAGSP",
+   "nameBytes": 4889,
+   "nodes": 96,
+   "private": 14,
+   "rawBytes": 12637,
+   "region": "The Summits",
+   "starEdges": 1076
+  },
+  {
+   "directory": "PhysProof/Analysis",
+   "edges": 309,
+   "file": "PhysProof/Analysis/JentzschSimplicity.lean",
+   "mangledPrivate": 0,
+   "mcnt": 99,
+   "module": "PhysProof.Analysis.JentzschSimplicity",
+   "nameBytes": 5835,
+   "nodes": 99,
+   "private": 4,
+   "rawBytes": 12508,
+   "region": "The Spectral Road",
+   "starEdges": 701
+  },
+  {
+   "directory": "PhysProof/Physics",
+   "edges": 517,
+   "file": "PhysProof/Physics/QFT/Axioms/SchwartzMassiveControl.lean",
+   "mangledPrivate": 0,
+   "mcnt": 98,
+   "module": "PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl",
+   "nameBytes": 5426,
+   "nodes": 98,
+   "private": 0,
+   "rawBytes": 12290,
+   "region": "Quantum Field Theory",
+   "starEdges": 612
+  },
+  {
+   "directory": "PhysProof/Foundations",
+   "edges": 329,
+   "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+   "mangledPrivate": 0,
+   "mcnt": 84,
+   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary",
+   "nameBytes": 6627,
+   "nodes": 84,
+   "private": 3,
+   "rawBytes": 12197,
+   "region": "Information & Thermodynamics",
+   "starEdges": 482
+  },
+  {
+   "directory": "PhysProof/Analysis",
+   "edges": 418,
+   "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean",
+   "mangledPrivate": 0,
+   "mcnt": 103,
+   "module": "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
+   "nameBytes": 4434,
+   "nodes": 103,
+   "private": 7,
+   "rawBytes": 12063,
+   "region": "The Spectral Road",
+   "starEdges": 976
+  },
+  {
+   "directory": "PhysProof/Validation",
+   "edges": 529,
+   "file": "PhysProof/Validation/ParticleZooTest.lean",
+   "mangledPrivate": 0,
+   "mcnt": 116,
+   "module": "PhysProof.Validation.ParticleZooTest",
+   "nameBytes": 4583,
+   "nodes": 116,
+   "private": 0,
+   "rawBytes": 11619,
+   "region": "Validation against Experiment",
+   "starEdges": 263
+  },
+  {
+   "directory": "PhysProof/Foundations",
+   "edges": 432,
+   "file": "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean",
+   "mangledPrivate": 0,
+   "mcnt": 84,
+   "module": "PhysProof.Foundations.InformationTheory.BayesLearnerProgress",
+   "nameBytes": 5767,
+   "nodes": 84,
+   "private": 0,
+   "rawBytes": 11595,
+   "region": "Information & Thermodynamics",
+   "starEdges": 508
+  },
+  {
+   "directory": "PhysProof/Analysis",
+   "edges": 218,
+   "file": "PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean",
+   "mangledPrivate": 0,
+   "mcnt": 84,
+   "module": "PhysProof.Analysis.ComplexAnalysis.Residues.ResidueCalcOnRectangles",
+   "nameBytes": 5957,
+   "nodes": 84,
+   "private": 16,
+   "rawBytes": 11569,
+   "region": "The Summits",
+   "starEdges": 614
+  },
+  {
+   "directory": "PhysProof/Foundations",
+   "edges": 284,
+   "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+   "mangledPrivate": 0,
+   "mcnt": 100,
+   "module": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable",
+   "nameBytes": 5223,
+   "nodes": 100,
+   "private": 0,
+   "rawBytes": 11527,
+   "region": "Information & Thermodynamics",
+   "starEdges": 518
+  },
+  {
+   "directory": "PhysProof/Algebra",
+   "edges": 485,
+   "file": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+   "mangledPrivate": 0,
+   "mcnt": 88,
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+   "nameBytes": 5262,
+   "nodes": 88,
+   "private": 0,
+   "rawBytes": 11378,
+   "region": "Symmetry & Unification",
+   "starEdges": 505
+  },
+  {
+   "directory": "PhysProof/Physics",
+   "edges": 394,
+   "file": "PhysProof/Physics/QFT/Constructive/WilsonTemporalTransfer.lean",
+   "mangledPrivate": 0,
+   "mcnt": 88,
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonTemporalTransfer",
+   "nameBytes": 5147,
+   "nodes": 88,
+   "private": 0,
+   "rawBytes": 11217,
+   "region": "Quantum Field Theory",
+   "starEdges": 573
+  },
+  {
+   "directory": "PhysProof/Foundations",
+   "edges": 366,
+   "file": "PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean",
+   "mangledPrivate": 0,
+   "mcnt": 85,
+   "module": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+   "nameBytes": 5915,
+   "nodes": 85,
+   "private": 0,
+   "rawBytes": 11156,
+   "region": "Awareness & Metatheory",
+   "starEdges": 257
+  },
+  {
+   "directory": "PhysProof/Algebra",
+   "edges": 316,
+   "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+   "mangledPrivate": 0,
+   "mcnt": 108,
+   "module": "PhysProof.Algebra.LieGroup.SOConnectivity",
+   "nameBytes": 3318,
+   "nodes": 108,
+   "private": 70,
+   "rawBytes": 10988,
+   "region": "Symmetry & Unification",
+   "starEdges": 981
+  },
+  {
+   "directory": "PhysProof/Physics",
+   "edges": 555,
+   "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+   "mangledPrivate": 0,
+   "mcnt": 81,
+   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFutureTubeCorrelation",
+   "nameBytes": 4919,
+   "nodes": 81,
+   "private": 1,
+   "rawBytes": 10800,
+   "region": "Quantum Field Theory",
+   "starEdges": 482
+  },
+  {
+   "directory": "PhysProof/Foundations",
+   "edges": 336,
+   "file": "PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean",
+   "mangledPrivate": 0,
+   "mcnt": 107,
+   "module": "PhysProof.Foundations.Complexity.CookLevin.NPTableau",
+   "nameBytes": 3722,
+   "nodes": 107,
+   "private": 0,
+   "rawBytes": 10565,
+   "region": "Computation & It from Bit",
+   "starEdges": 571
+  },
+  {
+   "directory": "PhysProof/Algebra",
+   "edges": 301,
+   "file": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+   "mangledPrivate": 0,
+   "mcnt": 81,
+   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareAction",
+   "nameBytes": 5059,
+   "nodes": 81,
+   "private": 0,
+   "rawBytes": 10492,
+   "region": "Symmetry & Unification",
+   "starEdges": 512
+  },
+  {
+   "directory": "PhysProof/Foundations",
+   "edges": 501,
+   "file": "PhysProof/Foundations/InformationTheory/CuriosityRewards.lean",
+   "mangledPrivate": 0,
+   "mcnt": 74,
+   "module": "PhysProof.Foundations.InformationTheory.CuriosityRewards",
+   "nameBytes": 4896,
+   "nodes": 74,
+   "private": 0,
+   "rawBytes": 10144,
+   "region": "Information & Thermodynamics",
+   "starEdges": 384
+  },
+  {
+   "directory": "PhysProof/CategoryTheory",
+   "edges": 229,
+   "file": "PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean",
+   "mangledPrivate": 0,
+   "mcnt": 74,
+   "module": "PhysProof.CategoryTheory.StacksCoreSpectralSequence",
+   "nameBytes": 5721,
+   "nodes": 74,
+   "private": 1,
+   "rawBytes": 9971,
+   "region": "Awareness & Metatheory",
+   "starEdges": 157
+  },
+  {
+   "directory": "PhysProof/Validation",
+   "edges": 311,
+   "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+   "mangledPrivate": 0,
+   "mcnt": 83,
+   "module": "PhysProof.Validation.TheoPhysEvalGPT6Test",
+   "nameBytes": 4574,
+   "nodes": 83,
+   "private": 0,
+   "rawBytes": 9907,
+   "region": "Validation against Experiment",
+   "starEdges": 405
+  },
+  {
+   "directory": "PhysProof/Physics",
+   "edges": 304,
+   "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+   "mangledPrivate": 0,
+   "mcnt": 91,
+   "module": "PhysProof.Physics.Quantum.HarmonicOscillator",
+   "nameBytes": 3158,
+   "nodes": 91,
+   "private": 67,
+   "rawBytes": 9821,
+   "region": "Quantum Mechanics",
+   "starEdges": 889
+  },
+  {
+   "directory": "PhysProof/Foundations",
+   "edges": 178,
+   "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+   "mangledPrivate": 0,
+   "mcnt": 64,
+   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumCriterion",
+   "nameBytes": 5310,
+   "nodes": 64,
+   "private": 0,
+   "rawBytes": 9730,
+   "region": "Information & Thermodynamics",
+   "starEdges": 528
+  },
+  {
+   "directory": "PhysProof/Foundations",
+   "edges": 311,
+   "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+   "mangledPrivate": 0,
+   "mcnt": 65,
+   "module": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMDecoding",
+   "nameBytes": 4896,
+   "nodes": 65,
+   "private": 0,
+   "rawBytes": 9729,
+   "region": "Information & Thermodynamics",
+   "starEdges": 578
+  },
+  {
+   "directory": "PhysProof/Algebra",
+   "edges": 358,
+   "file": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+   "mangledPrivate": 0,
+   "mcnt": 73,
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan",
+   "nameBytes": 4708,
+   "nodes": 73,
+   "private": 0,
+   "rawBytes": 9717,
+   "region": "Symmetry & Unification",
+   "starEdges": 431
+  },
+  {
+   "directory": "PhysProof/Foundations",
+   "edges": 275,
+   "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+   "mangledPrivate": 0,
+   "mcnt": 65,
+   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra",
+   "nameBytes": 5060,
+   "nodes": 65,
+   "private": 4,
+   "rawBytes": 9607,
+   "region": "Information & Thermodynamics",
+   "starEdges": 471
+  },
+  {
+   "directory": "PhysProof/Geometry",
+   "edges": 361,
+   "file": "PhysProof/Geometry/FiberBundle/NormedAtlasSpecialUnitary.lean",
+   "mangledPrivate": 0,
+   "mcnt": 68,
+   "module": "PhysProof.Geometry.FiberBundle.NormedAtlasSpecialUnitary",
+   "nameBytes": 4755,
+   "nodes": 68,
+   "private": 0,
+   "rawBytes": 9599,
+   "region": "Geometry & Bundles",
+   "starEdges": 463
+  },
+  {
+   "directory": "PhysProof/Algebra",
+   "edges": 288,
+   "file": "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+   "mangledPrivate": 0,
+   "mcnt": 84,
+   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation",
+   "nameBytes": 4261,
+   "nodes": 84,
+   "private": 0,
+   "rawBytes": 9569,
+   "region": "Symmetry & Unification",
+   "starEdges": 392
+  },
+  {
+   "directory": "PhysProof/Foundations",
+   "edges": 167,
+   "file": "PhysProof/Foundations/Units.lean",
+   "mangledPrivate": 0,
+   "mcnt": 114,
+   "module": "PhysProof.Foundations.Units",
+   "nameBytes": 3492,
+   "nodes": 114,
+   "private": 0,
+   "rawBytes": 9538,
+   "region": "Scaffolding & Debt",
+   "starEdges": 177
+  },
+  {
+   "directory": "PhysProof/Foundations",
+   "edges": 231,
+   "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+   "mangledPrivate": 0,
+   "mcnt": 64,
+   "module": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMInformation",
+   "nameBytes": 4923,
+   "nodes": 64,
+   "private": 2,
+   "rawBytes": 9525,
+   "region": "Information & Thermodynamics",
+   "starEdges": 566
+  },
+  {
+   "directory": "PhysProof/CategoryTheory",
+   "edges": 223,
+   "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+   "mangledPrivate": 0,
+   "mcnt": 83,
+   "module": "PhysProof.CategoryTheory.CechSetCohomology",
+   "nameBytes": 4698,
+   "nodes": 83,
+   "private": 0,
+   "rawBytes": 9477,
+   "region": "Awareness & Metatheory",
+   "starEdges": 216
+  },
+  {
+   "directory": "PhysProof/Geometry",
+   "edges": 389,
+   "file": "PhysProof/Geometry/FiberBundle/NormedBaseAtlas.lean",
+   "mangledPrivate": 0,
+   "mcnt": 72,
+   "module": "PhysProof.Geometry.FiberBundle.NormedBaseAtlas",
+   "nameBytes": 4408,
+   "nodes": 72,
+   "private": 0,
+   "rawBytes": 9414,
+   "region": "Geometry & Bundles",
+   "starEdges": 422
+  },
+  {
+   "directory": "PhysProof/Physics",
+   "edges": 269,
+   "file": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+   "mangledPrivate": 0,
+   "mcnt": 87,
+   "module": "PhysProof.Physics.QFT.FreeField.ScalarMassShell",
+   "nameBytes": 3338,
+   "nodes": 87,
+   "private": 3,
+   "rawBytes": 9307,
+   "region": "Quantum Field Theory",
+   "starEdges": 671
+  },
+  {
+   "directory": "PhysProof/Physics",
+   "edges": 310,
+   "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean",
+   "mangledPrivate": 0,
+   "mcnt": 74,
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection",
+   "nameBytes": 4368,
+   "nodes": 74,
+   "private": 3,
+   "rawBytes": 9302,
+   "region": "Quantum Field Theory",
+   "starEdges": 418
+  },
+  {
+   "directory": "PhysProof/Analysis",
+   "edges": 396,
+   "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+   "mangledPrivate": 0,
+   "mcnt": 71,
+   "module": "PhysProof.Analysis.SpectralTheory.BoundedTransformLift",
+   "nameBytes": 4052,
+   "nodes": 71,
+   "private": 0,
+   "rawBytes": 9237,
+   "region": "The Spectral Road",
+   "starEdges": 528
+  }
+ ],
+ "modulesTotal": 1301,
+ "nodeIndex": {
+  "cap": 65534,
+  "headroom": 26656
+ },
+ "nodesWithoutModule": 217,
+ "perNodeFixedBytes": 47,
+ "private": {
+  "flagged": 2217,
+  "mangledNames": 324
+ },
+ "regions": [
+  {
+   "RCNT": 1780,
+   "modules": 59,
+   "nodesByREGN": 1780,
+   "region": "Unbounded Operators"
+  },
+  {
+   "RCNT": 3142,
+   "modules": 89,
+   "nodesByREGN": 3142,
+   "region": "The Spectral Road"
+  },
+  {
+   "RCNT": 7704,
+   "modules": 257,
+   "nodesByREGN": 7704,
+   "region": "Quantum Field Theory"
+  },
+  {
+   "RCNT": 2948,
+   "modules": 104,
+   "nodesByREGN": 2948,
+   "region": "The Summits"
+  },
+  {
+   "RCNT": 1878,
+   "modules": 69,
+   "nodesByREGN": 1878,
+   "region": "Geometry & Bundles"
+  },
+  {
+   "RCNT": 4024,
+   "modules": 115,
+   "nodesByREGN": 4024,
+   "region": "Symmetry & Unification"
+  },
+  {
+   "RCNT": 2659,
+   "modules": 131,
+   "nodesByREGN": 2659,
+   "region": "Quantum Mechanics"
+  },
+  {
+   "RCNT": 6182,
+   "modules": 147,
+   "nodesByREGN": 6182,
+   "region": "Validation against Experiment"
+  },
+  {
+   "RCNT": 1107,
+   "modules": 50,
+   "nodesByREGN": 1107,
+   "region": "Spacetime, Gravity & Cosmology"
+  },
+  {
+   "RCNT": 2995,
+   "modules": 127,
+   "nodesByREGN": 2995,
+   "region": "Computation & It from Bit"
+  },
+  {
+   "RCNT": 2665,
+   "modules": 84,
+   "nodesByREGN": 2665,
+   "region": "Information & Thermodynamics"
+  },
+  {
+   "RCNT": 1103,
+   "modules": 45,
+   "nodesByREGN": 1103,
+   "region": "Awareness & Metatheory"
+  },
+  {
+   "RCNT": 474,
+   "modules": 24,
+   "nodesByREGN": 474,
+   "region": "Scaffolding & Debt"
+  }
+ ],
+ "sectionGroups": {
+  "cluster": {
+   "bytes": 1498,
+   "standaloneGzip9": 1274
+  },
+  "edge": {
+   "bytes": 484690,
+   "standaloneGzip9": 180714
+  },
+  "module": {
+   "bytes": 64083,
+   "standaloneGzip9": 20836
+  },
+  "node": {
+   "bytes": 1360730,
+   "standaloneGzip9": 298872
+  },
+  "region": {
+   "bytes": 314,
+   "standaloneGzip9": 380
+  },
+  "ring": {
+   "bytes": 364,
+   "standaloneGzip9": 362
+  },
+  "star": {
+   "bytes": 630174,
+   "standaloneGzip9": 139948
+  },
+  "string": {
+   "bytes": 2395283,
+   "standaloneGzip9": 365759
+  }
+ },
+ "sections": [
+  {
+   "bytes": 155512,
+   "cols": 2,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 127191,
+   "tag": "POLR"
+  },
+  {
+   "bytes": 38878,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 18524,
+   "tag": "DPTH"
+  },
+  {
+   "bytes": 38878,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 17411,
+   "tag": "HGHT"
+  },
+  {
+   "bytes": 38878,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 104,
+   "tag": "REGN"
+  },
+  {
+   "bytes": 77756,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 338,
+   "tag": "CLUS"
+  },
+  {
+   "bytes": 77756,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 2590,
+   "tag": "MODL"
+  },
+  {
+   "bytes": 38878,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 6631,
+   "tag": "KIND"
+  },
+  {
+   "bytes": 38878,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 6012,
+   "tag": "STAT"
+  },
+  {
+   "bytes": 38878,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 430,
+   "tag": "TRST"
+  },
+  {
+   "bytes": 38878,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 5961,
+   "tag": "FLAG"
+  },
+  {
+   "bytes": 77756,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 26219,
+   "tag": "LOC"
+  },
+  {
+   "bytes": 77756,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 18621,
+   "tag": "FANI"
+  },
+  {
+   "bytes": 77756,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 19106,
+   "tag": "FANO"
+  },
+  {
+   "bytes": 77756,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 1684,
+   "tag": "BRTH"
+  },
+  {
+   "bytes": 77756,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 1039,
+   "tag": "PROV"
+  },
+  {
+   "bytes": 77756,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 39815,
+   "tag": "LINE"
+  },
+  {
+   "bytes": 155512,
+   "cols": 1,
+   "dtype": "u32",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 951,
+   "tag": "NAME"
+  },
+  {
+   "bytes": 155516,
+   "cols": 1,
+   "dtype": "u32",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "edge",
+   "rows": 38879,
+   "standaloneGzip9": 31705,
+   "tag": "EOFF"
+  },
+  {
+   "bytes": 329174,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "edge",
+   "rows": 164587,
+   "standaloneGzip9": 149009,
+   "tag": "ETGT"
+  },
+  {
+   "bytes": 155516,
+   "cols": 1,
+   "dtype": "u32",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "star",
+   "rows": 38879,
+   "standaloneGzip9": 34469,
+   "tag": "SOFF"
+  },
+  {
+   "bytes": 474658,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "star",
+   "rows": 237329,
+   "standaloneGzip9": 105479,
+   "tag": "STGT"
+  },
+  {
+   "bytes": 5204,
+   "cols": 1,
+   "dtype": "u32",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "module",
+   "rows": 1301,
+   "standaloneGzip9": 341,
+   "tag": "MNAM"
+  },
+  {
+   "bytes": 5204,
+   "cols": 1,
+   "dtype": "u32",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "module",
+   "rows": 1301,
+   "standaloneGzip9": 344,
+   "tag": "MFIL"
+  },
+  {
+   "bytes": 1301,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "module",
+   "rows": 1301,
+   "standaloneGzip9": 60,
+   "tag": "MREG"
+  },
+  {
+   "bytes": 2602,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "RAW",
+   "group": "module",
+   "rows": 1301,
+   "standaloneGzip9": 214,
+   "tag": "MCLU"
+  },
+  {
+   "bytes": 5204,
+   "cols": 2,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "module",
+   "rows": 1301,
+   "standaloneGzip9": 4706,
+   "tag": "MPOS"
+  },
+  {
+   "bytes": 2602,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "module",
+   "rows": 1301,
+   "standaloneGzip9": 1115,
+   "tag": "MCNT"
+  },
+  {
+   "bytes": 1301,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "module",
+   "rows": 1301,
+   "standaloneGzip9": 101,
+   "tag": "MTIR"
+  },
+  {
+   "bytes": 1301,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "module",
+   "rows": 1301,
+   "standaloneGzip9": 302,
+   "tag": "MPHS"
+  },
+  {
+   "bytes": 2602,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "RAW",
+   "group": "module",
+   "rows": 1301,
+   "standaloneGzip9": 754,
+   "tag": "MBRT"
+  },
+  {
+   "bytes": 2602,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "RAW",
+   "group": "module",
+   "rows": 1301,
+   "standaloneGzip9": 542,
+   "tag": "MLST"
+  },
+  {
+   "bytes": 5208,
+   "cols": 1,
+   "dtype": "u32",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "module",
+   "rows": 1302,
+   "standaloneGzip9": 1729,
+   "tag": "MOFF"
+  },
+  {
+   "bytes": 5208,
+   "cols": 1,
+   "dtype": "u32",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "module",
+   "rows": 1302,
+   "standaloneGzip9": 1385,
+   "tag": "MEOF"
+  },
+  {
+   "bytes": 11872,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "module",
+   "rows": 5936,
+   "standaloneGzip9": 5132,
+   "tag": "METG"
+  },
+  {
+   "bytes": 11872,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "module",
+   "rows": 5936,
+   "standaloneGzip9": 4111,
+   "tag": "MEWT"
+  },
+  {
+   "bytes": 352,
+   "cols": 1,
+   "dtype": "u32",
+   "encoding": "RAW",
+   "group": "cluster",
+   "rows": 88,
+   "standaloneGzip9": 163,
+   "tag": "CNAM"
+  },
+  {
+   "bytes": 88,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "cluster",
+   "rows": 88,
+   "standaloneGzip9": 53,
+   "tag": "CREG"
+  },
+  {
+   "bytes": 704,
+   "cols": 2,
+   "dtype": "f32",
+   "encoding": "RAW",
+   "group": "cluster",
+   "rows": 88,
+   "standaloneGzip9": 682,
+   "tag": "CANG"
+  },
+  {
+   "bytes": 176,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "RAW",
+   "group": "cluster",
+   "rows": 88,
+   "standaloneGzip9": 182,
+   "tag": "CCNT"
+  },
+  {
+   "bytes": 178,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "RAW",
+   "group": "cluster",
+   "rows": 89,
+   "standaloneGzip9": 194,
+   "tag": "COFF"
+  },
+  {
+   "bytes": 52,
+   "cols": 1,
+   "dtype": "u32",
+   "encoding": "RAW",
+   "group": "region",
+   "rows": 13,
+   "standaloneGzip9": 52,
+   "tag": "RNAM"
+  },
+  {
+   "bytes": 52,
+   "cols": 1,
+   "dtype": "u32",
+   "encoding": "RAW",
+   "group": "region",
+   "rows": 13,
+   "standaloneGzip9": 55,
+   "tag": "RSLG"
+  },
+  {
+   "bytes": 52,
+   "cols": 1,
+   "dtype": "u32",
+   "encoding": "RAW",
+   "group": "region",
+   "rows": 13,
+   "standaloneGzip9": 52,
+   "tag": "RGLS"
+  },
+  {
+   "bytes": 104,
+   "cols": 2,
+   "dtype": "f32",
+   "encoding": "RAW",
+   "group": "region",
+   "rows": 13,
+   "standaloneGzip9": 127,
+   "tag": "RANG"
+  },
+  {
+   "bytes": 26,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "RAW",
+   "group": "region",
+   "rows": 13,
+   "standaloneGzip9": 46,
+   "tag": "RCNT"
+  },
+  {
+   "bytes": 28,
+   "cols": 1,
+   "dtype": "u16",
+   "encoding": "RAW",
+   "group": "region",
+   "rows": 14,
+   "standaloneGzip9": 48,
+   "tag": "ROFF"
+  },
+  {
+   "bytes": 364,
+   "cols": 1,
+   "dtype": "f32",
+   "encoding": "RAW",
+   "group": "ring",
+   "rows": 91,
+   "standaloneGzip9": 362,
+   "tag": "RING"
+  },
+  {
+   "bytes": 38878,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 1457,
+   "tag": "EMPR"
+  },
+  {
+   "bytes": 38878,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 1541,
+   "tag": "EMPQ"
+  },
+  {
+   "bytes": 38878,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 1918,
+   "tag": "EMPP"
+  },
+  {
+   "bytes": 38878,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "node",
+   "rows": 38878,
+   "standaloneGzip9": 1329,
+   "tag": "EMPX"
+  },
+  {
+   "bytes": 2228863,
+   "cols": 1,
+   "dtype": "u8",
+   "encoding": "RAW",
+   "group": "string",
+   "rows": 2228863,
+   "standaloneGzip9": 315456,
+   "tag": "STRB"
+  },
+  {
+   "bytes": 166420,
+   "cols": 1,
+   "dtype": "u32",
+   "encoding": "ROW_BYTE_PLANE",
+   "group": "string",
+   "rows": 41605,
+   "standaloneGzip9": 50303,
+   "tag": "STRO"
+  }
+ ],
+ "standaloneNote": "standaloneGzip9 = zlib level 9 of each stored section alone: an estimate, because the shipped file is one gzip stream (see `marginal`).",
+ "target": ".scratch-work/atlas-main/atlas-39d4c5ba85c8.bin",
+ "version": 2
+}

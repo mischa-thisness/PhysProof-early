@@ -1,0 +1,1244 @@
+{
+ "added": 3109,
+ "auxiliaryCommandsSeen": 3,
+ "base": "d1e7780fc",
+ "budget": {
+  "after": [
+   {
+    "bytesPerNode": 23.022,
+    "headroomAfter": 34524
+   }
+  ],
+  "binGz": 943305,
+  "headroom": 105271,
+  "source": "stored .bin.gz",
+  "target": "39d4c5ba85c8"
+ },
+ "bytes": [
+  {
+   "bytesPerNode": 23.022,
+   "estimate": 70747,
+   "source": "measured: stored gz 39d4c5ba85c8 -> 13ef9987ec32 over +3075 nodes"
+  }
+ ],
+ "calibration": {
+  "atlasNodes": 3111,
+  "differenceHistogram": {
+   "0": 55,
+   "2": 1
+  },
+  "keywordCount": 3109,
+  "matched": 56,
+  "maxAbsDifference": 2,
+  "modules": [
+   {
+    "atlasNodes": 84,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 84,
+    "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjoint"
+   },
+   {
+    "atlasNodes": 63,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 63,
+    "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjointKilling"
+   },
+   {
+    "atlasNodes": 58,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 58,
+    "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryRealKilling"
+   },
+   {
+    "atlasNodes": 24,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 24,
+    "module": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceOpenSet"
+   },
+   {
+    "atlasNodes": 32,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 32,
+    "module": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceUniqueness"
+   },
+   {
+    "atlasNodes": 40,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 40,
+    "module": "PhysProof.Analysis.ComplexAnalysis.Residues.ArgumentPrinciple"
+   },
+   {
+    "atlasNodes": 40,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 40,
+    "module": "PhysProof.Analysis.ComplexAnalysis.ZetaRealAxisNegative"
+   },
+   {
+    "atlasNodes": 32,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 32,
+    "module": "PhysProof.Analysis.ContinuousKernelHilbertSchmidt"
+   },
+   {
+    "atlasNodes": 44,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 44,
+    "module": "PhysProof.Analysis.ContinuousKernelJentzsch"
+   },
+   {
+    "atlasNodes": 50,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 50,
+    "module": "PhysProof.Analysis.ContinuousKernelTrace"
+   },
+   {
+    "atlasNodes": 48,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 48,
+    "module": "PhysProof.Analysis.Measure.GaussianCylindricalIsserlis"
+   },
+   {
+    "atlasNodes": 49,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 49,
+    "module": "PhysProof.Analysis.Measure.GaussianCylindricalMoments"
+   },
+   {
+    "atlasNodes": 49,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 49,
+    "module": "PhysProof.Analysis.Measure.RapidDecreaseDiagonalGaussian"
+   },
+   {
+    "atlasNodes": 48,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 48,
+    "module": "PhysProof.Analysis.Measure.RapidDecreaseDual"
+   },
+   {
+    "atlasNodes": 40,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 40,
+    "module": "PhysProof.Analysis.Measure.RapidDecreaseWhiteNoiseCoordinates"
+   },
+   {
+    "atlasNodes": 65,
+    "auxiliaryCommands": 2,
+    "difference": 2,
+    "keywordCount": 63,
+    "module": "PhysProof.Analysis.RealComplexL2Jentzsch"
+   },
+   {
+    "atlasNodes": 21,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 21,
+    "module": "PhysProof.Foundations.Awareness.ThermoBekensteinSI"
+   },
+   {
+    "atlasNodes": 55,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 55,
+    "module": "PhysProof.Foundations.Awareness.ThermoQuantumLandauer"
+   },
+   {
+    "atlasNodes": 57,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 57,
+    "module": "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure"
+   },
+   {
+    "atlasNodes": 37,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 37,
+    "module": "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerFullRank"
+   },
+   {
+    "atlasNodes": 72,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 72,
+    "module": "PhysProof.Physics.Classical.YangMillsGaugeGroupAction"
+   },
+   {
+    "atlasNodes": 55,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 55,
+    "module": "PhysProof.Physics.Classical.YangMillsMatrixGaugeCovariance"
+   },
+   {
+    "atlasNodes": 26,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 26,
+    "module": "PhysProof.Physics.Cosmology.CyclicUniverse.QuantumRecurrence"
+   },
+   {
+    "atlasNodes": 49,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 49,
+    "module": "PhysProof.Physics.GUT.ElitzurInequality"
+   },
+   {
+    "atlasNodes": 43,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 43,
+    "module": "PhysProof.Physics.QFT.Constructive.KernelTransferJentzsch"
+   },
+   {
+    "atlasNodes": 44,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 44,
+    "module": "PhysProof.Physics.QFT.Constructive.WilsonTemporalConstantState"
+   },
+   {
+    "atlasNodes": 86,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 86,
+    "module": "PhysProof.Physics.QFT.Constructive.WilsonTemporalGaugeCovariance"
+   },
+   {
+    "atlasNodes": 42,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 42,
+    "module": "PhysProof.Physics.QFT.Constructive.WilsonTemporalGroundState"
+   },
+   {
+    "atlasNodes": 59,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 59,
+    "module": "PhysProof.Physics.QFT.Constructive.WilsonTemporalVacuum"
+   },
+   {
+    "atlasNodes": 52,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 52,
+    "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferComplexGroundStates"
+   },
+   {
+    "atlasNodes": 37,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 37,
+    "module": "PhysProof.Physics.Quantum.HermiteCompleteness"
+   },
+   {
+    "atlasNodes": 44,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 44,
+    "module": "PhysProof.Physics.Quantum.HermiteFunctionSchwartz"
+   },
+   {
+    "atlasNodes": 80,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 80,
+    "module": "PhysProof.Physics.Quantum.HermiteRapidDecrease"
+   },
+   {
+    "atlasNodes": 48,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 48,
+    "module": "PhysProof.Physics.Quantum.HermiteWhiteNoise"
+   },
+   {
+    "atlasNodes": 67,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 67,
+    "module": "PhysProof.Physics.Quantum.PhaseCovariantCloning"
+   },
+   {
+    "atlasNodes": 89,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 89,
+    "module": "PhysProof.Validation.CondensedMatter.AluminumPippardPenetration"
+   },
+   {
+    "atlasNodes": 58,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 58,
+    "module": "PhysProof.Validation.CondensedMatter.BoseEinsteinIntegrals"
+   },
+   {
+    "atlasNodes": 43,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 43,
+    "module": "PhysProof.Validation.CondensedMatter.HeliumIdealBoseMiss"
+   },
+   {
+    "atlasNodes": 44,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 44,
+    "module": "PhysProof.Validation.CosmologyGravity.PPNLightDeflectionIntegral"
+   },
+   {
+    "atlasNodes": 30,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 30,
+    "module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie"
+   },
+   {
+    "atlasNodes": 93,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 93,
+    "module": "PhysProof.Validation.CosmologyGravity.SchwarzschildPerihelionDarwin"
+   },
+   {
+    "atlasNodes": 37,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 37,
+    "module": "PhysProof.Validation.Omnibus"
+   },
+   {
+    "atlasNodes": 52,
+    "auxiliaryCommands": 1,
+    "difference": 0,
+    "keywordCount": 52,
+    "module": "PhysProof.Validation.ParticlePhysics.AlphaFromElectronGMinus2"
+   },
+   {
+    "atlasNodes": 47,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 47,
+    "module": "PhysProof.Validation.ParticlePhysics.CKMVudFromNeutronLifetime"
+   },
+   {
+    "atlasNodes": 64,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 64,
+    "module": "PhysProof.Validation.ParticlePhysics.LambShiftRecoilTwoLoop"
+   },
+   {
+    "atlasNodes": 42,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 42,
+    "module": "PhysProof.Validation.ParticlePhysics.MuonDecayRadiativeCorrection"
+   },
+   {
+    "atlasNodes": 111,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 111,
+    "module": "PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius"
+   },
+   {
+    "atlasNodes": 67,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 67,
+    "module": "PhysProof.Validation.ParticlePhysics.MuonicHydrogenRadialSuperposition"
+   },
+   {
+    "atlasNodes": 56,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 56,
+    "module": "PhysProof.Validation.ParticlePhysics.NeutronLifetimeMasterFormula"
+   },
+   {
+    "atlasNodes": 37,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 37,
+    "module": "PhysProof.Validation.ParticlePhysics.PositroniumOrderAlphaFour"
+   },
+   {
+    "atlasNodes": 145,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 145,
+    "module": "PhysProof.Validation.ParticlePhysics.QCDTwoLoopRunning"
+   },
+   {
+    "atlasNodes": 34,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 34,
+    "module": "PhysProof.Validation.ParticlePhysics.QEDThreeLoopClosedForm"
+   },
+   {
+    "atlasNodes": 90,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 90,
+    "module": "PhysProof.Validation.ParticlePhysics.WMassRadiativeWindow"
+   },
+   {
+    "atlasNodes": 57,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 57,
+    "module": "PhysProof.Validation.QuantumGravity.MeissnerImmirziRoot"
+   },
+   {
+    "atlasNodes": 124,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 124,
+    "module": "PhysProof.Validation.QuantumInfo.MagicStateDistillationThreshold"
+   },
+   {
+    "atlasNodes": 51,
+    "auxiliaryCommands": 0,
+    "difference": 0,
+    "keywordCount": 51,
+    "module": "PhysProof.Validation.SATPopperCellBinomial"
+   }
+  ],
+  "target": "13ef9987ec32"
+ },
+ "declarationDelta": 3073,
+ "examplesSeen": 306,
+ "files": [
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 14,
+    "theorem": 70
+   },
+   "delta": 84,
+   "examples": 6,
+   "file": "PhysProof/Algebra/LieGroup/SpecialUnitaryAdjoint.lean",
+   "head": 84,
+   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjoint",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 11,
+    "theorem": 52
+   },
+   "delta": 63,
+   "examples": 8,
+   "file": "PhysProof/Algebra/LieGroup/SpecialUnitaryAdjointKilling.lean",
+   "head": 63,
+   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjointKilling",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 17,
+    "instance": 2,
+    "theorem": 39
+   },
+   "delta": 58,
+   "examples": 8,
+   "file": "PhysProof/Algebra/LieGroup/SpecialUnitaryRealKilling.lean",
+   "head": 58,
+   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryRealKilling",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 2,
+    "theorem": 22
+   },
+   "delta": 24,
+   "examples": 2,
+   "file": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceOpenSet.lean",
+   "head": 24,
+   "module": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceOpenSet",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 4,
+    "instance": 1,
+    "theorem": 27
+   },
+   "delta": 32,
+   "examples": 3,
+   "file": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceUniqueness.lean",
+   "head": 32,
+   "module": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceUniqueness",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "lemma": 13,
+    "theorem": 27
+   },
+   "delta": 40,
+   "examples": 0,
+   "file": "PhysProof/Analysis/ComplexAnalysis/Residues/ArgumentPrinciple.lean",
+   "head": 40,
+   "module": "PhysProof.Analysis.ComplexAnalysis.Residues.ArgumentPrinciple",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 3,
+    "theorem": 37
+   },
+   "delta": 40,
+   "examples": 7,
+   "file": "PhysProof/Analysis/ComplexAnalysis/ZetaRealAxisNegative.lean",
+   "head": 40,
+   "module": "PhysProof.Analysis.ComplexAnalysis.ZetaRealAxisNegative",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "instance": 4,
+    "structure": 1,
+    "theorem": 27
+   },
+   "delta": 32,
+   "examples": 3,
+   "file": "PhysProof/Analysis/ContinuousKernelHilbertSchmidt.lean",
+   "head": 32,
+   "module": "PhysProof.Analysis.ContinuousKernelHilbertSchmidt",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 3,
+    "theorem": 41
+   },
+   "delta": 44,
+   "examples": 5,
+   "file": "PhysProof/Analysis/ContinuousKernelJentzsch.lean",
+   "head": 44,
+   "module": "PhysProof.Analysis.ContinuousKernelJentzsch",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 9,
+    "theorem": 41
+   },
+   "delta": 50,
+   "examples": 3,
+   "file": "PhysProof/Analysis/ContinuousKernelTrace.lean",
+   "head": 50,
+   "module": "PhysProof.Analysis.ContinuousKernelTrace",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 7,
+    "theorem": 41
+   },
+   "delta": 48,
+   "examples": 4,
+   "file": "PhysProof/Analysis/Measure/GaussianCylindricalIsserlis.lean",
+   "head": 48,
+   "module": "PhysProof.Analysis.Measure.GaussianCylindricalIsserlis",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 2,
+    "theorem": 47
+   },
+   "delta": 49,
+   "examples": 4,
+   "file": "PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean",
+   "head": 49,
+   "module": "PhysProof.Analysis.Measure.GaussianCylindricalMoments",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "abbrev": 1,
+    "def": 4,
+    "theorem": 44
+   },
+   "delta": 49,
+   "examples": 7,
+   "file": "PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean",
+   "head": 49,
+   "module": "PhysProof.Analysis.Measure.RapidDecreaseDiagonalGaussian",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 7,
+    "theorem": 41
+   },
+   "delta": 48,
+   "examples": 6,
+   "file": "PhysProof/Analysis/Measure/RapidDecreaseDual.lean",
+   "head": 48,
+   "module": "PhysProof.Analysis.Measure.RapidDecreaseDual",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 2,
+    "theorem": 38
+   },
+   "delta": 40,
+   "examples": 7,
+   "file": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean",
+   "head": 40,
+   "module": "PhysProof.Analysis.Measure.RapidDecreaseWhiteNoiseCoordinates",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 2,
+   "base": 0,
+   "byKeyword": {
+    "def": 7,
+    "theorem": 56
+   },
+   "delta": 63,
+   "examples": 3,
+   "file": "PhysProof/Analysis/RealComplexL2Jentzsch.lean",
+   "head": 63,
+   "module": "PhysProof.Analysis.RealComplexL2Jentzsch",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 5,
+    "theorem": 16
+   },
+   "delta": 21,
+   "examples": 8,
+   "file": "PhysProof/Foundations/Awareness/ThermoBekensteinSI.lean",
+   "head": 21,
+   "module": "PhysProof.Foundations.Awareness.ThermoBekensteinSI",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 8,
+    "theorem": 47
+   },
+   "delta": 55,
+   "examples": 6,
+   "file": "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean",
+   "head": 55,
+   "module": "PhysProof.Foundations.Awareness.ThermoQuantumLandauer",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 10,
+    "theorem": 47
+   },
+   "delta": 57,
+   "examples": 5,
+   "file": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean",
+   "head": 57,
+   "module": "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 2,
+    "theorem": 35
+   },
+   "delta": 37,
+   "examples": 5,
+   "file": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
+   "head": 37,
+   "module": "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerFullRank",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 9,
+    "theorem": 63
+   },
+   "delta": 72,
+   "examples": 9,
+   "file": "PhysProof/Physics/Classical/YangMillsGaugeGroupAction.lean",
+   "head": 72,
+   "module": "PhysProof.Physics.Classical.YangMillsGaugeGroupAction",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 13,
+    "theorem": 42
+   },
+   "delta": 55,
+   "examples": 2,
+   "file": "PhysProof/Physics/Classical/YangMillsMatrixGaugeCovariance.lean",
+   "head": 55,
+   "module": "PhysProof.Physics.Classical.YangMillsMatrixGaugeCovariance",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "theorem": 26
+   },
+   "delta": 26,
+   "examples": 9,
+   "file": "PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean",
+   "head": 26,
+   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.QuantumRecurrence",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 14,
+    "structure": 1,
+    "theorem": 34
+   },
+   "delta": 49,
+   "examples": 4,
+   "file": "PhysProof/Physics/GUT/ElitzurInequality.lean",
+   "head": 49,
+   "module": "PhysProof.Physics.GUT.ElitzurInequality",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "abbrev": 1,
+    "def": 4,
+    "theorem": 38
+   },
+   "delta": 43,
+   "examples": 5,
+   "file": "PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean",
+   "head": 43,
+   "module": "PhysProof.Physics.QFT.Constructive.KernelTransferJentzsch",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 4,
+    "theorem": 40
+   },
+   "delta": 44,
+   "examples": 7,
+   "file": "PhysProof/Physics/QFT/Constructive/WilsonTemporalConstantState.lean",
+   "head": 44,
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonTemporalConstantState",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 18,
+    "instance": 1,
+    "theorem": 67
+   },
+   "delta": 86,
+   "examples": 13,
+   "file": "PhysProof/Physics/QFT/Constructive/WilsonTemporalGaugeCovariance.lean",
+   "head": 86,
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonTemporalGaugeCovariance",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "abbrev": 1,
+    "def": 4,
+    "theorem": 37
+   },
+   "delta": 42,
+   "examples": 8,
+   "file": "PhysProof/Physics/QFT/Constructive/WilsonTemporalGroundState.lean",
+   "head": 42,
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonTemporalGroundState",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 1,
+    "theorem": 58
+   },
+   "delta": 59,
+   "examples": 8,
+   "file": "PhysProof/Physics/QFT/Constructive/WilsonTemporalVacuum.lean",
+   "head": 59,
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonTemporalVacuum",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "theorem": 52
+   },
+   "delta": 52,
+   "examples": 6,
+   "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferComplexGroundStates.lean",
+   "head": 52,
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferComplexGroundStates",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 3,
+    "theorem": 34
+   },
+   "delta": 37,
+   "examples": 5,
+   "file": "PhysProof/Physics/Quantum/HermiteCompleteness.lean",
+   "head": 37,
+   "module": "PhysProof.Physics.Quantum.HermiteCompleteness",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 7,
+    "lemma": 1,
+    "theorem": 36
+   },
+   "delta": 44,
+   "examples": 4,
+   "file": "PhysProof/Physics/Quantum/HermiteFunctionSchwartz.lean",
+   "head": 44,
+   "module": "PhysProof.Physics.Quantum.HermiteFunctionSchwartz",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 16,
+    "theorem": 64
+   },
+   "delta": 80,
+   "examples": 4,
+   "file": "PhysProof/Physics/Quantum/HermiteRapidDecrease.lean",
+   "head": 80,
+   "module": "PhysProof.Physics.Quantum.HermiteRapidDecrease",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "abbrev": 2,
+    "def": 4,
+    "theorem": 42
+   },
+   "delta": 48,
+   "examples": 3,
+   "file": "PhysProof/Physics/Quantum/HermiteWhiteNoise.lean",
+   "head": 48,
+   "module": "PhysProof.Physics.Quantum.HermiteWhiteNoise",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 12,
+    "theorem": 55
+   },
+   "delta": 67,
+   "examples": 7,
+   "file": "PhysProof/Physics/Quantum/PhaseCovariantCloning.lean",
+   "head": 67,
+   "module": "PhysProof.Physics.Quantum.PhaseCovariantCloning",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 22,
+    "theorem": 67
+   },
+   "delta": 89,
+   "examples": 5,
+   "file": "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean",
+   "head": 89,
+   "module": "PhysProof.Validation.CondensedMatter.AluminumPippardPenetration",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 13,
+    "theorem": 45
+   },
+   "delta": 58,
+   "examples": 4,
+   "file": "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean",
+   "head": 58,
+   "module": "PhysProof.Validation.CondensedMatter.BoseEinsteinIntegrals",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 9,
+    "theorem": 34
+   },
+   "delta": 43,
+   "examples": 5,
+   "file": "PhysProof/Validation/CondensedMatter/HeliumIdealBoseMiss.lean",
+   "head": 43,
+   "module": "PhysProof.Validation.CondensedMatter.HeliumIdealBoseMiss",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 9,
+    "theorem": 35
+   },
+   "delta": 44,
+   "examples": 5,
+   "file": "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean",
+   "head": 44,
+   "module": "PhysProof.Validation.CosmologyGravity.PPNLightDeflectionIntegral",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 2,
+    "theorem": 28
+   },
+   "delta": 30,
+   "examples": 5,
+   "file": "PhysProof/Validation/CosmologyGravity/PPNSchwarzschildCassiniTie.lean",
+   "head": 30,
+   "module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 17,
+    "theorem": 76
+   },
+   "delta": 93,
+   "examples": 9,
+   "file": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+   "head": 93,
+   "module": "PhysProof.Validation.CosmologyGravity.SchwarzschildPerihelionDarwin",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 36,
+   "byKeyword": {
+    "def": 10,
+    "structure": 3,
+    "theorem": 24
+   },
+   "delta": 1,
+   "examples": 0,
+   "file": "PhysProof/Validation/Omnibus.lean",
+   "head": 37,
+   "module": "PhysProof.Validation.Omnibus",
+   "status": "changed"
+  },
+  {
+   "auxiliaryCommands": 1,
+   "base": 0,
+   "byKeyword": {
+    "abbrev": 4,
+    "def": 13,
+    "theorem": 35
+   },
+   "delta": 52,
+   "examples": 2,
+   "file": "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
+   "head": 52,
+   "module": "PhysProof.Validation.ParticlePhysics.AlphaFromElectronGMinus2",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 4,
+    "inductive": 1,
+    "instance": 1,
+    "theorem": 41
+   },
+   "delta": 47,
+   "examples": 5,
+   "file": "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
+   "head": 47,
+   "module": "PhysProof.Validation.ParticlePhysics.CKMVudFromNeutronLifetime",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 19,
+    "inductive": 2,
+    "instance": 2,
+    "theorem": 41
+   },
+   "delta": 64,
+   "examples": 5,
+   "file": "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
+   "head": 64,
+   "module": "PhysProof.Validation.ParticlePhysics.LambShiftRecoilTwoLoop",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 12,
+    "theorem": 30
+   },
+   "delta": 42,
+   "examples": 4,
+   "file": "PhysProof/Validation/ParticlePhysics/MuonDecayRadiativeCorrection.lean",
+   "head": 42,
+   "module": "PhysProof.Validation.ParticlePhysics.MuonDecayRadiativeCorrection",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 33,
+    "inductive": 1,
+    "instance": 1,
+    "theorem": 76
+   },
+   "delta": 111,
+   "examples": 5,
+   "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+   "head": 111,
+   "module": "PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 9,
+    "instance": 1,
+    "theorem": 57
+   },
+   "delta": 67,
+   "examples": 6,
+   "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
+   "head": 67,
+   "module": "PhysProof.Validation.ParticlePhysics.MuonicHydrogenRadialSuperposition",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 20,
+    "inductive": 1,
+    "instance": 1,
+    "theorem": 34
+   },
+   "delta": 56,
+   "examples": 6,
+   "file": "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean",
+   "head": 56,
+   "module": "PhysProof.Validation.ParticlePhysics.NeutronLifetimeMasterFormula",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 17,
+    "inductive": 1,
+    "instance": 1,
+    "theorem": 18
+   },
+   "delta": 37,
+   "examples": 2,
+   "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+   "head": 37,
+   "module": "PhysProof.Validation.ParticlePhysics.PositroniumOrderAlphaFour",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 12,
+    "theorem": 133
+   },
+   "delta": 145,
+   "examples": 8,
+   "file": "PhysProof/Validation/ParticlePhysics/QCDTwoLoopRunning.lean",
+   "head": 145,
+   "module": "PhysProof.Validation.ParticlePhysics.QCDTwoLoopRunning",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 3,
+    "theorem": 31
+   },
+   "delta": 34,
+   "examples": 5,
+   "file": "PhysProof/Validation/ParticlePhysics/QEDThreeLoopClosedForm.lean",
+   "head": 34,
+   "module": "PhysProof.Validation.ParticlePhysics.QEDThreeLoopClosedForm",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 20,
+    "theorem": 70
+   },
+   "delta": 90,
+   "examples": 5,
+   "file": "PhysProof/Validation/ParticlePhysics/WMassRadiativeWindow.lean",
+   "head": 90,
+   "module": "PhysProof.Validation.ParticlePhysics.WMassRadiativeWindow",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 6,
+    "theorem": 51
+   },
+   "delta": 57,
+   "examples": 6,
+   "file": "PhysProof/Validation/QuantumGravity/MeissnerImmirziRoot.lean",
+   "head": 57,
+   "module": "PhysProof.Validation.QuantumGravity.MeissnerImmirziRoot",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 23,
+    "theorem": 101
+   },
+   "delta": 124,
+   "examples": 6,
+   "file": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+   "head": 124,
+   "module": "PhysProof.Validation.QuantumInfo.MagicStateDistillationThreshold",
+   "status": "added"
+  },
+  {
+   "auxiliaryCommands": 0,
+   "base": 0,
+   "byKeyword": {
+    "def": 6,
+    "inductive": 2,
+    "instance": 2,
+    "theorem": 41
+   },
+   "delta": 51,
+   "examples": 14,
+   "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+   "head": 51,
+   "module": "PhysProof.Validation.SATPopperCellBinomial",
+   "status": "added"
+  }
+ ],
+ "head": "2bba46ffd",
+ "note": "declaration keywords counted with build-proof-atlas.KEYWORD_RE after blanking comments; `example` blocks are not atlas nodes and are not counted; notation/macro/syntax commands can add auxiliary atlas nodes and are reported separately, not counted; atlas nodes come from the compiled .ilean, so this is an estimate (see --against)",
+ "pathspec": "PhysProof/*.lean",
+ "removed": 36
+}

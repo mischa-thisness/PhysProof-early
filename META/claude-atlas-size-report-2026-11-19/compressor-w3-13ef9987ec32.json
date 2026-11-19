@@ -1,0 +1,85 @@
+{
+ "hash": "13ef9987ec32",
+ "reproducedBy": "producer",
+ "runs": [
+  {
+   "bytes": 1074995,
+   "identicalToStored": false,
+   "mode": "zlib",
+   "tools": [
+    {
+     "refused": true,
+     "tool": "7z"
+    },
+    {
+     "refused": true,
+     "tool": "7z"
+    },
+    {
+     "refused": true,
+     "tool": "7z"
+    }
+   ],
+   "winner": "zlib"
+  },
+  {
+   "bytes": 1022959,
+   "identicalToStored": false,
+   "mode": "zlib+7z",
+   "tools": [
+    {
+     "bytes": 1023529,
+     "returncode": 0,
+     "tool": "7z"
+    },
+    {
+     "bytes": 1022959,
+     "returncode": 0,
+     "tool": "7z"
+    },
+    {
+     "bytes": 1023962,
+     "returncode": 0,
+     "tool": "7z"
+    }
+   ],
+   "winner": "7z"
+  },
+  {
+   "bytes": 1014098,
+   "identicalToStored": true,
+   "mode": "producer",
+   "tools": [
+    {
+     "bytes": 1023529,
+     "returncode": 0,
+     "tool": "7z"
+    },
+    {
+     "bytes": 1022959,
+     "returncode": 0,
+     "tool": "7z"
+    },
+    {
+     "bytes": 1023962,
+     "returncode": 0,
+     "tool": "7z"
+    },
+    {
+     "bytes": 1014098,
+     "returncode": 0,
+     "tool": "zopfli"
+    }
+   ],
+   "winner": "zopfli"
+  }
+ ],
+ "storedGz": 1014098,
+ "target": ".scratch-work/atlas-w3/atlas-13ef9987ec32.bin",
+ "tools": {
+  "7z": "/usr/bin/7z",
+  "zopfliPython": "/home/mischa/projects/PhysProof/.venv/atlas-compression/bin/python",
+  "zopfliPythonExecutable": true
+ },
+ "verdict": "stored .bin.gz is reproduced byte for byte by mode 'producer' (winner zopfli)"
+}
