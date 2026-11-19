@@ -852,6 +852,406 @@ theorem darwinAdvance_div_tendsto {p e : ℝ} (hp : 0 < p) (he0 : 0 ≤ e) (he1 
     calc darwinAdvance M p e ≤ 6 * π * M / p + 2 * π * ((6 + 2 * e) * M / p) ^ 2 := this
       _ = _ := by ring
 
+
+/-! ## Controls -/
+
+/-- **Flat space has no advance.** At `M = 0` the integrand is `1` and
+    `Δφ = 0`: the advance is not built into the definitions. -/
+theorem darwinAdvance_zero_mass (p e : ℝ) : darwinAdvance 0 p e = 0 := by
+  have h : darwinRate 0 p e = fun _ => 1 := by
+    funext χ; simp [darwinRate, darwinY]
+  unfold darwinAdvance darwinAzimuth
+  rw [h]
+  simp
+
+/-- **The closed Kepler ellipse is not a Schwarzschild orbit.** With `φ = χ`
+    (rate `1`, no advance), Darwin's identity fails at `χ = π/2` whenever
+    `M > 0`, `e ≠ 0` and `p > (3 + e²)M`: there `u′² = e²/p²` but
+    `F(u) = (e²/p²)(1 − 6M/p)`. -/
+theorem kepler_ellipse_not_schwarzschild_orbit {M p e : ℝ} (hM : 0 < M) (he : e ≠ 0)
+    (hq : 0 < p - (3 + e ^ 2) * M) (hp : 0 < p) :
+    (-(e * sin (π / 2)) / p) ^ 2 ≠
+      orbitRHS M (darwinE2 M p e) (darwinL2 M p e) (darwinU p e (π / 2)) * 1 ^ 2 := by
+  rw [orbitRHS_darwin_factor M p e _ hM.ne' hp.ne' hq.ne']
+  unfold darwinU
+  rw [sin_pi_div_two, cos_pi_div_two]
+  intro h
+  have hM' : M ≠ 0 := hM.ne'
+  have hp' : p ≠ 0 := hp.ne'
+  field_simp at h
+  have he2 : 0 < e ^ 2 := by positivity
+  nlinarith [mul_pos (mul_pos he2 hM) hp]
+
+/-- The `y ≤ 1/2` window is needed for the upper bound: at `y = 9/10`,
+    `(1 − y)^(−1/2) > 1 + y/2 + y²`. -/
+theorem inv_sqrt_upper_bound_fails_outside_window :
+    1 + (9 / 10 : ℝ) / 2 + (9 / 10) ^ 2 < 1 / √(1 - 9 / 10) := by
+  have hs : 0 < √(1 - (9 / 10 : ℝ)) := Real.sqrt_pos.2 (by norm_num)
+  rw [lt_div_iff₀ hs]
+  have : √(1 - (9 / 10 : ℝ)) < 2 / 5 := by
+    rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  nlinarith
+
+/-- **After one full turn the planet is not yet back at perihelion.** For
+    `M > 0`, `0 < e ≤ 1` and `p ≥ (12 + 4e)M`, `u(2π) < (1 + e)/p`. -/
+theorem darwinOrbit_two_pi_not_perihelion {M p e : ℝ} (hM : 0 < M) (hp : 0 < p) (he0 : 0 < e)
+    (he1 : e ≤ 1) (hsmall : (12 + 4 * e) * M ≤ p) :
+    darwinOrbit M p e (2 * π) < (1 + e) / p := by
+  have hwin : (6 + 2 * e) * M < p := by nlinarith
+  have hadv : 0 < darwinAdvance M p e := by
+    have := first_order_lt_darwinAdvance hM hp he0.le he1 hsmall
+    have : 0 < 6 * π * M / p := by positivity
+    linarith
+  refine lt_of_le_of_ne (darwinOrbit_le_perihelion hp he0.le _) ?_
+  intro h
+  obtain ⟨n, hn⟩ := (darwinOrbit_eq_perihelion_iff hM.le he0 he1 hwin _).1 h
+  have hπ : 0 < π := pi_pos
+  rcases lt_trichotomy n 1 with hn1 | hn1 | hn1
+  · have : (n : ℝ) ≤ 0 := by exact_mod_cast Int.lt_add_one_iff.1 hn1
+    nlinarith
+  · subst hn1; push_cast at hn; linarith
+  · have : (2 : ℝ) ≤ n := by exact_mod_cast hn1
+    nlinarith
+
+/-- **Why the second-order equation matters.** The constant `u ≡ (1 + e)/p`
+    solves the squared first integral `u′² = F(u)` (both sides vanish), but for
+    `0 < e` it does not solve Binet's equation `u″ + u = M/L² + 3Mu²`. Darwin's
+    orbit solves both (`darwinOrbit_binet_equation`). -/
+theorem constant_perihelion_spurious {M p e : ℝ} (hM : 0 < M) (he0 : 0 < e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) :
+    (∀ φ : ℝ, deriv (fun _ : ℝ => (1 + e) / p) φ ^ 2 =
+        orbitRHS M (darwinE2 M p e) (darwinL2 M p e) ((1 + e) / p)) ∧
+      ¬ (deriv (deriv (fun _ : ℝ => (1 + e) / p)) 0 + (1 + e) / p =
+        M / darwinL2 M p e + 3 * M * ((1 + e) / p) ^ 2) := by
+  have hp0 : 0 < p := by nlinarith
+  have hq := darwin_q_pos hM he0.le he1 hp
+  refine ⟨fun φ => ?_, ?_⟩
+  · rw [deriv_const, (orbitRHS_darwin_turning_points M p e hM.ne' hp0.ne' hq.ne').2]
+    ring
+  · have halg := binet_darwin_algebra (χ := 0) hM.ne' hp0.ne' hq.ne'
+    have hy := darwinY_lt_one hM.le he0.le hp 0
+    have hu : darwinU p e 0 = (1 + e) / p := by simp [darwinU]
+    rw [hu, sin_zero, cos_zero] at halg
+    unfold binetRHS at halg
+    have hd : deriv (fun _ : ℝ => (1 + e) / p) = fun _ => 0 := funext fun _ => deriv_const _ _
+    rw [hd, deriv_const]
+    have h0 : M * e ^ 2 * (0 : ℝ) ^ 2 / p ^ 2 = 0 := by ring
+    rw [h0] at halg
+    intro h
+    have hneg : -(e * 1 / p) * (1 - darwinY M p e 0) < 0 := by
+      have : 0 < e * 1 / p := by positivity
+      have : 0 < 1 - darwinY M p e 0 := by linarith
+      nlinarith
+    linarith
+
 end SchwarzschildDarwin
+
+/-! ## Mercury -/
+
+open Real SchwarzschildDarwin
+
+/-- Mercury's `M = GM_⊙/c²` in metres. -/
+def mercuryDarwinGravRadius_m : ℝ := (sunGravParam_m3_s2 : ℝ) / (speedOfLight_m_s : ℝ) ^ 2
+
+/-- Mercury's semi-latus rectum `p = a(1 − e²)` in metres. -/
+def mercuryDarwinSemiLatus_m : ℝ :=
+  (mercurySemiMajorAxis_m : ℝ) * (1 - (mercuryEccentricity : ℝ) ^ 2)
+
+/-- Arcseconds per radian times orbits per Julian century. -/
+def mercuryDarwinConversion : ℝ :=
+  648000 / π * ((julianCentury_days : ℝ) / (mercuryPeriod_days : ℝ))
+
+/-- The exact Schwarzschild advance on Mercury's elements, arcsec per century. -/
+def mercuryDarwinAdvance_arcsec_per_century : ℝ :=
+  darwinAdvance mercuryDarwinGravRadius_m mercuryDarwinSemiLatus_m mercuryEccentricity *
+    mercuryDarwinConversion
+
+theorem mercuryDarwinConversion_pos : 0 < mercuryDarwinConversion := by
+  unfold mercuryDarwinConversion julianCentury_days mercuryPeriod_days
+  push_cast
+  positivity
+
+theorem mercuryDarwin_hyps :
+    0 < mercuryDarwinGravRadius_m ∧ 0 < mercuryDarwinSemiLatus_m ∧
+      0 ≤ (mercuryEccentricity : ℝ) ∧ (mercuryEccentricity : ℝ) ≤ 1 ∧
+      (12 + 4 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m ≤
+        mercuryDarwinSemiLatus_m := by
+  unfold mercuryDarwinGravRadius_m mercuryDarwinSemiLatus_m sunGravParam_m3_s2
+    speedOfLight_m_s mercurySemiMajorAxis_m mercuryEccentricity
+  push_cast
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
+
+/-- The first-order term reproduces the in-tree literal exactly (π cancels). -/
+theorem mercuryDarwin_first_order_eq :
+    6 * π * mercuryDarwinGravRadius_m / mercuryDarwinSemiLatus_m * mercuryDarwinConversion =
+      (mercuryGRPrecession_arcsec_per_century : ℝ) := by
+  have hπ : π ≠ 0 := pi_ne_zero
+  unfold mercuryDarwinGravRadius_m mercuryDarwinSemiLatus_m mercuryDarwinConversion
+    mercuryGRPrecession_arcsec_per_century
+  unfold sunGravParam_m3_s2 speedOfLight_m_s mercurySemiMajorAxis_m mercuryEccentricity
+    julianCentury_days mercuryPeriod_days
+  push_cast
+  field_simp
+  ring
+
+theorem mercuryDarwin_quadratic_term :
+    2 * π * ((6 + 2 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m /
+        mercuryDarwinSemiLatus_m) ^ 2 * mercuryDarwinConversion ≤
+      (mercuryGRPrecession_arcsec_per_century : ℝ) * (1 / 10 ^ 6) := by
+  have hπ : π ≠ 0 := pi_ne_zero
+  have : 2 * π * ((6 + 2 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m /
+        mercuryDarwinSemiLatus_m) ^ 2 * mercuryDarwinConversion =
+      1296000 * ((6 + 2 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m /
+        mercuryDarwinSemiLatus_m) ^ 2 * ((julianCentury_days : ℝ) / (mercuryPeriod_days : ℝ)) := by
+    unfold mercuryDarwinConversion
+    field_simp
+    ring
+  rw [this]
+  unfold mercuryDarwinGravRadius_m mercuryDarwinSemiLatus_m mercuryGRPrecession_arcsec_per_century
+  unfold sunGravParam_m3_s2 speedOfLight_m_s mercurySemiMajorAxis_m mercuryEccentricity
+    julianCentury_days mercuryPeriod_days
+  push_cast
+  norm_num
+
+/-- **Mercury, exact Schwarzschild advance** (the item's third target). -/
+theorem mercuryDarwin_mem_window :
+    (mercuryGRPrecession_arcsec_per_century : ℝ) ≤ mercuryDarwinAdvance_arcsec_per_century ∧
+      mercuryDarwinAdvance_arcsec_per_century ≤
+        (mercuryGRPrecession_arcsec_per_century : ℝ) * (1 + 1 / 10 ^ 6) := by
+  obtain ⟨hM, hp, he0, he1, hsmall⟩ := mercuryDarwin_hyps
+  obtain ⟨hlo, hhi⟩ := darwinAdvance_bounds hM.le hp he0 he1 hsmall
+  have hC := mercuryDarwinConversion_pos
+  have h1 := mercuryDarwin_first_order_eq
+  have h2 := mercuryDarwin_quadratic_term
+  unfold mercuryDarwinAdvance_arcsec_per_century
+  constructor
+  · rw [← h1]
+    exact mul_le_mul_of_nonneg_right hlo hC.le
+  · have := mul_le_mul_of_nonneg_right hhi hC.le
+    rw [add_mul, h1] at this
+    linarith
+
+/-- `mercuryGRPrecession_enclosure`, cast to `ℝ`. -/
+theorem mercuryGRPrecession_real_enclosure :
+    (4298 / 100 : ℝ) < (mercuryGRPrecession_arcsec_per_century : ℝ) ∧
+      (mercuryGRPrecession_arcsec_per_century : ℝ) < 42981 / 1000 := by
+  obtain ⟨hlo, hhi⟩ := mercuryGRPrecession_enclosure
+  constructor
+  · have := (Rat.cast_lt (K := ℝ)).mpr hlo
+    push_cast at this ⊢; linarith
+  · have := (Rat.cast_lt (K := ℝ)).mpr hhi
+    push_cast at this ⊢; linarith
+
+/-- The window lies inside the `MercuryPerihelionTest` band `[42.5, 43.5]`. -/
+theorem mercuryDarwin_in_node_band :
+    mercuryDarwinAdvance_arcsec_per_century ∈
+      TestablePrediction.theoreticalBound (alpha := MercuryPerihelionTest) := by
+  show mercuryDarwinAdvance_arcsec_per_century ∈ Set.Icc (425 / 10 : ℝ) (435 / 10)
+  obtain ⟨hlo, hhi⟩ := mercuryDarwin_mem_window
+  obtain ⟨glo', ghi'⟩ := mercuryGRPrecession_real_enclosure
+  constructor <;> nlinarith
+
+/-- The second-order coefficient on Mercury's elements, with π cancelled. -/
+theorem mercuryDarwin_second_order_terms :
+    (mercuryGRPrecession_arcsec_per_century : ℝ) * (12009 / 10 ^ 11) ≤
+        3 / 2 * π * (18 + (mercuryEccentricity : ℝ) ^ 2) *
+          (mercuryDarwinGravRadius_m / mercuryDarwinSemiLatus_m) ^ 2 * mercuryDarwinConversion ∧
+      3 / 2 * π * (18 + (mercuryEccentricity : ℝ) ^ 2) *
+          (mercuryDarwinGravRadius_m / mercuryDarwinSemiLatus_m) ^ 2 * mercuryDarwinConversion +
+        2 * π * ((6 + 2 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m /
+          mercuryDarwinSemiLatus_m) ^ 3 * mercuryDarwinConversion ≤
+        (mercuryGRPrecession_arcsec_per_century : ℝ) * (12010 / 10 ^ 11) := by
+  have hπ : π ≠ 0 := pi_ne_zero
+  have e1 : 3 / 2 * π * (18 + (mercuryEccentricity : ℝ) ^ 2) *
+        (mercuryDarwinGravRadius_m / mercuryDarwinSemiLatus_m) ^ 2 * mercuryDarwinConversion =
+      972000 * (18 + (mercuryEccentricity : ℝ) ^ 2) *
+        (mercuryDarwinGravRadius_m / mercuryDarwinSemiLatus_m) ^ 2 *
+          ((julianCentury_days : ℝ) / (mercuryPeriod_days : ℝ)) := by
+    unfold mercuryDarwinConversion; field_simp; ring
+  have e2 : 2 * π * ((6 + 2 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m /
+        mercuryDarwinSemiLatus_m) ^ 3 * mercuryDarwinConversion =
+      1296000 * ((6 + 2 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m /
+        mercuryDarwinSemiLatus_m) ^ 3 * ((julianCentury_days : ℝ) / (mercuryPeriod_days : ℝ)) := by
+    unfold mercuryDarwinConversion; field_simp; ring
+  rw [e1, e2]
+  unfold mercuryDarwinGravRadius_m mercuryDarwinSemiLatus_m mercuryGRPrecession_arcsec_per_century
+  unfold sunGravParam_m3_s2 speedOfLight_m_s mercurySemiMajorAxis_m mercuryEccentricity
+    julianCentury_days mercuryPeriod_days
+  push_cast
+  constructor <;> norm_num
+
+/-- **Second order on Mercury.** The exact advance exceeds the first-order
+    value by a factor in `[1 + 1.2009 × 10⁻⁷, 1 + 1.2010 × 10⁻⁷]`. -/
+theorem mercuryDarwin_second_order_window :
+    (mercuryGRPrecession_arcsec_per_century : ℝ) * (1 + 12009 / 10 ^ 11) ≤
+        mercuryDarwinAdvance_arcsec_per_century ∧
+      mercuryDarwinAdvance_arcsec_per_century ≤
+        (mercuryGRPrecession_arcsec_per_century : ℝ) * (1 + 12010 / 10 ^ 11) := by
+  obtain ⟨hM, hp, he0, he1, hsmall⟩ := mercuryDarwin_hyps
+  obtain ⟨hlo, hhi⟩ := darwinAdvance_second_order hM.le hp he0 he1 hsmall
+  have hC := mercuryDarwinConversion_pos
+  have h1 := mercuryDarwin_first_order_eq
+  obtain ⟨t1, t2⟩ := mercuryDarwin_second_order_terms
+  unfold mercuryDarwinAdvance_arcsec_per_century
+  constructor
+  · have := mul_le_mul_of_nonneg_right hlo hC.le
+    rw [add_mul, h1] at this
+    linarith
+  · have := mul_le_mul_of_nonneg_right hhi hC.le
+    rw [add_mul, add_mul, h1] at this
+    linarith
+
+/-- In arcseconds: the exact Schwarzschild integral adds between `5.16` and
+    `5.17` micro-arcseconds per century to the first-order `42.9807″`. -/
+theorem mercuryDarwin_second_order_arcsec :
+    516 / 10 ^ 8 ≤ mercuryDarwinAdvance_arcsec_per_century -
+        (mercuryGRPrecession_arcsec_per_century : ℝ) ∧
+      mercuryDarwinAdvance_arcsec_per_century -
+        (mercuryGRPrecession_arcsec_per_century : ℝ) ≤ 517 / 10 ^ 8 := by
+  obtain ⟨hlo, hhi⟩ := mercuryDarwin_second_order_window
+  obtain ⟨glo', ghi'⟩ := mercuryGRPrecession_real_enclosure
+  constructor <;> nlinarith
+
+/-- **Negative control: the first-order formula is not exact to `10⁻⁷`.**
+    The mutant window `[GR, GR · (1 + 10⁻⁷)]` does not contain the exact
+    advance. -/
+theorem mercuryDarwin_exceeds_first_order :
+    (mercuryGRPrecession_arcsec_per_century : ℝ) * (1 + 1 / 10 ^ 7) <
+      mercuryDarwinAdvance_arcsec_per_century := by
+  have h := mercuryDarwin_second_order_window.1
+  obtain ⟨glo', _⟩ := mercuryGRPrecession_real_enclosure
+  nlinarith
+
+
+/-! ## Examples on concrete orbits -/
+
+/-- A strong-field orbit, `M = 1`, `p = 10`, `e = 1/2` (inside the window
+    `p > (6 + 2e)M = 7`): Darwin's constants are `L² = 400/27`, `E² = 14/15`. -/
+example : darwinL2 1 10 (1 / 2) = 400 / 27 ∧ darwinE2 1 10 (1 / 2) = 14 / 15 := by
+  unfold darwinL2 darwinE2; constructor <;> norm_num
+
+/-- Binet's equation holds exactly on that strong-field orbit, at every azimuth. -/
+example (φ : ℝ) :
+    deriv (deriv (darwinOrbit 1 10 (1 / 2))) φ + darwinOrbit 1 10 (1 / 2) φ =
+      1 / darwinL2 1 10 (1 / 2) + 3 * 1 * darwinOrbit 1 10 (1 / 2) φ ^ 2 :=
+  darwinOrbit_binet_equation (by norm_num) (by norm_num) (by norm_num) (by norm_num) φ
+
+/-- The third perihelion of the `M = 1`, `p = 100`, `e = 1/2` orbit sits at
+    `φ = 3(2π + Δφ)`. -/
+example : darwinOrbit 1 100 (1 / 2) (3 * (2 * π + darwinAdvance 1 100 (1 / 2))) =
+    (1 + 1 / 2) / 100 :=
+  (darwinOrbit_eq_perihelion_iff (by norm_num) (by norm_num) (by norm_num) (by norm_num) _).2
+    ⟨3, by push_cast; ring⟩
+
+/-- The advance bounds at `M = 1`, `p = 100`, `e = 1/2`. -/
+example : 6 * π * 1 / 100 ≤ darwinAdvance 1 100 (1 / 2) ∧
+    darwinAdvance 1 100 (1 / 2) ≤ 6 * π * 1 / 100 + 2 * π * ((6 + 2 * (1 / 2)) * 1 / 100) ^ 2 :=
+  darwinAdvance_bounds (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Flat space: no advance. -/
+example : darwinAdvance 0 1 (1 / 2) = 0 := darwinAdvance_zero_mass 1 (1 / 2)
+
+/-- The Kepler-ellipse mutant fails at `M = 1`, `p = 100`, `e = 1/2`. -/
+example : (-((1 / 2 : ℝ) * sin (π / 2)) / 100) ^ 2 ≠
+    orbitRHS 1 (darwinE2 1 100 (1 / 2)) (darwinL2 1 100 (1 / 2)) (darwinU 100 (1 / 2) (π / 2)) *
+      1 ^ 2 :=
+  kepler_ellipse_not_schwarzschild_orbit (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+#check @orbitRHS_darwin_factor
+#check @darwin_identity
+#check @hasDerivAt_darwinW
+#check @darwinW_sq
+#check @darwinOrbit_binet_equation
+#check @darwinOrbit_first_integral
+#check @darwinOrbit_add_period
+#check @darwinOrbit_eq_perihelion_iff
+#check @darwinAdvance_bounds
+#check @darwinAdvance_second_order
+#check @darwinAdvance_div_tendsto
+#check @first_order_lt_darwinAdvance
+#check @darwinOrbit_two_pi_not_perihelion
+#check @constant_perihelion_spurious
+#check @kepler_ellipse_not_schwarzschild_orbit
+#check @inv_sqrt_upper_bound_fails_outside_window
+#check mercuryDarwin_mem_window
+#check mercuryDarwin_in_node_band
+#check mercuryDarwin_second_order_window
+#check mercuryDarwin_second_order_arcsec
+#check mercuryDarwin_exceeds_first_order
+
+/-! ## Kernel-purity guards -/
+
+assert_pure_kernel orbitRHS_darwin_factor
+assert_pure_kernel orbitRHS_darwin_turning_points
+assert_pure_kernel darwin_q_pos
+assert_pure_kernel darwinL2_pos
+assert_pure_kernel darwinE2_pos
+assert_pure_kernel darwinE2_lt_one
+assert_pure_kernel darwin_semi_major_axis
+assert_pure_kernel darwin_identity
+assert_pure_kernel hasDerivAt_darwinU
+assert_pure_kernel hasDerivAt_darwinY
+assert_pure_kernel hasDerivAt_darwinU_eq_W_mul_rate
+assert_pure_kernel binet_darwin_algebra
+assert_pure_kernel hasDerivAt_darwinW
+assert_pure_kernel darwinW_sq
+assert_pure_kernel darwinY_nonneg
+assert_pure_kernel darwinY_le
+assert_pure_kernel darwinY_lt_one
+assert_pure_kernel continuous_darwinY
+assert_pure_kernel continuous_darwinRate
+assert_pure_kernel darwinRate_pos
+assert_pure_kernel one_le_darwinRate
+assert_pure_kernel hasDerivAt_darwinAzimuth
+assert_pure_kernel continuous_darwinAzimuth
+assert_pure_kernel darwinAzimuth_zero
+assert_pure_kernel darwinAzimuth_strictMono
+assert_pure_kernel darwinRate_periodic
+assert_pure_kernel darwinAzimuth_add_two_pi
+assert_pure_kernel darwinAzimuth_int_mul
+assert_pure_kernel darwinAzimuth_sub_self_monotone
+assert_pure_kernel darwinAzimuth_surjective
+assert_pure_kernel darwinAzimuth_darwinChi
+assert_pure_kernel darwinChi_darwinAzimuth
+assert_pure_kernel darwinChi_strictMono
+assert_pure_kernel continuous_darwinChi
+assert_pure_kernel hasDerivAt_darwinChi
+assert_pure_kernel hasDerivAt_darwinOrbit
+assert_pure_kernel hasDerivAt_darwinOrbitSlope
+assert_pure_kernel darwinOrbit_binet_equation
+assert_pure_kernel darwinOrbit_first_integral
+assert_pure_kernel darwinChi_add_period
+assert_pure_kernel darwinOrbit_add_period
+assert_pure_kernel darwinOrbit_le_perihelion
+assert_pure_kernel darwinOrbit_eq_perihelion_iff
+assert_pure_kernel one_add_half_le_inv_sqrt
+assert_pure_kernel one_add_half_lt_inv_sqrt
+assert_pure_kernel inv_sqrt_le_one_add_half_add_sq
+assert_pure_kernel second_order_le_inv_sqrt
+assert_pure_kernel inv_sqrt_le_second_order_add_cube
+assert_pure_kernel intervalIntegrable_darwinY
+assert_pure_kernel integral_first_order
+assert_pure_kernel integral_second_order
+assert_pure_kernel darwinY_le_half
+assert_pure_kernel darwinAdvance_bounds
+assert_pure_kernel first_order_lt_darwinAdvance
+assert_pure_kernel darwinAdvance_second_order
+assert_pure_kernel darwinAdvance_div_tendsto
+assert_pure_kernel darwinAdvance_zero_mass
+assert_pure_kernel kepler_ellipse_not_schwarzschild_orbit
+assert_pure_kernel inv_sqrt_upper_bound_fails_outside_window
+assert_pure_kernel darwinOrbit_two_pi_not_perihelion
+assert_pure_kernel constant_perihelion_spurious
+assert_pure_kernel mercuryDarwinConversion_pos
+assert_pure_kernel mercuryDarwin_hyps
+assert_pure_kernel mercuryDarwin_first_order_eq
+assert_pure_kernel mercuryDarwin_quadratic_term
+assert_pure_kernel mercuryDarwin_mem_window
+assert_pure_kernel mercuryGRPrecession_real_enclosure
+assert_pure_kernel mercuryDarwin_in_node_band
+assert_pure_kernel mercuryDarwin_second_order_terms
+assert_pure_kernel mercuryDarwin_second_order_window
+assert_pure_kernel mercuryDarwin_second_order_arcsec
+assert_pure_kernel mercuryDarwin_exceeds_first_order
 
 end PhysProof
