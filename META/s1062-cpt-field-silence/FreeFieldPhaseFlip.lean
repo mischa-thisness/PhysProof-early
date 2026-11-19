@@ -420,6 +420,16 @@ example : ∃ f : SchwartzSpace4,
   obtain ⟨f, -, -, -, -, -, hne⟩ := flip_reverses_field 1 one_pos
   exact ⟨f, hne⟩
 
+/-- The generic non-entailment theorem of `CPTPhaseFamily.lean`, instantiated with the in-tree
+witness: its hypotheses (nontriviality, an involutive `θ`, an operator meeting the conclusion and
+the law) are all met here. -/
+example : ¬ ∀ (Θ : CPTOperator (ScalarFockSpace 1 one_pos))
+    (h : CPTConclusion (freeScalarField 1 one_pos) Θ),
+    FieldLaw (freeScalarField 1 one_pos) Θ h.2.1 PauliJordan.reflect :=
+  conclusion_not_entails_fieldLaw_of_witness _ _ PauliJordan.reflect_reflect
+    (WightmanTie.freeWightman_isNontrivial 1 one_pos) _ (free_conclusion 1 one_pos)
+    (free_fieldLaw 1 one_pos)
+
 #check @freeTwist_conclusion
 #check @freeTwist_injective
 #check @freeTwist_poincare

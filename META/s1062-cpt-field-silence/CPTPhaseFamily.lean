@@ -41,6 +41,9 @@ inspection; the results below show the conclusion does not entail it either.
 * `twist_fieldLaw_iff`: if `Θ` meets the conclusion AND the field law
   `Θ φ_α(f) x = φ_α(θ f) Θ x` on `D` for a test-function map `θ`, and some `φ_α(θ f) Ω` is not a
   multiple of `Ω`, then `Θ ∘ V_u` meets that same field law iff `u = 1`.
+* `conclusion_not_entails_fieldLaw_of_witness`: so in a nontrivial theory where SOME operator
+  meets the conclusion and the field law for an involutive `θ`, the conclusion does not entail
+  that law. (The free scalar field supplies such a witness: `FreeFieldPhaseFlip.lean`.)
 
 ## Controls (kernel-checked)
 
@@ -446,6 +449,18 @@ theorem exists_not_vacuum_multiple_of_involutive (qft : WightmanTheory FieldInde
   rintro ⟨c, hc⟩
   exact hg ⟨c, Subtype.ext hc⟩
 
+/-- **Generic non-entailment.** In a nontrivial theory, if SOME operator meets the conclusion
+and the field law for an involutive `θ`, then the conclusion does not entail that law: not every
+`CPTOperator` meeting the conclusion meets it (the twist at `u = e^{iπ}` does not). -/
+theorem conclusion_not_entails_fieldLaw_of_witness (qft : WightmanTheory FieldIndex H)
+    (θ : SchwartzSpace4 → SchwartzSpace4) (hθ : Function.Involutive θ)
+    (hnt : qft.isNontrivial) (Θ : CPTOperator H) (hΘ : CPTConclusion qft Θ)
+    (hlaw : FieldLaw qft Θ hΘ.2.1 θ) :
+    ¬ ∀ (Θ' : CPTOperator H) (h : CPTConclusion qft Θ'), FieldLaw qft Θ' h.2.1 θ :=
+  fun hall => Circle.exp_pi_ne_one
+    ((twist_fieldLaw_iff qft Θ hΘ θ hlaw (exists_not_vacuum_multiple_of_involutive qft θ hθ hnt)
+      _).mp (hall _ (twist_conclusion qft Θ hΘ _)))
+
 end Wightman
 
 /-! ## Concrete instances and checks -/
@@ -462,6 +477,7 @@ example (u : Circle) : (twist conjCPT 1 line_inner_one conjCPT_one u).toFun Comp
 #check @qftTwist_exp_injOn
 #check @property_circle_injective
 #check @twist_fieldLaw_iff
+#check @conclusion_not_entails_fieldLaw_of_witness
 #check @no_cpt_with_nonunit_phase
 #check @line_twist_not_injective
 
@@ -499,6 +515,7 @@ assert_pure_kernel property_circle_injective
 assert_pure_kernel fieldMap_at_fixed_vacuum
 assert_pure_kernel twist_fieldLaw_iff
 assert_pure_kernel exists_not_vacuum_multiple_of_involutive
+assert_pure_kernel conclusion_not_entails_fieldLaw_of_witness
 
 #print axioms twist
 #print axioms twist_conclusion
@@ -509,6 +526,7 @@ assert_pure_kernel exists_not_vacuum_multiple_of_involutive
 #print axioms property_circle_injective
 #print axioms twist_fieldLaw_iff
 #print axioms exists_not_vacuum_multiple_of_involutive
+#print axioms conclusion_not_entails_fieldLaw_of_witness
 #print axioms no_cpt_with_nonunit_phase
 #print axioms line_twist_not_injective
 #print axioms jost_cpt_theorem_shape
