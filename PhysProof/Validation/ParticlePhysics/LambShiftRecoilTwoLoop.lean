@@ -6,8 +6,8 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: lamb_shift_test, qed_two_loop_closed_form
-desc: Extends the in-tree infinite-proton-mass two-term Lamb shift (one-loop α(Zα)⁴ plus the α(Zα)⁵ Baranger–Bethe–Feynman term, 1059.334 MHz) with three corrections in CODATA's prescription. (1) Reduced mass: every self-energy and vacuum-polarization term is multiplied by (m_r/m_e)³, the 2P₁/₂ magnetic-moment term by (m_r/m_e)², and the logarithm's argument (Zα)⁻² becomes (m_e/m_r)(Zα)⁻², with m_r/m_e = μ/(1+μ) and μ = m_p/m_e the CODATA-2022 record. (2) The two-loop α²(Zα)⁴ coefficient B40 for S and P₁/₂ states, written through the in-tree Petermann–Sommerfield closed form and ζ(3). (3) The leading finite-proton-size shift (2/3n³)(Zα)⁴ m_r³ r_p², with ħ/(m_e c) = α²/(4πR∞) built from the in-tree α and R∞ and r_p the CODATA-2022 record. The kernel proves the derived 2S₁/₂–2P₁/₂ splitting lies in (1057.927, 1057.928) MHz, 0.094–0.095 MHz above the Eides 2001 QED value and 0.082–0.083 MHz above Lundeen–Pipkin 1981, where the infinite-mass two-term value sat 1.500–1.502 MHz above QED. The Bethe logarithms and every coefficient formula are cited, not derived; the named omitted terms (Salpeter recoil ≈ +0.36 MHz, α(Zα)⁶ self-energy ≈ −0.39 MHz, B50 ≈ −0.04 MHz, smaller ones) are evaluated outside the kernel and net ≈ −0.08 MHz, the size of the residual.
-relevance: The in-tree Lamb-shift derivation stopped at the infinite-mass two-term value, 1.5 MHz from QED, with the gap named but not closed. The reduced-mass prescription moves the value down 1.65 MHz, to 0.145 MHz below QED; B40 and the proton size add 0.24 MHz, ending 0.094 MHz above. The remaining +0.094 MHz is not a bound on omitted physics: it is the net of named terms larger than it that partly cancel.
+desc: Extends the in-tree infinite-proton-mass two-term Lamb shift (one-loop α(Zα)⁴ plus the α(Zα)⁵ Baranger–Bethe–Feynman term, 1059.334 MHz) with three corrections in CODATA's prescription. (1) Reduced mass: every self-energy and vacuum-polarization term is multiplied by (m_r/m_e)³, the 2P₁/₂ magnetic-moment term by (m_r/m_e)², and the logarithm's argument (Zα)⁻² becomes (m_e/m_r)(Zα)⁻², with m_r/m_e = μ/(1+μ) and μ = m_p/m_e the CODATA-2022 record. (2) The two-loop α²(Zα)⁴ coefficient B40 for S and P₁/₂ states, written through the in-tree Petermann–Sommerfield closed form and ζ(3). (3) The leading finite-proton-size shift (2/3n³)(Zα)⁴ m_r³ r_p², with ħ/(m_e c) = α²/(4πR∞) built from the in-tree α and R∞ and r_p the CODATA-2022 record. The kernel proves the derived 2S₁/₂–2P₁/₂ splitting lies in (1057.927, 1057.928) MHz, 0.094–0.095 MHz above the Eides 2001 QED value and 0.082–0.083 MHz above Lundeen–Pipkin 1981, where the infinite-mass two-term value sat 1.500–1.502 MHz above QED. The Bethe logarithms and every coefficient formula are cited, not derived; the named omitted terms (Salpeter recoil ≈ +0.358 MHz, α(Zα)⁶ self-energy ≈ −0.390 MHz, B50 ≈ −0.037 MHz, smaller ones) are evaluated outside the kernel and net ≈ −0.084 MHz against the +0.094 MHz residual, leaving ≈ 0.01 MHz that this budget does not account for.
+relevance: LambShiftTest enclosed the infinite-mass two-term value only in [1054, 1061.5] MHz (its residuals against QED and experiment within about ±3.8 MHz); this module pins it at 1.500–1.502 MHz above QED (twoTerm_infinite_mass_bracket) and accounts for the change term by term. The reduced-mass prescription moves the value down 1.65 MHz, to 0.145 MHz below QED; B40 and the proton size add 0.24 MHz, ending 0.094 MHz above. The remaining +0.094 MHz is not a bound on omitted physics: it is mostly the net of named terms larger than it that partly cancel.
 ref: Mohr, Taylor & Newell, CODATA 2006, Rev. Mod. Phys. 80, 633 (2008), arXiv:0801.0028; Mohr, Taylor & Newell, CODATA 2010, Rev. Mod. Phys. 84, 1527 (2012), arXiv:1203.5425; Eides, Grotch & Shelyuto, Phys. Rep. 342, 63 (2001)
 links:
   - Mohr, Taylor & Newell 2008: CODATA 2006 (two-photon reduced-mass prescription, B40 eq. 31) | https://arxiv.org/abs/0801.0028 | paper
@@ -28,18 +28,20 @@ order α²(Zα)⁴), whose closed form contains π², ln 2 and ζ(3) and reuses 
 Petermann–Sommerfield coefficient of the electron's g−2. Last, the proton is not a point:
 an S electron inside a charge cloud of radius r_p is bound less tightly by
 (2/3n³)(Zα)⁴ m_r³ r_p². With these, the kernel pins the derived splitting in
-(1057.927, 1057.928) MHz, 0.094 MHz above QED. The residual is real and named: the
+(1057.927, 1057.928) MHz, 0.094 MHz above QED. Most of the residual is named: the
 Salpeter recoil term and the α(Zα)⁶ self-energy are each about four times larger than it
-and nearly cancel; the α²(Zα)⁵ two-loop term and smaller ones make up the rest.
+and nearly cancel, and with the α²(Zα)⁵ two-loop term B50 and smaller named terms the
+outside-kernel budget nets −0.084 MHz. About 0.01 MHz is left that this budget does not
+account for.
 -/
 
 /- PLAIN
 A clock that assumes its pendulum swings from an immovable nail runs 1.5 ticks per
 thousand fast. Let the nail move a little with the swing (the proton recoils), add the
 small drag of a second layer of air (two virtual photons), and account for the bob not
-being a point (the proton has a size): the clock now runs 0.09 ticks fast. The remaining
-error is the sum of several further effects, two of them each about four times larger than
-the error, pulling in opposite directions.
+being a point (the proton has a size): the clock now runs 0.09 ticks fast. Most of the
+remaining error is the net of several further effects, two of them each about four times
+larger than the error, pulling in opposite directions; a small part is not accounted for.
 confidence: 70
 breaks: The clock hides that each correction is a cited QED formula, not derived here; the kernel only checks the arithmetic and the bookkeeping of which factor multiplies which term. The 0.09 agreement is not a guarantee that the omitted effects are small: they cancel.
 -/
@@ -89,15 +91,19 @@ infinite-mass value `lamb_w6_twoTerm2S2P_MHz` lies `1.500`–`1.502` MHz above i
 * Registry (namespace `PhysProof`): `LambShiftRecoilTwoLoopTest` and
   `LambShiftRecoilTwoLoopQedTest`, bands `derived ± 0.3` MHz, with their consistency
   theorems; `lamb_infinite_mass_two_term_band_refuted`, the same band around the
-  infinite-mass value, refuted by Lundeen–Pipkin.
+  infinite-mass value, refuted by Lundeen–Pipkin; `bezginov2019_interval_in_band`, the
+  2019 interval also inside the band (the 1981 row carries the s921 flag).
 
 ## Why this matters
 
-`LambShiftTest` derived the splitting only to the infinite-mass two-term level and named
-the remaining 1.5 MHz in prose. Here the change is accounted for term by term inside the
-kernel (`lamb_recoil_two_loop_decomposition`): `−1.65` MHz from the proton's recoil in
-CODATA's reduced-mass prescription, `+0.24` MHz from the two-loop `B40` term and the
-proton's size. The two-loop coefficient reuses the Petermann–Sommerfield closed form
+`LambShiftTest` derived the splitting only to the infinite-mass two-term level and enclosed
+that value only in `[1054, 1061.5]` MHz
+(`lamb_w18_self_energy_screening_excess_and_two_term_window_matches_derived`; its residuals
+against QED and experiment are within about `±3.8` MHz). Here `twoTerm_infinite_mass_bracket`
+pins it at `1.500`–`1.502` MHz above QED, and the change is accounted for term by term inside
+the kernel (`lamb_recoil_two_loop_decomposition`): `−1.65` MHz from the proton's recoil in
+CODATA's reduced-mass prescription, `+0.24` MHz from the two-loop `B40` term (`0.1013` MHz)
+and the proton's size (`0.1382` MHz). The two-loop coefficient reuses the Petermann–Sommerfield closed form
 already checked for the electron's g−2 (`QEDTwoLoopClosedForm`), so one cited formula now
 feeds two observables. A wrong mass power on the magnetic-moment term (`9` kHz), a dropped
 log argument (`74` kHz), a sign error in `B40` (`0.2` MHz), a 1 % slip in `m_p/m_e` or a
@@ -115,14 +121,26 @@ log argument (`74` kHz), a sign error in `B40` (`0.2` MHz), a 1 % slip in `m_p/m
   `R∞` in m⁻¹, `r_p` and `m_p/m_e` are the CODATA-2022 records of
   `FundamentalConstantsTest`. No uncertainty of these inputs is propagated.
 * The residual `+0.094` MHz is not a bound on omitted physics. Named omitted terms,
-  evaluated outside the kernel from the CODATA 2010 formulas: Salpeter relativistic recoil
-  `(Zα)⁵ m_e/m_p` ≈ `+0.359` MHz; one-loop `α(Zα)⁶` self-energy (`A62`, `A61`, `G_SE`)
-  ≈ `−0.391` MHz; `α(Zα)⁶` vacuum polarization ≈ `−0.011` MHz; two-loop `B50` ≈
-  `−0.037` MHz; radiative recoil ≈ `−0.002` MHz; the Barker–Glover nuclear-recoil
-  `(1−δ_l0)` term ≈ `−0.002` MHz; two-loop `B6x`, three-loop, nuclear-size corrections to
-  the radiative terms, muonic and hadronic vacuum polarization, the `2P₁/₂` finite-size term
-  and proton polarizability, each below `0.01` MHz. Their net is ≈ `−0.08` MHz; the largest
-  two are each about four times the residual and cancel.
+  evaluated outside the kernel from the CODATA 2010 formulas (arXiv:1203.5425, eqs. 26–80
+  and Tables VI–X), each on the `2S₁/₂ − 2P₁/₂` splitting: Salpeter relativistic recoil
+  (eq. 28) ≈ `+0.358` MHz; one-loop `α(Zα)⁶` self-energy (`A62`, `A61`, `G_SE`) ≈
+  `−0.390` MHz; `α(Zα)⁶` vacuum polarization (`V61`, `G_VP`) ≈ `−0.011` MHz; two-loop
+  `B50` ≈ `−0.037` MHz; the Barker–Glover `(1−δ_l0)` recoil term of eq. 26 ≈ `−0.0022`
+  MHz; radiative recoil (eq. 79, whose constant is `−448/27`) ≈ `−0.0015` MHz; the
+  `(Zα)⁶ m_e/m_p` recoil (eqs. 30–33) ≈ `−0.0014` MHz; two-loop `B6x` ≈ `+0.0014` MHz;
+  muonic plus hadronic vacuum polarization ≈ `−0.0011` MHz; the nucleus self-energy
+  (eq. 80) ≈ `+0.0006` MHz; three-loop `C40`, the nuclear-size corrections of eqs. 75–78
+  including the `2P₁/₂` finite-size term, and proton polarizability, each below
+  `0.001` MHz. Their net is ≈ `−0.084` MHz; the largest two are each about four times the
+  residual and cancel. This budget leaves ≈ `0.010` MHz of the residual unaccounted for; its
+  source is not identified here.
+* The reference value is not computed with this module's proton radius. Eides et al. 2001
+  quote `1057.833(2)(4)` MHz for `r_p = 0.862(12)` fm (their Table XX, which also lists
+  `1057.814` MHz at `0.805` fm and `1057.843` MHz at `0.891` fm); this module uses the CODATA-2022 `r_p = 0.84075` fm, at which the leading
+  finite-size term is `0.0071` MHz smaller than at `0.862` fm. So this input difference does
+  not explain any of the residual: rescaled to the same `r_p`, the QED value would be
+  ≈ `1057.826` MHz, the residual ≈ `+0.101` MHz, and the part the budget above leaves
+  unaccounted for ≈ `0.017` MHz.
 * At the `0.3` MHz tolerance of the registry bands, the `B40` and proton-size terms are
   not resolved: `control_b40_finite_size_unresolved_at_tolerance` shows the reduced-mass
   value without them also passes. They move the residual from `−0.145` to `+0.094` MHz.
@@ -518,8 +536,8 @@ theorem finiteSize2S_bracket :
 /-! ## The infinite-mass two-term value, sharply -/
 
 /-- The in-tree infinite-mass two-term value `lamb_w6_twoTerm2S2P_MHz ∈ (1059.3337, 1059.3342)`
-MHz. `LambShiftTest`'s exported statements place it only in `[1050, 1065]` and within `4` MHz
-of the measurement. -/
+MHz. `LambShiftTest`'s tightest exported enclosure is `[1054, 1061.5]` MHz
+(`lamb_w18_self_energy_screening_excess_and_two_term_window_matches_derived`). -/
 theorem twoTerm_infinite_mass_bracket :
     (10593337 / 10 ^ 4 : ℝ) < lamb_w6_twoTerm2S2P_MHz ∧
       lamb_w6_twoTerm2S2P_MHz < 10593342 / 10 ^ 4 := by
@@ -629,9 +647,10 @@ theorem lamb_recoil_two_loop_gap_matches_derived :
   · rw [abs_lt]; constructor <;> linarith
 
 /-- **Where the 1.41 MHz went.** Exact decomposition of the change from the in-tree
-infinite-mass value: the reduced-mass factors move the one-loop and `α(Zα)⁵` terms by
-`−1.647`…`−1.645` MHz; the two-loop `B40` splitting adds `0.1013`…`0.10131` MHz and the
-proton size `0.13818`…`0.13819` MHz. -/
+infinite-mass value into three pieces, each bracketed: the reduced-mass factors move the
+one-loop and `α(Zα)⁵` terms by `−1.647`…`−1.645` MHz; the two-loop `B40` splitting adds
+`0.1013`…`0.10131` MHz (`twoLoopSplitting_bracket`) and the proton size
+`0.13818`…`0.13819` MHz (`finiteSize2S_bracket`). -/
 theorem lamb_recoil_two_loop_decomposition :
     lambShiftRecoilTwoLoop_MHz - lamb_w6_twoTerm2S2P_MHz =
         ((oneLoop2SAt reducedMassRatio - oneLoop2P12At reducedMassRatio +
@@ -640,12 +659,18 @@ theorem lamb_recoil_two_loop_decomposition :
       (-1647 / 1000 : ℝ) < (oneLoop2SAt reducedMassRatio - oneLoop2P12At reducedMassRatio +
           bbf2SAt reducedMassRatio) - lamb_w6_twoTerm2S2P_MHz ∧
       (oneLoop2SAt reducedMassRatio - oneLoop2P12At reducedMassRatio +
-          bbf2SAt reducedMassRatio) - lamb_w6_twoTerm2S2P_MHz < -1645 / 1000 := by
+          bbf2SAt reducedMassRatio) - lamb_w6_twoTerm2S2P_MHz < -1645 / 1000 ∧
+      (1013 / 10 ^ 4 : ℝ) < twoLoopSplittingAt reducedMassRatio ∧
+      twoLoopSplittingAt reducedMassRatio < 10131 / 10 ^ 5 ∧
+      (13818 / 10 ^ 5 : ℝ) < finiteSize2SAt reducedMassRatio ∧
+      finiteSize2SAt reducedMassRatio < 13819 / 10 ^ 5 := by
   obtain ⟨h1, h2⟩ := oneLoop2S_bracket
   obtain ⟨h3, h4⟩ := oneLoop2P12_bracket
   obtain ⟨h5, h6⟩ := bbf2S_bracket
   obtain ⟨h7, h8⟩ := twoTerm_infinite_mass_bracket
-  refine ⟨?_, by linarith, by linarith⟩
+  obtain ⟨h9, h10⟩ := twoLoopSplitting_bracket
+  obtain ⟨h11, h12⟩ := finiteSize2S_bracket
+  refine ⟨?_, by linarith, by linarith, h9, h10, h11, h12⟩
   unfold lambShiftRecoilTwoLoop_MHz lambShiftAt
   ring
 
@@ -772,7 +797,10 @@ inductive LambShiftRecoilTwoLoopTest : Type
 `(1057.927, 1057.928)` widened by the stated tolerance `0.3` MHz (the work item's
 suggestion, fixed before the value was computed). The tolerance is a comparison band, not a
 bound on omitted physics; at this tolerance `B40` and the proton size are not resolved
-(`control_b40_finite_size_unresolved_at_tolerance`). -/
+(`control_b40_finite_size_unresolved_at_tolerance`). The datum `lamb_shift_2s_2p` carries the
+open s921 superseded-datum flag in `LambShiftTest`; the Bezginov et al. 2019 interval
+`[1057.8266, 1057.8330]` also lies inside this band (`bezginov2019_interval_in_band` below),
+so the pass does not depend on which datum is used. -/
 noncomputable instance : TestablePrediction LambShiftRecoilTwoLoopTest where
   theoreticalBound := Set.Icc (1057627 / 1000) (1058228 / 1000)
   measurement := lamb_shift_2s_2p
@@ -845,6 +873,17 @@ theorem lamb_infinite_mass_band_matches_derived :
         Set.Icc (10593337 / 10 ^ 4 - 3 / 10 : ℝ) (10593342 / 10 ^ 4 + 3 / 10) := by
   obtain ⟨h1, h2⟩ := LambShiftRecoilTwoLoop.twoTerm_infinite_mass_bracket
   exact ⟨⟨h1.le, h2.le⟩, by norm_num⟩
+
+/-- **The registry pass does not hinge on the flagged 1981 datum.** The Bezginov et al. 2019
+`1σ` interval `[1057.8266, 1057.8330]` MHz (`1057.8298(32)`, a plain cited literal, not a
+`Measurement` row) lies inside the band of `LambShiftRecoilTwoLoopTest`, as does
+Lundeen–Pipkin's. -/
+theorem bezginov2019_interval_in_band :
+    Set.Icc (10578266 / 10 ^ 4 : ℝ) (10578330 / 10 ^ 4) ⊆
+      TestablePrediction.theoreticalBound (alpha := LambShiftRecoilTwoLoopTest) := by
+  change Set.Icc (10578266 / 10 ^ 4 : ℝ) (10578330 / 10 ^ 4) ⊆
+    Set.Icc (1057627 / 1000 : ℝ) (1058228 / 1000)
+  exact Set.Icc_subset_Icc (by norm_num) (by norm_num)
 
 end PhysProof
 
@@ -928,5 +967,6 @@ assert_pure_kernel PhysProof.lambShiftRecoilTwoLoopQedTest_consistent
 assert_pure_kernel PhysProof.lamb_recoil_two_loop_band_matches_derived
 assert_pure_kernel PhysProof.lamb_infinite_mass_two_term_band_refuted
 assert_pure_kernel PhysProof.lamb_infinite_mass_band_matches_derived
+assert_pure_kernel PhysProof.bezginov2019_interval_in_band
 
 end PhysProof.LambShiftRecoilTwoLoop
