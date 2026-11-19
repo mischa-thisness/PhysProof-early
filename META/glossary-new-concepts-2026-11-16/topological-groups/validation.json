@@ -35,10 +35,17 @@
      "clifford-algebra",
      "exterior-algebra",
      "special-orthogonal-group",
+     "g2",
+     "octonions",
+     "quaternions",
      "cluster-state",
      "maximally-entangled-state",
      "parent-hamiltonian",
      "perfect-tensor",
+     "haar-measure",
+     "jentzsch-theorem",
+     "minlos-theorem",
+     "white-noise",
      "holevo-quantity",
      "povm",
      "trace-distance-helstrom",
@@ -46,6 +53,10 @@
      "mass-shell",
      "poincare-cover",
      "spectrum-condition",
+     "cartan-matrix",
+     "cartan-subalgebra",
+     "root-system",
+     "simple-lie-algebra",
      "anomaly-cancellation",
      "anomaly",
      "lie-group-algebra",
@@ -129,15 +140,15 @@
      "has_intuition": false
     },
     "normal-subgroup-simple-group": {
-     "chars": 1592,
+     "chars": 1633,
      "has_intuition": false
     },
     "no-small-subgroups": {
-     "chars": 1315,
+     "chars": 1404,
      "has_intuition": false
     },
     "covering-map": {
-     "chars": 1439,
+     "chars": 1647,
      "has_intuition": false
     }
    }
@@ -150,9 +161,9 @@
     "base_p99": 1500,
     "new": {
      "topological-group": 1526,
-     "normal-subgroup-simple-group": 1592,
-     "no-small-subgroups": 1315,
-     "covering-map": 1439
+     "normal-subgroup-simple-group": 1633,
+     "no-small-subgroups": 1404,
+     "covering-map": 1647
     }
    }
   },
@@ -164,7 +175,7 @@
    "ok": true,
    "detail": {
     "unresolved": [],
-    "names_checked": 65,
+    "names_checked": 68,
     "mathlib_manifest_rev_matches": true
    }
   },
@@ -210,6 +221,10 @@
     ],
     "gleason_mentions_examined": 33
    }
+  },
+  "repair-regression-guards": {
+   "ok": true,
+   "detail": []
   },
   "mutation-controls-all-rejected": {
    "ok": true,
@@ -294,12 +309,14 @@
      "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
      "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
      "source snapshot differs from authored evidence: PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+     "source snapshot differs from authored evidence: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
      "source snapshots must cover every authored local source",
      "review source lacks authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
      "review source lacks authored evidence: PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
      "review source lacks authored evidence: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
      "review source lacks authored evidence: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
      "review source lacks authored evidence: PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+     "review source lacks authored evidence: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
      "review source lacks authored evidence: https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Covering/Basic.lean",
      "review source lacks authored evidence: https://en.wikipedia.org/wiki/Covering_space",
      "review source lacks authored evidence: https://en.wikipedia.org/wiki/Spin_group"
@@ -324,12 +341,23 @@
    "rejected": true
   },
   {
-   "name": "claim-drift-mutant: an IsCoveringMap statement for SU2_to_SO3 appears; the 'algebraic only' classifier must fire",
+   "name": "claim-drift-mutant: an IsCoveringMap statement for SU2_to_SO3 appears; the 'no covering property is stated' classifier must fire",
    "expected": "rejected",
    "observed": [
     [
      "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
      "theorem SU2_to_SO3_isCoveringMap : IsCoveringMap SU2_to_SO3 := by"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "claim-drift-mutant: an IsCoveringMap statement for sl2c_to_lorentz appears; the 'no covering property is stated for either' classifier must fire",
+   "expected": "rejected",
+   "observed": [
+    [
+     "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
+     "theorem sl2c_to_lorentz_isCoveringMap : IsCoveringMap sl2c_to_lorentz := by"
     ]
    ],
    "rejected": true
@@ -341,6 +369,17 @@
     [
      "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
      "instance : IsSimpleGroup (SpecialOrthogonalGroup 3) := by"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "claim-drift-mutant: an IsSimpleGroup instance for PSU(n) appears; the classifier behind 'no IsSimpleGroup instance is stated for it' must fire",
+   "expected": "rejected",
+   "observed": [
+    [
+     "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+     "instance (n : ℕ) [Fact (2 ≤ n)] : IsSimpleGroup (SpecialUnitaryGroup n ⧸ Subgroup.center (SpecialUnitaryGroup n)) := by"
     ]
    ],
    "rejected": true
@@ -388,6 +427,17 @@
     {
      "entry": "covering-map",
      "name": "toSpecialOrthogonal_three_sheeted"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "binding-mutant: drop FockPoincareStrongContinuity.lean from covering-map; the repair-round citation continuous_sl2c_to_lorentz must become unresolved",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "covering-map",
+     "name": "continuous_sl2c_to_lorentz"
     }
    ],
    "rejected": true
@@ -446,6 +496,42 @@
      "code": "broken-cross-reference",
      "term": "normal-subgroup-simple-group",
      "detail": "#covering-map"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "regression-mutant: re-insert the first-version sentence into normal-subgroup-simple-group's scope paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "normal-subgroup-simple-group",
+     "pattern": "[Aa]bstract simplicity is proved for PSU",
+     "why": "psu_algebraically_simple proves only the normal-subgroup dichotomy; no IsSimpleGroup instance for PSU(n)"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "regression-mutant: re-insert the first-version sentence into no-small-subgroups's scope paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "no-small-subgroups",
+     "pattern": "does not make a carrier a Lie group",
+     "why": "compact T2 NSS groups are Lie groups mathematically; Lean merely derives no Lie structure"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "regression-mutant: re-insert the first-version sentence into covering-map's scope paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "covering-map",
+     "pattern": "PoincareCover\\s*(?:are|is) algebraic",
+     "why": "PoincareCover carries a topology and sl2c_to_lorentz is proved continuous"
     }
    ],
    "rejected": true

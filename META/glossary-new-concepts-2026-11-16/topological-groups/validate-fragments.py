@@ -17,7 +17,10 @@ top level). The existing catalogue is read from Git at BASE. Additions over the 
     classifier is shown to fire on an injected counter-line;
   * match terms are checked against the wave-2 sibling packages' proposed ids and terms
     (recorded from the loop's tasks2.json) and against any sibling fragments present on disk;
-  * the advisory coverage-proposals.json additions must resolve and add no coverage errors.
+  * the advisory coverage-proposals.json additions must resolve and add no coverage errors;
+  * repair round (2026-11-19): literal regression guards keep out the three first-version
+    phrasings that independent verifiers showed claimed more than the cited Lean, each guard
+    shown to fire when its first-version sentence is re-inserted.
 
 Nothing outside this directory is written; mutation controls run in temporary directories that
 are deleted afterwards. Writes validation.json beside this script; exits nonzero on any failure.
@@ -77,6 +80,23 @@ SIBLING_TERMS = [
     "Jentzsch's theorem", "Perron–Frobenius theorem", "positivity-improving", "Minlos's theorem",
     "Bochner–Minlos theorem", "white noise", "Gaussian white noise", "discrete white noise",
 ]
+# Repair round (2026-11-19): first-version phrasings an independent verifier showed claim more than the Lean.
+REPAIRED_PHRASINGS = [
+    ("normal-subgroup-simple-group", r"[Aa]bstract simplicity is proved for PSU",
+     "psu_algebraically_simple proves only the normal-subgroup dichotomy; no IsSimpleGroup instance for PSU(n)"),
+    ("no-small-subgroups", r"does not make a carrier a Lie group",
+     "compact T2 NSS groups are Lie groups mathematically; Lean merely derives no Lie structure"),
+    ("covering-map", r"PoincareCover\s*(?:are|is) algebraic",
+     "PoincareCover carries a topology and sl2c_to_lorentz is proved continuous"),
+]
+# The first-version sentences, used as mutants: re-inserting each must trip its guard.
+FIRST_VERSION_SENTENCES = {
+    "normal-subgroup-simple-group": "Abstract simplicity is proved for PSU(n) = SU(n)/center, n ≥ 2 "
+                                    "(<code>psu_algebraically_simple</code>).",
+    "no-small-subgroups": "The field does not make a carrier a Lie group.",
+    "covering-map": "<code>SU2_double_covers_SO3</code> and the SL(2,ℂ) <code>PoincareCover</code> are algebraic.",
+}
+
 # Phrases the item text assigns to this package although a sibling might reach for them.
 OWNED_HERE = {"double cover": "covering-map (relativistic-kinematics target: not 'double cover')"}
 
@@ -367,6 +387,23 @@ def main() -> int:
           {"violations": claims, "covering_hits_examined": len(cover_hits), "simply_connected_files": sc_files,
            "issimplegroup_hits": simple_hits, "gleason_mentions_examined": len(gleason_hits)})
 
+    # 9b. Repair-round regression guards (independent verifiers, 2026-11-19). Each pattern is a phrasing of the
+    #     first version that claimed more than the cited Lean: PSU(n) 'abstract simplicity' (the theorem proves the
+    #     normal-subgroup dichotomy only, not IsSimpleGroup's nontriviality conjunct); NSS 'does not make a carrier a
+    #     Lie group' (mathematically false for compact T2 NSS groups; the formal point is that Lean derives no Lie
+    #     structure); PoincareCover 'algebraic' (it has a topology and sl2c_to_lorentz is proved continuous).
+    #     Literal guards only: they stop these phrasings returning, they do not judge new wording.
+    def regressions(entries: list[dict]) -> list[dict]:
+        found = []
+        for e in entries:
+            prose = re.sub(r"<[^>]+>", "", e["html"])
+            for entry_id, pattern, why in REPAIRED_PHRASINGS:
+                if e["id"] == entry_id and re.search(pattern, prose):
+                    found.append({"entry": entry_id, "pattern": pattern, "why": why})
+        return found
+
+    check("repair-regression-guards", not regressions(mine), regressions(mine))
+
     # 10. Mutation controls: each mutant must be rejected by the same instruments.
     controls = []
 
@@ -429,12 +466,21 @@ def main() -> int:
 
     hit = covering_claim(cover_hits + [("PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
                                         "theorem SU2_to_SO3_isCoveringMap : IsCoveringMap SU2_to_SO3 := by")])
-    control("claim-drift-mutant: an IsCoveringMap statement for SU2_to_SO3 appears; the 'algebraic only' "
-            "classifier must fire", hit, hit)
+    control("claim-drift-mutant: an IsCoveringMap statement for SU2_to_SO3 appears; the 'no covering property "
+            "is stated' classifier must fire", hit, hit)
+    hit = covering_claim(cover_hits + [("PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
+                                        "theorem sl2c_to_lorentz_isCoveringMap : IsCoveringMap sl2c_to_lorentz := by")])
+    control("claim-drift-mutant: an IsCoveringMap statement for sl2c_to_lorentz appears; the 'no covering property "
+            "is stated for either' classifier must fire", hit, hit)
     hit = simple_group_claim(simple_hits + [("PhysProof/Algebra/LieGroup/SOConnectivity.lean",
                                              "instance : IsSimpleGroup (SpecialOrthogonalGroup 3) := by")])
     control("claim-drift-mutant: a new IsSimpleGroup instance for SO(3) appears; the census classifier must fire",
             hit, hit)
+    hit = simple_group_claim(simple_hits + [("PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+                                             "instance (n : ℕ) [Fact (2 ≤ n)] : IsSimpleGroup (SpecialUnitaryGroup n ⧸ "
+                                             "Subgroup.center (SpecialUnitaryGroup n)) := by")])
+    control("claim-drift-mutant: an IsSimpleGroup instance for PSU(n) appears; the classifier behind 'no "
+            "IsSimpleGroup instance is stated for it' must fire", hit, hit)
     hit = gleason_claim(gleason_hits + [("PhysProof/Algebra/LieGroup/CompactSimple.lean",
                                          "theorem gleason_yamabe_lie_of_nss (G : Type*) :")])
     control("claim-drift-mutant: a Gleason-Yamabe theorem appears; the 'not formalized' classifier must fire",
@@ -452,6 +498,11 @@ def main() -> int:
     m["html"] = m["html"].replace("toSpecialOrthogonal_two_sheeted", "toSpecialOrthogonal_three_sheeted", 1)
     r = unresolved_names([m])
     control("declaration-mutant: cite nonexistent toSpecialOrthogonal_three_sheeted in covering-map", r, r)
+    m = copy.deepcopy(by["covering-map"])
+    m["source_references"] = [p for p in m["source_references"] if not p.endswith("FockPoincareStrongContinuity.lean")]
+    r = unresolved_names([m])
+    control("binding-mutant: drop FockPoincareStrongContinuity.lean from covering-map; the repair-round citation "
+            "continuous_sl2c_to_lorentz must become unresolved", any(x["name"] == "continuous_sl2c_to_lorentz" for x in r), r)
     m = copy.deepcopy(by["no-small-subgroups"])
     m["html"] = m["html"].replace("<code>noSmallSubgroups_of_faithful_hom</code>",
                                   "<code>noSmallSubgroups_of_faithful_hom</code> and <code>IsLieGroupOfNSS</code>", 1)
@@ -485,6 +536,14 @@ def main() -> int:
     hit = [x for x in r["errors"] if x["code"] == "broken-cross-reference"]
     control("subset-insertion-mutant: link normal-subgroup-simple-group to the new covering-map id and insert it alone",
             hit, hit)
+
+    for entry_id, sentence in FIRST_VERSION_SENTENCES.items():
+        m = copy.deepcopy(by[entry_id])
+        scope = re.search(r'<p class="entry-scope">.*?</p>', m["html"], flags=re.S).group(0)
+        m["html"] = m["html"].replace(scope, scope[:-len("</p>")] + " " + sentence + "</p>", 1)
+        r = regressions([m])
+        control(f"regression-mutant: re-insert the first-version sentence into {entry_id}'s scope paragraph",
+                any(x["entry"] == entry_id for x in r), r)
 
     report["controls"] = controls
     check("mutation-controls-all-rejected", all(c["rejected"] for c in controls),

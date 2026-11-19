@@ -239,9 +239,10 @@ ENTRIES.append(dict(
         'subgroup (<code>spin10_kernel_nontrivial_proper_control</code>), so Spin(10) is not simple as an abstract '
         'group. Likewise SU(2) meets the interface (<code>instCompactSimpleLieGroupSU</code>) while its two-element '
         'center is a proper nontrivial normal subgroup (<code>su2_center_ne_bot_and_ne_top</code>). '
-        'Abstract simplicity is proved for PSU(n) = SU(n)/center, n ≥ 2 (<code>psu_algebraically_simple</code>), '
-        'and for the compact E8 group, an <code>IsSimpleGroup</code> instance (<code>groupSimple</code>) with '
-        'trivial center (<code>center_eq_bot</code>). The classical <code>YMGaugeGroup</code> class asks for '
+        'For PSU(n) = SU(n)/center, n ≥ 2, every normal subgroup is trivial or the whole group '
+        '(<code>psu_algebraically_simple</code>); no <code>IsSimpleGroup</code> instance is stated for it. The '
+        'compact E8 group has one (<code>groupSimple</code>), with trivial center (<code>center_eq_bot</code>). '
+        'The classical <code>YMGaugeGroup</code> class asks for '
         '<code>IsSimpleGroup</code>, so by the SU(2) center fact it excludes SU(2), an example its docstring '
         'lists.</p>\n'
         + details("normal-subgroup-simple-group",
@@ -263,9 +264,11 @@ ENTRIES.append(dict(
               "Spin(10) satisfies all CompactSimpleLieGroup fields; the kernel of toSpecialOrthogonal 10 is {1, "
               "minusOne 0}, neither bottom nor top, and not connected; header: 'not abstract-group simplicity'."),
         local(SOC, ["su2_center_ncard", "su2_center_ne_bot_and_ne_top", "psu_algebraically_simple",
-                    "instCompactSimpleLieGroupSU"],
+                    "psu2_non_abelian", "instCompactSimpleLieGroupSU"],
               "The center of SU(2) has two elements and is a proper nontrivial (normal) subgroup; every normal subgroup of "
-              "SU(n)/center is bottom or top for n >= 2; SU(n) satisfies the compact-simple interface.", header=False),
+              "SU(n)/center is bottom or top for n >= 2 (psu_algebraically_simple states this dichotomy only, not the "
+              "nontriviality conjunct of IsSimpleGroup; psu2_non_abelian gives PSU(2) non-abelian); SU(n) satisfies the "
+              "compact-simple interface.", header=False),
         local(src[3], ["normal_subgroup_dichotomy", "groupSimple", "center_eq_bot"],
               "Every normal subgroup of the compact E8 identity component is bottom or top, with no closedness "
               "premise; IsSimpleGroup instance; trivial center."),
@@ -287,10 +290,14 @@ ENTRIES.append(dict(
               "rests on CompactSimple.lean's simple field and the existing compact-simple-lie-group entry. "
               "Match terms avoid bare 'kernel' (Lean kernel, stochastic and integral kernels). 'simple group' is "
               "used in the corpus for unifying GUT groups such as SU(5), which are simple only in the Lie sense; "
-              "the definition paragraph names both senses so the popup is not misleading there. PSU(n) and the E8 "
-              "group are the in-tree abstract-simplicity results found by grep (IsSimpleGroup occurs as an instance "
-              "only in E8GeckCompactGroupSimplicity.lean, plus the class field YMGaugeGroup.isSimple in "
-              "YangMillsClassical.lean). That field asks for abstract simplicity although the class docstring "
+              "the definition paragraph names both senses so the popup is not misleading there. The E8 group is the "
+              "in-tree IsSimpleGroup result found by grep (IsSimpleGroup occurs as an instance only in "
+              "E8GeckCompactGroupSimplicity.lean, plus the class field YMGaugeGroup.isSimple in "
+              "YangMillsClassical.lean). For PSU(n) the tree proves the normal-subgroup dichotomy only "
+              "(psu_algebraically_simple); the nontriviality conjunct of IsSimpleGroup has no lemma for n >= 3 "
+              "(psu2_non_abelian covers n = 2), so the entry states the dichotomy and says no IsSimpleGroup instance "
+              "is stated. Repair round: the first version said 'abstract simplicity is proved for PSU(n)', one "
+              "conjunct more than the Lean statement; an independent verifier caught it. That field asks for abstract simplicity although the class docstring "
               "lists SU(2) and SU(3); the entry's sentence derives the exclusion of SU(2) from the bound facts "
               "su2_center_ne_bot_and_ne_top and IsSimpleGroup, and a scratch Lean check in this review "
               "(not committed) proved not YMGaugeGroup (SpecialUnitaryGroup 2) with axioms propext, "
@@ -315,7 +322,8 @@ ENTRIES.append(dict(
         '<strong>Hilbert’s fifth problem</strong>.</p>\n'
         '<p class="entry-scope"><code>CompactSimpleLieGroup</code> has NSS as a field (<code>noSmallSubgroups</code>) '
         'in place of a smooth structure. The Gleason–Montgomery–Zippin–Yamabe theorem is not formalized in PhysProof '
-        'or the pinned Mathlib, so the field does not make a carrier a Lie group; inside the interface, with '
+        'or the pinned Mathlib, so in Lean the field supplies no smooth or Lie-group structure, although '
+        'mathematically a compact Hausdorff group with NSS is a Lie group. Inside the interface, with '
         'compactness and simplicity, it gives a finite center (<code>center_finite</code>). NSS is proved for SU(n) and SO(n) through the matrix exponential '
         '(<code>SOConnectivity</code>), for any group with a faithful continuous homomorphism into a real Banach '
         'algebra (<code>noSmallSubgroups_of_faithful_hom</code>, used for octonion automorphisms and E8), and for '
@@ -331,7 +339,9 @@ ENTRIES.append(dict(
         '<a href="#lie-group-algebra">Lie group</a> · <a href="#manifold">manifold</a>.</p>\n'),
     source_references=src,
     sources_evidence=[
-        local(CS, ["CompactSimpleLieGroup", "field:noSmallSubgroups", "center_finite"],
+        local(CS, ["CompactSimpleLieGroup", "field:compact", "field:t2", "field:noSmallSubgroups", "center_finite"],
+              "The interface also has the fields CompactSpace and T2Space, so mathematically (by the theorem cited "
+              "on the fetched page) every carrier is a Lie group, although Lean derives no such structure. "
               "NSS is the interface field exists U in nhds 1, every subgroup inside U is bottom; its docstring "
               "says it replaces a former 'smooth_structure : True' placeholder and names Gleason-Yamabe; "
               "center_finite combines NSS, compactness, center_totallyDisconnected (from simplicity) and van "
@@ -362,13 +372,18 @@ ENTRIES.append(dict(
               "'Gleason' hits are a different Gleason: projective spaces and a Haar-measure write-up); a grep of "
               "PhysProof finds the theorem only named in docstrings. The center_finite sentence is phrased with "
               "its real hypotheses (compactness, simplicity) rather than NSS alone. Private matrix lemmas are cited "
-              "by module name only."),
+              "by module name only. Repair round: the first version said the unformalized theorem means 'the field "
+              "does not make a carrier a Lie group', which reads as a false mathematical claim (the interface also "
+              "requires compactness and T2Space, and by the theorem the definition paragraph cites such a group is a "
+              "Lie group). The scope paragraph now says the formal point, that Lean derives no smooth or Lie "
+              "structure from the field, and states the mathematical fact beside it."),
 ))
 
 # 4 ------------------------------------------------------------------ covering map
 src = [LG + "EuclideanSpinCovering.lean", LG + "SpecialUnitarySimplyConnected.lean",
        LG + "SpecialUnitarySpinLift.lean", LG + "SpecialOrthogonalGroup.lean",
-       "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean"]
+       "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+       "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean"]
 ENTRIES.append(dict(
     id="covering-map",
     title="Covering map / double cover / simply connected",
@@ -393,8 +408,10 @@ ENTRIES.append(dict(
         '(<code>simplyConnected</code>); with local path connectedness, SU(n) → SO(2n) then lifts uniquely to '
         'Spin(2n) with 1 ↦ 1 (<code>existsUnique_pointedLift</code>). Simple connectivity of Spin(n), and so its role '
         'as universal cover '
-        'of SO(n) for n ≥ 3, is not proved. <code>SU2_double_covers_SO3</code> and the SL(2,ℂ) '
-        '<code>PoincareCover</code> are algebraic: no covering property is stated for them.</p>\n'
+        'of SO(n) for n ≥ 3, is not proved. <code>SU2_double_covers_SO3</code> is a purely algebraic statement: a '
+        'surjective homomorphism with two-element kernel. For <code>PoincareCover</code>, the map '
+        '<code>sl2c_to_lorentz</code> from SL(2,ℂ) to the Lorentz group is proved continuous '
+        '(<code>continuous_sl2c_to_lorentz</code>), but no covering property is stated for either.</p>\n'
         + details("covering-map",
                   'A spiral staircase over a circular courtyard: from above, each spot of the courtyard has '
                   'several steps directly over it, and near any spot the staircase looks like separate flat copies. '
@@ -426,6 +443,10 @@ ENTRIES.append(dict(
               "SL2C is Matrix.SpecialLinearGroup (Fin 2) C, sl2c_to_lorentz is a group homomorphism and "
               "PoincareCover is the semidirect-product type; docstrings call it the universal cover, but the file "
               "contains no IsCoveringMap or SimplyConnectedSpace statement.", header=False),
+        local(src[5], ["poincareCoverTopology", "continuous_sl2c_to_lorentz"],
+              "PoincareCover gets the product of the spacetime and SL(2,C) matrix-subtype topologies, and "
+              "sl2c_to_lorentz is proved continuous (assert_pure_kernel guard in the file); the file states no "
+              "covering property."),
         web(ML_COVER, "module docstring; def IsEvenlyCovered; def IsCoveringMap",
             "Evenly covered neighbourhood with discrete fiber; covering map; f is not assumed surjective."),
         web(WIKI_COVER, "Definition; degree of a covering; lifting properties; universal covering",
@@ -442,8 +463,13 @@ ENTRIES.append(dict(
               "not proved. The lifting sentence in the definition is the hypothesis set of Mathlib's "
               "IsCoveringMap.existsUnique_continuousMap_lifts as used in SpecialUnitarySpinLift.lean; the fetched "
               "Wikipedia page states path and homotopy lifting, not this criterion. 'double cover' also names "
-              "algebraic two-to-one maps (SU2_double_covers_SO3, PoincareCover); the scope paragraph says no "
-              "covering property is stated for them. Bare 'covering' and 'lift' are not match terms."),
+              "maps with no covering statement: SU2_double_covers_SO3 (two-to-one and purely algebraic, no topology "
+              "in the statement) and sl2c_to_lorentz under PoincareCover (a private lemma gives the same image for A "
+              "and -A, but no surjectivity or kernel-equals-{1, -1} statement exists at base; continuous by "
+              "continuous_sl2c_to_lorentz in FockPoincareStrongContinuity.lean, where PoincareCover gets its "
+              "product topology); the scope paragraph says no covering property is stated for either. Repair round: the first version called "
+              "both 'algebraic', which an independent verifier showed is wrong for PoincareCover. Bare 'covering' "
+              "and 'lift' are not match terms."),
 ))
 
 # --------------------------------------------------------------------------- write

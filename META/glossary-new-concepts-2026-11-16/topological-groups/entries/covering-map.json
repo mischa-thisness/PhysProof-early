@@ -30,13 +30,14 @@
   "IsEvenlyCovered",
   "SimplyConnectedSpace"
  ],
- "html": "<p class=\"entry-definition\">A continuous map p : E → B is a <strong>covering map</strong> when every point of B has an open neighbourhood U that is <strong>evenly covered</strong>: p⁻¹(U) is a disjoint union of open sheets, each mapped homeomorphically onto U, so every fibre is discrete. A <strong>double cover</strong> has two sheets. A space is <strong>simply connected</strong> when it is path connected and every loop contracts to a point; a simply connected covering space is a <strong>universal cover</strong>. Maps from a simply connected, locally path-connected space lift through a covering, uniquely once one value is fixed.</p>\n<p class=\"entry-scope\">Mathlib’s <code>IsCoveringMap</code> does not require surjectivity. <code>toSpecialOrthogonal_isCoveringMap</code> proves Spin(n) → SO(n) a covering for every n, two-sheeted for n ≥ 1 (<code>toSpecialOrthogonal_two_sheeted</code>); Spin(1) is a disconnected double cover. SU(n) is simply connected for n ≥ 1 by a two-chart van Kampen induction (<code>simplyConnected</code>); with local path connectedness, SU(n) → SO(2n) then lifts uniquely to Spin(2n) with 1 ↦ 1 (<code>existsUnique_pointedLift</code>). Simple connectivity of Spin(n), and so its role as universal cover of SO(n) for n ≥ 3, is not proved. <code>SU2_double_covers_SO3</code> and the SL(2,ℂ) <code>PoincareCover</code> are algebraic: no covering property is stated for them.</p>\n<!--P:covering-map--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A spiral staircase over a circular courtyard: from above, each spot of the courtyard has several steps directly over it, and near any spot the staircase looks like separate flat copies. A double cover has exactly two steps over every spot. The image hides that a covering can be disconnected and that lifting needs the source to be simply connected. Fidelity: 70/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>EuclideanSpinCovering.lean</code>, <code>SpecialUnitarySimplyConnected.lean</code>, <code>SpecialUnitarySpinLift.lean</code>, <code>SpecialOrthogonalGroup.lean</code>, <code>PoincareGroup.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Covering/Basic.lean\" target=\"_blank\" rel=\"noopener\">Mathlib Covering/Basic.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Covering_space\" target=\"_blank\" rel=\"noopener\">Covering space</a>, <a href=\"https://en.wikipedia.org/wiki/Spin_group\" target=\"_blank\" rel=\"noopener\">Spin group</a>.</p><p>Related: <a href=\"#spin-group-spinor\">spin group</a> · <a href=\"#su-n\">SU(N)</a> · <a href=\"#manifold\">manifold</a> · <a href=\"#lie-group-algebra\">Lie group</a>.</p>\n",
+ "html": "<p class=\"entry-definition\">A continuous map p : E → B is a <strong>covering map</strong> when every point of B has an open neighbourhood U that is <strong>evenly covered</strong>: p⁻¹(U) is a disjoint union of open sheets, each mapped homeomorphically onto U, so every fibre is discrete. A <strong>double cover</strong> has two sheets. A space is <strong>simply connected</strong> when it is path connected and every loop contracts to a point; a simply connected covering space is a <strong>universal cover</strong>. Maps from a simply connected, locally path-connected space lift through a covering, uniquely once one value is fixed.</p>\n<p class=\"entry-scope\">Mathlib’s <code>IsCoveringMap</code> does not require surjectivity. <code>toSpecialOrthogonal_isCoveringMap</code> proves Spin(n) → SO(n) a covering for every n, two-sheeted for n ≥ 1 (<code>toSpecialOrthogonal_two_sheeted</code>); Spin(1) is a disconnected double cover. SU(n) is simply connected for n ≥ 1 by a two-chart van Kampen induction (<code>simplyConnected</code>); with local path connectedness, SU(n) → SO(2n) then lifts uniquely to Spin(2n) with 1 ↦ 1 (<code>existsUnique_pointedLift</code>). Simple connectivity of Spin(n), and so its role as universal cover of SO(n) for n ≥ 3, is not proved. <code>SU2_double_covers_SO3</code> is a purely algebraic statement: a surjective homomorphism with two-element kernel. For <code>PoincareCover</code>, the map <code>sl2c_to_lorentz</code> from SL(2,ℂ) to the Lorentz group is proved continuous (<code>continuous_sl2c_to_lorentz</code>), but no covering property is stated for either.</p>\n<!--P:covering-map--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A spiral staircase over a circular courtyard: from above, each spot of the courtyard has several steps directly over it, and near any spot the staircase looks like separate flat copies. A double cover has exactly two steps over every spot. The image hides that a covering can be disconnected and that lifting needs the source to be simply connected. Fidelity: 70/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>EuclideanSpinCovering.lean</code>, <code>SpecialUnitarySimplyConnected.lean</code>, <code>SpecialUnitarySpinLift.lean</code>, <code>SpecialOrthogonalGroup.lean</code>, <code>PoincareGroup.lean</code>, <code>FockPoincareStrongContinuity.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Covering/Basic.lean\" target=\"_blank\" rel=\"noopener\">Mathlib Covering/Basic.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Covering_space\" target=\"_blank\" rel=\"noopener\">Covering space</a>, <a href=\"https://en.wikipedia.org/wiki/Spin_group\" target=\"_blank\" rel=\"noopener\">Spin group</a>.</p><p>Related: <a href=\"#spin-group-spinor\">spin group</a> · <a href=\"#su-n\">SU(N)</a> · <a href=\"#manifold\">manifold</a> · <a href=\"#lie-group-algebra\">Lie group</a>.</p>\n",
  "source_references": [
   "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
   "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
   "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
   "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
-  "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean"
+  "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+  "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean"
  ],
  "editorial_review": {
   "date": "2026-11-19",
@@ -51,16 +52,17 @@
    "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
    "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
    "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+   "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Covering/Basic.lean",
    "https://en.wikipedia.org/wiki/Covering_space",
    "https://en.wikipedia.org/wiki/Spin_group"
   ],
   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-19 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
   "schema_version": 2,
-  "content_sha256": "02dada004cc12a7825f69722ba5a7646517d275645ca66b450ac215358bac344",
+  "content_sha256": "4338b9749133e7a5656a9b188636a561149f6c94f58e58c3c184e8c57cd42525",
   "receipt": {
    "path": "META/glossary-new-concepts-2026-11-16/topological-groups/reviews/covering-map.json",
-   "sha256": "4d4952b3f844986714beb394b3ddc3184695b17f67b791fea6b70fb66145f793"
+   "sha256": "59dfdc59f35d825b3bb8e35600839bf6e4944bcde2b965b0193b02f4f06fe9bb"
   },
   "source_snapshots": [
    {
@@ -82,6 +84,10 @@
    {
     "path": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
     "sha256": "0ce718090c9da5ebba03d62dcd364e73584a27868e43fdf18f3afcd6412030d1"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
+    "sha256": "e90a98e06912e38ff2c03203aa038f571d240e8e57d51e3e1a36834bb88b913b"
    }
   ]
  }
