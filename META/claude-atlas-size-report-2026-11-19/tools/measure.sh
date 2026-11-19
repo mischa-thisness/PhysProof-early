@@ -18,7 +18,10 @@ run() {
 { echo "HEAD $(git rev-parse HEAD)"; echo "script sha256 $(sha256sum "$T" | cut -c1-64)"; date -u +%FT%TZ; } > "$LOG"
 run $D/summary-main-39d4c5ba85c8.json summary $MAIN --top 60 --json
 run $D/summary-w3-13ef9987ec32.json summary $W3 --top 60 --json
-run $D/estimate-d1e7780fc-2bba46ffd.json estimate --base d1e7780fc --head 2bba46ffd --against $W3 --measured $MAIN $W3 --budget-target $W3 --json
+# --budget-target is the build at --base (main), before the declaration delta. The first run passed $W3,
+# which already holds the delta and so double-counted it; the repair round reran this one line alone,
+# with the same script sha256, logging to .scratch-work/repair/estimate-rerun.log.
+run $D/estimate-d1e7780fc-2bba46ffd.json estimate --base d1e7780fc --head 2bba46ffd --against $W3 --measured $MAIN $W3 --budget-target $MAIN --json
 run $D/compressor-main-39d4c5ba85c8.json compressor $MAIN --zopfli-python $ZP --json &
 run $D/compressor-w3-13ef9987ec32.json compressor $W3 --zopfli-python $ZP --json &
 wait

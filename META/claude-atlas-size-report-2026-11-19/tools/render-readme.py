@@ -11,6 +11,7 @@ sm, sw = J("summary-main-39d4c5ba85c8.json"), J("summary-w3-13ef9987ec32.json")
 cm, cw = J("compressor-main-39d4c5ba85c8.json"), J("compressor-w3-13ef9987ec32.json")
 dl, d2 = J("delta-main-w3.json"), J("delta-main-w3-wave2group.json")
 est = J("estimate-d1e7780fc-2bba46ffd.json")
+src = J("build-sources.json")
 gates = J("gate-runs.json")
 mz, m7, mp = J("marginal-w3-zlib.json"), J("marginal-w3-zlib7z.json"), J("marginal-w3-producer.json")
 f7, fp, fm = (J("marginal-w3-families-zlib7z.json"), J("marginal-w3-families-producer.json"),
@@ -28,17 +29,21 @@ w("Session 1062, 2026-11-19. Measured numbers for Mischa's pending decision betw
 w("budget and compressing harder. Nothing here recommends either, and nothing was changed: no budget,")
 w("no compressor, no atlas script, no stored data. The numbers below are read by `tools/render-readme.py`")
 w("from the JSON files beside this README, which `scripts/atlas-size-report.py` wrote. The exceptions are")
-w("the gate-run table (`tools/gate-runs.py`, from the gate logs), the tool versions, the commit times")
-w("quoted from `git log`, and the 1,255 raw keyword count (a receipt check).")
+w("the gate-run table (`tools/gate-runs.py`, from the gate logs), the build-source commits")
+w("(`tools/build-sources.py`, from each manifest, into `build-sources.json`), the tool versions, the commit")
+w("times quoted from `git log`, and the 1,255 raw keyword count (a receipt check).")
 w("")
 w("## Inputs")
 w("")
-w("| build | where | generated | nodes | bin | stored .bin.gz |")
-w("|---|---|---|---|---|---|")
-w("| `39d4c5ba85c8` (main before waves 2-3) | main checkout `.proof-atlas` | %s | %s | %s | %s |" % (
-    sm["generated"], f(sm["counts"]["nodes"]), f(sm["bytes"]["bin"]), f(sm["bytes"]["binGz"])))
-w("| `13ef9987ec32` (wave-3 landing) | loop worktree `.proof-atlas` (gates6) | %s | %s | %s | %s |" % (
-    sw["generated"], f(sw["counts"]["nodes"]), f(sw["bytes"]["bin"]), f(sw["bytes"]["binGz"])))
+sb = src["builds"]
+w("| build | where | built from (manifest `sources.gitHead`) | generated | nodes | bin | stored .bin.gz |")
+w("|---|---|---|---|---|---|---|")
+w("| `39d4c5ba85c8` (main before waves 2-3) | main checkout `.proof-atlas` | `%s` | %s | %s | %s | %s |" % (
+    sb["main"]["sources"]["gitHead"][:9], sm["generated"], f(sm["counts"]["nodes"]), f(sm["bytes"]["bin"]),
+    f(sm["bytes"]["binGz"])))
+w("| `13ef9987ec32` (wave-3 landing) | loop worktree `.proof-atlas` (gates6) | `%s` | %s | %s | %s | %s |" % (
+    sb["w3"]["sources"]["gitHead"][:9], sw["generated"], f(sw["counts"]["nodes"]), f(sw["bytes"]["bin"]),
+    f(sw["bytes"]["binGz"])))
 w("")
 w("Both were copied byte for byte (sha256 in the receipt) to untracked scratch before measuring, because the")
 w("loop's next gate run overwrites its `.proof-atlas`. Decoded counts equal each manifest's counts (%s, %s),"
@@ -232,9 +237,19 @@ for r in m["added"][:8]:
 w("")
 w("## Pre-build estimate, calibrated")
 w("")
-w("`estimate --base d1e7780fc --head 2bba46ffd` (d1e7780fc is the last main commit before main's atlas was")
-w("built; the build's input tree is not recorded, so this pairing is an assumption) counts declarations with")
-w("the builder's own `KEYWORD_RE` after blanking comments, over `%s`:" % est["pathspec"])
+assert sb["main"]["sources"]["gitHead"].startswith(est["base"]) and sb["main"]["hash"] == est["budget"]["target"]
+assert sb["w3"]["leanFilesChangedFromGitHeadToEstimateHead"] == 0 and src["estimateHead"] == est["head"]
+w("`estimate --base %s --head %s` counts declarations with the builder's own `KEYWORD_RE`"
+  % (est["base"], est["head"]))
+w("after blanking comments, over `%s`. Both ends are recorded commits. Main's manifest records"
+  % est["pathspec"])
+w("`sources.gitHead` %s; the wave-3 manifest records %s, and %d `%s` files change from %s to %s"
+  % (sb["main"]["sources"]["gitHead"][:9], sb["w3"]["sources"]["gitHead"][:9],
+     sb["w3"]["leanFilesChangedFromGitHeadToEstimateHead"], src["pathspec"], sb["w3"]["sources"]["gitHead"][:9],
+     est["head"]))
+w("(%d change from %s to %s). Only whether each builder's working tree was clean is unrecorded."
+  % (sb["main"]["leanFilesChangedFromGitHeadToEstimateHead"], est["base"], est["head"]))
+w("")
 w("")
 w("- %d files, declaration delta %s (atlas declaration delta %s); %d `example` blocks seen and not counted;"
   % (len(est["files"]), "{:+,}".format(est["declarationDelta"]), "{:+,}".format(dl["counts"]["decls"]),
@@ -258,6 +273,19 @@ w("  The `local macro` tactic in AlphaFromElectronGMinus2 added no node. So nota
 w("  stated blind spot of the count, not a fixed surcharge.")
 w("- Without comment blanking the same regex counts 1,255 keyword lines in the 25 wave-3 files (docstrings and")
 w("  commented-out code), 11 more than the atlas holds.")
+bg, rate = est["budget"], est["bytes"][0]
+assert bg["target"] == "39d4c5ba85c8" and len(bg["after"]) == 1
+w("- Budget projection from main (`--budget-target` is the build at `--base`, before the delta): main's")
+w("  headroom %s B minus %s declarations × %s B per node (%s B) projects %s B of headroom after the"
+  % (f(bg["headroom"]), f(est["declarationDelta"]), rate["bytesPerNode"], f(rate["estimate"]),
+     f(bg["after"][0]["headroomAfter"])))
+w("  delta; the wave-3 build measures %s B. This check is in-sample: the rate comes from this same"
+  % f(sw["bytes"]["headroom"]))
+w("  transition, so the %d B gap tests only the declaration count (%s keywords against %s atlas"
+  % (bg["after"][0]["headroomAfter"] - sw["bytes"]["headroom"], f(est["declarationDelta"]),
+     f(dl["counts"]["decls"])))
+w("  declarations), not the rate. The first stored run of the estimate passed the wave-3 build as")
+w("  `--budget-target`, which subtracts the delta a second time from a build that already holds it.")
 w("")
 w("## Reproduce")
 w("")
@@ -270,7 +298,7 @@ w("    --zopfli-python $ZP --json")
 w("python3 $T marginal <w3 dir> --mode zlib+7z --jobs 6 --json            # also --mode zlib, producer")
 w("python3 $T marginal <w3 dir> --mode producer --zopfli-python $ZP --sections 'STRB+STRO,...' --jobs 6 --json")
 w("python3 $T estimate --base d1e7780fc --head 2bba46ffd --against <w3 dir> --measured <main dir> <w3 dir> \\")
-w("    --budget-target <w3 dir> --json")
+w("    --budget-target <main dir> --json")
 w("```")
 w("")
 w("## Limits")

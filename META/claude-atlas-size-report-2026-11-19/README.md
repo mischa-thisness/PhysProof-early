@@ -4,15 +4,16 @@ Session 1062, 2026-11-19. Measured numbers for Mischa's pending decision between
 budget and compressing harder. Nothing here recommends either, and nothing was changed: no budget,
 no compressor, no atlas script, no stored data. The numbers below are read by `tools/render-readme.py`
 from the JSON files beside this README, which `scripts/atlas-size-report.py` wrote. The exceptions are
-the gate-run table (`tools/gate-runs.py`, from the gate logs), the tool versions, the commit times
-quoted from `git log`, and the 1,255 raw keyword count (a receipt check).
+the gate-run table (`tools/gate-runs.py`, from the gate logs), the build-source commits
+(`tools/build-sources.py`, from each manifest, into `build-sources.json`), the tool versions, the commit
+times quoted from `git log`, and the 1,255 raw keyword count (a receipt check).
 
 ## Inputs
 
-| build | where | generated | nodes | bin | stored .bin.gz |
-|---|---|---|---|---|---|
-| `39d4c5ba85c8` (main before waves 2-3) | main checkout `.proof-atlas` | 2026-11-16T03:50:20.304600+00:00 | 38,878 | 4,938,572 | 943,305 |
-| `13ef9987ec32` (wave-3 landing) | loop worktree `.proof-atlas` (gates6) | 2026-11-19T06:04:15.041657+00:00 | 41,953 | 5,321,728 | 1,014,098 |
+| build | where | built from (manifest `sources.gitHead`) | generated | nodes | bin | stored .bin.gz |
+|---|---|---|---|---|---|---|
+| `39d4c5ba85c8` (main before waves 2-3) | main checkout `.proof-atlas` | `d1e7780fc` | 2026-11-16T03:50:20.304600+00:00 | 38,878 | 4,938,572 | 943,305 |
+| `13ef9987ec32` (wave-3 landing) | loop worktree `.proof-atlas` (gates6) | `ec9d45d7c` | 2026-11-19T06:04:15.041657+00:00 | 41,953 | 5,321,728 | 1,014,098 |
 
 Both were copied byte for byte (sha256 in the receipt) to untracked scratch before measuring, because the
 loop's next gate run overwrites its `.proof-atlas`. Decoded counts equal each manifest's counts (True, True),
@@ -164,9 +165,11 @@ Largest new modules by nodes:
 
 ## Pre-build estimate, calibrated
 
-`estimate --base d1e7780fc --head 2bba46ffd` (d1e7780fc is the last main commit before main's atlas was
-built; the build's input tree is not recorded, so this pairing is an assumption) counts declarations with
-the builder's own `KEYWORD_RE` after blanking comments, over `PhysProof/*.lean`:
+`estimate --base d1e7780fc --head 2bba46ffd` counts declarations with the builder's own `KEYWORD_RE`
+after blanking comments, over `PhysProof/*.lean`. Both ends are recorded commits. Main's manifest records
+`sources.gitHead` d1e7780fc; the wave-3 manifest records ec9d45d7c, and 0 `PhysProof/*.lean` files change from ec9d45d7c to 2bba46ffd
+(56 change from d1e7780fc to 2bba46ffd). Only whether each builder's working tree was clean is unrecorded.
+
 
 - 56 files, declaration delta +3,073 (atlas declaration delta +3,075); 306 `example` blocks seen and not counted;
   3 notation-like commands seen and not counted.
@@ -181,6 +184,12 @@ the builder's own `KEYWORD_RE` after blanking comments, over `PhysProof/*.lean`:
   stated blind spot of the count, not a fixed surcharge.
 - Without comment blanking the same regex counts 1,255 keyword lines in the 25 wave-3 files (docstrings and
   commented-out code), 11 more than the atlas holds.
+- Budget projection from main (`--budget-target` is the build at `--base`, before the delta): main's
+  headroom 105,271 B minus 3,073 declarations × 23.022 B per node (70,747 B) projects 34,524 B of headroom after the
+  delta; the wave-3 build measures 34,478 B. This check is in-sample: the rate comes from this same
+  transition, so the 46 B gap tests only the declaration count (3,073 keywords against 3,075 atlas
+  declarations), not the rate. The first stored run of the estimate passed the wave-3 build as
+  `--budget-target`, which subtracts the delta a second time from a build that already holds it.
 
 ## Reproduce
 
@@ -193,7 +202,7 @@ python3 $T delta <main dir> <w3 dir> --module-list wave3-modules.txt --reproduce
 python3 $T marginal <w3 dir> --mode zlib+7z --jobs 6 --json            # also --mode zlib, producer
 python3 $T marginal <w3 dir> --mode producer --zopfli-python $ZP --sections 'STRB+STRO,...' --jobs 6 --json
 python3 $T estimate --base d1e7780fc --head 2bba46ffd --against <w3 dir> --measured <main dir> <w3 dir> \
-    --budget-target <w3 dir> --json
+    --budget-target <main dir> --json
 ```
 
 ## Limits
