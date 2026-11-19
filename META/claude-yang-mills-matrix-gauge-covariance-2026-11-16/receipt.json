@@ -1,0 +1,422 @@
+{
+ "task": "claude-yang-mills-matrix-gauge-covariance-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/yang-mills-matrix-gauge-covariance-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/Classical/YangMillsMatrixGaugeCovariance.lean",
+   "sha256": "25db097f0c0d0c860e851bb1573984c6c6fa17713a23a86d4810e38a3fcb2729",
+   "lines": 936
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-yang-mills-matrix-gauge-covariance-2026-11-16 PhysProof/Physics/Classical/YangMillsMatrixGaugeCovariance.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; 55 assert_no_sorry and 55 assert_pure_kernel guards elaborate; #check output tail: h + Gν * h) - (g * b * h + Gν * h) * (g * a * h + Gμ * h)) ≠ g * (db - da + (a * b - b * a)) * h wrongSign_not_covariant : covariantDerivative ringBracket (wrongSignGaugeTransform rotFrame rotFrame_contDiff (constGaugeField 0)) (fun y ↦ rotFrame y * isx * star (rotFrame y)) 0 0 ≠ rotFrame 0 * covariantDerivative ringBracket (constGaugeField 0) (fun x ↦ isx) 0 0 * star (rotFrame 0)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-yang-mills-matrix-gauge-covariance-2026-11-16 PhysProof/Physics/Classical/YangMillsMatrixGaugeCovariance.lean --olean",
+   "exit_code": 0,
+   "output_tail": "olean written to the worker overlay for the axiom census and mutant files"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-yang-mills-matrix-gauge-covariance-2026-11-16 .scratch-work/Axioms.lean  (#print axioms for all 55 declarations; untracked scratch file)",
+   "exit_code": 0,
+   "output_tail": "55 declarations: 49 [propext, Classical.choice, Quot.sound]; 3 [propext] (fieldStrength_conj_core, covariant_conj_core, wrongSignCore); 3 no axioms (ringBracket, ringBracket_apply, ringBracket_eq_lie)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-yang-mills-matrix-gauge-covariance-2026-11-16 .scratch-work/Mutants.lean  (4 negative-control mutants; untracked scratch file)",
+   "exit_code": 1,
+   "output_tail": "4 errors, one per mutant, each an unsolved goal carrying the false claim's residue (see controls)"
+  },
+  {
+   "command": "python3 scripts/check-module-header.py --dir <copy of the module only> --json <scratch>",
+   "exit_code": 0,
+   "output_tail": "classification CONFORMING; sections title, one_line_answer, main_definitions, main_results, why_matters, where_breaks all present; provenance true"
+  }
+ ],
+ "axioms": {
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_conj_core": [
+   "propext"
+  ],
+  "PhysProof.YangMillsMatrixGauge.covariant_conj_core": [
+   "propext"
+  ],
+  "PhysProof.YangMillsMatrixGauge.ringBracket": [],
+  "PhysProof.YangMillsMatrixGauge.ringBracket_apply": [],
+  "PhysProof.YangMillsMatrixGauge.ringBracket_eq_lie": [],
+  "PhysProof.YangMillsMatrixGauge.fderiv_mul_apply_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.unitaryGaugeTransform": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.unitaryGaugeTransform_toFun": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.fderiv_star_of_unitary": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.fderiv_conj_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.fderiv_unitaryGaugeTransform_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_unitaryGaugeTransform": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.covariantDerivative_unitaryGauge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.matrixGaugeTransform": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.matrixGaugeTransform_toFun": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_matrixGaugeTransform": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.covariantDerivative_matrixGauge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.trace_fieldStrength_mul_gauge_invariant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.traceForm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.traceForm_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.yangMillsAction_matrixGauge_invariant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.constGaugeField": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_const": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.unitaryGaugeTransform_const": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.wrongSignGaugeTransform": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.wrongSignGaugeTransform_toFun": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.isx": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.isy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.isz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.isx_mem_specialUnitaryGroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.isx_mem_unitaryGroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.isx_isz_mem_su2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.su2Field": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_su2Field": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_su2_transform_eq_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_su2_transform_ne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.twoId": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.star_twoId": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.twoId_not_mem_unitaryGroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.not_covariant_without_unitarity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.twoId_transform_values": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.wrongSignCore": [
+   "propext"
+  ],
+  "PhysProof.YangMillsMatrixGauge.wrongSignCore_value": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.sign_mutant_core_fails": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.rotFrame": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.rotFrame_contDiff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.rotFrame_mem_specialUnitaryGroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.rotFrame_mem_unitaryGroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.rotFrame_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.rotFrame_nonconstant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.fderiv_rotFrame_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_rotFrame": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.covariantDerivative_rotFrame_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.wrongSign_covariantDerivative_value": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.YangMillsMatrixGauge.wrongSign_not_covariant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "fieldStrength_su2_transform_ne",
+   "kind": "kernel-checked non-degeneracy (theorem in module)",
+   "expected": "a constant SU(2) gauge g = i sigma_x moves F: F'_01 != F_01 for A_0 = i sigma_z, A_1 = i sigma_x",
+   "observed": "proved; F'_01 = -F_01 = !![0, 2; -2, 0] (fieldStrength_su2_transform_eq_neg, fieldStrength_su2Field); assert_pure_kernel passes"
+  },
+  {
+   "name": "not_covariant_without_unitarity",
+   "kind": "kernel-checked counterexample: drop unitarity (theorem in module)",
+   "expected": "for g = 2*1 (not unitary, twoId_not_mem_unitaryGroup) the law F' = g F g^H fails",
+   "observed": "proved; F'_01 = 16 F_01 and g F_01 g^H = 4 F_01 (twoId_transform_values); assert_pure_kernel passes"
+  },
+  {
+   "name": "sign_mutant_core_fails",
+   "kind": "kernel-checked counterexample: flip the inhomogeneous sign in the algebraic core (theorem in module)",
+   "expected": "the ring identity with A'' = g A h + (dg) h fails",
+   "observed": "proved at g = h = 1, A = 0, S = 0, d_mu g = i sigma_x, d_nu g = i sigma_y: value !![-4 I, 0; 0, 4 I] = -4 i sigma_z != 0 (wrongSignCore_value)"
+  },
+  {
+   "name": "wrongSign_not_covariant",
+   "kind": "kernel-checked counterexample: flip the sign at function level with an x-dependent SU(2) gauge (theorem in module)",
+   "expected": "for rotFrame x = diag(e^{i x0}, e^{-i x0}), A = 0, w = i sigma_x the wrong-sign transform violates D_{A''}(g w g^dag) = g (D w) g^dag",
+   "observed": "proved; wrong sign gives !![0, -4; 4, 0] at x = 0, mu = 0 (wrongSign_covariantDerivative_value); correct sign gives 0 (covariantDerivative_rotFrame_zero)"
+  },
+  {
+   "name": "mutant1_drop_hhg_in_core",
+   "kind": "tactic mutant (scratch Mutants.lean): fieldStrength_conj_core without h * g = 1, same proof script",
+   "expected": "fails because the identity is false without h g = 1",
+   "observed": "Mutants.lean:12:43: error: unsolved goals R : Type u_1 inst✝ : Ring R g h a b da db Gμ Gν S : R ⊢ g * (db * h) + (Gμ * (b * h) + (-1 • (g * (da * h)) + (-1 • (Gν * (a * h)) + (g * (a * (h * (g * (b * h)))) + (-1 • (Gμ * (h * (g * (b * h)))) + (-1 • (g * (b * (h * (g * (a * h))))) + Gν * (h * (g * (a * h))))))))) = g * (db * h) + (-1 • (g * (da * h)) + (g * (a * (b * h)) + -1 • (g * (b * (a * h)))))"
+  },
+  {
+   "name": "mutant2_wrong_sign_core",
+   "kind": "tactic mutant (scratch Mutants.lean): wrongSignCore = g (...) h with h * g = 1, same proof script",
+   "expected": "fails because the wrong-sign identity is false",
+   "observed": "Mutants.lean:18:81: error: unsolved goals R : Type u_1 inst✝ : Ring R g h a b da db Gμ Gν S : R hhg : h * g = 1 e : ∀ (X : R), h * (g * X) = X ⊢ -2 • (g * (b * (h * (Gμ * h)))) + (g * (db * h) + (2 • (Gμ * (b * h)) + (-2 • (Gν * (h * (Gμ * h))) + (2 • (g * (a * (h * (Gν * h)))) + (-1 • (g * (da * h)) + (-2 • (Gν * (a * h)) + (2 • (Gμ * (h * (Gν * h))) + (g * (a * (b * h)) + -1 • (g * (b * (a * h))))))))))) = g * (db * h) + (-1 • (g * (da * h)) + (g * (a * (b * h)) + -1 • (g * (b * (a * h))))) .scratch-work/"
+  },
+  {
+   "name": "mutant3_naive_invariance",
+   "kind": "tactic mutant (scratch Mutants.lean): F' = F for g = i sigma_x on su2Field",
+   "expected": "fails: entries (0,1) and (1,0) differ by sign",
+   "observed": "Mutants.lean:27:60: error: unsolved goals case «0».«1» x : Fin 4 → ℝ ⊢ False case «1».«0» x : Fin 4 → ℝ ⊢ False .scratch-work/"
+  },
+  {
+   "name": "mutant4_nonunitary_covariance",
+   "kind": "tactic mutant (scratch Mutants.lean): F' = g F g^H for g = 2*1",
+   "expected": "fails: 16 F vs 4 F",
+   "observed": "Mutants.lean:35:77: error: unsolved goals case «0».«1» ⊢ False case «1».«0» ⊢ False"
+  }
+ ],
+ "declarations": [
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_conj_core",
+  "PhysProof.YangMillsMatrixGauge.covariant_conj_core",
+  "PhysProof.YangMillsMatrixGauge.ringBracket",
+  "PhysProof.YangMillsMatrixGauge.ringBracket_apply",
+  "PhysProof.YangMillsMatrixGauge.ringBracket_eq_lie",
+  "PhysProof.YangMillsMatrixGauge.fderiv_mul_apply_eq",
+  "PhysProof.YangMillsMatrixGauge.unitaryGaugeTransform",
+  "PhysProof.YangMillsMatrixGauge.unitaryGaugeTransform_toFun",
+  "PhysProof.YangMillsMatrixGauge.fderiv_star_of_unitary",
+  "PhysProof.YangMillsMatrixGauge.fderiv_conj_apply",
+  "PhysProof.YangMillsMatrixGauge.fderiv_unitaryGaugeTransform_apply",
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_unitaryGaugeTransform",
+  "PhysProof.YangMillsMatrixGauge.covariantDerivative_unitaryGauge",
+  "PhysProof.YangMillsMatrixGauge.matrixGaugeTransform",
+  "PhysProof.YangMillsMatrixGauge.matrixGaugeTransform_toFun",
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_matrixGaugeTransform",
+  "PhysProof.YangMillsMatrixGauge.covariantDerivative_matrixGauge",
+  "PhysProof.YangMillsMatrixGauge.trace_fieldStrength_mul_gauge_invariant",
+  "PhysProof.YangMillsMatrixGauge.traceForm",
+  "PhysProof.YangMillsMatrixGauge.traceForm_apply",
+  "PhysProof.YangMillsMatrixGauge.yangMillsAction_matrixGauge_invariant",
+  "PhysProof.YangMillsMatrixGauge.constGaugeField",
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_const",
+  "PhysProof.YangMillsMatrixGauge.unitaryGaugeTransform_const",
+  "PhysProof.YangMillsMatrixGauge.wrongSignGaugeTransform",
+  "PhysProof.YangMillsMatrixGauge.wrongSignGaugeTransform_toFun",
+  "PhysProof.YangMillsMatrixGauge.isx",
+  "PhysProof.YangMillsMatrixGauge.isy",
+  "PhysProof.YangMillsMatrixGauge.isz",
+  "PhysProof.YangMillsMatrixGauge.isx_mem_specialUnitaryGroup",
+  "PhysProof.YangMillsMatrixGauge.isx_mem_unitaryGroup",
+  "PhysProof.YangMillsMatrixGauge.isx_isz_mem_su2",
+  "PhysProof.YangMillsMatrixGauge.su2Field",
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_su2Field",
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_su2_transform_eq_neg",
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_su2_transform_ne",
+  "PhysProof.YangMillsMatrixGauge.twoId",
+  "PhysProof.YangMillsMatrixGauge.star_twoId",
+  "PhysProof.YangMillsMatrixGauge.twoId_not_mem_unitaryGroup",
+  "PhysProof.YangMillsMatrixGauge.not_covariant_without_unitarity",
+  "PhysProof.YangMillsMatrixGauge.twoId_transform_values",
+  "PhysProof.YangMillsMatrixGauge.wrongSignCore",
+  "PhysProof.YangMillsMatrixGauge.wrongSignCore_value",
+  "PhysProof.YangMillsMatrixGauge.sign_mutant_core_fails",
+  "PhysProof.YangMillsMatrixGauge.rotFrame",
+  "PhysProof.YangMillsMatrixGauge.rotFrame_contDiff",
+  "PhysProof.YangMillsMatrixGauge.rotFrame_mem_specialUnitaryGroup",
+  "PhysProof.YangMillsMatrixGauge.rotFrame_mem_unitaryGroup",
+  "PhysProof.YangMillsMatrixGauge.rotFrame_zero",
+  "PhysProof.YangMillsMatrixGauge.rotFrame_nonconstant",
+  "PhysProof.YangMillsMatrixGauge.fderiv_rotFrame_zero",
+  "PhysProof.YangMillsMatrixGauge.fieldStrength_rotFrame",
+  "PhysProof.YangMillsMatrixGauge.covariantDerivative_rotFrame_zero",
+  "PhysProof.YangMillsMatrixGauge.wrongSign_covariantDerivative_value",
+  "PhysProof.YangMillsMatrixGauge.wrongSign_not_covariant"
+ ],
+ "root_import": "PhysProof.Physics.Classical.YangMillsMatrixGaugeCovariance",
+ "limitations": [
+  "Gauge functions must be ContDiff R top, which in current Mathlib is analytic (omega), because GaugeField.smooth demands that order; C-infinity bump-function gauges are not covered.",
+  "Flat R^4, a single global trivialisation; no principal bundle, patching or global topology.",
+  "GaugeField (Matrix (Fin n) (Fin n) C) allows all of gl(n, C); preservation of u(n) or su(n) by the transformation is not stated in this module.",
+  "Matrix theorems are stated under the scoped L2-operator norm instance (open scoped Matrix.Norms.L2Operator); callers using another matrix norm instance cannot apply them verbatim (the generic normed-star-algebra theorems remain available).",
+  "The older fieldStrength_gauge_covariant and yangMillsAction_gauge_invariant (trivial-only AdjointRep) are untouched; relabelling them is Mischa's call.",
+  "yangMillsAction_matrixGauge_invariant says nothing about finiteness of the action; it equates the two Bochner integrals because the integrands agree pointwise.",
+  "Not stated: the group-action (composition) law of gauge transformations, covariance of fundamental-representation matter fields, and existence of x-dependent gauges beyond the explicit rotFrame.",
+  "The covariantDerivative law assumes w differentiable at x; no mutant for dropping that hypothesis is included (if w is not differentiable at x, both fderiv terms vanish and the residual terms do not cancel in general).",
+  "The sign mutant for the field-strength law is at the level of the algebraic core (sign_mutant_core_fails); the function-level sign mutant (wrongSign_not_covariant) is for the covariant-derivative law only. No function-level field-strength sign mutant is included."
+ ],
+ "uncertainty": "Low for the kernel content: every declaration is checked against main's build at base d1e7780fc and guarded by assert_pure_kernel. The integrator still has to add the root import and regenerate any omnibus; the glossary/module registries (dashboard data) are not touched by this worker and may need the new module registered. Physical-interpretation sentences (energy density, unobservable colour frame) are cited physics, not kernel content.",
+ "events_emitted": 9
+}

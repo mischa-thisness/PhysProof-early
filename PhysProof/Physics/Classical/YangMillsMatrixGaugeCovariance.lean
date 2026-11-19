@@ -135,7 +135,8 @@ The algebraic hinge is isolated as two ring identities, `fieldStrength_conj_core
 * `sign_mutant_core_fails`: with the inhomogeneous term `+ (∂g) g†`, the ring identity
   behind result 2 fails at `g = 1`, `A = 0`, `∂_μ g = iσ_x`, `∂_ν g = iσ_y`: the
   expansion equals `2[iσ_x, iσ_y] = −4iσ_z ≠ 0` (`wrongSignCore_value`).
-* `wrongSign_not_covariant`: the same sign flip at function level. For the
+* `wrongSign_not_covariant`: the same sign flip at function level, tested on the
+  covariant-derivative law (result 3). For the
   `x`-dependent analytic `SU(2)` frame `rotFrame x = diag(e^{ix₀}, e^{−ix₀})`
   (`rotFrame_contDiff`, `rotFrame_mem_specialUnitaryGroup`, `rotFrame_nonconstant`),
   `A = 0` and `ω = iσ_x`, the wrong-sign transform `wrongSignGaugeTransform` gives
@@ -655,9 +656,9 @@ theorem wrongSignCore_value :
 `A'' = g A g† + (∂g) g†` the product-rule expansion of `F[A'']` no longer reduces to
 `g F g†`: at `g = g† = 1`, `A = 0`, `∂_μ g = iσ_x`, `∂_ν g = iσ_y` (an anti-Hermitian
 pair, as derivatives of a unitary path through `1` must be) it is
-`2 [iσ_x, iσ_y] = −4iσ_z ≠ 0` (`wrongSignCore_value`). The function-level counterpart,
-with an `x`-dependent `SU(2)` gauge function and the in-tree `covariantDerivative`, is
-`wrongSign_not_covariant`. -/
+`2 [iσ_x, iσ_y] = −4iσ_z ≠ 0` (`wrongSignCore_value`). A function-level sign mutant,
+for the covariant-derivative law with an `x`-dependent `SU(2)` gauge function, is
+`wrongSign_not_covariant`; no function-level field-strength sign mutant is included. -/
 theorem sign_mutant_core_fails :
     ∃ g h a b da db Gμ Gν S : Matrix (Fin 2) (Fin 2) ℂ, h * g = 1 ∧
       (g * b * (-(h * Gμ * h)) + (g * db + Gμ * b) * h + (Gν * (-(h * Gμ * h)) + S * h)) -
