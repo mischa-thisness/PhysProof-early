@@ -488,5 +488,21 @@ assert_pure_kernel conclusion_not_entails_any_fieldLaw
 #print axioms freeTwist_has_fieldLaw_iff
 #print axioms flip_no_fieldLaw
 #print axioms conclusion_not_entails_any_fieldLaw
+#print axioms freeTwist
+#print axioms freeTwist_apply
+#print axioms onePt
+#print axioms onePt_eq_creation
+#print axioms inner_vacuum_onePt
+#print axioms norm_onePt
+#print axioms operator_onePt
+#print axioms exists_onePt_reflect_ne_zero
+#print axioms circle_exp_pi
+#print axioms annihilation_creation_creation_vacuum
+#print axioms creation_vacuum_inj
+#print axioms creation_creation_vacuum_ne_zero
+#print axioms segalField_sq_vacuum
+#print axioms two_particle_projection
+#print axioms fieldMap_mk_congr
+#print axioms free_fieldMap_apply
 
 end PhysProof.S1062CPT.FreeField

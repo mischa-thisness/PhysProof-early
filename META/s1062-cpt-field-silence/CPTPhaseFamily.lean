@@ -516,6 +516,18 @@ assert_pure_kernel fieldMap_at_fixed_vacuum
 assert_pure_kernel twist_fieldLaw_iff
 assert_pure_kernel exists_not_vacuum_multiple_of_involutive
 assert_pure_kernel conclusion_not_entails_fieldLaw_of_witness
+assert_pure_kernel vacPhase
+assert_pure_kernel cpt_map_add
+assert_pure_kernel cpt_map_smul
+assert_pure_kernel cpt_map_sub
+assert_pure_kernel line_inner_one
+assert_pure_kernel conjCPT_one
+assert_pure_kernel vacPhase_line
+assert_pure_kernel CPTConclusion
+assert_pure_kernel qftTwist_apply
+assert_pure_kernel qftTwist_one_apply
+assert_pure_kernel vacPhase_mem_domain
+assert_pure_kernel FieldLaw
 
 #print axioms twist
 #print axioms twist_conclusion
@@ -533,6 +545,37 @@ assert_pure_kernel conclusion_not_entails_fieldLaw_of_witness
 #print axioms cpt_theorem_unconditional_shape
 #print axioms cpt_implies_equal_masses_unconditional_shape
 #print axioms antiunitary_axiom_shape
+#print axioms vacPhase
+#print axioms vacPhase_apply
+#print axioms vacPhase_exp
+#print axioms inner_vacPhase
+#print axioms vacPhase_vacuum
+#print axioms vacPhase_comp
+#print axioms vacPhase_one
+#print axioms vacPhase_unitary
+#print axioms vacPhase_comm
+#print axioms cpt_map_add
+#print axioms cpt_map_smul
+#print axioms cpt_map_sub
+#print axioms cpt_conj_vacPhase
+#print axioms circle_conj_mul
+#print axioms twist_apply
+#print axioms twist_one_apply
+#print axioms conjCPT
+#print axioms line_inner_one
+#print axioms conjCPT_one
+#print axioms vacPhase_line
+#print axioms line_twists_coincide
+#print axioms CPTConclusion
+#print axioms property_iff
+#print axioms vacuum_inner_self
+#print axioms qftTwist
+#print axioms qftTwist_apply
+#print axioms qftTwist_one_apply
+#print axioms vacPhase_mem_domain
+#print axioms exists_orthogonal_of_isNontrivial
+#print axioms FieldLaw
+#print axioms fieldMap_at_fixed_vacuum
 -- For comparison: the in-tree carriers of the conclusion name the project axioms.
 #print axioms jost_cpt_theorem
 
