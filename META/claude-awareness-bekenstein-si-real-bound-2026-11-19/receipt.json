@@ -1,0 +1,193 @@
+{
+ "task": "claude-awareness-bekenstein-si-real-bound-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/awareness-bekenstein-si-real-bound-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "module_commit": "a537404a854737fa88492f8e046dabd69af1e626",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Foundations/Awareness/ThermoBekensteinSI.lean",
+   "sha256": "230e04f62a5a7c608a9ad78c92b7bdb107cd15ca4b953999514fd7da4f99c922",
+   "lines": 440
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-bekenstein-si-real-bound-2026-11-19 PhysProof/Foundations/Awareness/ThermoBekensteinSI.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.Awareness.WithinBekenstein.real_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Awareness.bfThermo_bekenstein_real' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Awareness.bekensteinCoef_roundedUp_not_lb' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Awareness.real_bound_needs_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Awareness.superBekenstein_fails_real' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Awareness.slackBand_real_not_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "note": "No warnings or errors in the full output (19 lines: 3 #check outputs, 13 #print axioms lines). assert_no_sorry and assert_pure_kernel guards on all 13 theorems elaborated silently."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-bekenstein-si-real-bound-2026-11-19 PhysProof/Foundations/Awareness/ThermoBekensteinSI.lean --olean",
+   "exit_code": 0,
+   "output_tail": "(olean written to the worker overlay so the mutant file could import the module)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-bekenstein-si-real-bound-2026-11-19 .scratch-work/BekMutants.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/BekMutants.lean:8:2: error: linarith failed to find a contradiction\n.scratch-work/BekMutants.lean:17:2: error: linarith failed to find a contradiction\n.scratch-work/BekMutants.lean:32:2: error: linarith failed to find a contradiction\n.scratch-work/BekMutants.lean:47:2: error: linarith failed to find a contradiction",
+   "note": "Expected failure: four planted mutants, each failing at linarith on the arithmetic, not on a type error. Scratch file is untracked and not committed."
+  },
+  {
+   "command": "git push -u origin claude/awareness-bekenstein-si-real-bound-2026-11-19",
+   "exit_code": 0,
+   "output_tail": "* [new branch] claude/awareness-bekenstein-si-real-bound-2026-11-19 -> claude/awareness-bekenstein-si-real-bound-2026-11-19 (pushed module commit a537404a8; receipt commit pushed after)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.Awareness.reducedPlanckJouleSeconds_eq_h_SI": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.bekensteinCoefReal_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.bekenstein_bits_eq_coef": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.bekensteinCoefReal_gt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.bekensteinCoefReal_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.bekensteinCoef_lb_le_real": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.bekensteinCoefReal_lt_lb_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.WithinBekenstein.real_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.bfThermo_bekenstein_real": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.bekensteinCoef_roundedUp_not_lb": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.real_bound_needs_positivity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.superBekenstein_fails_real": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Awareness.slackBand_real_not_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "PhysProof.Awareness.bekensteinCoef_roundedUp_not_lb",
+   "kind": "kernel negation theorem (bracket direction)",
+   "expected": "proved: 2.6e43 is NOT <= 2pi c/(hbar ln2), so a coefficient rounded up would not be a lower bracket",
+   "observed": "proved; axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "PhysProof.Awareness.real_bound_needs_positivity",
+   "kind": "kernel counterexample (hypothesis does work)",
+   "expected": "proved: the lift without 0<M, 0<R is false; counterexample s=-2.55e43, M=-1, R=1",
+   "observed": "proved; axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "PhysProof.Awareness.superBekenstein_fails_real",
+   "kind": "kernel negation theorem (real bound has teeth)",
+   "expected": "proved: a 3e42-bit claim for 1 kg, 0.1 m violates storedBits <= 2pi R (M c^2)/(hbar c ln2)",
+   "observed": "proved; axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "PhysProof.Awareness.slackBand_real_not_bracket",
+   "kind": "kernel theorem (converse fails on one concrete dossier)",
+   "expected": "proved: a 2.575e42-bit claim for 1 kg, 0.1 m satisfies the real bound but not WithinBekenstein",
+   "observed": "proved; axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "mutant M1 (scratch): (26*10^42 : R) <= bekensteinCoefReal with the lower-bracket proof script",
+   "kind": "planted mutant, false claim",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction (h : 25767 * 10 ^ 39 < bekensteinCoefReal, a : bekensteinCoefReal < 26 * 10 ^ 42). The claim is refuted in-module by bekensteinCoef_roundedUp_not_lb."
+  },
+  {
+   "name": "mutant M2 (scratch): WithinBekenstein.real_bound with 0<M, 0<R dropped",
+   "kind": "planted mutant, dropped hypothesis",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction. The claim is refuted in-module by real_bound_needs_positivity."
+  },
+  {
+   "name": "mutant M3 (scratch): bekensteinCoefReal <= stored 2.5e43 (flipped inequality)",
+   "kind": "planted mutant, flipped inequality",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction. The claim is refuted in-module by the inline example stored < bekensteinCoefReal."
+  },
+  {
+   "name": "mutant M4 (scratch): stored 2.5e43 <= bekensteinCoefReal proved from Mathlib's coarse 3 < pi",
+   "kind": "proof-strength control (statement TRUE; hypothesis too weak)",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction. Not a false claim: the statement is bekensteinCoef_lb_le_real, which holds. The failure shows the pi bracket's precision is load-bearing; in-module examples prove 4*3^2*c/(h*ln2_ub) < 2.5e43 and 2.5e43 <= 4*3.0944^2*c/(h*ln2_ub)."
+  }
+ ],
+ "declarations": [
+  "PhysProof.Awareness.c_SI",
+  "PhysProof.Awareness.h_SI",
+  "PhysProof.Awareness.reducedPlanckJouleSeconds_eq_h_SI",
+  "PhysProof.Awareness.bekensteinCoefReal",
+  "PhysProof.Awareness.bekensteinCoefReal_eq",
+  "PhysProof.Awareness.bekenstein_bits_eq_coef",
+  "PhysProof.Awareness.bekensteinCoefReal_gt",
+  "PhysProof.Awareness.bekensteinCoefReal_lt",
+  "PhysProof.Awareness.bekensteinCoef_lb_le_real",
+  "PhysProof.Awareness.bekensteinCoefReal_lt_lb_mul",
+  "PhysProof.Awareness.WithinBekenstein.real_bound",
+  "PhysProof.Awareness.bfThermo_bekenstein_real",
+  "PhysProof.Awareness.bekensteinCoef_roundedUp_not_lb",
+  "PhysProof.Awareness.real_bound_needs_positivity",
+  "PhysProof.Awareness.superBekensteinAccounting",
+  "PhysProof.Awareness.superBekenstein_fails_real",
+  "PhysProof.Awareness.slackBandAccounting",
+  "PhysProof.Awareness.slackBand_real_not_bracket"
+ ],
+ "root_import": "PhysProof.Foundations.Awareness.ThermoBekensteinSI",
+ "premise_verification": [
+  "Thermo.lean:141 bekensteinCoef_lb_bits_per_kg_m := 25 * 10 ^ 42 confirmed, derivation docstring-only (quotes rounded decimal hbar 1.054571817e-34).",
+  "Numeric check before Lean: 4 pi^2 c/(h ln2) = 2.57691e43 with exact c, h; with pi > 3.141592 and ln2 < 0.6931471808 the lower bound is 2.57691e43; a lower pi bracket above 3.0944 suffices, so Mathlib's 3 < pi does not.",
+  "In-tree grep: no existing real-valued SI Bekenstein theorem. Physics/Quantum/BekensteinBound.lean has the natural-units bekensteinBound R E = 2 pi R E (positivity, monotonicity only). PhysProof.Axioms.reducedPlanckJouleSeconds (MathLibDebt.lean:1971) already defines hbar = h/(2pi) with exact h; reused instead of a second hbar. MathLibDebt has no live axiom declarations. SI c and h exist as Q only in Validation modules (MuonicHydrogenProtonRadius), which a Foundations module should not import, so c_SI and h_SI are defined here under the names the item specified."
+ ],
+ "limitations": [
+  "Physics boundary: the kernel proves arithmetic about declared numbers and exact SI constants. That physical systems obey Bekenstein's bound S <= 2 pi k R E/(hbar c) is cited (Bekenstein 1981, as in Physics/Quantum/BekensteinBound.lean), not derived. The dossier's fidelity to a real machine is empirical, as in Thermo.lean.",
+  "E = Mc^2 reads ThermoAccounting.mass_kg as the mass of the total mass-energy (that field's stated meaning); nothing checks that meaning against a device.",
+  "No formal bridge to the natural-units bekensteinBound of Physics/Quantum/BekensteinBound.lean: importing it would pull DigitalPhysicsBootstrap (spectral measure, Bell theorem). The module header says so.",
+  "The module imports PhysProof.Axioms.MathLibDebt (zero live axioms, but a heavier import closure: measure theory and tensor-product modules) to reuse reducedPlanckJouleSeconds.",
+  "Not done (outside owned paths): Thermo.lean's docstring on bekensteinCoef_lb_bits_per_kg_m still quotes the rounded decimal hbar and says the derivation is in the docstring; it could now cite bekensteinCoef_lb_le_real. docs/pillar-criteria.json still lists full Landauer/Bekenstein bounds as intended-witness future work. Validation/SolarComputeTest.lean:541-570 uses the same coefficient for the Sun; no Sun corollary is added here.",
+  "The pre-commit sorry-db-guard printed a diagnosis-only WARN on the module commit (the .sorry-db is integrator-owned and was not touched; the module contains no sorry token)."
+ ],
+ "uncertainty": "Low for the mathematics: every theorem is kernel-checked with clean axioms, and the numeric brackets have margins of about 3e-5 relative (upper) and 1e-4 relative (lower 2.5767e43 vs true 2.57691e43), well above rounding. Medium for the physical reading: the Bekenstein bound's applicability (weakly self-gravitating, E as total energy) is the cited physics, not checked here.",
+ "events_emitted": 9
+}
