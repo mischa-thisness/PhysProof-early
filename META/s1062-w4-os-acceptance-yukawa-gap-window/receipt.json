@@ -1,0 +1,258 @@
+{
+ "task": "claude-w4-os-acceptance-yukawa-gap-window-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/w4-os-acceptance-yukawa-gap-window-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "informs_decision": "s920-ostheory-test-function-restatement (repair project os-test-functions, docs/STATEMENT-REPAIRS.md section 2, acceptance item 2)",
+ "kind": "META evidence (no in-tree statement, axiom, sorry or count change)",
+ "files": [
+  {
+   "path": "META/s1062-w4-os-acceptance-yukawa-gap-window/YukawaGapWindow.lean",
+   "sha256": "894772b913fe8e60b52e52060a8e87b7aeafff1a59934ecc1d1f03b0fd842606",
+   "lines": 282
+  },
+  {
+   "path": "META/s1062-w4-os-acceptance-yukawa-gap-window/README.md",
+   "sha256": "59d842eeb4e701975f73168b40131cd3648455d2a301ab871bce00d7b793e7c6",
+   "lines": 148
+  },
+  {
+   "path": "META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M1TopRateRefused.lean",
+   "sha256": "48308f69f3fa490d16a841d112f633b5050e8862f7885308eaff9d53a0011c83",
+   "lines": 16
+  },
+  {
+   "path": "META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M1TopRateRefusedTwin.lean",
+   "sha256": "7932b06270cfd0f226798f59622f5065e862fc3a2c77144d1a7b53a78573ffa0",
+   "lines": 14
+  },
+  {
+   "path": "META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M2RateAboveMass.lean",
+   "sha256": "cd17a131e570e8c812238b71b732e7b4ad59a2e96c853c25d80919ad11c1eb72",
+   "lines": 14
+  },
+  {
+   "path": "META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M2RateAboveMassTwin.lean",
+   "sha256": "8155dfac1fa82e12bbcfcbf149ab847e243b72fd2550e82b8652686c4a3a9a4d",
+   "lines": 13
+  },
+  {
+   "path": "META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M3LevelAtMass.lean",
+   "sha256": "ec866821f2e5285d694320a714c85bd94f7520745ef5041c788cb0596d079f8a",
+   "lines": 18
+  },
+  {
+   "path": "META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M3LevelAtMassTwin.lean",
+   "sha256": "ac81628a49706a2fde4c0ccd7fcbc4b6af587662bd1563cd0244fa3f55b30606",
+   "lines": 14
+  },
+  {
+   "path": "META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M4MassParameterMatch.lean",
+   "sha256": "6ef17afbd07709b9de45f8a96c786c6e456709a21087fbf6ce9479665f0d75ab",
+   "lines": 20
+  },
+  {
+   "path": "META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M4MassParameterMatchTwin.lean",
+   "sha256": "29d0cc040c4dc17ce93bb95ea1540a9c4cdafe22206f46bb276f8883feab873e",
+   "lines": 18
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-os-acceptance-yukawa-gap-window-2026-11-19 META/s1062-w4-os-acceptance-yukawa-gap-window/YukawaGapWindow.lean --olean",
+   "exit_code": 0,
+   "output_tail": "@PhysProof.S1062YukawaGapWindow.yukawa_massGapHypotheses_iff : ∀ {M : ℝ} (hM : 0 < M) (m' : ℝ), PhysProof.Physics.QFT.Axioms.SchwartzOSMassGapHypotheses (PhysProof.Physics.QFT.Axioms.yukawaSchwartzTwoPoint M hM) m' ↔ 0 < m' ∧ m' ≤ M PhysProof.S1062YukawaGapWindow.positive_rate_alone_insufficient : ∃ T Δ₀, 0 < Δ₀ ∧ PhysProof.Physics.QFT.Axioms.SchwartzOSMassGapHypotheses T Δ₀ ∧ ∀ (Δ : ℝ), Δ₀ < Δ → ¬PhysProof.Physics.QFT.Axioms.SchwartzOSMassGapHypotheses T Δ PhysProof.S1062YukawaGapWindow.yukawa_gapWindow_eq_freeWightman : ∀ (m : ℝ) (hm : 0 < m) (Δ : ℝ), PhysProof.Physics.QFT.Axioms.SchwartzOSMassGapHypotheses (PhysProof.Physics.QFT.Axioms.yukawaSchwartzTwoPoint (2 * Real.pi * m) ⋯) Δ ↔ (PhysProof.WightmanTie.freeWightman m hm).hasMassGap Δ 'PhysProof.S1062YukawaGapWindow.yukawa_massGapHypotheses_iff' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.S1062YukawaGapWindow.positive_rate_alone_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.S1062YukawaGapWindow.yukawa_gapWindow_eq_freeWightman' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "note": "Re-run in the review round (2026-11-19, after the docstring and header edits): exit 0, no warning lines."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-os-acceptance-yukawa-gap-window-2026-11-19 META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M1TopRateRefused.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M1TopRateRefused.lean:14:80: error: unsolved goals ⊢ False",
+   "rerun_review_round": "exit 1: META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M1TopRateRefused.lean:14:80: error: unsolved goals ⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-os-acceptance-yukawa-gap-window-2026-11-19 META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M1TopRateRefusedTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output: elaborated without error or warning)",
+   "rerun_review_round": "exit 0: no output"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-os-acceptance-yukawa-gap-window-2026-11-19 META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M2RateAboveMass.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M2RateAboveMass.lean:14:59: error: unsolved goals ⊢ False",
+   "rerun_review_round": "exit 1: META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M2RateAboveMass.lean:14:59: error: unsolved goals ⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-os-acceptance-yukawa-gap-window-2026-11-19 META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M2RateAboveMassTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output: elaborated without error or warning)",
+   "rerun_review_round": "exit 0: no output"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-os-acceptance-yukawa-gap-window-2026-11-19 META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M3LevelAtMass.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M3LevelAtMass.lean:18:35: error: unsolved goals ⊢ False",
+   "rerun_review_round": "exit 1: META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M3LevelAtMass.lean:18:35: error: unsolved goals ⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-os-acceptance-yukawa-gap-window-2026-11-19 META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M3LevelAtMassTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output: elaborated without error or warning)",
+   "rerun_review_round": "exit 0: no output"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-os-acceptance-yukawa-gap-window-2026-11-19 META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M4MassParameterMatch.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M4MassParameterMatch.lean:20:52: error: linarith failed to find a contradiction Δ : ℝ h1 : 0 < Δ h2 : Δ ≤ 2 * Real.pi * 1 a✝ : 1 < Δ ⊢ False failed",
+   "rerun_review_round": "exit 1: Δ : ℝ h1 : 0 < Δ h2 : Δ ≤ 2 * Real.pi * 1 a✝ : 1 < Δ ⊢ False failed"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-os-acceptance-yukawa-gap-window-2026-11-19 META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M4MassParameterMatchTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output: elaborated without error or warning)",
+   "rerun_review_round": "exit 0: no output"
+  }
+ ],
+ "axioms": {
+  "PhysProof.S1062YukawaGapWindow.yukawa_massGapHypotheses_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062YukawaGapWindow.positive_rate_alone_insufficient": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062YukawaGapWindow.yukawa_gapWindow_eq_freeWightman": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "assert_pure_kernel_guards": [
+  "PhysProof.S1062YukawaGapWindow.yukawa_massGapHypotheses_iff",
+  "PhysProof.S1062YukawaGapWindow.positive_rate_alone_insufficient",
+  "PhysProof.S1062YukawaGapWindow.yukawa_gapWindow_eq_freeWightman"
+ ],
+ "controls": [
+  {
+   "name": "M1TopRateRefused",
+   "kind": "mutant (strict window: refuse the top rate M = 1)",
+   "expected": "fail",
+   "observed": "exit 1: META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M1TopRateRefused.lean:14:80: error: unsolved goals ⊢ False (after rw by the window theorem, norm_num reduces not (0 < 1 and 1 <= 1) to False)"
+  },
+  {
+   "name": "M1TopRateRefusedTwin",
+   "kind": "twin (same script at rate 2 > M)",
+   "expected": "pass",
+   "observed": "exit 0: no output"
+  },
+  {
+   "name": "M2RateAboveMass",
+   "kind": "mutant (positive rate suffices: admit rate 2 at mass 1)",
+   "expected": "fail",
+   "observed": "exit 1: META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M2RateAboveMass.lean:14:59: error: unsolved goals ⊢ False (column 59 is the second `by norm_num`, the side condition 2 <= 1)"
+  },
+  {
+   "name": "M2RateAboveMassTwin",
+   "kind": "twin (same term at rate 1/2)",
+   "expected": "pass",
+   "observed": "exit 0: no output"
+  },
+  {
+   "name": "M3LevelAtMass",
+   "kind": "mutant (spectral weight below the level M itself; the set {w_M < M} is empty by le_yukawaDispersion)",
+   "expected": "fail",
+   "observed": "exit 1: META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M3LevelAtMass.lean:18:35: error: unsolved goals ⊢ False (column 35 is `by norm_num` for 1 < 1)"
+  },
+  {
+   "name": "M3LevelAtMassTwin",
+   "kind": "twin (level 2 > M = 1)",
+   "expected": "pass",
+   "observed": "exit 0: no output"
+  },
+  {
+   "name": "M4MassParameterMatch",
+   "kind": "mutant (Euclidean window at Yukawa mass 1 equals the gap window of freeWightman 1, whose gap is 2*pi)",
+   "expected": "fail",
+   "observed": "exit 1: META/s1062-w4-os-acceptance-yukawa-gap-window/controls/M4MassParameterMatch.lean:20:52: error: linarith failed to find a contradiction Δ : ℝ h1 : 0 < Δ h2 : Δ ≤ 2 * Real.pi * 1 a✝ : 1 < Δ ⊢ False failed"
+  },
+  {
+   "name": "M4MassParameterMatchTwin",
+   "kind": "twin (same script at Yukawa mass 2*pi*1)",
+   "expected": "pass",
+   "observed": "exit 0: no output"
+  },
+  {
+   "name": "in-file kernel refutations (YukawaGapWindow.lean, example \"Item 2, mutants\")",
+   "kind": "naive variants proved false in the kernel",
+   "expected": "compile",
+   "observed": "compiled (main check exit 0): on the Yukawa input at mass 1 the legacy shape (<-> 0 < m') and the strict window (m' < 1) are false; over all inputs, \"a gapped T is gapped at every positive rate\" is false"
+  }
+ ],
+ "declarations": [
+  "PhysProof.S1062YukawaGapWindow.yukawa_massGapHypotheses_iff (theorem): for hM : 0 < M and every real m', SchwartzOSMassGapHypotheses (yukawaSchwartzTwoPoint M hM) m' <-> 0 < m' /\\ m' <= M",
+  "PhysProof.S1062YukawaGapWindow.positive_rate_alone_insufficient (theorem): exists T D0, 0 < D0 /\\ SchwartzOSMassGapHypotheses T D0 /\\ forall D, D0 < D -> not SchwartzOSMassGapHypotheses T D (witness: Yukawa mass 1, D0 = 1)",
+  "PhysProof.S1062YukawaGapWindow.yukawa_gapWindow_eq_freeWightman (theorem): for hm : 0 < m and every real D, the bundle for yukawaSchwartzTwoPoint (2*pi*m) at rate D <-> (WightmanTie.freeWightman m hm).hasMassGap D",
+  "example: acceptance item 1 (OSSchwartz.integral nonzero and translation-invariant; unitBump not a Schwartz coboundary), every order n",
+  "example: acceptance item 2 (Yukawa mass 1: nonzero, positive reflection-positive correlation at the witness, passes at 1/2 and 1, fails at 2; zero input fails at 1)",
+  "example: acceptance item 2 mutants refuted in the kernel (legacy shape and strict window at mass 1; gapped-at-every-positive-rate over all inputs)",
+  "example: acceptance item 3 (legacy OSTheory collapse and hasMassGap_iff, next to the repaired bundle refusing rate 2)",
+  "example: O(4) note (massive Gaussian passes the bundle and breaks O(4); Yukawa passes and is O(4)-invariant)",
+  "example: free-scalar window match at mass parameter 1"
+ ],
+ "declarations_count": 9,
+ "declarations_count_note": "YukawaGapWindow.lean: 3 public theorems + 6 examples, 0 private. No hard declaration cap was named in this item's targets. The 8 control files hold one example each (4 mutants that do not elaborate, 4 twins); they are evidence files, not library code.",
+ "root_import": null,
+ "limitations": [
+  "Two-point sector only (SchwartzEuclideanTwoPoint: S1, S2) of one free model. Acceptance item 2 asks for a model of the proposed FULL OS axioms; no full Schwartz-domain OS specification exists in the tree, so item 2 is only partly met: the gap-control part is met on this input, the full-axioms part is not. The two-point scope is this work's choice, not a scope the decision record claims.",
+  "yukawa_massGapHypotheses_iff shows that M is the largest rate the bundle admits on this input. That does not by itself make M a spectral gap; the only spectral link here is yukawa_gapWindow_eq_freeWightman, at M = 2*pi*m, through one model's energy measure (vacuum and Hamiltonian only).",
+  "Nothing is stated for an arbitrary T or bilinear form B (DIRECTIVES 2026-10-17 item 1). The window is proved for the Yukawa family; positive_rate_alone_insufficient is an existential witnessed at one point.",
+  "yukawa_gapWindow_eq_freeWightman equates two sets of rates for one model. hasMassGap reads only the stored energy spectral measure; the in-tree tie constrains vacuum and Hamiltonian, not fields. It is not an OS-to-Wightman theorem.",
+  "Acceptance item 4 (consumer inventory and joint signature/axiom review) is not met: the dated inventory in docs/STATEMENT-REPAIR-PROTOTYPES.md was not re-run, and the review is not done. Item 5 (full build, integrity) is the integrator's step.",
+  "Acceptance item 3 is only partly met in-tree: the collapse regression (OSTheoryCollapse.lean) is present and guarded over the current (legacy) OSTheory, but no frozen copy of the legacy types exists. Freezing is a migration-time step (docs/STATEMENT-REPAIR-PROTOTYPES.md), not yet applicable.",
+  "The massive Gaussian control's rate window is not computed here.",
+  "Whether the decay clause of SchwartzOSMassGapHypotheses (one test function at a time) is the right specification is not argued. The specification review required by s920-ostheory-test-function-restatement is not done; this is evidence for it."
+ ],
+ "uncertainty": "Checked file by file with lean-check.sh against main's build at base 2bba46ffd (sound while main's oleans match origin/main); not checked in a full lake build. The window theorem reuses in-tree pure-kernel lemmas (witness_setIntegral_pos, yukawaForm_heat_ge, yukawa_satisfies_massGapHypotheses, freeWightman_hasMassGap_iff); no new analysis was needed, so the main risk is scope reading, not proof soundness.",
+ "events_emitted": 13,
+ "events_emitted_note": "Counted from the main checkout JOURNAL/events/1062/ by investigation id after the review round: 12 emitted by this worker (first round: strategy, insight, code, discovery, explain, connection, pattern, struggle, proved; review round: discovery (correction), pattern, explain) plus 1 figure event that emit.sh generated for the proved event.",
+ "review_round": {
+  "date": "2026-11-19",
+  "statement_changes": "none (no theorem statement or proof changed; wording and status only)",
+  "findings_fixed": [
+   {
+    "finding": "Acceptance item 3 marked Met in-tree although no frozen legacy types exist",
+    "fix": "README table and module header now say Partly met: collapse regression present and guarded over the current legacy OSTheory; freezing is a migration-time step"
+   },
+   {
+    "finding": "Acceptance item 2 marked Met although no full OS specification exists to inhabit; the two-point scope is the worker's choice",
+    "fix": "README table: Partly met, two-point scope only; module header: partly met at the two-point scope chosen here, full-axioms part not met"
+   },
+   {
+    "finding": "Item-2 example docstring could be read as the zero input satisfying the bundle at every rate",
+    "fix": "Reworded: the zero input fails the bundle at every rate"
+   },
+   {
+    "finding": "Module header said the file closes the question for the Yukawa family, broader than what is proved",
+    "fix": "Now: closes it for the bundle on the Yukawa family (M is the largest admissible rate); this does not by itself make M a spectral gap"
+   },
+   {
+    "finding": "Live-feed discovery event at 2026-11-19T07:14:26Z said M3 shows the window is closed at M",
+    "fix": "Correction event emitted 2026-11-19T08:22:35Z: M3 shows only where the refusal argument stops; admission of M comes from the downward direction of yukawa_massGapHypotheses_iff"
+   }
+  ],
+  "rechecked": "main file (exit 0, no warnings, axioms unchanged) and all 8 controls (same exit codes and failure points as the first round)"
+ },
+ "event_corrections": [
+  {
+   "event_ts": "2026-11-19T07:14:26Z",
+   "type": "discovery",
+   "wrong_part": "\"so the window is closed at M\" (M3 alone does not show M is admitted)",
+   "correction": "M3 shows where the refusal argument stops (it needs a level above M, and {omega_M < M} is empty). That M is admitted is the downward direction of yukawa_massGapHypotheses_iff. Correction emitted as a discovery event at 2026-11-19T08:22:35Z."
+  }
+ ]
+}
