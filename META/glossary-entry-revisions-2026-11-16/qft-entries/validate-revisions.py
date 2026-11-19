@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import ast
 import copy
+import difflib
 import hashlib
 import importlib.util
 import json
@@ -81,6 +82,13 @@ def premises(fsst: str, fcl: str, cpt: str) -> dict:
     }
 
 
+def removed(old: str, new: str) -> list[str]:
+    """Word-level segments of `old` that `new` deletes or replaces (insertions are not removals)."""
+    a, b = re.findall(r"\S+|\s+", old), re.findall(r"\S+|\s+", new)
+    ops = difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+    return ["".join(a[i1:i2]) for tag, i1, i2, _, _ in ops if tag in ("delete", "replace") and "".join(a[i1:i2]).strip()]
+
+
 def apply_changes(html: str, changes: list[dict]) -> tuple[str, list[str]]:
     problems = []
     for change in changes:
@@ -131,8 +139,8 @@ def main() -> int:
         rebuilt, problems = apply_changes(base[e["id"]]["html"], receipts[e["id"]]["evidence"]["changes"])
         repro[e["id"]] = {"reproduces": rebuilt == e["html"], "problems": problems,
                           "changes": len(receipts[e["id"]]["evidence"]["changes"]),
-                          "removed_plain_text": [plain(c["old"]) for c in receipts[e["id"]]["evidence"]["changes"]
-                                                 if plain(c["old"]) not in plain(c["new"])]}
+                          "removed_text": [removed(c["old"], c["new"]) for c in receipts[e["id"]]["evidence"]["changes"]
+                                           if removed(c["old"], c["new"])]}
     check("changes-reproduce-html", all(r["reproduces"] and not r["problems"] for r in repro.values()), repro)
     check("receipt-base-fingerprint", all(receipts[i]["evidence"]["base_content_sha256"] == cov.entry_fingerprint(base[i])
                                           for i in IDS), {i: receipts[i]["evidence"]["base_content_sha256"][:12] for i in IDS})

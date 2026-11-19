@@ -1,0 +1,432 @@
+{
+ "task": "claude-gloss-rev-qft-entries-2026-11-16",
+ "item": "gloss-rev-qft-entries",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/gloss-rev-qft-entries-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "glossary entry revisions (JSON; one unbuilt Lean evidence file in META)",
+ "summary": {
+  "entries_revised": 3,
+  "v2_review_receipts": 3,
+  "changes_recorded": {
+   "wightman": 2,
+   "cluster-expansion": 2,
+   "forward-tube": 3
+  },
+  "base_text_removed_or_replaced": {
+   "wightman": [],
+   "cluster-expansion": [
+    [
+     "ferpro07.pdf</a>.</p>"
+    ]
+   ],
+   "forward-tube": [
+    [
+     "This",
+     "covers",
+     "variable in one model;"
+    ],
+    [
+     "content."
+    ],
+    [
+     "<code>TubeDensity/Reduction.lean</code>;"
+    ]
+   ]
+  },
+  "match_terms_changed": 0,
+  "aliases_changed": 0,
+  "code_terms_changed": 0,
+  "validation_checks_passed": 15,
+  "validation_checks_total": 15,
+  "mutation_controls_rejected": "13/13",
+  "popup_chars": {
+   "wightman": {
+    "base": 667,
+    "revised": 1589
+   },
+   "cluster-expansion": {
+    "base": 831,
+    "revised": 1288
+   },
+   "forward-tube": {
+    "base": 1716,
+    "revised": 2131
+   }
+  },
+  "popup_catalogue_base": {
+   "base_median": 531,
+   "base_p99": 1500,
+   "base_max": 1720
+  },
+  "stale_v2_reviews_at_main": {
+   "before": 352,
+   "after_if_merged": 351,
+   "revised_ids_stale_before": [
+    "wightman"
+   ],
+   "note": "Count of entries whose v2 review is stale against main's working tree (source drift across the catalogue). Merging these three revisions removes only the ids listed; mass-gap stays stale for the same WightmanAxioms.lean drift and is outside this package."
+  },
+  "excluded": "mass-gap (rejected from this package by the work item; its review is also stale at BASE for the same WightmanAxioms.lean drift)"
+ },
+ "targets": [
+  {
+   "target": "wightman: a WightmanTheory whose smeared fields are all zero satisfies every stored field (FreeScalarSchwartzTie zeroFieldTheory_*)",
+   "status": "done",
+   "premise_check": "Verified at BASE: WightmanTie.zeroFieldTheory (WightmanFreeRealization.lean:290) takes ANY WightmanTheory and returns one with domain ⊤ and fieldMap = 0, other data copied; zeroFieldTheory_not_isNontrivial (317); FreeScalarSchwartzTie.lean:632 and :641 are zeroFieldTheory_schwartzTwoPointTie and zeroFieldTheory_euclidean_massGap. Stated in the entry as a construction from any theory (universal in the input theory), not as a claim about every zero-field record."
+  },
+  {
+   "target": "cluster-expansion: cross-reference clustering-of-correlations and state the difference",
+   "status": "done",
+   "premise_check": "Verified: clustering-of-correlations exists at BASE with match term 'cluster property' and links to #cluster-expansion; cluster-expansion had no link back. ClusterExpansion.lean is byte-identical to its 2026-10-11 review."
+  },
+  {
+   "target": "forward-tube: one sentence on ForwardConeLaplace holomorphy and boundary values for finite cone-supported measures; wightman_forward_tube_analyticity_axiom is not retired",
+   "status": "done",
+   "premise_check": "Verified: ForwardConeLaplace.lean lines 63-75 are its 'What is not claimed' list, including 'Nothing here retires wightman_forward_tube_analyticity_axiom'; the axiom is still declared at CPTTheorem.lean:805; the theorems are universally quantified over finite measures carried by the closed cone (#check output below)."
+  },
+  {
+   "target": "mass-gap is excluded from this package",
+   "status": "respected: mass-gap untouched"
+  }
+ ],
+ "changes": {
+  "wightman": [
+   {
+    "where": "after the entry-definition paragraph",
+    "old": "construction.</p>\n<p><a href=",
+    "new": "construction.</p>\n<p class=\"entry-scope\">No stored condition of the record forces a quantum field to be nonzero. <code>WightmanTie.zeroFieldTheory</code> keeps any theory’s vacuum, Poincaré representation and spectral data, takes the whole space as domain and sets every smeared field $\\phi_\\alpha(f)$ to $0$; the result is again a <code>WightmanTheory</code>. It fails <code>isNontrivial</code>, the separate predicate that some $\\phi_\\alpha(f)\\Omega$ is not a multiple of $\\Omega$ (<code>zeroFieldTheory_not_isNontrivial</code>). Built from the free scalar theory, it still satisfies the Euclidean Yukawa two-point tie and the existential Euclidean mass-gap form (<code>zeroFieldTheory_schwartzTwoPointTie</code>, <code>zeroFieldTheory_euclidean_massGap</code>), so those constrain the vacuum and Hamiltonian, not the fields; the free theory itself is nontrivial (<code>freeWightman_isNontrivial</code>).</p>\n<p><a href=",
+    "reason": "Target 1 (module-review qft-hk note on this entry): the base text says the record does not impose every cyclicity condition; WightmanFreeRealization and FreeScalarSchwartzTie now make that concrete with a zero-field theory that keeps every stored condition, fails isNontrivial, and still satisfies the Euclidean tie. Added; no base sentence removed."
+   },
+   {
+    "where": "end of entry (new reference line)",
+    "old": "Source: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf</a></p>",
+    "new": "Source: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf</a></p>\n<p class=\"entry-references\">Also reviewed: <code>HKClustering/WightmanFreeRealization.lean</code>, <code>FreeScalarSchwartzTie.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Wightman_axioms\" target=\"_blank\" rel=\"noopener\">Wightman axioms</a> (textbook list, including vacuum cyclicity).</p>",
+    "reason": "Visible binding of the two new local sources, and of a fetched textbook list that states the cyclicity condition the definition already mentions (the Clay text does not list it)."
+   }
+  ],
+  "cluster-expansion": [
+   {
+    "where": "after the first entry-scope paragraph, before the intuition panel",
+    "old": "or a Hamiltonian mass gap.</p>\n<!--P:cluster-expansion-->",
+    "new": "or a Hamiltonian mass gap.</p>\n<p class=\"entry-scope\">Not the <a href=\"#clustering-of-correlations\">cluster property</a>, despite the shared word. Here a cluster is a family of polymers whose incompatibility graph is connected, and the expansion is a method for computing or bounding $\\log Z$ and connected correlations. The cluster property is a property of a state: truncated correlations of two observables vanish as their separation grows. A convergent expansion with distance-weighted bounds is one standard way to prove such decay.</p>\n<!--P:cluster-expansion-->",
+    "reason": "Target 2 (module-review qft-hk note): the clustering-of-correlations entry (added 2026-11-15) links here, but this entry did not link back or state the difference, while ClusterExpansion.lean's own header names exponential clustering as a goal. Added; no base sentence removed."
+   },
+   {
+    "where": "reference line",
+    "old": "ferpro07.pdf</a>.</p>",
+    "new": "ferpro07.pdf</a>; <a href=\"https://arxiv.org/abs/math-ph/0304003\" target=\"_blank\" rel=\"noopener\">Ueltschi 2004</a>.</p>",
+    "reason": "Source for the sentence that a convergent expansion with distance-weighted bounds is one standard route to decay of correlations (Theorem 3, Decay of correlations)."
+   }
+  ],
+  "forward-tube": [
+   {
+    "where": "first entry-scope paragraph, last sentence",
+    "old": "This covers one variable in one model; no general n-point analyticity is proved.",
+    "new": "For any finite positive measure carried by the closed forward cone, <code>ForwardConeLaplace</code> proves its Fourier–Laplace transform analytic on the tube and continuous on the closed tube, with $L^1$-smeared boundary values (<code>analyticOn_coneLaplace</code>, <code>tendsto_coneLaplace_smeared</code>); no theory’s Wightman function is identified with such a transform. Both results take one variable; no general n-point analyticity is proved.",
+    "reason": "Target 3 (module-review session-other note): 'one model' is no longer the whole in-tree picture; ForwardConeLaplace proves the model-free, measure-level statement. The one-variable limit and the no-n-point sentence are kept."
+   },
+   {
+    "where": "second entry-scope paragraph",
+    "old": "carries no analytic content.",
+    "new": "carries no analytic content; neither result above retires it.",
+    "reason": "Target 3: wightman_forward_tube_analyticity_axiom is still declared at the base revision; ForwardConeLaplace's 'What is not claimed' and ForwardConeLaplaceW3's header both say it is not retired."
+   },
+   {
+    "where": "reference line",
+    "old": "<code>TubeDensity/Reduction.lean</code>;",
+    "new": "<code>TubeDensity/Reduction.lean</code>, <code>ForwardConeLaplace.lean</code>, <code>ForwardConeLaplaceW3.lean</code>;",
+    "reason": "Visible binding of the two new local sources."
+   }
+  ]
+ },
+ "integration": {
+  "steps": [
+   "In dashboard/src/data/glossary-entries.json replace the objects with id wightman, cluster-expansion and forward-tube by entries/<id>.json unchanged (same position). Their review blocks carry schema_version 2, content_sha256, the receipt path and sha256, and source_snapshots.",
+   "Run python3 scripts/build-glossary.py, python3 scripts/check-glossary-coverage.py --gate, python3 scripts/check-glossary-semantic.py and make glossary-test after the dashboard build."
+  ],
+  "do_not_edit": "Do not edit reviews/*.json: each sha256 is bound into its entry. Any wording or match-term change marks the review stale (by design).",
+  "independent": "The three replacements are independent; any subset can be applied. forward-tube and clustering-of-correlations come from the glossary-new-concepts-2026-11-15 package, already on main.",
+  "coverage_map": "No coverage-map change: ids are unchanged and no domain record is proposed."
+ },
+ "files": [
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/qft-entries/CitedDeclarations.lean",
+   "sha256": "33cead36885245c9e199bab7ecb08ed2beef556a28e2e870a7141a27677728ed",
+   "lines": 119
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/qft-entries/author-revisions.py",
+   "sha256": "bc067c6e154e180848135f0cffce9e6597c10978ad2114afff27fcd1be6b94ae",
+   "lines": 432
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/qft-entries/entries/cluster-expansion.json",
+   "sha256": "2ba5e2056d247fe8bad6cbd6992b2fbe552ea70e6c1dbcb6c30ef514a9220b17",
+   "lines": 47
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/qft-entries/entries/forward-tube.json",
+   "sha256": "e51e37a4f62c052ced34012f37b06c6cbfacbceeed324bbebdd1908c543244f7",
+   "lines": 83
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/qft-entries/entries/wightman.json",
+   "sha256": "2d58fc18d3a989ef0375562385384d865197e34504204688be0f4dc1918e6c29",
+   "lines": 57
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/qft-entries/reviews/cluster-expansion.json",
+   "sha256": "1a6de8f68a5e47cecad8e7dc3a8fe2371181a051afef4aab10e3291ce4d29945",
+   "lines": 82
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/qft-entries/reviews/forward-tube.json",
+   "sha256": "a7bbb48ddcf13cca4d3f15149b88c1d85239c4cf262c9389ad3a1b8cf3e6a410",
+   "lines": 137
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/qft-entries/reviews/wightman.json",
+   "sha256": "a06aca1ff421638339bbe4fb45ccd10da05ac2b37f20d0eb29c9cfc63eda2dae",
+   "lines": 97
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/qft-entries/validate-revisions.py",
+   "sha256": "6e45b61fddf907fc09812f9505fd66bec8c1df33174eb70a1ac6ffd7ee942819",
+   "lines": 378
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/qft-entries/validation.json",
+   "sha256": "0726b116d8658895d59a542716eedd7a276c80cb5224a33f595e6ccc9df54b08",
+   "lines": 383
+  }
+ ],
+ "checks": [
+  {
+   "command": "python3 META/glossary-entry-revisions-2026-11-16/qft-entries/author-revisions.py",
+   "exit_code": 0,
+   "output_tail": "wightman b8d71b6fdced a06aca1ff421\ncluster-expansion e71ae85ad327 1a6de8f68a5e\nforward-tube e13781a1b349 a7bbb48ddcf1"
+  },
+  {
+   "command": "rerun author-revisions.py and diff sha256 of entries/ and reviews/ against the first run",
+   "exit_code": 0,
+   "output_tail": "deterministic (no byte differs)"
+  },
+  {
+   "command": "python3 META/glossary-entry-revisions-2026-11-16/qft-entries/validate-revisions.py --main /home/mischa/projects/PhysProof",
+   "exit_code": 0,
+   "output_tail": "{\"failures\": [], \"checks\": {\"premises\": true, \"unchanged-fields\": true, \"changes-reproduce-html\": true, \"receipt-base-fingerprint\": true, \"audit-entries-introduced-errors\": true, \"revised-entries-evidence-bound\": true, \"review-freshness\": true, \"snapshots-equal-base\": true, \"popup-definition\": true, \"semantic-links\": true, \"cross-reference-present\": true, \"code-names-resolve\": true, \"prose-module-mentions-bound\": true, \"base-staleness-instrument\": true, \"mutation-controls-all-rejected\": true}, \"controls_rejected\": \"13/13\"}"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> META/glossary-entry-revisions-2026-11-16/qft-entries/CitedDeclarations.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; 'PhysProof.WightmanTie.zeroFieldTheory' depends on axioms: [propext, Classical.choice, Quot.sound] | 'PhysProof.WightmanTie.zeroFieldTheory_not_isNontrivial' depends on axioms: [propext, Classical.choice, Quot.sound] | 'PhysProof.WightmanTie.freeWightman_isNontrivial' depends on axioms: [propext, Classical.choice, Quot.sound] | 'PhysProof.FreeScalarSchwartzTie.zeroFieldTheory_schwartzTwoPointTie' depends on axioms: [propext, Classical.choice, Quot.sound] | 'PhysProof.FreeScalarSchwartzTie.zeroFieldTheory_euclidean_massGap' depends on axioms: [propext, Classical.choice, Quot.sound] | 'PhysProof.ForwardConeLaplace.analyticOn_coneLaplace' depends on axioms: [propext, Classical.choice, Quot.sound] | 'PhysProof.ForwardConeLaplace.continuousOn_coneLaplace_closedTube' depends on axioms: [propext, Classical.choice, Quot.sound] | 'PhysProof.ForwardConeLaplace.tendsto_coneLaplace_smeared' depends on axioms: [propext, Classical.choice, Quot.sound] | 'GlossaryRevisionEvidence.forwardTubeProperty_of_const' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/OriginMutant.lean   (negative control, untracked)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/OriginMutant.lean:6:72: error: unsolved goals ⊢ False"
+  },
+  {
+   "command": "read-only source hashes at BASE vs main checkout vs worktree for every cited source and dashboard/src/data/glossary-entries.json",
+   "exit_code": 0,
+   "output_tail": "all three identical for every file (also gated as snapshots-equal-base)"
+  },
+  {
+   "command": "git grep -l 'coneLaplace\\|ForwardConeLaplace' d1e7780fc -- PhysProof   (premise for 'no theory's Wightman function is identified with such a transform')",
+   "exit_code": 0,
+   "output_tail": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean\nPhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean  (no other module uses the transform, so no in-tree identification with a Wightman function exists at BASE)"
+  },
+  {
+   "command": "external sources fetched 2026-11-18 (WebFetch; PDFs text-extracted with pdftotext in a scratch dir)",
+   "exit_code": 0,
+   "output_tail": "yangmills.pdf sha256 3558403c…; ferpro07.pdf sha256 00d94815… (Fernández–Procacci, CMP 2007; self-incompatibility, eq. 2.3, KP 2.12/2.15); arXiv math-ph/0304003 pdf sha256 2cc3e036… (Ueltschi, Thm 3 'Decay of correlations'); Wikipedia Wightman_axioms (W0–W3, cyclicity in W1) and Tube_domain (definition, cone-in-real-part convention). en.wikipedia Cluster_expansion was also read and NOT cited: it does not mention decay of correlations."
+  }
+ ],
+ "axioms": {
+  "PhysProof.WightmanTie.zeroFieldTheory": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WightmanTie.zeroFieldTheory_not_isNontrivial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WightmanTie.freeWightman_isNontrivial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarSchwartzTie.zeroFieldTheory_schwartzTwoPointTie": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarSchwartzTie.zeroFieldTheory_euclidean_massGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplace.analyticOn_coneLaplace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplace.continuousOn_coneLaplace_closedTube": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplace.tendsto_coneLaplace_smeared": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GlossaryRevisionEvidence.forwardTubeProperty_of_const": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "collision-mutant: add 'cluster property' to cluster-expansion",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"ambiguous-match-term\", \"term\": \"cluster-expansion, clustering-of-correlations\", \"detail\": \"cluster property\"}]"
+  },
+  {
+   "name": "semantic-mutant: 'cluster property' link retargeted to #cluster-expansion",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [[\"cluster property\", \"cluster-expansion\", \"clustering-of-correlations\", \"high\"]]"
+  },
+  {
+   "name": "wording-mutant: forward-tube claims the axiom is retired, after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
+  },
+  {
+   "name": "wording-mutant: wightman says the zero-field theory satisfies isNontrivial, after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
+  },
+  {
+   "name": "change-record-mutant: drop the 'not retired' change from the forward-tube record",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"reproduces\": false}"
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent zeroFieldTheory_isNontrivial in wightman",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"wightman\", \"name\": \"zeroFieldTheory_isNontrivial\"}]"
+  },
+  {
+   "name": "unbound-mention-mutant: drop ForwardConeLaplace.lean (keep ForwardConeLaplaceW3.lean) from the forward-tube snapshots",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"forward-tube\", \"mention\": \"ForwardConeLaplace\", \"exact_component\": true, \"family\": [\"ForwardConeLaplace\", \"ForwardConeLaplaceW3\"]}]"
+  },
+  {
+   "name": "unbound-mention-mutant: drop TubeDensity/Reduction.lean from the forward-tube snapshots",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"forward-tube\", \"mention\": \"TubeDensity\", \"exact_component\": true, \"family\": [\"TubeDensity\"]}]"
+  },
+  {
+   "name": "markup-mutant: duplicate the cluster-expansion definition paragraph",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"definition-count\", \"term\": \"cluster-expansion\", \"detail\": \"expected exactly one nonempty entry-definition paragraph\"}]"
+  },
+  {
+   "name": "premise-mutant: the axiom is turned into a theorem in CPTTheorem.lean",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"FreeScalarSchwartzTie:632 zeroFieldTheory_schwartzTwoPointTie\": true, \"FreeScalarSchwartzTie:641 zeroFieldTheory_euclidean_massGap\": true, \"ForwardConeLaplace:63-75 is the 'What is not claimed' list and disclaims retirement\": true, \"CPTTheorem still declares the axiom\": false}"
+  },
+  {
+   "name": "receipt-tamper-mutant: wightman receipt disposition edited after hashing (clean copy first)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"clean_copy\": {\"bound\": true, \"errors\": [], \"stale\": []}, \"tampered\": [\"authored review receipt changed\", \"source snapshot differs from authored evidence: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean\", \"source snapshot differs from authored evidence: PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean\"]}"
+  },
+  {
+   "name": "source-drift-mutant: append a line to FreeScalarSchwartzTie.lean",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"source changed: PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean\"]"
+  },
+  {
+   "name": "retirement-drift-mutant: change the axiom's declaration in CPTTheorem.lean; forward-tube must go stale",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"source changed: PhysProof/Physics/QFT/Axioms/CPTTheorem.lean\"]"
+  },
+  {
+   "name": "lean-mutant: the origin lies in the open forward tube (.scratch-work/OriginMutant.lean, same simp call as the true negation kept in CitedDeclarations.lean)",
+   "kind": "mutation (negative control, Lean)",
+   "expected": "fails because the claim is false (goal reduces to False), not a type error",
+   "observed": "exit 1: .scratch-work/OriginMutant.lean:6:72: error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "lean-refutation: naive variant 'the zero-field version of the free theory at m = 1 is nontrivial'",
+   "kind": "concrete counterexample to the naive variant (Lean)",
+   "expected": "its negation is proved, pure kernel",
+   "observed": "example : ¬ (zeroFieldTheory (freeWightman 1 one_pos)).isNontrivial := zeroFieldTheory_not_isNontrivial _ elaborates (exit 0); the free theory itself is isNontrivial at m = 1 (freeWightman_isNontrivial 1 one_pos)."
+  },
+  {
+   "name": "historical instrument: base wightman review against main's tree",
+   "kind": "instrument validation on real prior data",
+   "expected": "stale at BASE (WightmanAxioms.lean changed after the 2026-10-11 review); cluster-expansion and forward-tube fresh",
+   "observed": "{\"wightman\": [\"source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean\"], \"cluster-expansion\": [], \"forward-tube\": []}"
+  }
+ ],
+ "declarations": [],
+ "evidence_declarations": {
+  "file": "META/glossary-entry-revisions-2026-11-16/qft-entries/CitedDeclarations.lean",
+  "status": "unbuilt META evidence file, not imported anywhere; checked once with lean-check.sh",
+  "theorems": [
+   "GlossaryRevisionEvidence.forwardTubeProperty_of_const (WightmanForwardTubeProperty qft for every qft, via a constant function, no project axiom)"
+  ],
+  "examples": 7
+ },
+ "root_import": null,
+ "source_notes": [
+  {
+   "path": "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean",
+   "note": "Header says 'Status: proposal, not in the build ... lives in the task's META directory', but at BASE the file is under PhysProof/ and imported by PhysProof.lean (line 946). Stale header; advisory, not edited (outside owned paths)."
+  },
+  {
+   "path": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean",
+   "note": "Header says the Physics-side bridge 'is proposed in the task's META directory; it is not part of the build'; at BASE it is ForwardConeLaplaceW3.lean in the build. Stale sentence; advisory."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+   "note": "Header bullet 'cluster_expansion_exponentialDecay — exponential decay of connected correlations' (line 59) overstates the theorem, which uses polymerDistance = 1; the glossary entry already says so. Advisory."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+   "note": "Has #print axioms but no assert_pure_kernel guards for zeroFieldTheory, zeroFieldTheory_not_isNontrivial or freeWightman_isNontrivial; this package's Lean check printed pure-kernel axioms for all three. FreeScalarSchwartzTie guards the two zeroFieldTheory_* theorems."
+  }
+ ],
+ "limitations": [
+  "forward-tube popup grows from 1716 to 2131 characters, above the previous catalogue maximum (1720). Every sentence the sources still support was kept verbatim, so the added measure-level sentence is net growth. Shortening is an editorial choice left to the integrator; a shorter version would have to drop true scope text.",
+  "wightman keeps its two legacy 'Source:' link paragraphs, including the sourcehut permalink at revision 1b243a5077; the WightmanTheory structure is unchanged between that revision and BASE (only docstrings, references and imports differ), so the link is not contradicted, but it points at an older file version.",
+  "Not added to wightman: the net-realization analogue (free_net_realizes_zero_field) and the zero-energy nondegeneracy remark of the qft-hk note (ZeroMomentumTheory). The work item names only the zero-field fact; HaagKastler.lean is not cited, and nothing here describes the Borchers axioms or Yes 2 labelling.",
+  "Reviews are source inspections at BASE plus external pages fetched once on 2026-11-18; the validator does not re-fetch them. The Clay PDF does not list vacuum cyclicity; Wikipedia's W1 is cited for it.",
+  "The claim that a convergent cluster expansion with distance-weighted bounds is one standard route to decay of truncated correlations rests on Ueltschi 2004, Theorem 3 (read from pdftotext output whose formulas are partly garbled; the theorem title, hypotheses-with-weights b, c and the Section 4.1 application to the truncated two-point function are legible).",
+  "The sparse worktree lacks other entries' receipts, so the structural audit compares against a same-root baseline (environment-only errors cancel); the full gate was not run on a merged catalogue. Against main's tree, merging makes the stale-v2 count 352 -> 351 (wightman); the other 351 are unrelated source drift.",
+  "The Lean evidence check ran against main's current oleans (lean-check.sh is sound only while they match origin/main)."
+ ],
+ "uncertainty": "Low for the three in-tree facts (each cited declaration resolves on main's build with pure-kernel axioms, and the wording was checked against statements, not docstrings alone). Low-medium for the two literature sentences (definition of a cluster, decay route), which rest on Fernández–Procacci 2007 and Ueltschi 2004 as fetched. The forward-tube popup length is a presentation trade-off, not a correctness question.",
+ "events_emitted": 10
+}
