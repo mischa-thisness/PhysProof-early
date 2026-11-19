@@ -1,0 +1,431 @@
+{
+ "task": "claude-w4-degenerate-witness-landing-impact-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/w4-degenerate-witness-landing-impact-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "informs_decision": "s919-degenerate-restatement-queue (JOURNAL/continuity/97d8d920-3dd5-4d50-acb9-94a030043a1a.json), clause: whether to land the META witnesses as in-tree pinned theorems (count-moving)",
+ "kind": "META evidence, dry run; no in-tree statement, record or count changes",
+ "files": [
+  {
+   "path": "META/s1062-w4-degenerate-landing-impact/LandingImpactCensus.lean",
+   "sha256": "c8d4323afb3a16a1c00250d4d29be50cf08f0d997893c893ce02ffca454f61dc",
+   "lines": 430
+  },
+  {
+   "path": "META/s1062-w4-degenerate-landing-impact/census.out",
+   "sha256": "2e31cafc543e33ea43fafbe0219dd507a2fdf77742c829515a1b53d187be4ddd",
+   "lines": 218
+  },
+  {
+   "path": "META/s1062-w4-degenerate-landing-impact/join.py",
+   "sha256": "2a3d1e1ef8e9a99e6d6a2e9372ccfe89d970d1df7e2ecf586ef02d0784ae0cce",
+   "lines": 458
+  },
+  {
+   "path": "META/s1062-w4-degenerate-landing-impact/impact.json",
+   "sha256": "ad986602baa43c04881b79f32c3de731e06ffbeba12860f520f086c7afb09002",
+   "lines": 3398
+  },
+  {
+   "path": "META/s1062-w4-degenerate-landing-impact/README.md",
+   "sha256": "d257b3d2bbd8a4e69dea2ae9c83b807560bc4e0550819b50e38998e33699db78",
+   "lines": 266
+  },
+  {
+   "path": "META/s1062-w4-degenerate-landing-impact/controls/C1MutantNoCtorEdge.lean",
+   "sha256": "fa4b1f76ed8a1ed09cc432844bf92379c946d203aabe52cd1d4b3166f8f20213",
+   "lines": 24
+  },
+  {
+   "path": "META/s1062-w4-degenerate-landing-impact/controls/C1TwinWithCtorEdge.lean",
+   "sha256": "2d409444068fa16074fdd554d18febee7f3a63eb30b5aefbebddbc1fd9e1d803",
+   "lines": 32
+  },
+  {
+   "path": "META/s1062-w4-degenerate-landing-impact/controls/C2MutantHeadlinePostLanding.lean",
+   "sha256": "f1da9ce7830a5eb53dacf631304cc8da1f728cbe97ab462181fd51a7d2561491",
+   "lines": 18
+  },
+  {
+   "path": "META/s1062-w4-degenerate-landing-impact/controls/C2TwinHeadlineToday.lean",
+   "sha256": "1a230e7ce502485653989159f22cdd79e5a06eec1637883bd7f8e5316680913d",
+   "lines": 15
+  },
+  {
+   "path": "META/s1062-w4-degenerate-landing-impact/controls/C3MutantNoSubtraction.lean",
+   "sha256": "bc4d5f4202476d2c6a8a418e902ee151cc6053a799bf38e4dc8a2857dad1e2a8",
+   "lines": 26
+  },
+  {
+   "path": "META/s1062-w4-degenerate-landing-impact/controls/C4MutantPureKernelTypeCheck.lean",
+   "sha256": "14e07afcf884e380452726ccaf261e891112fe6d12a628c3fa0eb5fba3128317",
+   "lines": 15
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-degenerate-witness-landing-impact-2026-11-19 META/s1062-w4-degenerate-landing-impact/LandingImpactCensus.lean > META/s1062-w4-degenerate-landing-impact/census.out 2>&1",
+   "exit_code": 0,
+   "output_tail": "warnings: 0, errors: 0 (grep -c -i 'warning\\|error' census.out = 0). Head: 'PhysProofMeta.DegenerateLandingImpact.RealTwins.typeCheckSoundLanded' depends on axioms: [propext,\n PhysProof.Metatheory.IsDefEq]\n'PhysProofMeta.DegenerateLandingImpact.RealTwins.osHamiltonianLanded' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProofMeta.DegenerateLandingImpact.Planted.plantedVal_eq' depends on axioms: [Classical.choice,\n Planted.plantedAxiom]\n'PhysProofMeta.DegenerateLandingImpact.Planted.plantedUse' depends on axioms: [Classical.choice, Planted.plantedAxiom]\n'PhysProofMeta.DegenerateLandingImpact.Landed.plantedLanded' does not depend on any axioms\n'PhysProofMeta.DegenerateLandingImpact.Landed.plantedVal_eq' depends on axioms: [Classical.choice]\n'PhysP ... Tail: stedAxioms\t2\tcompact_simple_classification\nLEDGER\tgaugePrivateUnlistedAxioms\t1\t\nLEDGER\tmetatheoryUnlistedAxioms\t11\ttypeCheck_sound\nLEDGER\tfoundationsUnlistedAxioms\t3\t\nLEDGER\tmathlibDebtItems\t43\twightman_forward_tube_analyticity_axiom,transferMatrix_spectral_square_root_exists\nLEDGER\tactiveMathlibDebtItems\t14\twightman_forward_tube_analyticity_axiom,transferMatrix_spectral_square_root_exists\nLEDGER\tretiredMathlibDebtItems\t29\t\nLEDGER\tfrontierResearchItems\t59\t\nLEDGER\tactiveFrontierResearchItems\t57\t\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-degenerate-witness-landing-impact-2026-11-19 META/s1062-w4-degenerate-landing-impact/LandingImpactCensus.lean --olean",
+   "exit_code": 0,
+   "output_tail": "same tagged rows as census.out; olean written to the worker overlay for the controls that import the module"
+  },
+  {
+   "command": "python3 META/s1062-w4-degenerate-landing-impact/join.py",
+   "exit_code": 0,
+   "output_tail": "limit_temperedness: 4 dependents; type closure []\n  PhysProof.Constructive.transferMatrix_spectral_square_root_exists: 1 dependents; type closure []\n  PhysProof.Metatheory.typeCheck_sound: 0 dependents; type closure ['PhysProof.Metatheory.IsDefEq']\n  PhysProof.ReflPos.OSHamiltonian_axiom: 2 dependents; type closure []\n  PhysProof.compact_simple_classification: 33 dependents; type closure []\n  PhysProof.wightman_forward_tube_analyticity_axiom: 3 dependents; type closure []\nB: project axioms {'before': 91, 'after': 84, 'native_decide_auxiliaries': 32}\nB: 43 dependents; 29 become kernel-pure; 14 keep other axioms\nB: census pure 78592 -> 78627, impure 623 -> 588\nB: headline split (pure, axiom) (17, 9) -> (19, 7); distinct 6 -> 3; lines to edit 9; controls whose expected message changes 2 of 3\nB: sorry-db rows touched 28; evidence flips to pure 16 {'stale': 1, 'genuine': 11, 'specified': 4}; evidence {'unverified': 162, 'pure-kernel-census': 536, 'non-kernel-axioms': 168} -> {'unverified': 162, 'pure-kernel-census': 552, 'non-kernel-axioms': 152}\nB: stratification by_level {'2': 20, '3': 5, '4': 65, '5': 1} -> {'2': 17, '3': 1, '4': 65, '5': 1}; trust {'nodes_total': 653, 'avg_node_trust_level': 1.64, 'nodes_at_level_0_1': 535, 'nodes_at_level_3_plus': 97, 'by_trust_level': {1: 535, 2: 21, 3: 5, 4: 31, 5: 13, 6: 48}} -> {'nodes_total': 653, 'avg_node_trust_level': 1.62, 'nodes_at_level_0_1': 543, 'nodes_at_level_3_plus': 92, 'by_trust_level': {1: 543, 2: 18, 4: 31, 5: 13, 6: 48}}\n"
+  },
+  {
+   "command": "git -C /home/mischa/projects/PhysProof diff --stat d1e7780fc 2bba46ffd -- PhysProof/Algebra/LieGroup/CompactSimple.lean PhysProof/Foundations/Metatheory/Soundness.lean PhysProof/Physics/QFT/Constructive/TransferMatrix.lean PhysProof/Physics/QFT/Axioms/CPTTheorem.lean PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean PhysProof/Axioms/DegenerateStatements.lean",
+   "exit_code": 0,
+   "output_tail": "(empty: the six declaring files and the register are unchanged between the sibling receipts' base d1e7780fc and this base; git diff --name-status over PhysProof/ shows 55 added files and one modified, Validation/Omnibus.lean)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-degenerate-witness-landing-impact-2026-11-19 META/s1062-w4-degenerate-landing-impact/controls/C1MutantNoCtorEdge.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-w4-degenerate-landing-impact/controls/C1MutantNoCtorEdge.lean:15:0: error: C1: the walk with ctorEdges := false does not reach PhysProofMeta.DegenerateLandingImpact.Planted.PlantedCarrier"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-degenerate-witness-landing-impact-2026-11-19 META/s1062-w4-degenerate-landing-impact/controls/C1TwinWithCtorEdge.lean",
+   "exit_code": 0,
+   "output_tail": "C1 twin: walk = exported-table collectAxioms on 19 planted constants"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-degenerate-witness-landing-impact-2026-11-19 META/s1062-w4-degenerate-landing-impact/controls/C2MutantHeadlinePostLanding.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-w4-degenerate-landing-impact/controls/C2MutantHeadlinePostLanding.lean:14:0: error: headline_scope failed: the axiom footprint of 'PhysProof.yang_mills_existence_and_mass_gap' is not the one written.\n  kernel closure (non-standard axioms): [\"PhysProof.compact_simple_classification\"]\n  written in the ledger line:           []\n  in the closure but not written:       [\"PhysProof.compact_simple_classification\"]\n  written but not in the closure:       []\nUpdate the line, and re-read its grade: a changed footprint can change what the theorem is conditional on."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-degenerate-witness-landing-impact-2026-11-19 META/s1062-w4-degenerate-landing-impact/controls/C2TwinHeadlineToday.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-degenerate-witness-landing-impact-2026-11-19 META/s1062-w4-degenerate-landing-impact/controls/C3MutantNoSubtraction.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-w4-degenerate-landing-impact/controls/C3MutantNoSubtraction.lean:15:0: error: C3: unsubtracted walk closure [PhysProofMeta.DegenerateLandingImpact.Planted.plantedAxiom] differs from landed twin []"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-degenerate-witness-landing-impact-2026-11-19 META/s1062-w4-degenerate-landing-impact/controls/C4MutantPureKernelTypeCheck.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-w4-degenerate-landing-impact/controls/C4MutantPureKernelTypeCheck.lean:15:0: error: assert_pure_kernel failed: 'PhysProofMeta.DegenerateLandingImpact.RealTwins.typeCheckSoundLanded' depends on non-standard axiom(s) [PhysProof.Metatheory.IsDefEq] (only propext, Classical.choice, Quot.sound are allowed)."
+  }
+ ],
+ "axioms": {
+  "PhysProofMeta.DegenerateLandingImpact.Planted.plantedVal_eq": [
+   "Classical.choice",
+   "PhysProofMeta.DegenerateLandingImpact.Planted.plantedAxiom"
+  ],
+  "PhysProofMeta.DegenerateLandingImpact.Planted.plantedUse": [
+   "Classical.choice",
+   "PhysProofMeta.DegenerateLandingImpact.Planted.plantedAxiom"
+  ],
+  "PhysProofMeta.DegenerateLandingImpact.Landed.plantedLanded": [],
+  "PhysProofMeta.DegenerateLandingImpact.Landed.plantedVal_eq": [
+   "Classical.choice"
+  ],
+  "PhysProofMeta.DegenerateLandingImpact.Landed.plantedUse": [
+   "Classical.choice"
+  ],
+  "PhysProofMeta.DegenerateLandingImpact.RealTwins.typeCheckSoundLanded": [
+   "propext",
+   "PhysProof.Metatheory.IsDefEq"
+  ],
+  "PhysProofMeta.DegenerateLandingImpact.RealTwins.osHamiltonianLanded": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "assert_pure_kernel passes (within propext, Classical.choice, Quot.sound)": [
+   "Landed.plantedLanded",
+   "Landed.plantedVal",
+   "Landed.plantedVal_eq",
+   "Landed.plantedUse",
+   "Planted.plantedFree",
+   "RealTwins.osHamiltonianLanded",
+   "upstreamRoots",
+   "kernelEdges",
+   "isKernelThree",
+   "kindTag",
+   "reverseWalk",
+   "csv"
+  ],
+  "disclosed": "Planted.plantedAxiom is a control axiom declared in this META file only (never in the build); Planted.* users rest on it by design. RealTwins.typeCheckSoundLanded rests on the project axiom PhysProof.Metatheory.IsDefEq because its statement (typeCheck_sound's exact type) names HasType, built on IsDefEq; control C4 records that assert_pure_kernel fails on it."
+ },
+ "controls": [
+  {
+   "name": "C1MutantNoCtorEdge",
+   "kind": "mutant",
+   "expected": "fail (rc 1): the walk with ctorEdges := false is claimed to reach Planted.PlantedCarrier and Planted.plantedUse; it does not",
+   "observed": "rc 1; META/s1062-w4-degenerate-landing-impact/controls/C1MutantNoCtorEdge.lean:15:0: error: C1: the walk with ctorEdges := false does not reach PhysProofMeta.DegenerateLandingImpact.Planted.PlantedCarrier"
+  },
+  {
+   "name": "C1TwinWithCtorEdge",
+   "kind": "twin",
+   "expected": "pass (rc 0): with the constructor edge the walk reaches both, and equals the imported per-module axiom table on every planted constant",
+   "observed": "rc 0; C1 twin: walk = exported-table collectAxioms on 19 planted constants"
+  },
+  {
+   "name": "C2MutantHeadlinePostLanding",
+   "kind": "mutant",
+   "expected": "fail (rc 1): the reading-B footprint [] written today for PhysProof.yang_mills_existence_and_mass_gap; the kernel closure still holds compact_simple_classification",
+   "observed": "rc 1; META/s1062-w4-degenerate-landing-impact/controls/C2MutantHeadlinePostLanding.lean:14:0: error: headline_scope failed: the axiom footprint of 'PhysProof.yang_mills_existence_and_mass_gap' is not the one written."
+  },
+  {
+   "name": "C2TwinHeadlineToday",
+   "kind": "twin",
+   "expected": "pass (rc 0): today's pin [PhysProof.compact_simple_classification]",
+   "observed": "rc 0; no output"
+  },
+  {
+   "name": "C3MutantNoSubtraction",
+   "kind": "mutant",
+   "expected": "fail (rc 1): landing arithmetic without subtracting the landed axiom; twin = the enforced check in LandingImpactCensus.lean",
+   "observed": "rc 1; META/s1062-w4-degenerate-landing-impact/controls/C3MutantNoSubtraction.lean:15:0: error: C3: unsubtracted walk closure [PhysProofMeta.DegenerateLandingImpact.Planted.plantedAxiom] differs from landed twin []"
+  },
+  {
+   "name": "C4MutantPureKernelTypeCheck",
+   "kind": "mutant",
+   "expected": "fail (rc 1): assert_pure_kernel on a proof of typeCheck_sound's exact type; twin = assert_pure_kernel on RealTwins.osHamiltonianLanded in the main file",
+   "observed": "rc 1; META/s1062-w4-degenerate-landing-impact/controls/C4MutantPureKernelTypeCheck.lean:15:0: error: assert_pure_kernel failed: 'PhysProofMeta.DegenerateLandingImpact.RealTwins.typeCheckSoundLanded' depends on non-standard axiom(s) [PhysProof.Metatheory.IsDefEq] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+   "name": "planted control (in LandingImpactCensus.lean)",
+   "kind": "enforced in-file",
+   "expected": "walk reaches every planted user incl. constructor-only and inductive-only routes, not plantedFree; walk = collectAxioms on all local constants; mutant walk without the inductive-to-constructor edge misses PlantedCarrier and plantedUse; landed twin closure = walk minus planted axiom",
+   "observed": "rc 0; PLANTED rows: reach 18; mutant_missed Planted.plantedUse, Planted.PlantedCarrier, Planted.PlantedCarrier.ctorIdx; twins predicted = landed (empty) for plantedVal, plantedVal_eq, PlantedCarrier, plantedUse"
+  },
+  {
+   "name": "real landed twins (in LandingImpactCensus.lean)",
+   "kind": "enforced in-file",
+   "expected": "collectAxioms of RealTwins.typeCheckSoundLanded = [IsDefEq] and of RealTwins.osHamiltonianLanded = [] beyond the standard three, as predicted",
+   "observed": "rc 0; TWIN rows match: [PhysProof.Metatheory.IsDefEq] and []"
+  }
+ ],
+ "declarations": [
+  "Planted.plantedAxiom (axiom, META control)",
+  "Planted.plantedVal",
+  "Planted.plantedVal_eq",
+  "Planted.PlantedCarrier (inductive)",
+  "Planted.plantedUse",
+  "Planted.plantedFree",
+  "Landed.plantedLanded",
+  "Landed.plantedVal",
+  "Landed.plantedVal_eq",
+  "Landed.PlantedCarrier (inductive)",
+  "Landed.plantedUse",
+  "RealTwins.typeCheckSoundLanded",
+  "RealTwins.osHamiltonianLanded",
+  "upstreamRoots",
+  "kernelEdges",
+  "isKernelThree",
+  "kindTag",
+  "reverseWalk",
+  "csv",
+  "example (Landed.plantedVal = 7)",
+  "example (Planted.plantedUse ... = 0)"
+ ],
+ "declarations_count": 21,
+ "root_import": null,
+ "results": {
+  "register": "9 entries (DegenerateStatements.lean:60, count 9 at :99/:103); 2 HK excluded; 7 resolved, each to exactly one project axiom",
+  "walk_vs_collectAxioms": "0 mismatches over 82966 nodes (79215 project constants, 621816 edges, 126 seeds)",
+  "dependents": {
+   "total": 43,
+   "becoming_pure_under_B": 29,
+   "keeping_other_axioms_under_B": 14,
+   "by_axiom": {
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition": 4,
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness": 4,
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists": 1,
+    "PhysProof.Metatheory.typeCheck_sound": 0,
+    "PhysProof.ReflPos.OSHamiltonian_axiom": 2,
+    "PhysProof.compact_simple_classification": 33,
+    "PhysProof.wightman_forward_tube_analyticity_axiom": 3
+   }
+  },
+  "reading_A": "no closure, pin, axiom count, stratifier level or .sorry-db record moves; .sorry-db done does not grow (sorry-scan.sh creates entries only for declarations scanned with a sorry); assert_pure_kernel cannot pin a proof of typeCheck_sound's type (C4)",
+  "reading_B": {
+   "project_axioms": {
+    "after": 84,
+    "before": 91,
+    "native_decide_auxiliaries": 32
+   },
+   "census_pure_impure": {
+    "impure_after_B": 588,
+    "impure_before": 623,
+    "project_constants": 79215,
+    "pure_after_B": 78627,
+    "pure_before": 78592
+   },
+   "headline_split_pure_axiom": [
+    [
+     17,
+     9
+    ],
+    [
+     19,
+     7
+    ]
+   ],
+   "headline_distinct_axioms": [
+    6,
+    3
+   ],
+   "headline_lines_to_edit": [
+    "PhysProof.Constructive.transferMatrix_positive_unconditional",
+    "PhysProof.cpt_theorem_unconditional",
+    "PhysProof.grand_unified_bootstrap_unconditional",
+    "PhysProof.grand_unified_proof_spin10_unconditional",
+    "PhysProof.grand_unified_proof_su5_unconditional",
+    "PhysProof.mass_gap_universality_unconditional",
+    "PhysProof.yang_mills_3d_mass_gap_unconditional",
+    "PhysProof.yang_mills_existence_and_mass_gap",
+    "PhysProof.yang_mills_existence_and_mass_gap_unconditional"
+   ],
+   "headline_negative_controls_changing": [
+    "PhysProof.cpt_theorem_unconditional",
+    "PhysProof.yang_mills_existence_and_mass_gap_unconditional"
+   ],
+   "sorry_db_evidence_status": [
+    {
+     "non-kernel-axioms": 168,
+     "pure-kernel-census": 536,
+     "unverified": 162
+    },
+    {
+     "non-kernel-axioms": 152,
+     "pure-kernel-census": 552,
+     "unverified": 162
+    }
+   ],
+   "sorry_db_flips_by_kind": {
+    "genuine": 11,
+    "specified": 4,
+    "stale": 1
+   },
+   "stratifier_by_level": [
+    {
+     "2": 20,
+     "3": 5,
+     "4": 65,
+     "5": 1
+    },
+    {
+     "2": 17,
+     "3": 1,
+     "4": 65,
+     "5": 1
+    }
+   ],
+   "avg_axiom_level": [
+    3.52,
+    3.6
+   ],
+   "node_trust": [
+    {
+     "avg_node_trust_level": 1.64,
+     "by_trust_level": {
+      "1": 535,
+      "2": 21,
+      "3": 5,
+      "4": 31,
+      "5": 13,
+      "6": 48
+     },
+     "nodes_at_level_0_1": 535,
+     "nodes_at_level_3_plus": 97,
+     "nodes_total": 653
+    },
+    {
+     "avg_node_trust_level": 1.62,
+     "by_trust_level": {
+      "1": 543,
+      "2": 18,
+      "4": 31,
+      "5": 13,
+      "6": 48
+     },
+     "nodes_at_level_0_1": 543,
+     "nodes_at_level_3_plus": 92,
+     "nodes_total": 653
+    }
+   ],
+   "ledgers": {
+    "activeFrontierResearchItems": [
+     57,
+     57
+    ],
+    "activeMathlibDebtItems": [
+     14,
+     12
+    ],
+    "allLiveAxiomItems": [
+     91,
+     84
+    ],
+    "constructiveQftUnlistedAxioms": [
+     3,
+     0
+    ],
+    "degenerateStatementItems": [
+     9,
+     2
+    ],
+    "foundationsUnlistedAxioms": [
+     3,
+     3
+    ],
+    "frontierResearchItems": [
+     59,
+     59
+    ],
+    "gaugePrivateUnlistedAxioms": [
+     1,
+     1
+    ],
+    "lieGutUnlistedAxioms": [
+     2,
+     1
+    ],
+    "mathlibDebtItems": [
+     43,
+     43
+    ],
+    "metatheoryUnlistedAxioms": [
+     11,
+     10
+    ],
+    "retiredMathlibDebtItems": [
+     29,
+     31
+    ],
+    "unlistedLiveAxiomItems": [
+     20,
+     15
+    ]
+   }
+  },
+  "join_checks": "181 run, 0 failed"
+ },
+ "limitations": [
+  "Dry run: reading B is arithmetic on the kernel graph (walk closure minus L) under a same-name, same-type replacement; any restatement (RQ-1..RQ-7) changes the types and voids these numbers.",
+  "Five of the seven witness closures are cited from META/s1062-degenerate-witness-reverify/receipt.json and META/s1062-transfer-sqrt-reverify/receipt.json (base d1e7780fc); only typeCheck_sound and OSHamiltonian_axiom are inhabited here. The declaring files and the register are byte-identical between d1e7780fc and 2bba46ffd.",
+  ".sorry-db proof-kind/provenance effects, the done-count change (650 or 651) and the reading-A done-count claim come from reading sorry-scan.sh, classify-proof-kind.py and headline-scope-check.py, not from running them on an edited tree.",
+  "Stratifier and trust numbers come from running scripts/axiom-stratification.py's functions read-only with the seven names removed from its axiom list (its main() was not run and nothing was written).",
+  "Module attribution uses getModuleIdxFor? (79215 project constants); the repository census attributes by first declaring module and its cached run (2026-11-16) scanned 74659; impure counts (623) and carriers of L agree.",
+  "Upstream constants are not walked; a route through one would show as a MISMATCH (none).",
+  "The leanprover/lean4#15226 table defect was not reproduced on the planted inductive (C1 twin: the exported table was correct there).",
+  "Ledger count theorems that would change under B (LiveAxiomInventory.lean, MathLibDebt.lean) are identified from the evaluated lists and the source; the build was not run on an edited tree.",
+  "The two Haag-Kastler entries are excluded by assignment.",
+  "The work item suggested META/s1064-degenerate-landing-impact/; the assignment's owned path META/s1062-w4-degenerate-landing-impact/ was used."
+ ],
+ "uncertainty": "The kernel-level numbers (dependents, closures, census counts, headline footprints, ledger memberships) are measured on main's build at base 2bba46ffd and cross-checked two ways (table-free walk and collectAxioms). The reading-B predictions additionally rest on the cited witness closures and on the replacement keeping each name and type. Script-level effects (proof kinds, provenance, done count) are predictions with moderate confidence.",
+ "events_emitted": 10,
+ "events_detail": "counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation_id; types: strategy, discovery, discovery, pattern, explain, connection, struggle, insight, proved, figure (the figure event is generated by emit.sh on the proved event)"
+}

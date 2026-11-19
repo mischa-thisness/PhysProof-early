@@ -242,6 +242,13 @@ def reverseWalk (consts : Array (Name × ConstantInfo)) (isNode : Name → Bool)
 /-- Comma-separated names. -/
 def csv (xs : Array Name) : String := ",".intercalate (xs.toList.map toString)
 
+assert_pure_kernel PhysProofMeta.DegenerateLandingImpact.upstreamRoots
+assert_pure_kernel PhysProofMeta.DegenerateLandingImpact.kernelEdges
+assert_pure_kernel PhysProofMeta.DegenerateLandingImpact.isKernelThree
+assert_pure_kernel PhysProofMeta.DegenerateLandingImpact.kindTag
+assert_pure_kernel PhysProofMeta.DegenerateLandingImpact.reverseWalk
+assert_pure_kernel PhysProofMeta.DegenerateLandingImpact.csv
+
 run_cmd do
   let env := (← getEnv).setExporting false
   let out ← IO.mkRef (#[] : Array String)
