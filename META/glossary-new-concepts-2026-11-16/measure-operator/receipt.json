@@ -1,0 +1,641 @@
+{
+ "task": "claude-gloss-new-measure-operator-2026-11-16",
+ "item": "gloss-new-measure-operator",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/gloss-new-measure-operator-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "glossary data review (JSON only; no Lean)",
+ "summary": {
+  "new_concepts": 4,
+  "entry_fragments": 4,
+  "v2_review_receipts": 4,
+  "match_terms_added": 22,
+  "code_terms_added": 9,
+  "local_source_files_reviewed": 16,
+  "external_pages_fetched": 7,
+  "validation_checks_passed": 15,
+  "validation_checks_total": 15,
+  "mutation_controls_rejected": 17,
+  "mutation_controls_total": 17,
+  "coverage_hard_findings_main_at_base": 0,
+  "existing_entries_at_base": 637,
+  "entries_after_insertion": 641,
+  "popup_chars_new_entries": {
+   "haar-measure": 1600,
+   "jentzsch-theorem": 1704,
+   "minlos-theorem": 1659,
+   "white-noise": 1566
+  },
+  "popup_chars_base_catalogue": {
+   "base_median": 531,
+   "base_p99": 1500,
+   "base_max": 1720
+  },
+  "corpus_reach_lexical": {
+   "haar-measure": 58,
+   "jentzsch-theorem": 25,
+   "minlos-theorem": 34,
+   "white-noise": 12
+  }
+ },
+ "entries": [
+  {
+   "id": "haar-measure",
+   "title": "Haar measure",
+   "category": "sec-math",
+   "match_terms": [
+    "Haar measure",
+    "Haar measures",
+    "normalized Haar measure",
+    "normalised Haar measure",
+    "product Haar measure",
+    "Haar probability measure",
+    "Haar probability"
+   ],
+   "code_terms": [
+    "suHaar",
+    "normalizedHaar",
+    "haarMeasure"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/measure-operator/entries/haar-measure.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/measure-operator/reviews/haar-measure.json",
+   "review_receipt_sha256": "5961c0f9e02caf225269243aac0e37e3a6eb7ef9171e6ff9f112ed4cf868c5a3",
+   "content_sha256": "d1e1387460a95167d9042d7496e1fb09d85d9b26c885a8614066cf385bf448ba",
+   "local_sources": [
+    "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean",
+    "PhysProof/Targets/MassGapFromLattice.lean"
+   ],
+   "external_sources": [
+    "https://en.wikipedia.org/wiki/Haar_measure",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/MeasureTheory/Measure/Haar/Basic.lean"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1600
+  },
+  {
+   "id": "jentzsch-theorem",
+   "title": "Jentzsch’s theorem (Perron–Frobenius for positivity-improving operators)",
+   "category": "sec-math",
+   "match_terms": [
+    "Jentzsch's theorem",
+    "Jentzsch’s theorem",
+    "Jentzsch theorem",
+    "Perron–Frobenius theorem",
+    "Perron–Frobenius theory",
+    "positivity-improving"
+   ],
+   "code_terms": [
+    "IsPositivityImproving",
+    "IsPositivityPreserving"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/measure-operator/entries/jentzsch-theorem.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/measure-operator/reviews/jentzsch-theorem.json",
+   "review_receipt_sha256": "e907e7674539e740c8183c45702696bb404bba8fb6462f3d179e3ac85762ab26",
+   "content_sha256": "f70a6dfecb808855b0aebff892e413ffcbb4a2ed8a770043b1fa35943a54709c",
+   "local_sources": [
+    "PhysProof/Analysis/PerronFrobenius.lean",
+    "PhysProof/Analysis/JentzschSimplicity.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonGramPerronFrobenius.lean"
+   ],
+   "external_sources": [
+    "https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem",
+    "https://en.wikipedia.org/wiki/Krein%E2%80%93Rutman_theorem",
+    "https://www.johndcook.com/blog/2017/11/21/a-circle-of-zeros-jentzschs-theorem/"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1704
+  },
+  {
+   "id": "minlos-theorem",
+   "title": "Minlos’s theorem (Bochner–Minlos theorem)",
+   "category": "sec-math",
+   "match_terms": [
+    "Minlos's theorem",
+    "Minlos’s theorem",
+    "Minlos theorem",
+    "Bochner–Minlos theorem",
+    "Bochner–Minlos"
+   ],
+   "code_terms": [
+    "minlos_extension",
+    "IsHilbertNuclear"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/measure-operator/entries/minlos-theorem.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/measure-operator/reviews/minlos-theorem.json",
+   "review_receipt_sha256": "48f51a64b59164361c8d5add7c634942830499f26abbaf40fbbe41dde0dd98e7",
+   "content_sha256": "2cc4d58f15c0e8cfefb948ae6004da0f1ba8cfa94f247d679b82373bdd4ffa48",
+   "local_sources": [
+    "PhysProof/Analysis/Measure/Minlos.lean",
+    "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+    "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+    "PhysProof/Analysis/Measure/MinlosSupport.lean",
+    "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean"
+   ],
+   "external_sources": [
+    "https://en.wikipedia.org/wiki/Nuclear_space",
+    "https://en.wikipedia.org/wiki/White_noise"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1659
+  },
+  {
+   "id": "white-noise",
+   "title": "White noise (Gaussian white noise)",
+   "category": "sec-math",
+   "match_terms": [
+    "white noise",
+    "white-noise",
+    "Gaussian white noise",
+    "discrete white noise"
+   ],
+   "code_terms": [
+    "whiteNoise_exists",
+    "whiteNoise_unique"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/measure-operator/entries/white-noise.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/measure-operator/reviews/white-noise.json",
+   "review_receipt_sha256": "6a80fa27c6ae7cb80dabca744d7a9cbd8878f1a5a66518f165ca355ae3d5d66a",
+   "content_sha256": "115e64cff6d26d57bf2720255f3a3aa0f879e25167bf783a481588333c827851",
+   "local_sources": [
+    "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean",
+    "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+    "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+    "PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean"
+   ],
+   "external_sources": [
+    "https://en.wikipedia.org/wiki/White_noise",
+    "https://en.wikipedia.org/wiki/Nuclear_space"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1566
+  }
+ ],
+ "integration": {
+  "steps": [
+   "Before inserting, rerun: python3 META/glossary-new-concepts-2026-11-16/measure-operator/validate-fragments.py --main <main checkout> --rev <new main revision>. If tree-wide-claims-hold fails, the 'at this revision' sentences named by the failing key need renewal (see wave2_staleness_forecast); if snapshots-equal-base fails, a bound source changed after d1e7780fc and that entry's review is stale by design.",
+   "Insert the four objects from entries/*.json into dashboard/src/data/glossary-entries.json unchanged. Their review blocks carry schema_version 2, content_sha256, the receipt path and sha256, and source_snapshots.",
+   "Run python3 scripts/build-glossary.py, python3 scripts/check-glossary-coverage.py --gate, python3 scripts/check-glossary-semantic.py and make glossary-test after the dashboard build."
+  ],
+  "do_not_edit": "Do not edit reviews/*.json: their sha256 is bound into each entry. Changing an entry's wording or matching forms marks its review stale (by design).",
+  "cross_links": "The fragments link only to ids that exist at d1e7780fc (checked: anchors-exist-at-base) and not to each other, so any subset can be inserted. Once sibling wave-2 entries land, natural links would be haar-measure -> topological-group, jentzsch-theorem -> l2-function-space, minlos-theorem -> fourier-transform; adding them changes html and needs a review renewal.",
+  "wave2_staleness_forecast": {
+   "method": "validate-fragments.py section 14 (advisory): each incoming worker file read-only from its worktree on 2026-11-18, added to the d1e7780fc tree, and the tree-wide claims recomputed.",
+   "preview": [
+    {
+     "worktree": "claude-white-noise-coords-iid-2026-11-16",
+     "file": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean",
+     "present": true,
+     "sha256": "0fd1d830c636958f50a51b4016f187cc18e8511b6eca0eddbcee4d8c27a1f4dd",
+     "claims_changed": {
+      "white_noise_independence_theorems": [
+       "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean:IndepFun",
+       "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean:iIndepFun",
+       "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean:iIndepFun"
+      ]
+     }
+    },
+    {
+     "worktree": "claude-transfer-kernel-jentzsch-2026-11-16",
+     "file": "PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean",
+     "present": true,
+     "sha256": "d46dc1b3a08bf0c0a1104f360a93fe270b76e110ac3a098944c4c317aa191d7b",
+     "claims_changed": {
+      "files_mentioning_IsPositivityImproving_outside_analysis": [
+       "PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean",
+       "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean"
+      ],
+      "users_of_jentzsch_uniformGap": [
+       "PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean"
+      ]
+     }
+    },
+    {
+     "worktree": "claude-wilson-temporal-ground-state-2026-11-16",
+     "file": "PhysProof/Physics/QFT/Constructive/WilsonTemporalGroundState.lean",
+     "present": true,
+     "sha256": "ea4c5977a5bf511dfb9f0bce8949eda934c8c58f073d8b72047ab9891856092e",
+     "claims_changed": {
+      "files_mentioning_IsPositivityImproving_outside_analysis": [
+       "PhysProof/Physics/QFT/Constructive/WilsonTemporalGroundState.lean",
+       "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean"
+      ],
+      "users_of_jentzsch_uniformGap": [
+       "PhysProof/Physics/QFT/Constructive/WilsonTemporalGroundState.lean"
+      ]
+     }
+    },
+    {
+     "worktree": "claude-continuous-kernel-jentzsch-2026-11-16",
+     "file": "PhysProof/Analysis/ContinuousKernelJentzsch.lean",
+     "present": true,
+     "sha256": "827072f3c489e130cb016d5d21ae2bd24cd478175f59d292e24db149dfa2629f",
+     "claims_changed": {
+      "files_mentioning_IsPositivityImproving_outside_analysis": [
+       "PhysProof/Analysis/ContinuousKernelJentzsch.lean",
+       "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean"
+      ],
+      "users_of_jentzsch_uniformGap": [
+       "PhysProof/Analysis/ContinuousKernelJentzsch.lean"
+      ]
+     }
+    },
+    {
+     "worktree": "claude-real-complex-l2-jentzsch-2026-11-16",
+     "file": "PhysProof/Analysis/RealComplexL2Jentzsch.lean",
+     "present": true,
+     "sha256": "742fabb3d03e33790e3b423934a1a08f4864215682bd42c8240fe99749aaef06",
+     "claims_changed": {
+      "files_mentioning_IsPositivityImproving_outside_analysis": [
+       "PhysProof/Analysis/RealComplexL2Jentzsch.lean",
+       "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean"
+      ],
+      "users_of_jentzsch_uniformGap": [
+       "PhysProof/Analysis/RealComplexL2Jentzsch.lean"
+      ]
+     }
+    },
+    {
+     "worktree": "claude-rapid-decrease-diagonal-gaussian-2026-11-16",
+     "file": "PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean",
+     "present": true,
+     "sha256": "9dcca769c1eca7a7136fb976a702699a212af298d5c53c71cff9fb010f7d2035",
+     "claims_changed": {}
+    },
+    {
+     "worktree": "claude-hermite-coefficients-rapid-decrease-2026-11-16",
+     "file": "PhysProof/Physics/Quantum/HermiteRapidDecrease.lean",
+     "present": true,
+     "sha256": "35293b0ceb33b15a6ccebd8c114f9ca0922346d2824c51c090f560d0da4193a2",
+     "claims_changed": {}
+    },
+    {
+     "worktree": "claude-hermite-function-completeness-2026-11-16",
+     "file": "PhysProof/Physics/Quantum/HermiteCompleteness.lean",
+     "present": true,
+     "sha256": "e82c90eeb745caed51a97c31b9919b222752fa9c63be07aafcb706786358f150",
+     "claims_changed": {}
+    },
+    {
+     "worktree": "claude-minlos-gaussian-moments-wiener-isometry-2026-11-16",
+     "file": "PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean",
+     "present": true,
+     "sha256": "38ef132440df268fca5238c8e413f46ecc06908e128a600e17ae40d3f0b2c37a",
+     "claims_changed": {}
+    }
+   ],
+   "reading": "white-noise-coords-iid would make the white-noise sentence 'independent standard Gaussians ... not a stated theorem' outdated; transfer-kernel-jentzsch, wilson-temporal-ground-state, continuous-kernel-jentzsch and real-complex-l2-jentzsch mention IsPositivityImproving and use the uniform-gap theorem, so the jentzsch-theorem sentence 'The only lattice-gauge operator proved positivity-improving at this revision' must be re-read against them (the detector is conservative: it flags any mention, including generic kernels). The Hermite and diagonal-Gaussian files trip nothing; the Minlos sentence 'Schwartz space is not shown nuclear' changes only if an IsHilbertNuclear instance for a Schwartz type lands."
+  },
+  "advisory_module_concept_links": {
+   "haar-measure": [
+    "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean",
+    "PhysProof/Targets/MassGapFromLattice.lean"
+   ],
+   "jentzsch-theorem": [
+    "PhysProof/Analysis/PerronFrobenius.lean",
+    "PhysProof/Analysis/JentzschSimplicity.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonGramPerronFrobenius.lean"
+   ],
+   "minlos-theorem": [
+    "PhysProof/Analysis/Measure/Minlos.lean",
+    "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+    "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+    "PhysProof/Analysis/Measure/MinlosSupport.lean",
+    "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean"
+   ],
+   "white-noise": [
+    "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean",
+    "PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean"
+   ]
+  },
+  "sibling_collision_check": {
+   "checked_on": "2026-11-18, read-only, files matching claude-gloss-*-2026-11-16/META/glossary-*-2026-11-16/*/entries/*.json in /home/mischa/projects/PhysProof-worktrees (both the gloss-new and gloss-rev packages)",
+   "files_read": 47,
+   "sibling_ids": [
+    "anomaly",
+    "anomaly-cancellation",
+    "cartan-matrix",
+    "cartan-subalgebra",
+    "chiral-spinor",
+    "clifford-algebra",
+    "cluster-expansion",
+    "cluster-state",
+    "covering-map",
+    "exterior-algebra",
+    "forward-tube",
+    "fourier-transform",
+    "g2",
+    "gut",
+    "gut-embeddings",
+    "holevo-quantity",
+    "holographic-entropy",
+    "klein-gordon-equation",
+    "l2-function-space",
+    "lie-group-algebra",
+    "mass-shell",
+    "maximally-entangled-state",
+    "myrheim-meyer-dimension",
+    "no-small-subgroups",
+    "normal-subgroup-simple-group",
+    "octonions",
+    "parent-hamiltonian",
+    "perfect-tensor",
+    "poincare-cover",
+    "povm",
+    "quantum-discord",
+    "quaternions",
+    "root-system",
+    "simple-lie-algebra",
+    "special-orthogonal-group",
+    "spectrum-broadcast-structure",
+    "spectrum-condition",
+    "spin-group-spinor",
+    "spin10-gut",
+    "sprinkling",
+    "strong-operator-topology",
+    "su2-irrep",
+    "symmetric-exterior-power",
+    "tensor-network",
+    "topological-group",
+    "trace-distance-helstrom",
+    "wightman"
+   ],
+   "id_clash": [],
+   "term_clash": [],
+   "note": "Every planned id of the other eight gloss-new tasks in the loop task list (tasks2.json) was present on disk at check time; the gloss-rev packages revise existing ids only."
+  }
+ },
+ "checks": [
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/measure-operator/author-entries.py",
+   "exit_code": 0,
+   "output_tail": "haar-measure d1e1387460a9 5961c0f9e02c\njentzsch-theorem f70a6dfecb80 e907e7674539\nminlos-theorem 2cc4d58f15c0 48f51a64b591\nwhite-noise 115e64cff6d2 6a80fa27c6ae"
+  },
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/measure-operator/validate-fragments.py --main /home/mischa/projects/PhysProof --siblings /home/mischa/projects/PhysProof-worktrees",
+   "exit_code": 0,
+   "output_tail": "{\"failures\": [], \"checks\": {\"ids-are-new\": true, \"match-term-collisions\": true, \"audit-entries-introduced-errors\": true, \"fragments-count-as-evidence-bound\": true, \"review-freshness\": true, \"snapshots-equal-base\": true, \"popup-definition\": true, \"popup-length-within-base-range\": true, \"semantic-links\": true, \"anchors-exist-at-base\": true, \"code-names-resolve\": true, \"prose-module-mentions-bound\": true, \"tree-wide-claims-hold\": true, \"sibling-wave2-collisions\": true, \"mutation-controls-all-rejected\": true}, \"controls_rejected\": \"17/17\", \"popup_chars\": {\"haar-measure\": 1600, \"jentzsch-theorem\": 1704, \"minlos-theorem\": 1659, \"white-noise\": 1566}, \"corpus_reach\": {\"haar-measure\": 58, \"jentzsch-theorem\": 25, \"minlos-theorem\": 34, \"white-noise\": 12}}"
+  },
+  {
+   "command": "cd /home/mischa/projects/PhysProof && python3 scripts/check-glossary-coverage.py --summary   (baseline, read-only, main at d1e7780fc)",
+   "exit_code": 0,
+   "output_tail": "glossary coverage gap: 0 hard; 354 advisory (source/concept review)"
+  },
+  {
+   "command": "premise check: ids, titles, aliases, match_terms, code_terms and html of the 637 entries at d1e7780fc searched for haar, jentzsch, perron, frobenius, minlos, bochner, white noise, nuclear, positivity-improving",
+   "exit_code": 0,
+   "output_tail": "No entry carries any of the four concepts. Mentions only: 'Haar' in gibbs-measure and heat-bath html; 'Bochner' in bochner-integral and probability-expectation (the integral); 'nuclear' in three nuclear-physics entries. Related existing ids linked: measure-theory (owns 'Lebesgue measure'), gibbs-measure, lattice-gauge, compact-simple-lie-group, transfer-matrix, eigenvalue-eigenvector, compact-operator, reflection-positivity, characteristic-function, gaussian-measure, schwartz-space, distribution."
+  },
+  {
+   "command": "tree-wide claims at d1e7780fc (validate-fragments.py check 12; comments stripped)",
+   "exit_code": 0,
+   "output_tail": "{\"isHilbertNuclear_carriers\": [\"RapidDecrease\", \"ℝ\"], \"files_mentioning_IsPositivityImproving_outside_analysis\": [\"PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean\"], \"users_of_jentzsch_uniformGap\": [], \"white_noise_independence_theorems\": []}"
+  },
+  {
+   "command": "grep -rn 'haarMeasure\\|IsHaarMeasure\\|addHaar\\|Measure.haar' PhysProof --include='*.lean' (base tree)",
+   "exit_code": 0,
+   "output_tail": "haarMeasure ⊤ in WilsonConfiguration.suHaar and MassGapFromLattice.normalizedHaar; Mathlib addHaar (Lebesgue) in IntegratedStability, MyrheimMeyerDiamondTransport, MyrheimMeyerTwoDimensional, TemperedWightman, ZeroMomentumVacuum, TubeDensity/Lerch; Measure.haar only in comments/docstrings (MathLibDebt.lean, MassGapFromLattice.lean)."
+  },
+  {
+   "command": "corpus phrase counts (Papers docs JOURNAL dashboard/src research_notes *.md PhysProof, excluding META)",
+   "exit_code": 0,
+   "output_tail": "positivity-improving 115; Haar measure 99; Perron-Frobenius 64 / Perron–Frobenius 32 (bare, not matched); Bochner-Minlos 45 / Bochner–Minlos 29; product Haar measure 44; white noise 41; Minlos's theorem 30; white-noise 25; Minlos theorem 17; Perron-Frobenius theorem 8; normalized Haar measure 7; discrete white noise 7; Jentzsch's theorem 6 (operator sense only)."
+  }
+ ],
+ "axioms": {},
+ "declarations": [],
+ "root_import": null,
+ "controls": [
+  {
+   "name": "collision-mutant: add 'Gaussian measure' to white-noise",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"ambiguous-match-term\", \"term\": \"gaussian-measure, white-noise\", \"detail\": \"gaussian measure\"}]"
+  },
+  {
+   "name": "gap-vocabulary-mutant: add 'spectral gap' to jentzsch-theorem (stale and ambiguous)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"stale\": [\"entry wording or matching forms changed after review\"], \"ambiguous\": [{\"code\": \"ambiguous-match-term\", \"term\": \"jentzsch-theorem, spectral-gap\", \"detail\": \"spectral gap\"}]}"
+  },
+  {
+   "name": "wording-mutant: weaken positivity-improving (>0) to preserving (>=0) after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"html_changed\": true, \"stale\": [\"entry wording or matching forms changed after review\"]}"
+  },
+  {
+   "name": "wording-mutant: claim a Borel sigma-algebra in minlos-theorem after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"html_changed\": true, \"stale\": [\"entry wording or matching forms changed after review\"]}"
+  },
+  {
+   "name": "receipt-tamper-mutant: white-noise receipt disposition edited after hashing (clean copy first)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"clean_copy\": {\"bound\": true, \"errors\": [], \"stale\": []}, \"tampered\": [\"authored review receipt changed\", \"source snapshot differs from authored evidence: PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean\", \"source snapshot differs from authored evidence: PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean\", \"source snapshot differs from authored evidence: PhysProof/Analysis/Measure/GaussianCylindrical.lean\", \"source snapshot differs from authored evidence: PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean\", \"source snapshot differs from authored evidence: PhysProof/Foundations/Quantu"
+  },
+  {
+   "name": "independence-discharge-mutant: a theorem about coordinate independence appears in RapidDecreaseWhiteNoise.lean; the 'not a stated theorem' review must go stale",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"source changed: PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean\"]"
+  },
+  {
+   "name": "source-drift-mutant: append a line to HKClustering/WhiteNoise.lean",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"source changed: PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean\"]"
+  },
+  {
+   "name": "unbound-mention-mutant: drop HKClustering/WhiteNoise.lean from the white-noise snapshots",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"white-noise\", \"mention\": \"HKClustering\", \"needs_bound_source_matching\": \"HKClustering\"}]"
+  },
+  {
+   "name": "tree-claim-mutant: a Schwartz IsHilbertNuclear instance in a new, unbound file",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"isHilbertNuclear_carriers\": [\"RapidDecrease\", \"SchwartzSpace4\", \"ℝ\"]}"
+  },
+  {
+   "name": "tree-claim-mutant: a second positivity-improving lattice operator in a new file",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"files\": [\"PhysProof/Physics/QFT/Constructive/TransferPIMutant.lean\", \"PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean\"]}"
+  },
+  {
+   "name": "tree-claim-mutant: a coordinate-independence statement (iIndepFun) appears for white noise",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"white_noise_independence_theorems\": [\"PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean:iIndepFun\"]}"
+  },
+  {
+   "name": "tree-claim-comment-control: names inside comments are not counted (must NOT change the claims)",
+   "kind": "non-trigger control (must leave the instrument unchanged)",
+   "expected": "unchanged",
+   "observed": "unchanged: {\"isHilbertNuclear_carriers\": [\"RapidDecrease\", \"ℝ\"], \"files_mentioning_IsPositivityImproving_outside_analysis\": [\"PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean\"], \"users_of_jentzsch_uniformGap\": [], \"white_noise_independence_theorems\": []}"
+  },
+  {
+   "name": "semantic-mutant: 'Lebesgue measure' linked to #haar-measure",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [[\"Lebesgue measure\", \"haar-measure\", \"measure-theory\", \"high\"]]"
+  },
+  {
+   "name": "length-mutant: repeat one jentzsch scope paragraph (popup must exceed the base maximum)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"chars\": 2224, \"base_max\": 1720}"
+  },
+  {
+   "name": "markup-mutant: remove the entry-definition paragraph",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"definition-count\", \"term\": \"haar-measure\", \"detail\": \"expected exactly one nonempty entry-definition paragraph\"}]"
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent normalizedHaar_right_invariant in haar-measure",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"haar-measure\", \"name\": \"normalizedHaar_right_invariant\"}]"
+  },
+  {
+   "name": "anchor-mutant: link to a nonexistent #wilson-gibbs-measure",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"wilson-gibbs-measure\"]"
+  }
+ ],
+ "missing_concepts": [
+  {
+   "concept": "nuclear space / countably-Hilbert space (own entry)",
+   "seen_in": "PhysProof/Analysis/Measure/CylindricalBasic.lean (IsHilbertNuclear), RapidDecreaseNuclear.lean"
+  },
+  {
+   "concept": "cylindrical measure and cylinder sigma-algebra",
+   "seen_in": "PhysProof/Analysis/Measure/CylindricalBasic.lean"
+  },
+  {
+   "concept": "characteristic functional (infinite-dimensional; the existing characteristic-function entry is finite-dimensional)",
+   "seen_in": "CylindricalBasic.charFn, GaussianCylindrical.gaussian_charFn"
+  },
+  {
+   "concept": "rapidly decreasing sequence space s (Köthe space)",
+   "seen_in": "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean"
+  },
+  {
+   "concept": "Krein–Rutman theorem / positive cone",
+   "seen_in": "PhysProof/Analysis/PerronFrobenius.lean header"
+  },
+  {
+   "concept": "positivity-preserving operator (currently only inside jentzsch-theorem)",
+   "seen_in": "PhysProof/Analysis/JentzschSimplicity.lean"
+  },
+  {
+   "concept": "link-reflection Gram operator (reflection-positivity Gram form of the Wilson weight)",
+   "seen_in": "WilsonTransferL2Real.lean, WilsonOSTransferKernel.lean, WilsonGramPerronFrobenius.lean"
+  },
+  {
+   "concept": "unimodular group / right Haar measure",
+   "seen_in": "WilsonTorusGaugeMeasure.suHaar_right_invariant"
+  },
+  {
+   "concept": "Hermite functions (basis of L2(R); Schwartz-to-s bridge, wave-2 targets)",
+   "seen_in": "RapidDecreaseNuclear.lean scope notes"
+  }
+ ],
+ "discoveries": [
+  "Haar scope premise too narrow: the work item said 'finite products of SU(N) only', but MassGapFromLattice.normalizedHaar normalizes haarMeasure on the whole group for any compact G, and Mathlib's additive Haar measure (Lebesgue) is used in six analysis files. The page speaks of 'these modules' and binds normalizedHaar.",
+  "Nuclear premise too narrow: 'only nuclear instance is s' is 'R and s' at d1e7780fc (isHilbertNuclear_real is a theorem used via letI, isHilbertNuclear_rapidDecrease is also an instance). GaussianCylindrical.lean lines 81-83 still say R is the only in-tree IsHilbertNuclear instance; stale since RapidDecreaseNuclear.lean landed in parallel in session 1061 (reported, not edited).",
+  "The in-tree Minlos theorem is marginals-first: its input is a CylindricalMeasure, and positive-definiteness of the characteristic functional is then a theorem (re_sum_charFn_sub_nonneg); the finite-dimensional Bochner step is not used. The entry states the classical functional-first theorem and this difference separately.",
+  "'Jentzsch's theorem' has a homonym (zeros of power-series partial sums dense on the circle of convergence, fetched page); the corpus uses it only in the operator sense, so the match terms stay and the homonym is recorded in the review.",
+  "'White noise' has four senses in the tree: the Gaussian measure on s' (this entry's scope), the signal-processing sense (SchmidhuberCompiled, BayesMixture), the quantum admixture of the maximally mixed state (noisyZ) and the independent fair-coin net of HKClustering/WhiteNoise.lean. The entry routes the last two explicitly and binds their files.",
+  "RapidDecreaseWhiteNoise.lean's header says 'In coordinates this is a sequence of independent standard Gaussians'; no declaration at d1e7780fc states it (wave-2 task white-noise-coords-iid targets it). The entry says 'classical reading, not a stated theorem', and a source mutant shows the review goes stale if such a theorem lands in the bound file.",
+  "Instrument lesson: the first independence detector matched names containing 'Indep' and flagged linearIndependent_unitSeq (linear independence). It now matches Mathlib's probabilistic tokens only, and a comments-only control must leave all four claims unchanged.",
+  "Hash binding covers the files a sentence names, not files not yet written. The four tree-wide sentences ('only lattice-gauge operator proved positivity-improving', 'spaces proved IsHilbertNuclear are R and s', 'Schwartz not shown nuclear', 'independence not a stated theorem') are re-derived from the tree by check 12; read-only on sibling worktrees it fires for five incoming wave-2 files.",
+  "Reed & Simon IV carries two different DOIs in-repo (PerronFrobenius.lean line 21 versus lines 103-108, the latter also in JentzschSimplicity.lean); neither was checked or reproduced."
+ ],
+ "limitations": [
+  "Source review, not kernel replay: no Lean was compiled and no #print axioms was rerun. Purity statements rest on the assert_pure_kernel guards present in the cited sources, not on a fresh check in this run.",
+  "External pages (Wikipedia: Haar measure, Perron–Frobenius theorem, Krein–Rutman theorem, Nuclear space reached via the Bochner–Minlos redirect, White noise; John D. Cook's blog post on Jentzsch's power-series theorem; the Mathlib Haar/Basic.lean raw file at the lake-manifest revision) were fetched on 2026-11-18 through a summarizing fetch tool; the Mathlib quotation was cross-checked against the local checkout, the others were not byte-compared. One Project Euclid PDF and the Encyclopedia of Mathematics page returned no content or HTTP 502 and are not cited. No DOI or arXiv identifier was written.",
+  "No fetched external page states Jentzsch's kernel theorem itself; the sentence 'Jentzsch's theorem carries this to integral operators with positive kernel' rests on the in-repo reference list of JentzschSimplicity.lean (Jentzsch 1912, 'Ueber Integralgleichungen mit positivem Kern'; Reed & Simon IV XIII.43-44), not on a fetched source.",
+  "The tree-wide sentences are dated 'at this revision' (d1e7780fc) and cannot be hash-bound; several wave-2 branches will change them once integrated (see integration.wave2_staleness_forecast). The positivity-improving detector is conservative (any mention outside the two analysis modules), not a semantic classifier of lattice-gauge operators.",
+  "Validation ran the repository's checkers on the base catalogue plus the fragments in a sparse worktree; the full build-glossary.py generation, make glossary-test and browser reader checks were not run (they write generated dashboard files outside the owned path). Baseline audit errors (3200) are the sparse worktree's missing receipts of other entries and are compared like for like.",
+  "Popup lengths 1566-1704 characters are within the catalogue maximum 1720 but above its 99th percentile 1500; the Jentzsch example paragraph was removed to fit (its content stays in the review evidence as signedOp_not_hpos).",
+  "One audience event used the type 'struggle', which scripts/emit.sh accepts with a deprecation warning (session 310: use 'stuck' with a named blocker)."
+ ],
+ "uncertainty": [
+  "Analogy fidelity scores (70-82/100) are editorial judgements.",
+  "Whether the integrator wants the bare 'Bochner–Minlos' and 'positivity-improving' as popup terms is a style choice; neither collides with an existing or sibling term, and every corpus occurrence inspected uses them in this sense.",
+  "'Perron–Frobenius theorem' and 'Perron–Frobenius theory' route to an entry titled for Jentzsch; the definition paragraph states the matrix theorem first so a reader arriving from a matrix context gets the right statement."
+ ],
+ "events_emitted": 9,
+ "files": [
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/author-entries.py",
+   "sha256": "4795fe7150a16353c957ac1b325852731144e7f5939cbd7acc72cbe03080de7b",
+   "lines": 539
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/entries/haar-measure.json",
+   "sha256": "cbb89283edd43c6b22066293d98b0bf630eb7396cfa7c6acdd20ad5895017d1f",
+   "lines": 68
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/entries/jentzsch-theorem.json",
+   "sha256": "f7fa85eb8dd0ec9f5f452a0c049173d8d976fec85d5a1e72996f9b0e755e3cc1",
+   "lines": 75
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/entries/minlos-theorem.json",
+   "sha256": "b87901aed75de2159e55c71dd3de76a797e0bef58ea0068bce554eac93ddf471",
+   "lines": 85
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/entries/white-noise.json",
+   "sha256": "5ade163e63dc1025c84f1a4037df36f18a5a87519d10ec327f7bfaf788ec150c",
+   "lines": 77
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/reviews/haar-measure.json",
+   "sha256": "5961c0f9e02caf225269243aac0e37e3a6eb7ef9171e6ff9f112ed4cf868c5a3",
+   "lines": 90
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/reviews/jentzsch-theorem.json",
+   "sha256": "e907e7674539e740c8183c45702696bb404bba8fb6462f3d179e3ac85762ab26",
+   "lines": 106
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/reviews/minlos-theorem.json",
+   "sha256": "48f51a64b59164361c8d5add7c634942830499f26abbaf40fbbe41dde0dd98e7",
+   "lines": 116
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/reviews/white-noise.json",
+   "sha256": "6a80fa27c6ae7cb80dabca744d7a9cbd8878f1a5a66518f165ca355ae3d5d66a",
+   "lines": 105
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/validate-fragments.py",
+   "sha256": "a8633b85281cf7b39ee89828e4428f9ab58ec9c5eca6e2bbe9b905c645132bc0",
+   "lines": 480
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/validation.json",
+   "sha256": "f92a35cab30ac05e92b7d6344d5154ef54ac6599b36b50ea5bf83ade0877fed0",
+   "lines": 755
+  }
+ ]
+}
