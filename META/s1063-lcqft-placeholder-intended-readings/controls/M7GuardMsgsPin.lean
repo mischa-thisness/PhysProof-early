@@ -5,7 +5,7 @@ MUTANT M7 -- EXPECTED TO FAIL (instrument control; not part of the evidence buil
 
 Pin the axiom report of `causallyConvexM_convexityReading_false` WITHOUT
 `CausallyConvexM.placeholder`, i.e. pretend that the axiom has left. The `#guard_msgs`
-must reject the mismatch. This shows that the 40 pins of the main file would catch an
+must reject the mismatch. This shows that the 41 pins of the main file would catch an
 axiom leaving or a further one entering. `PhysProof.LCQFT` is opened, as in the main file, so
 the printed names have the same qualification there and here: the only difference is the
 missing axiom.

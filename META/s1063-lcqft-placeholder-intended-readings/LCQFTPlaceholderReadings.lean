@@ -24,8 +24,14 @@ META evidence about the four Mathlib-debt placeholder pairs of
 causal order or a topology as an argument. So a definition of any of them cannot refer to
 the particular causal structure that the tree attaches to a spacetime (`CausalOrderOn`,
 `CausalGlobHyp.order`). It can only ignore that structure or quantify over all choices of
-it. This file shows that this blindness is fatal for each textbook reading, on spacetimes
-and maps that are already in the tree.
+it. This file shows that this blindness is fatal for each textbook reading. The
+counterexamples are either in-tree objects (`minkowskiGlobHyp`, `CausalGlobHyp.mink`, the
+s793 order) or are built here by applying in-tree constructors (`minkowskiRegion`,
+`minkowskiRegionEmbed`, `causalSymmetryMorphism`, `CausalOrderOn`, `CausalGlobHyp`,
+`CausalEmbedding.regionEmbed`) to new arguments: the two-point set `{0, e₀}`, the puncture
+`ℝ⁴ \ {e₀/2}`, the maps `x ↦ -x` and parity, and chaotic orders. The specific morphisms
+(`pairEmbed`, `negMorphism`, `parityMorphism`, `negIsometric`, `parityIsometric`), parity
+itself, `minkLorentzian` and the chaotic spacetimes are new in this file.
 
 Every result has the form "every reading that entails X is refuted", never "the axiom is
 false". With the opaques left opaque, the environment has the model in which each opaque is
@@ -56,24 +62,26 @@ axiom list with `#guard_msgs` on `#print axioms`.
   case uses antisymmetry). Twins (PK): under a chaotic order a singleton is not convex, and
   the time-only relation `x₀ ≤ y₀` is not antisymmetric, so the Lorentz clause of
   `MinkowskiPrecedes` is what makes the order causal.
-* **Part B (`CausallyConvexM`).** `pairEmbed := minkowskiRegionEmbed pairAB` is an in-tree
-  `LocMorphism` that carries `CausallyConvexM` by default, and its image is not causally
+* **Part B (`CausallyConvexM`).** `pairEmbed := minkowskiRegionEmbed pairAB` is the
+  `LocMorphism` that the in-tree constructor `minkowskiRegionEmbed` gives at the new argument
+  `pairAB`. It carries `CausallyConvexM` by default, and its image is not causally
   convex (`pairEmbed_image_not_causallyConvex`). `convexityReading_not_universal`: no
   predicate `P` on maps into `minkowskiGlobHyp` can both entail causal convexity of the image
   and hold on every injective map, which is what the axiom asserts. Its only project axioms
   are the two `GlobHypSpacetime` ones. `causallyConvexM_convexityReading_false` is the
-  instance at the opaque (it adds `CausallyConvexM.placeholder`). Also: the in-tree
-  `CausalEmbedding.regionEmbed pairAB` preserves and reflects the order, and its image is
-  still not causally convex (`causalEmbedding_reflects_but_image_not_convex`). So order
-  reflection, which `LCQFTCausalLocality` calls the "shadow" of convexity, is strictly
-  weaker than convexity.
+  instance at the opaque (it adds `CausallyConvexM.placeholder`). Also: the causal embedding
+  that the in-tree constructor `CausalEmbedding.regionEmbed` gives at `pairAB` preserves and
+  reflects the order, and its image is still not causally convex
+  (`causalEmbedding_reflects_but_image_not_convex`). So order reflection, which
+  `LCQFTCausalLocality` calls the "shadow" of convexity, is strictly weaker than convexity.
 * **Part C (`PreservesOrientationM`, time orientation).** `x ↦ -x` reverses
   `MinkowskiPrecedes` for every pair (`neg_precedes_iff`, PK). It is an injective Lorentz map
-  (in-tree `isLorentzMap_neg`), hence a `LocMorphism` (`negMorphism`) and an in-tree-typed
-  `IsometricLocMorphism` (`negIsometric`, over `minkLorentzian`, Minkowski space with
-  interval `⟪x - y, x - y⟫`). Both carry `PreservesOrientationM`. The time-orientation
-  reading ("preserves `MinkowskiPrecedes`") is refuted for every `P` that holds on all
-  injective Lorentz maps (`timeOrientationReading_not_universal`, PK) and at the opaque
+  (in-tree `isLorentzMap_neg`), hence a `LocMorphism` (`negMorphism`, built here) and an
+  `IsometricLocMorphism` of the in-tree type, also built here (`negIsometric`, over
+  `minkLorentzian`, Minkowski space with interval `⟪x - y, x - y⟫`). Both carry
+  `PreservesOrientationM`. The time-orientation reading ("preserves `MinkowskiPrecedes`") is
+  refuted for every `P` that holds on all injective Lorentz maps
+  (`timeOrientationReading_not_universal`, PK) and at the opaque
   (`preservesOrientationM_timeReading_false`).
 * **Part D (`PreservesOrientationM`, spatial orientation).** Parity
   `(x₀, x₁, x₂, x₃) ↦ (x₀, -x₁, x₂, x₃)` is an orthochronous Lorentz map and a causal
@@ -112,8 +120,8 @@ axiom list with `#guard_msgs` on `#print axioms`.
 ## What is NOT proved
 
 * Neither the axioms nor the opaques are shown inconsistent or false. Each result refutes
-  a class of readings: the ones that entail the stated property on the stated in-tree
-  objects.
+  a class of readings: the ones that entail the stated property on the stated objects
+  (in-tree objects, or in-tree constructors applied to new arguments).
 * The textbook definitions themselves are not formalized. The tree has no causal curves,
   no Lorentzian manifolds and no Cauchy surfaces. The link from each textbook notion to the
   order-theoretic or topological property refuted here is standard but is prose, not
@@ -126,6 +134,14 @@ axiom list with `#guard_msgs` on `#print axioms`.
   in-tree `MathLibDebt.lean` entry, not re-read here). In the punctured spacetime the
   restricted ambient order may differ from the intrinsic `J⁺`; for the two endpoints used
   here they agree, by a prose argument in the README.
+* Every concrete causal order the tree itself attaches is antisymmetric: the s793 instance
+  (`minkowski_isAntisymmOrder`) and its restrictions to regions through
+  `HasCausalOrder.instSubtype` (a restriction of an antisymmetric relation is antisymmetric;
+  immediate, not stated as a separate lemma here). So Part E's causality refutation rests on
+  a newly attached chaotic order. That order is type-legal (`CausalOrderOn` and
+  `CausalGlobHyp` accept any preorder, and `HasCausalOrder`'s docstring allows closed causal
+  curves), but no in-tree spacetime carries it. Part F is the global-hyperbolicity refutation
+  that uses the tree's own order and topology.
 * Part E refutes readings that constrain the ATTACHED order. A reading of
   `IsGloballyHyperbolicP` in terms of some structure that the tree does not attach (say, a
   canonical order chosen per carrier type) is not covered. Such a reading would constrain
@@ -258,10 +274,12 @@ theorem singleton_isCausallyConvex (p : MinkowskiSpace) :
 
 /-! ## Part B — `CausallyConvexM` -/
 
-/-- The two-point region as a spacetime skeleton (the in-tree `minkowskiRegion`). -/
+/-- The two-point region as a spacetime skeleton: the in-tree constructor `minkowskiRegion`
+at the new argument `pairAB`. -/
 abbrev pairRegion : GlobHypSpacetime.{0} := minkowskiRegion pairAB
 
-/-- The in-tree inclusion of the two-point region into Minkowski space, as a `LocMorphism`.
+/-- The inclusion of the two-point region into Minkowski space, as a `LocMorphism`: the
+in-tree constructor `minkowskiRegionEmbed` at the new argument `pairAB`.
 Its `causallyConvex` field is filled by the default `CausallyConvexM.placeholder`. -/
 def pairEmbed : LocMorphism pairRegion minkowskiGlobHyp := minkowskiRegionEmbed pairAB
 
@@ -272,20 +290,20 @@ theorem pairEmbed_range : Set.range pairEmbed.map = pairAB := Subtype.range_val
 theorem pairEmbed_causallyConvexM : CausallyConvexM pairEmbed.map :=
   pairEmbed.causallyConvex
 
-/-- **An in-tree `LocMorphism` whose image is not causally convex** in the s793 order (the
-order `minkowskiGlobHyp` carries through `CausalOrderOn`), although it carries
-`CausallyConvexM`. -/
+/-- **A `LocMorphism` from the in-tree constructor `minkowskiRegionEmbed` whose image is not
+causally convex** in the s793 order (the order `minkowskiGlobHyp` carries through
+`CausalOrderOn`), although it carries `CausallyConvexM`. -/
 theorem pairEmbed_image_not_causallyConvex :
     ¬ IsCausallyConvex (Set.range pairEmbed.map) := by
   rw [pairEmbed_range]
   exact pairAB_not_causallyConvex
 
-/-- **Order reflection does not give causal convexity.** The in-tree causal embedding
-`CausalEmbedding.regionEmbed pairAB` (`LCQFTCausalLocality`) preserves and reflects the
-causal order, which that file's docstring calls "the order-theoretic shadow of causal
-convexity". Its image `{0, e₀}` is still not causally convex in `CausalGlobHyp.mink`'s
-order. So the shadow is strictly weaker than convexity. This does not contradict the
-docstring, which claims no equivalence. -/
+/-- **Order reflection does not give causal convexity.** The causal embedding that the
+in-tree constructor `CausalEmbedding.regionEmbed` (`LCQFTCausalLocality`) gives at `pairAB`
+preserves and reflects the causal order, which that file's docstring calls "the
+order-theoretic shadow of causal convexity". Its image `{0, e₀}` is still not causally
+convex in `CausalGlobHyp.mink`'s order. So the shadow is strictly weaker than convexity.
+This does not contradict the docstring, which claims no equivalence. -/
 theorem causalEmbedding_reflects_but_image_not_convex :
     (∀ x y, CausalGlobHyp.mink.Prec ((CausalEmbedding.regionEmbed pairAB).map x)
         ((CausalEmbedding.regionEmbed pairAB).map y) →
@@ -389,11 +407,11 @@ theorem negMorphism_preservesOrientationM : PreservesOrientationM negMorphism.ma
 theorem negMorphism_isLorentzMap : IsLorentzMap negMorphism.map :=
   isLorentzMap_neg
 
-/-- Minkowski space as an in-tree `LorentzianGlobHypSpacetime`: squared interval
-`σ(x, y) = ⟪x - y, x - y⟫`, signature `(-,+,+,+)`, negative for timelike separation. The
-tree's only `LorentzianGlobHypSpacetime` is the one-dimensional `timelikeLine`. This one is
-built here so that the isometric companion `IsometricLocMorphism` can be tested on
-Minkowski space. -/
+/-- Minkowski space as a `LorentzianGlobHypSpacetime` (an in-tree type; this value is new):
+squared interval `σ(x, y) = ⟪x - y, x - y⟫`, signature `(-,+,+,+)`, negative for timelike
+separation. The tree's only `LorentzianGlobHypSpacetime` is the one-dimensional
+`timelikeLine`. This one is built here so that the isometric companion
+`IsometricLocMorphism` can be tested on Minkowski space. -/
 abbrev minkLorentzian : LorentzianGlobHypSpacetime.{0} where
   toGlobHypSpacetime := minkowskiGlobHyp
   interval x y := lorentzInner (x - y) (x - y)
@@ -574,9 +592,10 @@ sign). -/
 def BFVOrientationReading (f : MinkowskiSpace → MinkowskiSpace) : Prop :=
   TimeOrientationReading f ∧ DetSignReading f
 
-/-- **Both halves of the BFV reading are violated by in-tree isometric Loc morphisms that
-carry `PreservesOrientationM`**: `negIsometric` violates time orientation and
-`parityIsometric` violates the determinant sign. -/
+/-- **Both halves of the BFV reading are violated by isometric Loc morphisms that carry
+`PreservesOrientationM`**: `negIsometric` violates time orientation and `parityIsometric`
+violates the determinant sign. Both are built in this file (over the new `minkLorentzian`;
+`parityIsometric` goes through the in-tree constructor `causalSymmetryMorphism`). -/
 theorem isometric_orientation_readings_violated :
     PreservesOrientationM negIsometric.map ∧ ¬ TimeOrientationReading negIsometric.map ∧
     PreservesOrientationM parityIsometric.map ∧ ¬ DetSignReading parityIsometric.map :=
@@ -781,8 +800,9 @@ theorem ptB_eq_timeAxis : ptB = timeAxis 1 := by
 not globally hyperbolic. -/
 noncomputable def punctured : Set MinkowskiSpace := {timeAxis (1 / 2)}ᶜ
 
-/-- The punctured region as an in-tree spacetime skeleton. Its placeholder fields are filled
-by the default axioms, and its causal order is the in-tree restricted order. -/
+/-- The punctured region as a spacetime skeleton: the in-tree constructor `minkowskiRegion`
+at the new argument `punctured`. Its placeholder fields are filled by the default axioms,
+and its causal order is the in-tree restricted order. -/
 noncomputable abbrev puncturedRegion : GlobHypSpacetime.{0} := minkowskiRegion punctured
 
 /-- (PK) `0` is in the punctured region. -/

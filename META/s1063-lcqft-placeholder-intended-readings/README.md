@@ -52,9 +52,14 @@ four be unfolded into its textbook meaning with its axiom kept?
 **Finding:** no, for any of the four, under each reading tested here. No opaque takes a
 metric, an order or a topology. The two map opaques see only the two skeletons and a bare
 function, and their axioms assert them on every function. The two spacetime opaques see
-only `(carrier, dim)`. Spacetimes and maps that already exist in the tree carry each Prop by
-default and violate each textbook property. So every reading that entails the property
-makes the axiom false. A later metric layer does not change this (prose, not checked). For
+only `(carrier, dim)`. Each Prop is carried by default, and each textbook property is
+violated, by spacetimes and maps that are either in-tree objects (`minkowskiGlobHyp`,
+`CausalGlobHyp.mink`, the s793 order) or are built here by applying in-tree constructors
+(`minkowskiRegion`, `minkowskiRegionEmbed`, `causalSymmetryMorphism`, `CausalOrderOn`,
+`CausalGlobHyp`, `CausalEmbedding.regionEmbed`) to new arguments: `{0, e₀}`, the puncture
+`ℝ⁴ \ {e₀/2}`, `x ↦ -x`, parity, and chaotic orders. The specific morphisms, parity,
+`minkLorentzian` and the chaotic spacetimes are new in this package. So every reading that
+entails the property makes the axiom false. A later metric layer does not change this (prose, not checked). For
 the spacetime opaques, the signature `(carrier, dim)` cannot see an added metric. For the map
 opaques, the counterexamples stay in place under any enrichment of `GlobHypSpacetime` in
 which `minkowskiGlobHyp` keeps its standard causal structure, as long as the axiom still
@@ -82,8 +87,8 @@ GH+X (those two plus axiom X; "all 4" means all four placeholders).
 | `timeOnly_not_antisymm` | PK | Twin of M2: the time clause `x₀ ≤ y₀` alone is not antisymmetric. The Lorentz clause makes the order causal. |
 | `pairAB_not_causallyConvex` | PK | `{0, e₀}` is not causally convex: `0 ≼ e₀/2 ≼ e₀` and `e₀/2 ∉ {0, e₀}`. |
 | `timeSlab_isCausallyConvex`, `univ_isCausallyConvex`, `singleton_isCausallyConvex` | PK | Positive controls. The slab is the in-tree `timeSlab_causallyConvex`. The singleton case uses antisymmetry. |
-| `pairEmbed_image_not_causallyConvex` | all 4 | The in-tree `LocMorphism` `minkowskiRegionEmbed {0, e₀}` carries `CausallyConvexM` (its own field) and has a non-convex image. |
-| `causalEmbedding_reflects_but_image_not_convex` | all 4 | The in-tree `CausalEmbedding.regionEmbed {0, e₀}` preserves and reflects the order, and its image is not convex. Order reflection, which `LCQFTCausalLocality` calls the "shadow" of convexity, is strictly weaker. |
+| `pairEmbed_image_not_causallyConvex` | all 4 | The `LocMorphism` that the in-tree constructor `minkowskiRegionEmbed` gives at `{0, e₀}` carries `CausallyConvexM` (its own field) and has a non-convex image. |
+| `causalEmbedding_reflects_but_image_not_convex` | all 4 | The causal embedding that the in-tree constructor `CausalEmbedding.regionEmbed` gives at `{0, e₀}` preserves and reflects the order, and its image is not convex. Order reflection, which `LCQFTCausalLocality` calls the "shadow" of convexity, is strictly weaker. |
 | **`convexityReading_not_universal`** | GH | For EVERY `P` on maps into `minkowskiGlobHyp`: if `P f` entails convexity of `range f`, then `P` fails on some injective map. |
 | `causallyConvexM_universal_reading_incompatible` | GH | "`CausallyConvexM` holds on all injective maps" and "it entails convex image" are jointly refutable, without `CausallyConvexM.placeholder`. |
 | **`causallyConvexM_convexityReading_false`** | GH+`CausallyConvexM` | With the current axiom, `CausallyConvexM f` does not entail convexity of `range f`. |
@@ -138,7 +143,13 @@ changes the causal structure without changing the arguments the opaque can see.
    keeps its standard causal structure, the inclusion of `pairAB` would still exist, and an
    axiom over every map would still cover it. For the spacetime opaques, the signature
    `(carrier, dim)` still could not see the metric.
-2. **Routes that survive** (options for Mischa). (a) Keep the opaque + axiom pairs as they
+2. **Routes that survive** (options for Mischa). Prior observation: the 2026-09-03 audit
+   finding `U46__audit-008` (`META/audit-2026-09-03/raw/findings/U46__audit.jsonl`, line 8)
+   already called these four axioms "of the vacuous-axiom class" and proposed retiring
+   `CausallyConvexM.placeholder` first, by defining causal convexity in the order form over
+   `CausalOrderOn` and proving it for `minkowskiRegionEmbed` of causally convex regions. That
+   is route (b)/(c) below. This package supplies kernel evidence for that informal
+   observation; it does not originate the proposal. (a) Keep the opaque + axiom pairs as they
    are. They are consistent, since each opaque stores `True` (census), but they carry no
    content. The docstrings and `MathLibDebt` comments that call them "global hyperbolicity",
    "causal convexity" and "orientation-preserving" would then need to say that they cannot
@@ -190,6 +201,16 @@ changes the causal structure without changing the arguments the opaque can see.
   e₀/2` is timelike to both `0` and `e₀`, so no null segment from `0` or into `e₀` passes
   through `p`, and timelike connections can be bent around `p`. So the intrinsic diamond is
   the ambient diamond minus `p`, which is the set shown non-compact.
+* **Where the orders come from.** Every concrete causal order the tree itself attaches is
+  antisymmetric: the s793 instance (`minkowski_isAntisymmOrder`) and its restrictions to
+  regions through `HasCausalOrder.instSubtype` (a restriction of an antisymmetric relation is
+  antisymmetric; immediate, not stated as a separate lemma). The tree's other
+  order-attaching declarations (`CausalOrderOn.toHasCausalOrder`, `CausalGlobHyp.ofMixin`)
+  are generic. So Part E's causality refutation rests on a newly attached chaotic order. It
+  is type-legal (`CausalOrderOn` and `CausalGlobHyp` accept any preorder, `HasCausalOrder`'s
+  docstring allows closed causal curves, and `LocCovMonoidQFT` quantifies over every
+  `CausalGlobHyp`), but no in-tree spacetime carries it. Part F is the global-hyperbolicity
+  refutation that uses the tree's own order and topology.
 * **Readings that ignore the attached structure are not covered.** For the spacetime
   opaques, a reading phrased through structure the tree does not attach (say, an order
   chosen per carrier type by `Classical.choice`) can be consistent with the axiom. It would
@@ -203,6 +224,12 @@ changes the causal structure without changing the arguments the opaque can see.
   or ported: its `STATUS.md` says nothing there may be cited. Everything here was rebuilt.
 * No in-tree statement, axiom, sorry, label or count changes. Nothing is retired or
   relabelled.
+* **Live-feed wording.** Two first-round live-feed events overstate "in-tree" in the way
+  corrected above, and cannot be edited: the `proved` event says the readings are "refuted
+  on in-tree objects", and the `code` event calls `negMorphism` and parity "in-tree
+  LocMorphisms". The accurate statement is the one in "Finding" above: in-tree objects, or
+  in-tree constructors applied to new arguments. The `code` event's counts (100/60/40)
+  predate one added theorem; the current counts are 101/60/41.
 
 ## Negative controls (`controls/`, each expected to FAIL; not part of the evidence build)
 
