@@ -6,20 +6,22 @@
  "branch": "claude/gloss-new-division-algebras-2026-11-16",
  "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
  "toolchain": "leanprover/lean4:v4.36.0-rc2",
- "kind": "glossary data review (JSON only; no Lean)",
+ "kind": "glossary data review (JSON only; no Lean delivered; a scratch #print axioms run is recorded as evidence)",
  "summary": {
   "new_concepts": 3,
   "entry_fragments": 3,
   "v2_review_receipts": 3,
   "match_terms_added": 16,
   "code_terms_added": 4,
-  "local_source_files_bound": 13,
+  "local_source_files_bound": 14,
+  "source_snapshot_rows": 15,
   "external_fetches": 8,
   "external_pages_distinct": 7,
-  "validation_checks_passed": 17,
-  "validation_checks_total": 17,
-  "mutation_controls_rejected": 17,
-  "mutation_controls_total": 17,
+  "cited_declarations_axiom_listed": 69,
+  "validation_checks_passed": 19,
+  "validation_checks_total": 19,
+  "mutation_controls_rejected": 26,
+  "mutation_controls_total": 26,
   "exact_arithmetic_negative_controls": 3,
   "existing_entries_at_base": 637,
   "entries_after_insertion": 640,
@@ -36,9 +38,9 @@
    "code_terms_after": 26
   },
   "popup_chars_new_entries": {
-   "quaternions": 1560,
+   "quaternions": 1706,
    "octonions": 1396,
-   "g2": 1672
+   "g2": 1693
   },
   "popup_chars_base_catalogue": {
    "median": 531,
@@ -50,6 +52,32 @@
    "octonions": 13,
    "g2": 4
   }
+ },
+ "repair_round": {
+  "date": "2026-11-18",
+  "previous_head": "553ce0857246470c9839b69948eaac2ecbb7522c",
+  "issues_and_fixes": [
+   {
+    "issue": "g2 intuition said the kernel proves the group 'topologically simple'; in-tree theorems give only no proper nontrivial connected normal subgroup (normal_connected_eq_bot_or_top) and trivial center (center_aut_eq_bot).",
+    "fix": "Intuition now says 'compact and connected, has trivial center and has no proper nontrivial connected normal subgroup'. validate-fragments.py gained a probe that every normal-subgroup dichotomy stated for Subgroup G₂/Aut assumes ConnectedSpace, an IsSimpleGroup absence pattern, and a planted closed-normal theorem that the probe rejects."
+   },
+   {
+    "issue": "octonions receipt said all cited OctonionAutomorphism declarations are guarded; finrank_space, mul_eq_zero_iff, mul_conj and conj (and the definitions Space, mul, one, normSq) are not.",
+    "fix": "Guard statements are generated from each file's assert_ lines into a bracket, with a tree-wide clause for the four theorems (no guard anywhere in PhysProof/ targets them); validate-fragments.py re-derives every bracket with independent code and rejects free-text guard claims."
+   },
+   {
+    "issue": "quaternions receipt said all six SU2Sphere declarations carry assert_pure_kernel guards; the S3 abbreviation has none.",
+    "fix": "Same generated bracket (S3 listed under no guard); a mutant replaying the original error is rejected."
+   },
+   {
+    "issue": "quaternions page did not mention Geometry/FiberBundle/QuaternionSphere.lean (unit sphere of Mathlib's ℍ as an analytic Lie group), where the match term fires; g2 field list omitted topGroup.",
+    "fix": "Quaternions scope paragraph names QuaternionSphere's nonabelian analytic Lie group structure, with QuaternionSphere.lean bound as a hashed source (its unnamed LieGroup instance cited by text, line 57); g2 field list now starts with 'a topological group' and names all seven fields."
+   },
+   {
+    "issue": "(beyond the review) the first receipts rested purity on guards only; no #print axioms had been run.",
+    "fix": "axiom-check.py lists the axioms of all 69 cited declarations against main's compiled modules at d1e7780fc (main HEAD and every cited file verified equal to BASE): 64 use propext, Classical.choice, Quot.sound; 3 (DynkinType, DynkinType.rank, DynkinType.dim) use none; compact_simple_classification and lieDim list PhysProof.compact_simple_classification, as the g2 page says."
+   }
+  ]
  },
  "entries": [
   {
@@ -72,13 +100,14 @@
    ],
    "fragment": "META/glossary-new-concepts-2026-11-16/division-algebras/entries/quaternions.json",
    "review_receipt": "META/glossary-new-concepts-2026-11-16/division-algebras/reviews/quaternions.json",
-   "review_receipt_sha256": "4f02d7f3ec63a91af2135f51e90398359783a0c62536fcb3985f6ca5cfa69833",
-   "content_sha256": "9e8dce7744977bba567b6202aa1a0bfdd0021107a13bc5f91b52a7990baeba9e",
+   "review_receipt_sha256": "fe7757972aaa23485cba45e904875656994f862b87ad85fe41356ed9fe5caddc",
+   "content_sha256": "542c62917e2f3390addf57fc600b7e4147dca6f889340621002f4aa0c6010cea",
    "local_sources": [
     "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
     "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
     "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean",
-    "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean"
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean",
+    "PhysProof/Geometry/FiberBundle/QuaternionSphere.lean"
    ],
    "external_sources": [
     "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Algebra/Quaternion.lean",
@@ -90,7 +119,7 @@
     "su-n"
    ],
    "disposition": "new-source-reviewed-concept",
-   "popup_chars": 1560
+   "popup_chars": 1706
   },
   {
    "id": "octonions",
@@ -113,7 +142,7 @@
    ],
    "fragment": "META/glossary-new-concepts-2026-11-16/division-algebras/entries/octonions.json",
    "review_receipt": "META/glossary-new-concepts-2026-11-16/division-algebras/reviews/octonions.json",
-   "review_receipt_sha256": "e25b38f4fd353a13d59c045b4dc0b7cf47ee2dbe5615d1027a94eaa87a406957",
+   "review_receipt_sha256": "c637dcf07c086e17eacd91fce164217c5165f8df1b980116f838ea1e54c7e006",
    "content_sha256": "cdcede7eb958440c6a51a74f254ddfbe77c4db875933ddad9195b106a84d8dc9",
    "local_sources": [
     "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean"
@@ -156,8 +185,8 @@
    ],
    "fragment": "META/glossary-new-concepts-2026-11-16/division-algebras/entries/g2.json",
    "review_receipt": "META/glossary-new-concepts-2026-11-16/division-algebras/reviews/g2.json",
-   "review_receipt_sha256": "1609bfa36f90a47c435eeeebe1f29e4ad2ccf3ae5ce2970fb0a06d2945c6d2a4",
-   "content_sha256": "8bd631e6547b4fb4697640f0728c2523d12e8aafa2cd6a3823a077bb4703347e",
+   "review_receipt_sha256": "83baa3a449a552fca177c130604d20ccb7fb4fe5ddc6e61e6ce73c0d46de4e5c",
+   "content_sha256": "bb55d626cbd84a6cf304c5dd89ebeeed9bdf9986401f02776fbbb493c059f193",
    "local_sources": [
     "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
     "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -177,7 +206,7 @@
     "compact-simple-lie-group"
    ],
    "disposition": "new-source-reviewed-concept",
-   "popup_chars": 1672
+   "popup_chars": 1693
   }
  ],
  "integration": {
@@ -194,7 +223,7 @@
    "read_at": [
     {
      "ref": "claude/gloss-new-analysis-fourier-l2-2026-11-16",
-     "commit": "080fa48f685c1ac3b767eb0b91fd987fb0ebb6ea",
+     "commit": "6e39ab9ae83ea9d13ff1404445aac453df5b7355",
      "entry_ids": [
       "fourier-transform",
       "l2-function-space",
@@ -262,7 +291,7 @@
     },
     {
      "ref": "claude/gloss-new-topological-groups-2026-11-16",
-     "commit": "412f8521068d887f9872c6615339f01e47e537ef",
+     "commit": "913e36e59467fa4ef512f24b70b4ce4685627ba7",
      "entry_ids": [
       "covering-map",
       "no-small-subgroups",
@@ -320,142 +349,538 @@
   {
    "command": "python3 META/glossary-new-concepts-2026-11-16/division-algebras/author-entries.py",
    "exit_code": 0,
-   "output_tail": "quaternions 9e8dce774497 4f02d7f3ec63\noctonions cdcede7eb958 e25b38f4fd35\ng2 8bd631e6547b 1609bfa36f90"
+   "output_tail": "quaternions 542c62917e2f fe7757972aaa\noctonions cdcede7eb958 c637dcf07c08\ng2 bb55d626cbd8 83baa3a449a5"
+  },
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/division-algebras/axiom-check.py   (wraps: /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gloss-new-division-algebras-2026-11-16 .scratch-work/DivisionAlgebraAxiomCheck.lean)",
+   "exit_code": 0,
+   "output_tail": "{\"exit_code\": 0, \"declarations_checked\": 69, \"rows\": 69, \"problems\": []} | last lines: 'PhysProof.Octonion.imaginaryAction' depends on axioms: [propext, Classical.choice, Quot.sound] / 'PhysProof.Octonion.imaginaryAction_mul' depends on axioms: [propext, Classical.choice, Quot.sound] / 'PhysProof.Octonion.imaginaryMatrix_mul_transpose' depends on axioms: [propext, Classical.choice, Quot.sound] / 'PhysProof.Octonion.imaginaryMatrix_det_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]"
   },
   {
    "command": "python3 META/glossary-new-concepts-2026-11-16/division-algebras/validate-fragments.py --main /home/mischa/projects/PhysProof",
    "exit_code": 0,
-   "output_tail": "{\"failures\": [], \"checks\": {\"ids-are-new\": true, \"match-term-collisions\": true, \"sibling-package-collisions\": true, \"audit-entries-introduced-errors\": true, \"fragments-count-as-evidence-bound\": true, \"assembled-root-full-catalogue-audit\": true, \"review-freshness\": true, \"snapshots-equal-base\": true, \"popup-definition\": true, \"popup-length-within-base-range\": true, \"semantic-links\": true, \"code-names-resolve\": true, \"prose-module-mentions-bound\": true, \"claim-probes\": true, \"conventions-and-examples-exact\": true, \"page-formula-is-source-formula\": true, \"mutation-controls-all-rejected\": true}, \"controls_rejected\": \"17/17\", \"popup_chars\": {\"quaternions\": 1560, \"octonions\": 1396, \"g2\": 1672}, \"corpus_reach\": {\"quaternions\": 254, \"octonions\": 13, \"g2\": 4}}"
+   "output_tail": "{\"failures\": [], \"checks\": {\"ids-are-new\": true, \"match-term-collisions\": true, \"sibling-package-collisions\": true, \"audit-entries-introduced-errors\": true, \"fragments-count-as-evidence-bound\": true, \"assembled-root-full-catalogue-audit\": true, \"review-freshness\": true, \"snapshots-equal-base\": true, \"popup-definition\": true, \"popup-length-within-base-range\": true, \"semantic-links\": true, \"code-names-resolve\": true, \"prose-module-mentions-bound\": true, \"claim-probes\": true, \"conventions-and-examples-exact\": true, \"page-formula-is-source-formula\": true, \"guard-statements-match-source\": true, \"cited-declarations-axiom-listed\": true, \"mutation-controls-all-rejected\": true}, \"controls_rejected\": \"26/26\", \"popup_chars\": {\"quaternions\": 1706, \"octonions\": 1396, \"g2\": 1693}, \"corpus_reach\": {\"quaternions\": 254, \"octonions\": 13, \"g2\": 4}}"
   },
   {
-   "command": "cd /home/mischa/projects/PhysProof && python3 -B scripts/check-glossary-coverage.py --summary   (baseline, read-only, main at d1e7780fc)",
+   "command": "cd /home/mischa/projects/PhysProof && python3 -B scripts/check-glossary-coverage.py --summary   (baseline, read-only, main at d1e7780fc; rerun in the repair round)",
    "exit_code": 0,
    "output_tail": "glossary coverage gap: 0 hard; 354 advisory (source/concept review)"
   },
   {
-   "command": "python3 -B scripts/check-glossary-semantic.py --self-test",
+   "command": "python3 -B scripts/check-glossary-semantic.py --self-test   (rerun in the repair round)",
    "exit_code": 0,
    "output_tail": "SELF-TEST: 8 fixtures PASS"
   },
   {
-   "command": "premise check: git show d1e7780fc:dashboard/src/data/glossary-entries.json, grep of ids/titles/aliases/match_terms/code_terms/html for quaternion, octonion, Cayley, G2/G₂, division algebra, exceptional",
+   "command": "premise check (first round): git show d1e7780fc:dashboard/src/data/glossary-entries.json, grep of ids/titles/aliases/match_terms/code_terms/html for quaternion, octonion, Cayley, G2/G₂, division algebra, exceptional",
    "exit_code": 0,
    "output_tail": "No entry defines quaternions, octonions or G2 (637 entries). Mentions only of SU(2) in su2-irrep, spin-spinor, standard-model-group, pati-salam, gut-embeddings, spin-network, yang-mills-2d; e8-root-system is the only exceptional-group entry."
   },
   {
-   "command": "python3 .scratch-work/convention_check.py   (untracked scratch; float check before the exact one in validate-fragments.py)",
-   "exit_code": 0,
-   "output_tail": "{'phi_intertwines_PhysProof_with_Baez': True, 'norm_multiplicative': True, 'alternative': True, 'nonassociative_witness': True, 'raw_formulas_differ': True}; not_associative witness imK of second comp: 1 -1"
-  },
-  {
-   "command": "grep (read-only) of the pinned Mathlib under .lake/packages/mathlib/Mathlib for \"Frobenius's theorem|Frobenius theorem|frobenius_theorem\", \"Hurwitz's theorem|Hurwitz theorem\", \"octonion|Octonion\"",
+   "command": "grep (read-only, first round) of the pinned Mathlib under .lake/packages/mathlib/Mathlib for \"Frobenius's theorem|Frobenius theorem|frobenius_theorem\", \"Hurwitz's theorem|Hurwitz theorem\", \"octonion|Octonion\"",
    "exit_code": 0,
    "output_tail": "No Frobenius or Hurwitz theorem by those names; octonions appear only in comments (Jordan/Basic.lean, Ring/Identities.lean, Polynomial/Smeval.lean, Topology/Homotopy/HSpaces.lean). Absence by name only."
+  },
+  {
+   "command": "repair round: git grep -n -E \"^\\s*assert_[a-z_]+\\s+\\S*\\b(finrank_space|mul_eq_zero_iff|mul_conj|conj)\\s*$\" d1e7780fc -- PhysProof",
+   "exit_code": 1,
+   "output_tail": "(no match: no guard anywhere in PhysProof/ targets a name ending in these four)"
   }
  ],
- "axioms": {},
+ "axioms": {
+  "PhysProof.SpecialUnitaryGroup.SU2.S3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryGroup.SU2.quatMul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryGroup.SU2.quatMul_assoc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryGroup.SU2.norm_quatMul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryGroup.SU2.homeomorphSphere": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryGroup.SU2.mulEquivSphere": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryQuaternionAction.quaternionEquiv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryQuaternionAction.sphereAction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryQuaternionAction.quaternionAction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryQuaternionAction.quaternionAction_eq_one_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryQuaternionSurjective.quaternionAction_surjective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryQuaternionSurjective.quotientEquiv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.UnitQuaternion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.unitQuaternionEquiv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.quaternionSubalgebraFixer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.quaternionFixerHomeomorph": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.unitQuaternion_set_eq_sphere": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.QuaternionSphere": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.QuaternionSphere.unitaryEquiv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quaternionSphereLieGroupWitness": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.QuaternionSphere.noncommutative": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.Space": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.normSq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.finrank_space": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.conj": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.mul_conj": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.normSq_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.mul_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.inverse_formula": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.not_associative": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.left_alternative": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.right_alternative": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.G₂": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.instTopologicalSpaceG₂": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.instGroupG₂": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.instCompactSimpleLieGroupG₂": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.G₂_nontrivial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CompactSimpleLieGroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.DynkinType": [],
+  "PhysProof.DynkinType.rank": [],
+  "PhysProof.DynkinType.dim": [],
+  "PhysProof.HasDynkinType": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.compact_simple_classification": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "PhysProof.lieDim": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.automorphismSubgroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.Aut": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.ofLinearEquiv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.gradingAut_ne_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.not_commutative": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.instT2SpaceAut": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.equiv_normSq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.isCompact_automorphismSubgroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.instCompactSpaceAut": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.joined_one_aut": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.instPathConnectedSpaceAut": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.aut_connected": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RealBanachAlgebra.noSmallSubgroups_of_faithful_hom": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.noSmallSubgroups": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.normal_connected_eq_top_of_ne_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.normal_connected_eq_bot_or_top": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.exists_sixFactor_decomposition": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.center_aut_eq_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.ImaginaryCoordinates": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.imaginaryAction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.imaginaryAction_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.imaginaryMatrix_mul_transpose": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Octonion.imaginaryMatrix_det_eq_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "axioms_note": "Axioms of the cited existing declarations (none is new). From axiom-check.json: #print axioms against main's compiled modules at d1e7780fc; quaternionSphereLieGroupWitness is a scratch theorem restating the unnamed instance LieGroup (𝓡 3) ω QuaternionSphere by inferInstance. Not a rebuild or independent replay.",
  "declarations": [],
  "root_import": null,
  "controls": [
   {
+   "name": "guard-mutant: the quaternions receipt claims S3 carries assert_pure_kernel (the first version's error)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
+   "expected": "rejected",
+   "observed": "rejected: [\"quaternions: S3 is 'none' in PhysProof/Algebra/LieGroup/SU2Sphere.lean at BASE, but the receipt says otherwise\"]"
+  },
+  {
+   "name": "free-text-guard-mutant: 'All guarded by assert_pure_kernel' added beside the octonions bracket",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
+   "expected": "rejected",
+   "observed": "rejected: [\"octonions: free-text guard statement outside the generated bracket: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean\"]"
+  },
+  {
+   "name": "guard-mutant: the octonions receipt moves finrank_space into the assert_pure_kernel list",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
+   "expected": "rejected",
+   "observed": "rejected: [\"octonions: finrank_space is 'none' in PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean at BASE, but the receipt says otherwise\", \"octonions: tree-wide 'no guard' claim fails for finrank_space\"]"
+  },
+  {
+   "name": "tree-guard-mutant: plant a guard naming Octonion.mul_conj elsewhere in PhysProof/; the tree-wide 'no guard' clause must fail",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
+   "expected": "rejected",
+   "observed": "rejected: [\"octonions: tree-wide 'no guard' claim fails for mul_conj\"]"
+  },
+  {
+   "name": "axiom-mutant: finrank_space's recorded axioms gain a project axiom",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
+   "expected": "rejected",
+   "observed": "rejected: [\"octonions: finrank_space uses ['PhysProof.planted_axiom']\"]"
+  },
+  {
+   "name": "coverage-mutant: drop the QuaternionSphere LieGroup instance row from the axiom check",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
+   "expected": "rejected",
+   "observed": "rejected: [\"quaternions: no #print axioms row for instance : LieGroup (𝓡 3) ω QuaternionSphere (PhysProof/Geometry/FiberBundle/QuaternionSphere.lean)\"]"
+  },
+  {
+   "name": "axiom-mutant: lieDim recorded as pure although the g2 page says it rests on the axiom",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
+   "expected": "rejected",
+   "observed": "rejected: [\"g2: lieDim should list PhysProof.compact_simple_classification\"]"
+  },
+  {
+   "name": "wording-mutant: restore 'topologically simple' in the g2 intuition after review",
+   "kind": "mutation (negative control) of the review binding: any change of this kind is rejected, so it does not test the mathematical claim",
+   "expected": "rejected",
+   "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
+  },
+  {
    "name": "collision-mutant: add 'Lie group' to g2 (owned by lie-group-algebra)",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
    "expected": "rejected",
    "observed": "rejected: [{\"code\": \"ambiguous-match-term\", \"term\": \"g2, lie-group-algebra\", \"detail\": \"lie group\"}]"
   },
   {
    "name": "short-term-mutant: add bare 'G2' to g2 match_terms",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
    "expected": "rejected",
    "observed": "rejected: [{\"code\": \"short-match-term\", \"term\": \"g2\", \"detail\": \"G2\"}]"
   },
   {
    "name": "wording-mutant: g2 'Not proved for this group: dimension 14' -> 'Proved ...' after review",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of the review binding: any change of this kind is rejected, so it does not test the mathematical claim",
    "expected": "rejected",
    "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
   },
   {
    "name": "matching-mutant: add 'division algebra' to octonions after review",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of the review binding: any change of this kind is rejected, so it does not test the mathematical claim",
    "expected": "rejected",
    "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
   },
   {
    "name": "receipt-tamper-mutant: g2 receipt disposition edited after hashing (clean copy first)",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of the review binding: any change of this kind is rejected, so it does not test the mathematical claim",
    "expected": "rejected",
    "observed": "rejected: {\"clean_copy\": {\"bound\": true, \"errors\": [], \"stale\": []}, \"tampered\": [\"authored review receipt changed\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SOConnectivity.lean\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/CompactSimple.lean\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/OctonionAutomorphism.l"
   },
   {
    "name": "source-drift-mutant: append a line to SOConnectivity.lean",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of the review binding: any change of this kind is rejected, so it does not test the mathematical claim",
    "expected": "rejected",
    "observed": "rejected: [\"source changed: PhysProof/Algebra/LieGroup/SOConnectivity.lean\"]"
   },
   {
    "name": "axiom-reintroduction-mutant: instCompactSimpleLieGroupG₂ becomes an axiom; review must go stale and the theorem probe must fail",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
    "expected": "rejected",
    "observed": "rejected: {\"stale\": [\"source changed: PhysProof/Algebra/LieGroup/SOConnectivity.lean\"], \"probe\": false}"
   },
   {
    "name": "absence-mutant: plant a dimension-14 theorem for G₂; the 'not proved' probe must fail",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
    "expected": "rejected",
    "observed": "rejected: [\"PhysProof/Algebra/LieGroup/G2Dimension.lean:1\"]"
   },
   {
    "name": "absence-mutant: plant a quatMul/Mathlib-ℍ bridge; the 'no in-tree link' probe must fail",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
    "expected": "rejected",
    "observed": "rejected: [\"PhysProof/Algebra/LieGroup/QuaternionBridge.lean\"]"
   },
   {
    "name": "absence-mutant: plant a Hurwitz declaration; the 'not formalized' probe must fail",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
    "expected": "rejected",
    "observed": "rejected: [\"PhysProof/Algebra/Octonion/Hurwitz.lean:1\"]"
   },
   {
+   "name": "absence-mutant: plant a closed-normal-subgroup dichotomy for Aut (topological simplicity); the 'connected normal subgroups only' probe must fail",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
+   "expected": "rejected",
+   "observed": "rejected: [\"PhysProof/Algebra/LieGroup/OctonionClosedNormal.lean:normal_closed_eq_bot_or_top\"]"
+  },
+  {
    "name": "unbound-mention-mutant: drop SOConnectivity.lean from the g2 snapshots",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
    "expected": "rejected",
    "observed": "rejected: [{\"entry\": \"g2\", \"mention\": \"SOConnectivity\", \"needs_bound_source_matching\": \"SOConnectivity\"}]"
   },
   {
    "name": "unbound-mention-mutant: drop SU2Sphere.lean from the quaternions snapshots",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
    "expected": "rejected",
    "observed": "rejected: [{\"entry\": \"quaternions\", \"mention\": \"SU2Sphere\", \"needs_bound_source_matching\": \"SU2Sphere\"}]"
   },
   {
    "name": "semantic-mutant: 'compact simple Lie group' linked to #lie-group-algebra",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
    "expected": "rejected",
    "observed": "rejected: [[\"compact simple Lie group\", \"lie-group-algebra\", \"compact-simple-lie-group\", \"high\"]]"
   },
   {
    "name": "length-mutant: repeat the first g2 scope paragraph (popup must exceed the base maximum)",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
    "expected": "rejected",
-   "observed": "rejected: {\"chars\": 2289, \"base_max\": 1720}"
+   "observed": "rejected: {\"chars\": 2331, \"base_max\": 1720}"
   },
   {
    "name": "markup-mutant: remove the octonions entry-definition paragraph",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
    "expected": "rejected",
    "observed": "rejected: [{\"code\": \"definition-count\", \"term\": \"octonions\", \"detail\": \"expected exactly one nonempty entry-definition paragraph\"}]"
   },
   {
    "name": "declaration-mutant: cite nonexistent center_aut_eq_top in g2",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
    "expected": "rejected",
    "observed": "rejected: [{\"entry\": \"g2\", \"name\": \"center_aut_eq_top\"}]"
   },
   {
    "name": "formula-mutant: octonions page shows Baez's formula as PhysProof's mul",
-   "kind": "mutation (negative control)",
+   "kind": "mutation (negative control) of a claim, lint or evidence instrument",
    "expected": "rejected",
    "observed": "rejected: {\"page_formula_present\": false}"
   },
@@ -476,6 +901,18 @@
    "kind": "negative control (exact arithmetic)",
    "expected": "rejected",
    "observed": "rejected: q^2 = (Fraction(-1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2))"
+  },
+  {
+   "name": "instrument control: #print axioms PhysProof.compact_simple_classification must list the project axiom",
+   "kind": "kernel-instrument control (same Lean run as the 69 cited declarations)",
+   "expected": "includes PhysProof.compact_simple_classification",
+   "observed": "axioms: propext, Classical.choice, PhysProof.compact_simple_classification, Quot.sound"
+  },
+  {
+   "name": "instrument control: #print axioms PhysProof.lieDim must list the project axiom",
+   "kind": "kernel-instrument control (same Lean run as the 69 cited declarations)",
+   "expected": "includes PhysProof.compact_simple_classification",
+   "observed": "axioms: propext, Classical.choice, PhysProof.compact_simple_classification, Quot.sound"
   }
  ],
  "missing_concepts": [
@@ -506,75 +943,95 @@
  ],
  "discoveries": [
   "PhysProof.Octonion.mul is character for character the product in the raw wikitext of Wikipedia's Cayley–Dickson construction article, (a,b)(c,d) = (ac − d*b, da + bc*); Baez's §2.2 displays (ac − db*, a*d + cb), and (a,b) ↦ (a, b*) maps one product to the other (hand identity, re-checked in exact rational arithmetic with a negative control). The module header's 'second quaternion conjugated relative to Baez' is therefore accurate, and the two conventions give isomorphic algebras.",
-  "Sideways check of 'dimension 14 is not proved': CompactSimple.lean does write DynkinType.dim .G₂ = 14 and DynkinType.rank .G₂ = 2, but as a label table for the abstract Dynkin type. lieDim G₂ (defined because G₂ has a CompactSimpleLieGroup instance) is Classical.choose of the axiom compact_simple_classification, whose HasDynkinType body never mentions G, so lieDim G₂ is not shown to be 14. The g2 entry says this instead of 'no 14 in-tree'.",
+  "Sideways check of 'dimension 14 is not proved': CompactSimple.lean does write DynkinType.dim .G₂ = 14 and DynkinType.rank .G₂ = 2, but as a label table for the abstract Dynkin type. lieDim G₂ (defined because G₂ has a CompactSimpleLieGroup instance) is Classical.choose of the axiom compact_simple_classification, whose HasDynkinType body never mentions G, so lieDim G₂ is not shown to be 14. The repair-round #print axioms confirms lieDim depends on PhysProof.compact_simple_classification.",
   "G₂ is also a DynkinType constructor (.G₂) and a bound variable in StonesTheorem.lean and BundleHorizontalLift.lean (and a local Givens rotation in SOConnectivity proofs), so a naive grep for G₂ misreports; the absence probes resolve which occurrences denote the exceptional group.",
-  "Two quaternion encodings coexist with no in-tree bridge: Mathlib's Quaternion ℝ (octonion modules, UnitQuaternion) and SU2Sphere's quatMul on EuclideanSpace ℝ (Fin 4) (SU(2) modules). A comment-stripped search at d1e7780fc finds no file using both in code.",
+  "Two quaternion encodings coexist with no in-tree bridge: Mathlib's Quaternion ℝ (octonion modules, UnitQuaternion, QuaternionSphere) and SU2Sphere's quatMul on EuclideanSpace ℝ (Fin 4) (SU(2) modules). A comment-stripped search at d1e7780fc finds no file using both in code.",
+  "The in-tree statements that a normal subgroup of the octonion automorphism group is trivial or everything (normal_connected_eq_bot_or_top), or everything once nontrivial (normal_connected_eq_top_of_ne_bot), assume ConnectedSpace N; the other normal-subgroup lemmas found (for example normal_eq_top_of_quaternionFixer_le) need a containment hypothesis instead, and quaternionFixer_normal_noncentral_eq_top is about the quaternion fixer subgroup, not the whole group. The interface's simple field assumes closed and connected. Closed-subgroup (topological) simplicity plausibly follows in a few steps (identity component of a closed normal subgroup, van Dantzig, no small subgroups, trivial center), but no in-tree theorem states it; this is reasoning, not checked, and the survey was by theorem names in the Octonion*/G2* modules plus the validator's dichotomy probe.",
   "Stale headers recorded, not edited (outside owned paths): G2CompactSimpleConstruction.lean lines 7-10 and the docstring of G₂_center_finite_constructed still call instCompactSimpleLieGroupG₂ an axiom and say SOConnectivity 'remains unchanged' (it is a theorem since d05d265a7); OctonionAutomorphismNSS.lean line 12 still mentions 'the remaining G₂ property axiom'.",
   "'g2' also names the photon second-order coherence g^(2) (PhotonCountingBackground.lean, SemiclassicalPhotonCounting.lean), on top of the short-match-term rule; only qualified phrases ('exceptional group G2', 'compact G₂', 'octonion automorphism group') are match terms, and G2/G₂ stay search aliases. The cost is small reader reach (4 corpus mentions for g2)."
  ],
  "limitations": [
-  "Source review, not kernel replay: no Lean was compiled and no #print axioms was rerun. Purity statements about cited theorems (for example instCompactSimpleLieGroupG₂, mulEquivSphere, quaternionAction_surjective) rest on the assert_pure_kernel and assert_not_axiom guards present in the sources at d1e7780fc, not on a fresh check in this run.",
-  "External pages (Baez's The Octonions §2.2 and §4.1; Wikipedia Quaternion, Octonion, Cayley–Dickson construction (rendered and raw wikitext), G2 (mathematics); Mathlib Algebra/Quaternion.lean raw at 9d581dfff2e4) were fetched on 2026-11-18 (local date; the live-feed timestamps of this run are 2026-11-19 UTC) through a summarizing fetch tool. The Cayley–Dickson formula was read from raw wikitext with a verbatim request; the Mathlib declarations were cross-checked against the local .lake checkout by grep; other quotations were not byte-compared. Only the first 100000 characters of the Quaternion article were read. No DOI or arXiv identifier was written.",
-  "Absence claims (no dimension, rank, Lie-algebra-type, smooth-structure, simple-connectivity or SO(7)-embedding theorem for G₂; no Hurwitz, Frobenius-for-division-algebras or Gleason–Yamabe declaration; no quatMul/ℍ bridge) are regex searches over comment-stripped PhysProof/*.lean at d1e7780fc. They can miss a statement phrased with other names, and files that bind G₂ as a local variable are excluded from the G₂-name patterns. The Mathlib absence is by declaration name only.",
+  "The axiom listing (axiom-check.json) reads main's compiled .olean files through lean-check.sh after checking that main's HEAD is d1e7780fc and that every cited file in main's working tree has the base blob. It does not rebuild the cited modules or replay their proofs independently; it trusts that the oleans were built from those sources. validate-fragments.py checks the recorded output and does not rerun Lean.",
+  "External pages (Baez's The Octonions §2.2 and §4.1; Wikipedia Quaternion, Octonion, Cayley–Dickson construction (rendered and raw wikitext), G2 (mathematics); Mathlib Algebra/Quaternion.lean raw at 9d581dfff2e4) were fetched on 2026-11-18 (local date; the live-feed timestamps of the first round are 2026-11-19 UTC) through a summarizing fetch tool. The Cayley–Dickson formula was read from raw wikitext with a verbatim request; the Mathlib declarations were cross-checked against the local .lake checkout by grep; other quotations were not byte-compared. Only the first 100000 characters of the Quaternion article were read. No page was refetched in the repair round. No DOI or arXiv identifier was written.",
+  "Absence claims (no dimension, rank, Lie-algebra-type, smooth-structure, simple-connectivity, SO(7)-embedding or IsSimpleGroup statement for G₂; no Hurwitz, Frobenius-for-division-algebras or Gleason–Yamabe declaration; no quatMul/ℍ bridge) are regex searches over comment-stripped PhysProof/*.lean at d1e7780fc. They can miss a statement phrased with other names, and files that bind G₂ as a local variable are excluded from the G₂-name patterns. The connectedness probe covers only dichotomies of the form N = ⊥ ∨ N = ⊤ on Subgroup G₂/Aut; a statement N ≠ ⊥ → N = ⊤ without connectedness, or a generic theorem over every CompactSimpleLieGroup, would escape it. The Mathlib absence is by declaration name only.",
+  "Guard brackets are per-file statements (which guard lines in the cited file name each cited declaration, matched by name suffix); only the octonions bracket adds a tree-wide clause. A guard in another file is not reported by the per-file clauses.",
   "Validation ran the repository checkers on the base catalogue plus the fragments, in the sparse worktree and in a temporary root assembled from the 979 files the catalogue references at d1e7780fc. The full build-glossary.py generation, make glossary-test and browser reader checks were not run (they write generated dashboard files outside the owned path).",
-  "Review snapshots bind 13 distinct Lean files at d1e7780fc (14 snapshot rows; OctonionAutomorphism.lean is bound by both octonions and g2); any later edit to one of them (for example a fix of the stale header line in OctonionAutomorphismNSS.lean) marks that entry's review stale (advisory), as designed. G2CompactSimpleConstruction.lean is not bound, so its edits do not.",
-  "Popup lengths 1560 (quaternions) and 1672 (g2) are within the catalogue maximum 1720 but above its 99th percentile 1500; shortening further would start removing admissions or the SU(2)/SO(4) and stabilizer results.",
+  "Review snapshots bind 14 distinct Lean files at d1e7780fc (15 snapshot rows; OctonionAutomorphism.lean is bound by both octonions and g2); any later edit to one of them (for example a fix of the stale header line in OctonionAutomorphismNSS.lean) marks that entry's review stale (advisory), as designed. G2CompactSimpleConstruction.lean is not bound, so its edits do not.",
+  "Popup lengths 1706 (quaternions) and 1693 (g2) are within the catalogue maximum 1720 but above its 99th percentile 1500; the quaternions popup grew in the repair round by the QuaternionSphere sentence and the fifth source name. Shortening further would start removing admissions or the SU(2)/SO(4) and stabilizer results.",
+  "The quaternions entry describes and binds only QuaternionSphere.lean among the eight Geometry/FiberBundle/Quaternion*.lean modules; the other seven (smooth frames, the right action, atlas lifts) are not described.",
   "The sibling-collision check is a snapshot of branch tips at run time (recorded in validation.json); a sibling that changes its match terms afterwards is not covered.",
-  "Live feed: the 'code' event said the fragments are hashed to 15 Lean files; the correct count is 13 distinct files (14 snapshot rows). A follow-up discovery event states the correction.",
-  "Live feed: the 'struggle' event was accepted with emit.sh's SCHEMA_WARN that the type is deprecated (session 310, 'use stuck with a named blocker'); it was not re-sent to avoid a duplicate."
+  "Live feed: the first round's 'code' event said the fragments are hashed to 15 Lean files; the correct count then was 13 distinct files (14 snapshot rows), now 14 (15) after QuaternionSphere.lean was bound. A follow-up discovery event stated the first correction.",
+  "Live feed: the first round's 'struggle' event was accepted with emit.sh's SCHEMA_WARN that the type is deprecated; it was not re-sent. The repair round's first discovery event was sent with --plg-conf 8 (meant 80; emit.sh warned that a confidence below 60 needs a breaks-down clause) and said 66 cited declarations; the next pattern event states both corrections (69 declarations)."
  ],
  "uncertainty": [
   "Analogy fidelity scores (74-80/100) are editorial judgements.",
   "Whether 'octonion automorphism group' should route to g2 is a choice: in PhysProof that group is G₂ by definition, but in a general text 'the automorphism group of an octonion algebra' can mean a split form. The entry's definition covers the split and complex forms in one sentence.",
   "'compact G2' / 'compact G₂' assume the reader means the compact real form; this matches every corpus occurrence found (3 files).",
-  "The definition paragraphs state textbook facts (simple connectivity, dimension 14, rank 2, trivial center, the SO(3) double cover, Frobenius and Hurwitz) from the fetched sources; they are labelled as the general concept and kept apart from the scope paragraphs."
+  "The definition paragraphs state textbook facts (simple connectivity, dimension 14, rank 2, trivial center, the SO(3) double cover, Frobenius and Hurwitz) from the fetched sources; they are labelled as the general concept and kept apart from the scope paragraphs.",
+  "'A concrete fibre for the fibre-bundle modules' paraphrases QuaternionSphere.lean's header ('a concrete manifold for unitary quaternion fibres'); the bundle modules that use it were read by header only."
  ],
- "events_emitted": 11,
+ "events_emitted": 14,
+ "events_note": "11 in the first round, 3 in the repair round (discovery, pattern, explain at depth 1).",
  "files": [
   {
    "path": "META/glossary-new-concepts-2026-11-16/division-algebras/author-entries.py",
-   "sha256": "dd4c7c6cd632d8cb18aeeb1d11834b30fdeb60b6aaabf4bd9cccf8cdd0af267e",
-   "lines": 435
+   "sha256": "11e009ee2e630f9445cd7a410a664ed778e383fa389defce8ee8b450576cfaf8",
+   "lines": 531
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/division-algebras/axiom-check.json",
+   "sha256": "e32b69b0dce694e187384bce33003b7c3a175969cdba3850811e1a27fa16985b",
+   "lines": 791
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/division-algebras/axiom-check.py",
+   "sha256": "6b0ae82242f9ebf4e8ac83ec61448c71c03e78bb7d71b017450c383179357980",
+   "lines": 159
   },
   {
    "path": "META/glossary-new-concepts-2026-11-16/division-algebras/entries/g2.json",
-   "sha256": "63912e2ae72de7cd9adc2be70e302c7311eb9e1ca9fa5e3be88d20231b970921",
+   "sha256": "45fde4bb1bac2212a21024a6f3ebf46d27330f437838a75d1af72ef3689f2b82",
    "lines": 105
   },
   {
    "path": "META/glossary-new-concepts-2026-11-16/division-algebras/entries/octonions.json",
-   "sha256": "d3555751a3a37203e8ee0bfb8120e33e3a0e6b6bfdade715804e26a1910c4eb7",
+   "sha256": "67a29b90944c4b65422abdea734c11ebabe1b13ea736d181d5563447d6bed325",
    "lines": 55
   },
   {
    "path": "META/glossary-new-concepts-2026-11-16/division-algebras/entries/quaternions.json",
-   "sha256": "1e40d983d3d7eb027db5ec7158cca6ffdfec63719d8761ebb5c36582e4850c1f",
-   "lines": 70
+   "sha256": "bfb8115a257efad0e67405cf234266266d42c01c09de86d25a90d9d56bd7c6c8",
+   "lines": 76
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/division-algebras/make-receipt.py",
+   "sha256": "cb0638e1b9be79565448ca3d86d2b71604b2235ecc21ee013b78291d0a3dfee5",
+   "lines": 210
   },
   {
    "path": "META/glossary-new-concepts-2026-11-16/division-algebras/reviews/g2.json",
-   "sha256": "1609bfa36f90a47c435eeeebe1f29e4ad2ccf3ae5ce2970fb0a06d2945c6d2a4",
+   "sha256": "83baa3a449a552fca177c130604d20ccb7fb4fe5ddc6e61e6ce73c0d46de4e5c",
    "lines": 145
   },
   {
    "path": "META/glossary-new-concepts-2026-11-16/division-algebras/reviews/octonions.json",
-   "sha256": "e25b38f4fd353a13d59c045b4dc0b7cf47ee2dbe5615d1027a94eaa87a406957",
+   "sha256": "c637dcf07c086e17eacd91fce164217c5165f8df1b980116f838ea1e54c7e006",
    "lines": 83
   },
   {
    "path": "META/glossary-new-concepts-2026-11-16/division-algebras/reviews/quaternions.json",
-   "sha256": "4f02d7f3ec63a91af2135f51e90398359783a0c62536fcb3985f6ca5cfa69833",
-   "lines": 95
+   "sha256": "fe7757972aaa23485cba45e904875656994f862b87ad85fe41356ed9fe5caddc",
+   "lines": 104
   },
   {
    "path": "META/glossary-new-concepts-2026-11-16/division-algebras/validate-fragments.py",
-   "sha256": "f29b75b51e7595714e9ecd97f51730916ee2d508863d11c06c6f54de170ee351",
-   "lines": 666
+   "sha256": "5a5a3d45ab0a3333a2e8d0768c2fc7ec46c53cd65206b9ac50d390e3020a0414",
+   "lines": 877
   },
   {
    "path": "META/glossary-new-concepts-2026-11-16/division-algebras/validation.json",
-   "sha256": "b5631b953cabfac8a410798ef22c715ed85f4625877f2b440b63e4686e1bedf8",
-   "lines": 546
+   "sha256": "306c8dc190a9bcff732818d03adef9fad93ad278fc8e8710acf307bc611195f5",
+   "lines": 639
   }
  ]
 }

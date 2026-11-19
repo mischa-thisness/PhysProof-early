@@ -34,10 +34,12 @@ DATE = "2026-11-18"
 MATHLIB = "9d581dfff2e41de989072ea63abf3daf69311520"
 RAW = f"https://raw.githubusercontent.com/leanprover-community/mathlib4/{MATHLIB}/"
 
-SCOPE = ("Direct inspection of the cited local definitions, theorem statements, assert_pure_kernel guards and "
-         "module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general "
-         "definition. The review checks the glossary wording against those sources; it is not a new kernel "
-         "replay, compiler run, axiom census or independent confirmation of imported dependencies.")
+SCOPE = ("Direct inspection of the cited local definitions, theorem statements, guard lines and module headers at "
+         "the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition, plus "
+         "(repair round, 2026-11-18) a #print axioms listing of every cited repository declaration, elaborated "
+         "against the main checkout's compiled modules at the same revision (axiom-check.json). The review "
+         "checks the glossary wording against those sources; it does not rebuild the cited modules, replay "
+         "their proofs independently or confirm imported dependencies.")
 EDITORIAL = ("Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed "
              "together for overclaim, stale status and collisions with existing vocabulary; formal results "
              "kept separate from the general concept and from what is not formalized.")
@@ -59,10 +61,13 @@ DECL = r"^[ \t]*(?:@\[[^\]]*\][ \t]*)?(?:(?:private|protected|noncomputable|unsa
 
 
 def locate(path: str, name: str) -> int:
-    """1-based line of a declaration (or `field:<name>` structure field) in the BASE file."""
+    """1-based line of a declaration in the BASE file. `field:<name>` is a structure field and
+    `text:<line start>` an anonymous declaration (for example an unnamed instance), found by its literal text."""
     text = base_bytes(path).decode()
     if name.startswith("field:"):
         pattern = r"^[ \t]+" + re.escape(name[6:]) + r"[ \t]*:"
+    elif name.startswith("text:"):
+        pattern = r"^" + re.escape(name[5:])
     else:
         pattern = DECL.format(name=re.escape(name))
     m = re.search(pattern, text, re.M)
@@ -71,17 +76,71 @@ def locate(path: str, name: str) -> int:
     return text.count("\n", 0, m.start()) + 1
 
 
-def local(path: str, names: list[str], supports: str, header: bool = True) -> dict:
+def label(name: str) -> str:
+    """How a cited name appears in lines_or_sections and in the guard note."""
+    if name.startswith("field:"):
+        return "field " + name[6:]
+    return name.removeprefix("text:")
+
+
+GUARD_LINE = re.compile(r"^[ \t]*assert_(pure_kernel|no_sorry|not_axiom)[ \t]+(\S+)", re.M)
+
+
+def guard_kinds(path: str, name: str) -> set[str]:
+    """Guard commands in the BASE file whose target is `name` (possibly namespace-qualified)."""
+    kinds = set()
+    for kind, target in GUARD_LINE.findall(base_bytes(path).decode()):
+        target = target.removeprefix("_root_.")
+        if target == name or target.endswith("." + name):
+            kinds.add(kind)
+    return kinds
+
+
+def tree_guard_targets() -> list[str]:
+    """Every guard target in PhysProof/*.lean at BASE (for the optional tree-wide clause)."""
+    out = subprocess.run(["git", "-C", str(WORKTREE), "grep", "-h", "-E", r"^[[:space:]]*assert_(pure_kernel|no_sorry|not_axiom)[[:space:]]",
+                          BASE, "--", "PhysProof/*.lean"], capture_output=True, text=True).stdout
+    return [line.split()[1].removeprefix("_root_.") for line in out.split("\n") if len(line.split()) >= 2]
+
+
+def guard_note(path: str, names: list[str], tree_none: list[str] | None = None) -> str:
+    """Generated statement of which cited declarations a guard in the file names. Structure fields are not
+    declarations and are left out; an anonymous declaration cannot be named by a guard. `tree_none` adds a
+    tree-wide clause, allowed only if no guard target anywhere in PhysProof/ ends in that name (in any
+    namespace, so the clause errs toward refusing)."""
+    pure, no_sorry_only, none, not_axiom = [], [], [], []
+    for n in names:
+        if n.startswith("field:"):
+            continue
+        kinds = set() if n.startswith("text:") else guard_kinds(path, n)
+        (pure if "pure_kernel" in kinds else no_sorry_only if "no_sorry" in kinds else none).append(label(n))
+        if "not_axiom" in kinds:
+            not_axiom.append(label(n))
+    parts = [f"assert_pure_kernel {', '.join(pure)}" if pure else "",
+             f"assert_no_sorry only {', '.join(no_sorry_only)}" if no_sorry_only else "",
+             f"no guard {', '.join(none)}" if none else "",
+             f"also assert_not_axiom {', '.join(not_axiom)}" if not_axiom else ""]
+    if tree_none:
+        targets = tree_guard_targets()
+        for n in tree_none:
+            if n not in none or any(t == n or t.endswith("." + n) for t in targets):
+                sys.exit(f"tree-wide 'no guard' clause refused for {n}")
+        parts.append(f"no guard in PhysProof/ names {', '.join(tree_none)}")
+    return "[guards in this file: " + "; ".join(p for p in parts if p) + "]"
+
+
+def local(path: str, names: list[str], supports: str, header: bool = True,
+          tree_none: list[str] | None = None) -> dict:
     data = base_bytes(path)
     parts = []
     if header:
         parts.append("module header")
-    parts += [f"{n.removeprefix('field:')} (line {locate(path, n)})" for n in names]
+    parts += [f"{label(n)} (line {locate(path, n)})" for n in names]
     return {"path_or_url": path,
             "sha256_if_local": hashlib.sha256(data).hexdigest(),
             "revision_or_access_date": f"Git revision {BASE}",
             "lines_or_sections": "; ".join(parts),
-            "supports": supports}
+            "supports": supports + " " + guard_note(path, names, tree_none)}
 
 
 def web(url: str, sections: str, supports: str) -> dict:
@@ -119,7 +178,8 @@ ENTRIES = []
 
 # 1 ------------------------------------------------------------------ quaternions
 src = [LG + "SU2Sphere.lean", LG + "SpecialUnitaryQuaternionAction.lean",
-       LG + "SpecialUnitaryQuaternionSurjective.lean", LG + "OctonionQuaternionStabilizer.lean"]
+       LG + "SpecialUnitaryQuaternionSurjective.lean", LG + "OctonionQuaternionStabilizer.lean",
+       "PhysProof/Geometry/FiberBundle/QuaternionSphere.lean"]
 ENTRIES.append(dict(
     id="quaternions",
     title="Quaternions (ℍ) and unit quaternions",
@@ -136,7 +196,9 @@ ENTRIES.append(dict(
         r'Frobenius’s theorem $\mathbb R$, $\mathbb C$ and $\mathbb H$ are the only finite-dimensional '
         r'associative real division algebras.</p>' '\n'
         '<p class="entry-scope">Mathlib’s <code>Quaternion ℝ</code> (ℍ) has a squared norm and a division-ring '
-        'instance. The octonion modules build on it: the octonion automorphisms fixing ℍ pointwise are exactly '
+        'instance. <code>QuaternionSphere</code> makes its unit sphere a nonabelian analytic Lie group, a concrete '
+        'fibre for the fibre-bundle modules. The octonion modules also build on ℍ: the octonion automorphisms '
+        'fixing ℍ pointwise are exactly '
         r'$(a,b)\mapsto(a,qb)$ for unit $q$ (<code>quaternionFixerHomeomorph</code>). <code>SU2Sphere</code> '
         r'implements Hamilton’s product on $\mathbb R^4$ separately (<code>quatMul</code>) and proves that SU(2) '
         r'is isomorphic to $S^3$ as a group (<code>mulEquivSphere</code>) and as a space '
@@ -159,20 +221,30 @@ ENTRIES.append(dict(
     sources_evidence=[
         local(src[0], ["S3", "quatMul", "quatMul_assoc", "norm_quatMul", "homeomorphSphere", "mulEquivSphere"],
               "Hamilton product on ℝ⁴ (associative, norm-multiplicative) and the in-house SU(2) as a group "
-              "isomorphic and homeomorphic to the unit sphere S³ under that product; all six declarations carry "
-              "assert_pure_kernel guards in the file."),
+              "isomorphic and homeomorphic to the unit sphere S³ under that product. S3 is a type abbreviation "
+              "for the sphere; the repair-round #print axioms (axiom-check.json) lists only propext, "
+              "Classical.choice and Quot.sound for all six cited names."),
         local(src[1], ["quaternionEquiv", "sphereAction", "quaternionAction", "quaternionAction_eq_one_iff"],
               "Mathlib's SU(2) is group-isomorphic to S³ (quaternionEquiv); (a,b)·x = a x conj(b) defines a "
-              "homomorphism into SpecialOrthogonalGroup 4 whose kernel is exactly (1,1) and (−1,−1); guarded by "
-              "assert_pure_kernel."),
+              "homomorphism into SpecialOrthogonalGroup 4 whose kernel is exactly (1,1) and (−1,−1). The file "
+              "checks sphereAction through its lemmas (sphereAction_mul, sphereAction_norm and others), not by "
+              "name; the repair-round #print axioms lists only the three standard axioms for all four names."),
         local(src[2], ["quaternionAction_surjective", "quotientEquiv"],
-              "The SU(2)×SU(2) action is onto SO(4); the quotient by its kernel is SO(4); guarded by "
-              "assert_pure_kernel."),
+              "The SU(2)×SU(2) action is onto SO(4); the quotient by its kernel is SO(4)."),
         local(src[3], ["UnitQuaternion", "unitQuaternionEquiv", "quaternionSubalgebraFixer",
                        "quaternionFixerHomeomorph", "unitQuaternion_set_eq_sphere"],
               "UnitQuaternion is the norm-one subtype of Mathlib's Quaternion ℝ; the octonion automorphisms fixing "
               "the quaternion subalgebra pointwise are exactly (a,b) ↦ (a, q b) for unit q, homeomorphically; "
-              "unit quaternions are the metric unit sphere."),
+              "unit quaternions are the metric unit sphere. The repair-round #print axioms lists only the three "
+              "standard axioms for all five names."),
+        local(src[4], ["QuaternionSphere", "unitaryEquiv", "text:instance : LieGroup (𝓡 3) ω QuaternionSphere",
+                       "noncommutative"],
+              "QuaternionSphere is the metric unit sphere of Mathlib's Quaternion ℝ (header: 'a concrete manifold "
+              "for unitary quaternion fibres'); unitaryEquiv identifies it with unitary ℍ as groups; an unnamed "
+              "instance gives LieGroup (𝓡 3) ω QuaternionSphere, an analytic Lie group modelled on ℝ³; "
+              "noncommutative is the i, j witness. The repair-round axiom check restates the unnamed instance by "
+              "inferInstance as a theorem and lists only propext, Classical.choice and Quot.sound for it and for "
+              "the three named declarations."),
         web(ML_QUAT, "module docstring; structure QuaternionAlgebra; abbrev Quaternion; Quaternion.normSq; "
                      "Quaternion.instDivisionRing (lines 26-36, 65, 684, 1008, 1170 in the .lake checkout of the "
                      "lake-manifest revision, read without git)",
@@ -192,7 +264,15 @@ ENTRIES.append(dict(
               "definition paragraph as the textbook fact only. No Frobenius or Hurwitz classification was found in "
               "PhysProof/ or by name in the pinned Mathlib. The pauliI and pauliJ names in SU2Sphere denote the unit "
               "quaternions i and j inside SU(2), not the Hermitian Pauli matrices; the entry does not use those names. "
-              "Example checked exactly in validate-fragments.py: q=(1+i+j+k)/2 has normSq 1 and q³=−1."),
+              "Example checked exactly in validate-fragments.py: q=(1+i+j+k)/2 has normSq 1 and q³=−1. "
+              "Repair round (2026-11-18): an independent review found that the first version of this receipt said "
+              "all six SU2Sphere names carry assert_pure_kernel guards, which is false for the S3 abbreviation, "
+              "and that the page did not mention PhysProof/Geometry/FiberBundle/QuaternionSphere.lean, where the "
+              "match term 'quaternion' also fires. Guard statements are now generated from the guard lines of each "
+              "file and checked by validate-fragments.py, every cited declaration was listed by #print axioms, and "
+              "the page names QuaternionSphere's analytic Lie group structure with that file bound as a source. The "
+              "other seven Geometry/FiberBundle/Quaternion*.lean modules (smooth frames, the right action, atlas "
+              "lifts) are not described or bound by this entry."),
 ))
 
 # 2 ------------------------------------------------------------------ octonions
@@ -238,8 +318,10 @@ ENTRIES.append(dict(
               "Space := Quaternion ℝ × Quaternion ℝ; mul x y = (x.1*y.1 − star y.2 * x.2, y.2*x.1 + x.2*star y.1), "
               "named mul because the product type already has componentwise multiplication (header); finrank 8; "
               "x·conj x = normSq x • one; multiplicative normSq; no zero divisors; explicit inverse; "
-              "nonassociativity witness on (i,0),(j,0),(0,1); left and right alternative laws; all guarded by "
-              "assert_pure_kernel or assert_no_sorry in the file."),
+              "nonassociativity witness on (i,0),(j,0),(0,1); left and right alternative laws. The repair-round "
+              "#print axioms (axiom-check.json) lists only propext, Classical.choice and Quot.sound for all "
+              "thirteen cited names.",
+              tree_none=["finrank_space", "mul_eq_zero_iff", "mul_conj", "conj"]),
         web(BAEZ_CD, "section 2.2 The Cayley-Dickson Construction",
             "Quaternion-case product (a,b)(c,d) = (ac − db*, a*d + cb), conjugation (a,b)* = (a*, −b); an octonion "
             "is a pair of quaternions; ℝ, ℂ, ℍ, 𝕆 are normed division algebras; 𝕆 is neither commutative nor "
@@ -265,7 +347,12 @@ ENTRIES.append(dict(
               "call it one. No Hurwitz theorem and no Moufang identities are formalized in PhysProof/ at the base "
               "revision; the pinned Mathlib has no octonion type (it mentions octonions only in comments). Imaginary "
               "octonions are not given their own scope sentence here; OctonionImaginaryAction is cited by the g2 "
-              "entry."),
+              "entry. Repair round (2026-11-18): an independent review found that the first version of this "
+              "receipt said all cited OctonionAutomorphism declarations are guarded, which is false for "
+              "finrank_space, mul_eq_zero_iff, mul_conj and conj (and for the definitions Space, mul, one, normSq). "
+              "The guard statement is now generated from the file's guard lines and checked by "
+              "validate-fragments.py; the page's claims about those theorems rest on the repair-round #print axioms "
+              "listing instead."),
 ))
 
 # 3 ------------------------------------------------------------------ g2
@@ -293,7 +380,8 @@ ENTRIES.append(dict(
         r'the invertible continuous linear maps of $\mathbb H\times\mathbb H$ preserving the Cayley–Dickson '
         'product. A theorem, <code>instCompactSimpleLieGroupG₂</code>, fills every '
         'field of PhysProof’s topological <a href="#compact-simple-lie-group">compact simple Lie group</a> '
-        'interface: compact, path connected, Hausdorff, nonabelian, no small subgroups, and no proper nontrivial '
+        'interface: a topological group, compact, path connected, Hausdorff, nonabelian, no small subgroups, and '
+        'no proper nontrivial '
         'connected normal subgroup even without closedness (<code>normal_connected_eq_bot_or_top</code>). The '
         'center is trivial '
         '(<code>center_aut_eq_bot</code>); each automorphism acts on the imaginary octonions by a 7×7 orthogonal '
@@ -308,7 +396,8 @@ ENTRIES.append(dict(
                   'G2 collects every rigid turning of the eight octonion directions that leaves the multiplication '
                   'table intact. Fixing 1 leaves seven imaginary directions, and the table is so rigid that only a '
                   '14-dimensional family survives of the 21-dimensional rotations of those seven. The kernel proves '
-                  'that the family is compact, connected and topologically simple; it does not count the 14. '
+                  'that the family is compact and connected, has trivial center and has no proper nontrivial '
+                  'connected normal subgroup; it does not count the 14. '
                   'Fidelity: 74/100.') + '\n'
         f'<p class="entry-references">Source review: {code(src[0], src[1])} and seven '
         f'<code>Octonion*.lean</code> modules; {link(BAEZ_G2, "Baez, The Octonions §4.1")}; '
@@ -318,9 +407,8 @@ ENTRIES.append(dict(
         local(src[0], ["G₂", "instTopologicalSpaceG₂", "instGroupG₂", "instCompactSimpleLieGroupG₂",
                        "G₂_nontrivial"],
               "def G₂ : Type := Octonion.Aut with the inherited topology and group; instCompactSimpleLieGroupG₂ is a "
-              "theorem whose seven fields are the octonion proofs; the file's guards include assert_pure_kernel "
-              "instCompactSimpleLieGroupG₂ and assert_not_axiom instCompactSimpleLieGroupG₂ (the former axiom was "
-              "retired in d05d265a7).", header=False),
+              "theorem whose seven fields are the octonion proofs (topGroup is instIsTopologicalGroupAut; simple "
+              "is normal_connected_eq_bot_or_top); the former axiom was retired in d05d265a7.", header=False),
         local(src[1], ["CompactSimpleLieGroup", "field:simple", "field:noSmallSubgroups", "DynkinType",
                        "DynkinType.rank", "DynkinType.dim", "HasDynkinType", "compact_simple_classification",
                        "lieDim"],
@@ -382,7 +470,15 @@ ENTRIES.append(dict(
               "are short-match-term errors and 'g2' also names the photon second-order "
               "coherence in PhotonCountingBackground.lean, so only qualified phrases are match terms; 'G2' and 'G₂' "
               "remain search aliases. 'octonion automorphism group' is a match term because in PhysProof that group "
-              "is G₂ by definition."),
+              "is G₂ by definition. Repair round (2026-11-18): an independent review found that the first version's "
+              "intuition paragraph called the group 'topologically simple' and that the scope paragraph's field "
+              "list left out the topGroup field. Topological simplicity in the usual sense (no proper nontrivial "
+              "closed normal subgroup) is not stated by any in-tree theorem: the interface's simple field and "
+              "normal_connected_eq_bot_or_top concern connected normal subgroups, and center_aut_eq_bot gives a "
+              "trivial center. The intuition now says exactly those two things, and the field list names all seven "
+              "fields. The repair-round #print axioms (axiom-check.json) lists only propext, Classical.choice and "
+              "Quot.sound for every cited declaration except compact_simple_classification itself and lieDim, which "
+              "list PhysProof.compact_simple_classification as the page says."),
 ))
 
 # --------------------------------------------------------------------------- write

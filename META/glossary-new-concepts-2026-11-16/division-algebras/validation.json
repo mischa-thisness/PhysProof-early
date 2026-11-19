@@ -21,7 +21,7 @@
     "read_at": [
      {
       "ref": "claude/gloss-new-analysis-fourier-l2-2026-11-16",
-      "commit": "080fa48f685c1ac3b767eb0b91fd987fb0ebb6ea",
+      "commit": "6e39ab9ae83ea9d13ff1404445aac453df5b7355",
       "entry_ids": [
        "fourier-transform",
        "l2-function-space",
@@ -89,7 +89,7 @@
      },
      {
       "ref": "claude/gloss-new-topological-groups-2026-11-16",
-      "commit": "412f8521068d887f9872c6615339f01e47e537ef",
+      "commit": "913e36e59467fa4ef512f24b70b4ce4685627ba7",
       "entry_ids": [
        "covering-map",
        "no-small-subgroups",
@@ -207,7 +207,7 @@
    "ok": true,
    "detail": {
     "quaternions": {
-     "chars": 1560,
+     "chars": 1706,
      "has_intuition": false
     },
     "octonions": {
@@ -215,7 +215,7 @@
      "has_intuition": false
     },
     "g2": {
-     "chars": 1672,
+     "chars": 1693,
      "has_intuition": false
     }
    }
@@ -227,9 +227,9 @@
     "base_median": 531,
     "base_p99": 1500,
     "new": {
-     "quaternions": 1560,
+     "quaternions": 1706,
      "octonions": 1396,
-     "g2": 1672
+     "g2": 1693
     }
    }
   },
@@ -241,7 +241,7 @@
    "ok": true,
    "detail": {
     "unresolved": [],
-    "code_spans_checked": 36
+    "code_spans_checked": 38
    }
   },
   "prose-module-mentions-bound": {
@@ -268,7 +268,8 @@
      "simple connectivity of G₂ or Aut": [],
      "homomorphism or embedding into SO(7)": [],
      "Gleason–Yamabe as a declaration": [],
-     "Hurwitz classification as a declaration": []
+     "Hurwitz classification as a declaration": [],
+     "abstract simplicity (IsSimpleGroup) of G₂ or Aut": []
     },
     "files_binding_G2_as_a_variable": [
      "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
@@ -281,6 +282,10 @@
     "G2_numbers_only_in_label_table": true,
     "encodings_linked_in": [],
     "frobenius_division_algebra_files": [],
+    "normal_dichotomies_for_G2": [
+     "PhysProof/Algebra/LieGroup/OctonionAutomorphismSimple.lean:normal_connected_eq_bot_or_top"
+    ],
+    "normal_dichotomies_without_connectedness": [],
     "ok": true
    }
   },
@@ -333,12 +338,92 @@
     "source": "(x.1 * y.1 - star y.2 * x.2, y.2 * x.1 + x.2 * star y.1)"
    }
   },
+  "guard-statements-match-source": {
+   "ok": true,
+   "detail": {
+    "problems": [],
+    "local_sources_checked": 15
+   }
+  },
+  "cited-declarations-axiom-listed": {
+   "ok": true,
+   "detail": {
+    "problems": [],
+    "rows": 69,
+    "note": "reads the recorded output of axiom-check.py; does not run Lean"
+   }
+  },
   "mutation-controls-all-rejected": {
    "ok": true,
    "detail": []
   }
  },
  "controls": [
+  {
+   "name": "guard-mutant: the quaternions receipt claims S3 carries assert_pure_kernel (the first version's error)",
+   "expected": "rejected",
+   "observed": [
+    "quaternions: S3 is 'none' in PhysProof/Algebra/LieGroup/SU2Sphere.lean at BASE, but the receipt says otherwise"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "free-text-guard-mutant: 'All guarded by assert_pure_kernel' added beside the octonions bracket",
+   "expected": "rejected",
+   "observed": [
+    "octonions: free-text guard statement outside the generated bracket: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "guard-mutant: the octonions receipt moves finrank_space into the assert_pure_kernel list",
+   "expected": "rejected",
+   "observed": [
+    "octonions: finrank_space is 'none' in PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean at BASE, but the receipt says otherwise",
+    "octonions: tree-wide 'no guard' claim fails for finrank_space"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "tree-guard-mutant: plant a guard naming Octonion.mul_conj elsewhere in PhysProof/; the tree-wide 'no guard' clause must fail",
+   "expected": "rejected",
+   "observed": [
+    "octonions: tree-wide 'no guard' claim fails for mul_conj"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "axiom-mutant: finrank_space's recorded axioms gain a project axiom",
+   "expected": "rejected",
+   "observed": [
+    "octonions: finrank_space uses ['PhysProof.planted_axiom']"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "coverage-mutant: drop the QuaternionSphere LieGroup instance row from the axiom check",
+   "expected": "rejected",
+   "observed": [
+    "quaternions: no #print axioms row for instance : LieGroup (𝓡 3) ω QuaternionSphere (PhysProof/Geometry/FiberBundle/QuaternionSphere.lean)"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "axiom-mutant: lieDim recorded as pure although the g2 page says it rests on the axiom",
+   "expected": "rejected",
+   "observed": [
+    "g2: lieDim should list PhysProof.compact_simple_classification"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "wording-mutant: restore 'topologically simple' in the g2 intuition after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
   {
    "name": "collision-mutant: add 'Lie group' to g2 (owned by lie-group-algebra)",
    "expected": "rejected",
@@ -459,6 +544,14 @@
    "rejected": true
   },
   {
+   "name": "absence-mutant: plant a closed-normal-subgroup dichotomy for Aut (topological simplicity); the 'connected normal subgroups only' probe must fail",
+   "expected": "rejected",
+   "observed": [
+    "PhysProof/Algebra/LieGroup/OctonionClosedNormal.lean:normal_closed_eq_bot_or_top"
+   ],
+   "rejected": true
+  },
+  {
    "name": "unbound-mention-mutant: drop SOConnectivity.lean from the g2 snapshots",
    "expected": "rejected",
    "observed": [
@@ -499,7 +592,7 @@
    "name": "length-mutant: repeat the first g2 scope paragraph (popup must exceed the base maximum)",
    "expected": "rejected",
    "observed": {
-    "chars": 2289,
+    "chars": 2331,
     "base_max": 1720
    },
    "rejected": true

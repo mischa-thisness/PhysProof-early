@@ -19,7 +19,11 @@ the precedent it adds:
     Cayley–Dickson product versus Baez's, the octonion example, the quaternion example, Hamilton's
     rules read from SU2Sphere's quatMul source), each with a negative control;
   * a collision check against the other wave-2 glossary branches (claude/gloss-*-2026-11-16),
-    read through git refs at their current tips (recorded).
+    read through git refs at their current tips (recorded);
+  * (repair round, 2026-11-18) every guard statement in the review receipts is a generated bracket
+    that must match the guard lines of that file at BASE, re-derived here with independent code, and
+    every cited declaration must have a clean row in axiom-check.json (the recorded #print axioms
+    output of axiom-check.py; this script reads it and does not run Lean), each with mutants.
 
 Nothing outside this directory is written; mutation controls run in a temporary directory that is
 deleted afterwards. Writes validation.json beside this script and exits nonzero on any failure.
@@ -220,7 +224,13 @@ ABSENCE_PATTERNS = {
     "homomorphism or embedding into SO(7)": r"(?:→\*|↪|≃\*)[^\n]*(?:SpecialOrthogonalGroup 7|orthogonalGroup \(Fin 7\))|imaginaryMatrix[^\n]*[Ii]njective",
     "Gleason–Yamabe as a declaration": r"^[ \t]*(?:theorem|lemma|def|axiom|structure|class)[ \t]+\S*(?:[Gg]leason|[Yy]amabe)",
     "Hurwitz classification as a declaration": r"^[ \t]*(?:theorem|lemma|def|axiom)[ \t]+\S*[Hh]urwitz",
+    # Repair round: the g2 page no longer says "topologically simple"; neither that nor abstract simplicity is stated.
+    "abstract simplicity (IsSimpleGroup) of G₂ or Aut": r"IsSimpleGroup[^\n]*{G}",
 }
+# Repair round: every normal-subgroup dichotomy (N = ⊥ ∨ N = ⊤) stated for Subgroup G₂ / Subgroup Aut must assume
+# ConnectedSpace N. A dichotomy for closed (not necessarily connected) normal subgroups would be topological
+# simplicity, which the g2 receipt says is not stated in-tree.
+DICHOTOMY = re.compile(r"^[ \t]*(?:theorem|lemma)[ \t]+(\S+)(.*?):=", re.M | re.S)
 G2_BINDER = re.compile(r"[({⦃]\s*(?:[^\s:(){}⦃⦄.]+\s+)*G₂(?:\s+[^\s:(){}⦃⦄.]+)*\s*:")
 
 
@@ -304,10 +314,138 @@ def claim_probes(corpus: dict[str, str]) -> dict:
     frob = [p for p, t in code.items()
             if re.search(r"^[ \t]*(?:theorem|lemma|def|axiom)[ \t]+\S*[Ff]robenius", t, re.M)
             and re.search(r"Quaternion|Octonion|division algebra|DivisionRing", t)]
+    dichotomies, unconnected = [], []
+    for path, text in code.items():
+        names = group_names(text)
+        if names is None:
+            continue
+        for m in DICHOTOMY.finditer(text):
+            header = m.group(2)
+            if re.search(r"Subgroup " + names, header) and re.search(r"=\s*⊥\s*∨[^\n]*=\s*⊤", header):
+                dichotomies.append(f"{path}:{m.group(1)}")
+                if "ConnectedSpace" not in header:
+                    unconnected.append(f"{path}:{m.group(1)}")
     return {"positive": positive, "absence_hits": absence_hits, "files_binding_G2_as_a_variable": excluded,
             "G2_with_14_or_2_code_lines": label_lines, "G2_numbers_only_in_label_table": label_ok,
             "encodings_linked_in": linked, "frobenius_division_algebra_files": frob,
-            "ok": all(positive.values()) and not any(absence_hits.values()) and label_ok and not linked and not frob}
+            "normal_dichotomies_for_G2": dichotomies, "normal_dichotomies_without_connectedness": unconnected,
+            "ok": all(positive.values()) and not any(absence_hits.values()) and label_ok and not linked and not frob
+            and bool(dichotomies) and not unconnected}
+
+
+# --------------------------------------------------------------------------- guard and axiom statements
+# Repair round (2026-11-18): the first receipts said "all six declarations carry assert_pure_kernel guards" and
+# "all guarded by assert_pure_kernel or assert_no_sorry", which the sources did not support. Guard statements now
+# appear only in a generated bracket, re-derived here with independent code, and every cited declaration must
+# have a recorded #print axioms row in axiom-check.json.
+
+GUARD_KINDS = {"assert_pure_kernel": "pure_kernel", "assert_no_sorry": "no_sorry", "assert_not_axiom": "not_axiom"}
+PURE_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def cited_names(lines_or_sections: str) -> list[str]:
+    out = []
+    for part in lines_or_sections.split("; "):
+        m = re.fullmatch(r"(.*) \(line \d+\)", part)
+        if m and not m.group(1).startswith("field "):
+            out.append(m.group(1))
+    return out
+
+
+def guards_named(text: str, name: str) -> set[str]:
+    if " " in name:  # an unnamed declaration cited by its text cannot be a guard target
+        return set()
+    want = name.split(".")
+    kinds = set()
+    for line in text.split("\n"):
+        tokens = line.split()
+        if len(tokens) >= 2 and tokens[0] in GUARD_KINDS:
+            target = tokens[1].split(".")
+            if target[0] == "_root_":
+                target = target[1:]
+            if target[-len(want):] == want:
+                kinds.add(GUARD_KINDS[tokens[0]])
+    return kinds
+
+
+def guard_claim_problems(receipts: dict[str, dict], corpus: dict[str, str]) -> list[str]:
+    problems = []
+    corpus_text = "\n".join(corpus.values())
+    for entry_id, receipt in receipts.items():
+        for s in receipt["evidence"]["sources"]:
+            supports = s["supports"]
+            brackets = re.findall(r"\[guards in this file: ([^\]]*)\]", supports)
+            outside = re.sub(r"\[guards in this file: [^\]]*\]", "", supports)
+            if re.search(r"guard", outside, re.I):
+                problems.append(f"{entry_id}: free-text guard statement outside the generated bracket: "
+                                f"{s['path_or_url']}")
+            if s["path_or_url"].startswith("https://"):
+                if brackets:
+                    problems.append(f"{entry_id}: guard bracket on an external source")
+                continue
+            names = cited_names(s["lines_or_sections"])
+            if len(brackets) != 1:
+                if names or brackets:
+                    problems.append(f"{entry_id}: expected one guard bracket for {s['path_or_url']}")
+                continue
+            claimed: dict[str, list[str]] = {}
+            for part in brackets[0].split("; "):
+                for prefix, key in (("assert_pure_kernel ", "pure"), ("assert_no_sorry only ", "no_sorry_only"),
+                                    ("no guard in PhysProof/ names ", "tree_none"), ("no guard ", "none"),
+                                    ("also assert_not_axiom ", "not_axiom")):
+                    if part.startswith(prefix):
+                        claimed[key] = part[len(prefix):].split(", ")
+                        break
+                else:
+                    problems.append(f"{entry_id}: unparsed guard clause {part!r}")
+            partition = claimed.get("pure", []) + claimed.get("no_sorry_only", []) + claimed.get("none", [])
+            if sorted(partition) != sorted(names):
+                problems.append(f"{entry_id}: guard bracket does not partition the cited names of {s['path_or_url']}")
+            text = git_show(s["path_or_url"]).decode()
+            for name in names:
+                kinds = guards_named(text, name)
+                actual = "pure" if "pure_kernel" in kinds else "no_sorry_only" if "no_sorry" in kinds else "none"
+                if name not in claimed.get(actual, []):
+                    problems.append(f"{entry_id}: {name} is '{actual}' in {s['path_or_url']} at BASE, "
+                                    "but the receipt says otherwise")
+                if ("not_axiom" in kinds) != (name in claimed.get("not_axiom", [])):
+                    problems.append(f"{entry_id}: assert_not_axiom statement wrong for {name}")
+            for name in claimed.get("tree_none", []):
+                if name not in claimed.get("none", []) or guards_named(corpus_text, name):
+                    problems.append(f"{entry_id}: tree-wide 'no guard' claim fails for {name}")
+    return problems
+
+
+def axiom_check_problems(receipts: dict[str, dict], axiom_report: dict) -> list[str]:
+    problems = []
+    if axiom_report.get("exit_code") != 0 or axiom_report.get("main_head") != BASE \
+            or not all(axiom_report.get("cited_files_identical_in_main", {}).values()):
+        problems.append("axiom check did not run cleanly against a main checkout at BASE")
+    source = axiom_report.get("scratch_source", "")
+    if hashlib.sha256(source.encode()).hexdigest() != axiom_report.get("scratch_sha256"):
+        problems.append("recorded scratch source does not match its recorded hash")
+    expected = axiom_report.get("expected_project_axiom", {})
+    rows = {(r["entry"], r["source"], r["cited"]): r for r in axiom_report.get("rows", [])}
+    for entry_id, receipt in receipts.items():
+        for s in receipt["evidence"]["sources"]:
+            if s["path_or_url"].startswith("https://"):
+                continue
+            for name in cited_names(s["lines_or_sections"]):
+                row = rows.get((entry_id, s["path_or_url"], name))
+                if row is None or row.get("axioms") is None:
+                    problems.append(f"{entry_id}: no #print axioms row for {name} ({s['path_or_url']})")
+                    continue
+                if f"#print axioms {row['decl']}" not in source.split("\n"):
+                    problems.append(f"{entry_id}: {row['decl']} not printed by the recorded scratch source")
+                if name in expected:
+                    if expected[name] not in row["axioms"]:
+                        problems.append(f"{entry_id}: {name} should list {expected[name]}")
+                elif not set(row["axioms"]) <= PURE_AXIOMS:
+                    problems.append(f"{entry_id}: {name} uses {sorted(set(row['axioms']) - PURE_AXIOMS)}")
+    if not any(name in expected and expected[name] in (r.get("axioms") or [])
+               for (_, _, name), r in rows.items()):
+        problems.append("no control row shows the instrument reporting a project axiom")
+    return problems
 
 
 # --------------------------------------------------------------------------- main
@@ -531,11 +669,75 @@ def main() -> int:
     check("page-formula-is-source-formula", page_formula in by_id["octonions"]["html"],
           {"page_formula": page_formula, "source": formula["octonion_mul_source"]})
 
+    # 10b. Guard statements in the receipts match the guard lines at BASE; every cited declaration has a
+    #      recorded #print axioms row (repair round).
+    receipts = {e["id"]: json.loads((WORKTREE / e["review"]["receipt"]["path"]).read_text()) for e in mine}
+    guard_problems = guard_claim_problems(receipts, corpus)
+    check("guard-statements-match-source", not guard_problems,
+          {"problems": guard_problems,
+           "local_sources_checked": sum(1 for r in receipts.values() for s in r["evidence"]["sources"]
+                                        if not s["path_or_url"].startswith("https://"))})
+    axiom_report = json.loads((HERE / "axiom-check.json").read_text())
+    axiom_problems = axiom_check_problems(receipts, axiom_report)
+    check("cited-declarations-axiom-listed", not axiom_problems,
+          {"problems": axiom_problems, "rows": len(axiom_report.get("rows", [])),
+           "note": "reads the recorded output of axiom-check.py; does not run Lean"})
+
     # 11. Mutation controls: each mutant must be rejected by the same instruments.
     controls = []
 
     def control(name: str, rejected: bool, observed) -> None:
         controls.append({"name": name, "expected": "rejected", "observed": observed, "rejected": bool(rejected)})
+
+    m = copy.deepcopy(receipts)
+    for s in m["quaternions"]["evidence"]["sources"]:
+        if s["path_or_url"].endswith("SU2Sphere.lean"):
+            s["supports"] = s["supports"].replace("assert_pure_kernel quatMul,", "assert_pure_kernel S3, quatMul,", 1)
+            s["supports"] = s["supports"].replace("; no guard S3]", "]", 1)
+    r = guard_claim_problems(m, corpus)
+    control("guard-mutant: the quaternions receipt claims S3 carries assert_pure_kernel (the first version's error)",
+            r, r)
+    m = copy.deepcopy(receipts)
+    src0 = m["octonions"]["evidence"]["sources"][0]
+    src0["supports"] = src0["supports"].replace(" [guards in this file:",
+                                                " All guarded by assert_pure_kernel. [guards in this file:", 1)
+    r = guard_claim_problems(m, corpus)
+    control("free-text-guard-mutant: 'All guarded by assert_pure_kernel' added beside the octonions bracket", r, r)
+    m = copy.deepcopy(receipts)
+    src0 = m["octonions"]["evidence"]["sources"][0]
+    src0["supports"] = src0["supports"].replace("no guard Space, mul, one, normSq, finrank_space,",
+                                                "no guard Space, mul, one, normSq,", 1)
+    src0["supports"] = src0["supports"].replace("assert_pure_kernel normSq_mul,",
+                                                "assert_pure_kernel finrank_space, normSq_mul,", 1)
+    r = guard_claim_problems(m, corpus)
+    control("guard-mutant: the octonions receipt moves finrank_space into the assert_pure_kernel list", r, r)
+    planted = dict(corpus)
+    planted["PhysProof/Algebra/LieGroup/OctonionGuards.lean"] = "assert_pure_kernel PhysProof.Octonion.mul_conj\n"
+    r = guard_claim_problems(receipts, planted)
+    control("tree-guard-mutant: plant a guard naming Octonion.mul_conj elsewhere in PhysProof/; the tree-wide "
+            "'no guard' clause must fail", r, r)
+    m = copy.deepcopy(axiom_report)
+    for row in m["rows"]:
+        if row["cited"] == "finrank_space":
+            row["axioms"] = row["axioms"] + ["PhysProof.planted_axiom"]
+    r = axiom_check_problems(receipts, m)
+    control("axiom-mutant: finrank_space's recorded axioms gain a project axiom", r, r)
+    m = copy.deepcopy(axiom_report)
+    m["rows"] = [row for row in m["rows"] if row["cited"] != "instance : LieGroup (𝓡 3) ω QuaternionSphere"]
+    r = axiom_check_problems(receipts, m)
+    control("coverage-mutant: drop the QuaternionSphere LieGroup instance row from the axiom check", r, r)
+    m = copy.deepcopy(axiom_report)
+    for row in m["rows"]:
+        if row["cited"] == "lieDim":
+            row["axioms"] = sorted(PURE_AXIOMS)
+    r = axiom_check_problems(receipts, m)
+    control("axiom-mutant: lieDim recorded as pure although the g2 page says it rests on the axiom", r, r)
+    m = copy.deepcopy(by_id["g2"])
+    m["html"] = m["html"].replace("has trivial center and has no proper nontrivial connected normal subgroup",
+                                  "topologically simple", 1)
+    r = cov.review_freshness(m, WORKTREE)
+    control("wording-mutant: restore 'topologically simple' in the g2 intuition after review",
+            r["stale"] and m["html"] != by_id["g2"]["html"], r["stale"])
 
     m = copy.deepcopy(by_id["g2"]); m["match_terms"].append("Lie group")
     r = cov.audit_entries(copy.deepcopy(existing) + [m, by_id["quaternions"], by_id["octonions"]], WORKTREE)
@@ -609,6 +811,15 @@ def main() -> int:
     control("absence-mutant: plant a Hurwitz declaration; the 'not formalized' probe must fail",
             p["absence_hits"]["Hurwitz classification as a declaration"],
             p["absence_hits"]["Hurwitz classification as a declaration"])
+    planted = dict(corpus)
+    planted["PhysProof/Algebra/LieGroup/OctonionClosedNormal.lean"] = (
+        "namespace PhysProof.Octonion\n"
+        "theorem normal_closed_eq_bot_or_top (N : Subgroup Aut) [N.Normal]\n"
+        "    (hN : IsClosed (N : Set Aut)) : N = ⊥ ∨ N = ⊤ := by\n  sorry\nend PhysProof.Octonion\n")
+    p = claim_probes(planted)
+    control("absence-mutant: plant a closed-normal-subgroup dichotomy for Aut (topological simplicity); the "
+            "'connected normal subgroups only' probe must fail",
+            p["normal_dichotomies_without_connectedness"], p["normal_dichotomies_without_connectedness"])
 
     m = copy.deepcopy(by_id["g2"])
     m["review"]["source_snapshots"] = [s for s in m["review"]["source_snapshots"] if not s["path"].endswith("SOConnectivity.lean")]
