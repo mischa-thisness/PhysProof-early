@@ -4,10 +4,21 @@
 The script elaborates the file against a built checkout's oleans. These tests run
 it on a fixture build root with fake oleans that carry a real-format header, a
 Lake-shaped trace, and the real lakefile.toml and lake-manifest.json. A stub
-`lean` records its argv, cwd and LEAN_PATH. It writes its -o and -i outputs in
-two steps with a pause between them, and it can sleep, fail or report another
-commit. By default the suite runs no lake or node, and no lean except one
-`lean -g` (see the end). It checks
+`lean` records its argv, cwd and LEAN_PATH, and it can sleep, fail or report
+another commit. It writes its outputs in one of two models (STUB_WRITE):
+
+- "lean", the default, is Lean 4.36.0-rc2's own write as traced in session 1062: the
+  olean goes to `<out>.tmp.<pid>` (in two steps with a pause) and is renamed over
+  `<out>`, so a link at `<out>` is replaced and its target untouched; the -i ilean
+  is opened in place with truncation, following a link; a failed compile writes
+  nothing.
+- "inplace" is a pessimistic writer that real Lean is not: it opens the -o path
+  in place, following a link, and writes in two steps, so a reader can catch a
+  partial file. It shows the script's guarantees do not rest on lean's own
+  rename.
+
+By default the suite runs no lake or node, and no lean except one `lean -g` (see
+the end). It checks
 
 - flags: exactly `lean-check-file.sh --print-flags` for the worktree, with the
   weak.linter.mathlibStandardSet entry; a lakefile without that entry changes
@@ -19,10 +30,10 @@ commit. By default the suite runs no lake or node, and no lean except one
   through the git common dir of a real `git worktree`;
 - concurrency: two --olean writers of one worktree serialize, while writers of two
   worktrees overlap (the control); a reader that uses the script waits for a
-  writer and then sees the new olean; a reader that ignores the locks sees the old
-  or the new olean, never none and never a partial file; a write never reaches the
-  build root through a mirror symlink; a killed writer's temporary directory is
-  cleared by the next writer;
+  writer and then sees the new olean; under both write models, a reader that
+  ignores the locks sees the old or the new olean, never none and never a partial
+  file, and no write reaches the build root through a mirror symlink; a killed
+  writer's temporary directory is cleared by the next writer;
 - the stale-build refusal for a changed or added build olean, a warning only for
   a moved HEAD, and --reset-overlay;
 - the slot semaphore (serial with one slot, overlapping with two) and the timeout
@@ -32,11 +43,18 @@ commit. By default the suite runs no lake or node, and no lean except one
   commit comparisons; the exclusive and the shared lock; the temporary-directory
   write, broken two ways; the stale check; the slot semaphore; the timeout). The
   matching check must then fail with its own message, not for another reason.
+  The wrapper's write (remove the olean, then let lean write it) runs under the
+  "lean" model and is caught by the window with no olean, the real wave-3
+  failure. The direct -o write is caught only under the "inplace" model; a
+  further test shows it harmless under the "lean" model, so that mutant guards
+  the script's move step against a writer Lean 4.36.0-rc2 is not.
 
 When a built canonical checkout and `lean` on PATH exist, one test (skipped
 otherwise) runs the preflight against the real build; only `lean -g` executes, and
 the elaboration goes to a stub. With PHYSPROOF_LIVE_LEAN=1, real Lean checks a
-two-file chain through the overlay.
+two-file chain through the overlay, and a second live test checks the "lean"
+model's premise: real `lean -o` replaces a linked olean without touching its
+target, and real `lean -i` writes through a linked ilean.
 """
 from pathlib import Path
 import hashlib
@@ -120,22 +138,30 @@ if probe:
 if os.environ.get("STUB_STARTED"):
     open(os.environ["STUB_STARTED"], "w").close()
 pause = float(os.environ.get("STUB_SLEEP", "0"))
+model = os.environ.get("STUB_WRITE", "lean")
+code = int(os.environ.get("STUB_EXIT", "0"))
 out = args[args.index("-o") + 1] if "-o" in args else None
-if out and os.environ.get("STUB_NO_OUTPUT") != "1":
+if model not in ("lean", "inplace"):
+    sys.exit("stub: unknown STUB_WRITE " + model)
+if out and os.environ.get("STUB_NO_OUTPUT") != "1" and (code == 0 or model == "inplace"):
     data = {header!r} + os.environ.get("STUB_PAYLOAD", "new").encode()
-    with open(out, "wb") as fh:  # two steps, so a reader can catch a partial file
+    # "lean": Lean 4.36.0-rc2's <out>.tmp.<pid> then rename; "inplace": open <out> itself.
+    path = out + ".tmp." + str(os.getpid()) if model == "lean" else out
+    with open(path, "wb") as fh:  # two steps, so a reader of path can catch a partial file
         fh.write(data[:-2])
         fh.flush()
         time.sleep(pause)
         fh.write(data[-2:])
-    with open(args[args.index("-i") + 1], "w") as fh:
+    if model == "lean":
+        os.rename(path, out)
+    with open(args[args.index("-i") + 1], "w") as fh:  # in place in both models, as Lean does
         fh.write("{{}}")
 else:
     time.sleep(pause)
 rec["end"] = time.time()
 with open({log!r}, "a") as fh:
     fh.write(json.dumps(rec) + "\n")
-sys.exit(int(os.environ.get("STUB_EXIT", "0")))
+sys.exit(code)
 '''
 
 
@@ -143,8 +169,10 @@ class Fixture:
     """A worktree without .lake, a build root with fake oleans, and a stub lean."""
 
     def __init__(self, base, *, wt_lakefile=None, build_lakefile=None, trace_flags=None,
-                 toolchain=TOOLCHAIN, build_toolchain=None, header_version=VERSION):
+                 toolchain=TOOLCHAIN, build_toolchain=None, header_version=VERSION,
+                 stub_write="lean"):
         self.base = Path(base)
+        self.stub_write = stub_write  # the stub's write model, see the module docstring
         self.wt = self.base / "wt"
         self.build = self.base / "build"
         self.overlays = self.base / "overlays"
@@ -207,7 +235,8 @@ class Fixture:
     def env(self, extra=None):
         env = {k: v for k, v in os.environ.items()
                if not k.startswith(("LEAN_CHECK_", "STUB_", "GIT_"))}
-        env.update(LEAN_CHECK_WORKTREE_LEAN=str(self.stub), LEAN_CHECK_SLOT_POLL="0.05")
+        env.update(LEAN_CHECK_WORKTREE_LEAN=str(self.stub), LEAN_CHECK_SLOT_POLL="0.05",
+                   STUB_WRITE=self.stub_write)
         env.update(extra or {})
         return env
 
@@ -359,8 +388,10 @@ def check_lockfree_reader_and_build_root(fx, script):
         out = finish(writer)
     expect(in_build.read_bytes() == before,
            "the write reached the build root through the mirror link")
+    states = sorted(map(str, seen))
+    expect(None not in seen, f"a lock-free reader saw no olean (states seen: {states})")
     expect(seen <= {"existing-v1", "existing-v2"},
-           f"a lock-free reader saw an absent or partial olean: {sorted(map(str, seen))}")
+           f"a lock-free reader saw a partial olean (states seen: {states})")
     expect("existing-v1" in seen, "the poller never saw the old olean (the test did not race)")
     expect(writer.returncode == 0, f"writer exit {writer.returncode}: {out}")
     expect(target.read_bytes()[80:] == b"existing-v2" and not target.is_symlink(),
@@ -576,7 +607,9 @@ class ConcurrencyTests(FixtureTestCase):
         check_reader_waits_for_writer(self.fixture(), SCRIPT)
 
     def test_a_lock_free_reader_sees_old_or_new_and_the_build_root_is_untouched(self):
-        check_lockfree_reader_and_build_root(self.fixture(), SCRIPT)
+        for model in ("lean", "inplace"):
+            with self.subTest(model):
+                check_lockfree_reader_and_build_root(self.fixture(stub_write=model), SCRIPT)
 
     def test_writers_in_two_worktrees_do_not_wait_for_each_other(self):
         # The control for test_two_olean_writers_serialize: the lock is per overlay.
@@ -678,7 +711,19 @@ class UsageTests(FixtureTestCase):
         self.assertRefused(fx.run("--bogus", "PhysProof/A.lean"), "unknown option '--bogus'")
         self.assertRefused(fx.run("--olean", "--reset-overlay"), "--olean needs a FILE")
         self.assertRefused(fx.run("PhysProof/A.lean", "--timeout"), "--timeout needs a value")
+        # GNU sleep rejects the first three, which made the old check's slot wait spin;
+        # zero spins too. (An empty value means the default, 3.)
+        for poll in (".", "1.2.3", "1..", "1.", "-1", "0", "0.00", "3s"):
+            self.assertRefused(fx.run("PhysProof/A.lean", env={"LEAN_CHECK_SLOT_POLL": poll}),
+                               "LEAN_CHECK_SLOT_POLL must be a positive number")
         self.assertEqual(fx.calls(), [])
+
+    def test_a_positive_decimal_poll_is_accepted(self):
+        # The control for the poll refusals above (a free slot means no sleep runs).
+        fx = self.fixture()
+        for poll in ("3", "0.5", "0.05", "10.25"):
+            result = fx.run("PhysProof/A.lean", env={"LEAN_CHECK_SLOT_POLL": poll})
+            self.assertEqual(result.returncode, 0, f"{poll}: {result.stderr}")
 
     def test_header_states_the_limits(self):
         result = subprocess.run(["bash", str(SCRIPT), "--help"], capture_output=True, text=True)
@@ -732,19 +777,26 @@ MUTANTS = {
         [("then LOCK_MODE=-x; else LOCK_MODE=-s; fi",
           "then LOCK_MODE=-x; else LOCK_MODE=; fi\n[ -z \"$LOCK_MODE\" ] ||")],
         check_reader_waits_for_writer, {}, "the reader ran during the write"),
-    # The scratch wrapper's write: remove the target, let lean write it in place, keep
-    # no temporary directory (so the move step goes too).
-    "remove, then write in place (the scratch wrapper)": (
+    # The scratch wrapper's write: remove the target, then lean -o the target itself, with
+    # no temporary directory (so the move step goes too). Under the stub's "lean" model
+    # (Lean 4.36.0-rc2's tmp-then-rename) the olean is absent from the rm until lean's
+    # rename at the end: the wave-3 failure, and the only state it needs.
+    "remove, then write (the scratch wrapper)": (
         [('OUTARGS=(-o "$TMP/$BASE.olean" -i "$TMP/$BASE.ilean")',
           'rm -f "$DEST/$BASE.olean" "$DEST/$BASE.ilean"; '
           'OUTARGS=(-o "$DEST/$BASE.olean" -i "$DEST/$BASE.ilean")'),
          (MOVE_STEP, MOVE_STEP_OFF)],
-        check_lockfree_reader_and_build_root, {}, "absent or partial"),
-    "write through the mirror link": (
+        check_lockfree_reader_and_build_root, {}, "saw no olean"),
+    # lean -o straight onto the mirror link. Real Lean 4.36.0-rc2 renames over the link and is
+    # harmless here (test_the_direct_write_mutant_is_harmless_under_leans_own_write); only
+    # the pessimistic "inplace" writer goes through the link, so this mutant guards the
+    # script's move step against a writer Lean is not.
+    "write through the mirror link (inplace writer only)": (
         [('OUTARGS=(-o "$TMP/$BASE.olean" -i "$TMP/$BASE.ilean")',
           'OUTARGS=(-o "$DEST/$BASE.olean" -i "$DEST/$BASE.ilean")'),
          (MOVE_STEP, MOVE_STEP_OFF)],
-        check_lockfree_reader_and_build_root, {}, "reached the build root"),
+        check_lockfree_reader_and_build_root, {"stub_write": "inplace"},
+        "reached the build root"),
     "no stale check": (
         [('if [ "$saved_state" != "$STATE_NOW" ]; then', "if false; then")],
         check_stale_refused, {}, "a stale overlay was used"),
@@ -776,6 +828,15 @@ class MutationTests(unittest.TestCase):
         for name, (_, check, kwargs, _) in MUTANTS.items():
             with self.subTest(name), tempfile.TemporaryDirectory(prefix=PREFIX) as tmp:
                 check(Fixture(tmp, **kwargs), SCRIPT)
+
+    def test_the_direct_write_mutant_is_harmless_under_leans_own_write(self):
+        # The direct -o write passes the reader and build-root check when the writer
+        # renames as Lean 4.36.0-rc2 does; the hazard that mutant shows belongs to the
+        # "inplace" writer alone, not to real Lean.
+        edits = MUTANTS["write through the mirror link (inplace writer only)"][0]
+        with tempfile.TemporaryDirectory(prefix=PREFIX) as tmp:
+            script = mutant_script(tmp, edits)
+            check_lockfree_reader_and_build_root(Fixture(Path(tmp) / "fx"), script)
 
 
 # ---- opt-in checks against the real build --------------------------------------------
@@ -858,6 +919,41 @@ class LiveLeanTests(unittest.TestCase):
             second = run("PhysProof/LeanCheckWorktreeLiveB.lean")
             self.assertEqual(second.returncode, 0, second.stdout + second.stderr)
             self.assertIn("exceeds the 100 character limit", second.stdout + second.stderr)
+
+
+@unittest.skipUnless(os.environ.get("PHYSPROOF_LIVE_LEAN") == "1",
+                     "live Lean check is opt-in: PHYSPROOF_LIVE_LEAN=1")
+@unittest.skipUnless(shutil.which("lean"), "no lean on PATH")
+class LiveLeanWriteModelTests(unittest.TestCase):
+    """Real Lean on a file with no imports: the premise of the stub's "lean" write model."""
+
+    def test_real_lean_renames_over_a_linked_olean_and_writes_through_a_linked_ilean(self):
+        with tempfile.TemporaryDirectory(prefix="lean-check-worktree-live-") as tmp:
+            base = Path(tmp)
+            shutil.copy(ROOT / "lean-toolchain", base / "lean-toolchain")  # elan picks it
+            version = subprocess.run(["lean", "--version"], capture_output=True, text=True,
+                                     cwd=base, timeout=300)
+            self.assertIn(f"version {VERSION},", version.stdout)
+            (base / "LeanCheckWorktreeWrite.lean").write_text("def lcwWrite : Nat := 1\n")
+            (base / "out").mkdir()
+            (base / "targets").mkdir()
+            for part in ("olean", "ilean"):
+                (base / "targets" / part).write_text("ORIGINAL\n")
+                (base / "out" / f"W.{part}").symlink_to(base / "targets" / part)
+            result = subprocess.run(["lean", "-o", "out/W.olean", "-i", "out/W.ilean",
+                                     "LeanCheckWorktreeWrite.lean"], capture_output=True,
+                                    text=True, cwd=base, timeout=300)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            olean, ilean = base / "out/W.olean", base / "out/W.ilean"
+            self.assertFalse(olean.is_symlink(), "lean -o kept the link")
+            self.assertEqual(olean.read_bytes()[:5], b"olean")
+            self.assertEqual((base / "targets/olean").read_text(), "ORIGINAL\n",
+                             "lean -o wrote through the link")
+            self.assertTrue(ilean.is_symlink(), "lean -i replaced the link")
+            self.assertNotEqual((base / "targets/ilean").read_text(), "ORIGINAL\n",
+                                "lean -i did not write through the link")
+            self.assertEqual(sorted(p.name for p in (base / "out").iterdir()),
+                             ["W.ilean", "W.olean"], "lean left a temporary file behind")
 
 
 if __name__ == "__main__":

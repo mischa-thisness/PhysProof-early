@@ -47,16 +47,22 @@
 #     lock. Locks are taken overlay first and slot second, so a slot holder never
 #     waits for an overlay lock and the two cannot deadlock.
 #   - Atomic outputs. Lean writes into a fresh temporary directory beside the
-#     target. When lean exits 0 each output is renamed into place: rename(2) is
-#     atomic per file, and it replaces a mirror symlink instead of writing through
-#     it into the build root. A part this compile did not produce is removed. On
-#     any other exit FILE's parts are removed from the overlay, mirror links
-#     included, so no importer reads an olean of an older FILE; --reset-overlay
-#     restores the mirror. A reader that bypasses the locks (another tool) sees a
-#     file that existed before the run either old or new, never absent or
-#     partial, while a successful run swaps it; for a module-system file (several
-#     parts) the parts are swapped one by one, so only a locked reader is sure to
-#     see them together.
+#     target. When lean exits 0 each output is renamed into place (rename(2) is
+#     atomic per file) and a part this compile did not produce is removed.
+#     Lean 4.36.0-rc2 itself writes each -o part to <part>.tmp.<pid> and renames
+#     it, so it never writes through a link and never leaves a partial olean; it
+#     writes the -i .ilean in place, following a link; on a failed compile it
+#     writes nothing (traced in session 1062). The temporary directory does not guard
+#     the build root against lean; it tells this compile's outputs from older
+#     ones (an exit 0 without an olean is caught) and does not depend on how lean
+#     writes. On any other exit FILE's parts are removed from the overlay, mirror
+#     links included, so no importer reads an olean of an older FILE. Removed
+#     links stay removed: --reset-overlay deletes the overlay, and the next
+#     --olean run recreates the mirror. A reader that bypasses the locks (another
+#     tool) sees a file that existed before the run either old or new, never
+#     absent or partial, while a successful run swaps it; for a module-system
+#     file (several parts) the parts are swapped one by one, so only a locked
+#     reader is sure to see them together.
 #   - Stale-build refusal. The overlay records a fingerprint of the build it
 #     mirrors: the build root's path, the commit in its PhysProof.olean header,
 #     and the relative path, size, mtime and inode of every mirrored file. Every
@@ -106,7 +112,8 @@
 # FILE is a .lean file inside the worktree, absolute or relative to the current
 # directory. Environment: LEAN_CHECK_WORKTREE_LEAN names the lean executable
 # (default: lean, which elan resolves from the worktree's lean-toolchain);
-# LEAN_CHECK_SLOT_POLL is the pause in seconds between slot scans (default 3).
+# LEAN_CHECK_SLOT_POLL is the pause between slot scans, a positive decimal number
+# of seconds (default 3).
 # Exit status: lean's; 124 for a timeout; 2 for a refusal, or when an --olean
 # run's lean exits 0 without writing the olean or its outputs cannot be moved.
 
@@ -164,9 +171,10 @@ done
 
 positive_int --slots "$SLOTS"; SLOTS=$((10#$SLOTS))
 positive_int --timeout "$TIMEOUT"; TIMEOUT=$((10#$TIMEOUT))
-case "$POLL" in
-    ''|*[!0-9.]*) die "LEAN_CHECK_SLOT_POLL must be a number of seconds (got '$POLL')" ;;
-esac
+# A value sleep rejects, or zero, would turn the slot wait into a busy loop.
+if ! [[ "$POLL" =~ ^[0-9]+(\.[0-9]+)?$ ]] || [[ "$POLL" =~ ^0+(\.0+)?$ ]]; then
+    die "LEAN_CHECK_SLOT_POLL must be a positive number of seconds, such as 3 or 0.5 (got '$POLL')"
+fi
 if [ -z "$FILE" ]; then
     [ "$RESET" -eq 1 ] || { usage >&2; die "no FILE given"; }
     [ "$OLEAN" -eq 0 ] || die "--olean needs a FILE"

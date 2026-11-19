@@ -6,22 +6,27 @@
  "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
  "toolchain": "leanprover/lean4:v4.36.0-rc2",
  "kind": "tooling (blanket level-2 infrastructure, DIRECTIVES.md s837)",
- "summary": "New standalone scripts/lean-check-worktree.sh: checks one Lean file of a worktree without .lake against a built checkout's oleans. Flags come only from scripts/lean-check-file.sh --print-flags. It refuses (exit 2) on an options mismatch (worktree lakefile vs build-root lakefile vs the -D options Lake recorded in the build's PhysProof.trace), a toolchain mismatch (lean-toolchain, `lean -g` vs the commit in the PhysProof.olean header, header version vs toolchain), or a manifest mismatch. --olean overlays are per worktree, written under an exclusive flock (readers take a shared one), produced in a temporary directory and renamed into place, and refused as stale when a fingerprint of the mirrored build files changes. A host slot semaphore and a timeout (exit 124) bound lean. tests/test-lean-check-worktree.py: 38 tests. 36 use a stub lean and need no lake, lean or node; two of them run 11 mutants (each caught by its own failure message) and check that the unmutated script passes the same checks. One runs the preflight against the real build when a built canonical checkout and lean exist (only `lean -g` executes), and one opt-in test (PHYSPROOF_LIVE_LEAN=1) runs real Lean on a two-file chain. No stored data, detector, count or published number changes; nothing calls the script yet.",
+ "summary": "New standalone scripts/lean-check-worktree.sh: checks one Lean file of a worktree without .lake against a built checkout's oleans. Flags come only from scripts/lean-check-file.sh --print-flags. It refuses (exit 2) on an options mismatch (worktree lakefile vs build-root lakefile vs the -D options Lake recorded in the build's PhysProof.trace), a toolchain mismatch (lean-toolchain, `lean -g` vs the commit in the PhysProof.olean header, header version vs toolchain), or a manifest mismatch. --olean overlays are per worktree, written under an exclusive flock (readers take a shared one), produced in a temporary directory and renamed into place, and refused as stale when a fingerprint of the mirrored build files changes. A host slot semaphore and a timeout (exit 124) bound lean. tests/test-lean-check-worktree.py: 41 tests. 38 use a stub lean and need no lake, lean or node; the stub writes as Lean 4.36.0-rc2 was traced to write (olean to <out>.tmp.<pid>, then rename; ilean in place) unless a test asks for the pessimistic in-place writer. Three of the 38 run 11 mutants (each caught by its own failure message), check that the unmutated script passes the same checks, and show the direct-write mutant harmless under Lean's real write. One test runs the preflight against the real build when a built canonical checkout and lean exist (only `lean -g` executes), and two opt-in tests (PHYSPROOF_LIVE_LEAN=1) run real Lean: a two-file chain through the overlay, and the write-model premise on a file with no imports. No stored data, detector, count or published number changes; nothing calls the script yet, and the fleet still uses the scratch wrapper.",
  "files": [
   {
    "path": "scripts/lean-check-worktree.sh",
-   "sha256": "21e2e791e1b4e09321b4a5aed103cb42f0ed95bd62d40b106a51428434c9fafe",
-   "lines": 563
+   "sha256": "61feee539c0a7342f2507adcea5d4f48accf65f827829e224e4f1635f52de75a",
+   "lines": 571
   },
   {
    "path": "tests/test-lean-check-worktree.py",
-   "sha256": "365ee7f6e0388683d331a599ebf4f5bc1b4f9201beb527fa29f648ec0c59c6dd",
-   "lines": 864
+   "sha256": "55a9eef14ecfc9569f1c5e7643ff6cc0d5202dfd313bf86ea7015cc28c05a440",
+   "lines": 960
   },
   {
    "path": "META/claude-lean-check-worktree-2026-11-19/live-chain.txt",
    "sha256": "01aa8390ba011e25cd331d34e302690d02c32544c4fbc1e78fb6ea209daf14f9",
    "lines": 44
+  },
+  {
+   "path": "META/claude-lean-check-worktree-2026-11-19/lean-write-trace.txt",
+   "sha256": "bb78e28b1f42dd398fa5b42c657eef735596319db6e64b0b791e2f9213360b4b",
+   "lines": 95
   }
  ],
  "premise_checks": [
@@ -41,9 +46,9 @@
    "verdict": "confirmed"
   },
   {
-   "premise": "the wrapper's --olean overlay is shared per worktree name and written by rm -f then lean -o in place, so a concurrent verifier can find no olean (wave-3 rq1 report: 4 control runs failed with 'object file ... does not exist')",
-   "observed": "the wrapper keys overlays by basename only and does rm -f \"$OV/$rel.olean\" before lean -o; the mutant 'remove, then write in place (the scratch wrapper)' reproduces it under the stub: a lock-free reader saw None (absent) and 'existing-' (partial)",
-   "verdict": "confirmed in a stub reproduction; the wave-3 runs themselves were not re-run"
+   "premise": "the wrapper's --olean overlay is shared per worktree name and written by rm -f, then lean -o onto the target path, so a concurrent verifier can find no olean (wave-3 rq1 report: one verifier's --olean rewrite of the shared overlay while another verifier's control runs read it; 4 of those runs failed with 'object file ... does not exist')",
+   "observed": "the wrapper keys overlays by basename only and does rm -f \"$OV/$rel.olean\" before lean -o \"$OV/$rel.olean\". Real Lean 4.36.0-rc2 writes that olean to <out>.tmp.<pid> and renames it at the end (lean-write-trace.txt), so the hazard is the window with no olean, from the rm -f to lean's final rename, which spans the whole elaboration. A reader never sees a partial olean from real Lean. The mutant 'remove, then write (the scratch wrapper)' reproduces exactly that under the stub's default 'lean' write model: the lock-free reader's states were None (absent), existing-v1 and existing-v2, with no partial state.",
+   "verdict": "confirmed in a stub reproduction whose write model matches a real-Lean trace; the wave-3 runs themselves were not re-run. Corrected in the repair round: the first round's receipt said the overlay was written 'in place' and its reproduction showed a half-written olean, which came from the stub's in-place writer, not from Lean."
   },
   {
    "premise": "the scout's stale rule: record the build root's HEAD and PhysProof.olean mtime, refuse when either changes",
@@ -54,6 +59,11 @@
    "premise": "Lean 4.36 resolves a package's modules from the first LEAN_PATH entry holding its root directory, so the overlay must be a full mirror",
    "observed": "Lean/Util/Path.lean findRootWithExt in the v4.36.0-rc2 toolchain sources: sp.findM? fun p => (p / pkg).isDir <||> ...; findWithExt then builds the path under that entry only",
    "verdict": "confirmed from source"
+  },
+  {
+   "premise": "(repair round, from the reviewer) Lean 4.36.0-rc2 writes -o atomically and never writes through a destination link",
+   "observed": "LD_PRELOAD shim over fopen/open/rename (META/claude-lean-check-worktree-2026-11-19/lean-write-trace.txt): each -o part (.olean; for a module-system file also .olean.server, .olean.private, .ir.sig, .ir) is fopen'd as <part>.tmp.<pid> and renamed over <part>; with out/X.olean a link to a file holding ORIGINAL, lean left a regular 5928-byte olean and the target still read ORIGINAL; in a read-only directory lean failed with 'failed to create file' though the existing olean was writable; a failed compile wrote nothing (old olean and ilean kept). The -i .ilean is opened O_WRONLY|O_CREAT|O_TRUNC in place and FOLLOWS a link: the linked target was overwritten.",
+   "verdict": "confirmed for the olean parts; the ilean is the exception (in place, through a link). The script's mirror links no .ilean, and its -i goes to the temporary directory, so no -i write reaches the build root."
   }
  ],
  "checks": [
@@ -65,37 +75,42 @@
   {
    "command": "python3 tests/test-lean-check-worktree.py -v",
    "exit_code": 0,
-   "output_tail": "----------------------------------------------------------------------\nRan 38 tests in 37.401s\n\nOK (skipped=1)"
+   "output_tail": "----------------------------------------------------------------------\nRan 41 tests in 40.311s\n\nOK (skipped=2)"
   },
   {
-   "command": "env PHYSPROOF_LIVE_LEAN=1 LEAN_CHECK_SLOT_DIR=/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/sem python3 tests/test-lean-check-worktree.py -v LiveLeanTests RealBuildRootTests",
+   "command": "env PHYSPROOF_LIVE_LEAN=1 LEAN_CHECK_SLOT_DIR=/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/sem python3 tests/test-lean-check-worktree.py -v LiveLeanTests LiveLeanWriteModelTests RealBuildRootTests",
    "exit_code": 0,
-   "output_tail": "test_preflight_passes_against_the_real_build (__main__.RealBuildRootTests.test_preflight_passes_against_the_real_build) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 1.527s\n\nOK"
+   "output_tail": "test_a_two_file_chain_through_the_overlay ... ok\ntest_real_lean_renames_over_a_linked_olean_and_writes_through_a_linked_ilean ... ok\ntest_preflight_passes_against_the_real_build ... ok\n\nRan 3 tests in 1.824s\n\nOK"
   },
   {
    "command": "python3 tests/test-lean-check-file.py  (the existing test of lean-check-file.sh, whose --print-flags the new script calls; that script is unchanged)",
    "exit_code": 0,
-   "output_tail": "----------------------------------------------------------------------\nRan 21 tests in 1.079s\n\nOK (skipped=2)"
+   "output_tail": "Ran 21 tests in 0.880s\n\nOK (skipped=2)"
   },
   {
    "command": "python3 -c '<run JournalUpload.test_only_the_deploy_asks_for_a_full_push from tests/push-dashboard-journals.py>'  (the one test that scans every scripts/*.sh)",
    "exit_code": 0,
-   "output_tail": "test_only_the_deploy_asks_for_a_full_push (p.JournalUpload.test_only_the_deploy_asks_for_a_full_push) ... ok\nRan 1 test in 0.504s\nOK"
-  },
-  {
-   "command": "bash scripts/lean-check-file.sh --print-flags",
-   "exit_code": 0,
-   "output_tail": "-Dpp.unicode.fun=true\n-DautoImplicit=false\n-DrelaxedAutoImplicit=false\n-Dweak.linter.mathlibStandardSet=true\n-DmaxSynthPendingDepth=3\n-DmaxHeartbeats=500000"
-  },
-  {
-   "command": "live chain with real Lean 4.36.0-rc2 against /home/mischa/projects/PhysProof (transcript: META/claude-lean-check-worktree-2026-11-19/live-chain.txt)",
-   "exit_code": 0,
-   "output_tail": "B without A's olean: exit 1 (object file ... of module PhysProof.LeanCheckWorktreeLiveA does not exist); A --olean: exit 0; B through the overlay: exit 0 with 'LeanCheckWorktreeLiveB.lean:6:100: warning: This line exceeds the 100 character limit'; worktree lakefile without the weak entry: exit 2 (options mismatch); worktree toolchain v4.35.0: exit 2 (toolchain mismatch)"
+   "output_tail": "Ran 1 test in 0.505s\n\nOK"
   },
   {
    "command": "python3 <mutation table over tests/test-lean-check-worktree.py MUTANTS>",
    "exit_code": 0,
-   "output_tail": "11 of 11 mutants caught with their own message; the unmutated script passes all 11 checks"
+   "output_tail": "11 of 11 caught by own message; 11 unmutated passes"
+  },
+  {
+   "command": "LD_PRELOAD shim trace of real lean -o/-i on four tiny no-import files (transcript: META/claude-lean-check-worktree-2026-11-19/lean-write-trace.txt)",
+   "exit_code": 0,
+   "output_tail": "SHIM fopen out/LcwAtomic.olean.tmp.<pid> -> wb\nSHIM rename out/LcwAtomic.olean.tmp.<pid> -> out/LcwAtomic.olean\nSHIM open out/LcwAtomic.ilean -> flags=0x80241 TRUNC CREAT\ntgt/olean now: ORIGINAL (untouched: lean renamed over the link)\nfailed compile: out/LcwBroken.olean: OLD; out/LcwBroken.ilean: OLD (nothing written)"
+  },
+  {
+   "command": "for p in . 1.2.3 1..; do LEAN_CHECK_SLOT_POLL=$p bash <the script at 51e59b1ef> --worktree /nonexistent x.lean; done; and the same with sleep $p",
+   "exit_code": 0,
+   "output_tail": "old [.] lean-check-worktree: no such worktree: /nonexistent  (the poll value passed the old check)\nold [1.2.3] ... no such worktree\nold [1..] ... no such worktree\nsleep: invalid time interval '.' / '1.2.3' / '1..' (exit 1 each)"
+  },
+  {
+   "command": "live chain with real Lean 4.36.0-rc2 against /home/mischa/projects/PhysProof (first round; transcript: META/claude-lean-check-worktree-2026-11-19/live-chain.txt)",
+   "exit_code": 0,
+   "output_tail": "B without A's olean: exit 1 (object file ... of module PhysProof.LeanCheckWorktreeLiveA does not exist); A --olean: exit 0; B through the overlay: exit 0 with 'LeanCheckWorktreeLiveB.lean:6:100: warning: This line exceeds the 100 character limit'; worktree lakefile without the weak entry: exit 2 (options mismatch); worktree toolchain v4.35.0: exit 2 (toolchain mismatch)"
   },
   {
    "command": "sha256sum /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh  (before work and at receipt time)",
@@ -142,15 +157,15 @@
    "observed": "the reader ran during the write | unmutated: pass"
   },
   {
-   "name": "mutant: remove, then write in place (the scratch wrapper)",
-   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour)",
-   "expected": "check_lockfree_reader_and_build_root fails with 'absent or partial'; the unmutated script passes it",
-   "observed": "a lock-free reader saw an absent or partial olean: ['None', 'existing-', 'existing-v1', 'existing-v2'] | unmutated: pass"
+   "name": "mutant: remove, then write (the scratch wrapper)",
+   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour); stub write model 'lean' (Lean 4.36.0-rc2's traced tmp-then-rename)",
+   "expected": "check_lockfree_reader_and_build_root fails with 'saw no olean' (the wave-3 window with no olean); the unmutated script passes it",
+   "observed": "a lock-free reader saw no olean (states seen: ['None', 'existing-v1', 'existing-v2']) | unmutated: pass"
   },
   {
-   "name": "mutant: write through the mirror link",
-   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour)",
-   "expected": "check_lockfree_reader_and_build_root fails with 'reached the build root'; the unmutated script passes it",
+   "name": "mutant: write through the mirror link (inplace writer only)",
+   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour); stub write model 'inplace' (a pessimistic writer real Lean is not)",
+   "expected": "check_lockfree_reader_and_build_root fails with 'reached the build root' under the in-place writer; the unmutated script passes it under that writer. This guards the script's move step under a pessimistic writer model; it does not reproduce a hazard of real Lean 4.36.0-rc2.",
    "observed": "the write reached the build root through the mirror link | unmutated: pass"
   },
   {
@@ -200,6 +215,36 @@
    "kind": "negative control, real build root",
    "expected": "refused before lean runs",
    "observed": "exit 2, toolchain mismatch: the worktree pins 'leanprover/lean4:v4.35.0', the build root 'leanprover/lean4:v4.36.0-rc2'"
+  },
+  {
+   "name": "direct-write mutant under Lean's own write",
+   "kind": "observation control (MutationTests.test_the_direct_write_mutant_is_harmless_under_leans_own_write)",
+   "expected": "the same mutant passes check_lockfree_reader_and_build_root under the stub's 'lean' model, because the writer renames over the link",
+   "observed": "passes (the build root is untouched and the reader sees only existing-v1 and existing-v2)"
+  },
+  {
+   "name": "lock-free reader under both write models",
+   "kind": "control (ConcurrencyTests.test_a_lock_free_reader_sees_old_or_new_and_the_build_root_is_untouched, subtests 'lean' and 'inplace')",
+   "expected": "the unmutated script shows old or new only and leaves the build root alone whichever way lean writes",
+   "observed": "both subtests pass"
+  },
+  {
+   "name": "LEAN_CHECK_SLOT_POLL refusals",
+   "kind": "negative control (UsageTests.test_usage_refusals) with the old check as the mutant",
+   "expected": "'.', '1.2.3', '1..', '1.', '-1', '0', '0.00', '3s' are refused with exit 2 before lean runs; the check at 51e59b1ef let '.', '1.2.3' and '1..' through, which GNU sleep rejects, so the slot wait would have spun",
+   "observed": "all eight refused with 'LEAN_CHECK_SLOT_POLL must be a positive number of seconds'; the 51e59b1ef script reached 'no such worktree' for '.', '1.2.3' and '1..'"
+  },
+  {
+   "name": "positive poll values accepted",
+   "kind": "positive control (UsageTests.test_a_positive_decimal_poll_is_accepted)",
+   "expected": "'3', '0.5', '0.05', '10.25' run normally",
+   "observed": "exit 0 for each"
+  },
+  {
+   "name": "live: real lean -o over a linked olean, -i over a linked ilean",
+   "kind": "premise check, real Lean (LiveLeanWriteModelTests, opt-in)",
+   "expected": "the olean link is replaced by a regular olean and its target keeps ORIGINAL; the ilean link stays and its target is overwritten; no temporary file is left",
+   "observed": "pass"
   }
  ],
  "declarations": [],
@@ -222,11 +267,13 @@
   "Only the PhysProof tree is mirrored (the lakefile's one [[lean_lib]]). --olean on a file outside it writes into the overlay under its own top directory.",
   "Lock-free readers (other tools) see each previously existing file old or new during a successful swap; a failed --olean removes FILE's parts, and the several parts of a module-system file are swapped one by one.",
   "Overlays are not garbage-collected; --reset-overlay deletes one. Needs GNU/Linux tools: flock, timeout, mv -T, mktemp -d, sha256sum.",
+  "The stub models lean's writes. Its default 'lean' model follows a trace of Lean 4.36.0-rc2 on tiny files (lean-write-trace.txt), not Lean's C++ source, which the toolchain does not ship; the 'inplace' model is a pessimistic writer real Lean is not, used only to show the script's guarantees do not rest on lean's own rename. The write-through mutant is caught only under 'inplace' and guards against no real-Lean hazard; the partial-olean state appears only under 'inplace'.",
+  "Under Lean 4.36.0-rc2 the script's temporary directory adds no protection for the build root (lean renames over links itself); it separates this compile's outputs from older ones, catches an exit 0 without an olean, and keeps the guarantees independent of how lean writes. If a later toolchain wrote the olean in place, the temporary directory would still keep the build root and lock-free readers safe (shown only under the stub's 'inplace' model); the trace was not repeated for any other toolchain.",
   "Not a gate and called by nothing yet; the loop's scratch wrapper is untouched, and switching the fleet to this script is the integrator's call."
  ],
- "uncertainty": "The concurrency tests rely on timing (stub sleeps of 1 to 1.5 s and start/end stamps); they passed on every run here, but a heavily loaded host could stretch a preflight past a sleep. The live run used a two-file chain that imports only Mathlib.Init; a heavy PhysProof module was not checked through the script. The stub fixtures model Lake's trace shape from one real trace (PhysProof.trace at the current build), not from Lake's source.",
+ "uncertainty": "The concurrency tests rely on timing (stub sleeps of 1 to 1.5 s and start/end stamps); they passed on every run here, but a heavily loaded host could stretch a preflight past a sleep. The live runs used tiny modules (a two-file chain importing only Mathlib.Init, and four no-import files for the write trace); a heavy PhysProof module was not checked through the script. The stub fixtures model Lake's trace shape from one real trace (PhysProof.trace at the current build), not from Lake's source, and the stub's write model from one LD_PRELOAD trace of Lean 4.36.0-rc2 (fopen/open/rename only; a write through another libc entry point would not have been logged, though the link and read-only-directory checks test the outcome directly).",
  "live_run_note": "The item asked for stub tests only. One live validation through the loop's shared 10-slot semaphore ran real Lean on two tiny fixture modules (each check under 2 s) so the receipt does not rest on the stub alone.",
- "events_emitted": 9,
+ "events_emitted": 12,
  "event_ids": [
   "7ea0ac9b-fcbb-4a23-8f1d-7d5d32b8916b",
   "0d219c49-a236-44e0-9af2-503780e3dd5b",
@@ -236,7 +283,47 @@
   "624a6eb2-c4e2-4710-b0fe-d9de88da9dcc",
   "847714e8-d313-47a6-a62c-5cb37787fa8a",
   "5218c912-324d-4654-89de-3380ae127036",
-  "628dbd18-2d48-45a9-90fd-e3f28290750e"
+  "628dbd18-2d48-45a9-90fd-e3f28290750e",
+  "b17f3bb4-0893-4d05-8965-1a4115ef4b22",
+  "1b5dae1b-29a9-4271-9746-9baff5a2a4c4",
+  "12854118-241a-4ae9-932b-7d21495fa839"
  ],
- "events_count_source": "JOURNAL/events/1062/*.json in the main checkout, matched on investigation id claude-lean-check-worktree-2026-11-19"
+ "events_count_source": "JOURNAL/events/1062/*.json in the main checkout, matched on investigation id claude-lean-check-worktree-2026-11-19",
+ "corrections": [
+  {
+   "where": "commit 7a3f11e45 message ('Writing -o through the link would overwrite the build's olean'); insight event 0d219c49-a236-44e0-9af2-503780e3dd5b; script header lines 49-52 at 51e59b1ef",
+   "was": "lean -o through a mirror link would overwrite the build root's olean, so the temporary directory protects the build root",
+   "now": "false for real Lean 4.36.0-rc2, which writes <out>.tmp.<pid> and renames it over the link (lean-write-trace.txt). The header now says so and what the temporary directory does serve; correction event b17f3bb4-0893-4d05-8965-1a4115ef4b22. The pushed commit message is not rewritten (no force-push); this entry and the repair commit's message correct it."
+  },
+  {
+   "where": "commit 51e59b1ef message ('gives a lock-free reader an absent and then a half-written olean'); first-round report; receipt premise 4 and the wrapper-mutant control; test docstring and mutant comments; connection event 847714e8",
+   "was": "the wave-3 failure showed an absent and then a half-written olean",
+   "now": "with real Lean only the absent state occurs, from the wrapper's rm -f until lean's final rename; the half-written state came from the stub's in-place writer. The wrapper mutant now runs under the 'lean' model and is caught by 'saw no olean' alone."
+  },
+  {
+   "where": "explain event 624a6eb2-c4e2-4710-b0fe-d9de88da9dcc",
+   "was": "'A worker checking a proof file in its own folder now runs Lean with the build's own settings'",
+   "now": "the script exists and can run such a check, refusing on a mismatch; no worker uses it yet, and the fleet runs the scratch wrapper until the integrator switches it (correction event 1b5dae1b-29a9-4271-9746-9baff5a2a4c4)"
+  },
+  {
+   "where": "connection event 847714e8-d313-47a6-a62c-5cb37787fa8a",
+   "was": "'4 control runs failed ... when two verifiers rewrote one overlay at once'",
+   "now": "one verifier's --olean rewrite of the shared, name-keyed overlay left the olean absent while another verifier's control runs read it (correction event 1b5dae1b)"
+  },
+  {
+   "where": "code event a4e8651f-6eb8-48c0-a143-2fb276f60b05",
+   "was": "'36 stub-lean tests (35 run, 1 opt-in live)'",
+   "now": "at 7a3f11e45: 36 tests, 34 stub-lean, 1 real-build preflight, 1 opt-in live; at 51e59b1ef: 38 (36, 1, 1); now 41 (38 stub-lean, 1 real-build preflight, 2 opt-in live) (correction event 1b5dae1b)"
+  }
+ ],
+ "repair_round": {
+  "review_findings": 8,
+  "fixed": [
+   "Lean's write model (two major, one minor): header rewritten, stub default now Lean's traced tmp-then-rename with the in-place writer as an explicit pessimistic variant, absent and partial states reported separately, the wrapper mutant caught by the no-olean window alone, the write-through mutant rescoped to the in-place writer, a test showing it harmless under Lean's write, and an opt-in live test of the premise; receipt premise 4 corrected",
+   "LEAN_CHECK_SLOT_POLL (minor): strict positive decimal check; '.', '1.2.3', '1..' and zero refused, with refusal and acceptance tests",
+   "events 624a6eb2, 847714e8, a4e8651f and insight 0d219c49: correction events b17f3bb4 and 1b5dae1b",
+   "header '--reset-overlay restores the mirror' (minor): now 'deletes the overlay, and the next --olean run recreates the mirror'"
+  ],
+  "not_rewritten": "the messages of pushed commits 7a3f11e45 and 51e59b1ef (no force-push); corrected here and in the repair commit's message"
+ }
 }
