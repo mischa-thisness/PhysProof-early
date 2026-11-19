@@ -556,6 +556,7 @@ end
 
 #print axioms PhysProof.S1062LieRepSmooth.one_sqrtTwo_linearIndepOn
 #print axioms PhysProof.S1062LieRepSmooth.one_two_not_linearIndepOn
+#print axioms PhysProof.S1062LieRepSmooth.HamelIdx
 #print axioms PhysProof.S1062LieRepSmooth.hamelBasis
 #print axioms PhysProof.S1062LieRepSmooth.idxOne
 #print axioms PhysProof.S1062LieRepSmooth.idxSqrtTwo
@@ -619,6 +620,7 @@ end
 
 assert_pure_kernel PhysProof.S1062LieRepSmooth.one_sqrtTwo_linearIndepOn
 assert_pure_kernel PhysProof.S1062LieRepSmooth.one_two_not_linearIndepOn
+assert_pure_kernel PhysProof.S1062LieRepSmooth.HamelIdx
 assert_pure_kernel PhysProof.S1062LieRepSmooth.hamelBasis
 assert_pure_kernel PhysProof.S1062LieRepSmooth.idxOne
 assert_pure_kernel PhysProof.S1062LieRepSmooth.idxSqrtTwo
