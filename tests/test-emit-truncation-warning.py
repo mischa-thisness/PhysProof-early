@@ -12,7 +12,10 @@ how much the cut drops. This test pins both halves:
   * the stored bytes are the old ones: the archived event, the payload handed
     to the transport and the activity.log line carry message[:600] and
     target[:120], counted in the shell's locale units (characters under
-    UTF-8, bytes under LC_ALL=C), and the exit status stays 0.
+    UTF-8, bytes under LC_ALL=C), and the exit status stays 0, also when
+    stderr is a pipe whose reader has gone (the broken_stderr_pipe case: the
+    warning's write then raises SIGPIPE, which must not kill emit.sh before
+    it archives the event).
 
 Every case runs a copy of emit.sh in a throwaway repository with the sandbox
 of tests/test-emission-identity.py: a GIT_CEILING_DIRECTORIES fence so the copy
@@ -20,11 +23,15 @@ cannot climb to the canonical checkout, no inherited PHYSPROOF_* variables,
 and a stub curl on PATH that records the payload and answers 503. No event
 reaches the live feed.
 
-MutationControls plants mutants of emit.sh (warning removed, warning sent to
-stdout, dropped length off by one, warning at the cap, unit fixed to
-"characters", cap moved, cut removed, target warning removed). Each mutant must
-pass `bash -n`, exit 0, and fail the specific check its change breaks, so a
-green run of the real script is evidence the checks can see those defects.
+MutationControls plants 11 mutants of emit.sh (warning removed, warning sent
+to stdout, dropped length off by one, warning at the cap, unit fixed to
+"characters", cap moved, cut removed, target warning removed, cap read from
+the environment, enrichment note read from the environment, and the warning's
+subshell removed with its "|| true" kept). Each mutant must pass `bash -n`
+and fail the specific check its change breaks; all but the last must also
+exit 0, and the last must be killed by SIGPIPE before archiving (the defect
+it plants). A green run of the real script is then evidence the checks can
+see those defects.
 
 Scope: this covers the activity-event path of emit.sh (the default command).
 The --context/--limits/--vitals subcommands re-enter that path with short
@@ -40,6 +47,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import tempfile
 import unittest
@@ -65,7 +73,7 @@ def text(n, alphabet='abcdefghijklmnopqrstuvwxyz0123456789'):
 class Run:
     """One emit.sh invocation in a fresh sandbox, with everything it stored."""
 
-    def __init__(self, source, args, env=None, sorry_db=None):
+    def __init__(self, source, args, env=None, sorry_db=None, closed_stderr=False):
         with tempfile.TemporaryDirectory(prefix='emit-trunc-') as tmp:
             root = Path(tmp)
             (root / 'scripts').mkdir()
@@ -91,11 +99,26 @@ class Run:
                 'LC_ALL': 'C.UTF-8',
             })
             base.update(env or {})
-            proc = subprocess.run(['bash', str(root / 'scripts/emit.sh'), *args], env=base,
-                                  capture_output=True, timeout=60)
+            argv = ['bash', str(root / 'scripts/emit.sh'), *args]
+            self.closed_stderr = closed_stderr
+            if closed_stderr:
+                # stderr is the write end of a pipe whose read end is already
+                # closed. subprocess restores SIGPIPE to its default in the
+                # child (restore_signals=True), so a write by bash itself kills
+                # it, as it would under a caller whose reader has exited.
+                read_end, write_end = os.pipe()
+                os.close(read_end)
+                try:
+                    proc = subprocess.run(argv, env=base, stdout=subprocess.PIPE,
+                                          stderr=write_end, timeout=60)
+                finally:
+                    os.close(write_end)
+                self.stderr = ''
+            else:
+                proc = subprocess.run(argv, env=base, capture_output=True, timeout=60)
+                self.stderr = proc.stderr.decode('utf-8', 'surrogateescape')
             self.returncode = proc.returncode
             self.stdout = proc.stdout.decode('utf-8', 'surrogateescape')
-            self.stderr = proc.stderr.decode('utf-8', 'surrogateescape')
             self.events = [json.loads(p.read_text(encoding='utf-8'))
                            for p in sorted((root / 'JOURNAL/events').glob('*/*.json'))]
             sent = root / 'sent.jsonl'
@@ -120,17 +143,21 @@ class Run:
 
 
 def check(run, *, event_type, target, message, warn, unit='characters', note=False,
-          archived=True, analogy=None, log_message=None):
+          archived=True, analogy=None, log_message=None, closed_stderr=False):
     """Failures of one run against the contract, as short tags (empty = pass).
 
     target/message are what the caller passed; warn lists the fields that must
     be cut, in order. Stored values are derived from the caps, never read back
     from the script under test; log_message overrides the expected text of the
-    activity.log line where emit.sh folds a --plg gloss into it.
+    activity.log line where emit.sh folds a --plg gloss into it. With
+    closed_stderr the warnings cannot be read, so only their absence from
+    stdout is checked; every stored-bytes check still runs.
     """
     fails = []
     if run.returncode != 0:
         fails.append('exit-code')
+    if run.returncode == -signal.SIGPIPE:
+        fails.append('sigpipe')
     # The shell's unit: characters under UTF-8, UTF-8 bytes under LC_ALL=C.
     if unit == 'bytes':
         length = lambda s: len(s.encode('utf-8'))
@@ -146,8 +173,8 @@ def check(run, *, event_type, target, message, warn, unit='characters', note=Fal
 
     if run.warnings('stdout') or 'WARNING' in run.stdout:
         fails.append('warning-on-stdout')
-    got = run.warnings()
-    if [w['field'] for w in got] != list(warn):
+    got = [] if closed_stderr else run.warnings()
+    if not closed_stderr and [w['field'] for w in got] != list(warn):
         fails.append('no-warning' if len(got) < len(warn) else 'spurious-warning')
     for w in got:
         whole = target if w['field'] == 'target' else message
@@ -244,6 +271,15 @@ def case_shorthand_cut():
             dict(event_type='discovery', target='trunc_shorthand', message=m, warn=['message'], analogy=gloss))
 
 
+def case_broken_stderr_pipe():
+    # Both fields cut while stderr's reader is gone: each warning's write
+    # raises SIGPIPE. emit.sh must still exit 0 and store, send and log the
+    # same bytes as with a live stderr.
+    t, m = text(130), text(700)
+    exp = dict(event_type='note', target=t, message=m, warn=['target', 'message'], closed_stderr=True)
+    return ['note', t, m], {}, None, exp
+
+
 def case_vitals_700():
     m = text(700)
     return ['vitals', '', m], {}, None, dict(event_type='vitals', target='', message=m, warn=[], archived=False)
@@ -297,7 +333,7 @@ CASES = {name[len('case_'):]: fn for name, fn in globals().items() if name.start
 
 def run_case(source, name):
     argv, env, sorry_db, exp = CASES[name]()
-    return check(Run(source, argv, env, sorry_db), **exp)
+    return check(Run(source, argv, env, sorry_db, exp.get('closed_stderr', False)), **exp)
 
 
 class TruncationWarningContract(unittest.TestCase):
@@ -323,7 +359,9 @@ class TruncationWarningContract(unittest.TestCase):
 
 # ── Mutation controls ────────────────────────────────────────────────────
 MUTANTS = {
-    # name: (anchor, replacement, case, the tag that case must report)
+    # name: (anchor, replacement, case, the tag that case must report).
+    # anchor/replacement may be equal-length tuples (edits applied together)
+    # and the tag a tuple (every tag must be reported).
     'warning_removed': ('if [ "${#MESSAGE}" -gt "$_EMIT_MESSAGE_CAP" ]; then',
                         'if false; then', 'message_700', 'no-warning'),
     'warning_on_stdout': ('"$1" "$2" "$unit" "${4:-}" "$3" "$(( $2 - $3 ))" >&2',
@@ -342,7 +380,14 @@ MUTANTS = {
                           'env_cannot_move_cap', 'stored-message'),
     'note_from_env': ('_EMIT_ENRICHED=""   #', '_EMIT_ENRICHED="${_EMIT_ENRICHED:-}"   #',
                       'env_cannot_fake_enrichment', 'wrong-note'),
+    # The printf back in emit.sh's own shell, "|| true" kept: SIGPIPE is a
+    # signal, not a status, so "|| true" cannot catch it and the shell dies
+    # before archiving. The subshell is what the broken_stderr_pipe case pins.
+    'subshell_removed': (("( printf 'emit.sh: WARNING", '"$(( $2 - $3 ))" >&2 ) || true'),
+                         ("printf 'emit.sh: WARNING", '"$(( $2 - $3 ))" >&2 || true'),
+                         'broken_stderr_pipe', ('sigpipe', 'archive-missing')),
 }
+DEATH_TAGS = {'exit-code', 'sigpipe'}
 
 
 class MutationControls(unittest.TestCase):
@@ -355,9 +400,15 @@ class MutationControls(unittest.TestCase):
     def test_mutants_are_caught(self):
         for name, (anchor, replacement, case, tag) in MUTANTS.items():
             with self.subTest(mutant=name):
-                self.assertEqual(self.source.count(anchor), 1,
-                                 f'mutant anchor for {name} must occur exactly once; update the control')
-                mutant = self.source.replace(anchor, replacement)
+                anchors = (anchor,) if isinstance(anchor, str) else anchor
+                replacements = (replacement,) if isinstance(replacement, str) else replacement
+                tags = (tag,) if isinstance(tag, str) else tag
+                self.assertEqual(len(anchors), len(replacements))
+                mutant = self.source
+                for a, r in zip(anchors, replacements):
+                    self.assertEqual(self.source.count(a), 1,
+                                     f'mutant anchor for {name} must occur exactly once; update the control')
+                    mutant = mutant.replace(a, r)
                 with tempfile.NamedTemporaryFile('w', suffix='.sh', delete=False, encoding='utf-8') as f:
                     f.write(mutant)
                 try:
@@ -366,8 +417,10 @@ class MutationControls(unittest.TestCase):
                     os.unlink(f.name)
                 self.assertEqual(syntax.returncode, 0, f'{name} is not valid bash: {syntax.stderr}')
                 fails = run_case(mutant, case)
-                self.assertNotIn('exit-code', fails, f'{name} crashed instead of misbehaving')
-                self.assertIn(tag, fails, f'{name} was not caught on {case}: {fails}')
+                if not DEATH_TAGS & set(tags):
+                    self.assertNotIn('exit-code', fails, f'{name} crashed instead of misbehaving')
+                for t in tags:
+                    self.assertIn(t, fails, f'{name} was not caught on {case}: {fails}')
                 # The real script passes the same case, so the tag is the mutant's doing.
                 self.assertEqual(run_case(self.source, case), [])
 

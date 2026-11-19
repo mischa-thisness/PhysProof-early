@@ -674,8 +674,9 @@ fi
 # finding a clipped record on the feed. Measured on JOURNAL/events/ at the
 # change: 497 of 6915 archived non-SVG messages are exactly 600 long, against
 # at most 4 at each length from 590 to 599, so most of those 497 were cut.
-# Stderr only and no change to the exit status: the archived target and
-# message are byte-identical to what this block stored before
+# Stderr only and no change to the exit status, including when stderr is a
+# pipe whose reader has gone (see "Broken stderr" below): the archived target
+# and message are byte-identical to what this block stored before
 # (tests/test-emit-truncation-warning.py pins that). The caps are plain
 # assignments, deliberately NOT read from the environment: an override would
 # change what the archive stores.
@@ -689,13 +690,22 @@ fi
 # prints first, which is why it says what the cut does, not what is stored.
 # On a proved event whose target is in .sorry-db the length includes the
 # "[rated ...]" note appended above; the warning says so.
+#
+# Broken stderr. The warning is the first stderr write on the normal path and
+# it comes before the archive step. Written by this shell, a write to a pipe
+# whose reader has gone raises SIGPIPE and kills emit.sh before the event is
+# archived (the session-1062 review reproduced that: rc -13, nothing stored).
+# So the printf runs in a subshell: SIGPIPE can kill only the subshell, and
+# emit.sh goes on to archive and send the same bytes (rc 0; pinned by the
+# test's broken_stderr_pipe case, and a mutant without the subshell is
+# killed). Other stderr lines in emit.sh keep their old exposure.
 _EMIT_TARGET_CAP=120
 _EMIT_MESSAGE_CAP=600
 _emit_cut_warning() {  # <field> <length> <cap> [<note>]
     local unit=characters sample=$'\xc3\xa9'
     [ "${#sample}" -eq 1 ] || unit=bytes
-    printf 'emit.sh: WARNING — %s is %d %s%s; truncated to the first %d, dropping %d.\n' \
-        "$1" "$2" "$unit" "${4:-}" "$3" "$(( $2 - $3 ))" >&2
+    ( printf 'emit.sh: WARNING — %s is %d %s%s; truncated to the first %d, dropping %d.\n' \
+        "$1" "$2" "$unit" "${4:-}" "$3" "$(( $2 - $3 ))" >&2 ) || true
 }
 if [ "${#TARGET}" -gt "$_EMIT_TARGET_CAP" ]; then
     _emit_cut_warning target "${#TARGET}" "$_EMIT_TARGET_CAP"

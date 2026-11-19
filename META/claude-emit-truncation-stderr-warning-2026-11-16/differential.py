@@ -7,6 +7,8 @@ canonical checkout, stub curl, no live delivery), and compares per case the
 exit code, the type/target/message/analogy/analogy_conf/channel/depth of the
 archived and sent events, and the activity.log lines without their clock
 prefix. stderr is deliberately NOT compared: the warning is the only change.
+A case that sets closed_stderr runs both scripts with stderr on a pipe whose
+reader has gone.
 
     python3 META/claude-emit-truncation-stderr-warning-2026-11-16/differential.py
     python3 META/claude-emit-truncation-stderr-warning-2026-11-16/differential.py --control
@@ -43,8 +45,9 @@ def view(run):
 
 differing = []
 for name, fn in t.CASES.items():
-    argv, env, db, _ = fn()
-    a, b = view(t.Run(base, argv, env, db)), view(t.Run(new, argv, env, db))
+    argv, env, db, exp = fn()
+    closed = exp.get('closed_stderr', False)  # broken_stderr_pipe: stderr's reader is gone in both runs
+    a, b = view(t.Run(base, argv, env, db, closed)), view(t.Run(new, argv, env, db, closed))
     print(f'{name}: {"identical" if a == b else "DIFFERENT"} '
           f'(archived={len(b["events"])}, sent={len(b["sent"])}, log_lines={len(b["log"])})')
     if a != b:
