@@ -542,4 +542,501 @@ theorem hasSum_norm_sq_transferL2 (β : ℝ) (S : (Fin n → G) → (Fin n → G
 
 end SliceTransferHS
 
+/-! ## The link-reflection Gram operator `WilsonTransferL2.transfer` -/
+
+section WilsonGram
+
+open WilsonLinkHaar WilsonTransferL2
+
+variable {N : ℕ} (ν : Fin 4)
+
+/-- **The complex Wilson Gram kernel operator complexifies the real one**, at every real `β`:
+the continuous-kernel operator of `kernelCMComplex ν β` is the complexification of
+`realKernelOperator ν β`. Kernel values agree by `rfl`. -/
+theorem wilsonKernelOperator_isComplexificationOf (β : ℝ) :
+    IsComplexificationOf
+      (ContinuousKernelCompact.kernelOperator (halfMeasure N ν) (kernelCMComplex ν β))
+      (realKernelOperator (N := N) ν β) :=
+  kernelOperator_ofReal_isComplexificationOf _ (kernelCM ν β) _ fun _ => rfl
+
+/-- **`WilsonTransferL2.transfer` is the complexification of `realKernelOperator`**, at every
+`β ≥ 0` (where the complex operator is defined). -/
+theorem wilsonTransfer_isComplexificationOf {β : ℝ} (hβ : 0 ≤ β) :
+    IsComplexificationOf (transfer (N := N) ν hβ) (realKernelOperator (N := N) ν β) := by
+  rw [transfer_eq_kernelOperator]
+  exact wilsonKernelOperator_isComplexificationOf ν β
+
+/-- **Complex ground state with a gap for the Wilson Gram kernel operator**, at every real `β`
+(including `β < 0`, where reflection positivity is not available): the full conclusion of
+`RealComplexL2.complexified_jentzsch_uniformGap` for the continuous-kernel operator `Tc` of
+`kernelCMComplex ν β` and `Tr = realKernelOperator ν β`. This is the link-reflection Gram
+operator on the side-four torus, not a transfer matrix; its gap is not a mass gap; `δ` is not
+estimated. -/
+theorem wilsonKernelOperator_complexGroundState (β : ℝ) :
+    ∃ v₀ : Lp ℝ 2 (halfMeasure N ν), ‖v₀‖ = 1 ∧ (∀ᵐ X ∂halfMeasure N ν, 0 < v₀ X) ∧
+      ‖ContinuousKernelCompact.kernelOperator (halfMeasure N ν) (kernelCMComplex ν β)‖ =
+        ‖realKernelOperator (N := N) ν β‖ ∧ ‖ofRealL2 _ v₀‖ = 1 ∧
+      ContinuousKernelCompact.kernelOperator (halfMeasure N ν) (kernelCMComplex ν β)
+          (ofRealL2 _ v₀) =
+        (‖ContinuousKernelCompact.kernelOperator (halfMeasure N ν) (kernelCMComplex ν β)‖ : ℂ) •
+          ofRealL2 _ v₀ ∧
+      (∀ w : State N ν,
+        ContinuousKernelCompact.kernelOperator (halfMeasure N ν) (kernelCMComplex ν β) w =
+          (‖ContinuousKernelCompact.kernelOperator (halfMeasure N ν) (kernelCMComplex ν β)‖ : ℂ) •
+            w → ∃ c : ℂ, w = c • ofRealL2 _ v₀) ∧
+      ∃ δ : ℝ, 0 ≤ δ ∧
+        δ < ‖ContinuousKernelCompact.kernelOperator (halfMeasure N ν) (kernelCMComplex ν β)‖ ∧
+        ∀ w : State N ν, ⟪ofRealL2 _ v₀, w⟫_ℂ = 0 →
+          ‖ContinuousKernelCompact.kernelOperator (halfMeasure N ν) (kernelCMComplex ν β) w‖ ≤
+            δ * ‖w‖ :=
+  complexified_jentzsch_uniformGap _ (realKernelOperator_isCompactOperator ν β)
+    (fun f g => realKernelOperator_isSymmetric ν β f g)
+    (ContinuousKernelJentzsch.kernelOperator_ne_zero_of_pos _ fun p => kernel_pos ν β p.1 p.2)
+    (ContinuousKernelJentzsch.kernelOperator_isPositivityImproving_of_pos _
+      fun p => kernel_pos ν β p.1 p.2)
+    _ (wilsonKernelOperator_isComplexificationOf ν β)
+
+/-- **Complex ground state with a gap for the Wilson Gram operator `WilsonTransferL2.transfer`**,
+at every `β ≥ 0`: the full conclusion of `RealComplexL2.complexified_jentzsch_uniformGap` for
+`Tc = transfer ν hβ` and `Tr = realKernelOperator ν β`. The link-reflection Gram operator of
+the raw Wilson weight on the side-four torus: not a transfer matrix, and its gap is not a mass
+gap. `δ` is not estimated; nothing is uniform in the volume, `β` or `N`. -/
+theorem wilsonGram_complexGroundState {β : ℝ} (hβ : 0 ≤ β) :
+    ∃ v₀ : Lp ℝ 2 (halfMeasure N ν), ‖v₀‖ = 1 ∧ (∀ᵐ X ∂halfMeasure N ν, 0 < v₀ X) ∧
+      ‖transfer (N := N) ν hβ‖ = ‖realKernelOperator (N := N) ν β‖ ∧ ‖ofRealL2 _ v₀‖ = 1 ∧
+      transfer ν hβ (ofRealL2 _ v₀) = (‖transfer (N := N) ν hβ‖ : ℂ) • ofRealL2 _ v₀ ∧
+      (∀ w : State N ν, transfer ν hβ w = (‖transfer (N := N) ν hβ‖ : ℂ) • w →
+        ∃ c : ℂ, w = c • ofRealL2 _ v₀) ∧
+      ∃ δ : ℝ, 0 ≤ δ ∧ δ < ‖transfer (N := N) ν hβ‖ ∧
+        ∀ w : State N ν, ⟪ofRealL2 _ v₀, w⟫_ℂ = 0 → ‖transfer ν hβ w‖ ≤ δ * ‖w‖ :=
+  complexified_jentzsch_uniformGap _ (realKernelOperator_isCompactOperator ν β)
+    (fun f g => realKernelOperator_isSymmetric ν β f g)
+    (ContinuousKernelJentzsch.kernelOperator_ne_zero_of_pos _ fun p => kernel_pos ν β p.1 p.2)
+    (ContinuousKernelJentzsch.kernelOperator_isPositivityImproving_of_pos _
+      fun p => kernel_pos ν β p.1 p.2)
+    _ (wilsonTransfer_isComplexificationOf ν hβ)
+
+/-- **Real `n`-step decay for the Wilson Gram kernel operator**, at every real `β`: with the
+Jentzsch `v₀` and some `0 ≤ δ < ‖T‖` (`T = realKernelOperator ν β`), `‖Tⁿ w‖ ≤ δⁿ ‖w‖` on `v₀ᗮ`
+and `|⟪f, Tⁿ g⟫ - ‖T‖ⁿ ⟪f, v₀⟫ ⟪v₀, g⟫| ≤ δⁿ ‖f‖ ‖g‖`. The kernel is positive (`kernel_pos`) and
+symmetric (`kernel_symm`). Powers of a Gram operator, not a time evolution. -/
+theorem realKernelOperator_pow_decay (β : ℝ) :
+    ∃ v₀ : Lp ℝ 2 (halfMeasure N ν), ‖v₀‖ = 1 ∧
+      realKernelOperator ν β v₀ = ‖realKernelOperator (N := N) ν β‖ • v₀ ∧
+      (∀ᵐ X ∂halfMeasure N ν, 0 < v₀ X) ∧
+      (∀ w : Lp ℝ 2 (halfMeasure N ν),
+        realKernelOperator ν β w = ‖realKernelOperator (N := N) ν β‖ • w →
+          ∃ c : ℝ, w = c • v₀) ∧
+      ∃ δ : ℝ, 0 ≤ δ ∧ δ < ‖realKernelOperator (N := N) ν β‖ ∧
+        (∀ (n : ℕ) (w : Lp ℝ 2 (halfMeasure N ν)), ⟪v₀, w⟫_ℝ = 0 →
+          ‖(realKernelOperator (N := N) ν β ^ n) w‖ ≤ δ ^ n * ‖w‖) ∧
+        ∀ (n : ℕ) (f g : Lp ℝ 2 (halfMeasure N ν)),
+          |⟪f, (realKernelOperator (N := N) ν β ^ n) g⟫_ℝ -
+              ‖realKernelOperator (N := N) ν β‖ ^ n * (⟪f, v₀⟫_ℝ * ⟪v₀, g⟫_ℝ)| ≤
+            δ ^ n * (‖f‖ * ‖g‖) :=
+  ContinuousKernelJentzsch.kernelOperator_pow_decay_of_pos _ (K := kernelCM ν β)
+    (fun p => kernel_pos ν β p.1 p.2) fun X Y => kernel_symm ν β Y X
+
+/-- **Normalized powers of the Wilson Gram kernel operator converge to the ground-state
+projection**, at every real `β`: some `0 ≤ r < 1` with
+`|⟪f, Tⁿ g⟫ / ‖T‖ⁿ - ⟪f, v₀⟫ ⟪v₀, g⟫| ≤ rⁿ ‖f‖ ‖g‖`. -/
+theorem realKernelOperator_normalizedPow_tendsto (β : ℝ) :
+    ∃ v₀ : Lp ℝ 2 (halfMeasure N ν), ‖v₀‖ = 1 ∧
+      realKernelOperator ν β v₀ = ‖realKernelOperator (N := N) ν β‖ • v₀ ∧
+      (∀ᵐ X ∂halfMeasure N ν, 0 < v₀ X) ∧
+      ∃ r : ℝ, 0 ≤ r ∧ r < 1 ∧
+        (∀ (n : ℕ) (f g : Lp ℝ 2 (halfMeasure N ν)),
+          |⟪f, (realKernelOperator (N := N) ν β ^ n) g⟫_ℝ /
+              ‖realKernelOperator (N := N) ν β‖ ^ n - ⟪f, v₀⟫_ℝ * ⟪v₀, g⟫_ℝ| ≤
+            r ^ n * (‖f‖ * ‖g‖)) ∧
+        ∀ f g : Lp ℝ 2 (halfMeasure N ν), Filter.Tendsto
+          (fun n : ℕ => ⟪f, (realKernelOperator (N := N) ν β ^ n) g⟫_ℝ /
+            ‖realKernelOperator (N := N) ν β‖ ^ n) Filter.atTop
+          (nhds (⟪f, v₀⟫_ℝ * ⟪v₀, g⟫_ℝ)) :=
+  ContinuousKernelJentzsch.kernelOperator_normalizedPow_tendsto _ (K := kernelCM ν β)
+    (fun p => kernel_pos ν β p.1 p.2) fun X Y => kernel_symm ν β Y X
+
+/-- **Complex `n`-step decay for the Wilson Gram operator**, at every `β ≥ 0`:
+`‖Tcⁿ w‖ ≤ δⁿ ‖w‖` whenever `⟪ι v₀, w⟫_ℂ = 0`. -/
+theorem wilsonTransfer_pow_decay {β : ℝ} (hβ : 0 ≤ β) :
+    ∃ v₀ : Lp ℝ 2 (halfMeasure N ν), ‖v₀‖ = 1 ∧ (∀ᵐ X ∂halfMeasure N ν, 0 < v₀ X) ∧
+      transfer ν hβ (ofRealL2 _ v₀) = (‖transfer (N := N) ν hβ‖ : ℂ) • ofRealL2 _ v₀ ∧
+      ∃ δ : ℝ, 0 ≤ δ ∧ δ < ‖transfer (N := N) ν hβ‖ ∧
+        ∀ (n : ℕ) (w : State N ν), ⟪ofRealL2 _ v₀, w⟫_ℂ = 0 →
+          ‖(transfer (N := N) ν hβ ^ n) w‖ ≤ δ ^ n * ‖w‖ := by
+  obtain ⟨v₀, h1, hT, hpos, -, δ, hδ0, hδT, hdec, -⟩ := realKernelOperator_pow_decay (N := N) ν β
+  have h := wilsonTransfer_isComplexificationOf (N := N) ν hβ
+  refine ⟨v₀, h1, hpos, ?_, δ, hδ0, by rw [h.norm_eq]; exact hδT, complex_pow_decay h hdec⟩
+  rw [h.norm_eq, h.apply_ofRealL2_eq_smul_iff]
+  exact hT
+
+/-- The continuous-kernel Wilson Gram operator is Hilbert–Schmidt, at every real `β`. -/
+theorem wilsonKernelOperator_isHilbertSchmidt (β : ℝ) :
+    IsHilbertSchmidt
+      (ContinuousKernelCompact.kernelOperator (halfMeasure N ν) (kernelCMComplex ν β)) :=
+  ContinuousKernelHilbertSchmidt.kernelOperator_isHilbertSchmidt _ _
+
+/-- **The Wilson Gram operator `WilsonTransferL2.transfer` is Hilbert–Schmidt**, at every
+`β ≥ 0`. -/
+theorem wilsonTransfer_isHilbertSchmidt {β : ℝ} (hβ : 0 ≤ β) :
+    IsHilbertSchmidt (transfer (N := N) ν hβ) := by
+  rw [transfer_eq_kernelOperator]
+  exact wilsonKernelOperator_isHilbertSchmidt ν β
+
+/-- `transfer ∘ transfer` is trace class (a product of two Hilbert–Schmidt operators). No trace
+is computed, and nothing here is a partition function. -/
+theorem wilsonTransfer_comp_self_isTraceClass {β : ℝ} (hβ : 0 ≤ β) :
+    IsTraceClass ((transfer (N := N) ν hβ).comp (transfer (N := N) ν hβ)) := by
+  rw [transfer_eq_kernelOperator]
+  exact ContinuousKernelHilbertSchmidt.kernelOperator_comp_isTraceClass _ _ _
+
+/-- The squared complex Wilson kernel is the Wilson weight at doubled coupling. -/
+private theorem norm_kernelCMComplex_sq (β : ℝ) (X Y : HalfConfig N ν) :
+    ‖kernelCMComplex ν β (X, Y)‖ ^ 2 =
+      Real.exp (-(2 * β) * WilsonGibbs.wilsonGibbsAction
+        (WilsonPlaquetteGraph.torusPlaquettes 4 4) (glue ν X Y)) := by
+  change ‖((Real.exp (-β * WilsonGibbs.wilsonGibbsAction
+    (WilsonPlaquetteGraph.torusPlaquettes 4 4) (glue ν X Y)) : ℝ) : ℂ)‖ ^ 2 = _
+  rw [norm_ofReal_exp_sq]
+  congr 1
+  ring
+
+/-- **The Hilbert–Schmidt sum of the Wilson Gram kernel operator**, at every real `β` and every
+Hilbert basis `b`: `∑ᵢ ‖Tc bᵢ‖² = ∫∫ exp (-(2β) S(glue X Y)) dY dX`, an iterated integral over
+normalized product Haar measure on half configurations. -/
+theorem hasSum_norm_sq_wilsonKernelOperator (β : ℝ) {ι : Type*}
+    (b : HilbertBasis ι ℂ (State N ν)) :
+    HasSum (fun i =>
+        ‖ContinuousKernelCompact.kernelOperator (halfMeasure N ν) (kernelCMComplex ν β) (b i)‖ ^ 2)
+      (∫ X, ∫ Y, Real.exp (-(2 * β) * WilsonGibbs.wilsonGibbsAction
+        (WilsonPlaquetteGraph.torusPlaquettes 4 4) (glue ν X Y)) ∂halfMeasure N ν
+        ∂halfMeasure N ν) := by
+  simpa only [norm_kernelCMComplex_sq] using
+    ContinuousKernelHilbertSchmidt.hasSum_norm_sq_kernelOperator_eq_integral_kernel _ b
+      (kernelCMComplex ν β)
+
+/-- **The Hilbert–Schmidt sum of `WilsonTransferL2.transfer`**, at every `β ≥ 0`. -/
+theorem hasSum_norm_sq_wilsonTransfer {β : ℝ} (hβ : 0 ≤ β) {ι : Type*}
+    (b : HilbertBasis ι ℂ (State N ν)) :
+    HasSum (fun i => ‖transfer (N := N) ν hβ (b i)‖ ^ 2)
+      (∫ X, ∫ Y, Real.exp (-(2 * β) * WilsonGibbs.wilsonGibbsAction
+        (WilsonPlaquetteGraph.torusPlaquettes 4 4) (glue ν X Y)) ∂halfMeasure N ν
+        ∂halfMeasure N ν) := by
+  rw [transfer_eq_kernelOperator]
+  exact hasSum_norm_sq_wilsonKernelOperator ν β b
+
+end WilsonGram
+
+/-! ## Controls -/
+
+section TemporalControls
+
+open WilsonConfiguration LatticeRectangle WilsonTemporalTransfer WilsonTemporalGroundState
+
+variable (N ds L : ℕ) [NeZero L]
+
+/-- **Zero coupling, temporal operator: the complex ground state is `unitState`.** At `β = 0`,
+`‖temporalTransfer‖ = 1`, `temporalTransfer` fixes `unitState`, and every unit, a.e. positive
+real `v` whose complexification is an eigenvector for `‖temporalTransfer‖` has
+`ι v = unitState`. Together with `temporalTransfer_complexGroundState` at `β = 0`, the complex
+ground state there is `unitState`. -/
+theorem temporalTransfer_zero_complexGroundState :
+    ‖temporalTransfer N ds L (le_refl (0 : ℝ))‖ = 1 ∧
+      temporalTransfer N ds L (le_refl (0 : ℝ)) (unitState N ds L) = unitState N ds L ∧
+      ∀ v : RealSliceState N ds L, ‖v‖ = 1 → (∀ᵐ U ∂configMeasure N (Edge ds L), 0 < v U) →
+        temporalTransfer N ds L (le_refl (0 : ℝ)) (ofRealL2 _ v) =
+          (‖temporalTransfer N ds L (le_refl (0 : ℝ))‖ : ℂ) • ofRealL2 _ v →
+        ofRealL2 _ v = unitState N ds L := by
+  have hnorm := norm_temporalTransfer_zero N ds L
+  have hfix : temporalTransfer N ds L (le_refl (0 : ℝ)) (unitState N ds L) = unitState N ds L := by
+    rw [temporalTransfer_zero_eq_rankOne, InnerProductSpace.rankOne_apply,
+      inner_self_eq_norm_sq_to_K, norm_unitState]
+    simp
+  have hone : ofRealL2 (configMeasure N (Edge ds L)) (realOne N ds L) = unitState N ds L :=
+    ofRealL2_const_one
+  have honepos : ∀ᵐ U ∂configMeasure N (Edge ds L), 0 < realOne N ds L U := by
+    filter_upwards [realOne_ae_eq N ds L] with U hU
+    rw [hU]
+    norm_num
+  refine ⟨hnorm, hfix, fun v hv1 hvpos hv => ?_⟩
+  obtain ⟨v₀, h01, -, h0pos, hsimple, -⟩ := temporalSlice_groundState N ds L 0
+  rw [← hone, eq_of_complex_topEigen (temporalTransfer_isComplexificationOf N ds L le_rfl)
+    ⟨v₀, h01, h0pos, hsimple⟩ (norm_realOne N ds L) honepos
+    (by rw [hone, hfix, hnorm]; simp) hv1 hvpos hv]
+
+/-- **Zero coupling, temporal operator: Hilbert–Schmidt sum `1 = ‖Tc‖²`**, for every Hilbert
+basis (the operator is the rank-one projection onto constants). -/
+theorem hasSum_norm_sq_temporalTransfer_zero {ι : Type*} (b : HilbertBasis ι ℂ (State N ds L)) :
+    HasSum (fun i => ‖temporalTransfer N ds L (le_refl (0 : ℝ)) (b i)‖ ^ 2) 1 ∧
+      ‖temporalTransfer N ds L (le_refl (0 : ℝ))‖ ^ 2 = 1 := by
+  refine ⟨?_, by rw [norm_temporalTransfer_zero, one_pow]⟩
+  simpa [temporalKernel_zero] using
+    hasSum_norm_sq_temporalTransfer N ds L (le_refl (0 : ℝ)) b
+
+/-- **Negative control: complex top eigenvectors need not be real multiples of `ι v₀`.** For
+every `β ≥ 0` there is a unit, a.e. positive real top eigenvector `v₀` of the real slice
+operator such that `i • ι v₀` is an eigenvector of `temporalTransfer` for `‖temporalTransfer‖`
+and is not a real multiple of `ι v₀` (`RealComplexL2.Controls.I_smul_topEigenvector`). So the
+complex multiples in the simplicity clause of `temporalTransfer_complexGroundState` are
+needed; the naive variant with real multiples is false. -/
+theorem temporalTransfer_I_smul_groundState {β : ℝ} (hβ : 0 ≤ β) :
+    ∃ v₀ : RealSliceState N ds L, ‖v₀‖ = 1 ∧ (∀ᵐ U ∂configMeasure N (Edge ds L), 0 < v₀ U) ∧
+      temporalTransfer N ds L hβ (Complex.I • ofRealL2 _ v₀) =
+        (‖temporalTransfer N ds L hβ‖ : ℂ) • (Complex.I • ofRealL2 _ v₀) ∧
+      ¬ ∃ c : ℝ, Complex.I • ofRealL2 _ v₀ = (c : ℂ) • ofRealL2 _ v₀ := by
+  obtain ⟨v₀, h1, hv, hpos, -⟩ := temporalSlice_groundState N ds L β
+  have hv0 : v₀ ≠ 0 := by
+    rintro rfl
+    rw [norm_zero] at h1
+    exact zero_ne_one h1
+  obtain ⟨hI, hnot⟩ := RealComplexL2.Controls.I_smul_topEigenvector
+    (temporalTransfer_isComplexificationOf N ds L hβ) hv hv0
+  exact ⟨v₀, h1, hpos, hI, hnot⟩
+
+/-- **Negative control, refuted for every candidate: no real vector spans the complex top
+eigenspace over `ℝ`.** For every `β ≥ 0` and EVERY real `v₀`, it is false that every eigenvector
+of `temporalTransfer` for its norm is a real multiple of `ι v₀`: for the Jentzsch vector `u`,
+`i • ι u` is such an eigenvector, and its imaginary part `u ≠ 0` is not the imaginary part `0`
+of any real multiple of `ι v₀`. This is the naive "real multiples" variant of the simplicity
+clause of `temporalTransfer_complexGroundState`, refuted with `v₀` universally quantified. -/
+theorem temporalTransfer_not_realSimplicity {β : ℝ} (hβ : 0 ≤ β) :
+    ¬ ∃ v₀ : RealSliceState N ds L, ∀ w : State N ds L,
+      temporalTransfer N ds L hβ w = (‖temporalTransfer N ds L hβ‖ : ℂ) • w →
+        ∃ c : ℝ, w = (c : ℂ) • ofRealL2 _ v₀ := by
+  rintro ⟨v₀, hall⟩
+  obtain ⟨u, h1, hu, -⟩ := temporalSlice_groundState N ds L β
+  have hu0 : u ≠ 0 := by
+    rintro rfl
+    rw [norm_zero] at h1
+    exact zero_ne_one h1
+  obtain ⟨hI, -⟩ := RealComplexL2.Controls.I_smul_topEigenvector
+    (temporalTransfer_isComplexificationOf N ds L hβ) hu hu0
+  obtain ⟨c, hc⟩ := hall _ hI
+  have him := congrArg (imL2 (configMeasure N (Edge ds L))) hc
+  rw [imL2_I_smul_ofRealL2, imL2_ofReal_smul, imL2_ofRealL2, smul_zero] at him
+  exact hu0 him
+
+/-- **Negative control: the complex gap bound needs the orthogonality restriction.** For every
+`β ≥ 0`, no `δ < ‖temporalTransfer‖` bounds `‖temporalTransfer w‖ ≤ δ ‖w‖` on the whole space
+(`RealComplexL2.Controls.uniformGap_needs_orthogonality`). -/
+theorem temporalTransfer_not_uniformBound {β : ℝ} (hβ : 0 ≤ β) :
+    ¬ ∃ δ : ℝ, δ < ‖temporalTransfer N ds L hβ‖ ∧
+      ∀ w : State N ds L, ‖temporalTransfer N ds L hβ w‖ ≤ δ * ‖w‖ := by
+  rintro ⟨δ, hδ, hall⟩
+  obtain ⟨v₀, h1, hv, -⟩ := temporalSlice_groundState N ds L β
+  have hv0 : v₀ ≠ 0 := by
+    rintro rfl
+    rw [norm_zero] at h1
+    exact zero_ne_one h1
+  exact RealComplexL2.Controls.uniformGap_needs_orthogonality
+    (temporalTransfer_isComplexificationOf N ds L hβ) hv hv0 hδ hall
+
+/-- **The complex gap clause has content** (`SU(2)`, `ds ≠ 0`, every `L ≠ 0`, every `β ≥ 0`).
+There is a unit, a.e. positive real `v₀` with `ι v₀` an eigenvector of `temporalTransfer` for its
+norm, and a nonzero complex `w ⊥ ι v₀` with `‖Tc w‖ < ‖Tc‖ ‖w‖`, so the bound on `(ι v₀)ᗮ` in
+`temporalTransfer_complexGroundState` is not satisfied vacuously by `(ι v₀)ᗮ = {0}`. -/
+theorem temporalTransfer_complexGap_nonvacuous (ds L : ℕ) [NeZero L] [NeZero ds] {β : ℝ}
+    (hβ : 0 ≤ β) :
+    ∃ v₀ : RealSliceState 2 ds L, ‖v₀‖ = 1 ∧ (∀ᵐ U ∂configMeasure 2 (Edge ds L), 0 < v₀ U) ∧
+      temporalTransfer 2 ds L hβ (ofRealL2 _ v₀) =
+        (‖temporalTransfer 2 ds L hβ‖ : ℂ) • ofRealL2 _ v₀ ∧
+      ∃ w : State 2 ds L, w ≠ 0 ∧ ⟪ofRealL2 _ v₀, w⟫_ℂ = 0 ∧
+        ‖temporalTransfer 2 ds L hβ w‖ < ‖temporalTransfer 2 ds L hβ‖ * ‖w‖ := by
+  obtain ⟨v₀, h1, hpos, -, -, heig, -, δ, -, hδ, hgap⟩ :=
+    temporalTransfer_complexGroundState 2 ds L hβ
+  obtain ⟨w, hw0, horth⟩ := exists_ne_zero_inner_eq_zero ds L v₀
+  obtain ⟨hw0', horth'⟩ := ofRealL2_orthogonal hw0 horth
+  exact ⟨v₀, h1, hpos, heig, _, hw0', horth',
+    (hgap _ horth').trans_lt (mul_lt_mul_of_pos_right hδ (norm_pos_iff.mpr hw0'))⟩
+
+/-- **Negative control: the bridge pairs the two operators at the same coupling.** For `SU(2)`,
+`ds ≠ 0` and `β > 0`, `temporalTransfer` at `β` is NOT the complexification of the real slice
+operator at `β = 0`: a complexification determines its real operator (`ι` is injective), and
+`realTemporalTransfer_ne_zeroCoupling` separates the two real operators. So
+`temporalTransfer_isComplexificationOf` is not satisfied by an unrelated real operator. -/
+theorem temporalTransfer_not_isComplexificationOf_zeroCoupling (ds L : ℕ) [NeZero L] [NeZero ds]
+    {β : ℝ} (hβ : 0 < β) :
+    ¬ IsComplexificationOf (temporalTransfer 2 ds L hβ.le) (realTemporalTransfer 2 ds L 0) := by
+  intro h0
+  apply realTemporalTransfer_ne_zeroCoupling ds L hβ
+  have h := temporalTransfer_isComplexificationOf 2 ds L hβ.le
+  ext1 u
+  apply ofRealL2_injective
+  rw [← h u, ← h0 u]
+
+end TemporalControls
+
+section WilsonControls
+
+open WilsonLinkHaar WilsonTransferL2
+
+variable {N : ℕ} (ν : Fin 4)
+
+/-- **Zero coupling, Wilson Gram operator: the complex ground state is `unitState`.** At
+`β = 0`, `‖transfer‖ = 1`, `transfer` fixes `unitState`, and every unit, a.e. positive real `v`
+whose complexification is an eigenvector of `transfer` for its norm has `ι v = unitState`.
+Together with `wilsonGram_complexGroundState` at `β = 0`, the complex ground state there is
+`unitState`. -/
+theorem wilsonTransfer_zero_complexGroundState :
+    ‖transfer (N := N) ν (le_refl (0 : ℝ))‖ = 1 ∧
+      transfer (N := N) ν (le_refl (0 : ℝ)) (unitState ν) = unitState ν ∧
+      ∀ v : Lp ℝ 2 (halfMeasure N ν), ‖v‖ = 1 → (∀ᵐ X ∂halfMeasure N ν, 0 < v X) →
+        transfer (N := N) ν (le_refl (0 : ℝ)) (ofRealL2 _ v) =
+          (‖transfer (N := N) ν (le_refl (0 : ℝ))‖ : ℂ) • ofRealL2 _ v →
+        ofRealL2 _ v = unitState ν := by
+  have hnorm := norm_transfer_zero (N := N) ν
+  have hfix : transfer (N := N) ν (le_refl (0 : ℝ)) (unitState ν) = unitState ν := by
+    rw [transfer_zero_eq_rankOne, InnerProductSpace.rankOne_apply, inner_self_eq_norm_sq_to_K,
+      norm_unitState]
+    simp
+  have hone : ofRealL2 (halfMeasure N ν) (WilsonTransferL2Real.realOne ν) = unitState ν :=
+    ofRealL2_const_one
+  have honepos : ∀ᵐ X ∂halfMeasure N ν, 0 < WilsonTransferL2Real.realOne (N := N) ν X := by
+    filter_upwards [WilsonTransferL2Real.realOne_ae_eq (N := N) ν] with X hX
+    rw [hX]
+    norm_num
+  refine ⟨hnorm, hfix, fun v hv1 hvpos hv => ?_⟩
+  obtain ⟨v₀, h01, -, h0pos, hsimple, -⟩ :=
+    Constructive.KernelTransferJentzsch.realKernelOperator_groundState (N := N) ν 0
+  rw [← hone, eq_of_complex_topEigen (wilsonTransfer_isComplexificationOf ν le_rfl)
+    ⟨v₀, h01, h0pos, hsimple⟩ (WilsonTransferL2Real.norm_realOne ν) honepos
+    (by rw [hone, hfix, hnorm]; simp) hv1 hvpos hv]
+
+/-- **Zero coupling, Wilson Gram operator: Hilbert–Schmidt sum `1`**, for every Hilbert basis.
+It equals `‖transfer‖²` and the square of the attained norm bound
+`(μ(X) · ‖K₀‖∞)` of `WilsonTransferL2.norm_transfer_zero_eq_bound`. -/
+theorem hasSum_norm_sq_wilsonTransfer_zero {ι : Type*} (b : HilbertBasis ι ℂ (State N ν)) :
+    HasSum (fun i => ‖transfer (N := N) ν (le_refl (0 : ℝ)) (b i)‖ ^ 2) 1 ∧
+      ‖transfer (N := N) ν (le_refl (0 : ℝ))‖ ^ 2 = 1 ∧
+      ((halfMeasure N ν).real Set.univ * ‖kernelCMComplex (N := N) ν 0‖) ^ 2 = 1 := by
+  refine ⟨?_, by rw [norm_transfer_zero, one_pow],
+    by rw [← norm_transfer_zero_eq_bound, norm_transfer_zero, one_pow]⟩
+  simpa using hasSum_norm_sq_wilsonTransfer (N := N) ν (le_refl (0 : ℝ)) b
+
+end WilsonControls
+
+/-! ## Checks, concrete instances and kernel guards -/
+
+open WilsonConfiguration LatticeRectangle WilsonTemporalTransfer WilsonTemporalGroundState in
+/-- `SU(2)` on the periodic `4 × 4 × 4` spatial torus at `β = 1`: the complex slice operator has a
+ground state `ι v₀` with `v₀ > 0` and a gap clause with content (a nonzero `w ⊥ ι v₀` that is
+strictly damped). -/
+example : ∃ v₀ : RealSliceState 2 3 4, ‖v₀‖ = 1 ∧ (∀ᵐ U ∂configMeasure 2 (Edge 3 4), 0 < v₀ U) ∧
+    temporalTransfer 2 3 4 (show (0 : ℝ) ≤ 1 by norm_num) (ofRealL2 _ v₀) =
+      (‖temporalTransfer 2 3 4 (show (0 : ℝ) ≤ 1 by norm_num)‖ : ℂ) • ofRealL2 _ v₀ ∧
+    ∃ w : State 2 3 4, w ≠ 0 ∧ ⟪ofRealL2 _ v₀, w⟫_ℂ = 0 ∧
+      ‖temporalTransfer 2 3 4 (show (0 : ℝ) ≤ 1 by norm_num) w‖ <
+        ‖temporalTransfer 2 3 4 (show (0 : ℝ) ≤ 1 by norm_num)‖ * ‖w‖ :=
+  temporalTransfer_complexGap_nonvacuous 3 4 (by norm_num)
+
+open WilsonConfiguration LatticeRectangle WilsonTemporalTransfer WilsonTemporalGroundState in
+/-- The every-`β` complex slice kernel operator at negative coupling `β = -1` (where the kernel
+exceeds one and no quadratic-form positivity is proved): the ground-state clause and the
+gap. -/
+example : ∃ v₀ : RealSliceState 2 3 4, ‖v₀‖ = 1 ∧ ∃ δ : ℝ, δ <
+    ‖ContinuousKernelCompact.kernelOperator (configMeasure 2 (Edge 3 4))
+      (temporalKernelCMComplex (-1))‖ ∧
+    ∀ w : State 2 3 4, ⟪ofRealL2 _ v₀, w⟫_ℂ = 0 →
+      ‖ContinuousKernelCompact.kernelOperator (configMeasure 2 (Edge 3 4))
+        (temporalKernelCMComplex (-1)) w‖ ≤ δ * ‖w‖ := by
+  obtain ⟨v₀, h1, -, -, -, -, -, δ, -, hδ, hgap⟩ := temporalKernelOperator_complexGroundState 2 3 4 (-1)
+  exact ⟨v₀, h1, δ, hδ, hgap⟩
+
+open WilsonConfiguration LatticeRectangle WilsonTemporalTransfer WilsonTemporalGroundState in
+/-- Zero coupling: the existence statement and the uniqueness control combine to `ι v₀ =
+unitState` (`SU(2)`, `4 × 4 × 4`). -/
+example : ∃ v₀ : RealSliceState 2 3 4, ofRealL2 _ v₀ = unitState 2 3 4 ∧ ∃ δ : ℝ, 0 ≤ δ ∧
+    δ < ‖temporalTransfer 2 3 4 (le_refl (0 : ℝ))‖ ∧
+    ∀ w : State 2 3 4, ⟪ofRealL2 _ v₀, w⟫_ℂ = 0 →
+      ‖temporalTransfer 2 3 4 (le_refl (0 : ℝ)) w‖ ≤ δ * ‖w‖ := by
+  obtain ⟨v₀, h1, hpos, -, -, heig, -, δ, hδ0, hδ, hgap⟩ :=
+    temporalTransfer_complexGroundState 2 3 4 (le_refl (0 : ℝ))
+  exact ⟨v₀, (temporalTransfer_zero_complexGroundState 2 3 4).2.2 v₀ h1 hpos heig, δ, hδ0, hδ,
+    hgap⟩
+
+open WilsonLinkHaar WilsonTransferL2 in
+/-- The Wilson Gram operator for `SU(2)` at `β = 1`: complex ground state with a gap. -/
+example : ∃ v₀ : Lp ℝ 2 (halfMeasure 2 (0 : Fin 4)), ‖v₀‖ = 1 ∧
+    (∀ᵐ X ∂halfMeasure 2 (0 : Fin 4), 0 < v₀ X) ∧ ∃ δ : ℝ, δ <
+      ‖transfer (N := 2) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num)‖ ∧
+    ∀ w : State 2 (0 : Fin 4), ⟪ofRealL2 _ v₀, w⟫_ℂ = 0 →
+      ‖transfer (N := 2) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num) w‖ ≤ δ * ‖w‖ := by
+  obtain ⟨v₀, h1, hpos, -, -, -, -, δ, -, hδ, hgap⟩ :=
+    wilsonGram_complexGroundState (N := 2) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num)
+  exact ⟨v₀, h1, hpos, δ, hδ, hgap⟩
+
+open WilsonLinkHaar WilsonTransferL2 in
+/-- The Wilson Gram operator for `SU(2)` at `β = 1` is Hilbert–Schmidt, and its square is
+trace class. -/
+example : IsHilbertSchmidt (transfer (N := 2) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num)) ∧
+    IsTraceClass ((transfer (N := 2) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num)).comp
+      (transfer (N := 2) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num))) :=
+  ⟨wilsonTransfer_isHilbertSchmidt (0 : Fin 4) _, wilsonTransfer_comp_self_isTraceClass (0 : Fin 4) _⟩
+
+open Constructive.TransferMatrixL2 WilsonConfiguration in
+/-- The slice transfer operator of `SU(2)` with three links and the kinetic Wilson action at
+`β = 1`: complex ground state with a gap, and Hilbert–Schmidt. -/
+example : (∃ v₀ : Constructive.KernelTransferJentzsch.RealSliceState (suHaar 2) 3, ‖v₀‖ = 1 ∧
+      ∃ δ : ℝ, δ < ‖transferL2 (suHaar 2) 1 (wilsonKineticAction 2 3)
+        (continuous_wilsonKineticAction 2 3)‖ ∧
+      ∀ w : SliceState (suHaar 2) 3, ⟪ofRealL2 _ v₀, w⟫_ℂ = 0 →
+        ‖transferL2 (suHaar 2) 1 (wilsonKineticAction 2 3)
+          (continuous_wilsonKineticAction 2 3) w‖ ≤ δ * ‖w‖) ∧
+    IsHilbertSchmidt (transferL2 (suHaar 2) 1 (wilsonKineticAction 2 3)
+      (continuous_wilsonKineticAction 2 3)) := by
+  refine ⟨?_, transferL2_isHilbertSchmidt _ _ _⟩
+  obtain ⟨v₀, h1, -, -, -, -, -, δ, -, hδ, hgap⟩ :=
+    transferL2_complexGroundState (μ := suHaar 2) 1 (wilsonKineticAction 2 3)
+      (continuous_wilsonKineticAction 2 3) (wilsonKineticAction_symm 2 3)
+  exact ⟨v₀, h1, δ, hδ, hgap⟩
+
+#check @temporalTransfer_isComplexificationOf
+#check @temporalTransfer_complexGroundState
+#check @transferL2_complexGroundState
+#check @wilsonGram_complexGroundState
+#check @realTemporalTransfer_pow_decay
+#check @hasSum_norm_sq_wilsonTransfer
+
+assert_pure_kernel temporalKernelOperator_isComplexificationOf
+assert_pure_kernel temporalTransfer_isComplexificationOf
+assert_pure_kernel temporalKernelOperator_complexGroundState
+assert_pure_kernel temporalTransfer_complexGroundState
+assert_pure_kernel realTemporalTransfer_pow_decay
+assert_pure_kernel realTemporalTransfer_normalizedPow_tendsto
+assert_pure_kernel temporalTransfer_pow_decay
+assert_pure_kernel temporalKernelOperator_isHilbertSchmidt
+assert_pure_kernel temporalTransfer_isHilbertSchmidt
+assert_pure_kernel temporalTransfer_comp_self_isTraceClass
+assert_pure_kernel hasSum_norm_sq_temporalKernelOperator
+assert_pure_kernel hasSum_norm_sq_temporalTransfer
+assert_pure_kernel transferL2_isComplexificationOf
+assert_pure_kernel transferL2_complexGroundState
+assert_pure_kernel realTransferL2_pow_decay
+assert_pure_kernel realTransferL2_normalizedPow_tendsto
+assert_pure_kernel transferL2_pow_decay
+assert_pure_kernel transferL2_isHilbertSchmidt
+assert_pure_kernel transferL2_comp_self_isTraceClass
+assert_pure_kernel hasSum_norm_sq_transferL2
+assert_pure_kernel wilsonKernelOperator_isComplexificationOf
+assert_pure_kernel wilsonTransfer_isComplexificationOf
+assert_pure_kernel wilsonKernelOperator_complexGroundState
+assert_pure_kernel wilsonGram_complexGroundState
+assert_pure_kernel realKernelOperator_pow_decay
+assert_pure_kernel realKernelOperator_normalizedPow_tendsto
+assert_pure_kernel wilsonTransfer_pow_decay
+assert_pure_kernel wilsonKernelOperator_isHilbertSchmidt
+assert_pure_kernel wilsonTransfer_isHilbertSchmidt
+assert_pure_kernel wilsonTransfer_comp_self_isTraceClass
+assert_pure_kernel hasSum_norm_sq_wilsonKernelOperator
+assert_pure_kernel hasSum_norm_sq_wilsonTransfer
+assert_pure_kernel temporalTransfer_zero_complexGroundState
+assert_pure_kernel hasSum_norm_sq_temporalTransfer_zero
+assert_pure_kernel temporalTransfer_I_smul_groundState
+assert_pure_kernel temporalTransfer_not_realSimplicity
+assert_pure_kernel temporalTransfer_not_uniformBound
+assert_pure_kernel temporalTransfer_complexGap_nonvacuous
+assert_pure_kernel temporalTransfer_not_isComplexificationOf_zeroCoupling
+assert_pure_kernel wilsonTransfer_zero_complexGroundState
+assert_pure_kernel hasSum_norm_sq_wilsonTransfer_zero
+
 end PhysProof.WilsonTransferComplexGroundStates
