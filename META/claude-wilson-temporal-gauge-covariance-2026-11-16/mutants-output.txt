@@ -1,0 +1,20 @@
+.scratch-work/TGCMutants.lean:11:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  siteGauge ?g ?U ?e * (siteGauge ?g ?V ?e)⁻¹
+in the target expression
+  1 - WilsonTorusSymmetry.normalizedTrace (siteGauge g U e * (siteGauge h V e)⁻¹) =
+    1 - WilsonTorusSymmetry.normalizedTrace (U e * (V e)⁻¹)
+
+N ds L : ℕ
+inst✝ : NeZero L
+g h : Site ds L → ↥(GaugeGroup N)
+U V : Slice N ds L
+e : Edge ds L
+x✝ : e ∈ Finset.univ
+⊢ 1 - WilsonTorusSymmetry.normalizedTrace (siteGauge g U e * (siteGauge h V e)⁻¹) =
+    1 - WilsonTorusSymmetry.normalizedTrace (U e * (V e)⁻¹)
+.scratch-work/TGCMutants.lean:20:47: error: unsolved goals
+⊢ False
+.scratch-work/TGCMutants.lean:27:33: error: unsolved goals
+⊢ False
+.scratch-work/TGCMutants.lean:34:59: error: unsolved goals
+⊢ False
