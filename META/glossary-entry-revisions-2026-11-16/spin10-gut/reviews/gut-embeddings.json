@@ -1,0 +1,95 @@
+{
+ "id": "gut-embeddings",
+ "entry": {
+  "id": "gut-embeddings",
+  "title": "grand unification embeddings",
+  "category": {
+   "id": "sec-extended",
+   "title": "Physics & information theory (extended)"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">A grand-unification embedding places an appropriate Standard Model gauge group inside a larger group, with representations that restrict to the desired particle multiplets and charges. In common SU(5) conventions the embedded group is the product SU(3)×SU(2)×U(1) modulo a central six-element subgroup.</p>\n<p class=\"entry-scope\">Global quotients and representation conventions matter. PhysProof’s SU(5) capstone includes an injective map from the quotient. Its Spin(10) inclusions are definitions, not axioms: the SU(5) map is injective, the Pati–Salam map on SU(4)×SU(2)×SU(2) has kernel exactly the two-element sign subgroup, and the two routes from the Standard Model group into Spin(10) agree by theorem when the Pati–Salam route uses the corrected map <code>betaPlus</code> (<code>baez_huerta_commutative</code>; <code>baez_huerta_commutative_axiom</code> keeps its old name but is also a proved theorem). Mass-gap inputs or axiom-backed companions do not establish a physically complete unified theory. The familiar 16-dimensional chiral-spinor packaging includes a right-handed-neutrino degree of freedom as a model choice, not its observation.</p>\n<!--P:gut-embeddings--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">An embedding must preserve the structure of the smaller symmetry inside the larger one. Merely assigning a map or obtaining the desired number of slots does not show that particle charges and interactions fit.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/GrandUnification.lean</code>, <code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <code>PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean</code>, <a href=\"https://math.ucr.edu/home/baez/guts.pdf\" target=\"_blank\" rel=\"noopener\">guts.pdf</a>.</p>\n",
+  "review": {
+   "date": "2026-11-16",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Targets/GrandUnification.lean",
+   "sources": [
+    "PhysProof/Physics/GUT/Spin10Model.lean",
+    "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+    "https://math.ucr.edu/home/baez/guts.pdf"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements, docstrings and module headers at the recorded revision, for the PhysProof-scope sentences that this revision changes and the unchanged PhysProof sentences of the same entry. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay, compiler run, axiom census or independent confirmation of imported dependencies; purity statements rest on the assert_pure_kernel guards in the sources."
+  },
+  "match_terms": [
+   "grand unification embedding",
+   "GUT embedding",
+   "GUT embeddings"
+  ],
+  "editorial_review": {
+   "date": "2026-11-16",
+   "scope": "Revision of an existing entry: only sentences contradicted by the source at the recorded revision were replaced (plus recorded link-revision and spacing fixes), each listed with old and new text in the receipt; definition, scope, analogy and matching phrases re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+  },
+  "source_references": [
+   "PhysProof/Targets/GrandUnification.lean",
+   "PhysProof/Physics/GUT/Spin10Model.lean",
+   "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+   "https://math.ucr.edu/home/baez/guts.pdf"
+  ]
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Targets/GrandUnification.lean",
+    "sha256_if_local": "f1fac4f2a64df6c551d8a59d1ab9505efbf1c03620dac7a882c362b116cee542",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; grand_unified_proof_su5 (line 355); grand_unified_proof_su5_unconditional (line 645)",
+    "supports": "The SU(5) capstone's first conjunct is an injective map from the quotient by SMKernel (unchanged sentence); mass-gap inputs and the axiom-backed companion (unchanged sentence)."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "sha256_if_local": "17b33d64937de4fb1f16acd297f0d6682bf39a98af5f4e55455809a983b1784b",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; inclSU5_Spin10 (line 279); inclSU5_Spin10_injective (line 283); inclPS_Spin10 (line 307); inclPS_Spin10_ker (line 312); inclPS_Spin10_eq_one_iff (line 317); baez_huerta_commutative_axiom (line 356); baez_huerta_commutative (line 368)",
+    "supports": "Both inclusions are defs; SU(5) injectivity; Pati–Salam kernel equal to signSubgroup, elementwise p = 1 ∨ p = diagonalSign; the square along betaPlus is a theorem under both names; no axiom declaration in the file."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+    "sha256_if_local": "8585394c50d08689f08a02f93b1a847b603a17ad6d80e4dd998594bc2b0ef98b",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; betaPlus (line 29); diagonalSign (line 123); diagonalSign_sq (line 125); diagonalSign_ne_one (line 129)",
+    "supports": "betaPlus is the corrected Standard Model → Pati–Salam homomorphism; diagonalSign squares to 1 and is not 1, so the sign subgroup has exactly two elements."
+   },
+   {
+    "path_or_url": "https://math.ucr.edu/home/baez/guts.pdf",
+    "revision_or_access_date": "Accessed 2026-10-11 (carried forward from the 2026-10-11 receipt; not re-fetched in this revision)",
+    "lines_or_sections": "§3.1 pp 34–36; §3.2 pp 42–45; §4 commuting square of inclusions, pp 66–69",
+    "supports": "Central Z6 quotient, representation restriction and SU5/Spin10/Pati–Salam inclusion distinctions (unchanged definition and the square being a standard result)."
+   }
+  ],
+  "findings": "Revision. 'its Spin(10) inclusion constants are only bare homomorphisms and their commuting-square equality is axiomatized' is contradicted at BASE and replaced by the constructed maps, the exact two-element Pati–Salam kernel and the square as a theorem for betaPlus, with the '_axiom' name explained. The quotient-injectivity clause, the mass-gap caveat and the right-handed-neutrino sentence are unchanged. PatiSalamHyperchargeCandidate.lean added as a bound and visible source.",
+  "disposition": "corrected-and-source-reviewed",
+  "changes": [
+   {
+    "kind": "source-contradiction",
+    "old": "PhysProof’s SU(5) capstone includes an injective map from the quotient, while its Spin(10) inclusion constants are only bare homomorphisms and their commuting-square equality is axiomatized.",
+    "new": "PhysProof’s SU(5) capstone includes an injective map from the quotient. Its Spin(10) inclusions are definitions, not axioms: the SU(5) map is injective, the Pati–Salam map on SU(4)×SU(2)×SU(2) has kernel exactly the two-element sign subgroup, and the two routes from the Standard Model group into Spin(10) agree by theorem when the Pati–Salam route uses the corrected map <code>betaPlus</code> (<code>baez_huerta_commutative</code>; <code>baez_huerta_commutative_axiom</code> keeps its old name but is also a proved theorem).",
+    "why": "Spin10Model.lean at BASE: inclSU5_Spin10 and inclPS_Spin10 are defs, inclSU5_Spin10_injective, inclPS_Spin10_ker and inclPS_Spin10_eq_one_iff are theorems, and the square along betaPlus is a theorem under both names; diagonalSign ≠ 1 (PatiSalamHyperchargeCandidate) makes the kernel exactly two elements."
+   },
+   {
+    "kind": "added-source",
+    "old": "<code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <a",
+    "new": "<code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <code>PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean</code>, <a",
+    "why": "betaPlus and the sign element are defined there; the visible reference line names it."
+   }
+  ],
+  "replaces": {
+   "base_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "base_content_sha256": "cbf19cc9cb9c25751a774478258daa6568b5e12a664bd9f68e5fdd227573131b",
+   "prior_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/gut-embeddings.json",
+    "sha256": "c4658c00319ff2b9ce85e35045669e79ff132f2cdd9c77637e330a5b91cb1e02"
+   }
+  },
+  "verification_limit": "Source inspection at the recorded Git revision, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "gut",
+ "title": "GUT / grand unification",
+ "category": {
+  "id": "sec-extended",
+  "title": "Physics & information theory (extended)"
+ },
+ "aliases": [],
+ "html": "<p class=\"entry-definition\">A grand unified theory places the Standard Model gauge structure in a larger gauge model, such as SU(5) or Spin(10), with specified matter representations and symmetry breaking. These are candidate physical theories; embedding groups alone does not establish the dynamics or empirical predictions.</p>\n<p class=\"entry-scope\">PhysProof proves a concrete Standard Model quotient embedding into SU(5). Its SU(5) capstone takes a mass-gap theory and a symmetry-breaking equivalence as inputs; its so-called unconditional companion obtains the mass-gap component from an imported axiom. PhysProof’s Spin(10) carrier is a Clifford spin group (<code>Spin10</code>), and the SU(5) inclusion <code>inclSU5_Spin10</code> is a definition with proved injectivity (<code>inclSU5_Spin10_injective</code>), not an axiom. A Spin(10) 16 includes a right-handed-neutrino degree of freedom beyond the minimal 15 Weyl fields.</p>\n<!--P:gut--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A larger symmetry can organize several kinds of particles in one mathematical framework. Showing the organization fits is different from proving nature uses it or deriving all of its dynamical consequences.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/GrandUnification.lean</code>, <code>PhysProof/Physics/GUT/GeorgiGlashow.lean</code>, <code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <code>PhysProof/Targets/YangMillsMassGap.lean</code>, <a href=\"https://math.ucr.edu/home/baez/guts.pdf\" target=\"_blank\" rel=\"noopener\">guts.pdf</a>.</p>\n",
+ "review": {
+  "date": "2026-11-16",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Targets/GrandUnification.lean",
+  "sources": [
+   "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+   "PhysProof/Physics/GUT/Spin10Model.lean",
+   "PhysProof/Targets/YangMillsMassGap.lean",
+   "https://math.ucr.edu/home/baez/guts.pdf"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements, docstrings and module headers at the recorded revision, for the PhysProof-scope sentences that this revision changes and the unchanged PhysProof sentences of the same entry. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay, compiler run, axiom census or independent confirmation of imported dependencies; purity statements rest on the assert_pure_kernel guards in the sources.",
+  "schema_version": 2,
+  "content_sha256": "6f4731366d56de6dd129b9575d572a337ed6c2da17f95cfa28f95ad13dbab869",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/reviews/gut.json",
+   "sha256": "2ce41c783f1dc03c45c2452f72c9342f74b6d72590ce601317067a81ad8e07b1"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Targets/GrandUnification.lean",
+    "sha256": "f1fac4f2a64df6c551d8a59d1ab9505efbf1c03620dac7a882c362b116cee542"
+   },
+   {
+    "path": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+    "sha256": "80021056663cf128c39385ae7bbae8cd0cf17e392e1fe5a4f49779e4936d6941"
+   },
+   {
+    "path": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "sha256": "17b33d64937de4fb1f16acd297f0d6682bf39a98af5f4e55455809a983b1784b"
+   },
+   {
+    "path": "PhysProof/Targets/YangMillsMassGap.lean",
+    "sha256": "0615b9702e00e99eb8b3007a5415bcb69c4f4ceffd1eb5a4442684fc4cba656a"
+   }
+  ]
+ },
+ "match_terms": [
+  "GUT",
+  "grand unification",
+  "grand unified theory"
+ ],
+ "source_references": [
+  "PhysProof/Targets/GrandUnification.lean",
+  "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+  "PhysProof/Physics/GUT/Spin10Model.lean",
+  "PhysProof/Targets/YangMillsMassGap.lean",
+  "https://math.ucr.edu/home/baez/guts.pdf"
+ ],
+ "editorial_review": {
+  "date": "2026-11-16",
+  "scope": "Revision of an existing entry: only sentences contradicted by the source at the recorded revision were replaced (plus recorded link-revision and spacing fixes), each listed with old and new text in the receipt; definition, scope, analogy and matching phrases re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+ }
+}

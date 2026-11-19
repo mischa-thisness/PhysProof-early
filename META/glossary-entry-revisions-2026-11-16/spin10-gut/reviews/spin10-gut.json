@@ -1,0 +1,103 @@
+{
+ "id": "spin10-gut",
+ "entry": {
+  "id": "spin10-gut",
+  "title": "Spin(10) GUT / Baez-Huerta diagram",
+  "category": {
+   "id": "sec-physics",
+   "title": "Physics"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">Spin(10) grand unification places a generation, including a right-handed-neutrino degree of freedom, in a 16-dimensional chiral spinor. The mathematical framework includes SU(5) and Pati–Salam routes. PhysProof defines Spin10 as a Clifford spin group and both maps as homomorphisms, not axioms. The SU(5) map <code>inclSU5_Spin10</code> is <code>GUTStandardModelSpinDiagram.su5Spin10</code>: the continuous lift, through the covering Spin(10) → SO(10), of SU(5)’s real action on $\\mathbb{C}^5\\cong\\mathbb{R}^{10}$, followed by a fixed coordinate change, and it is proved injective. The Pati–Salam map <code>inclPS_Spin10</code> on SU(4)×SU(2)×SU(2) has kernel exactly $\\{1,(-I_4,-I_2,-I_2)\\}$. The two routes from the Standard Model group into Spin(10) agree by theorem when the Pati–Salam route uses the corrected map <code>betaPlus</code> (<code>baez_huerta_commutative</code>; <code>baez_huerta_commutative_axiom</code> keeps its old name but is also a proved theorem); with the legacy map <code>inclSM_PS</code> they differ (<code>baez_huerta_legacy_inclSM_PS_ne</code>). In Spin10Model the branching of the 16 is still only dimension arithmetic, and group maps are not fermion representations or dynamics.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/GUT/Spin10Model.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/Spin10Model.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean</a></p>\n<p><a href=\"https://arxiv.org/html/0904.1556v2\" rel=\"noopener\" target=\"_blank\">Source: https://arxiv.org/html/0904.1556v2</a></p>",
+  "review": {
+   "date": "2026-11-16",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Physics/GUT/Spin10Model.lean",
+   "sources": [
+    "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+    "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+    "https://arxiv.org/html/0904.1556v2"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements, docstrings and module headers at the recorded revision, for the PhysProof-scope sentences that this revision changes and the unchanged PhysProof sentences of the same entry. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay, compiler run, axiom census or independent confirmation of imported dependencies; purity statements rest on the assert_pure_kernel guards in the sources."
+  },
+  "match_terms": [
+   "Spin(10) GUT",
+   "Baez-Huerta diagram"
+  ],
+  "editorial_review": {
+   "date": "2026-11-16",
+   "scope": "Revision of an existing entry: only sentences contradicted by the source at the recorded revision were replaced (plus recorded link-revision and spacing fixes), each listed with old and new text in the receipt; definition, scope, analogy and matching phrases re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+  },
+  "source_references": [
+   "PhysProof/Physics/GUT/Spin10Model.lean",
+   "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+   "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+   "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+   "https://arxiv.org/html/0904.1556v2"
+  ]
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "sha256_if_local": "17b33d64937de4fb1f16acd297f0d6682bf39a98af5f4e55455809a983b1784b",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; Spin10 (line 157); inclSU5_Spin10 (line 279); inclSU5_Spin10_injective (line 283); inclPS_Spin10 (line 307); inclPS_Spin10_ker (line 312); inclPS_Spin10_eq_one_iff (line 317); baez_huerta_commutative_axiom (line 356); baez_huerta_commutative (line 368); baez_huerta_legacy_inclSM_PS_ne (line 377); spinor_su5_decomposition (line 257); spinor_ps_decomposition (line 262)",
+    "supports": "No axiom declaration in the file. Spin10 = EuclideanSpin.Spin 10 (docstring: even Clifford spin group of the positive Euclidean form); both maps are defs; SU(5) injectivity; Pati–Salam kernel equal to signSubgroup and elementwise p = 1 ∨ p = diagonalSign; the square along betaPlus proved under the historical name baez_huerta_commutative_axiom and re-exported as baez_huerta_commutative; the legacy inclSM_PS square is unequal; branching counts are arithmetic only (docstring at spinor_su5_decomposition)."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+    "sha256_if_local": "6476f57443811cc4e24cd0cc96b6cf7f306aff9c9c01ec244b44e6a8cc6fd704",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "su5Spin10 (line 260); continuous_su5Spin10 (line 263); su5Spin10_injective (line 266); corrected_spin_square (line 270); coordinateChange (line 22)",
+    "supports": "su5Spin10 is (mapSpin coordinateChange).comp (SpecialUnitarySpinLift.spinLift 5); its injectivity and the square productSpin10 ∘ betaPlus = su5Spin10 ∘ inclSM by pointed covering uniqueness. The module header's sentence about 'original opaque inclusions' is historical and is not used."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+    "sha256_if_local": "ec268e08e9e9b742d50b24087034e9ac1ebeb160a3199b289f85915434fe2a40",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; existsUnique_pointedLift (line 32); pointedLift (line 41); spinLift (line 65); spinLift_injective (line 82); spinLift_unique (line 88)",
+    "supports": "spinLift n is the unique continuous lift with identity to identity of realification n : SU n → SO(2n) through toSpecialOrthogonal_isCoveringMap, using simple connectivity of SU(n); injectivity from realification_injective."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+    "sha256_if_local": "8585394c50d08689f08a02f93b1a847b603a17ad6d80e4dd998594bc2b0ef98b",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; betaPlus (line 29); diagonalSign (line 123); diagonalSign_ne_one (line 129)",
+    "supports": "betaPlus is the corrected Standard Model → Pati–Salam homomorphism (positive SU(4) colour exponent); diagonalSign is (minusIdentity 2, minusIdentity 1, minusIdentity 1), i.e. (-I4, -I2, -I2), and is not the identity, so the kernel has two elements."
+   },
+   {
+    "path_or_url": "https://arxiv.org/html/0904.1556v2",
+    "revision_or_access_date": "Accessed 2026-10-11 (carried forward from the 2026-10-11 receipt; not re-fetched in this revision)",
+    "lines_or_sections": "Sections 3.2–3.5, Theorems 2–7",
+    "supports": "Mathematical Spin(10) representation and subgroup framework (the unchanged first two sentences)."
+   }
+  ],
+  "findings": "Revision. The three sentences saying PhysProof axiomatizes Spin10 and its maps, assumes the commuting square, and has only bare homomorphisms are contradicted at BASE. Replaced by the construction: Spin10 as a Clifford spin group, the SU(5) map described from GUTStandardModelSpinDiagram.su5Spin10 as a covering lift (not from the stale inclSU5_Spin10 docstring), the exact two-element Pati–Salam kernel, the square as a theorem for betaPlus with the '_axiom' name explained, and the legacy inclSM_PS non-commutation. The caveat that the branching of the 16 is dimension arithmetic and that group maps are not fermion representations or dynamics is kept. The source link now points at BASE instead of the axiomatized revision 1b243a50. The first two sentences (general concept) and the arXiv citation are unchanged.",
+  "disposition": "corrected-and-source-reviewed",
+  "changes": [
+   {
+    "kind": "source-contradiction",
+    "old": "PhysProof currently axiomatizes Spin10 and its maps, proves dimension arithmetic, and assumes the commuting-square identity. Its two maps are bare homomorphisms without the intended injectivity or kernel conditions; even trivial maps satisfy those types. This is not yet a formal construction of the intended embeddings or representation branching.",
+    "new": "PhysProof defines Spin10 as a Clifford spin group and both maps as homomorphisms, not axioms. The SU(5) map <code>inclSU5_Spin10</code> is <code>GUTStandardModelSpinDiagram.su5Spin10</code>: the continuous lift, through the covering Spin(10) → SO(10), of SU(5)’s real action on $\\mathbb{C}^5\\cong\\mathbb{R}^{10}$, followed by a fixed coordinate change, and it is proved injective. The Pati–Salam map <code>inclPS_Spin10</code> on SU(4)×SU(2)×SU(2) has kernel exactly $\\{1,(-I_4,-I_2,-I_2)\\}$. The two routes from the Standard Model group into Spin(10) agree by theorem when the Pati–Salam route uses the corrected map <code>betaPlus</code> (<code>baez_huerta_commutative</code>; <code>baez_huerta_commutative_axiom</code> keeps its old name but is also a proved theorem); with the legacy map <code>inclSM_PS</code> they differ (<code>baez_huerta_legacy_inclSM_PS_ne</code>). In Spin10Model the branching of the 16 is still only dimension arithmetic, and group maps are not fermion representations or dynamics.",
+    "why": "At BASE Spin10Model.lean has no axiom: inclSU5_Spin10 and inclPS_Spin10 are defs with inclSU5_Spin10_injective and inclPS_Spin10_ker / inclPS_Spin10_eq_one_iff (kernel {1, diagonalSign}); baez_huerta_commutative_axiom and baez_huerta_commutative are theorems for betaPlus; baez_huerta_legacy_inclSM_PS_ne proves the legacy square unequal. The SU(5) map is described from GUTStandardModelSpinDiagram.su5Spin10 = mapSpin coordinateChange ∘ SpecialUnitarySpinLift.spinLift 5, where spinLift is the pointed continuous lift of realification 5 through toSpecialOrthogonal_isCoveringMap; the inclSU5_Spin10 docstring ('unitary diagonalization and torus exponentiation') is not used. diagonalSign = (minusIdentity 2, minusIdentity 1, minusIdentity 1) with minusIdentity n = -1 in SU(2n), i.e. (-I4, -I2, -I2). spinor_su5_decomposition is 10 + 5 + 1 = 16 and its docstring says the branching rule is not proved."
+   },
+   {
+    "kind": "link-revision",
+    "old": "<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/GUT/Spin10Model.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/Spin10Model.lean</a></p>",
+    "new": "<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/GUT/Spin10Model.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/Spin10Model.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean</a></p>",
+    "why": "The visible source link pointed at revision 1b243a50, where Spin10Model.lean still declared the axioms the old text described; it now points at BASE (sourcehut/main contains BASE at authoring time). Links added for the three newly bound sources, in the entry's existing one-link-per-source style."
+   }
+  ],
+  "replaces": {
+   "base_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "base_content_sha256": "db80d8c666148f9ebbd68a9cb29a1aefbb98ccb6e5556e7962eb02518d1db749",
+   "prior_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/spin10-gut.json",
+    "sha256": "005cb83df3e4b21a34889d9fccb246791c552ae1c7a1c26f92b4df9eed4f0cc6"
+   }
+  },
+  "verification_limit": "Source inspection at the recorded Git revision, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+ }
+}
