@@ -1,0 +1,755 @@
+{
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "existing_entries": 637,
+ "new_entries": 4,
+ "checks": {
+  "ids-are-new": {
+   "ok": true,
+   "detail": []
+  },
+  "match-term-collisions": {
+   "ok": true,
+   "detail": {
+    "collisions": [],
+    "duplicates_across_new_entries": [],
+    "terms_checked": 31
+   }
+  },
+  "audit-entries-introduced-errors": {
+   "ok": true,
+   "detail": {
+    "introduced": [],
+    "baseline_errors_environment_only": 3200,
+    "combined_match_terms": 1638,
+    "baseline_match_terms": 1616
+   }
+  },
+  "fragments-count-as-evidence-bound": {
+   "ok": true,
+   "detail": {
+    "bound": [
+     "haar-measure",
+     "jentzsch-theorem",
+     "minlos-theorem",
+     "white-noise"
+    ]
+   }
+  },
+  "review-freshness": {
+   "ok": true,
+   "detail": {
+    "haar-measure": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "jentzsch-theorem": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "minlos-theorem": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "white-noise": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    }
+   }
+  },
+  "snapshots-equal-base": {
+   "ok": true,
+   "detail": []
+  },
+  "popup-definition": {
+   "ok": true,
+   "detail": {
+    "haar-measure": {
+     "chars": 1600,
+     "has_intuition": false
+    },
+    "jentzsch-theorem": {
+     "chars": 1704,
+     "has_intuition": false
+    },
+    "minlos-theorem": {
+     "chars": 1659,
+     "has_intuition": false
+    },
+    "white-noise": {
+     "chars": 1566,
+     "has_intuition": false
+    }
+   }
+  },
+  "popup-length-within-base-range": {
+   "ok": true,
+   "detail": {
+    "base_max": 1720,
+    "base_median": 531,
+    "base_p99": 1500,
+    "new": {
+     "haar-measure": 1600,
+     "jentzsch-theorem": 1704,
+     "minlos-theorem": 1659,
+     "white-noise": 1566
+    }
+   }
+  },
+  "semantic-links": {
+   "ok": true,
+   "detail": []
+  },
+  "anchors-exist-at-base": {
+   "ok": true,
+   "detail": {
+    "anchors": {
+     "haar-measure": [
+      "compact-simple-lie-group",
+      "gibbs-measure",
+      "lattice-gauge",
+      "measure-theory"
+     ],
+     "jentzsch-theorem": [
+      "compact-operator",
+      "eigenvalue-eigenvector",
+      "reflection-positivity",
+      "transfer-matrix"
+     ],
+     "minlos-theorem": [
+      "characteristic-function",
+      "gaussian-measure",
+      "schwartz-space"
+     ],
+     "white-noise": [
+      "characteristic-function",
+      "distribution",
+      "gaussian-measure"
+     ]
+    },
+    "dangling": {
+     "haar-measure": [],
+     "jentzsch-theorem": [],
+     "minlos-theorem": [],
+     "white-noise": []
+    }
+   }
+  },
+  "code-names-resolve": {
+   "ok": true,
+   "detail": {
+    "unresolved": [],
+    "code_spans_checked": 45
+   }
+  },
+  "prose-module-mentions-bound": {
+   "ok": true,
+   "detail": []
+  },
+  "tree-wide-claims-hold": {
+   "ok": true,
+   "detail": {
+    "rev": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lean_files_scanned": 1301,
+    "observed": {
+     "isHilbertNuclear_carriers": [
+      "RapidDecrease",
+      "ℝ"
+     ],
+     "files_mentioning_IsPositivityImproving_outside_analysis": [
+      "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean"
+     ],
+     "users_of_jentzsch_uniformGap": [],
+     "white_noise_independence_theorems": []
+    },
+    "expected": {
+     "isHilbertNuclear_carriers": [
+      "RapidDecrease",
+      "ℝ"
+     ],
+     "files_mentioning_IsPositivityImproving_outside_analysis": [
+      "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean"
+     ],
+     "users_of_jentzsch_uniformGap": [],
+     "white_noise_independence_theorems": []
+    }
+   }
+  },
+  "sibling-wave2-collisions": {
+   "ok": true,
+   "detail": {
+    "files_read": 47,
+    "sibling_ids": [
+     "anomaly",
+     "anomaly-cancellation",
+     "cartan-matrix",
+     "cartan-subalgebra",
+     "chiral-spinor",
+     "clifford-algebra",
+     "cluster-expansion",
+     "cluster-state",
+     "covering-map",
+     "exterior-algebra",
+     "forward-tube",
+     "fourier-transform",
+     "g2",
+     "gut",
+     "gut-embeddings",
+     "holevo-quantity",
+     "holographic-entropy",
+     "klein-gordon-equation",
+     "l2-function-space",
+     "lie-group-algebra",
+     "mass-shell",
+     "maximally-entangled-state",
+     "myrheim-meyer-dimension",
+     "no-small-subgroups",
+     "normal-subgroup-simple-group",
+     "octonions",
+     "parent-hamiltonian",
+     "perfect-tensor",
+     "poincare-cover",
+     "povm",
+     "quantum-discord",
+     "quaternions",
+     "root-system",
+     "simple-lie-algebra",
+     "special-orthogonal-group",
+     "spectrum-broadcast-structure",
+     "spectrum-condition",
+     "spin-group-spinor",
+     "spin10-gut",
+     "sprinkling",
+     "strong-operator-topology",
+     "su2-irrep",
+     "symmetric-exterior-power",
+     "tensor-network",
+     "topological-group",
+     "trace-distance-helstrom",
+     "wightman"
+    ],
+    "id_clash": [],
+    "term_clash": [],
+    "inputs": [
+     {
+      "path": "claude-gloss-new-analysis-fourier-l2-2026-11-16/META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/entries/fourier-transform.json",
+      "sha256": "12089ce3d34249e077a0250f4f428f4699f6275da16e1855198a6334aeacee78"
+     },
+     {
+      "path": "claude-gloss-new-analysis-fourier-l2-2026-11-16/META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/entries/l2-function-space.json",
+      "sha256": "06d93f6e9fa26578f8dae717b3a90ef49a9f76f86272a1b8b7fe3f3c2a79aa43"
+     },
+     {
+      "path": "claude-gloss-new-analysis-fourier-l2-2026-11-16/META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/entries/strong-operator-topology.json",
+      "sha256": "97dc19b68dedf7f0a89a81cc7983042d15f88bfe326c95876415cbd7ba3ab8cb"
+     },
+     {
+      "path": "claude-gloss-new-clifford-spin-orthogonal-2026-11-16/META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/chiral-spinor.json",
+      "sha256": "7608a403cbaee8b6c58e94d595675a31d18cfaaf197fda52dfb03ed11750c0af"
+     },
+     {
+      "path": "claude-gloss-new-clifford-spin-orthogonal-2026-11-16/META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/clifford-algebra.json",
+      "sha256": "41ff94acf194bd22cfef89de0345dafec6d89280b33cf106cfcf69a155bf458c"
+     },
+     {
+      "path": "claude-gloss-new-clifford-spin-orthogonal-2026-11-16/META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/exterior-algebra.json",
+      "sha256": "edb218992689ff9bc6e382ed9b84de072c7db6e30db563b6954901c9f32297eb"
+     },
+     {
+      "path": "claude-gloss-new-clifford-spin-orthogonal-2026-11-16/META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/special-orthogonal-group.json",
+      "sha256": "68ce4c2d464d56147a5ba029de9131f0de3b4020b09e50e773e500436047b3a4"
+     },
+     {
+      "path": "claude-gloss-new-division-algebras-2026-11-16/META/glossary-new-concepts-2026-11-16/division-algebras/entries/g2.json",
+      "sha256": "86f5075d89657c8865408f0f6d887a51ae9811eff39ed3a1b9e1685b8c7799f2"
+     },
+     {
+      "path": "claude-gloss-new-division-algebras-2026-11-16/META/glossary-new-concepts-2026-11-16/division-algebras/entries/octonions.json",
+      "sha256": "d3555751a3a37203e8ee0bfb8120e33e3a0e6b6bfdade715804e26a1910c4eb7"
+     },
+     {
+      "path": "claude-gloss-new-division-algebras-2026-11-16/META/glossary-new-concepts-2026-11-16/division-algebras/entries/quaternions.json",
+      "sha256": "1e40d983d3d7eb027db5ec7158cca6ffdfec63719d8761ebb5c36582e4850c1f"
+     },
+     {
+      "path": "claude-gloss-new-entangled-states-2026-11-16/META/glossary-new-concepts-2026-11-16/entangled-states/entries/cluster-state.json",
+      "sha256": "fe5fa85fca28309ba22fe1db60a15a9b7aae28e9ed593c50e3ed6c43a331506e"
+     },
+     {
+      "path": "claude-gloss-new-entangled-states-2026-11-16/META/glossary-new-concepts-2026-11-16/entangled-states/entries/maximally-entangled-state.json",
+      "sha256": "ded63d60707401ffac1233e4a3104594d85dc0fd1167321f689ff2a87a3990c4"
+     },
+     {
+      "path": "claude-gloss-new-entangled-states-2026-11-16/META/glossary-new-concepts-2026-11-16/entangled-states/entries/parent-hamiltonian.json",
+      "sha256": "49e207fb49f593a11c58f77cd1d147adb0791993e4c8ab02e5490c5f5ab46783"
+     },
+     {
+      "path": "claude-gloss-new-entangled-states-2026-11-16/META/glossary-new-concepts-2026-11-16/entangled-states/entries/perfect-tensor.json",
+      "sha256": "26b2a928a69b49d83a0cb38cab50910d3a8ca52a0fa58c0bf5d6c65f15dedc1e"
+     },
+     {
+      "path": "claude-gloss-new-quantum-measurement-2026-11-16/META/glossary-new-concepts-2026-11-16/quantum-measurement/entries/holevo-quantity.json",
+      "sha256": "a0e6ffb6c1c0f8f53565b88c5c3824872a3148e97a77a8b74488cfeabe586a99"
+     },
+     {
+      "path": "claude-gloss-new-quantum-measurement-2026-11-16/META/glossary-new-concepts-2026-11-16/quantum-measurement/entries/povm.json",
+      "sha256": "7b3945547f12721d989aaaf98dd566173ec36327aa4c2ed6da646ed32507a4ee"
+     },
+     {
+      "path": "claude-gloss-new-quantum-measurement-2026-11-16/META/glossary-new-concepts-2026-11-16/quantum-measurement/entries/trace-distance-helstrom.json",
+      "sha256": "22f502655aa3c5affdfeb654f0fb7fa50d7072051c485c30ebe4864d7e58d7da"
+     },
+     {
+      "path": "claude-gloss-new-relativistic-kinematics-2026-11-16/META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/klein-gordon-equation.json",
+      "sha256": "b78b25209e63c23fa0189d0fc6bb2a3eea036b4696bac7b68077cbe2d1033432"
+     },
+     {
+      "path": "claude-gloss-new-relativistic-kinematics-2026-11-16/META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/mass-shell.json",
+      "sha256": "fb2379171491350116994991e42c345b405e1710a3d32bf66d308a736b4ea4eb"
+     },
+     {
+      "path": "claude-gloss-new-relativistic-kinematics-2026-11-16/META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/poincare-cover.json",
+      "sha256": "b72c98ad4559b11d4c850bdfaa733818905d87e1af6134d25b4711a0fe0093bf"
+     },
+     {
+      "path": "claude-gloss-new-relativistic-kinematics-2026-11-16/META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/spectrum-condition.json",
+      "sha256": "c55e357d84291f578bb3b8bbe8f63ae0b6511891274a6cf49015319ef5ddbca3"
+     },
+     {
+      "path": "claude-gloss-new-roots-cartan-simple-2026-11-16/META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/cartan-matrix.json",
+      "sha256": "0eb642d314177bb0138befd28f76ed53a172378022bf5417b7941a320e3c690e"
+     },
+     {
+      "path": "claude-gloss-new-roots-cartan-simple-2026-11-16/META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/cartan-subalgebra.json",
+      "sha256": "f40f77436ddcf516e11ec5d7b852cd2971e9b6624eec71d23de1d21c0cd946ff"
+     },
+     {
+      "path": "claude-gloss-new-roots-cartan-simple-2026-11-16/META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/root-system.json",
+      "sha256": "dcff208cc782dcedf9dc1edfb36ad0172df72dee4c503c2d4585d3d050f65ff8"
+     },
+     {
+      "path": "claude-gloss-new-roots-cartan-simple-2026-11-16/META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/simple-lie-algebra.json",
+      "sha256": "081226f6e349ffd0d26f274d9e978004c0ef278098a7d89ccd770bce252d6039"
+     },
+     {
+      "path": "claude-gloss-new-topological-groups-2026-11-16/META/glossary-new-concepts-2026-11-16/topological-groups/entries/covering-map.json",
+      "sha256": "42207cb0fcde0efaa9f59ee630faa558cbb0a84e0a5e93230dda4bacbcb6e9a6"
+     },
+     {
+      "path": "claude-gloss-new-topological-groups-2026-11-16/META/glossary-new-concepts-2026-11-16/topological-groups/entries/no-small-subgroups.json",
+      "sha256": "65b3f2f7c44858525dfe5b4c1760ca6d148d4c89cbf4f8417b2d3739dfc39971"
+     },
+     {
+      "path": "claude-gloss-new-topological-groups-2026-11-16/META/glossary-new-concepts-2026-11-16/topological-groups/entries/normal-subgroup-simple-group.json",
+      "sha256": "d9e0b930c98932e4b6cb54152dfead401a52e02b6e7f096510dc3ccb2e8a25ba"
+     },
+     {
+      "path": "claude-gloss-new-topological-groups-2026-11-16/META/glossary-new-concepts-2026-11-16/topological-groups/entries/topological-group.json",
+      "sha256": "de463fcce2dedd59d1db1c4135c620c6e33f26d97a338399f3d539aa35d762e8"
+     },
+     {
+      "path": "claude-gloss-rev-anomaly-clebsch-gordan-2026-11-16/META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/entries/anomaly-cancellation.json",
+      "sha256": "2f7abd842361b926276ac93b6bd152451bbfb03120ff59c93620a10e9886a76a"
+     },
+     {
+      "path": "claude-gloss-rev-anomaly-clebsch-gordan-2026-11-16/META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/entries/anomaly.json",
+      "sha256": "916df56f12849d940934cc0fefcc85f20e056ffae65e455f929a165e99c9d031"
+     },
+     {
+      "path": "claude-gloss-rev-anomaly-clebsch-gordan-2026-11-16/META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/entries/lie-group-algebra.json",
+      "sha256": "4195fa0a201bac1af2ed329ab8f040e56696dd01169f52566346a0bf2a5930f0"
+     },
+     {
+      "path": "claude-gloss-rev-anomaly-clebsch-gordan-2026-11-16/META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/entries/su2-irrep.json",
+      "sha256": "0ecea896efa8d5846107df683a673c5ee8ad039f768d92c97ef0467f38567e14"
+     },
+     {
+      "path": "claude-gloss-rev-anomaly-clebsch-gordan-2026-11-16/META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/entries/symmetric-exterior-power.json",
+      "sha256": "6e1210636abefae2064b4067ecdea539b4ce55972b2f4ccf0818199ce40aecbe"
+     },
+     {
+      "path": "claude-gloss-rev-pregeometry-darwinism-2026-11-16/META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/holographic-entropy.json",
+      "sha256": "a232495b65deaf5037ff746cdce5d7ca7aed7497a84184761f2aecbcaf4e032f"
+     },
+     {
+      "path": "claude-gloss-rev-pregeometry-darwinism-2026-11-16/META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/myrheim-meyer-dimension.json",
+      "sha256": "20372dfd723618ed3477ea78144a7f04129b241f2d2178ec7797407938b0c018"
+     },
+     {
+      "path": "claude-gloss-rev-pregeometry-darwinism-2026-11-16/META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/quantum-discord.json",
+      "sha256": "5c6d36b8f5620418f9acf96e370dea2c1676019b32280276f15bcf064f58a7f4"
+     },
+     {
+      "path": "claude-gloss-rev-pregeometry-darwinism-2026-11-16/META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/spectrum-broadcast-structure.json",
+      "sha256": "4c62152736b8d67186eec435dfc65ae7df5ba71a676087b84fec0438392ca986"
+     },
+     {
+      "path": "claude-gloss-rev-pregeometry-darwinism-2026-11-16/META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/sprinkling.json",
+      "sha256": "3a3aab9ca8cdc896aae09c5c86f6786865f557e9f99ab6c6156768119ab9472c"
+     },
+     {
+      "path": "claude-gloss-rev-pregeometry-darwinism-2026-11-16/META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/tensor-network.json",
+      "sha256": "22c521d4a1e6c221469a744a4787dd85bd8ce78ce5ef78b40e5db852804a74fe"
+     },
+     {
+      "path": "claude-gloss-rev-qft-entries-2026-11-16/META/glossary-entry-revisions-2026-11-16/qft-entries/entries/cluster-expansion.json",
+      "sha256": "2ba5e2056d247fe8bad6cbd6992b2fbe552ea70e6c1dbcb6c30ef514a9220b17"
+     },
+     {
+      "path": "claude-gloss-rev-qft-entries-2026-11-16/META/glossary-entry-revisions-2026-11-16/qft-entries/entries/forward-tube.json",
+      "sha256": "e51e37a4f62c052ced34012f37b06c6cbfacbceeed324bbebdd1908c543244f7"
+     },
+     {
+      "path": "claude-gloss-rev-qft-entries-2026-11-16/META/glossary-entry-revisions-2026-11-16/qft-entries/entries/wightman.json",
+      "sha256": "2d58fc18d3a989ef0375562385384d865197e34504204688be0f4dc1918e6c29"
+     },
+     {
+      "path": "claude-gloss-rev-spin10-gut-2026-11-16/META/glossary-entry-revisions-2026-11-16/spin10-gut/entries/gut-embeddings.json",
+      "sha256": "8c64f3da701470090988c18e9a67df960028e8b87776ec02eb8cb4aa7926fd1c"
+     },
+     {
+      "path": "claude-gloss-rev-spin10-gut-2026-11-16/META/glossary-entry-revisions-2026-11-16/spin10-gut/entries/gut.json",
+      "sha256": "9d8c0c9b0130e1a7cd6820d601fb1fb465bb44d1975b02df3541bb8e4243b0ac"
+     },
+     {
+      "path": "claude-gloss-rev-spin10-gut-2026-11-16/META/glossary-entry-revisions-2026-11-16/spin10-gut/entries/spin-group-spinor.json",
+      "sha256": "b3b255339ff3d72cb3a8fd5416bb5ad1942737c58b9a732f0af60dbb6ca28af3"
+     },
+     {
+      "path": "claude-gloss-rev-spin10-gut-2026-11-16/META/glossary-entry-revisions-2026-11-16/spin10-gut/entries/spin10-gut.json",
+      "sha256": "e2fc1e0c180ec4a4984703119ab4afd66f3d494c66c1a99dbfa5ae2cfdeb5abc"
+     }
+    ]
+   }
+  },
+  "mutation-controls-all-rejected": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "incoming_wave2_preview": [
+  {
+   "worktree": "claude-white-noise-coords-iid-2026-11-16",
+   "file": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean",
+   "present": true,
+   "sha256": "0fd1d830c636958f50a51b4016f187cc18e8511b6eca0eddbcee4d8c27a1f4dd",
+   "claims_changed": {
+    "white_noise_independence_theorems": [
+     "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean:IndepFun",
+     "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean:iIndepFun",
+     "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean:iIndepFun"
+    ]
+   }
+  },
+  {
+   "worktree": "claude-transfer-kernel-jentzsch-2026-11-16",
+   "file": "PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean",
+   "present": true,
+   "sha256": "d46dc1b3a08bf0c0a1104f360a93fe270b76e110ac3a098944c4c317aa191d7b",
+   "claims_changed": {
+    "files_mentioning_IsPositivityImproving_outside_analysis": [
+     "PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean",
+     "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean"
+    ],
+    "users_of_jentzsch_uniformGap": [
+     "PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean"
+    ]
+   }
+  },
+  {
+   "worktree": "claude-wilson-temporal-ground-state-2026-11-16",
+   "file": "PhysProof/Physics/QFT/Constructive/WilsonTemporalGroundState.lean",
+   "present": true,
+   "sha256": "ea4c5977a5bf511dfb9f0bce8949eda934c8c58f073d8b72047ab9891856092e",
+   "claims_changed": {
+    "files_mentioning_IsPositivityImproving_outside_analysis": [
+     "PhysProof/Physics/QFT/Constructive/WilsonTemporalGroundState.lean",
+     "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean"
+    ],
+    "users_of_jentzsch_uniformGap": [
+     "PhysProof/Physics/QFT/Constructive/WilsonTemporalGroundState.lean"
+    ]
+   }
+  },
+  {
+   "worktree": "claude-continuous-kernel-jentzsch-2026-11-16",
+   "file": "PhysProof/Analysis/ContinuousKernelJentzsch.lean",
+   "present": true,
+   "sha256": "827072f3c489e130cb016d5d21ae2bd24cd478175f59d292e24db149dfa2629f",
+   "claims_changed": {
+    "files_mentioning_IsPositivityImproving_outside_analysis": [
+     "PhysProof/Analysis/ContinuousKernelJentzsch.lean",
+     "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean"
+    ],
+    "users_of_jentzsch_uniformGap": [
+     "PhysProof/Analysis/ContinuousKernelJentzsch.lean"
+    ]
+   }
+  },
+  {
+   "worktree": "claude-real-complex-l2-jentzsch-2026-11-16",
+   "file": "PhysProof/Analysis/RealComplexL2Jentzsch.lean",
+   "present": true,
+   "sha256": "742fabb3d03e33790e3b423934a1a08f4864215682bd42c8240fe99749aaef06",
+   "claims_changed": {
+    "files_mentioning_IsPositivityImproving_outside_analysis": [
+     "PhysProof/Analysis/RealComplexL2Jentzsch.lean",
+     "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean"
+    ],
+    "users_of_jentzsch_uniformGap": [
+     "PhysProof/Analysis/RealComplexL2Jentzsch.lean"
+    ]
+   }
+  },
+  {
+   "worktree": "claude-rapid-decrease-diagonal-gaussian-2026-11-16",
+   "file": "PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean",
+   "present": true,
+   "sha256": "9dcca769c1eca7a7136fb976a702699a212af298d5c53c71cff9fb010f7d2035",
+   "claims_changed": {}
+  },
+  {
+   "worktree": "claude-hermite-coefficients-rapid-decrease-2026-11-16",
+   "file": "PhysProof/Physics/Quantum/HermiteRapidDecrease.lean",
+   "present": true,
+   "sha256": "35293b0ceb33b15a6ccebd8c114f9ca0922346d2824c51c090f560d0da4193a2",
+   "claims_changed": {}
+  },
+  {
+   "worktree": "claude-hermite-function-completeness-2026-11-16",
+   "file": "PhysProof/Physics/Quantum/HermiteCompleteness.lean",
+   "present": true,
+   "sha256": "e82c90eeb745caed51a97c31b9919b222752fa9c63be07aafcb706786358f150",
+   "claims_changed": {}
+  },
+  {
+   "worktree": "claude-minlos-gaussian-moments-wiener-isometry-2026-11-16",
+   "file": "PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean",
+   "present": true,
+   "sha256": "38ef132440df268fca5238c8e413f46ecc06908e128a600e17ae40d3f0b2c37a",
+   "claims_changed": {}
+  }
+ ],
+ "controls": [
+  {
+   "name": "collision-mutant: add 'Gaussian measure' to white-noise",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "ambiguous-match-term",
+     "term": "gaussian-measure, white-noise",
+     "detail": "gaussian measure"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "gap-vocabulary-mutant: add 'spectral gap' to jentzsch-theorem (stale and ambiguous)",
+   "expected": "rejected",
+   "observed": {
+    "stale": [
+     "entry wording or matching forms changed after review"
+    ],
+    "ambiguous": [
+     {
+      "code": "ambiguous-match-term",
+      "term": "jentzsch-theorem, spectral-gap",
+      "detail": "spectral gap"
+     }
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "wording-mutant: weaken positivity-improving (>0) to preserving (>=0) after review",
+   "expected": "rejected",
+   "observed": {
+    "html_changed": true,
+    "stale": [
+     "entry wording or matching forms changed after review"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "wording-mutant: claim a Borel sigma-algebra in minlos-theorem after review",
+   "expected": "rejected",
+   "observed": {
+    "html_changed": true,
+    "stale": [
+     "entry wording or matching forms changed after review"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "receipt-tamper-mutant: white-noise receipt disposition edited after hashing (clean copy first)",
+   "expected": "rejected",
+   "observed": {
+    "clean_copy": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "tampered": [
+     "authored review receipt changed",
+     "source snapshot differs from authored evidence: PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean",
+     "source snapshot differs from authored evidence: PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+     "source snapshot differs from authored evidence: PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+     "source snapshot differs from authored evidence: PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+     "source snapshots must cover every authored local source",
+     "review source lacks authored evidence: PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean",
+     "review source lacks authored evidence: PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+     "review source lacks authored evidence: PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+     "review source lacks authored evidence: PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean",
+     "review source lacks authored evidence: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+     "review source lacks authored evidence: https://en.wikipedia.org/wiki/White_noise",
+     "review source lacks authored evidence: https://en.wikipedia.org/wiki/Nuclear_space"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "independence-discharge-mutant: a theorem about coordinate independence appears in RapidDecreaseWhiteNoise.lean; the 'not a stated theorem' review must go stale",
+   "expected": "rejected",
+   "observed": [
+    "source changed: PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "source-drift-mutant: append a line to HKClustering/WhiteNoise.lean",
+   "expected": "rejected",
+   "observed": [
+    "source changed: PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "unbound-mention-mutant: drop HKClustering/WhiteNoise.lean from the white-noise snapshots",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "white-noise",
+     "mention": "HKClustering",
+     "needs_bound_source_matching": "HKClustering"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "tree-claim-mutant: a Schwartz IsHilbertNuclear instance in a new, unbound file",
+   "expected": "rejected",
+   "observed": {
+    "isHilbertNuclear_carriers": [
+     "RapidDecrease",
+     "SchwartzSpace4",
+     "ℝ"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "tree-claim-mutant: a second positivity-improving lattice operator in a new file",
+   "expected": "rejected",
+   "observed": {
+    "files": [
+     "PhysProof/Physics/QFT/Constructive/TransferPIMutant.lean",
+     "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "tree-claim-mutant: a coordinate-independence statement (iIndepFun) appears for white noise",
+   "expected": "rejected",
+   "observed": {
+    "white_noise_independence_theorems": [
+     "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean:iIndepFun"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "tree-claim-comment-control: names inside comments are not counted (must NOT change the claims)",
+   "expected": "unchanged",
+   "observed": {
+    "isHilbertNuclear_carriers": [
+     "RapidDecrease",
+     "ℝ"
+    ],
+    "files_mentioning_IsPositivityImproving_outside_analysis": [
+     "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean"
+    ],
+    "users_of_jentzsch_uniformGap": [],
+    "white_noise_independence_theorems": []
+   },
+   "rejected": true
+  },
+  {
+   "name": "semantic-mutant: 'Lebesgue measure' linked to #haar-measure",
+   "expected": "rejected",
+   "observed": [
+    [
+     "Lebesgue measure",
+     "haar-measure",
+     "measure-theory",
+     "high"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "length-mutant: repeat one jentzsch scope paragraph (popup must exceed the base maximum)",
+   "expected": "rejected",
+   "observed": {
+    "chars": 2224,
+    "base_max": 1720
+   },
+   "rejected": true
+  },
+  {
+   "name": "markup-mutant: remove the entry-definition paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "definition-count",
+     "term": "haar-measure",
+     "detail": "expected exactly one nonempty entry-definition paragraph"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent normalizedHaar_right_invariant in haar-measure",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "haar-measure",
+     "name": "normalizedHaar_right_invariant"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "anchor-mutant: link to a nonexistent #wilson-gibbs-measure",
+   "expected": "rejected",
+   "observed": [
+    "wilson-gibbs-measure"
+   ],
+   "rejected": true
+  }
+ ],
+ "corpus_reach": {
+  "haar-measure": 58,
+  "jentzsch-theorem": 25,
+  "minlos-theorem": 34,
+  "white-noise": 12
+ },
+ "corpus_files": 1508,
+ "failures": []
+}

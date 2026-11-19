@@ -1,0 +1,90 @@
+{
+ "id": "haar-measure",
+ "entry": {
+  "id": "haar-measure",
+  "title": "Haar measure",
+  "category": {
+   "id": "sec-math",
+   "title": "Mathematical foundations"
+  },
+  "aliases": [
+   "invariant measure on a group",
+   "uniform measure on a compact group"
+  ],
+  "match_terms": [
+   "Haar measure",
+   "Haar measures",
+   "normalized Haar measure",
+   "normalised Haar measure",
+   "product Haar measure",
+   "Haar probability measure",
+   "Haar probability"
+  ],
+  "code_terms": [
+   "suHaar",
+   "normalizedHaar",
+   "haarMeasure"
+  ],
+  "html": "<p class=\"entry-definition\">A <strong>Haar measure</strong> on a locally compact Hausdorff group $G$ is a nonzero regular Borel measure that is finite on compact sets and invariant under left translation, $\\mu(gS)=\\mu(S)$. Haar’s theorem gives existence and uniqueness up to a positive constant. On a compact group the total mass is finite, so there is exactly one Haar probability measure, and it is also right-invariant. <a href=\"#measure-theory\">Lebesgue measure</a> is a Haar measure on $(\\mathbb R^n,+)$.</p>\n<p class=\"entry-scope\"><code>suHaar N</code> is Mathlib’s <code>haarMeasure</code> normalized on the whole group $SU(N)$: total mass one is proved (<code>suHaar_univ</code>), and right invariance follows from uniqueness of probability Haar (<code>suHaar_right_invariant</code>). <code>configMeasure N E</code> is its product over a finite edge set, the base measure of the Wilson <a href=\"#gibbs-measure\">Gibbs measure</a>; site gauge transformations of the periodic lattice preserve it (<code>measurePreserving_siteGauge_haar</code>). <code>normalizedHaar G</code> is the same normalization for any compact group.</p>\n<p class=\"entry-scope\">Mathlib’s <code>Measure.haar</code> instead gives mass one to a choice-selected compact set, so its total mass on a compact group is not determined; these modules normalize on the whole group. The products are finite: the reviewed modules construct no infinite-volume or continuum gauge-field measure.</p>\n<!--P:haar-measure--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Haar measure is the uniform distribution on a group: shifting everything by one group element moves no probability, so no element is favoured. Drawing a random SU(2) link “uniformly” means drawing from it. The picture fails on a non-compact group such as the real line, which has no uniform probability, only an invariant measure of infinite total mass. Fidelity: 82/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> On the circle group the normalized Haar measure is $d\\theta/2\\pi$. <code>su2_lattice_anchor</code> checks total mass one for $SU(2)$ on eight edges, the edge count of the $2\\times2$ periodic lattice.</p>\n<p class=\"entry-references\">Source review: <code>WilsonConfiguration.lean</code>, <code>WilsonTorusGaugeMeasure.lean</code>, <code>MassGapFromLattice.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Haar_measure\" target=\"_blank\" rel=\"noopener\">Haar measure</a>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/MeasureTheory/Measure/Haar/Basic.lean\" target=\"_blank\" rel=\"noopener\">Mathlib Haar/Basic.lean</a>.</p><p>Related: <a href=\"#gibbs-measure\">Gibbs measure</a> · <a href=\"#lattice-gauge\">lattice gauge theory</a> · <a href=\"#compact-simple-lie-group\">compact simple Lie group</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+   "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean",
+   "PhysProof/Targets/MassGapFromLattice.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+  },
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+   "sources": [
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean",
+    "PhysProof/Targets/MassGapFromLattice.lean",
+    "https://en.wikipedia.org/wiki/Haar_measure",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/MeasureTheory/Measure/Haar/Basic.lean"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+    "sha256_if_local": "0f760c2394e1d0be8267b74fcdc7cb4b61cf4120d989c56d4275d638cd26280a",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; GaugeGroup (line 49); suHaar (line 61); suHaar_univ (line 67); suHaar_isProbability (line 73); suHaar_isMulLeftInvariant (line 79); ConfigSpace (line 86); configMeasure (line 92); configMeasure_univ (line 104); su2_lattice_anchor (line 112)",
+    "supports": "suHaar N = haarMeasure (top : PositiveCompacts (SU(N))); suHaar_univ proves mass one; left invariance is re-exported; configMeasure N E = Measure.pi (fun _ => suHaar N) over a Fintype edge set; su2_lattice_anchor is configMeasure 2 (Fin 8) univ = 1. Pure-kernel guards present."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean",
+    "sha256_if_local": "4c2fed31fae8ffa5de22992b4da7076c8a95d5b6f43be84771a77595e924ef6b",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; suHaar_right_invariant (line 35); measurePreserving_siteGauge_haar (line 57); measurePreserving_siteGauge_wilsonGibbs (line 69)",
+    "supports": "Right invariance from Measure.isHaarMeasure_eq_of_isProbabilityMeasure; site gauge transformations preserve the product Haar law and the finite-torus Wilson Gibbs law; header disclaims continuum limit and mass gap."
+   },
+   {
+    "path_or_url": "PhysProof/Targets/MassGapFromLattice.lean",
+    "sha256_if_local": "46a6fc154bb1b763c9791b6d06d6a9d8c35867d17e187d15323dfcf98c74ddfc",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "normalizedHaar (line 358); normalizedHaar_univ (line 366); normalizedHaar_isHaarMeasure (line 384); spatialHaarMeasure (line 397)",
+    "supports": "normalizedHaar G = haarMeasure top for any compact topological group G with Borel structure; mass one proved; its docstring explains that Mathlib's Measure.haar normalizes on a choice-selected positive compact so only 1 <= haar univ is provable. Cited for these declarations only; the module's dashboard header (integrity 45, lattice mass-gap strategy) is not relied on."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Haar_measure",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "lead; Haar's theorem; compact groups (normalization, unimodularity); examples (Lebesgue measure on R, circle group)",
+    "supports": "Definition (left invariance, finite on compacts, regularity, nontrivial); existence and uniqueness up to a positive constant; compact groups normalizable to mass 1 and unimodular; Lebesgue measure and d(theta)/2pi on the circle as Haar measures."
+   },
+   {
+    "path_or_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/MeasureTheory/Measure/Haar/Basic.lean",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "module docstring; def haarMeasure (K0 : PositiveCompacts G); haarMeasure_self; abbrev haar",
+    "supports": "haarMeasure K0 is normalized so that K0 has mass one; Measure.haar = haarMeasure (Classical.arbitrary _) (cross-checked against the local Mathlib checkout at the lake-manifest revision)."
+   }
+  ],
+  "findings": "New entry. The work item's scope note ('finite products of SU(N) only') was checked and is too narrow: MassGapFromLattice.normalizedHaar is the same whole-group normalization for any compact group, and Mathlib's additive Haar measure (Lebesgue measure) is used in several analysis files (IntegratedStability, MyrheimMeyer*, TemperedWightman, ZeroMomentumVacuum, TubeDensity/Lerch). The entry therefore says 'these modules' and 'the reviewed modules' rather than claiming that every Haar measure in the tree is on SU(N). Mathlib's Measure.haar appears in the tree only in comments and docstrings at this revision (grep). Right invariance is stated only for suHaar, where suHaar_right_invariant proves it; it is not claimed for normalizedHaar. The bare phrase 'Lebesgue measure' stays with the existing measure-theory entry (linked, not added as a match term).",
+  "disposition": "new-source-reviewed-concept"
+ }
+}

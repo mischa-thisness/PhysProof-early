@@ -1,0 +1,105 @@
+{
+ "id": "white-noise",
+ "entry": {
+  "id": "white-noise",
+  "title": "White noise (Gaussian white noise)",
+  "category": {
+   "id": "sec-math",
+   "title": "Mathematical foundations"
+  },
+  "aliases": [
+   "white-noise measure",
+   "uncorrelated noise",
+   "i.i.d. noise"
+  ],
+  "match_terms": [
+   "white noise",
+   "white-noise",
+   "Gaussian white noise",
+   "discrete white noise"
+  ],
+  "code_terms": [
+   "whiteNoise_exists",
+   "whiteNoise_unique"
+  ],
+  "html": "<p class=\"entry-definition\"><strong>White noise</strong> is a random signal whose values at distinct times or indices have mean zero, a common variance and no correlation, so its power spectrum is flat. In <strong>Gaussian white noise</strong> the values are jointly Gaussian, hence independent. In continuous time it is not a function: Gaussian white noise on $\\mathbb R$ is a random tempered distribution $w$ with $\\mathbb E\\,e^{i\\langle w,\\varphi\\rangle}=e^{-\\|\\varphi\\|_2^2/2}$ and formal covariance $\\delta(t-s)$; its law exists and is unique by the Bochner–Minlos theorem.</p>\n<p class=\"entry-scope\"><code>whiteNoise_exists</code> and <code>whiteNoise_unique</code> give exactly one probability measure on the dual $s'$ of the rapidly decreasing sequences (cylinder σ-algebra) whose finite marginals are the centred Gaussians with covariance <code>ell2Cov</code> $(f,g)=\\sum_n f_ng_n$; its characteristic functional is $e^{-\\sum_n f_n^2/2}$. This is discrete white noise. That the coordinates $\\omega(\\delta_n)$ are independent standard Gaussians is the classical reading, not a stated theorem, and nothing carries the measure to $\\mathcal S'(\\mathbb R)$.</p>\n<p class=\"entry-scope\">The phrase is also used loosely: <code>noisyZ</code> is an equal mixture of a Z-basis record state and the maximally mixed two-qubit state, and the coin net in <code>HKClustering/WhiteNoise.lean</code> puts independent fair coins at the points of Minkowski space. Neither is the Gaussian measure above.</p>\n<!--P:white-noise--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">White noise is static with no memory: the hiss at one instant says nothing about the next, and every pitch is equally loud. The picture fails in continuous time, where a single instant would have infinite variance; only averages against test functions are genuine random numbers. Fidelity: 80/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>RapidDecreaseWhiteNoise.lean</code>, <code>RapidDecreaseNuclear.lean</code>, <code>GaussianCylindrical.lean</code>, <code>WhiteNoise.lean</code>, <code>SpectrumBroadcastPointerAlgebra.lean</code>; <a href=\"https://en.wikipedia.org/wiki/White_noise\" target=\"_blank\" rel=\"noopener\">White noise</a>; <a href=\"https://en.wikipedia.org/wiki/Nuclear_space\" target=\"_blank\" rel=\"noopener\">Nuclear space</a>.</p><p>Related: <a href=\"#gaussian-measure\">Gaussian measure</a> · <a href=\"#characteristic-function\">characteristic function</a> · <a href=\"#distribution\">distribution theory</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean",
+   "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+   "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+   "PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+  },
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean",
+   "sources": [
+    "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+    "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+    "PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+    "https://en.wikipedia.org/wiki/White_noise",
+    "https://en.wikipedia.org/wiki/Nuclear_space"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean",
+    "sha256_if_local": "325c880963d2e69176b175a37e7be10f25416969dba32f7bf618d02836299d95",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; whiteNoise_exists (line 44); whiteNoise_unique (line 52)",
+    "supports": "Existence and uniqueness of the probability measure on WeakDual R RapidDecrease (cylinder sigma-algebra) extending gaussian ell2Cov, with charFn exp(-(ell2Cov f f)/2). The header's sentence 'In coordinates this is a sequence of independent standard Gaussians' is prose, not a theorem; the header disclaims Schwartz space, free field and Borel statements."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+    "sha256_if_local": "a6aa597f549904ae72a83554b58562314c472f42486e58423a5f765e830a82e2",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; RapidDecrease (line 174); unitSeq (line 516); ell2Cov (line 604); ell2Cov_eq_tsum (line 614); ell2Cov_symm (line 620); ell2Cov_nonneg (line 627); continuous_ell2Cov_self (line 632)",
+    "supports": "The l2 covariance sum_n f_n g_n on s and the three hypotheses of minlos_gaussian; header: under the absent Hermite isomorphism it would be the L2(R) white-noise covariance. A concrete example checks ell2Cov (unitSeq 1) (unitSeq 1) = 1; no theorem states the identity covariance of all unit sequences or independence of coordinates."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+    "sha256_if_local": "d460b43bb7702fcee73c3163c60d82d8f5fad970b22ebd6c34f24061d0af038f",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; gaussian (line 261); gaussian_charFn (line 281); minlos_gaussian_unique (line 627)",
+    "supports": "Marginals of gaussian B are centred multivariate Gaussians with Gram covariance; uniqueness among extensions on the cylinder sigma-algebra; Gaussianity of the measure beyond its marginals not stated."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean",
+    "sha256_if_local": "0ada3e3cd0ba150e0e2bac4f5f145aa88f6605a193d4e0c9116af885c9d139af",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; coin (line 23); μ (line 31)",
+    "supports": "A different object in a file named WhiteNoise.lean: independent fair Bool coins at every point of Minkowski space (Measure.infinitePi), used as a commutative Haag-Kastler-style net; not Gaussian, not a measure on a dual space."
+   },
+   {
+    "path_or_url": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+    "sha256_if_local": "cd9e8cfa313b77aee6fcdd330e75f4347aedc9f358fecd2e568b3922b1161fbc",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "noisyZ (line 389)",
+    "supports": "Quantum-information usage: noisyZ = ensembleMean fairWeights ![zPair, uniformQubit.prod uniformQubit], docstring 'with independent white noise mixed in'; uniformQubit is (1/2) I (uniformQubit_matrix)."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/White_noise",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "mathematical definitions: white noise vector, discrete-time, continuous-time, white noise measure",
+    "supports": "Zero mean, finite common variance, uncorrelated (weak sense) or independent (strict sense); jointly Gaussian uncorrelated implies independent; continuous-time white noise is not a function, formal covariance delta; Gaussian white noise as a random tempered distribution with characteristic functional exp(-||phi||_2^2/2), existence and uniqueness by Bochner-Minlos-Sazanov."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Nuclear_space",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "section Bochner-Minlos theorem (white noise measure example)",
+    "supports": "The Gaussian measure with characteristic function exp(-||y||_H0^2/2) on the dual of a countably-Hilbert nuclear space is called the white noise measure."
+   }
+  ],
+  "findings": "New entry. The scope paragraph does not state coordinate independence as proved: what is proved is existence and uniqueness of the extension of gaussian ell2Cov, whose finite marginals are centred Gaussians with Gram covariance (definitional, gaussian_marginal). Independence of the coordinates omega(delta_n) follows classically from identity covariance of jointly Gaussian variables, but no declaration at the base revision states either the identity covariance of all unit sequences or independence (grep for unitSeq/ell2Cov; the only related item is a concrete example at n = 1). Two other in-tree senses of the phrase are routed explicitly so the popup does not mislead there: the quantum admixture of the maximally mixed state (noisyZ) and the independent-coin net of HKClustering/WhiteNoise.lean. The information-theoretic usage in SchmidhuberCompiled.lean and BayesMixture.lean ('white noise is boring') is covered by the general definition paragraph and is not cited. Repeating the Bochner-Minlos name here links conceptually to minlos-theorem; no explicit anchor to it is written, so this fragment can be inserted without the others.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}

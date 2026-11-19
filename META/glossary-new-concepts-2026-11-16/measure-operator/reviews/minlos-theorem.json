@@ -1,0 +1,116 @@
+{
+ "id": "minlos-theorem",
+ "entry": {
+  "id": "minlos-theorem",
+  "title": "Minlos’s theorem (Bochner–Minlos theorem)",
+  "category": {
+   "id": "sec-math",
+   "title": "Mathematical foundations"
+  },
+  "aliases": [
+   "characteristic functional",
+   "nuclear space",
+   "cylindrical measure",
+   "Bochner–Minlos–Sazonov theorem"
+  ],
+  "match_terms": [
+   "Minlos's theorem",
+   "Minlos’s theorem",
+   "Minlos theorem",
+   "Bochner–Minlos theorem",
+   "Bochner–Minlos"
+  ],
+  "code_terms": [
+   "minlos_extension",
+   "IsHilbertNuclear"
+  ],
+  "html": "<p class=\"entry-definition\"><strong>Minlos’s theorem</strong> (Bochner–Minlos): on a nuclear space $A$, every continuous positive-definite functional $C$ with $C(0)=1$ is the Fourier transform of a unique probability measure $\\mu$ on the dual $A'$: $C(f)=\\int e^{i\\omega(f)}\\,d\\mu(\\omega)$. It is used to build probability measures on spaces of distributions; the Gaussian case $C(f)=e^{-\\|f\\|^2/2}$ gives the white-noise measure.</p>\n<p class=\"entry-scope\"><code>minlos_extension</code> starts from a <code>CylindricalMeasure</code>, a linearly consistent family of finite-dimensional marginals, rather than from a bare functional, so the finite-dimensional Bochner step is avoided. If its characteristic functional is continuous and the separable space $E$ satisfies <code>IsHilbertNuclear</code> (countably many Hilbertian seminorms generating the topology, with Hilbert–Schmidt inclusions), some probability measure on <code>WeakDual ℝ E</code> has exactly those marginals, unique by <code>eq_of_extends</code>. The σ-algebra is the cylinder σ-algebra, not a Borel one.</p>\n<p class=\"entry-scope\">The spaces proved <code>IsHilbertNuclear</code> at this revision are $\\mathbb R$ and the rapidly decreasing sequences $s$ (<code>isHilbertNuclear_rapidDecrease</code>). On such spaces <code>minlos_gaussian</code> gives the centred Gaussian with characteristic functional $e^{-B(f,f)/2}$ for a symmetric positive semidefinite form $B$ with continuous $f\\mapsto B(f,f)$. Schwartz space is not shown nuclear (no Hermite isomorphism $\\mathcal S(\\mathbb R)\\cong s$), so no free-field measure on tempered distributions follows yet.</p>\n<!--P:minlos-theorem--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A characteristic functional answers every question of the form “what is the average of exp(i times measurement f)?”. Minlos says that on a nuclear space a consistent, continuous set of answers comes from one genuine random linear functional. Nuclearity keeps that random object a functional on the test space instead of something too rough to evaluate. Fidelity: 70/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>Minlos.lean</code>, <code>CylindricalBasic.lean</code>, <code>CylindricalExtension.lean</code>, <code>GaussianCylindrical.lean</code>, <code>MinlosSupport.lean</code>, <code>RapidDecreaseNuclear.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Nuclear_space\" target=\"_blank\" rel=\"noopener\">Nuclear space</a>.</p><p>Related: <a href=\"#characteristic-function\">characteristic function</a> · <a href=\"#gaussian-measure\">Gaussian measure</a> · <a href=\"#schwartz-space\">Schwartz space</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Analysis/Measure/Minlos.lean",
+   "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+   "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+   "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+   "PhysProof/Analysis/Measure/MinlosSupport.lean",
+   "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-18",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+  },
+  "review": {
+   "date": "2026-11-18",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Analysis/Measure/Minlos.lean",
+   "sources": [
+    "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+    "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+    "PhysProof/Analysis/Measure/MinlosSupport.lean",
+    "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+    "https://en.wikipedia.org/wiki/Nuclear_space",
+    "https://en.wikipedia.org/wiki/White_noise"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Analysis/Measure/Minlos.lean",
+    "sha256_if_local": "3e3bb92dd9ad27f911af0e704c325f0e8fa859adc09545cf0c12043f9f6746cc",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; minlos_extension (line 63); minlos_gaussianLine (line 73)",
+    "supports": "Minlos with given cylindrical marginals: continuous charFn on a separable IsHilbertNuclear E gives a probability measure on WeakDual R E (cylinder sigma-algebra) extending the marginals; header: port of Douglas and Hoback's Apache-2.0 'bochner' construction (commit 58405ecd...), no finite-dimensional Bochner existence theorem or projective-family axiom used. Pure-kernel guards present."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+    "sha256_if_local": "d13a6386b0ed5cdef593a7b11450a73187d75196beb2cd60dcb8362fb6896f4f",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; IsHilbertNuclear (line 77); WeakDual.cylinderMeasurableSpace (line 99); CylindricalMeasure (line 146); charFn (line 177); Extends (line 238)",
+    "supports": "IsHilbertNuclear: countable Hilbertian seminorm family generating the topology with Hilbert-Schmidt successive inclusions; cylinder sigma-algebra on the weak dual; CylindricalMeasure = marginals plus one linear consistency law; header: given marginals avoid finite-dimensional Bochner reconstruction."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+    "sha256_if_local": "c3f59f416bfeabdb734a55bf02f5b67e027c82c002348433e4dd3ae67467ed47",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "extendsAlg_unique (line 437); re_sum_charFn_sub_nonneg (line 798)",
+    "supports": "Uniqueness of extensions on E -> R; positive-definiteness of every cylindrical charFn (proved, so the classical positive-definite hypothesis is a consequence of the given marginals)."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+    "sha256_if_local": "d460b43bb7702fcee73c3163c60d82d8f5fad970b22ebd6c34f24061d0af038f",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; gaussian (line 261); gaussian_charFn (line 281); eq_of_extends (line 583); minlos_gaussian (line 611); minlos_gaussian_unique (line 627); minlos_gaussian_real (line 657)",
+    "supports": "Gaussian cylindrical measure from a symmetric PSD bilinear form; Gaussian Minlos corollary and uniqueness among extensions, cylinder sigma-algebra only. Its header still says the only IsHilbertNuclear instance is R (stale at this revision, see findings)."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/Measure/MinlosSupport.lean",
+    "sha256_if_local": "12eab952dcc011cd4a4cf236c5d905a3af9299c4a003dec59e9c6136f8e92626",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "isHilbertNuclear_real (line 755)",
+    "supports": "Nuclearity of R (first in-tree instance)."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+    "sha256_if_local": "a6aa597f549904ae72a83554b58562314c472f42486e58423a5f765e830a82e2",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; RapidDecrease (line 174); isHilbertNuclear_rapidDecrease (line 375); separableSpace_rapidDecrease (line 459); minlos_rapidDecrease (line 505); not_finiteDimensional (line 552)",
+    "supports": "s with Hilbertian weighted l2 seminorms is separable countably-Hilbert nuclear and infinite-dimensional; Minlos specialised to s; header: Schwartz nuclearity and the Hermite isomorphism are not proved, completeness not proved, cylinder sigma-algebra only."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Nuclear_space",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "section Bochner-Minlos theorem; Examples (rapidly decreasing sequences)",
+    "supports": "Characteristic functional (continuous, positive-definite, C(0)=1) on a nuclear space; existence and uniqueness of the probability measure on the dual with C as Fourier-Stieltjes transform; Gaussian case called white noise measure; rapidly decreasing sequences listed as a nuclear space. Fetched via the redirect https://en.wikipedia.org/wiki/Bochner%E2%80%93Minlos_theorem. The page does not name the sigma-algebra."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/White_noise",
+    "revision_or_access_date": "Accessed 2026-11-18 (fetched in this review)",
+    "lines_or_sections": "section on white noise measure",
+    "supports": "Gaussian white noise on S'(R) has characteristic functional exp(-||phi||_2^2/2); existence and uniqueness attributed to the Bochner-Minlos-Sazanov theorem."
+   }
+  ],
+  "findings": "New entry. The in-tree theorem differs in input from the classical one, and the entry says so: it takes consistent finite-dimensional marginals (CylindricalMeasure) whose characteristic functional is then positive-definite by re_sum_charFn_sub_nonneg, instead of a bare positive-definite functional. Nuclear instances were checked by grep of 'IsHilbertNuclear' over PhysProof/ at the base revision: isHilbertNuclear_real (MinlosSupport.lean) and isHilbertNuclear_rapidDecrease (with its instance) only; no Schwartz-space instance. The work item's note 'only nuclear instance is s' is corrected to 'R and s'. GaussianCylindrical.lean's header and minlos_gaussian scope note still say R is the only instance; that is stale at d1e7780fc because RapidDecreaseNuclear.lean was written in parallel in session 1061 (reported, not edited: outside this claim). Uniqueness on the page refers to eq_of_extends, which holds for every cylindrical measure (not only Gaussian), on the cylinder sigma-algebra. The bare 'Bochner–Minlos' match term is kept because every corpus occurrence found refers to this theorem or its hypotheses; it does not collide with bochner-integral's 'Bochner integral'.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}
