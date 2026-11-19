@@ -5,9 +5,9 @@ MUTANT M2 -- EXPECTED TO FAIL (negative control; not part of the evidence build)
 
 Apply the in-tree `spectral_gap_undecidable` script verbatim, including its Boolean
 negation `fun c => !(f (encode c))`, to CPW's published orientation
-(`Dom ↔ hasSpectralGap`). The reduced predicate is then the COMPLEMENT of halting, so the
-final case split leaves the false goal `false = true ↔ true = true` (or its mirror)
-unsolved. The twin `M2KeepNegationTwin.lean` runs the same script on the in-tree orientation
+(`Dom ↔ hasSpectralGap`). The reduced predicate is then the COMPLEMENT of halting, so in
+both Bool cases of the final case split `simp` reduces the goal to `False` and leaves it
+unsolved (observed output in `receipt.json`). The twin `M2KeepNegationTwin.lean` runs the same script on the in-tree orientation
 (`Dom ↔ ¬ hasSpectralGap`) and passes. So the two orientations differ by exactly this one
 negation. The main file's `spectral_gap_undecidable_published_orientation` drops it.
 -/
