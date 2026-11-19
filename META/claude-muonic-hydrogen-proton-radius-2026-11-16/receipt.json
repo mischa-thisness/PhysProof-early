@@ -712,12 +712,14 @@
   "Omnibus.lean, PhysProof.lean, the experiment benchmark and dashboard data are not regenerated here (integrator's job)."
  ],
  "uncertainty": "Low for the kernel statements (all 76 theorems check with standard axioms only and each has an assert_pure_kernel guard; 13 mutants fail at the false arithmetic, 3 proved counterexamples). Medium for the physics framing: the identification of the computed coefficient with Antognini's leading term rests on the cited formula (2 pi alpha/3)|psi(0)|^2, whose two ingredients are proved here but whose perturbative frame is not; our 5.19745 differs from Borie's 5.1973 by 2e-4 (4e-5 relative), consistent with the 5.1975 of the other two groups and with CODATA-2022 versus older constants.",
- "events_emitted": 10,
+ "events_emitted": 14,
  "commits": [
   "75236b365",
   "6caca9bef",
   "e1f52ceff",
-  "2eb830d2e"
+  "2eb830d2e",
+  "6f101706b",
+  "3fe2e905d"
  ],
  "repair_round": {
   "date": "2026-11-18",
@@ -729,6 +731,7 @@
    "'Single node' was asserted but only the zero at 2a was proved: psi2S_eq_zero_iff now proves r = 2a is the only zero (a != 0).",
    "Live-feed inaccuracies (8 vs 6.4 million; 0.0332 two-photon term not named in the explain event; 'two' vs three borrowed terms in the proved event): the log is append-only; a corrective event in this round names all three cited terms."
   ],
-  "statements_weakened": "none; the three refutation theorems are unchanged, the ordering theorems are added beside them"
+  "statements_weakened": "none; the three refutation theorems are unchanged, the ordering theorems are added beside them",
+  "events_emitted_this_round": 4
  }
 }
