@@ -31,9 +31,9 @@ trace-cyclicity proof `SpecialUnitaryAdjoint.killingForm_Ad`. The two routes are
 independent: `killingForm_suLie_eq_inHouse` is itself proved with
 `killingForm_of_equiv_apply`, applied to the complexification isomorphism
 `suComplexEquiv n`. And the second route consumes the factor `2n` without testing it:
-invariance holds for `c · Re tr(XY)` at every constant `c` (`scaled_traceForm_Ad`). These dependency statements
-were checked by walking the transitive constant closure of each theorem (the receipt
-records the walk).
+invariance holds for `c · Re tr(XY)` at every constant `c` (`scaled_traceForm_Ad`).
+These dependency statements were checked by walking the transitive constant closure of each
+theorem (the receipt records the walk).
 
 ## What is proved
 
@@ -533,7 +533,8 @@ theorem not_forall_linearEquiv_preserves_killingForm :
 
 /-- The quarter turn `q = exp((π/2) T₃)` in `SU(2)`. -/
 def quarterTurn : SpecialUnitaryGroup 2 :=
-  SpecialUnitaryGroup.expMap 2 (SpecialUnitaryAdjoint.rsmul (Real.pi / 2) SpecialUnitaryGroup.SU2.T₃)
+  SpecialUnitaryGroup.expMap 2
+    (SpecialUnitaryAdjoint.rsmul (Real.pi / 2) SpecialUnitaryGroup.SU2.T₃)
 
 /-- `q² = exp(π T₃) = diagI`. -/
 theorem quarterTurn_mul_self : quarterTurn * quarterTurn = diagI := by
