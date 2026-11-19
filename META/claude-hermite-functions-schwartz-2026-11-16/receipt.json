@@ -1,0 +1,400 @@
+{
+ "task": "claude-hermite-functions-schwartz-2026-11-16",
+ "work_item": "hermite-functions-schwartz",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/hermite-functions-schwartz-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/Quantum/HermiteFunctionSchwartz.lean",
+   "sha256": "a0630edce3f74963c2ee68be66aba1073e12ca436b36d6512d18efabe54878f9",
+   "lines": 672
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-functions-schwartz-2026-11-16 PhysProof/Physics/Quantum/HermiteFunctionSchwartz.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; 13 #print axioms lines, each [propext, Classical.choice, Quot.sound]; 43 assert_pure_kernel and 4 assert_no_sorry guards pass\n'PhysProof.Quantum.HermiteFunctionSchwartz.not_exists_schwartz_eq_poly' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.Quantum.HermiteFunctionSchwartz.not_exists_schwartz_eq_exp_sq_div_two' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-functions-schwartz-2026-11-16 PhysProof/Physics/Quantum/HermiteFunctionSchwartz.lean --olean",
+   "exit_code": 0,
+   "output_tail": "olean written to the worker overlay so scratch files could import the module (mutants M1/M5/M6 and the all-declarations axiom print)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-functions-schwartz-2026-11-16 .scratch-work/AxiomsAll.lean  (#print axioms for all 43 declarations, importing the module)",
+   "exit_code": 0,
+   "output_tail": "all 43 declarations: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-functions-schwartz-2026-11-16 .scratch-work/Mutants.lean  (mutant M2)",
+   "exit_code": 1,
+   "output_tail": "al form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n.scratch-work/Mutants.lean:41:14: error: unsolved goals\ncase succ\nn : ℕ\nih : ∀ (x : ℝ), hermiteFunction n x = ↑(eval x (badPoly n) * Real.exp (-(x ^ 2 / 2)))\nx : ℝ\nhfun : hermiteFunction n = fun y ↦ ↑(eval y (badPoly n) * gaussianFun y)\nhderiv :\n  deriv (hermiteFunction n) x =\n    ↑(eval x (derivative (badPoly n)) * gaussianFun x - x * eval x (badPoly n) * gaussianFun x)\nhsq : √(2 * (↑n + 1)) = √2 * √(↑n + 1)\n⊢ (↑√(1 + ↑n))⁻¹ * (↑√2)⁻¹ * ↑x * ↑(eval x (badPoly n)) * Complex.exp (↑x ^ 2 * (-1 / 2)) * 2 -\n      (↑√(1 + ↑n))⁻¹ * (↑√2)⁻¹ * Complex.exp (↑x ^ 2 * (-1 / 2)) * ↑(eval x (derivative (badPoly n))) =\n    (↑√(1 + ↑n))⁻¹ * (↑√2)⁻¹ * ↑x * ↑(eval x (badPoly n)) * Complex.exp (↑x ^ 2 * (-1 / 2)) * 2"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-functions-schwartz-2026-11-16 .scratch-work/Mutants2.lean  (mutants M1, M5, M6)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants2.lean:6:51: error: unsolved goals\n⊢ 2 = 3\n.scratch-work/Mutants2.lean:11:36: error: unsolved goals\nx : ℝ\n⊢ ↑(x * Real.exp (-(x ^ 2 / 2))) = ↑x\n.scratch-work/Mutants2.lean:22:2: error: Type mismatch\n  Eq.symm (mul_right_cancel₀ (LT.lt.ne' (Real.exp_pos (-(0 ^ 2 / 2)))) h2)\nhas type\n  eval 0 q = eval 0 (hermiteFunctionPoly n)\nbut is expected to have type\n  eval r q = eval r (hermiteFunctionPoly n)"
+  }
+ ],
+ "axioms": {
+  "gaussianFun": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaussianFun_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tendsto_pow_mul_gaussianFun_cocompact": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tendsto_poly_mul_gaussianFun_cocompact": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_bound_poly_mul_gaussianFun": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "contDiff_gaussianFun": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "iteratedDeriv_gaussianFun": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaussianFun_decay": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaussianSchwartzReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaussianSchwartz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaussianSchwartzReal_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gaussianSchwartz_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasTemperateGrowth_eval": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "polyGaussianSchwartz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "polyGaussianSchwartz_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunctionPoly": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_poly_mul_gaussianFun": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunction_eq_hermiteFunctionPoly_mul_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunctionPoly_natDegree_leadingCoeff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunctionPoly_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunction_eq_poly_mul_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "eq_hermiteFunctionPoly_of_forall": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "existsUnique_poly_mul_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteSchwartz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "coe_hermiteSchwartz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteSchwartz_orthonormal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunction_memLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunction_decay": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_hermiteFunction_le_seminorm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "coeFn_hermiteLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteLp_orthonormal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_hermiteLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "linearIndependent_hermiteLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunctionPoly_eq_hermite": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunction_eq_hermite_mul_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunction_one_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteSchwartz_zero_apply_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_hermiteLp_zero_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_exists_schwartz_eq_poly": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_exists_schwartz_eq_hermiteFunctionPoly": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_exists_schwartz_eq_exp_sq_div_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_unique_of_single_point": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "not_exists_schwartz_eq_poly",
+   "kind": "negative control (kernel-proved negation)",
+   "expected": "no nonzero real polynomial x -> q(x) is a Schwartz map R -> C",
+   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "not_exists_schwartz_eq_hermiteFunctionPoly",
+   "kind": "negative control (kernel-proved negation)",
+   "expected": "the bare polynomial factor p_n (Gaussian dropped) is not Schwartz, for every n",
+   "observed": "proved; axioms clean"
+  },
+  {
+   "name": "not_exists_schwartz_eq_exp_sq_div_two",
+   "kind": "negative control (kernel-proved negation)",
+   "expected": "exp(+x^2/2) (wrong sign) is not a Schwartz map R -> R",
+   "observed": "proved; axioms clean"
+  },
+  {
+   "name": "not_unique_of_single_point",
+   "kind": "negative control (kernel-proved counterexample)",
+   "expected": "the identity at x = 0 alone does not determine p_0 (p_0 + X also matches)",
+   "observed": "proved; axioms clean"
+  },
+  {
+   "name": "hermiteFunction_one_apply",
+   "kind": "positive instance",
+   "expected": "phi_1(x) = sqrt2 pi^(-1/4) x exp(-x^2/2) (textbook first excited state)",
+   "observed": "proved"
+  },
+  {
+   "name": "hermiteSchwartz_zero_apply_zero",
+   "kind": "positive instance",
+   "expected": "phi_0(0) = pi^(-1/4)",
+   "observed": "proved"
+  },
+  {
+   "name": "inner_hermiteLp_zero_one",
+   "kind": "positive instance",
+   "expected": "<phi_0, phi_1> = 0 in L2",
+   "observed": "proved"
+  },
+  {
+   "name": "M1 degree off by one",
+   "kind": "mutant (must fail)",
+   "expected": "(hermiteFunctionPoly 2).natDegree = 3 is not provable",
+   "observed": "fails: unsolved goals ⊢ 2 = 3"
+  },
+  {
+   "name": "M2 recursion without the derivative term",
+   "kind": "mutant (must fail)",
+   "expected": "p_{n+1} = 2Xp_n/sqrt(2(n+1)) (no -p_n') does not satisfy the identity under the same proof script",
+   "observed": "fails at the final ring: residual goal differs exactly by the term (sqrt(1+n))^-1 (sqrt2)^-1 exp(-x^2/2) eval x (derivative p_n)"
+  },
+  {
+   "name": "M5 drop the Gaussian",
+   "kind": "mutant (must fail)",
+   "expected": "x -> x is not obtained from polyGaussianSchwartz X",
+   "observed": "fails: unsolved goals ⊢ ↑(x * Real.exp (-(x ^ 2 / 2))) = ↑x"
+  },
+  {
+   "name": "M6 uniqueness from one point",
+   "kind": "mutant (must fail)",
+   "expected": "the uniqueness script with the hypothesis only at x = 0 cannot reach eval r for arbitrary r",
+   "observed": "fails: 'Type mismatch' between eval 0 q = eval 0 p_n (what one point gives) and eval r q = eval r p_n (what is needed). This is the mathematical gap, reported by Lean as a mismatch of propositions; the kernel-proved counterexample not_unique_of_single_point is the stronger control for the same point."
+  }
+ ],
+ "declarations": [
+  "PhysProof.Quantum.HermiteFunctionSchwartz.gaussianFun",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.gaussianFun_pos",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.tendsto_pow_mul_gaussianFun_cocompact",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.tendsto_poly_mul_gaussianFun_cocompact",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.exists_bound_poly_mul_gaussianFun",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.contDiff_gaussianFun",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.iteratedDeriv_gaussianFun",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.gaussianFun_decay",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.gaussianSchwartzReal",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.gaussianSchwartz",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.gaussianSchwartzReal_apply",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.gaussianSchwartz_apply",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hasTemperateGrowth_eval",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.polyGaussianSchwartz",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.polyGaussianSchwartz_apply",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteFunctionPoly",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hasDerivAt_poly_mul_gaussianFun",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteFunction_eq_hermiteFunctionPoly_mul_gaussian",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteFunctionPoly_natDegree_leadingCoeff",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteFunctionPoly_ne_zero",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteFunction_eq_poly_mul_gaussian",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.eq_hermiteFunctionPoly_of_forall",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.existsUnique_poly_mul_gaussian",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteSchwartz",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.coe_hermiteSchwartz",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteSchwartz_orthonormal",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteFunction_memLp",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteFunction_decay",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.norm_hermiteFunction_le_seminorm",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteLp",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.coeFn_hermiteLp",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteLp_orthonormal",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.norm_hermiteLp",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.linearIndependent_hermiteLp",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteFunctionPoly_eq_hermite",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteFunction_eq_hermite_mul_gaussian",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteFunction_one_apply",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.hermiteSchwartz_zero_apply_zero",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.inner_hermiteLp_zero_one",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.not_exists_schwartz_eq_poly",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.not_exists_schwartz_eq_hermiteFunctionPoly",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.not_exists_schwartz_eq_exp_sq_div_two",
+  "PhysProof.Quantum.HermiteFunctionSchwartz.not_unique_of_single_point"
+ ],
+ "root_import": "PhysProof.Physics.Quantum.HermiteFunctionSchwartz",
+ "targets": {
+  "hermiteFunction_eq_poly_mul_gaussian": "delivered: ∃ p : ℝ[X], p.natDegree = n ∧ 0 < p.leadingCoeff ∧ ∀ x, hermiteFunction n x = ↑(p.eval x * exp(-(x^2/2))); p chosen before x; plus explicit witness hermiteFunctionPoly n and uniqueness (existsUnique_poly_mul_gaussian, eq_hermiteFunctionPoly_of_forall)",
+  "polyGaussianSchwartz": "delivered: polyGaussianSchwartz (p : ℝ[X]) : 𝓢(ℝ, ℂ) with polyGaussianSchwartz_apply",
+  "hermiteSchwartz": "delivered: hermiteSchwartz n with coe_hermiteSchwartz : ⇑(hermiteSchwartz n) = hermiteFunction n (function equality)",
+  "hermiteSchwartz_orthonormal": "delivered (re-export of hermiteFunction_orthonormal)",
+  "optional": "delivered: hermiteFunction_memLp (every p, includes p = 2), norm_hermiteFunction_le_seminorm (sup bound), hermiteFunction_decay (all derivatives, all powers)",
+  "extra": "hermiteLp : ℕ → HO_Hilbert with hermiteLp_orthonormal (Orthonormal ℂ), norm_hermiteLp, linearIndependent_hermiteLp; hermiteFunctionPoly_eq_hermite / hermiteFunction_eq_hermite_mul_gaussian (closed form through Mathlib's probabilists' Hermite polynomials)"
+ },
+ "premise_verification": [
+  "n = 0: p_0 = pi^(-1/4), degree 0, positive; n = 1: p_1 = sqrt2 pi^(-1/4) X matches the textbook phi_1 (also proved as hermiteFunction_one_apply).",
+  "creationOp psi x = (1/sqrt2)(x psi - psi') read from HarmonicOscillator.lean:219 (I*(-I*z) = z); on psi = p G it gives (2Xp - p')G/sqrt2.",
+  "No in-house or Mathlib Gaussian SchwartzMap: grep of all Mathlib files mentioning SchwartzMap or 𝓢( for gaussian/exp (-), and of PhysProof/ for SchwartzMap files containing exp(-..^2): hits are characteristic functionals (GaussianCylindrical, RapidDecreaseNuclear) and a Gaussian kernel pairing (SchwartzMassiveControl), none a Schwartz-map Gaussian.",
+  "hermiteFunction is used only in HarmonicOscillator.lean; no existing public Schwartz/MemLp statement for it (its integrability and envelope lemmas are private)."
+ ],
+ "limitations": [
+  "Completeness of the Hermite functions in L2(R) is not proved: hermiteLp_orthonormal is an orthonormal family, not a Hilbert basis.",
+  "Decay of Hermite coefficients of Schwartz functions and the isomorphism S(R) ≅ s (with RapidDecrease of RapidDecreaseNuclear.lean) are not proved.",
+  "All bounds are existential (exists_bound_poly_mul_gaussianFun, hermiteFunction_decay, the seminorm bound); no explicit constants and no growth estimate in n for the Schwartz seminorms of hermiteSchwartz n.",
+  "The physicists' closed form (2^n n! sqrt pi)^(-1/2) H_n(x) e^(-x^2/2) stated in the hermiteFunction docstring is matched only through Mathlib's probabilists' He_n: hermiteFunction n x = pi^(-1/4) (n!)^(-1/2) He_n(sqrt2 x) e^(-x^2/2) is proved; the rescaling H_n(x) = 2^(n/2) He_n(sqrt2 x) is not formalized (Mathlib has no physicists' Hermite polynomial).",
+  "hermiteSchwartz_orthonormal is a re-export; its content is the in-tree hermiteFunction_orthonormal."
+ ],
+ "uncertainty": [
+  "The 'no Gaussian SchwartzMap in the tree' remark is dated to base d1e7780fc; another wave-2 worker could add one concurrently, in which case the integrator may want to dedupe (the declarations here live in namespace PhysProof.Quantum.HermiteFunctionSchwartz, so there is no name clash).",
+  "Checks ran with the loop's lean-check.sh against main's build (lakefile options applied), not a full lake build; the module imports only modules already on main."
+ ],
+ "events_emitted": 9
+}
