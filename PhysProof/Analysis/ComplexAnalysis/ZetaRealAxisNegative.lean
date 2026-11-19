@@ -5,6 +5,7 @@ import Mathlib.Analysis.MellinTransform
 import Mathlib.MeasureTheory.Function.Floor
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.Complex.Convex
+import Mathlib.Analysis.PSeries
 import PhysProof.Util.AssertPureKernel
 
 /-!
@@ -50,8 +51,12 @@ Write `G(s) = ∫_{t > 1} {t} t^(-s-1) dt`, where `{t} = Int.fract t` is the fra
 * `riemannZeta_eq_inv_sub_add_one_sub_mul_termTSumC`: `ζ s = 1/(s-1) + 1 - s · termTSumC s`
   for `0 < re s`, `s ≠ 1`.
 * `riemannZeta_ofReal_eq`: for real `0 < σ ≠ 1`,
-  `ζ σ = ↑(1/(σ-1) + 1 - σ · ZetaAsymptotics.termTSum σ)`. This extends Mathlib's
-  `ZetaAsymptotics.zeta_limit_aux1`, stated there only for `1 < σ`, to all `σ > 0`, `σ ≠ 1`.
+  `ζ σ = ↑(1/(σ-1) + 1 - σ · ZetaAsymptotics.termTSum σ)`. This is the `riemannZeta` form of
+  Mathlib's `ZetaAsymptotics.zeta_limit_aux1`. Mathlib states that lemma with the Dirichlet
+  series `∑' n, 1/(n+1)^σ` in place of `ζ σ`, and only for `1 < σ`. For `0 < σ ≤ 1` the series
+  diverges, its `tsum` is Lean's junk value `0`, and the series form is FALSE
+  (`zeta_limit_aux1_series_form_fails`, kernel-checked below). So what extends past `σ = 1`
+  is the identity for `ζ`, not Mathlib's literal series statement.
 * `riemannZeta_re_le_of_mem_Ioo`: `(ζ σ).re ≤ σ / (σ - 1)` for `0 < σ < 1`.
 * `riemannZeta_neg_of_mem_Ioo`: `(ζ σ).re < 0` and `(ζ σ).im = 0` for `0 < σ < 1`;
   `riemannZeta_ofReal_lt_zero_of_mem_Ioo` states this as `ζ σ < 0` in `ComplexOrder`, the
@@ -62,9 +67,10 @@ Write `G(s) = ∫_{t > 1} {t} t^(-s-1) dt`, where `{t} = Int.fract t` is the fra
   `riemannZeta_ne_zero_of_one_le_re`).
 * `im_ne_zero_of_riemannZeta_eq_zero`: a zero `s` of `ζ` with `0 ≤ re s` has `im s ≠ 0`. In
   particular every nontrivial zero (`0 < re s < 1`) is off the real axis; the upper bound
-  `re s < 1` is not needed. Applied to a `PhysProof.NontrivialZetaZero` `z` (in
-  `PhysProof.Targets.RiemannHypothesis`, which this module does not import) it reads
-  `im_ne_zero_of_riemannZeta_eq_zero z.isZero z.re_pos.le`.
+  `re s < 1` is not needed. Applied to a `z : PhysProof.RiemannHypothesis.NontrivialZetaZero`
+  (fields `val`, `re_pos`, `re_lt_one`, `isZero`; defined in the module
+  `PhysProof.Targets.RiemannHypothesis`, which this module does not import) the term
+  `im_ne_zero_of_riemannZeta_eq_zero z.isZero z.re_pos.le` proves `z.val.im ≠ 0`.
 
 ## Controls (kernel-checked)
 
@@ -75,6 +81,11 @@ Write `G(s) = ∫_{t > 1} {t} t^(-s-1) dt`, where `{t} = Int.fract t` is the fra
 * `identity_fails_at_one`: the identity fails at `s = 1`, where Mathlib's junk value
   `ζ 1 = (γ - log (4π))/2` differs from the right side, which is `γ` (Lean's `1/0 = 0`);
   so `s ≠ 1` does work.
+* `zeta_limit_aux1_series_form_fails`: for every `0 < σ ≤ 1`, the literal statement of Mathlib's
+  `ZetaAsymptotics.zeta_limit_aux1` (with the series `∑' n, 1/(n+1)^σ` in place of `ζ σ`) is
+  false. `zeta_limit_aux1_series_form_fails_needs_le_one` shows `σ ≤ 1` is needed there (at
+  `σ = 2` Mathlib's lemma holds). This fixes the boundary of the comparison with Mathlib: the
+  continuation in this module is a statement about `ζ`, not about the divergent series.
 * Instance: at `σ = 1/2` the bound gives `(ζ (1/2)).re ≤ -1` (the true value is about
   `-1.4604`; that number is cited, not derived here).
 
@@ -358,8 +369,11 @@ theorem termTSumC_ofReal_eq_termTSum {σ : ℝ} (hσ : 0 < σ) :
 /-! ## The real form and the sign on `(0, 1)` -/
 
 /-- **Real form.** For real `σ > 0`, `σ ≠ 1`:
-`ζ σ = ↑(1/(σ-1) + 1 - σ · ZetaAsymptotics.termTSum σ)`. Mathlib's
-`ZetaAsymptotics.zeta_limit_aux1` has this only for `1 < σ`. -/
+`ζ σ = ↑(1/(σ-1) + 1 - σ · ZetaAsymptotics.termTSum σ)`. This is the `riemannZeta` form of
+Mathlib's `ZetaAsymptotics.zeta_limit_aux1`, which Mathlib states with the Dirichlet series
+`∑' n, 1/(n+1)^σ` in place of `ζ σ` and only for `1 < σ`. For `0 < σ ≤ 1` that series diverges
+and the series form is false (`zeta_limit_aux1_series_form_fails`); the extension past `σ = 1`
+is for `ζ`, not for the series. -/
 theorem riemannZeta_ofReal_eq {σ : ℝ} (h0 : 0 < σ) (h1 : σ ≠ 1) :
     riemannZeta σ = ((1 / (σ - 1) + 1 - σ * ZetaAsymptotics.termTSum σ : ℝ) : ℂ) := by
   rw [riemannZeta_eq_inv_sub_add_one_sub_mul_termTSumC (by simpa using h0)
@@ -431,8 +445,9 @@ theorem im_ne_zero_of_riemannZeta_eq_zero {s : ℂ} (hz : riemannZeta s = 0)
   rw [hs] at hz
   exact riemannZeta_ofReal_ne_zero_of_nonneg h0 hz
 
-/-- Instance in the shape of `PhysProof.NontrivialZetaZero` (fields `isZero`, `re_pos`,
-`re_lt_one`): a zero in the critical strip has nonzero imaginary part. -/
+/-- Instance in the shape of `PhysProof.RiemannHypothesis.NontrivialZetaZero` (fields `val`,
+`re_pos`, `re_lt_one`, `isZero`, here unbundled as `s`, `h0`, `_h1`, `hz`): a zero in the
+critical strip has nonzero imaginary part. For a bundled `z` the conclusion is `z.val.im ≠ 0`. -/
 example (s : ℂ) (hz : riemannZeta s = 0) (h0 : 0 < s.re) (_h1 : s.re < 1) : s.im ≠ 0 :=
   im_ne_zero_of_riemannZeta_eq_zero hz h0.le
 
@@ -482,6 +497,61 @@ theorem identity_fails_at_one : riemannZeta 1 ≠ 1 / (1 - 1) + 1 - 1 * termTSum
   have hγ := Real.one_half_lt_eulerMascheroniConstant
   have hlog : 0 < Real.log (4 * Real.pi) := Real.log_pos (by linarith [Real.two_le_pi])
   linarith
+
+/-- **Boundary of the comparison with Mathlib.** Mathlib's `ZetaAsymptotics.zeta_limit_aux1`
+states `(∑' n, 1/(n+1)^σ) - 1/(σ-1) = 1 - σ · termTSum σ` for `1 < σ`, with the Dirichlet series
+where this module has `ζ σ`. For every `0 < σ ≤ 1` that series form is false. The series is not
+summable (`Real.summable_one_div_nat_add_rpow`), so its `tsum` is Lean's junk value `0`. For
+`σ < 1` the left side is then `1/(1-σ) > 1`, while the right side is `≤ 1` because
+`termTSum σ ≥ 0`. At `σ = 1` the left side is `0 - 1/0 = 0` and the right side is
+`1 - (1 - γ) = γ > 0` (Mathlib's `term_tsum_one`). So `riemannZeta_ofReal_eq` extends the `ζ`
+form of `zeta_limit_aux1` past `σ = 1`, and does not extend its literal series form. -/
+theorem zeta_limit_aux1_series_form_fails {σ : ℝ} (h0 : 0 < σ) (h1 : σ ≤ 1) :
+    (∑' n : ℕ, 1 / (n + 1 : ℝ) ^ σ) - 1 / (σ - 1) ≠ 1 - σ * ZetaAsymptotics.termTSum σ := by
+  intro h
+  have hns : ¬ Summable (fun n : ℕ => 1 / (n + 1 : ℝ) ^ σ) := by
+    intro hs
+    have habs : Summable (fun n : ℕ => 1 / |(n : ℝ) + 1| ^ σ) := by
+      refine hs.congr (fun n => ?_)
+      rw [abs_of_nonneg (by positivity)]
+    have := (Real.summable_one_div_nat_add_rpow 1 σ).mp habs
+    linarith
+  rw [tsum_eq_zero_of_not_summable hns, zero_sub] at h
+  rcases h1.lt_or_eq with h1 | rfl
+  · have hT : 0 ≤ ZetaAsymptotics.termTSum σ :=
+      tsum_nonneg fun n => ZetaAsymptotics.term_nonneg (n + 1) σ
+    have hpos : 0 < 1 - σ := by linarith
+    have hflip : -(1 / (σ - 1)) = 1 / (1 - σ) := by
+      rw [show (1 : ℝ) - σ = -(σ - 1) by ring, div_neg]
+    have hgt : 1 < 1 / (1 - σ) := by
+      rw [lt_div_iff₀ hpos]
+      linarith
+    have := mul_nonneg h0.le hT
+    linarith
+  · have hT : ZetaAsymptotics.termTSum 1 = 1 - Real.eulerMascheroniConstant :=
+      ZetaAsymptotics.term_tsum_one.tsum_eq
+    rw [hT] at h
+    norm_num at h
+    have hγ := Real.one_half_lt_eulerMascheroniConstant
+    linarith
+
+/-- The bound `σ ≤ 1` in `zeta_limit_aux1_series_form_fails` is needed: at `σ = 2` the series
+form holds (Mathlib's `zeta_limit_aux1`). -/
+theorem zeta_limit_aux1_series_form_fails_needs_le_one :
+    ¬ ∀ σ : ℝ, 0 < σ →
+      (∑' n : ℕ, 1 / (n + 1 : ℝ) ^ σ) - 1 / (σ - 1) ≠ 1 - σ * ZetaAsymptotics.termTSum σ :=
+  fun h => h 2 two_pos (ZetaAsymptotics.zeta_limit_aux1 one_lt_two)
+
+/-- Instance at `σ = 1/2`: the series form of `zeta_limit_aux1` is false, while the `ζ` form
+(`riemannZeta_ofReal_eq`) holds there. -/
+example : ¬ ((∑' n : ℕ, 1 / (n + 1 : ℝ) ^ (1 / 2 : ℝ)) - 1 / ((1 / 2 : ℝ) - 1)
+    = 1 - (1 / 2 : ℝ) * ZetaAsymptotics.termTSum (1 / 2)) :=
+  zeta_limit_aux1_series_form_fails (by norm_num) (by norm_num)
+
+/-- Instance at `σ = 1`: the series form is false at the pole as well. -/
+example : (∑' n : ℕ, 1 / (n + 1 : ℝ) ^ (1 : ℝ)) - 1 / ((1 : ℝ) - 1)
+    ≠ 1 - (1 : ℝ) * ZetaAsymptotics.termTSum 1 :=
+  zeta_limit_aux1_series_form_fails one_pos le_rfl
 
 /-- Instance at `σ = 1/2`: `(ζ (1/2)).re ≤ -1`. -/
 example : (riemannZeta ((1 / 2 : ℝ) : ℂ)).re ≤ -1 := by
@@ -550,6 +620,8 @@ assert_pure_kernel negativity_fails_above_one
 assert_pure_kernel negativity_fails_at_neg_two
 assert_pure_kernel identity_fails_at_zero
 assert_pure_kernel identity_fails_at_one
+assert_pure_kernel zeta_limit_aux1_series_form_fails
+assert_pure_kernel zeta_limit_aux1_series_form_fails_needs_le_one
 
 #print axioms riemannZeta_eq_inv_sub_add_one_sub_mul_termTSumC
 #print axioms termTSumC_ofReal_eq_termTSum
@@ -559,5 +631,7 @@ assert_pure_kernel identity_fails_at_one
 #print axioms riemannZeta_ofReal_ne_zero_of_nonneg
 #print axioms im_ne_zero_of_riemannZeta_eq_zero
 #print axioms identity_fails_at_one
+#print axioms zeta_limit_aux1_series_form_fails
+#print axioms zeta_limit_aux1_series_form_fails_needs_le_one
 
 end PhysProof.ZetaRealAxisNegative
