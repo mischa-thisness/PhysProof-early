@@ -12,13 +12,16 @@ that landing would touch. It changes no in-tree statement and decides nothing.
 
 ## Scope
 
-The register `PhysProof.Axioms.degenerateStatementItems`
-(`PhysProof/Axioms/DegenerateStatements.lean:60`) lists nine names. The two Haag-Kastler
-entries (`borchers_wightman_hk_net`, `borchers_wightman_hk_gap_transfer`) are excluded by
-assignment: they belong to decision `s1060-hasmassgap-yes1-yes2`. The seven others are the
-set `L` below. The file fails to compile unless the register still has nine entries, both
-excluded names are among them, and each of the seven resolves to exactly one `axiom` declared
-in a `PhysProof` module.
+The decision's nine s919 witnesses and the register's nine entries are different sets. Two of
+the s919 nine, the GUT inclusions `inclSU5_Spin10` and `inclPS_Spin10`, left the register on
+2026-11-14 (D2) as concrete definitions, so seven s919 witnesses remain open. The register
+`PhysProof.Axioms.degenerateStatementItems` (`PhysProof/Axioms/DegenerateStatements.lean:60`)
+lists nine names: those seven, and two Haag-Kastler entries (`borchers_wightman_hk_net`,
+`borchers_wightman_hk_gap_transfer`) registered on 2026-11-12, which were never s919 witnesses.
+The HK entries are excluded by assignment: they belong to decision
+`s1060-hasmassgap-yes1-yes2`. The seven others are the set `L` below. The file fails to
+compile unless the register still has nine entries, both excluded names are among them, and
+each of the seven resolves to exactly one `axiom` declared in a `PhysProof` module.
 
 ## The instrument (one `run_cmd`)
 
@@ -34,9 +37,11 @@ in a `PhysProof` module.
 2. **Cross-check against the cached closure.** For every node, the walk's set is compared with
    `Lean.collectAxioms` minus `propext`, `Classical.choice`, `Quot.sound` and unsafe axioms.
    Every disagreement is printed (`MISMATCH`); none is filtered.
-3. **Landing arithmetic.** If each axiom in `L` became a theorem whose proof's non-standard
-   closure lies inside the closure of the axiom's own type (the sibling receipts record this
-   for all seven s919 witnesses; the join script re-checks it against `ITEM` rows), the new
+3. **Landing arithmetic.** If each axiom in `L` became a theorem (a `def` for the data axiom
+   `OSHamiltonian_axiom`) of the same name and type whose proof's non-standard closure lies
+   inside the closure of the axiom's own type (the sibling receipts record this for the six
+   s919 witnesses and for the s1062 port of the transfer-matrix witness, the s919 file no
+   longer compiling on Lean 4.36; the join script re-checks it against `ITEM` rows), the new
    closure of a declaration `c` is the walk's set for `c` minus `L`. The planted control
    below checks that formula on a landed twin by the kernel's own `collectAxioms`.
 
@@ -72,7 +77,9 @@ directory.
 * That a witness *lands*: no in-tree declaration changes here. Only two of the seven types are
   inhabited in this file (`RealTwins`); the other five witnesses are cited from the sibling jobs
   `META/s1062-degenerate-witness-reverify/` and `META/s1062-transfer-sqrt-reverify/`, which
-  re-checked them on this toolchain.
+  re-checked them on this toolchain (the transfer-matrix one as the s1062 port).
+* Anything about constants a landing would add: the census numbers hold the constant set of
+  `import PhysProof` fixed.
 * Anything about the two Haag-Kastler entries.
 * Coverage of constants that `getModuleIdxFor?` attributes to an upstream module although a
   project module also declares them (the repository census in

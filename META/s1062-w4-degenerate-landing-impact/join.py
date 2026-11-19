@@ -16,10 +16,16 @@ Reads, never writes, the repository's records:
 Writes impact.json next to this file (or --out) and prints a plain-text report.
 
 Two landing readings are reported:
-  A (additive): each witness lands as a new theorem beside its axiom. No closure moves.
-  B (replacement): each axiom of L becomes a theorem proved by its witness. A declaration's
+  A (additive): each witness lands as a new theorem beside its axiom. No existing
+    declaration's closure moves; the new typeCheck_sound witness itself rests on IsDefEq.
+  B (replacement): each axiom of L becomes a theorem (a def for the data axiom
+    OSHamiltonian_axiom) of the same name and type, proved by its witness. A declaration's
     non-standard closure becomes walk(c) minus L, given that every witness's own closure lies
-    inside its axiom's type closure (checked below from the cited receipts).
+    inside its axiom's type closure (checked below from the cited receipts). The census numbers
+    hold today's constant set fixed; constants a landing adds are not counted.
+
+The transfer-matrix witness is the s1062 port (META/s1062-transfer-sqrt-reverify), because
+the s919 file no longer compiles on Lean 4.36; the other six are the s919 witnesses.
 """
 from __future__ import annotations
 
@@ -191,7 +197,7 @@ def main() -> int:
         check(f"DEP {r[1]}: walk = cache", w == c)
     others = {n: d for n, d in deps.items() if not d["in_L"]}
     by_axiom = {a: sorted(n for n, d in others.items() if a in d["reaches"]) for a in sorted(L)}
-    for a in L:
+    for a in sorted(L):
         check(f"DEP rows reaching {short(a)} = REACH count", len(by_axiom[a]) == reach[a]["walk"])
     become_pure = sorted(n for n, d in others.items() if not d["post"])
     shrink = sorted(n for n, d in others.items() if d["post"])

@@ -7,9 +7,16 @@ worker (Opus 5.5)), base `2bba46ffd`, toolchain `leanprover/lean4:v4.36.0-rc2`.
 "whether to land the nine META witnesses as in-tree pinned theorems (count-moving)".
 **Kind:** META evidence, a dry run. No in-tree statement, register entry, axiom, sorry, record
 or count changes. Root import: none.
-**Excluded by assignment:** the two Haag-Kastler entries `borchers_wightman_hk_net` and
-`borchers_wightman_hk_gap_transfer` (decision `s1060-hasmassgap-yes1-yes2`). The other seven
-entries of `degenerateStatementItems` are called `L` below.
+**Which nine.** The decision's nine s919 witnesses are not the register's nine entries today.
+Two of the s919 nine, the GUT inclusions `inclSU5_Spin10` and `inclPS_Spin10` (RQ-2), already
+left the register on 2026-11-14 (D2), when they became concrete definitions
+(`DegenerateStatements.lean:65-67`; `assert_axiom_retired` at `PhysProof.lean:1937-1938`). So
+seven s919 witnesses remain open, and they are the seven studied here. The register's other two
+entries, the Haag-Kastler bridge axioms, were registered on 2026-11-12 and were never s919
+witnesses.
+**Excluded by assignment:** those two Haag-Kastler entries, `borchers_wightman_hk_net` and
+`borchers_wightman_hk_gap_transfer`, which belong to decision `s1060-hasmassgap-yes1-yes2`. The
+other seven entries of `degenerateStatementItems` are called `L` below.
 **Path note:** the work item suggested `META/s1064-degenerate-landing-impact/`; the assignment
 owns `META/s1062-w4-degenerate-landing-impact/`, which is used.
 
@@ -19,16 +26,21 @@ owns `META/s1062-w4-degenerate-landing-impact/`, which is used.
   `assert_pure_kernel`. This is the draft in
   `META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md` §1 (`compact_simple_classification_as_stated`,
   `typeCheck_sound_free`, ...). The axioms stay.
-* **B, retirement.** Each axiom of `L` becomes a theorem with the same name and type, proved by
-  its witness. This is the repository's existing pattern for an axiom that became provable
+* **B, retirement.** Each axiom of `L` becomes a theorem with the same name and type (a `def`
+  for the data axiom `OSHamiltonian_axiom`, whose type is not a proposition; the real twin
+  here is a `def` too), proved by its witness. This is the repository's existing pattern for an
+  axiom that became provable
   (`PhysProof.lean:1469-1471` and `:1673-1675`: `assert_axiom_retired`, `assert_no_sorry`,
   `assert_pure_kernel` on the kept name).
 
 ## Answer
 
-**Reading A moves almost nothing.** No closure, headline pin, axiom count, stratifier level or
-`.sorry-db` evidence changes, because every axiom stays. What grows is the number of
-declarations (each landed one is pure kernel). Two corrections to the §1 draft:
+**Reading A moves almost nothing.** No existing declaration's closure, no headline pin, axiom
+count, stratifier level or `.sorry-db` evidence changes, because every axiom stays. What grows
+is the number of declarations. Six of the seven witnesses are pure kernel. The
+`typeCheck_sound` witness rests on `IsDefEq` (next bullet), so under A the census impure count
+and `IsDefEq`'s carrier set each grow by at least one: by exactly one if only that witness
+lands, since it needs no supporting declaration. Two corrections to the §1 draft:
 
 * The `.sorry-db` done count does not grow. `scripts/sorry-scan.sh` creates entries only for
   declarations scanned with a `sorry` token (lines 444-494) and marks an entry done only when
@@ -50,7 +62,7 @@ says how it was obtained.
 | project declarations whose closure contains a member of `L` | 43 | 0 | table-free walk, equal to `collectAxioms` |
 | ... of which become pure kernel | | 29 | walk minus `L` (landing arithmetic) |
 | ... of which keep another project axiom | | 14 | same |
-| project constants pure / impure (79215 scanned) | 78592 / 623 | 78627 / 588 | same; +35 = 29 dependents + 6 retired axioms with an empty type closure |
+| project constants pure / impure (79215 scanned) | 78592 / 623 | 78627 / 588, over today's 79215 constants (footnote 1) | same; +35 = 29 dependents + 6 retired axioms with an empty type closure |
 | headline ledger: pure vs axiom-resting lines | 17 / 9 | 19 / 7 | `HEADLINE` rows vs the pins |
 | distinct axioms under the 26 headlines | 6 | 3 | same |
 | headline ledger lines that fail until edited | | 9 of 9 axiom-resting lines, 2 of 3 negative controls | footprint check order in `PhysProof/Util/HeadlineScope.lean:265-308` |
@@ -63,7 +75,22 @@ says how it was obtained.
 | `unlistedLiveAxiomCount_eq` / category lengths (QFT, Lie-GUT, metatheory) | 20 / 3, 2, 11 | 15 / 0, 1, 10 | `LEDGER` rows |
 | `activeMathlibDebtCount_eq` / `retiredMathlibDebtCount_eq` | 14 / 29 | 12 / 31 | `LEDGER` rows, retirement convention of `MathLibDebt.lean:2069` |
 
-Under B, seven in-tree count theorems would have to change with the ledgers:
+Footnote 1. The after-B census holds the constant set fixed at today's 79215 and only
+recomputes their closures. A retirement also lands each witness's proof and any supporting
+declarations it needs (one-liners for `typeCheck_sound` and `OSHamiltonian_axiom`; up to the 59
+declarations of the transfer-matrix port, below). Those add further constants, so the pure count
+after B is at least 78627, not exactly 78627. The added constants are not counted here. The
+impure count stays 588 only if every added constant is pure. A supporting declaration that a
+witness's proof uses has its closure inside the witness's closure, and the cited closures of the
+six members of `L` other than `typeCheck_sound` use nothing beyond the standard three, so for
+those the condition holds. A retired `typeCheck_sound` itself rests on `IsDefEq` and is one of
+the 588; its proof needs no supporting declaration.
+
+Under B, the root build gate `assert_live_axiom_inventory_matches_env` (`PhysProof.lean:1943`,
+defined at `PhysProof/Axioms/LiveAxiomInventory.lean:509`) fails until the inventory lists are
+edited: it requires every name in `activeMathlibDebtItems` and `unlistedLiveAxiomItems` to be a
+live axiom, and `allLiveAxiomItems` to have exactly as many entries as the environment has
+project axioms. Seven in-tree count theorems would also have to change with the ledgers:
 `allLiveAxiomCount_eq` (91 to 84), `unlistedLiveAxiomCount_eq` (20 to 15),
 `unlistedLiveAxiomItems_category_lengths`, `degenerateStatementItems_stratum_counts` (9/4/0/5
 to 2/2/0/0 if the seven leave the register; both HK entries are in `activeMathlibDebtItems`), in
@@ -133,6 +160,17 @@ grades would rest on review alone.
 | `Constructive.mathlib_debt_limit_temperedness` | `Physics.QFT.Constructive.ThermodynamicLimit` | prop | none | 4 | `S919QFT.temperedness_provable` | none |
 
 (Names drop the leading `PhysProof.`. The thermodynamic-limit axioms share all four dependents.)
+
+For `transferMatrix_spectral_square_root_exists` the witness column names the s1062 port, not
+the s919 witness. The sibling receipt `META/s1062-transfer-sqrt-reverify/receipt.json` records
+that the s919 file `META/s919-scope/axiom-sweep/lattice-transfer/TransferSqrtProvable.lean`,
+which the register still cites, no longer compiles on Lean 4.36.0-rc2 (errors at its lines 75
+and 250, so its closures contain `sorryAx`). A landing of this entry, under either reading,
+therefore means landing the port `META/s1062-transfer-sqrt-reverify/TransferSqrtWitness.lean` (namespace
+`PhysProof.S1062TransferSqrt`; 59 declarations by a text count, 16 of them examples), or the
+part of it the witness uses. The other six witnesses are the s919 witnesses themselves: their
+five s919 source files compile verbatim on Lean 4.36.0-rc2 in
+`META/s1062-degenerate-witness-reverify/` (exit 0, per its receipt).
 
 The witness closures are **cited**, from `META/s1062-degenerate-witness-reverify/receipt.json`
 and `META/s1062-transfer-sqrt-reverify/receipt.json` (both at base `d1e7780fc`, same toolchain).
@@ -215,13 +253,15 @@ type or elaboration error.
 ## What is not established
 
 * **No landing happens here.** Reading B is arithmetic on the kernel graph. It assumes each
-  axiom is replaced by a theorem of the same name and type, so every dependent re-elaborates
-  unchanged. A restatement (RQ-1 to RQ-7 of the decision) changes the types, and none of these
+  axiom is replaced by a theorem of the same name and type (a `def` for the data axiom
+  `OSHamiltonian_axiom`), so every dependent re-elaborates unchanged. A restatement (RQ-1 to RQ-7 of the decision) changes the types, and none of these
   numbers then applies.
 * **Five witness closures are cited, not re-derived.** `compact_simple_classification`,
   `transferMatrix_spectral_square_root_exists`, `wightman_forward_tube_analyticity_axiom` and the
   two thermodynamic-limit axioms rely on the sibling receipts. Only `typeCheck_sound` and
-  `OSHamiltonian_axiom` are inhabited here.
+  `OSHamiltonian_axiom` are inhabited here. For the transfer-matrix entry the cited witness is
+  the s1062 port, because the s919 file fails on Lean 4.36 (see the note under the table of the
+  seven axioms).
 * **Script-level predictions are not kernel facts.** These are the `.sorry-db` proof-kind and
   provenance effects, the done-count change, and reading A's done-count claim; they come from
   reading `sorry-scan.sh`, `classify-proof-kind.py` and `headline-scope-check.py`, not from
@@ -231,7 +271,8 @@ type or elaboration error.
 * **Attribution.** A constant belongs to a module by `getModuleIdxFor?`. The repository census
   (`scripts/axiom-closure-census.py`) attributes by first declaring module. This file counts
   79215 project constants. The cached census (generated 2026-11-16T03:38Z, before the wave-2
-  and wave-3 root imports `96d966e3c` and `ec9d45d7c`) scanned 74659. The impure counts and the carrier sets for `L` agree.
+  and wave-3 root imports `96d966e3c` and `ec9d45d7c`) scanned 74659. The impure counts and the
+  carrier sets for `L` agree.
 * **Upstream constants are not walked.** A project declaration that reached a non-standard axiom
   only through an upstream constant would show as a `MISMATCH`; there are none.
 * **The table defect was not reproduced.** C1's twin found this module's own exported table
@@ -244,11 +285,45 @@ type or elaboration error.
   grow by some subset of these.
 * **The HK entries are not covered,** by assignment.
 
+## Errata (repair round, 2026-11-19)
+
+An independent review of the first submission found these, now corrected above:
+
+* The reading-A paragraph said every landed witness is pure kernel. The `typeCheck_sound`
+  witness is not: it rests on `IsDefEq`, as this README's own next bullet and control C4 show.
+* The first round quoted the decision's "nine META witnesses" next to the register's nine
+  entries as if they were the same nine. They are not (see "Which nine" in the header).
+* The witness table did not say that the transfer-matrix entry's witness is the s1062 port, the
+  s919 file no longer compiling.
+* The after-B census row did not say it holds the constant set fixed (footnote 1).
+* The Files table called `plantedFree` a user of the planted axiom; reading B did not say that
+  the data axiom becomes a `def`; and the root inventory gate was not named.
+* The live-feed `connection` event of 2026-11-19 07:38 UTC overstated two things. Its first
+  claim, read as "every axiom-resting Yang-Mills and GUT headline passes through
+  `compact_simple_classification`", is false for two yang-mills-pillar lines:
+  `Constructive.transferMatrix_positive_unconditional` passes through the transfer-matrix
+  square-root axiom and `cpt_theorem_unconditional` through the forward-tube axiom. Each
+  axiom-resting Yang-Mills or GUT headline passes through some member of `L`, and the seven
+  `yang_mills_*`, GUT and universality lines among them pass through
+  `compact_simple_classification`. Its second claim, that after a landing each such headline
+  rests only on the axiom that carries the real claim, holds only under reading B, and there
+  only for seven of the nine, which then rest only on axioms outside `L`
+  (`constructive_yang_mills_existence_axiom`, `os_reconstruction_with_mass_gap_and_nontriviality_axiom`,
+  `wightman_reconstruction_antiunitary_axiom`). Under B, `yang_mills_existence_and_mass_gap`
+  and `transferMatrix_positive_unconditional` rest on no project axiom at all; under reading A
+  no headline footprint moves. A corrective `discovery` event was emitted in the repair round.
+* Found while re-running: `join.py` looped once over the Python set `L`, so the order of six
+  check entries in `impact.json` depended on the hash seed. The loop now runs over `sorted(L)`;
+  `impact.json` is byte-identical across seeds and its content is unchanged.
+
+The repair round changed no measured number: the re-run `census.out` is byte-identical, and the
+six controls give the same exit codes and messages.
+
 ## Files
 
 | file | what |
 |---|---|
-| `LandingImpactCensus.lean` | the instrument, the planted control, the landed twins (run with `lean-check.sh`); 21 declarations: the planted META axiom and its 5 users, 5 landed-twin declarations, 2 real twins, 6 instrument definitions (each guarded by `assert_pure_kernel`) and 2 examples |
+| `LandingImpactCensus.lean` | the instrument, the planted control, the landed twins (run with `lean-check.sh`); 21 declarations: the planted META axiom, its 4 users and 1 non-user control (`plantedFree`), 5 landed-twin declarations, 2 real twins, 6 instrument definitions (each guarded by `assert_pure_kernel`) and 2 examples |
 | `census.out` | its full output (tagged rows), the input to `join.py` |
 | `join.py` | the join; reads the repository's records, writes `impact.json`, exits 1 on any failed check |
 | `impact.json` | every number above, with 181 named checks (all pass) and sha256 of each input |
