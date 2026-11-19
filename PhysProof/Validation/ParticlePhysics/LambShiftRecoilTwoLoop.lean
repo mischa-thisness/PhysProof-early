@@ -86,8 +86,9 @@ infinite-mass value `lamb_w6_twoTerm2S2P_MHz` lies `1.500`–`1.502` MHz above i
 * `lambShiftRecoilTwoLoop_bracket` — the derived splitting is in `(1057.927, 1057.928)`.
 * `lambShiftRecoilTwoLoop_vs_qed`, `_vs_lundeenPipkin`, `_vs_bezginov2019` — two-sided
   residuals against the three reference values.
-* `lamb_recoil_two_loop_gap_matches_derived` — the gap to QED shrinks from more than
-  `1.5` MHz to less than `0.1` MHz.
+* `lamb_recoil_two_loop_gap_matches_derived` — the gap to QED shrinks from `1.500`–`1.502`
+  MHz to `0.094`–`0.095` MHz, and the derived value sits `0.082`–`0.083` MHz above
+  Lundeen–Pipkin (signed bounds, all above).
 * Registry (namespace `PhysProof`): `LambShiftRecoilTwoLoopTest` and
   `LambShiftRecoilTwoLoopQedTest`, bands `derived ± 0.3` MHz, with their consistency
   theorems; `lamb_infinite_mass_two_term_band_refuted`, the same band around the
@@ -145,8 +146,9 @@ log argument (`74` kHz), a sign error in `B40` (`0.2` MHz), a 1 % slip in `m_p/m
   not resolved: `control_b40_finite_size_unresolved_at_tolerance` shows the reduced-mass
   value without them also passes. They move the residual from `−0.145` to `+0.094` MHz.
 * The Bezginov et al. 2019 value `1057.8298` MHz is used as a plain literal in
-  `lambShiftRecoilTwoLoop_vs_bezginov2019`; no `Measurement` row is added (the s921 owner
-  decision on that row in `LambShiftTest` is untouched).
+  `lambShiftRecoilTwoLoop_vs_bezginov2019` and `bezginov2019_interval_in_band`; no
+  `Measurement` row is added (the s921 owner decision on that row in `LambShiftTest` is
+  untouched).
 
 Provenance: session 1062, task `claude-lamb-shift-reduced-mass-two-loop-finite-size-2026-11-16`.
 -/
@@ -630,21 +632,22 @@ theorem lambShiftRecoilTwoLoop_vs_bezginov2019 :
 
 /-- **The gap to QED shrinks from `1.500`–`1.502` MHz to `0.094`–`0.095` MHz.** The in-tree
 infinite-mass two-term value sits `1.500`–`1.502` MHz above the Eides 2001 value; the
-reduced-mass value with `B40` and the proton size sits less than `0.1` MHz above both the
-Eides 2001 value and Lundeen–Pipkin 1981. -/
+reduced-mass value with `B40` and the proton size sits `0.094`–`0.095` MHz above the Eides
+2001 value and `0.082`–`0.083` MHz above Lundeen–Pipkin 1981, so less than `0.1` MHz above
+both. All six bounds are signed. -/
 theorem lamb_recoil_two_loop_gap_matches_derived :
     (3 / 2 : ℝ) < lamb_w6_twoTerm2S2P_MHz - (lamb_shift_qed_prediction.value : ℝ) ∧
       lamb_w6_twoTerm2S2P_MHz - (lamb_shift_qed_prediction.value : ℝ) < 1502 / 1000 ∧
-      |lambShiftRecoilTwoLoop_MHz - (lamb_shift_qed_prediction.value : ℝ)| < 1 / 10 ∧
-      |lambShiftRecoilTwoLoop_MHz - (lamb_shift_2s_2p.value : ℝ)| < 1 / 10 := by
+      (94 / 1000 : ℝ) < lambShiftRecoilTwoLoop_MHz - (lamb_shift_qed_prediction.value : ℝ) ∧
+      lambShiftRecoilTwoLoop_MHz - (lamb_shift_qed_prediction.value : ℝ) < 95 / 1000 ∧
+      (82 / 1000 : ℝ) < lambShiftRecoilTwoLoop_MHz - (lamb_shift_2s_2p.value : ℝ) ∧
+      lambShiftRecoilTwoLoop_MHz - (lamb_shift_2s_2p.value : ℝ) < 83 / 1000 := by
   obtain ⟨h1, h2⟩ := twoTerm_infinite_mass_bracket
   obtain ⟨h3, h4⟩ := lambShiftRecoilTwoLoop_vs_qed
   obtain ⟨h5, h6⟩ := lambShiftRecoilTwoLoop_vs_lundeenPipkin
   have hq : (lamb_shift_qed_prediction.value : ℝ) = 1057833 / 1000 := by
     simp [lamb_shift_qed_prediction]
-  refine ⟨by rw [hq]; linarith, by rw [hq]; linarith, ?_, ?_⟩
-  · rw [abs_lt]; constructor <;> linarith
-  · rw [abs_lt]; constructor <;> linarith
+  exact ⟨by rw [hq]; linarith, by rw [hq]; linarith, h3, h4, h5, h6⟩
 
 /-- **Where the 1.41 MHz went.** Exact decomposition of the change from the in-tree
 infinite-mass value into three pieces, each bracketed: the reduced-mass factors move the
@@ -877,7 +880,7 @@ theorem lamb_infinite_mass_band_matches_derived :
 /-- **The registry pass does not hinge on the flagged 1981 datum.** The Bezginov et al. 2019
 `1σ` interval `[1057.8266, 1057.8330]` MHz (`1057.8298(32)`, a plain cited literal, not a
 `Measurement` row) lies inside the band of `LambShiftRecoilTwoLoopTest`, as does
-Lundeen–Pipkin's. -/
+Lundeen–Pipkin's (`lambShiftRecoilTwoLoopTest_consistent`). -/
 theorem bezginov2019_interval_in_band :
     Set.Icc (10578266 / 10 ^ 4 : ℝ) (10578330 / 10 ^ 4) ⊆
       TestablePrediction.theoreticalBound (alpha := LambShiftRecoilTwoLoopTest) := by
