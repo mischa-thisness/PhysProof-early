@@ -80,11 +80,28 @@ ACTIVITY_LOCK="$PROJECT_DIR/.activity-log.lock"
 # is silently lost with the snapshot. On lock timeout we append anyway —
 # losing serialization for one line beats dropping the event — with a
 # stderr note so a wedged lock-holder is visible.
+#
+# Stderr and a dead reader (session 1062). When stderr is a pipe whose reader
+# has exited and SIGPIPE has its default action, an echo or printf run by
+# this shell itself raises SIGPIPE and kills emit.sh at that line. SIGPIPE is
+# a signal, not an exit status, so "|| true" alone cannot catch it. Every
+# advisory line this shell writes to stderr on the event path (this WARN,
+# the offline block, the truncation warning, SCHEMA_WARN, PLG_HINT) therefore
+# runs as `( ... >&2 ) || true`: the signal can kill only that subshell, and
+# emit.sh goes on to log, archive, send or queue the same bytes. With a live
+# stderr the text printed is the same as before (the offline block has one
+# deliberate exception, noted there). This WARN can fire before the archive
+# step, since log_activity runs just before it, and again for the
+# emit_queued, queue_rotate and queue_flush lines. Lines followed by an exit
+# (ERROR, FAIL, DEGRADED, Unknown option) and the --stats delivery note are
+# left as they were. tests/test-emit-stderr-robustness.py runs each of the
+# four sites changed here with a dead stderr reader.
 log_activity() {
     mkdir -p "$PROJECT_DIR/JOURNAL"
     {
         flock -w 5 9 2>/dev/null \
-            || echo "emit.sh: WARN — .activity-log.lock busy/unavailable >5s; appending unserialized" >&2
+            || ( echo "emit.sh: WARN — .activity-log.lock busy/unavailable >5s; appending unserialized" >&2 ) \
+            || true
         printf '%s\n' "$1" >> "$ACTIVITY_LOG"
     } 9>>"$ACTIVITY_LOCK"
 }
@@ -106,17 +123,31 @@ SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"
 # Previously, missing env vars caused silent event drops — a remote
 # observer watching the dashboard saw nothing and had no idea why.
 # Now emit a one-per-process warning to stderr so scripts don't spam.
-OFFLINE_WARN_MARKER="/tmp/physproof-emit-offline-warned.$$"
+#
+# "Once per process" means once per PID. --context, --limits and --vitals
+# re-enter this script with `exec "$0" ...`, which keeps the PID, and the
+# re-entered run must not print the block a second time. Until session 1062
+# a marker file /tmp/physproof-emit-offline-warned.$$ did that, and it left
+# one empty file in /tmp per offline run, never removed. The exported
+# _EMIT_OFFLINE_WARNED_PID now carries the PID across the exec instead: the
+# re-entered run sees its own PID and stays quiet, while a child started
+# with "$0" (not exec) has a new PID and prints its own block, as it did
+# with the marker. One difference is deliberate: a stale marker left by an
+# earlier process with a reused PID used to hide the block; nothing does
+# now. The block runs in a subshell (see "Stderr and a dead reader" above):
+# it comes before the archive step.
 if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then
-    if [ ! -f "$OFFLINE_WARN_MARKER" ]; then
-        touch "$OFFLINE_WARN_MARKER" 2>/dev/null || true
-        if [ -z "$DASH_URL" ]; then
-            echo "emit.sh: WARNING — PHYSPROOF_DASH_URL not set; events land in activity.log only." >&2
-        fi
-        if [ -z "$SYNC_KEY" ]; then
-            echo "emit.sh: WARNING — PHYSPROOF_SYNC_KEY not set; events land in activity.log only." >&2
-        fi
-        echo "emit.sh: (set via .env or environment; this warning prints once per process.)" >&2
+    if [ "${_EMIT_OFFLINE_WARNED_PID:-}" != "$$" ]; then
+        export _EMIT_OFFLINE_WARNED_PID="$$"
+        (   # offline warning block
+            if [ -z "$DASH_URL" ]; then
+                echo "emit.sh: WARNING — PHYSPROOF_DASH_URL not set; events land in activity.log only." >&2
+            fi
+            if [ -z "$SYNC_KEY" ]; then
+                echo "emit.sh: WARNING — PHYSPROOF_SYNC_KEY not set; events land in activity.log only." >&2
+            fi
+            echo "emit.sh: (set via .env or environment; this warning prints once per process.)" >&2
+        ) || true
     fi
 fi
 
@@ -698,7 +729,8 @@ fi
 # So the printf runs in a subshell: SIGPIPE can kill only the subshell, and
 # emit.sh goes on to archive and send the same bytes (rc 0; pinned by the
 # test's broken_stderr_pipe case, and a mutant without the subshell is
-# killed). Other stderr lines in emit.sh keep their old exposure.
+# killed). The other advisory stderr lines on the event path now do the same
+# (see "Stderr and a dead reader" at log_activity).
 _EMIT_TARGET_CAP=120
 _EMIT_MESSAGE_CAP=600
 _emit_cut_warning() {  # <field> <length> <cap> [<note>]
@@ -817,9 +849,13 @@ case "$DASH_URL" in https://*) ;; *) exit 0 ;; esac
 # emit as figure") the MOMENT a thin message goes out — not in next
 # session's briefing. Activity channel only; telemetry/lifecycle/figure
 # are exempt. The event still emits regardless (schema is advisory).
+# The hint is printed in a subshell (see "Stderr and a dead reader" at
+# log_activity): the event is archived by now, but not yet sent or queued.
 if [ "$CHANNEL" = "activity" ] && [ -f "$DIR/emission-schema.py" ]; then
     SCHEMA_WARN=$(printf '%s' "$PAYLOAD" | timeout 3 python3 "$DIR/emission-schema.py" 2>&1 >/dev/null)
-    [ -n "$SCHEMA_WARN" ] && printf '%s\n' "$SCHEMA_WARN" >&2
+    if [ -n "$SCHEMA_WARN" ]; then
+        ( printf '%s\n' "$SCHEMA_WARN" >&2 ) || true
+    fi
 fi
 
 # ── s891: name the cause, not just the symptom ───────────────────────
@@ -832,13 +868,16 @@ fi
 # the diagnosis and there is only one thing it can be.
 # Tests the RAW argument, not $MESSAGE: long messages are truncated to 600
 # chars upstream, and a swallowed flag typically sits at the very end.
+# Printed in a subshell, like SCHEMA_WARN above and for the same reason.
 case "${3:-}" in
     *--plg*)
         if [ -z "$ANALOGY_CONF" ] || [ -z "$ANALOGY" ]; then
-            printf 'PLG_HINT: a --plg flag is inside the quoted message, so it was never parsed.\n' >&2
-            printf '          Put the message in a variable and the flags AFTER it:\n' >&2
-            printf '            MSG="…"; ANA="…"\n' >&2
-            printf '            emit.sh %s <target> "$MSG" --plg "$ANA" --plg-conf 80\n' >&2
+            (   # PLG_HINT block
+                printf 'PLG_HINT: a --plg flag is inside the quoted message, so it was never parsed.\n' >&2
+                printf '          Put the message in a variable and the flags AFTER it:\n' >&2
+                printf '            MSG="…"; ANA="…"\n' >&2
+                printf '            emit.sh %s <target> "$MSG" --plg "$ANA" --plg-conf 80\n' >&2
+            ) || true
         fi ;;
 esac
 
