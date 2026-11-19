@@ -89,6 +89,7 @@ For each of the 63 class-(i) axioms and the one class-(i') axiom `A : ∀ xs, C 
      (i).
    * `AgreesWithLean4Lean`, the opaque of the class-(i') axiom, is read by the other three
      `*_through_adapter` axioms.
+   * The other 60 class-(i) opaques are read by no other axiom.
 4. **Joint models for the two outside readings.**
    `joint.gribov_admissible_false`: the Gribov axiom with
    `GribovAdmissibleTopology := False` is proved by `intros; contradiction`. Its axioms are
@@ -120,19 +121,22 @@ typing rule uses its stored value, so a model may interpret it as any element of
 * **No content as typed.** Let φ be a statement whose dependency closure avoids R. If φ is
   provable from the full environment, then φ holds in every such model of the 23 + 32. In
   this sense the 63 placeholders say nothing about anything except their own opaques.
-  Statements that do mention a class-(i) opaque (for example anything about a
-  `GlobHypSpacetime` or a `LieGroupRep`) are not covered. Such a statement may use the
-  placeholder, but only to fill a field the true reading fills anyway.
-* **Not provable without itself.** Items 1 and 2 are evidence, not proof. In general the
-  reason is that `C` has no defining equation in the kernel. The constant-`False` reading
-  of `C` then refutes `A`, whenever `A`'s binder telescope has an instance. That last
-  condition is not checked here.
+  Statements whose closure does reach a class-(i) opaque (anything about a
+  `GlobHypSpacetime` or a `LieGroupRep`, for example) are outside this argument. For those,
+  the census records only that the placeholder fills the field for every input.
+* **Not provable without itself.** Items 1 and 2 are evidence that `A` is unprovable
+  without itself, not a proof. A proof would exhibit a model of the other axioms that
+  refutes `A`, for instance by reading `C` as the constant-`False` family. That needs an
+  instance of `A`'s binders and a locality argument like the one above. Neither is done
+  here.
 
 ## What it means for `s918-node-trust-kernel-census`
 
 63 of the 91 project axioms would count as "kernel impurity" in a closure-based trust
-recompute, yet each holds under the reading the kernel itself stores. All but one are read
-by no axiom outside class (i), and the remaining reading has a checked joint model. Whether
+recompute. Yet each becomes a theorem, with no project axiom, once its opaque is read as its
+own stored value (`True`). 62 of the 63 are read by no axiom outside class (i). The
+exception, `LieAlgValued1FormIsSmooth` (read by the Gribov axiom), has a checked joint
+model. Whether
 a recompute should weigh these 63 like the 28 others (for example as a separate tier) is the
 owner's decision. This census supplies the classification and does not move any count,
 label or tier.

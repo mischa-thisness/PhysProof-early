@@ -1,0 +1,497 @@
+{
+ "task": "claude-opaque-placeholder-census-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/opaque-placeholder-census-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "informs_decision": "s918-node-trust-kernel-census (open; JOURNAL/continuity/500f4476-e401-497a-a27d-9eda14e9ecbd.json). No open decision concerns the placeholders as such; this is the nearest. Also completes the s919 axiom sweep (META/s919-scope/axiom-sweep/DIGEST.md).",
+ "kind": "META evidence (not in the build, not a gate or detector; no statement, label, ledger, sorry or count changes)",
+ "files": [
+  {
+   "path": "META/s1062-opaque-placeholder-census/README.md",
+   "sha256": "250520b3999b059f57e71868d9216a39c86d7c7e6ffb9e5a3c055111bf1092c5",
+   "lines": 342
+  },
+  {
+   "path": "META/s1062-opaque-placeholder-census/OpaquePlaceholderCensus.lean",
+   "sha256": "8cee3c865a821da5a860e303865af2597661db3d118c82422ecf68cfe249884d",
+   "lines": 648
+  },
+  {
+   "path": "META/s1062-opaque-placeholder-census/OpaquePlaceholderExamples.lean",
+   "sha256": "6dc609718cf433ce7bb07d7cd03a7f7f467cfd9def0881e8b1a997c196add7b7",
+   "lines": 485
+  },
+  {
+   "path": "META/s1062-opaque-placeholder-census/gen_examples.py",
+   "sha256": "3b71979818700ce451a7b765f3d21f030edd11bdbbc015cd80466a9338a2bb99",
+   "lines": 157
+  },
+  {
+   "path": "META/s1062-opaque-placeholder-census/census.out",
+   "sha256": "c2c30996f99e7d7e8ce8a9454afcd75ca378fa4f5288b88c616fbee2fe4c2968",
+   "lines": 222
+  },
+  {
+   "path": "META/s1062-opaque-placeholder-census/controls/MutantTransparentTwin.lean",
+   "sha256": "cd634dfa023e4e6af09f032bd1259adf014ddad1315bb2033a284ef722a0b62d",
+   "lines": 14
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-opaque-placeholder-census-2026-11-16 META/s1062-opaque-placeholder-census/OpaquePlaceholderCensus.lean",
+   "exit_code": 0,
+   "output_tail": "C1a classify own binders | as-expected | i-opaque-own-binders\nCONTROL C1b mutant non-binder argument | as-expected | i'-opaque-other-args\nCONTROL C1c mutant swapped binder order | as-expected | i'-opaque-other-args\nCONTROL C1d mutant negated | as-expected | iii-other\nCONTROL C1e mutant transparent head | as-expected | iii-other\nCONTROL C1f mutant non-proposition | as-expected | ii-data\nCONTROL C2a script closes transparent twin | as-expected | closes=true\nCONTROL C2b kernel accepts trivial on transparent twin | as-expected | accepted=true\nCONTROL C2c script fails on the opaque at the same binders | as-expected | closes=false\nCONTROL C2d kernel rejects trivial on the opaque, for a type mismatch | as-expected | rejected=true: (kernel) declaration type mismatch, '_opaque_census_kernel_test' has type\nCONTROL C3 no model when the stored value is False | as-expected | closes=false\nCONTROL C4 constructor edge is load-bearing | as-expected | with ctor edges: true; without: false\n'PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder' does not depend on any axioms\n'PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.WickTwoPointCompatible.placeholder' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder' does not depend on any axioms\n'PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LieGroupRepIsSmooth.placeholder' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProofMeta.OpaquePlaceholderCensus.joint.gribov_admissible_false' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.LieAlgValued1FormIsSmooth.placeholder]\n'PhysProofMeta.OpaquePlaceholderCensus.joint.adapter_false.PhysProof.Metatheory.Lean4LeanAdapter.closedN'_through_adapter' does not depend on any axioms\nPhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder : ∀ (carrier : Type u_1)\n  (dim : ℕ), default\n@PhysProofMeta.OpaquePlaceholderCensus.joint.gribov_admissible_false : ∀ {G : Type u_1} [inst : Group G]\n  [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2} {M : Type u_3}\n  [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M]\n  {PB : PhysProof.PrincipalBundle G P M} (τ : TopologicalSpace (PhysProof.ConnectionForm G P M PB)),\n  False → (¬∀ (g h : G), g * h = h * g) → ¬∃ S, PhysProof.IsContinuousGaugeSlice τ S",
+   "note": "full output committed as census.out (identical to this run apart from blank lines)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-opaque-placeholder-census-2026-11-16 META/s1062-opaque-placeholder-census/OpaquePlaceholderExamples.lean",
+   "exit_code": 0,
+   "output_tail": "WickRotation : WightmanTheory Bool ℂ → OSTheory → Prop\n'PhysProofMeta.OpaquePlaceholderExamples.unitSpacetime' depends on axioms: [LCQFT.HasCauchySurfaceP.placeholder,\n LCQFT.IsGloballyHyperbolicP.placeholder]\n'PhysProofMeta.OpaquePlaceholderExamples.emptySpacetime' depends on axioms: [LCQFT.HasCauchySurfaceP.placeholder,\n LCQFT.IsGloballyHyperbolicP.placeholder]\n'PhysProofMeta.OpaquePlaceholderExamples.emptyToUnit' depends on axioms: [LCQFT.CausallyConvexM.placeholder,\n LCQFT.HasCauchySurfaceP.placeholder,\n LCQFT.IsGloballyHyperbolicP.placeholder,\n LCQFT.PreservesOrientationM.placeholder]\n'PhysProofMeta.OpaquePlaceholderExamples.wickRotation_any' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n WickTwoPointCompatible.placeholder]\n'PhysProofMeta.OpaquePlaceholderExamples.idConstructor' depends on axioms: [ConstructorTheory.ConstructorRetainsAbility.placeholder]\n'PhysProofMeta.OpaquePlaceholderExamples.unitRep' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n LieGroupRepIsSmooth.placeholder]\n'PhysProofMeta.OpaquePlaceholderExamples.emptyHaPPY' depends on axioms: [Pregeometry.IsPerfectHaPPY.placeholder]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-opaque-placeholder-census-2026-11-16 META/s1062-opaque-placeholder-census/controls/MutantTransparentTwin.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-opaque-placeholder-census/controls/MutantTransparentTwin.lean:13:2: error: The tactic provided to `fail_if_success` succeeded but was expected to fail:\n  (intros; exact trivial)",
+   "note": "negative control: must fail"
+  },
+  {
+   "command": "python3 META/s1062-opaque-placeholder-census/gen_examples.py META/s1062-opaque-placeholder-census/census.out | diff - META/s1062-opaque-placeholder-census/OpaquePlaceholderExamples.lean",
+   "exit_code": 0,
+   "output_tail": "(no difference: the committed examples file is the generator's output)"
+  }
+ ],
+ "results": {
+  "summary": {
+   "check_failures": [],
+   "class_i": 63,
+   "class_i_named_placeholder": 60,
+   "class_i_not_named_placeholder": [
+    "bekenstein_constrains_causet_size",
+    "order_plus_number_eq_geometry",
+    "strong_qd_implies_approx_sbs"
+   ],
+   "class_i_prime": 1,
+   "class_ii_data": 6,
+   "class_iii_other": 21,
+   "env_missing_in_ledger": [],
+   "env_missing_in_stratification": [],
+   "env_placeholder_named_axioms": 60,
+   "fields_defaulting_to_placeholder": 9,
+   "fields_headed_by_class_i_opaque": 10,
+   "ledger_allLiveAxiomItems": 91,
+   "ledger_missing_in_env": [],
+   "nativeDecideAuxiliaryAxioms": 32,
+   "opaque_headed_axioms_observed_outside_class_i": [
+    {
+     "axiom": "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+     "class": "i-opaque-own-binders",
+     "observers": [
+      "_private.PhysProof.Geometry.FiberBundle.GaugeTransformation.0.PhysProof.gribov_no_global_gauge_axiom"
+     ]
+    },
+    {
+     "axiom": "PhysProof.Metatheory.Lean4LeanAdapter.weakN_through_adapter",
+     "class": "i'-opaque-other-args",
+     "observers": [
+      "PhysProof.Metatheory.Lean4LeanAdapter.closedN'_through_adapter",
+      "PhysProof.Metatheory.Lean4LeanAdapter.isType_through_adapter",
+      "PhysProof.Metatheory.Lean4LeanAdapter.uniq_through_adapter"
+     ]
+    }
+   ],
+   "opaque_values_default_prop": 64,
+   "placeholder_named_outside_class_i": [],
+   "projectAxioms": 91,
+   "stratification_axioms": 91,
+   "stratification_missing_in_env": [],
+   "stratification_placeholders": 60,
+   "stratification_placeholders_not_class_i": []
+  },
+  "locality": {
+   "reinterpretedOpaques": 65,
+   "remainingAxiomsIncludingNative": 55,
+   "remainingProjectAxioms": [
+    "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+    "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists",
+    "PhysProof.Metatheory.IsDefEq",
+    "PhysProof.Metatheory.IsDefEq.closedN'",
+    "PhysProof.Metatheory.IsDefEq.isType",
+    "PhysProof.Metatheory.IsDefEq.uniq",
+    "PhysProof.Metatheory.IsDefEq.weakN",
+    "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2",
+    "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1",
+    "PhysProof.Metatheory.typeCheck_sound",
+    "PhysProof.ReflPos.OSHamiltonian_axiom",
+    "PhysProof.RiemannHypothesis.riemann_hypothesis_axiom",
+    "PhysProof.borchers_wightman_hk_gap_transfer",
+    "PhysProof.borchers_wightman_hk_net",
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom",
+    "PhysProof.cubitt_perez_wolf_encoding",
+    "PhysProof.cubitt_perez_wolf_encoding_computable",
+    "PhysProof.cubitt_perez_wolf_encoding_halting",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof.wightman_forward_tube_analyticity_axiom",
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "remainingThatSeeAReinterpretedOpaque": [],
+   "reprovedAxioms": 68
+  },
+  "class_i_count": 63,
+  "class_i_named_placeholder": 60,
+  "class_i_bare_s919": 3,
+  "zero_binder_class_i": 48,
+  "zero_binder_users_restating_opaque": 44,
+  "fields_headed_by_class_i_opaque": 10,
+  "fields_defaulting_to_placeholder": 9,
+  "inherited_default_functions": 8,
+  "model_theorems": 64,
+  "model_theorems_no_axioms": 57,
+  "model_theorems_standard_three_only": 7
+ },
+ "axioms": {
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.BekensteinVerificationBoundHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Constructive.ContinuumLimitImpliesPoincareHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Constructive.ItFromBitHandlesContinuousSymmetriesHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Constructive.WilsonActionClassicalLimitHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.ElitzurTheoremHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.FmsMechanismHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.HolographicEntropy.BoussoBoundHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.HolographicEntropy.CasiniBoundHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.HolographicEntropy.EntanglementIsGeometryHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.HolographicEntropy.HolographicPrincipleHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Jacobson.VerlindeEntropicGravityHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LCQFT.CausallyConvexM.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LCQFT.HasCauchySurfaceP.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LCQFT.PreservesOrientationM.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LieAlgValued1FormIsSmooth.placeholder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LieAlgValued2FormIsSmooth.placeholder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LieGroupRepIsSmooth.placeholder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PatiSalamSpinIsomorphismHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.BDActionContinuumLimitHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.BarrettCraneAmplitudeHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.BitCountDeterminesDimensionHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.BondIsBekenstein.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.CdtPhaseStructureHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.CdtSpectralDimensionReductionHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.CheegerMullerSchraderHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.EPRLAmplitudeHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.HauptvermutungHolds.placeholder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.IsPerfectHaPPY.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.KleitmanRothschildHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.LawWithoutLawHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.MalamentTheoremHolds.placeholder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.MeraEntanglementAreaLawHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.MyrheimMeyerDimensionHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.ReggeParallelsWilsonHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.RideoutSorkinClassificationHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinNetworkFromTriangulationHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinNetworkHolonomyHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinfoamBoundaryHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinfoamCompositionHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinfoamCosmologicalConstantHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinfoamPartitionFunctionHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinfoamReggeLimitHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpontaneousDimensionalReductionHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SprinklingExpectedCountHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.VolumeOperatorSelfAdjointHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.bekenstein_constrains_causet_size": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.order_plus_number_eq_geometry": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PregeometryTarget.BitsToGeometryHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PregeometryTarget.BootstrapHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PregeometryTarget.GeometryToGravityHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PregeometryTarget.GravityToMatterHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PregeometryTarget.PregeometryThesisHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PregeometryTarget.UniverseBitCountBoundHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.RiemannHypothesis.ConnesTraceFormulaHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.RiemannHypothesis.MontgomeryPairCorrelationHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.WheelerDeWitt.HartleHawkingNoBoundaryHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.WheelerDeWitt.PageWoottersMechanismHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.WheelerDeWitt.WdwVsStoneHolds.placeholder": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.WickTwoPointCompatible.placeholder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Metatheory.Lean4LeanAdapter.weakN_through_adapter": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.joint.gribov_admissible_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+  ],
+  "PhysProofMeta.OpaquePlaceholderCensus.joint.adapter_false.PhysProof.Metatheory.Lean4LeanAdapter.uniq_through_adapter": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.joint.adapter_false.PhysProof.Metatheory.Lean4LeanAdapter.closedN'_through_adapter": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.joint.adapter_false.PhysProof.Metatheory.Lean4LeanAdapter.weakN_through_adapter": [],
+  "PhysProofMeta.OpaquePlaceholderCensus.joint.adapter_false.PhysProof.Metatheory.Lean4LeanAdapter.isType_through_adapter": [],
+  "PhysProofMeta.OpaquePlaceholderExamples.unitSpacetime": [
+   "LCQFT.HasCauchySurfaceP.placeholder",
+   "LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProofMeta.OpaquePlaceholderExamples.emptySpacetime": [
+   "LCQFT.HasCauchySurfaceP.placeholder",
+   "LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProofMeta.OpaquePlaceholderExamples.emptyToUnit": [
+   "LCQFT.CausallyConvexM.placeholder",
+   "LCQFT.HasCauchySurfaceP.placeholder",
+   "LCQFT.IsGloballyHyperbolicP.placeholder",
+   "LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProofMeta.OpaquePlaceholderExamples.wickRotation_any": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "WickTwoPointCompatible.placeholder"
+  ],
+  "PhysProofMeta.OpaquePlaceholderExamples.idConstructor": [
+   "ConstructorTheory.ConstructorRetainsAbility.placeholder"
+  ],
+  "PhysProofMeta.OpaquePlaceholderExamples.unitRep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "LieGroupRepIsSmooth.placeholder"
+  ],
+  "PhysProofMeta.OpaquePlaceholderExamples.emptyHaPPY": [
+   "Pregeometry.IsPerfectHaPPY.placeholder"
+  ],
+  "PhysProofMeta.OpaquePlaceholderCensus.Controls.TransparentTwin": [],
+  "PhysProofMeta.OpaquePlaceholderExamples.TransparentTwin": []
+ },
+ "controls": [
+  {
+   "name": "C1a classify own binders",
+   "kind": "classifier-mutant",
+   "expected": "classify(∀ (c : Type) (d : ℕ), IsGloballyHyperbolicP c d) = class (i) (positive control)",
+   "observed": "as-expected: i-opaque-own-binders"
+  },
+  {
+   "name": "C1b mutant non-binder argument",
+   "kind": "classifier-mutant",
+   "expected": "mutant with argument d + 1 instead of d: class (i'), not (i)",
+   "observed": "as-expected: i'-opaque-other-args"
+  },
+  {
+   "name": "C1c mutant swapped binder order",
+   "kind": "classifier-mutant",
+   "expected": "mutant with the two binders swapped: class (i'), not (i)",
+   "observed": "as-expected: i'-opaque-other-args"
+  },
+  {
+   "name": "C1d mutant negated",
+   "kind": "classifier-mutant",
+   "expected": "mutant ¬ IsGloballyHyperbolicP c d: class (iii)",
+   "observed": "as-expected: iii-other"
+  },
+  {
+   "name": "C1e mutant transparent head",
+   "kind": "classifier-mutant",
+   "expected": "mutant with a transparent True-valued head (TransparentTwin): class (iii)",
+   "observed": "as-expected: iii-other"
+  },
+  {
+   "name": "C1f mutant non-proposition",
+   "kind": "classifier-mutant",
+   "expected": "mutant ℕ → Prop (not a proposition): class (ii)",
+   "observed": "as-expected: ii-data"
+  },
+  {
+   "name": "C2a script closes transparent twin",
+   "kind": "differential",
+   "expected": "intros; exact trivial closes ∀ c d, TransparentTwin c d (the script can succeed on a content-free transparent goal)",
+   "observed": "as-expected: closes=true"
+  },
+  {
+   "name": "C2b kernel accepts trivial on transparent twin",
+   "kind": "differential",
+   "expected": "the kernel accepts fun c d => True.intro at ∀ c d, TransparentTwin c d",
+   "observed": "as-expected: accepted=true"
+  },
+  {
+   "name": "C2c script fails on the opaque at the same binders",
+   "kind": "differential",
+   "expected": "intros; exact trivial fails on ∀ c d, IsGloballyHyperbolicP c d (same binders, opaque head)",
+   "observed": "as-expected: closes=false"
+  },
+  {
+   "name": "C2d kernel rejects trivial on the opaque, for a type mismatch",
+   "kind": "differential",
+   "expected": "the kernel rejects fun c d => True.intro there, and the message is a type mismatch (not a metavariable or other error)",
+   "observed": "as-expected: rejected=true: (kernel) declaration type mismatch, '_opaque_census_kernel_test' has type"
+  },
+  {
+   "name": "C3 no model when the stored value is False",
+   "kind": "model-mutant",
+   "expected": "model step on an opaque whose stored value is False (Controls.FalseValued): the script does not close the substituted goal",
+   "observed": "as-expected: closes=false"
+  },
+  {
+   "name": "C4 constructor edge is load-bearing",
+   "kind": "scan-mutant",
+   "expected": "dependency closure of CausallyConvexM.placeholder's type contains IsGloballyHyperbolicP with the inductive-to-constructor edge, and does not without it",
+   "observed": "as-expected: with ctor edges: true; without: false"
+  },
+  {
+   "name": "controls/MutantTransparentTwin.lean",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: fail_if_success (intros; exact trivial) on a transparent True-valued twin with the binders of IsGloballyHyperbolicP must report that the tactic succeeded",
+   "observed": "exit 1; META/s1062-opaque-placeholder-census/controls/MutantTransparentTwin.lean:13:2: error: The tactic provided to `fail_if_success` succeeded but was expected to fail:\n  (intros; exact trivial)"
+  },
+  {
+   "name": "Part 1 examples 1-63 (OpaquePlaceholderExamples.lean)",
+   "kind": "per-axiom fail_if_success",
+   "expected": "for each class-(i) axiom A: fail_if_success (intros; exact trivial) and fail_if_success (intros; exact True.intro) pass on type_of% @A, then exact @A closes it",
+   "observed": "exit 0; 63 examples compile"
+  }
+ ],
+ "declarations": [
+  "PhysProofMeta.OpaquePlaceholderCensus.Controls.TransparentTwin",
+  "PhysProofMeta.OpaquePlaceholderCensus.joint.adapter_false.PhysProof.Metatheory.Lean4LeanAdapter.closedN'_through_adapter",
+  "PhysProofMeta.OpaquePlaceholderCensus.joint.adapter_false.PhysProof.Metatheory.Lean4LeanAdapter.isType_through_adapter",
+  "PhysProofMeta.OpaquePlaceholderCensus.joint.adapter_false.PhysProof.Metatheory.Lean4LeanAdapter.uniq_through_adapter",
+  "PhysProofMeta.OpaquePlaceholderCensus.joint.adapter_false.PhysProof.Metatheory.Lean4LeanAdapter.weakN_through_adapter",
+  "PhysProofMeta.OpaquePlaceholderCensus.joint.gribov_admissible_false",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.BekensteinVerificationBoundHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Constructive.ContinuumLimitImpliesPoincareHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Constructive.ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Constructive.WilsonActionClassicalLimitHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.ElitzurTheoremHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.FmsMechanismHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.HolographicEntropy.BoussoBoundHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.HolographicEntropy.CasiniBoundHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.HolographicEntropy.EntanglementIsGeometryHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.HolographicEntropy.HolographicPrincipleHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Jacobson.VerlindeEntropicGravityHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LCQFT.CausallyConvexM.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LCQFT.PreservesOrientationM.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.LieGroupRepIsSmooth.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Metatheory.Lean4LeanAdapter.weakN_through_adapter",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.BDActionContinuumLimitHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.BarrettCraneAmplitudeHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.BitCountDeterminesDimensionHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.BondIsBekenstein.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.CdtPhaseStructureHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.CdtSpectralDimensionReductionHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.CheegerMullerSchraderHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.EPRLAmplitudeHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.HauptvermutungHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.IsPerfectHaPPY.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.KleitmanRothschildHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.LawWithoutLawHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.MalamentTheoremHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.MeraEntanglementAreaLawHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.MyrheimMeyerDimensionHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.ReggeParallelsWilsonHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.RideoutSorkinClassificationHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinNetworkFromTriangulationHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinNetworkHolonomyHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinfoamBoundaryHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinfoamCompositionHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinfoamCosmologicalConstantHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinfoamPartitionFunctionHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpinfoamReggeLimitHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SpontaneousDimensionalReductionHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.SprinklingExpectedCountHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.VolumeOperatorSelfAdjointHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.bekenstein_constrains_causet_size",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.Pregeometry.order_plus_number_eq_geometry",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PregeometryTarget.BitsToGeometryHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PregeometryTarget.BootstrapHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PregeometryTarget.GeometryToGravityHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PregeometryTarget.GravityToMatterHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PregeometryTarget.PregeometryThesisHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.PregeometryTarget.UniverseBitCountBoundHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.RiemannHypothesis.ConnesTraceFormulaHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.RiemannHypothesis.MontgomeryPairCorrelationHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.WheelerDeWitt.HartleHawkingNoBoundaryHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.WheelerDeWitt.PageWoottersMechanismHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.WheelerDeWitt.WdwVsStoneHolds.placeholder",
+  "PhysProofMeta.OpaquePlaceholderCensus.model.PhysProof.WickTwoPointCompatible.placeholder",
+  "PhysProofMeta.OpaquePlaceholderExamples.TransparentTwin",
+  "PhysProofMeta.OpaquePlaceholderExamples.emptyHaPPY",
+  "PhysProofMeta.OpaquePlaceholderExamples.emptySpacetime",
+  "PhysProofMeta.OpaquePlaceholderExamples.emptyToUnit",
+  "PhysProofMeta.OpaquePlaceholderExamples.idConstructor",
+  "PhysProofMeta.OpaquePlaceholderExamples.unitRep",
+  "PhysProofMeta.OpaquePlaceholderExamples.unitSpacetime",
+  "PhysProofMeta.OpaquePlaceholderExamples.wickRotation_any",
+  "PhysProofMeta.OpaquePlaceholderCensus.Controls.FalseValued (opaque, value False; control C3)",
+  "PhysProofMeta.OpaquePlaceholderCensus.{projModule?, Shape, Shape.tag, Shape.opaque?, classify, substConst, opaqueValueAt, valueIsDefaultProp, tryClose, trivialScript, kernelCheck, trivialTerm, depClosure, shortName, binderHeads, forallBodyHead, modelPrefix, jstrs, sample, projectAxioms, falseFamily, jointModel} (meta helpers)"
+ ],
+ "root_import": null,
+ "targets": [
+  {
+   "target": "one file importing PhysProof: a MetaM pass classifying each live axiom as opaque-applied-to-own-binders / data / other",
+   "status": "delivered",
+   "where": "OpaquePlaceholderCensus.lean (classes i, i', ii, iii; 63/1/6/21 of 91)"
+  },
+  {
+   "target": "for class (i): fail_if_success trivial examples per axiom; list structure fields defaulted to the placeholder",
+   "status": "delivered",
+   "where": "OpaquePlaceholderExamples.lean Part 1 (63 examples) and Part 2; CENSUS-FIELD / CENSUS-DEFAULTFN lines (10 fields, 9 defaulted, 8 inherited defaults)"
+  },
+  {
+   "target": "report the instrument's count, cross-checked with .axiom-stratification.json (91 axioms, 60 *.placeholder at HEAD)",
+   "status": "delivered",
+   "where": "CENSUS-SUMMARY: 91 = 91 (JSON) = 91 (allLiveAxiomItems); 60 JSON placeholders = class-(i) placeholders exactly; class (i) = 63 = 60 + 3"
+  }
+ ],
+ "limitations": [
+  "Consistency and 'no content as typed' are meta-level arguments (README section 'What follows at the meta level'), resting on the standard reading of Lean opaques as typed atoms; they are not formalized. The kernel checks are: per-axiom rejection of fun xs => True.intro (type mismatch) and failure of intros; exact trivial, the 64 model theorems, the 5 joint-model theorems, the locality scan, and the controls.",
+  "Relative consistency is relative to the 23 remaining project axioms plus the 32 native_decide auxiliaries; their own consistency is not examined here.",
+  "Non-provability of each placeholder without itself is shown only against two closing scripts and one kernel term, not in general; the general argument (constant-False reading) assumes each binder telescope has an instance, which is not checked.",
+  "The reader/locality scan is a syntactic dependency closure (types of all constants, values of definitions, constructors of inductives); it deliberately does not follow opaque or theorem values. It is specific to the environment at base d1e7780fc.",
+  "The class-(i) test compares term arguments with the binders; universe arguments are not compared.",
+  "Whether an intended (non-opaque) reading of any placeholder keeps its axiom true is not examined.",
+  "joint.gribov_admissible_false carries LieAlgValued1FormIsSmooth.placeholder through constants in its statement (the gauge-slice notion is built from connections defaulting to it); it is not pure-kernel, and the claim that the joint model holds under any reading of that opaque is the parametricity argument in the README, not a kernel statement.",
+  "Both Lean files import PhysProof whole, hence AxiomCarriers and AssertNativeCount transitively; neither imports them directly; harmless for META files outside the build."
+ ],
+ "uncertainty": "Low for the counts and kernel checks (each run is deterministic and the file throws on any failed check). Moderate for the meta-level consistency/conservativity reading: it is standard, but the semantics of opaque constants in Lean's kernel metatheory is assumed, not proved here. The decision link to s918-node-trust-kernel-census is the worker's judgement.",
+ "process_notes": [
+  "A first version of control C2d passed on a 'declaration has metavariables' kernel rejection (the control term was not instantiated). Fixed: control terms are instantiated and refused if they still hold metavariables, and every kernel rejection, in the controls and in all 64 census rows, must be a type mismatch.",
+  "A first version required each model theorem to have no axioms at all; 7 model statements mention Mathlib structures whose definitions use the standard three. The check now admits exactly propext, Classical.choice and Quot.sound.",
+  "The first full pass timed out at 500000 heartbeats in a MetaM forallTelescope over every projection; replaced by a syntactic head scan, and the one census command runs with maxHeartbeats 4000000 (set_option ... in)."
+ ],
+ "events_emitted": 9
+}
