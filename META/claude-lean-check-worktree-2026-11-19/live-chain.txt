@@ -1,0 +1,44 @@
+# Live run of scripts/lean-check-worktree.sh with real Lean 4.36.0-rc2 against the main checkout's build
+# (HEAD dbdf44b2b, PhysProof.olean mtime 2026-11-18 23:08:11.706144418 -0700).
+# <S> is a scratch directory holding a copy of lakefile.toml, lean-toolchain and lake-manifest.json
+# and the two fixture files of tests/test-lean-check-worktree.py LiveLeanTests (B imports A; B line 6 has 101 characters).
+# Slots: the loop's shared semaphore directory (LEAN_CHECK_SLOT_DIR).
+
+$ bash scripts/lean-check-worktree.sh --worktree <S>/wt --build-root /home/mischa/projects/PhysProof --overlay-root <S>/overlays PhysProof/LeanCheckWorktreeLiveB.lean    # B without A's olean
+PhysProof/LeanCheckWorktreeLiveB.lean:1:0: error: object file '/home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof/LeanCheckWorktreeLiveA.olean' of module PhysProof.LeanCheckWorktreeLiveA does not exist
+exit 1
+
+$ bash scripts/lean-check-worktree.sh --worktree <S>/wt --build-root /home/mischa/projects/PhysProof --overlay-root <S>/overlays --olean PhysProof/LeanCheckWorktreeLiveA.lean    # A with --olean
+lean-check-worktree: created the overlay <S>/overlays/wt-91e55c7ed426
+PhysProof/LeanCheckWorktreeLiveA.lean:3:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `def leanCheckWorktreeLiveA : Nat :=
+  1`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+lean-check-worktree: wrote PhysProof/LeanCheckWorktreeLiveA.olean into the overlay <S>/overlays/wt-91e55c7ed426
+exit 0
+
+$ bash scripts/lean-check-worktree.sh --worktree <S>/wt --build-root /home/mischa/projects/PhysProof --overlay-root <S>/overlays PhysProof/LeanCheckWorktreeLiveB.lean    # B through the overlay
+PhysProof/LeanCheckWorktreeLiveB.lean:3:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `theorem leanCheckWorktreeLiveB : leanCheckWorktreeLiveA = 1 :=
+  rfl`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+PhysProof/LeanCheckWorktreeLiveB.lean:6:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+exit 0
+
+$ (worktree lakefile.toml without the weak.linter.mathlibStandardSet line) bash scripts/lean-check-worktree.sh ... PhysProof/LeanCheckWorktreeLiveB.lean
+lean-check-worktree: options mismatch: the worktree's lakefile.toml gives -Dpp.unicode.fun=true -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxHeartbeats=500000; the build root's gives -Dpp.unicode.fun=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true -DmaxSynthPendingDepth=3 -DmaxHeartbeats=500000
+exit 2
+
+$ (worktree lean-toolchain set to leanprover/lean4:v4.35.0) bash scripts/lean-check-worktree.sh ... PhysProof/LeanCheckWorktreeLiveB.lean
+lean-check-worktree: toolchain mismatch: the worktree pins 'leanprover/lean4:v4.35.0', the build root 'leanprover/lean4:v4.36.0-rc2'; the build root's oleans cannot check this branch
+exit 2

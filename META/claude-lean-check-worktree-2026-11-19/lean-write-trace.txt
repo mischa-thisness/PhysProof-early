@@ -1,0 +1,95 @@
+# How Lean 4.36.0-rc2 writes its -o and -i outputs (session 1062, repair round)
+# An LD_PRELOAD shim (source at the end) logs fopen/open/rename/unlink on paths under out/.
+# Run from the worktree's untracked .scratch-work/atomic directory, with lean from elan.
+
+$ lean --version
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+
+## 1. a plain file: the olean goes to <out>.tmp.<pid> and is renamed; the ilean is opened in place
+$ cat LcwAtomic.lean
+def lcwAtomicValue : Nat := 42
+
+theorem lcwAtomicValue_eq : lcwAtomicValue = 42 := rfl
+$ LD_PRELOAD=shim.so lean -o out/LcwAtomic.olean -i out/LcwAtomic.ilean LcwAtomic.lean
+SHIM fopen out/LcwAtomic.olean.tmp.<pid> -> wb
+SHIM rename out/LcwAtomic.olean.tmp.<pid> -> out/LcwAtomic.olean
+SHIM open out/LcwAtomic.ilean -> flags=0x80241 TRUNC CREAT
+exit 0
+
+## 2. both outputs are links to files holding ORIGINAL
+SHIM fopen out/LcwAtomic.olean.tmp.<pid> -> wb
+SHIM rename out/LcwAtomic.olean.tmp.<pid> -> out/LcwAtomic.olean
+SHIM open out/LcwAtomic.ilean -> flags=0x80241 TRUNC CREAT
+exit 0
+out/LcwAtomic.olean: regular file, 5928 bytes
+out/LcwAtomic.ilean: symbolic link -> ../tgt/ilean
+tgt/olean now: ORIGINAL   (untouched: lean renamed over the link)
+tgt/ilean now starts: {"decls":{"lcwAtomicValue":[0,   (overwritten: lean wrote through the link)
+
+## 3. a failed compile over an existing olean and ilean holding OLD
+$ cat LcwBroken.lean
+def lcwBroken : Nat := "not a nat"
+LcwBroken.lean:1:23: error: Type mismatch
+  "not a nat"
+exit 1
+out/LcwBroken.olean: OLD; out/LcwBroken.ilean: OLD   (nothing written)
+
+## 4. a module-system file: five parts, each to <part>.tmp.<pid> and renamed one by one
+$ cat LcwModule.lean
+module
+
+public def lcwModValue : Nat := 7
+SHIM fopen out/LcwModule.olean.tmp.<pid> -> wb
+SHIM rename out/LcwModule.olean.tmp.<pid> -> out/LcwModule.olean
+SHIM fopen out/LcwModule.olean.server.tmp.<pid> -> wb
+SHIM rename out/LcwModule.olean.server.tmp.<pid> -> out/LcwModule.olean.server
+SHIM fopen out/LcwModule.olean.private.tmp.<pid> -> wb
+SHIM rename out/LcwModule.olean.private.tmp.<pid> -> out/LcwModule.olean.private
+SHIM fopen out/LcwModule.ir.sig.tmp.<pid> -> wb
+SHIM rename out/LcwModule.ir.sig.tmp.<pid> -> out/LcwModule.ir.sig
+SHIM fopen out/LcwModule.ir.tmp.<pid> -> wb
+SHIM rename out/LcwModule.ir.tmp.<pid> -> out/LcwModule.ir
+SHIM open out/LcwModule.ilean -> flags=0x80241 TRUNC CREAT
+exit 0
+
+## 5. a read-only directory holding a writable olean
+failed to write 'ro/LcwAtomic.olean': failed to create file
+exit 1
+ro/LcwAtomic.olean: OLD   (lean makes a new entry; it does not truncate in place)
+
+## shim.c
+#define _GNU_SOURCE
+#include <dlfcn.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdarg.h>
+#include <fcntl.h>
+#include <unistd.h>
+static void logit(const char *what, const char *a, const char *b) {
+    if (!a) return;
+    if (!strstr(a, "out/") && !(b && strstr(b, "out/"))) return;
+    char buf[1024];
+    int n = snprintf(buf, sizeof buf, "SHIM %s %s%s%s\n", what, a, b ? " -> " : "", b ? b : "");
+    write(2, buf, n);
+}
+int rename(const char *o, const char *n) { logit("rename", o, n);
+  int (*f)(const char*, const char*) = dlsym(RTLD_NEXT, "rename"); return f(o, n); }
+int renameat(int d1, const char *o, int d2, const char *n) { logit("renameat", o, n);
+  int (*f)(int,const char*,int,const char*) = dlsym(RTLD_NEXT, "renameat"); return f(d1,o,d2,n); }
+int renameat2(int d1, const char *o, int d2, const char *n, unsigned fl) { logit("renameat2", o, n);
+  int (*f)(int,const char*,int,const char*,unsigned) = dlsym(RTLD_NEXT, "renameat2"); return f(d1,o,d2,n,fl); }
+FILE *fopen(const char *p, const char *m) { logit("fopen", p, m);
+  FILE *(*f)(const char*, const char*) = dlsym(RTLD_NEXT, "fopen"); return f(p, m); }
+FILE *fopen64(const char *p, const char *m) { logit("fopen64", p, m);
+  FILE *(*f)(const char*, const char*) = dlsym(RTLD_NEXT, "fopen64"); return f(p, m); }
+int open(const char *p, int fl, ...) { va_list ap; va_start(ap, fl); int mode = va_arg(ap, int); va_end(ap);
+  char fb[64]; snprintf(fb, sizeof fb, "flags=0x%x%s%s%s", fl, (fl&O_TRUNC)?" TRUNC":"", (fl&O_CREAT)?" CREAT":"", (fl&O_NOFOLLOW)?" NOFOLLOW":""); logit("open", p, fb);
+  int (*f)(const char*, int, ...) = dlsym(RTLD_NEXT, "open"); return f(p, fl, mode); }
+int open64(const char *p, int fl, ...) { va_list ap; va_start(ap, fl); int mode = va_arg(ap, int); va_end(ap);
+  logit("open64", p, (fl & (O_WRONLY|O_RDWR)) ? "w" : "r");
+  int (*f)(const char*, int, ...) = dlsym(RTLD_NEXT, "open64"); return f(p, fl, mode); }
+int openat(int d, const char *p, int fl, ...) { va_list ap; va_start(ap, fl); int mode = va_arg(ap, int); va_end(ap);
+  logit("openat", p, (fl & (O_WRONLY|O_RDWR)) ? "w" : "r");
+  int (*f)(int, const char*, int, ...) = dlsym(RTLD_NEXT, "openat"); return f(d, p, fl, mode); }
+int unlink(const char *p) { logit("unlink", p, 0);
+  int (*f)(const char*) = dlsym(RTLD_NEXT, "unlink"); return f(p); }
