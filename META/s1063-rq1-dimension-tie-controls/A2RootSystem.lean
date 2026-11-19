@@ -190,6 +190,11 @@ example : A2.roots.card = (DynkinType.A 2 (by norm_num)).dim -
 #check @A2_irreducible
 #check @hasDynkinType_A2
 
+assert_pure_kernel V
+assert_pure_kernel s3
+assert_pure_kernel a
+assert_pure_kernel b
+assert_pure_kernel rootSet
 assert_pure_kernel s3_pos
 assert_pure_kernel s3_mul
 assert_pure_kernel inner_aa

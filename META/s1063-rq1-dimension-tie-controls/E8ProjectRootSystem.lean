@@ -196,6 +196,7 @@ example : inner ℝ (emb (E8SimpleRootGeometry.roots 3)) (emb (E8SimpleRootGeome
 #check @E8_irreducible
 #check @hasDynkinType_E8
 
+assert_pure_kernel V8
 assert_pure_kernel emb
 assert_pure_kernel emb_apply
 assert_pure_kernel rootSet

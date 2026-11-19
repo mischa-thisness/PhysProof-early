@@ -565,6 +565,11 @@ example : killingForm ℝ (SpecialUnitaryRealKilling.suLie 2) SpecialUnitaryReal
 
 /-! ### Guards -/
 
+assert_pure_kernel A1Roots.e1
+assert_pure_kernel A1Roots.e1_ne_zero
+assert_pure_kernel A1Roots.inner_e1
+assert_pure_kernel A1Roots.e1_ne_neg
+assert_pure_kernel A1Roots.eq_smul_e1
 assert_pure_kernel A1Roots.A1
 assert_pure_kernel A1Roots.A1_irreducible
 assert_pure_kernel A1Roots.A1_card
