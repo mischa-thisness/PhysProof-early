@@ -1,0 +1,100 @@
+{
+ "id": "fourier-transform",
+ "title": "Fourier transform (2π convention) and Fourier series",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "Fourier analysis",
+  "Fourier coefficients",
+  "Fourier integral",
+  "inverse Fourier transform"
+ ],
+ "match_terms": [
+  "Fourier transform",
+  "Fourier transforms",
+  "Fourier series",
+  "Riemann–Lebesgue lemma"
+ ],
+ "code_terms": [
+  "fourierIntegral",
+  "fourierInv",
+  "fourierCoeff"
+ ],
+ "html": "<p class=\"entry-definition\">The <strong>Fourier transform</strong> splits a function into plane waves. In the ordinary-frequency convention $\\hat f(\\xi)=\\int f(x)\\,e^{-2\\pi i\\langle x,\\xi\\rangle}dx$, with the opposite sign in the inverse and no prefactors, so $\\xi$ counts cycles per unit; angular conventions put $\\omega=2\\pi\\xi$. A <strong>Fourier series</strong> is the periodic analogue, with coefficients $\\int_0^1e^{-2\\pi ikt}f(t)\\,dt$. The <strong>Riemann–Lebesgue lemma</strong> says $\\hat f(\\xi)\\to0$ as $|\\xi|\\to\\infty$ for integrable $f$, with no rate.</p>\n<p class=\"entry-scope\">Mathlib’s transform uses this convention; on the free scalar field its $2\\pi$ sets mass units. On the mass shell, time shifts by $t$ multiply inverse transforms of <a href=\"#schwartz-space\">Schwartz</a> test functions by $e^{2\\pi it\\omega_p}$ (<code>massShellRestrictionFn_timeTranslation</code>), so one-particle energy is $2\\pi\\omega_p\\ge2\\pi m$, and the allowed <a href=\"#mass-gap\">gap</a> and commutation-clustering rates are exactly $0&lt;\\Delta\\le2\\pi m$ (<code>freeWightman_hasMassGap_iff</code>, <code>hasCommutationClustering_iff</code>). <code>momentumOperator</code>, built from Mathlib’s $L^2$ Fourier isometry, is momentum at $\\hbar=1/2\\pi$.</p>\n<p class=\"entry-scope\">Some docstrings’ Fourier transforms are angular: <a href=\"#characteristic-function\">characteristic functions</a> (<code>charFn_eq_of_extends</code>) use $e^{+i\\langle x,\\xi\\rangle}$. <code>kernel_fourier</code> takes a Gaussian of variance $2\\varepsilon$ to $e^{-4\\pi^2\\varepsilon\\xi^2}$, not the angular $e^{-\\varepsilon\\xi^2}$ (<code>kernel_fourier_angular</code>). <code>coefficient_eq_fourierCoeff</code> and <code>tendsto_inner_phaseL2_atTop</code> use Mathlib’s circle coefficients and Riemann–Lebesgue.</p>\n<!--P:fourier-transform--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A chord heard as separate notes: the transform says how much of each pure tone is present. Measuring pitch in cycles per second instead of radians per second is the 2π convention, so any rate read off a phase gains a factor 2π when it is converted into the angular units of a Hamiltonian. The picture leaves out convergence, the L² extension and the choice of sign. Fidelity: 80/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>ScalarMassShell.lean</code>, <code>WightmanFreeRealization.lean</code>, <code>Commutation.lean</code>, <code>MomentumOperatorSpectrum.lean</code>, <code>GaussianTimeLocalization.lean</code>, <code>UniformStripFourierExtension.lean</code>, <code>WeightedPhaseWeakMixing.lean</code>, <code>Cylindrical.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/FourierTransform.lean\" target=\"_blank\" rel=\"noopener\">Mathlib FourierTransform.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Fourier_transform\" target=\"_blank\" rel=\"noopener\">Fourier transform</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+  "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+  "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+  "PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean",
+  "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+  "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+  "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean",
+  "PhysProof/Analysis/Measure/Cylindrical.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-19",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+ },
+ "review": {
+  "date": "2026-11-19",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+  "sources": [
+   "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+   "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+   "PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean",
+   "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+   "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+   "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean",
+   "PhysProof/Analysis/Measure/Cylindrical.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/FourierTransform.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/RiemannLebesgueLemma.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/AddCircle.lean",
+   "https://en.wikipedia.org/wiki/Fourier_transform",
+   "https://en.wikipedia.org/wiki/Riemann%E2%80%93Lebesgue_lemma"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-19 (UTC) for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "cac688f3b7575c46c6bf261dcac00c64a35b1c7fbe8a1676dea85826dacbcbeb",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/reviews/fourier-transform.json",
+   "sha256": "8218ba2c68a5072381722220458be852fa6d4ef19dbeab4fa4b9552ac14b70de"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+    "sha256": "1c39a5f948ca097d8fa9492544a12603f25eb24dfe3bd3ba10d851065f0675e1"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+    "sha256": "7a46b2829fbab6d103f845b97a68fbd26d4b72845d5bae0dac636357d92ff0a4"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+    "sha256": "e0fb262da5aa55a30e324f9266eda831c5e7b49052e05d3c8cb1681f02f8b025"
+   },
+   {
+    "path": "PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean",
+    "sha256": "69cb7b96bd487a1dc2c94d84c510649d0d3853598288e0e9a4c780510b604189"
+   },
+   {
+    "path": "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+    "sha256": "6febcca9bec6dd5d8f9490c8f05cfc135111b3844adb7699533ec3a53c95b802"
+   },
+   {
+    "path": "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+    "sha256": "d696dcf2dfed2a7f0e85e15bd3a29a5efc22eeca9ef6054294e8a36b22cef1c6"
+   },
+   {
+    "path": "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean",
+    "sha256": "f8079162680a53f56ecf16806cb887f573e70ffb67bbed085d84eab22bad51e1"
+   },
+   {
+    "path": "PhysProof/Analysis/Measure/Cylindrical.lean",
+    "sha256": "aece3ec3972c4cfb7cd467de07dd8eb17f7e6335e9083b128196a232d5cb60fd"
+   }
+  ]
+ }
+}

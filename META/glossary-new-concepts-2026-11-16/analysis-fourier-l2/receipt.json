@@ -1,0 +1,470 @@
+{
+ "task": "claude-gloss-new-analysis-fourier-l2-2026-11-16",
+ "item": "gloss-new-analysis-fourier-l2",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/gloss-new-analysis-fourier-l2-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "new glossary entries (JSON only; no Lean)",
+ "premise_verification": {
+  "ids_and_terms_absent_at_base": "Confirmed: glossary-entries.json at d1e7780fc has 637 entries; none has id fourier-transform, l2-function-space or strong-operator-topology, and no id/title/alias/match/code term contains Fourier, Riemann-Lebesgue, square-integrable, L², or 'strong operator' (only lp-space owns 'ℓ² space'; one-parameter-unitary-group owns 'strongly continuous unitary group').",
+  "html_mentions_at_base": "pvm and projection-valued-measure-form use 'strong operator topology' without a defining entry; free-field mentions that a Fourier convention can insert 2π factors; transfer-matrix mentions 'L² quotient'; schwartz-space says the Fourier transform maps S onto itself.",
+  "evidence_file": "META/glossary-module-review-2026-11-15/analysis-misc.json (main checkout) proposes l2-function-space, fourier-transform (high) and strong-operator-topology (medium) with these needed_by modules; read and confirmed.",
+  "two_pi_premise": "The '2πm thresholds' premise is correct and is a unit effect of Mathlib's convention: massShellRestrictionFn_timeTranslation gives the phase e^{2πitω_p}; freeWightman_hasMassGap_iff and hasCommutationClustering_iff both state 0 < Δ ≤ 2πm; FreeScalarSchwartzTie's header names Mathlib's 2π normalization as the reason.",
+  "scout_claim_corrected": "The item's target list put 'L² space' among the L² match terms. That term is kept only as a search alias (see discoveries): as a match term it shares the NFKC label 'l2 space' with lp-space's 'ℓ² space' in scripts/check-glossary-semantic.py.",
+  "module_count": "The item says 'about 34 modules'. Lexical Lean markers at base (validator, advisory) give 38 modules for Fourier, 66 for L² (Lp ℂ 2 / Lp ℝ 2 / →₂[ / L²( / L2Space) and 39 for strong convergence words; corpus (journal/docs/papers) mentions of the match terms: 70, 26, 9."
+ },
+ "summary": {
+  "new_concepts": 3,
+  "entry_fragments": 3,
+  "v2_review_receipts": 3,
+  "match_terms_added": 9,
+  "code_terms_added": 3,
+  "local_source_files_reviewed": 12,
+  "external_pages_fetched": 10,
+  "claim_anchors": 27,
+  "validation_checks_passed": 17,
+  "validation_checks_total": 17,
+  "mutation_controls_rejected": 23,
+  "mutation_controls_total": 23,
+  "existing_entries_at_base": 637,
+  "entries_after_insertion": 640,
+  "popup_chars_new_entries": {
+   "fourier-transform": 1716,
+   "l2-function-space": 1331,
+   "strong-operator-topology": 1444
+  },
+  "popup_chars_base_catalogue": {
+   "median": 531,
+   "p99": 1500,
+   "max": 1720
+  },
+  "corpus_reach": {
+   "fourier-transform": 70,
+   "l2-function-space": 26,
+   "strong-operator-topology": 9
+  },
+  "module_reach_at_base": {
+   "fourier-transform": 38,
+   "l2-function-space": 66,
+   "strong-operator-topology": 39
+  }
+ },
+ "entries": [
+  {
+   "id": "fourier-transform",
+   "title": "Fourier transform (2π convention) and Fourier series",
+   "category": "sec-math",
+   "match_terms": [
+    "Fourier transform",
+    "Fourier transforms",
+    "Fourier series",
+    "Riemann–Lebesgue lemma"
+   ],
+   "code_terms": [
+    "fourierIntegral",
+    "fourierInv",
+    "fourierCoeff"
+   ],
+   "aliases": [
+    "Fourier analysis",
+    "Fourier coefficients",
+    "Fourier integral",
+    "inverse Fourier transform"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/entries/fourier-transform.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/reviews/fourier-transform.json",
+   "review_receipt_sha256": "8218ba2c68a5072381722220458be852fa6d4ef19dbeab4fa4b9552ac14b70de",
+   "content_sha256": "cac688f3b7575c46c6bf261dcac00c64a35b1c7fbe8a1676dea85826dacbcbeb",
+   "local_sources": [
+    "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+    "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+    "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+    "PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean",
+    "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
+    "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean",
+    "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean",
+    "PhysProof/Analysis/Measure/Cylindrical.lean"
+   ],
+   "external_sources": [
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/FourierTransform.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/RiemannLebesgueLemma.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Fourier/AddCircle.lean",
+    "https://en.wikipedia.org/wiki/Fourier_transform",
+    "https://en.wikipedia.org/wiki/Riemann%E2%80%93Lebesgue_lemma"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1716
+  },
+  {
+   "id": "l2-function-space",
+   "title": "L²(μ) space (square-integrable functions)",
+   "category": "sec-math",
+   "match_terms": [
+    "L²(μ)",
+    "square-integrable function",
+    "square-integrable functions"
+   ],
+   "code_terms": [],
+   "aliases": [
+    "L² space",
+    "L2 space",
+    "Lebesgue space L²",
+    "Lp ℂ 2 μ",
+    "square-integrable"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/entries/l2-function-space.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/reviews/l2-function-space.json",
+   "review_receipt_sha256": "64f85591146225f5e565bbd6a66be68e42030508e85edb930e9cb920e6f15969",
+   "content_sha256": "e9eef0a283e367c8d61750746e2535cb0f176d267ddf6b110f7d8729dbf1f0f5",
+   "local_sources": [
+    "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean",
+    "PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.lean",
+    "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean"
+   ],
+   "external_sources": [
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/MeasureTheory/Function/L2Space.lean",
+    "https://en.wikipedia.org/wiki/Lp_space"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1331
+  },
+  {
+   "id": "strong-operator-topology",
+   "title": "Strong operator topology (strong convergence of operators)",
+   "category": "sec-math",
+   "match_terms": [
+    "strong operator topology",
+    "strong operator convergence"
+   ],
+   "code_terms": [],
+   "aliases": [
+    "SOT",
+    "pointwise convergence of operators",
+    "strong convergence"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/entries/strong-operator-topology.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/reviews/strong-operator-topology.json",
+   "review_receipt_sha256": "46c452a239b49d9cd43e2368ad0e0a1b5fab01b807185e68e273cfa71eacf8cc",
+   "content_sha256": "12609612fb65466f118871a0730358e3a200ed1c0f770bd35e1cc5335ad64728",
+   "local_sources": [
+    "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean",
+    "PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.lean",
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+    "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean"
+   ],
+   "external_sources": [
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Algebra/Module/Spaces/PointwiseConvergenceCLM.lean",
+    "https://en.wikipedia.org/wiki/Strong_operator_topology"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1444
+  }
+ ],
+ "integration": {
+  "steps": [
+   "Insert the three objects from entries/*.json into dashboard/src/data/glossary-entries.json unchanged (any position; all are category sec-math). Their review blocks carry schema_version 2, content_sha256, the receipt path and sha256, and source_snapshots.",
+   "Run python3 scripts/build-glossary.py, python3 scripts/check-glossary-coverage.py --gate, python3 scripts/check-glossary-semantic.py and make glossary-test after the dashboard build."
+  ],
+  "do_not_edit": "Do not edit reviews/*.json: their sha256 is bound into each entry. Changing an entry's wording or match terms marks its review stale (by design).",
+  "cross_links": "The fragments link only to existing entry ids (schwartz-space, characteristic-function, mass-gap, hilbert-space, lp-space, measure-theory, orthogonal-projection, diagonal-operator, one-parameter-unitary-group, pvm, bounded-unbounded-operator, filter-tendsto), not to each other, so any subset can be inserted (validator check links-existing-only and its subset mutant).",
+  "optional_followups_outside_this_claim": [
+   "scripts/check-glossary-semantic.py normalized_label uses NFKC, folding ℓ² and L² (and other superscripts) to ASCII. Switching to NFC (as the browser matcher and check-glossary-coverage.normalize_term do) would let 'L² space'/'L² spaces' become match terms of l2-function-space; that would change the entry fingerprint and need a new review receipt.",
+   "The pvm and one-parameter-unitary-group entries could link their 'strong operator topology' phrase to #strong-operator-topology; that edits existing entries and their reviews, so it is left to the integrator.",
+   "glossary-coverage.json module concept links for the needed_by modules (analysis-misc.json) can name these ids; not written here (outside owned path)."
+  ],
+  "sibling_check": {
+   "checked_on": "2026-11-19 UTC, read-only (repair-round rerun)",
+   "static_targets": "ids and named terms of the eight other wave-2 gloss-new packages from the loop task list (relativistic-kinematics, quantum-measurement, entangled-states, topological-groups, clifford-spin-orthogonal, roots-cartan-simple, division-algebras, measure-operator): no id or term overlap.",
+   "sibling_fragments": "The validator globs PhysProof-worktrees/claude-gloss-new-*-2026-11-16/META/glossary-new-concepts-2026-11-16/*/entries/*.json and compares each fragment's id, match_terms and code_terms with this package's. Repair-round run: 30 sibling fragments from 8 packages (clifford-spin-orthogonal, division-algebras, entangled-states, measure-operator, quantum-measurement, relativistic-kinematics, roots-cartan-simple, topological-groups), id hits 0, term hits 0 (validation.json, sibling-proposals). Correction: the first submission's receipt said no sibling had written a fragment; its own committed validation.json listed 19 fragments from 5 packages (clifford-spin-orthogonal, entangled-states, quantum-measurement, relativistic-kinematics, topological-groups) with zero hits, so the conclusion stood but the stated evidence was wrong. Siblings keep writing; re-run validate-fragments.py --siblings at integration.",
+   "near_neighbours": "relativistic-kinematics proposes mass-shell and spectrum-condition; this package's Fourier entry mentions 'mass shell' in prose only and claims no such term."
+  }
+ },
+ "checks": [
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/author-entries.py",
+   "exit_code": 0,
+   "output_tail": "fourier-transform cac688f3b757 8218ba2c68a5\nl2-function-space e9eef0a283e3 64f855911462\nstrong-operator-topology 12609612fb65 46c452a239b4"
+  },
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/validate-fragments.py --main /home/mischa/projects/PhysProof --siblings /home/mischa/projects/PhysProof-worktrees",
+   "exit_code": 0,
+   "output_tail": "{\"failures\": [], \"checks\": {\"ids-are-new\": true, \"match-term-collisions\": true, \"sibling-proposals\": true, \"audit-entries-introduced-errors\": true, \"fragments-count-as-evidence-bound\": true, \"review-freshness\": true, \"snapshots-equal-base\": true, \"popup-definition\": true, \"popup-length-within-base-range\": true, \"definition-paragraph-conceptual\": true, \"semantic-links\": true, \"semantic-label-conflation\": true, \"links-existing-only\": true, \"code-names-declared\": true, \"prose-module-mentions-bound\": true, \"claim-anchors\": true, \"mutation-controls-all-rejected\": true}, \"controls_rejected\": \"23/23\", \"corpus_reach\": {\"fourier-transform\": 70, \"l2-function-space\": 26, \"strong-operator-topology\": 9}, \"module_reach\": {\"fourier-transform\": 38, \"l2-function-space\": 66, \"strong-operator-topology\": 39}}"
+  },
+  {
+   "command": "python3 scripts/check-glossary-semantic.py --self-test",
+   "exit_code": 0,
+   "output_tail": "SELF-TEST: 8 fixtures PASS"
+  },
+  {
+   "command": "premise check: git show d1e7780fc:dashboard/src/data/glossary-entries.json; grep of id/title/aliases/match_terms/code_terms for fourier|riemann-lebesgue|square-integr|L²|L2|Lp|strong operator|plancherel|parseval",
+   "exit_code": 0,
+   "output_tail": "637 entries; matches only lp-space ('ℓ² space'), one-parameter-unitary-group ('strongly continuous unitary group'), diagonal-operator ('multiplication operator'); none of the three ids exists."
+  },
+  {
+   "command": "grep -rn 'fourierTransformₗᵢ' PhysProof  (refutes a draft sentence 'no L² Fourier transform is used')",
+   "exit_code": 0,
+   "output_tail": "PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean:106 conjugate (Lp.fourierTransformₗᵢ ℝ ℂ).symm positionOperator; PhysProof/Physics/Quantum/FreeKineticCore.lean:26,28,45"
+  },
+  {
+   "command": "grep -rn 'PointwiseConvergenceCLM|→Lₚₜ|→SLₚₜ' PhysProof",
+   "exit_code": 0,
+   "output_tail": "only PhysProof/Analysis/Distribution/TemperedDistribution.lean:176,350,368 (docstrings about Mathlib's TemperedDistribution); the SOT entry asserts no negative about this"
+  },
+  {
+   "command": "per-term corpus reach (check-glossary-coverage.corpus_report on main, one term at a time)",
+   "exit_code": 0,
+   "output_tail": "Fourier transform 62; Fourier transforms 8; Fourier series 0; Riemann–Lebesgue lemma 0; L² space 1; L² spaces 0; L²(μ) 21; square-integrable function 0; square-integrable functions 5; strong operator topology 8; strong operator convergence 1"
+  },
+  {
+   "command": "git show e844da3bc^ / e844da3bc :PhysProof/Physics/QFT/FreeField/ScalarField.lean | grep -A3 'def massShellRestrictionFn'",
+   "exit_code": 0,
+   "output_tail": "parent: fun p => FourierTransform.fourier (toComplexSchwartz f) (massShellEmbed m hm p); e844da3bc: fun p => FourierTransform.fourierInv (toComplexSchwartz f) (massShellEmbed m hm p)  (data for the historical control)"
+  },
+  {
+   "command": "git grep -n -E 'Fourier transform' d1e7780fc -- PhysProof/Analysis/Measure/Cylindrical.lean PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean  (repair round: angular integrals called Fourier transforms in-tree)",
+   "exit_code": 0,
+   "output_tail": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:899:/-- **Characteristic function of the reweighted measure.** The Fourier transform of\nPhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:941:/-- **Characteristic function of the translated measure.** The Fourier transform of\nPhysProof/Analysis/Measure/Cylindrical.lean:126:at `f : E` equals the Fourier transform `∫ ω, exp(ω(f) · i) dν(ω)`. -/"
+  }
+ ],
+ "axioms": {},
+ "declarations": [],
+ "root_import": null,
+ "controls": [
+  {
+   "name": "collision-mutant: add 'ℓ² space' to l2-function-space (owned by lp-space)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"ambiguous-match-term\", \"term\": \"l2-function-space, lp-space\", \"detail\": \"ℓ² space\"}]"
+  },
+  {
+   "name": "collision-mutant: add 'strongly continuous unitary group' to strong-operator-topology",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"ambiguous-match-term\", \"term\": \"one-parameter-unitary-group, strong-operator-topology\", \"detail\": \"strongly continuous unitary group\"}]"
+  },
+  {
+   "name": "short-term-mutant: add bare 'L2' to l2-function-space",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"short-match-term\", \"term\": \"l2-function-space\", \"detail\": \"L2\"}]"
+  },
+  {
+   "name": "wording-mutant: drop the 2π from the Fourier kernel after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
+  },
+  {
+   "name": "matching-mutant: add 'Lp space' to l2-function-space after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
+  },
+  {
+   "name": "receipt-tamper-mutant: L² receipt disposition edited after hashing (clean copy first)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"clean_copy\": {\"bound\": true, \"errors\": [], \"stale\": []}, \"tampered\": [\"authored review receipt changed\", \"source snapshot differs from authored evidence: PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean\", \"source snapshot differs from authored evidence: PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.lean\", \"source snapshot differs from authored evidence: PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean\", \"source snapshots must cover every authored local source\", \"review source lacks authored evidence: PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL"
+  },
+  {
+   "name": "source-drift-mutant: append a line to ScalarMassShell.lean (shared by two entries)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"fourier-transform\": [\"source changed: PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean\"], \"l2-function-space\": [\"source changed: PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean\"]}"
+  },
+  {
+   "name": "convention-mutant: freeWightman_hasMassGap_iff with gap m instead of 2πm",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"ok\": false, \"missing\": [\"(freeWightman m hm).hasMassGap Δ ↔ 0 < Δ ∧ Δ ≤ 2 * Real.pi * m\"], \"forbidden\": [], \"changed\": true, \"rejected\": true}"
+  },
+  {
+   "name": "sign-mutant: massShellRestrictionFn using the forward transform",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"ok\": false, \"missing\": [\"FourierTransform.fourierInv (toComplexSchwartz f) (massShellEmbed m hm p)\"], \"forbidden\": [], \"changed\": true, \"rejected\": true}"
+  },
+  {
+   "name": "hypothesis-drop-mutant: remove the uniform bound from tendsto_exp_apply_of_uniform_bound",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"ok\": false, \"missing\": [\"(hbound : ∀ a, ‖T a‖ ≤ C)\"], \"forbidden\": [], \"changed\": true, \"rejected\": true}"
+  },
+  {
+   "name": "finite-measure-mutant: add [IsFiniteMeasure μ] to isometry_phaseL2",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"ok\": false, \"missing\": [], \"forbidden\": [\"IsFiniteMeasure\"], \"changed\": true, \"rejected\": true}"
+  },
+  {
+   "name": "historical control: inverse-transform anchor on ScalarField.lean before/after s919 (e844da3bc)",
+   "kind": "instrument validation on real prior data",
+   "expected": "rejected",
+   "observed": "rejected: {\"parent\": {\"ok\": false, \"missing\": [\"FourierTransform.fourierInv (toComplexSchwartz f) (massShellEmbed m hm p)\"], \"forbidden\": []}, \"e844da3bc\": {\"ok\": true, \"missing\": [], \"forbidden\": []}}"
+  },
+  {
+   "name": "unbound-mention-mutant: mention TransferMatrixL2 in the L² prose without binding it",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"l2-function-space\", \"mention\": \"TransferMatrixL2\", \"needs_bound_source_matching\": \"TransferMatrixL2\"}]"
+  },
+  {
+   "name": "semantic-mutant: 'Hilbert space' linked to #l2-function-space",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [[\"Hilbert space\", \"l2-function-space\", \"hilbert-space\", \"high\"]]"
+  },
+  {
+   "name": "conflation-mutant: restore 'L² space' as an L² match term (NFKC label of lp-space's 'ℓ² space')",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"l2-function-space\", \"value\": \"L² space\", \"nfkc_label\": \"l2 space\", \"existing\": [\"lp-space\"]}]"
+  },
+  {
+   "name": "subset-mutant: Fourier entry links to the sibling fragment #l2-function-space",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"fourier-transform\", \"href\": \"l2-function-space\"}]"
+  },
+  {
+   "name": "length-mutant: repeat one SOT scope paragraph (popup must exceed the base maximum)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"chars\": 1936, \"base_max\": 1720}"
+  },
+  {
+   "name": "markup-mutant: remove the L² entry-definition paragraph",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"definition-count\", \"term\": \"l2-function-space\", \"detail\": \"expected exactly one nonempty entry-definition paragraph\"}]"
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent kernel_fourier_cycles",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"fourier-transform\", \"name\": \"kernel_fourier_cycles\"}]"
+  },
+  {
+   "name": "field-not-declaration-mutant: cite the field strong_continuity as if it were a declaration",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"strong-operator-topology\", \"name\": \"strong_continuity\"}]"
+  },
+  {
+   "name": "overclaim-mutant: restore 'Mathlib’s version, which PhysProof uses' in the Fourier definition",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"fourier-transform\", \"found\": [\"PhysProof\"]}]"
+  },
+  {
+   "name": "doc-anchor-mutant: charFn_eq_of_extends docstring no longer says 'Fourier transform'",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"ok\": false, \"missing\": [\"equals the Fourier transform\"], \"forbidden\": [], \"changed\": true, \"rejected\": true}"
+  },
+  {
+   "name": "angular-mutant: charFn_eq_of_extends with a 2π (cycle) kernel instead of the angular one",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"ok\": false, \"missing\": [\"μ.charFn f = ∫ ω : WeakDual ℝ E, Complex.exp (↑(ω f) * Complex.I) ∂ν\"], \"forbidden\": [\"Real.pi\"], \"changed\": true, \"rejected\": true}"
+  }
+ ],
+ "discoveries": [
+  "Two glossary normalizers disagree. The browser matcher (createGlossaryMatcher) and check-glossary-coverage.normalize_term use NFC plus lowercase, so 'L² space' and lp-space's 'ℓ² space' are distinct; scripts/check-glossary-semantic.py normalized_label uses NFKC plus casefold, which folds both to 'l2 space'. As a match term, 'L² space' would therefore make the semantic linter accept a wrong-target link between lp-space and l2-function-space in either direction (validator instrument_observation_semantic_nfkc: findings [] for a 'ℓ² space' link to #l2-function-space). The pre-existing catalogue already has the one-sided version: a link labelled 'L² space' pointing to #lp-space passes. New validator check semantic-label-conflation guards this package.",
+  "Every 2πm in the free-field modules is one unit effect: Mathlib's e^{-2πi⟨x,ξ⟩} measures frequency in cycles, the mass-shell phase is e^{2πitω_p}, and the Stone generator (angular) is 2πω_p. The same convention makes momentumOperator the physicist's momentum at ħ = 1/2π (its own header says so) and turns the variance-2ε heat kernel's transform into e^{-4π²εξ²} instead of e^{-εξ²}.",
+  "A content-level check is possible without Lean: the claim anchors read the cited declaration's statement (to the first ':=' at bracket depth 0) and look for the exact Lean text the gloss paraphrases. Run on real history it rejects ScalarField.lean before the s919 sign repair (forward transform) and accepts it after, so a gloss sentence about the inverse-transform restriction would have been caught by the anchor, not only by a hash change.",
+  "The 2026-11-15 validator's 'code-names-resolve' accepted any mention of a name in the cited files; a field name or a word in a comment passed. This package's 'code-names-declared' requires a declaration (field-not-declaration mutant: 'strong_continuity' is now rejected).",
+  "A gloss has to be checked against counterexamples as well as against its sources. Every cited declaration supported 'PhysProof uses Mathlib's convention' where it was cited; the sentence was false only because of an uncited declaration (charFn_eq_of_extends) whose docstring uses the same words for the angular kernel. Claim anchors now read docstrings, so the counterexample the page names is itself anchored."
+ ],
+ "limitations": [
+  "Source review, not kernel replay: no Lean was compiled and no #print axioms was rerun (the item is JSON only). Statements about cited theorems rest on the BASE source text; their axiom closure was not rechecked.",
+  "External pages (four Wikipedia articles and six Mathlib files at the lake-manifest revision 9d581dfff2e4) were fetched on 2026-11-19 UTC through a summarizing fetch tool. Mathlib quotations were cross-checked against the local Mathlib checkout; Wikipedia text was not byte-compared. No DOI or arXiv identifier was written.",
+  "Two general-math statements on the pages are textbook facts verified by hand, not quoted from a fetched page: the ℓ² projections P_n (strong but not norm convergence; the SOT entry labels it as such) and 'the rationals form a null set' (L² example).",
+  "Deviation from the item's target list: 'L² space' and 'L² spaces' are search aliases, not match terms (NFKC conflation above). Reader popups therefore fire on 'L²(μ)' and 'square-integrable function(s)' only.",
+  "The Fourier popup is 1716 characters: within the catalogue maximum 1720 but above its 99th percentile 1500. To fit, the third 2πm instance (the matching Euclidean Yukawa mass, FreeScalarSchwartzTie.yukawaDispersion_two_pi_mul) and the two GaussianMeasure.lean angular 'Fourier transform' docstrings (charFun_withDensity, charFun_map_translate) are recorded in the review findings only and are not bound sources.",
+  "Validation ran the repository checkers on the base catalogue plus the fragments in the sparse worktree; the full build-glossary.py generation, make glossary-test and browser reader checks were not run (they write generated dashboard files outside the owned path).",
+  "Review snapshots bind twelve Lean files at d1e7780fc; any later edit to one of them marks the dependent entry's review stale (advisory), as designed. ScalarMassShell.lean is shared by two entries.",
+  "Module and corpus reach numbers are lexical counts, not a review of each module.",
+  "The first live-feed event (strategy) was sent with --plg-conf 4, read by emit.sh on a 0-100 scale (intended about 70), so it carries analogy_conf 4; it was not re-sent to avoid a duplicate. The 'struggle' event type is deprecated in emit.sh (SCHEMA_WARN) but was recorded.",
+  "The repair removed the 'a gap M needs m = M/2π' clause; no mechanical check guards prose arithmetic of that kind (claim anchors match cited Lean text only), so similar paraphrases rest on editorial review.",
+  "The page claims 'Some docstrings’ Fourier transforms are angular' (an existential, anchored on charFn_eq_of_extends); it does not survey every in-tree Fourier integral, and the module-reach marker counts do not separate the two conventions."
+ ],
+ "uncertainty": [
+  "Analogy fidelity scores (75-80/100) are editorial judgements.",
+  "'Mathlib gives continuous linear maps the operator-norm topology' holds for normed spaces (checked in the local Mathlib Analysis/Normed/Operator/Basic.lean, uniformity_eq_seminorm); for general topological vector spaces Mathlib's default is bounded convergence.",
+  "The phrase 'on the free scalar field its 2π sets mass units' summarizes three cited statements (the mass-shell phase and the two iff theorems); it is an editorial reading, not a theorem."
+ ],
+ "events_emitted": 13,
+ "files": [
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/author-entries.py",
+   "sha256": "a08d44e6fa9b6dcd1c0cbae50bcec42bfcbc8af89521b553edb4c25d9911ee51",
+   "lines": 459
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/entries/fourier-transform.json",
+   "sha256": "dc1012887da6529ef3f730f1b7fcd4b45b41ceb1bfe56ee9d44499edcebf564c",
+   "lines": 100
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/entries/l2-function-space.json",
+   "sha256": "06d93f6e9fa26578f8dae717b3a90ef49a9f76f86272a1b8b7fe3f3c2a79aa43",
+   "lines": 63
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/entries/strong-operator-topology.json",
+   "sha256": "97dc19b68dedf7f0a89a81cc7983042d15f88bfe326c95876415cbd7ba3ab8cb",
+   "lines": 65
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/reviews/fourier-transform.json",
+   "sha256": "8218ba2c68a5072381722220458be852fa6d4ef19dbeab4fa4b9552ac14b70de",
+   "lines": 155
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/reviews/l2-function-space.json",
+   "sha256": "64f85591146225f5e565bbd6a66be68e42030508e85edb930e9cb920e6f15969",
+   "lines": 91
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/reviews/strong-operator-topology.json",
+   "sha256": "46c452a239b49d9cd43e2368ad0e0a1b5fab01b807185e68e273cfa71eacf8cc",
+   "lines": 90
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/validate-fragments.py",
+   "sha256": "4e60c807a59753cee3d831f06f207a564226b0a87e91f536350f06eccae1463c",
+   "lines": 613
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/validation.json",
+   "sha256": "61ea3b6f5846a3488c8cec2dc6748bbc8ae44afed7013a0722b3d85ac514064a",
+   "lines": 808
+  }
+ ],
+ "repair_round": {
+  "date": "2026-11-19 UTC",
+  "trigger": "Independent verifiers (data lens) reported three minor issues against submitted head 080fa48f6.",
+  "findings_and_fixes": [
+   {
+    "finding": "The Fourier definition paragraph said 'Mathlib’s version, which PhysProof uses, is ...'. As a universal this is false: in-tree docstrings also call angular integrals Fourier transforms (Cylindrical.lean CylindricalMeasure.charFn_eq_of_extends; GaussianMeasure.lean GaussianMeasure.charFun_withDensity and charFun_map_translate) and kernel_fourier_angular integrates against exp(i ξ s). It also put a formalization claim in the definition paragraph, which every 2026-11-15 precedent fragment keeps conceptual (checked: 6 of 6 precedent definition paragraphs name no PhysProof object and contain no <code>).",
+    "fix": "The definition now states the ordinary-frequency convention as a convention and names no PhysProof object. The first scope paragraph opens 'Mathlib’s transform uses this convention; on the free scalar field its 2π sets mass units'. The second scope paragraph opens 'Some docstrings’ Fourier transforms are angular: characteristic functions (charFn_eq_of_extends) use e^{+i⟨x,ξ⟩}', linked to #characteristic-function. Cylindrical.lean is now a bound source (sha256 snapshot, two claim anchors: its docstring and its statement). GaussianMeasure.lean's two instances were verified at base but not bound, to keep the popup within the catalogue maximum.",
+    "guard": "New validator check definition-paragraph-conceptual; claim anchors may read a declaration's docstring ('doc' part). Controls: overclaim-mutant (restoring 'which PhysProof uses' is rejected), doc-anchor-mutant and angular-mutant (the counterexample's anchors fail if its docstring stops saying 'Fourier transform' or its kernel gains a 2π)."
+   },
+   {
+    "finding": "'a gap M needs m = M/2π' contradicted the iff stated just before it: freeWightman_hasMassGap_iff gives hasMassGap M for every M with 0 < M ≤ 2πm, so a gap M needs only m ≥ M/2π; equality holds only for the sharp gap.",
+    "fix": "Clause removed rather than restated, because the exact iff 0 < Δ ≤ 2πm that it paraphrased is on the page; the review findings record the removal. No statement was weakened: the page still states both iff theorems exactly.",
+    "guard": "None mechanical: the claim anchors check the cited Lean text, not arithmetic written in prose. Recorded as a limitation."
+   },
+   {
+    "finding": "receipt.integration.sibling_check.sibling_fragments said no sibling had written a fragment, while the committed validation.json listed 19 sibling fragments from 5 packages with zero hits.",
+    "fix": "sibling_fragments rewritten from the repair-round validation.json, with the correction stated."
+   }
+  ],
+  "popup": "Fourier popup 1714 -> 1716 characters (catalogue maximum 1720). To make room: the Fourier-series clause 'at period one' (the ∫_0^1 shows it), the Related line (its Schwartz-space and mass-gap links moved inline), and the inverse-sign formula (now 'the opposite sign in the inverse') were cut.",
+  "unchanged": "l2-function-space and strong-operator-topology fragments and review receipts are byte-identical to the submitted head (same content_sha256 and receipt sha256)."
+ }
+}

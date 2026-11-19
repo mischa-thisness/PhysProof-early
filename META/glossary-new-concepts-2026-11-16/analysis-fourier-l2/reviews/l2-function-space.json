@@ -1,0 +1,91 @@
+{
+ "id": "l2-function-space",
+ "entry": {
+  "id": "l2-function-space",
+  "title": "L²(μ) space (square-integrable functions)",
+  "category": {
+   "id": "sec-math",
+   "title": "Mathematical foundations"
+  },
+  "aliases": [
+   "L² space",
+   "L2 space",
+   "Lebesgue space L²",
+   "Lp ℂ 2 μ",
+   "square-integrable"
+  ],
+  "match_terms": [
+   "L²(μ)",
+   "square-integrable function",
+   "square-integrable functions"
+  ],
+  "html": "<p class=\"entry-definition\">For a measure $\\mu$, <strong>$L^2(\\mu)$</strong> consists of the measurable functions with $\\int|f|^2\\,d\\mu&lt;\\infty$, two functions being the same element when they agree $\\mu$-almost everywhere; without that identification $\\|f\\|_2=(\\int|f|^2d\\mu)^{1/2}$ would not be a norm. With $\\langle f,g\\rangle=\\int\\overline f\\,g\\,d\\mu$ it is complete, a <a href=\"#hilbert-space\">Hilbert space</a>. The <a href=\"#lp-space\">ℓ² space</a> of sequences is the counting-measure case.</p>\n<p class=\"entry-scope\">Mathlib’s <code>Lp ℂ 2 μ</code> is this quotient for any measure, finite or not. Its elements have values only almost everywhere, so formulas for representatives hold a.e. (<code>phaseL2_coeFn</code>, <code>indicatorOp_coeFn</code>), and on Lebesgue measure the multiplication projection for the point $\\{0\\}$ is zero (<code>singleton_zero</code>). The free scalar’s one-particle space is $L^2$ of the mass-shell measure $d^3p/2\\omega_p$ (<code>OneParticleSpace</code>), and multiplication by $e^{it\\omega}$ for a measurable, even unbounded, real $\\omega$ is an isometry of $L^2$ of any measure (<code>isometry_phaseL2</code>).</p>\n<!--P:l2-function-space--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Two recordings that differ only at isolated instants carry the same energy, and an energy measurement cannot tell them apart; L² keeps exactly what such measurements see, so functions that differ on a set of measure zero are one vector. The picture leaves out completeness, which is what makes it a Hilbert space. Fidelity: 78/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> The indicator of $[0,1)$ is a unit vector of $L^2(\\mathbb R)$ (<code>norm_packet</code>); the indicator of the rationals is its zero vector, because the rationals form a null set.</p>\n<p class=\"entry-references\">Source review: <code>PhaseMultiplicationOnL2.lean</code>, <code>MeasurableMapPVMOnL2.lean</code>, <code>ScalarMassShell.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean\" target=\"_blank\" rel=\"noopener\">Mathlib LpSpace/Basic.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Lp_space\" target=\"_blank\" rel=\"noopener\">Lp space</a>.</p><p>Related: <a href=\"#measure-theory\">measure theory</a> · <a href=\"#orthogonal-projection\">orthogonal projection</a> · <a href=\"#diagonal-operator\">multiplication operator</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean",
+   "PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.lean",
+   "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-19",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+  },
+  "review": {
+   "date": "2026-11-19",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean",
+   "sources": [
+    "PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.lean",
+    "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/MeasureTheory/Function/L2Space.lean",
+    "https://en.wikipedia.org/wiki/Lp_space"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-19 (UTC) for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean",
+    "sha256_if_local": "7309dfe4199512ce738eee7bfd4cc4574b5c234b5d831b0073f802a359de8b75",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; lp2_norm_sq_integral (line 27); phaseSymbol (line 77); phaseL2 (line 91); phaseL2_coeFn (line 97); isometry_phaseL2 (line 118)",
+    "supports": "Phase multiplication on Lp ℂ 2 μ for an arbitrary measure: the representative formula holds only =ᵐ[μ]; ||f||² = ∫ ||f x||² dμ; the operator is an isometry for every measurable real frequency (header: no finite measure or bounded frequency assumed)."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.lean",
+    "sha256_if_local": "4417c7fd806cf11a696e68cb035ea0a691c868a6966e6a526985a0e20cf1d506",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; indicatorOp (line 33); indicatorOp_coeFn (line 39); packet (line 368); norm_packet (line 371); singleton_zero (line 408)",
+    "supports": "Indicator multipliers on Lp ℂ 2 μ act a.e.; packet = indicatorConstLp of Ico 0 1 in L²(ℝ, volume) with norm 1; the pulled-back spectral projection of the singleton {0} is zero on Lebesgue measure (proof via Measure.ae_ne)."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+    "sha256_if_local": "1c39a5f948ca097d8fa9492544a12603f25eb24dfe3bd3ba10d851065f0675e1",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; massShellMeasure (line 153); OneParticleSpace (line 571)",
+    "supports": "massShellMeasure = volume.withDensity (1/(2 omega_p)) on R^3; OneParticleSpace m hm := Lp ℂ 2 (massShellMeasure m hm) with Mathlib's L² inner product and completeness instances."
+   },
+   {
+    "path_or_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean",
+    "revision_or_access_date": "Accessed 2026-11-19 UTC (fetched in this review)",
+    "lines_or_sections": "module docstring: Lp E p μ as subtype of α →ₘ[μ] E with finite eLpNorm; notation α →₂[μ] E; ext via a.e. equality of coercions",
+    "supports": "Mathlib's Lp is a space of a.e.-equivalence classes; equality is a.e. equality."
+   },
+   {
+    "path_or_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/MeasureTheory/Function/L2Space.lean",
+    "revision_or_access_date": "Accessed 2026-11-19 UTC (fetched in this review)",
+    "lines_or_sections": "module docstring; inner_def",
+    "supports": "Lp E 2 μ is an inner product space with inner f g = ∫ ⟪f a, g a⟫ dμ (Mathlib's inner product is conjugate-linear in the first slot, RCLike.inner_apply' in the local checkout)."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Lp_space",
+    "revision_or_access_date": "Accessed 2026-11-19 UTC (fetched in this review)",
+    "lines_or_sections": "Lp spaces and Lebesgue integrals (quotient by null functions); Hilbert space p = 2; Riesz-Fischer; counting measure gives sequence spaces",
+    "supports": "a.e. quotient needed for a norm; L² is a Hilbert space; completeness; ℓ² as the counting-measure case."
+   }
+  ],
+  "findings": "New entry. The lp-space entry keeps the sequence space ℓ² and its match term 'ℓ² space'; this entry takes 'L²(μ)' and 'square-integrable function(s)', never bare 'L2' or 'Lp' (bare 'L2' is also rejected by the coverage checker as a short match term, see the validator control). The proposed match terms 'L² space' and 'L² spaces' were moved to search aliases: the browser matcher and the coverage checker normalize with NFC and keep 'L² space' distinct from lp-space's 'ℓ² space', but scripts/check-glossary-semantic.py normalizes link labels with NFKC, which folds both to 'l2 space', so as match terms they would make the semantic linter blind to a link labelled 'ℓ² space' or 'L² space' that targets the wrong one of the two entries (validator: semantic-label-conflation and its controls). Corpus reach of 'L² space' was 1 mention, 'L² spaces' 0, against 21 for 'L²(μ)'. The inner-product formula follows Mathlib's convention (conjugate in the first slot), which differs from the fetched Wikipedia page's ∫ f conj(g); both define the same Hilbert space. The example's 'rationals are a null set' is elementary measure theory, not a cited PhysProof theorem; the in-tree example is norm_packet. 'Infinite measure' is not claimed for the mass-shell measure, since no cited declaration states it.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}
