@@ -34,10 +34,17 @@
      "claude-gloss-new-clifford-spin-orthogonal-2026-11-16/META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/clifford-algebra.json",
      "claude-gloss-new-clifford-spin-orthogonal-2026-11-16/META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/exterior-algebra.json",
      "claude-gloss-new-clifford-spin-orthogonal-2026-11-16/META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/special-orthogonal-group.json",
+     "claude-gloss-new-division-algebras-2026-11-16/META/glossary-new-concepts-2026-11-16/division-algebras/entries/g2.json",
+     "claude-gloss-new-division-algebras-2026-11-16/META/glossary-new-concepts-2026-11-16/division-algebras/entries/octonions.json",
+     "claude-gloss-new-division-algebras-2026-11-16/META/glossary-new-concepts-2026-11-16/division-algebras/entries/quaternions.json",
      "claude-gloss-new-entangled-states-2026-11-16/META/glossary-new-concepts-2026-11-16/entangled-states/entries/cluster-state.json",
      "claude-gloss-new-entangled-states-2026-11-16/META/glossary-new-concepts-2026-11-16/entangled-states/entries/maximally-entangled-state.json",
      "claude-gloss-new-entangled-states-2026-11-16/META/glossary-new-concepts-2026-11-16/entangled-states/entries/parent-hamiltonian.json",
      "claude-gloss-new-entangled-states-2026-11-16/META/glossary-new-concepts-2026-11-16/entangled-states/entries/perfect-tensor.json",
+     "claude-gloss-new-measure-operator-2026-11-16/META/glossary-new-concepts-2026-11-16/measure-operator/entries/haar-measure.json",
+     "claude-gloss-new-measure-operator-2026-11-16/META/glossary-new-concepts-2026-11-16/measure-operator/entries/jentzsch-theorem.json",
+     "claude-gloss-new-measure-operator-2026-11-16/META/glossary-new-concepts-2026-11-16/measure-operator/entries/minlos-theorem.json",
+     "claude-gloss-new-measure-operator-2026-11-16/META/glossary-new-concepts-2026-11-16/measure-operator/entries/white-noise.json",
      "claude-gloss-new-quantum-measurement-2026-11-16/META/glossary-new-concepts-2026-11-16/quantum-measurement/entries/holevo-quantity.json",
      "claude-gloss-new-quantum-measurement-2026-11-16/META/glossary-new-concepts-2026-11-16/quantum-measurement/entries/povm.json",
      "claude-gloss-new-quantum-measurement-2026-11-16/META/glossary-new-concepts-2026-11-16/quantum-measurement/entries/trace-distance-helstrom.json",
@@ -45,6 +52,10 @@
      "claude-gloss-new-relativistic-kinematics-2026-11-16/META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/mass-shell.json",
      "claude-gloss-new-relativistic-kinematics-2026-11-16/META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/poincare-cover.json",
      "claude-gloss-new-relativistic-kinematics-2026-11-16/META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/spectrum-condition.json",
+     "claude-gloss-new-roots-cartan-simple-2026-11-16/META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/cartan-matrix.json",
+     "claude-gloss-new-roots-cartan-simple-2026-11-16/META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/cartan-subalgebra.json",
+     "claude-gloss-new-roots-cartan-simple-2026-11-16/META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/root-system.json",
+     "claude-gloss-new-roots-cartan-simple-2026-11-16/META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/simple-lie-algebra.json",
      "claude-gloss-new-topological-groups-2026-11-16/META/glossary-new-concepts-2026-11-16/topological-groups/entries/covering-map.json",
      "claude-gloss-new-topological-groups-2026-11-16/META/glossary-new-concepts-2026-11-16/topological-groups/entries/no-small-subgroups.json",
      "claude-gloss-new-topological-groups-2026-11-16/META/glossary-new-concepts-2026-11-16/topological-groups/entries/normal-subgroup-simple-group.json",
@@ -99,7 +110,7 @@
    "ok": true,
    "detail": {
     "fourier-transform": {
-     "chars": 1714,
+     "chars": 1716,
      "has_intuition": false
     },
     "l2-function-space": {
@@ -119,11 +130,15 @@
     "base_median": 531,
     "base_p99": 1500,
     "new": {
-     "fourier-transform": 1714,
+     "fourier-transform": 1716,
      "l2-function-space": 1331,
      "strong-operator-topology": 1444
     }
    }
+  },
+  "definition-paragraph-conceptual": {
+   "ok": true,
+   "detail": []
   },
   "semantic-links": {
    "ok": true,
@@ -141,7 +156,7 @@
    "ok": true,
    "detail": {
     "undeclared": [],
-    "code_spans_checked": 34
+    "code_spans_checked": 36
    }
   },
   "prose-module-mentions-bound": {
@@ -151,7 +166,7 @@
   "claim-anchors": {
    "ok": true,
    "detail": {
-    "anchors": 25,
+    "anchors": 27,
     "failed": []
    }
   },
@@ -275,6 +290,26 @@
    "entry": "fourier-transform",
    "path": "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean",
    "decl": "tendsto_inner_phaseL2_atTop",
+   "part": "statement",
+   "ok": true,
+   "missing": [],
+   "forbidden": [],
+   "bound": true
+  },
+  {
+   "entry": "fourier-transform",
+   "path": "PhysProof/Analysis/Measure/Cylindrical.lean",
+   "decl": "charFn_eq_of_extends",
+   "part": "doc",
+   "ok": true,
+   "missing": [],
+   "forbidden": [],
+   "bound": true
+  },
+  {
+   "entry": "fourier-transform",
+   "path": "PhysProof/Analysis/Measure/Cylindrical.lean",
+   "decl": "charFn_eq_of_extends",
    "part": "statement",
    "ok": true,
    "missing": [],
@@ -702,6 +737,52 @@
      "name": "strong_continuity"
     }
    ],
+   "rejected": true
+  },
+  {
+   "name": "overclaim-mutant: restore 'Mathlib’s version, which PhysProof uses' in the Fourier definition",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "fourier-transform",
+     "found": [
+      "PhysProof"
+     ]
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "doc-anchor-mutant: charFn_eq_of_extends docstring no longer says 'Fourier transform'",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": {
+    "ok": false,
+    "missing": [
+     "equals the Fourier transform"
+    ],
+    "forbidden": [],
+    "changed": true,
+    "rejected": true
+   },
+   "rejected": true
+  },
+  {
+   "name": "angular-mutant: charFn_eq_of_extends with a 2π (cycle) kernel instead of the angular one",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": {
+    "ok": false,
+    "missing": [
+     "μ.charFn f = ∫ ω : WeakDual ℝ E, Complex.exp (↑(ω f) * Complex.I) ∂ν"
+    ],
+    "forbidden": [
+     "Real.pi"
+    ],
+    "changed": true,
+    "rejected": true
+   },
    "rejected": true
   }
  ],

@@ -133,13 +133,15 @@ UO = "PhysProof/Analysis/UnboundedOperator/"
 SHELL = FF + "ScalarMassShell.lean"
 PHASE = UO + "PhaseMultiplicationOnL2.lean"
 PVM = UO + "MeasurableMapPVMOnL2.lean"
+CYL = "PhysProof/Analysis/Measure/Cylindrical.lean"
 
 ENTRIES = []
 
 # 1 ------------------------------------------------------------------ Fourier transform
 src = [SHELL, "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
        "PhysProof/Physics/QFT/HKClustering/Commutation.lean", UO + "MomentumOperatorSpectrum.lean", "PhysProof/Analysis/Measure/GaussianTimeLocalization.lean",
-       "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean", UO + "WeightedPhaseWeakMixing.lean"]
+       "PhysProof/Analysis/ComplexAnalysis/UniformStripFourierExtension.lean", UO + "WeightedPhaseWeakMixing.lean",
+       CYL]
 ENTRIES.append(dict(
     id="fourier-transform",
     title="Fourier transform (2π convention) and Fourier series",
@@ -149,24 +151,26 @@ ENTRIES.append(dict(
     code_terms=["fourierIntegral", "fourierInv", "fourierCoeff"],
     html=(
         '<p class="entry-definition">The <strong>Fourier transform</strong> splits a function into plane '
-        r'waves. Mathlib’s version, which PhysProof uses, is $\hat f(\xi)=\int f(x)\,e^{-2\pi i\langle x,\xi\rangle}dx$, with '
-        r'$e^{+2\pi i\langle x,\xi\rangle}$ in the inverse and no prefactors, so $\xi$ counts cycles per unit; '
-        r'angular conventions put $\omega=2\pi\xi$. A <strong>Fourier series</strong> is the periodic analogue, '
-        r'with coefficients $\int_0^1e^{-2\pi ikt}f(t)\,dt$ at period one. The <strong>Riemann–Lebesgue '
-        r'lemma</strong> says $\hat f(\xi)\to0$ as $|\xi|\to\infty$ for integrable $f$, with no rate.</p>' '\n'
-        '<p class="entry-scope">This sets mass units. On the free scalar’s mass shell a time shift by '
-        r'$t$ multiplies the inverse transform of a test function by $e^{2\pi it\omega_p}$ '
-        r'(<code>massShellRestrictionFn_timeTranslation</code>), so one-particle energy is $2\pi\omega_p\ge2\pi m$. '
-        r'The allowed gap and commutation-clustering rates are exactly $0&lt;\Delta\le2\pi m$ '
-        r'(<code>freeWightman_hasMassGap_iff</code>, <code>hasCommutationClustering_iff</code>), and a gap $M$ '
-        r'needs $m=M/2\pi$. Likewise '
-        r'<code>momentumOperator</code>, built from Mathlib’s $L^2$ Fourier isometry, is momentum with '
+        r'waves. In the ordinary-frequency convention $\hat f(\xi)=\int f(x)\,e^{-2\pi i\langle x,\xi\rangle}dx$, '
+        r'with the opposite sign in the inverse and no prefactors, so $\xi$ counts cycles per unit; angular '
+        r'conventions put $\omega=2\pi\xi$. A <strong>Fourier series</strong> is the periodic analogue, with '
+        r'coefficients $\int_0^1e^{-2\pi ikt}f(t)\,dt$. The <strong>Riemann–Lebesgue lemma</strong> '
+        r'says $\hat f(\xi)\to0$ as $|\xi|\to\infty$ for integrable $f$, with no rate.</p>' '\n'
+        r'<p class="entry-scope">Mathlib’s transform uses this convention; on the free scalar field its $2\pi$ sets '
+        r'mass units. On the mass shell, time shifts by $t$ multiply inverse transforms of '
+        r'<a href="#schwartz-space">Schwartz</a> test functions by $e^{2\pi it\omega_p}$ '
+        r'(<code>massShellRestrictionFn_timeTranslation</code>), so one-particle energy is $2\pi\omega_p\ge2\pi m$, '
+        r'and the allowed <a href="#mass-gap">gap</a> and commutation-clustering rates are exactly '
+        r'$0&lt;\Delta\le2\pi m$ (<code>freeWightman_hasMassGap_iff</code>, <code>hasCommutationClustering_iff</code>). '
+        r'<code>momentumOperator</code>, built from Mathlib’s $L^2$ Fourier isometry, is momentum at '
         r'$\hbar=1/2\pi$.</p>' '\n'
-        r'<p class="entry-scope">The factor shows in <code>kernel_fourier</code>: a Gaussian of variance $2\varepsilon$ '
-        r'transforms to $e^{-4\pi^2\varepsilon\xi^2}$, not the angular $e^{-\varepsilon\xi^2}$ '
-        '(<code>kernel_fourier_angular</code>). <code>coefficient_eq_fourierCoeff</code> identifies unit-interval '
-        'and Mathlib circle coefficients; <code>tendsto_inner_phaseL2_atTop</code> applies Riemann–Lebesgue to '
-        'phase multipliers.</p>\n'
+        r'<p class="entry-scope">Some docstrings’ Fourier transforms are angular: '
+        r'<a href="#characteristic-function">characteristic functions</a> (<code>charFn_eq_of_extends</code>) use '
+        r'$e^{+i\langle x,\xi\rangle}$. <code>kernel_fourier</code> takes a '
+        r'Gaussian of variance $2\varepsilon$ to $e^{-4\pi^2\varepsilon\xi^2}$, not the angular '
+        r'$e^{-\varepsilon\xi^2}$ (<code>kernel_fourier_angular</code>). <code>coefficient_eq_fourierCoeff</code> '
+        'and <code>tendsto_inner_phaseL2_atTop</code> use Mathlib’s circle coefficients and '
+        'Riemann–Lebesgue.</p>\n'
         + details("fourier-transform",
                   'A chord heard as separate notes: the transform says how much of each pure tone is present. '
                   'Measuring pitch in cycles per second instead of radians per second is the 2π convention, so '
@@ -175,8 +179,7 @@ ENTRIES.append(dict(
                   'Fidelity: 80/100.') + '\n'
         f'<p class="entry-references">Source review: {code(*src)}; {link(ML_FT, "Mathlib FourierTransform.lean")}; '
         f'{link(WIKI_FT, "Fourier transform")}.</p>'
-        '<p>Related: <a href="#schwartz-space">Schwartz space</a> · '
-        '<a href="#characteristic-function">characteristic function</a> · <a href="#mass-gap">mass gap</a>.</p>\n'),
+        '\n'),
     source_references=src,
     sources_evidence=[
         local(src[0], ["massShellMeasure", "massShellRestrictionFn", "massShellRestrictionFn_timeTranslation"],
@@ -205,6 +208,12 @@ ENTRIES.append(dict(
         local(src[6], ["tendsto_inner_phaseL2_atTop", "intervalPacket_zero_frequency_not_mixing"],
               "For e != 0 the matrix coefficient <f, phaseL2 (2 pi <p,e>) t g> tends to 0 as t -> infinity, via "
               "Mathlib's tendsto_integral_exp_inner_smul_cocompact (Riemann-Lebesgue); zero frequency does not mix."),
+        local(src[7], ["charFn_eq_of_extends"],
+              "Docstring: 'the characteristic functional of mu at f : E equals the Fourier transform "
+              "∫ ω, exp(ω(f) · i) dν(ω)'; statement: μ.charFn f = ∫ ω, Complex.exp (↑(ω f) * Complex.I) ∂ν. An "
+              "in-tree integral called a Fourier transform that uses the angular kernel e^{+i<x,xi>} with no 2 pi, "
+              "so 'PhysProof uses Mathlib's convention' is not true of every in-tree Fourier transform.",
+              header=False),
         web(ML_FT, "module docstring (Real.fourierChar = fun x => exp((2 * pi * x) * I)); instFourierTransform; "
             "fourier_eq'; fourierInv_eq'",
             "Mathlib's 𝓕 f w = ∫ exp(-2 pi i <v,w>) f v (volume measure, no prefactor) and 𝓕⁻ with +2 pi i; same "
@@ -223,18 +232,33 @@ ENTRIES.append(dict(
             "f in L¹ implies f-hat continuous and vanishing at infinity; the page states only the limit, no rate."),
     ],
     findings=("New entry. The convention is quoted from pinned Mathlib (fourier_eq', fourierInv_eq') and checked "
-              "against the local checkout. Every '2 pi m' claim is the literal statement of the cited declaration "
+              "against the local checkout. The definition paragraph states the ordinary-frequency convention as a "
+              "convention and names no PhysProof object; the scope paragraphs say where PhysProof applies Mathlib's "
+              "transform. Every '2 pi m' claim is the literal statement of the cited declaration "
               "(freeWightman_hasMassGap_iff, hasCommutationClustering_iff) or the "
-              "massShellRestrictionFn_timeTranslation phase; the generator reading 2 pi omega_p >= 2 pi m is the "
-              "docstring's derivation and is consistent with the gap theorem. 'A gap M needs m = M/2 pi' is "
-              "arithmetic on the sharp gap 2 pi m. A third 2 pi m instance, the matching Euclidean Yukawa mass "
+              "massShellRestrictionFn_timeTranslation phase (its test function f : SchwartzSpace4); the generator "
+              "reading 2 pi omega_p >= 2 pi m is the docstring's derivation and is consistent with the gap theorem. "
+              "A third 2 pi m instance, the matching Euclidean Yukawa mass "
               "(FreeScalarSchwartzTie.yukawaDispersion_two_pi_mul), was cut from the page for popup length and is "
               "not part of this review's bound sources. "
               "momentumOperator's hbar = 1/(2 pi) reading is its own header's honesty note. Rejected wording: an "
               "earlier draft said 'no L² Fourier transform is used in PhysProof'; grep found "
               "MomentumOperatorSpectrum and FreeKineticCore using Lp.fourierTransformₗᵢ, so the clause was replaced "
               "by the momentumOperator sentence. Rejected wording: 'in angular units the gap is m' is false; the "
-              "Stone generator is already angular and its gap is 2 pi m."),
+              "Stone generator is already angular and its gap is 2 pi m. Repair round (independent verifiers, "
+              "2026-11-19): (1) the definition paragraph said 'Mathlib's version, which PhysProof uses'; that is "
+              "false as a universal, since in-tree docstrings also call angular integrals Fourier transforms "
+              "(Cylindrical.lean CylindricalMeasure.charFn_eq_of_extends, bound here; also GaussianMeasure.lean "
+              "GaussianMeasure.charFun_withDensity and charFun_map_translate, Mathlib's charFun with "
+              "exp(<x,xi> I), seen at the base revision but not bound, for popup length) and "
+              "kernel_fourier_angular integrates against exp(i xi s). The claim was moved out of the definition, "
+              "narrowed to 'Mathlib's transform uses this convention; on the free scalar field its 2 pi sets mass "
+              "units', and a scope sentence now names the angular counterexample. (2) 'a gap M needs m = M/2 pi' "
+              "contradicted the iff stated just before it (hasMassGap M holds for every M in (0, 2 pi m], so a gap "
+              "M needs only m >= M/2 pi; m = M/2 pi holds for the sharp gap). The clause was removed rather than "
+              "restated, because the exact iff 0 < Delta <= 2 pi m it paraphrased is on the page. The Schwartz-space "
+              "and mass-gap links moved inline from the Related line, and the characteristic-function link now "
+              "sits on the angular counterexample."),
 ))
 
 # 2 ------------------------------------------------------------------ L²(μ)

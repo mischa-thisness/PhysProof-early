@@ -18,7 +18,11 @@ checks, same repository checkers) with BASE = d1e7780fc, plus these additions:
     that declaration's statement or body at BASE, so the gloss is checked against the
     statement, not only against a file hash;
   * links-existing-only and sibling-proposals: cross-links target existing ids only, and
-    ids/match terms avoid the other wave-2 glossary packages' proposals.
+    ids/match terms avoid the other wave-2 glossary packages' proposals;
+  * definition-paragraph-conceptual (repair round): the entry-definition paragraph names no
+    PhysProof object and cites no declaration, so the general concept stays separate from the
+    formalization scope (as in every 2026-11-15 precedent fragment); claim anchors may read a
+    declaration's docstring ("doc" part), used for the in-tree angular "Fourier transform".
 Uses scripts/check-glossary-coverage.py, scripts/check-glossary-semantic.py and the popup
 extractor of scripts/build-glossary.py (loaded without running that generator). The base
 catalogue is read from Git at BASE. Nothing outside this directory is written; mutation
@@ -80,10 +84,12 @@ PHASE = UO + "PhaseMultiplicationOnL2.lean"
 PVM = UO + "MeasurableMapPVMOnL2.lean"
 WFR = "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean"
 SEA = "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean"
+CYL = "PhysProof/Analysis/Measure/Cylindrical.lean"
 
 # (entry, path, declaration, part, present substrings, absent substrings).
 # part "statement": from the declaration keyword to the first ':=' at bracket depth 0;
-# part "body": from the keyword to the next top-level command.
+# part "body": from the keyword to the next top-level command;
+# part "doc": the docstring immediately before the declaration (only whitespace or attributes between).
 ANCHORS = [
     ("fourier-transform", SHELL, "massShellRestrictionFn", "body",
      ["FourierTransform.fourierInv (toComplexSchwartz f) (massShellEmbed m hm p)"], []),
@@ -109,6 +115,9 @@ ANCHORS = [
      "coefficient_eq_fourierCoeff", "statement", ["coefficient F k = fourierCoeff g k"], []),
     ("fourier-transform", UO + "WeightedPhaseWeakMixing.lean", "tendsto_inner_phaseL2_atTop", "statement",
      ["(he : e ≠ 0)", "2 * Real.pi * inner ℝ p e", "atTop (𝓝 0)"], []),
+    ("fourier-transform", CYL, "charFn_eq_of_extends", "doc", ["equals the Fourier transform"], []),
+    ("fourier-transform", CYL, "charFn_eq_of_extends", "statement",
+     ["μ.charFn f = ∫ ω : WeakDual ℝ E, Complex.exp (↑(ω f) * Complex.I) ∂ν"], ["Real.pi"]),
     ("l2-function-space", PHASE, "phaseL2_coeFn", "statement",
      ["phaseL2 ω hω t f =ᵐ[μ] fun x => phaseSymbol ω t x * f x"], []),
     ("l2-function-space", PHASE, "phaseSymbol", "body", ["Complex.exp (Complex.I * ((t * ω x : ℝ) : ℂ))"], []),
@@ -173,6 +182,15 @@ def decl_window(text: str, name: str, part: str) -> str | None:
     m = re.search(DECL.format(name=re.escape(name)), text, re.M)
     if not m:
         return None
+    if part == "doc":
+        opening = text.rfind("/--", 0, m.start())
+        if opening < 0:
+            return None
+        doc = text[opening:m.start()]
+        closing = doc.rfind("-/")
+        if closing < 0 or not re.fullmatch(r"\s*(?:@\[[^\]]*\]\s*)*", doc[closing + 2:]):
+            return None
+        return doc[:closing + 2]
     rest = text[m.start():]
     nxt = TOPLEVEL.search(rest, pos=len(rest.split("\n", 1)[0]) + 1)
     body = rest[: nxt.start()] if nxt else rest
@@ -302,6 +320,19 @@ def main() -> int:
           {"base_max": base_max, "base_median": base_lengths[len(base_lengths) // 2],
            "base_p99": base_lengths[int(0.99 * len(base_lengths))],
            "new": {i: p["chars"] for i, p in popups.items()}})
+
+    # 6b. The definition paragraph is the general concept only: no PhysProof object, no declaration in <code>.
+    def formalization_in_definition(entries: list[dict]) -> list[dict]:
+        out = []
+        for e in entries:
+            m = re.search(r'<p class="entry-definition">(.*?)</p>', e["html"], flags=re.S)
+            body = m.group(1) if m else ""
+            hits = [w for w in ("PhysProof", "<code>", "in-tree", "in the tree") if w in body]
+            if hits:
+                out.append({"entry": e["id"], "found": hits})
+        return out
+
+    check("definition-paragraph-conceptual", not formalization_in_definition(mine), formalization_in_definition(mine))
 
     # 7. Semantic link lint: visible link text naming a catalogued concept must target that concept.
     catalog = sem.catalog_terms(existing + mine)
@@ -455,9 +486,9 @@ def main() -> int:
                 bool(rf["stale"]) and bool(rl["stale"]), {"fourier-transform": rf["stale"], "l2-function-space": rl["stale"]})
 
     # Claim-level mutants: change a cited statement the way that would falsify the page; the anchors must fail.
-    def anchor_on(path: str, name: str, old: str, new: str) -> dict:
+    def anchor_on(path: str, name: str, old: str, new: str, part: str | None = None) -> dict:
         """Apply one textual mutation; a no-op mutation counts as NOT rejected (changed=False)."""
-        row = next(a for a in ANCHORS if a[1] == path and a[2] == name)
+        row = next(a for a in ANCHORS if a[1] == path and a[2] == name and part in (None, a[3]))
         original = git_show(path).decode()
         mutated = original.replace(old, new, 1)
         result = check_anchor(mutated, name, row[3], row[4], row[5])
@@ -533,6 +564,20 @@ def main() -> int:
     m = copy.deepcopy(sot); m["html"] = m["html"].replace("<code>StronglyContUnitaryGroup</code>", "<code>strong_continuity</code>", 1)
     r = undeclared_names([m])
     control("field-not-declaration-mutant: cite the field strong_continuity as if it were a declaration", bool(r), r)
+
+    # Repair-round controls (2026-11-19). The first restores the overclaim the verifiers found; the next two
+    # mutate the in-tree angular counterexample the page now cites, so its anchors must fail.
+    m = copy.deepcopy(fourier)
+    m["html"] = m["html"].replace("In the ordinary-frequency convention $", "Mathlib’s version, which PhysProof uses, is $", 1)
+    r = formalization_in_definition([m])
+    control("overclaim-mutant: restore 'Mathlib’s version, which PhysProof uses' in the Fourier definition",
+            bool(r) and m["html"] != fourier["html"], r)
+    r = anchor_on(CYL, "charFn_eq_of_extends", "equals the Fourier transform `∫ ω", "equals the integral `∫ ω", "doc")
+    control("doc-anchor-mutant: charFn_eq_of_extends docstring no longer says 'Fourier transform'", r["rejected"], r)
+    r = anchor_on(CYL, "charFn_eq_of_extends", "Complex.exp (↑(ω f) * Complex.I) ∂ν :=",
+                  "Complex.exp (2 * Real.pi * ↑(ω f) * Complex.I) ∂ν :=", "statement")
+    control("angular-mutant: charFn_eq_of_extends with a 2π (cycle) kernel instead of the angular one",
+            r["rejected"], r)
 
     report["controls"] = controls
     check("mutation-controls-all-rejected", all(c["rejected"] for c in controls),
