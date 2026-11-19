@@ -1,0 +1,681 @@
+{
+ "task": "claude-gloss-new-clifford-spin-orthogonal-2026-11-16",
+ "item": "gloss-new-clifford-spin-orthogonal",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/gloss-new-clifford-spin-orthogonal-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "glossary data review (JSON only; no Lean delivered)",
+ "summary": {
+  "new_concepts": 4,
+  "entry_fragments": 4,
+  "v2_review_receipts": 4,
+  "match_terms_added": 33,
+  "code_terms_added": 7,
+  "local_source_files_bound": 15,
+  "external_pages_fetched": 12,
+  "validation_checks_passed": 15,
+  "validation_checks_total": 15,
+  "mutation_controls_rejected": 13,
+  "mutation_controls_total": 13,
+  "cited_declarations_axiom_replayed": 38,
+  "existing_entries_at_base": 637,
+  "entries_after_insertion": 641,
+  "popup_chars_new_entries": {
+   "clifford-algebra": 1623,
+   "chiral-spinor": 1693,
+   "exterior-algebra": 1686,
+   "special-orthogonal-group": 1684
+  },
+  "popup_chars_base_catalogue": {
+   "base_median": 531,
+   "base_p99": 1500,
+   "base_max": 1720
+  },
+  "corpus_reach_lexical": {
+   "clifford-algebra": 24,
+   "chiral-spinor": 28,
+   "exterior-algebra": 26,
+   "special-orthogonal-group": 299
+  }
+ },
+ "entries": [
+  {
+   "id": "clifford-algebra",
+   "title": "Clifford algebra",
+   "category": "sec-math",
+   "match_terms": [
+    "Clifford algebra",
+    "Clifford algebras",
+    "Clifford relation",
+    "Clifford relations",
+    "gamma matrices",
+    "gamma matrix",
+    "Lipschitz group"
+   ],
+   "code_terms": [
+    "CliffordAlgebra",
+    "lipschitzGroup"
+   ],
+   "aliases": [
+    "Cl(V,Q)",
+    "geometric algebra",
+    "Clifford conjugation"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/clifford-algebra.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/reviews/clifford-algebra.json",
+   "review_receipt_sha256": "e999e43ca160ab0f9b4219ac77d2e1ffc85bfa4f717c23d6bf5135524dcb428f",
+   "content_sha256": "c9cbe979ffaebf76af5311425bab679808c0a617d1b64db594acf059710a060a",
+   "local_sources": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinUnitFactorization.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean"
+   ],
+   "external_sources": [
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/CliffordAlgebra/SpinGroup.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/CliffordAlgebra/Star.lean",
+    "https://en.wikipedia.org/wiki/Clifford_algebra"
+   ],
+   "internal_links": [
+    "chiral-spinor",
+    "exterior-algebra",
+    "special-orthogonal-group"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1623
+  },
+  {
+   "id": "chiral-spinor",
+   "title": "Chiral (half-spin) spinor and Dirac spinor",
+   "category": "sec-math",
+   "match_terms": [
+    "chiral spinor",
+    "chiral spinors",
+    "half-spin representation",
+    "half-spin representations",
+    "half-spinor",
+    "half-spinors",
+    "Weyl spinor",
+    "Weyl spinors",
+    "Dirac spinor",
+    "Dirac spinors"
+   ],
+   "code_terms": [
+    "chiralRep",
+    "diracRep"
+   ],
+   "aliases": [
+    "Weyl representation",
+    "chiral representation",
+    "16 of Spin(10)"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/chiral-spinor.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/reviews/chiral-spinor.json",
+   "review_receipt_sha256": "3aea7abbfa627735aff3c31495062bbec4e52d869941aa7bb4a6c223281fa46e",
+   "content_sha256": "08c3accff8075f45b3e376646569059331692f3b3f8af8f76f0ceffb0d7a88b1",
+   "local_sources": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean"
+   ],
+   "external_sources": [
+    "https://en.wikipedia.org/wiki/Spin_representation",
+    "https://en.wikipedia.org/wiki/Dirac_spinor"
+   ],
+   "internal_links": [
+    "clifford-algebra"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1693
+  },
+  {
+   "id": "exterior-algebra",
+   "title": "Exterior algebra and compound matrices",
+   "category": "sec-math",
+   "match_terms": [
+    "exterior algebra",
+    "exterior algebras",
+    "Grassmann algebra",
+    "compound matrix",
+    "compound matrices"
+   ],
+   "code_terms": [
+    "ExteriorAlgebra",
+    "equivExterior"
+   ],
+   "aliases": [
+    "wedge product",
+    "Λ(V)",
+    "second compound"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/exterior-algebra.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/reviews/exterior-algebra.json",
+   "review_receipt_sha256": "bc1494cd8f41c50605094fb7522ba2a08da08b03ca93b13103f12936a13f097d",
+   "content_sha256": "0e8274b9feffa59f08e9ee6217e7be398844e9c56d360f446e6de66e4619e99e",
+   "local_sources": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanCliffordContractionKernel.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean"
+   ],
+   "external_sources": [
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/CliffordAlgebra/Contraction.lean",
+    "https://en.wikipedia.org/wiki/Exterior_algebra",
+    "https://en.wikipedia.org/wiki/Compound_matrix",
+    "https://en.wikipedia.org/wiki/Clifford_algebra"
+   ],
+   "internal_links": [
+    "clifford-algebra",
+    "special-orthogonal-group"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1686
+  },
+  {
+   "id": "special-orthogonal-group",
+   "title": "Special orthogonal group SO(n) and its Lie algebra so(n)",
+   "category": "sec-math",
+   "match_terms": [
+    "SO(n)",
+    "SO(3)",
+    "special orthogonal group",
+    "special orthogonal groups",
+    "rotation group",
+    "rotation groups",
+    "Cartan–Dieudonné theorem",
+    "orthogonal reflection",
+    "orthogonal reflections",
+    "Givens rotation",
+    "Givens rotations"
+   ],
+   "code_terms": [
+    "SpecialOrthogonalGroup"
+   ],
+   "aliases": [
+    "so(n)",
+    "rotation matrix",
+    "Cartan-Dieudonne"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/special-orthogonal-group.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/reviews/special-orthogonal-group.json",
+   "review_receipt_sha256": "5841ff0aabf63ddedd5ed762a4a94062b84527126f2a15f9d8de8474c643e5a4",
+   "content_sha256": "093aa0951f85abcc529a6ad579270571fb25e41ade6aea1e5776a586d54f39e8",
+   "local_sources": [
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean"
+   ],
+   "external_sources": [
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/InnerProductSpace/Projection/FiniteDimensional.lean",
+    "https://en.wikipedia.org/wiki/Orthogonal_group",
+    "https://en.wikipedia.org/wiki/Cartan%E2%80%93Dieudonn%C3%A9_theorem",
+    "https://en.wikipedia.org/wiki/Givens_rotation"
+   ],
+   "internal_links": [
+    "clifford-algebra"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1684
+  }
+ ],
+ "integration": {
+  "steps": [
+   "Insert the four objects from entries/*.json into dashboard/src/data/glossary-entries.json unchanged and together (any position; all four are category sec-math). Their review blocks already carry schema_version 2, content_sha256, the receipt path and sha256, and source_snapshots.",
+   "Run python3 scripts/build-glossary.py, python3 scripts/check-glossary-coverage.py --gate, python3 scripts/check-glossary-semantic.py and make glossary-test after the dashboard build.",
+   "Optionally record the advisory module links below in dashboard/src/data/glossary-coverage.json; they come from the 2026-11-15 shard reviews' needed_by lists and were not re-reviewed here."
+  ],
+  "insert_together": "The fragments cross-link (clifford-algebra <-> chiral-spinor, exterior-algebra, special-orthogonal-group); inserting a subset leaves broken #clifford-algebra or sibling links (subset-mutant control). All other links target ids present at base.",
+  "do_not_edit": "Do not edit reviews/*.json: their sha256 is bound into each entry, and an edit makes check-glossary-coverage report 'authored review receipt changed'. Changing an entry's wording or match terms marks its review stale (by design); re-run author-entries.py instead, which re-hashes both.",
+  "sibling_packages_checked": {
+   "checked_on": "2026-11-18, read-only, entries/*.json of the sibling wave-2 worktrees claude-gloss-new-* and claude-gloss-rev-* under /home/mischa/projects/PhysProof-worktrees",
+   "fragments_scanned": 40,
+   "id_or_term_clashes": [],
+   "packages_without_fragments_at_check_time": [
+    "division-algebras",
+    "measure-operator"
+   ],
+   "planned_terms_respected": "covering-map owns 'double cover', 'universal cover', 'simply connected'; root-system/cartan-matrix own 'root system', 'Cartan matrix' and bare 'Cartan' is avoided; quaternions own 'quaternion'. None is used here as a match term (scout2-result.json targets)."
+  },
+  "advisory_module_concept_links": {
+   "clifford-algebra": [
+    "EuclideanSpin.lean",
+    "EuclideanSpinUnitFactorization.lean",
+    "EuclideanSpin10Spinor.lean",
+    "EuclideanCliffordContractionKernel.lean",
+    "EuclideanSpinConjugation.lean",
+    "SpecialUnitaryExteriorSquareSpinLift.lean",
+    "PatiSalamSpin10Construction.lean"
+   ],
+   "chiral-spinor": [
+    "EuclideanSpin10Spinor.lean",
+    "EuclideanSpin10SpinorIrreducible.lean",
+    "EuclideanSpin10SpinorUnitary.lean",
+    "EuclideanSpin10LieAction.lean",
+    "EuclideanSpin10BivectorTrace.lean"
+   ],
+   "exterior-algebra": [
+    "EuclideanSpin.lean",
+    "EuclideanCliffordContractionKernel.lean",
+    "EuclideanSpinConjugation.lean",
+    "SpecialUnitaryExteriorSquareAction.lean",
+    "SpecialUnitaryExteriorSquareKernel.lean"
+   ],
+   "special-orthogonal-group": [
+    "SpecialOrthogonalGroup.lean",
+    "SpecialOrthogonalReflections.lean",
+    "SpecialOrthogonalGivensGeneration.lean",
+    "EuclideanSpinActionKernel.lean",
+    "EuclideanSpinCovering.lean",
+    "EuclideanSpinReflectionLifts.lean",
+    "OctonionImaginaryAction.lean"
+   ],
+   "note": "All under PhysProof/Algebra/LieGroup/ except PatiSalamSpin10Construction.lean (PhysProof/Physics/GUT/). Source: META/glossary-module-review-2026-11-15/lie-spin-a.json, lie-su-gut.json, lie-e8-octonion.json needed_by lists; advisory only."
+  }
+ },
+ "checks": [
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/author-entries.py",
+   "exit_code": 0,
+   "output_tail": "clifford-algebra c9cbe979ffae e999e43ca160\nchiral-spinor 08c3accff807 3aea7abbfa62\nexterior-algebra 0e8274b9feff bc1494cd8f41\nspecial-orthogonal-group 093aa0951f85 5841ff0aabf6"
+  },
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/validate-fragments.py --main /home/mischa/projects/PhysProof --siblings /home/mischa/projects/PhysProof-worktrees",
+   "exit_code": 0,
+   "output_tail": "{\"failures\": [], \"checks\": {\"ids-are-new\": true, \"match-term-collisions\": true, \"reserved-terms-absent\": true, \"audit-entries-introduced-errors\": true, \"fragments-count-as-evidence-bound\": true, \"review-freshness\": true, \"snapshots-equal-base\": true, \"popup-definition\": true, \"popup-length-within-base-range\": true, \"semantic-links\": true, \"code-names-resolve\": true, \"prose-module-mentions-bound\": true, \"cross-links-resolve\": true, \"mutation-controls-all-rejected\": true, \"sibling-collisions-advisory\": true}, \"controls_rejected\": \"13/13\", \"corpus_reach\": {\"clifford-algebra\": 24, \"chiral-spinor\": 28, \"exterior-algebra\": 26, \"special-orthogonal-group\": 299}, \"baseline_errors_in_main_checkout\": {\"errors\": 0, \"codes\": []}}"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gloss-new-clifford-spin-orthogonal-2026-11-16 .scratch-work/GlossaryCitationReplay.lean   (scratch, untracked; #check + #print axioms of every cited declaration plus one intentional negative control)",
+   "exit_code": 1,
+   "output_tail": "exit 1 comes only from the intentional negative control at line 113 (unsolved goals ⊢ -1 = 1); no other error. Last axiom lines (multi-line lists cut at the first line; full lists in the axioms field):\n'PhysProof.SpecialOrthogonalReflections.exists_even_reflection_factorization' depends on axioms: [propext,\n'PhysProof.SpecialOrthogonalReflections.reflectionMatrix_not_specialOrthogonal' depends on axioms: [propext,\n'PhysProof.SpecialOrthogonalReflections.two_dimensional_nontrivial_factorization' depends on axioms: [propext,\n'PhysProof.SpecialOrthogonalGivensGeneration.eq_top_of_givens_mem' depends on axioms: [propext,\n'PhysProof.EuclideanSpin.toSpecialOrthogonal_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.EuclideanSpin.toSpecialOrthogonal_kernel_set' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.EuclideanSpin.toSpecialOrthogonal_isCoveringMap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.EuclideanSpin.toSpecialOrthogonal_fiber_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.givensRotationSO' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.EuclideanSpin10Spinor.chiralRep' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.EuclideanSpin10Spinor.diracRep' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.EuclideanSpin.toSpecialOrthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'soCompactReplay' depends on axioms: [propext, Classical.choice, Quot.sound]\n.scratch-work/GlossaryCitationReplay.lean:113:84: error: unsolved goals"
+  }
+ ],
+ "axioms": {
+  "PhysProof.EuclideanSpin.clifford_finrank": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin.unit_vector_star_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin.pair_sq_of_orthogonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin.mem_spin_iff_even_unit_word": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10Spinor.gamma_square": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10Spinor.gamma_anticommute": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10Spinor.cliffordRep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10Spinor.dirac_dimension": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10Spinor.chiral_dimension": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10Spinor.chiral_volume": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10Spinor.chiral_intertwiner_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10Spinor.parity_flip": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10SpinorIrreducible.chiralRep_isIrreducible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10SpinorUnitary.chiralUnitary": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10LieAction.chiralLieHom": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10LieAction.chiralMatrixAction_cubic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10LieAction.diracLieHom_injective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin.cliffordBasis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin.exteriorEuler_basis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin.even_axis_centralizer_scalar": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryExteriorSquareAction.compound_wedge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryExteriorSquareAction.compound_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryExteriorSquareKernel.matrix_eq_sign_of_compound_eq_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialOrthogonalGroup.liealgebra_dim'": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialOrthogonalGroup.SU2_double_covers_SO3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialOrthogonalReflections.exists_even_reflection_factorization": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialOrthogonalReflections.reflectionMatrix_not_specialOrthogonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialOrthogonalReflections.two_dimensional_nontrivial_factorization": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialOrthogonalGivensGeneration.eq_top_of_givens_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin.toSpecialOrthogonal_surjective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin.toSpecialOrthogonal_kernel_set": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin.toSpecialOrthogonal_isCoveringMap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin.toSpecialOrthogonal_fiber_ncard": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.givensRotationSO": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10Spinor.chiralRep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin10Spinor.diracRep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EuclideanSpin.toSpecialOrthogonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "soCompactReplay": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "axioms_note": "No new declarations. These are the cited in-tree declarations, replayed with #print axioms against main's build at d1e7780fc in a scratch file; every one depends only on propext, Classical.choice and Quot.sound. soCompactReplay is a scratch alias for the unnamed CompactSpace (SpecialOrthogonalGroup n) instance.",
+ "declarations": [],
+ "root_import": null,
+ "controls": [
+  {
+   "name": "collision-mutant: add 'exterior power' to exterior-algebra",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"ambiguous-match-term\", \"term\": \"exterior-algebra, symmetric-exterior-power\", \"detail\": \"exterior power\"}]"
+  },
+  {
+   "name": "collision-mutant: add bare 'spinor' to chiral-spinor",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"ambiguous-match-term\", \"term\": \"chiral-spinor, spin-spinor\", \"detail\": \"spinor\"}]"
+  },
+  {
+   "name": "wording-mutant: chiral-spinor 'inequivalent' -> 'equivalent' after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
+  },
+  {
+   "name": "matching-mutant: add 'double cover' to special-orthogonal-group after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
+  },
+  {
+   "name": "receipt-tamper-mutant: SO(n) receipt disposition edited after hashing (clean copy first)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"clean_copy\": {\"bound\": true, \"errors\": [], \"stale\": []}, \"tampered\": [\"authored review receipt changed\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup"
+  },
+  {
+   "name": "statement-drift-mutant: weaken toSpecialOrthogonal_kernel_set (= to ⊆); SO(n) review must go stale",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"source changed: PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean\"]"
+  },
+  {
+   "name": "statement-drift-mutant: chiral_intertwiner_zero concluding True; chiral-spinor review must go stale",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"source changed: PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean\"]"
+  },
+  {
+   "name": "unbound-mention-mutant: drop EuclideanSpin10Spinor.lean from the clifford-algebra snapshots",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"clifford-algebra\", \"mention\": \"EuclideanSpin10Spinor\", \"needs_bound_source_matching\": \"EuclideanSpin10Spinor\"}]"
+  },
+  {
+   "name": "semantic-mutant: 'spinor' linked to #chiral-spinor",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [[\"spinor\", \"chiral-spinor\", \"spin-spinor\", \"high\"]]"
+  },
+  {
+   "name": "length-mutant: repeat one SO(n) scope paragraph (popup must exceed the base maximum)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"chars\": 2159, \"base_max\": 1720}"
+  },
+  {
+   "name": "markup-mutant: remove the exterior-algebra entry-definition paragraph",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"definition-count\", \"term\": \"exterior-algebra\", \"detail\": \"expected exactly one nonempty entry-definition paragraph\"}]"
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent chiral_intertwiner_iso in chiral-spinor",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"chiral-spinor\", \"name\": \"chiral_intertwiner_iso\"}]"
+  },
+  {
+   "name": "subset-mutant: insert three fragments without clifford-algebra (links must break)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"broken-cross-reference\", \"term\": \"chiral-spinor\", \"detail\": \"#clifford-algebra\"}, {\"code\": \"broken-cross-reference\", \"term\": \"exterior-algebra\", \"detail\": \"#clifford-algebra\"}, {\"code\": \"broken-cross-reference\", \"term\": \"special-orthogonal-group\", \"detail\": \"#clifford-algebra\"}]"
+  },
+  {
+   "name": "lean-wording-control: claim star(iota v) * iota v = 1 for the unit axis vector of Clifford 1 (the naive 'unit vectors are unitary' reading the clifford-algebra entry rejects)",
+   "kind": "Lean negative control (scratch file, not committed)",
+   "expected": "fails on the false claim itself, after rewriting with unit_vector_star_mul",
+   "observed": "error: unsolved goals ⊢ -1 = 1 (GlossaryCitationReplay.lean:113:84); not a type error"
+  }
+ ],
+ "discoveries": [
+  "Mathlib's pinGroup is lipschitzGroup inf unitary with star = Clifford conjugation, so for the positive Euclidean form a single unit vector (star(v) v = -1) is not in pinGroup: Mathlib's Pin of a positive form contains no single reflections. The in-tree characterization mem_spin_iff_even_unit_word is the right citation for 'Spin = even unit words'.",
+  "chiral_intertwiner_zero proves the one direction (chiral false -> chiral true). It suffices for non-isomorphism; a draft sentence 'every intertwiner between them is zero' overstated it and was fixed before commit.",
+  "The only compound-matrix definition in PhysProof/ at base is SpecialUnitaryExteriorSquareAction.compound (second compound, complex 4x4); there is no general k-th compound or general Cauchy-Binet in PhysProof/.",
+  "No SimplyConnectedSpace instance or fundamental-group computation for Spin n or SO(n) exists in PhysProof/ at base (grep); SU(n) and spheres are the simply connected spaces proved. The SO entry states the universal-cover fact as textbook and scopes the absence to 'these modules'.",
+  "The browser matcher is case-insensitive for 'SO(n)' and 'SO(3)' (they are not all-caps acronyms), so lower-case so(n) / so(3), the Lie algebra, also open the special-orthogonal-group entry, which defines both.",
+  "Of the 3200 audit errors in the sparse worktree baseline, all are environment-only: the same base catalogue audited against the full main checkout has 0 errors."
+ ],
+ "missing_concepts": [
+  {
+   "concept": "Pin group (as its own entry)",
+   "seen_in": "Mathlib CliffordAlgebra/SpinGroup.lean pinGroup; mentioned only implicitly here"
+  },
+  {
+   "concept": "volume element / chirality operator (as its own entry)",
+   "seen_in": "EuclideanSpin10Spinor.lean volume, chiral_volume"
+  },
+  {
+   "concept": "Dirac equation / Lorentzian Clifford algebra",
+   "seen_in": "not formalized in the reviewed modules"
+  },
+  {
+   "concept": "orthogonal group O(n) (as its own entry)",
+   "seen_in": "SpecialOrthogonalReflections.lean (isometries), SO_into_O"
+  },
+  {
+   "concept": "Cayley transform",
+   "seen_in": "SOConnectivity.lean (private so_connected)"
+  }
+ ],
+ "limitations": [
+  "Source review, not a kernel replay of the glossary claims: the scratch Lean file replayed #check and #print axioms for the cited declarations only; it does not check prose.",
+  "External pages (Wikipedia: Clifford algebra, Spin representation, Dirac spinor, Exterior algebra, Compound matrix, Orthogonal group, Cartan-Dieudonne theorem, Givens rotation; four Mathlib files at the lake-manifest revision 9d581dff) were fetched on 2026-11-18 through a summarizing fetch tool; the Mathlib quotations were checked against the local checkout, the Wikipedia ones were not byte-compared. No DOI or arXiv id is written.",
+  "Some general statements are elementary derivations rather than citations: orthogonal vectors anticommute (polarization of v^2 = Q(v)); the volume element anticommutes with vectors in even dimension and so swaps the half-spin spaces; C_2(diag(a,b,c,d)) = diag(ab,...,cd). Each is recorded in its receipt's findings.",
+  "Validation ran the repository's checkers on the base catalogue plus the fragments in a sparse worktree; build-glossary.py generation, make glossary-test and browser reader checks were not run (they would write generated dashboard files outside the owned path).",
+  "Review snapshots bind the cited Lean files at d1e7780fc; any later edit to one of them (CompactSimple.lean and SpecialOrthogonalGroup.lean are large and older) marks that entry's review stale, as designed.",
+  "Popup lengths (1623-1693 characters) are within the catalogue maximum (1720) but above its 99th percentile (1500); shortening further would start removing scope admissions.",
+  "Sibling-package collision checks are a snapshot at 2026-11-18; packages without fragments then are listed under integration.sibling_packages_checked."
+ ],
+ "uncertainty": [
+  "Analogy fidelity scores (70-78/100) are editorial judgements.",
+  "'SO(3)' and 'rotation group' as match terms are editorial choices: they open this entry on 299 corpus mentions (lexical count, mostly SO(3)); one corpus sentence uses 'rotation group' loosely for an SU(2) action. Dropping a term requires re-running author-entries.py (the review fingerprint covers match terms).",
+  "'Dirac spinor' and 'Weyl spinor' carry a Lorentzian physics sense; the definition names it in one sentence but the in-tree scope is Euclidean n = 10.",
+  "The spin10-gut and spin-group-spinor entries this package links to are being revised by another wave-2 package (gloss-rev-spin10-gut); ids are kept there, so links stay valid."
+ ],
+ "events_emitted": 12,
+ "files": [
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/author-entries.py",
+   "sha256": "91bda66772515e8b5177491df5079f22a76a7d56143017583fe9466945782566",
+   "lines": 549
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/chiral-spinor.json",
+   "sha256": "7608a403cbaee8b6c58e94d595675a31d18cfaaf197fda52dfb03ed11750c0af",
+   "lines": 77
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/clifford-algebra.json",
+   "sha256": "41ff94acf194bd22cfef89de0345dafec6d89280b33cf106cfcf69a155bf458c",
+   "lines": 69
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/exterior-algebra.json",
+   "sha256": "edb218992689ff9bc6e382ed9b84de072c7db6e30db563b6954901c9f32297eb",
+   "lines": 74
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/special-orthogonal-group.json",
+   "sha256": "68ce4c2d464d56147a5ba029de9131f0de3b4020b09e50e773e500436047b3a4",
+   "lines": 91
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/reviews/chiral-spinor.json",
+   "sha256": "3aea7abbfa627735aff3c31495062bbec4e52d869941aa7bb4a6c223281fa46e",
+   "lines": 102
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/reviews/clifford-algebra.json",
+   "sha256": "e999e43ca160ab0f9b4219ac77d2e1ffc85bfa4f717c23d6bf5135524dcb428f",
+   "lines": 97
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/reviews/exterior-algebra.json",
+   "sha256": "bc1494cd8f41c50605094fb7522ba2a08da08b03ca93b13103f12936a13f097d",
+   "lines": 111
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/reviews/special-orthogonal-group.json",
+   "sha256": "5841ff0aabf63ddedd5ed762a4a94062b84527126f2a15f9d8de8474c643e5a4",
+   "lines": 134
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/validate-fragments.py",
+   "sha256": "8d291cec2f464efc5aadffc862950ddc89c9e341bd139cf64df688816d3c7fed",
+   "lines": 370
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/validation.json",
+   "sha256": "4c09f41ed3d79aa25c7ab3abd5c27b2513f74636d346b4a7169b961b835af2ca",
+   "lines": 573
+  }
+ ]
+}
