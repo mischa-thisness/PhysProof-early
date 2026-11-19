@@ -1,5 +1,6 @@
 import «META».«s1062-w4-upward-edge-census».EdgeScanner
 import «META».«s1062-w4-upward-edge-census».controls.CtrlLower
+import PhysProof.Util.AssertPureKernel
 
 /-!
 # s1062 upward-edge census: the synthetic control pair
@@ -27,7 +28,8 @@ answer, to show that the part of the instrument it removes is load-bearing:
 * M3, no closure (the crossing set taken as the move set): misses `upHelper`.
 
 What this checks is the instrument's code on one small case; it is not a proof that the
-instrument is correct on every module.
+instrument is correct on every module. The three toy theorems of the controls (`upFact`, `lowA`,
+`lowB`) are `rfl` proofs with no mathematical content; their axiom sets are pinned below.
 -/
 
 open Lean Elab Command PhysProofMeta.UpwardEdgeCensus
@@ -86,3 +88,18 @@ run_cmd liftCoreM do
      s!"M1 types only, kernel crossing: {names (m1.map (·.used))}",
      s!"M2 target only, kernel crossing: {names (m2.map (·.used))}",
      s!"M3 no closure, move set: {names m3}"])
+
+/-! ## Axioms of the control theorems (toy `rfl` proofs) -/
+
+assert_pure_kernel PhysProofMeta.UpwardEdgeCensus.Ctrl.upFact
+assert_pure_kernel PhysProofMeta.UpwardEdgeCensus.Ctrl.lowA
+assert_pure_kernel PhysProofMeta.UpwardEdgeCensus.Ctrl.lowB
+
+/-- info: 'PhysProofMeta.UpwardEdgeCensus.Ctrl.upFact' does not depend on any axioms -/
+#guard_msgs in #print axioms PhysProofMeta.UpwardEdgeCensus.Ctrl.upFact
+
+/-- info: 'PhysProofMeta.UpwardEdgeCensus.Ctrl.lowA' does not depend on any axioms -/
+#guard_msgs in #print axioms PhysProofMeta.UpwardEdgeCensus.Ctrl.lowA
+
+/-- info: 'PhysProofMeta.UpwardEdgeCensus.Ctrl.lowB' does not depend on any axioms -/
+#guard_msgs in #print axioms PhysProofMeta.UpwardEdgeCensus.Ctrl.lowB
