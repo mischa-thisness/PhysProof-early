@@ -1,0 +1,20 @@
+lambda_L^2 [nm^2] = 156.36537790883162  lambda_L [nm] = 12.504614264695718
+density where lambda_L = 30 nm: 3.1377319167038876e+28
+  n = 3.2e+28  lambda_L = 29.706684459443945
+  n = 3.1e+28  lambda_L = 30.18202159283173
+  n = 6.02e+28  lambda_L = 21.65862723550352
+  xi0=1500: diffuse 40.136  specular 35.677  9/8-variant 45.153  diffuse(lamL=16) 47.305  specular(lamL=16) 42.049
+  xi0=1600: diffuse 41.009  specular 36.453  9/8-variant 46.135  diffuse(lamL=16) 48.333  specular(lamL=16) 42.963
+  xi0=1700: diffuse 41.846  specular 37.197  9/8-variant 47.077  diffuse(lamL=16) 49.320  specular(lamL=16) 43.840
+int x/(x^3+1)   = 1.2091995761551404  2pi/(3sqrt3) = 1.2091995761561452
+int ln(1+x^-3)  = 3.6276631980388303  2pi/sqrt3    = 3.6275987284684357
+diffuse/specular depth ratio (K = 1/q): 1.12498000689167  9/8 = 1.125
+  q=1.0: numeric 0.856194  closed 0.856194  3pi/(4q) 2.356194
+  q=50.0: numeric 0.045943  closed 0.045943  3pi/(4q) 0.047124
+  q=400.0: numeric 0.005872  closed 0.005872  3pi/(4q) 0.005890
+free-electron xi0 (tabulated vF) [nm] = 2362.8678174231254
+vF = hbar (3 pi^2 n)^(1/3) / m_e at the cited n = 2024417.4862960763  xi0 [nm] = 2356.369914974197
+  all-free-electron (tabulated vF): diffuse 46.700  specular 41.511
+  all-free-electron (vF from n): diffuse 46.658  specular 41.473
+effective mass that maps xi0 = 1600 nm onto the free-electron product: m*/m_e = 1.4767923858894534  back-solved vF = 1374600.8033332028  matching lambda_L [nm] = 15.196025780199555
+products xi0*lambda_L^2 [nm^3]: mixed(1600, free lambda_L) = 250184.60465413058  all-free-electron = 369470.71921998315  (1600, lambda_L(m*)) = 369470.71921998315
