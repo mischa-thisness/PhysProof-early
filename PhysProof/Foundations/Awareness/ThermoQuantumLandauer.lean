@@ -6,8 +6,8 @@ difficulty: medium
 domain: information_theory
 blocks:
 blockedBy: awareness_thermo, quantum_landauer_erasure_reeb_wolf
-desc: For a fair qubit, a finite Gibbs bath at temperature T > 0 (inverse temperature 1/(k_B T) with the CODATA k_B of Thermo.lean), any bath Hamiltonian and any unitary on qubit x bath, the second law (wave-2 quantum Reeb-Wolf bound) forces the bath heat to be at least the floor k_B T (ln 2 - S(rho'_S)), where S(rho'_S) is the qubit's residual entropy. This module proves that k_B T ln 2 is exactly the least upper bound of these floors over all unitaries and all baths of dimension n+1. Upper bound: S >= 0. Approach: swap with a Gibbs qubit of gap eps, whose entropy tends to 0 as eps grows. The supremum is never attained: the residual entropy is strictly positive for every protocol, because the qubit marginal of a unitary conjugate of (uniform x Gibbs) is positive definite. Consequences: k_B T ln 2 <= E iff E clears every floor; LandauerAccounted implies E clears every floor (the converse fails, kernel-checked, because of the rational ln 2 bracket); and a budget E < k_B T ln 2 forces residual entropy at least ln 2 - E/(k_B T) > 0 in every protocol whose heat is at most E.
-relevance: Thermo.lean declares the floor k_B T ln 2 as a number. This module ties that number to finite-dimensional unitary dynamics: it is the tight upper envelope of the second-law floors of near-complete qubit erasures, and the real-form A2Rich inequality is equivalent to clearing all of them. It speaks about floors only. It does not show that any protocol's actual heat approaches k_B T ln 2 (achievability, which Reeb and Wolf tie to growing bath dimension); that is not formalized.
+desc: For a fair qubit, a finite Gibbs bath at temperature T > 0 (inverse temperature 1/(k_B T) with the CODATA k_B of Thermo.lean), any bath Hamiltonian and any unitary on qubit x bath, the second law (wave-2 quantum Reeb-Wolf bound) forces the bath heat to be at least the floor k_B T (ln 2 - S(rho'_S)), where S(rho'_S) is the qubit's residual entropy. This module proves that k_B T ln 2 is exactly the least upper bound of these floors over all unitaries and all baths of dimension n+1. Upper bound: S >= 0. Approach: swap with a Gibbs qubit of gap eps, whose entropy tends to 0 as eps grows. The supremum is never attained: the residual entropy is strictly positive for every protocol, because the qubit marginal of a unitary conjugate of (uniform x Gibbs) is positive definite. Consequences: k_B T ln 2 <= E iff E clears every floor; LandauerAccounted implies E clears every floor (the converse fails, kernel-checked, because of the rational ln 2 bracket); and a budget E < k_B T ln 2 forces residual entropy at least ln 2 - E/(k_B T) > 0 in every protocol whose heat is at most E. Boundary, also kernel-checked: along the approximating swaps the actual bath heat tends to infinity, so the result is about forced floors, not about any protocol paying close to k_B T ln 2.
+relevance: Thermo.lean declares the floor k_B T ln 2 as a number. This module ties that number to finite-dimensional unitary dynamics: it is the tight upper envelope of the second-law floors of near-complete qubit erasures, and the real-form A2Rich inequality is equivalent to clearing all of them. It speaks about floors only: the approximating swaps pay unbounded actual heat (swap_heat_tendsto_atTop). Whether some protocol's actual heat approaches k_B T ln 2 (achievability, which Reeb and Wolf tie to growing bath dimension) is not formalized.
 ref: Reeb & Wolf, New J. Phys. 16, 103011 (2014); Landauer 1961; CODATA 2018 k_B (via Thermo.lean)
 url: https://arxiv.org/abs/1306.4352
 links:
@@ -28,7 +28,7 @@ disorder always survives against a reservoir at positive temperature. So the
 fixed fee written in the AWARENESS ledger is the top of the bill schedule,
 reached only in the limit.
 confidence: 72
-breaks: "Bill" here is a lower bound the second law forces, not what any machine actually pays. The wipes that bring the bound close to kT ln 2 pay far more than that in real heat; whether some wipe pays close to kT ln 2 is a separate question this file does not answer.
+breaks: "Bill" here is a lower bound the second law forces, not what any machine actually pays. The file also shows the near-perfect swap wipes pay real heat that grows without limit, so they do not come close to paying kT ln 2; whether some other wipe does is a separate question it does not answer.
 -/
 
 /- NARRATIVE
@@ -58,9 +58,10 @@ entropy.
 Everything rests on the wave-2 bound and so inherits its scope: finite
 dimension, a product initial state, a fixed bath Hamiltonian, heat as the
 bath's mean-energy rise. The theorem is about floors. The protocols that
-approach the supremum are swaps, far from quasi-static; this module does not
-compute their heat and does not claim any protocol's heat approaches
-k_B T ln 2.
+approach the supremum are single sudden swaps, and the module computes their
+heat, Q = eps (1/2 - p1(beta eps)), which tends to infinity: the floor tends to
+k_B T ln 2 while the bill actually paid grows without bound. No protocol's
+heat is shown to approach k_B T ln 2; achievability is not formalized.
 -/
 
 /- REFERENCES
@@ -120,6 +121,8 @@ of `H`. The supremum is not attained: `S(ρ'_S) > 0` for every protocol.
   floor and fails `LandauerAccounted`.
 * `erasure_quality_needed` — if `E < k_B T ln 2`, every protocol with heat at
   most `E` leaves residual entropy at least `ln 2 − E/(k_B T) > 0`.
+* `swap_heat_eq`, `swap_heat_tendsto_atTop` — the approximating swaps pay heat
+  `ε (1/2 − p₁(β ε))`, which tends to `+∞` (`T > 0`).
 
 ## Controls
 
@@ -132,6 +135,9 @@ of `H`. The supremum is not attained: `S(ρ'_S) > 0` for every protocol.
 * `entropy_pos_needs_posDef` — without positive definiteness a qubit can have
   zero entropy (the pure state), so the full-rank bath is load-bearing in the
   rank argument.
+* `swap_residual_needs_pos_beta` — at `β = 0` the swap's residual entropy is a
+  positive constant, so `0 < β` is load-bearing in
+  `swap_residual_entropy_tendsto_zero`.
 * `dominates_all_floors_not_landauerAccounted` — the converse of the corollary
   fails at the rational bracket.
 
@@ -140,9 +146,8 @@ of `H`. The supremum is not attained: `S(ρ'_S) > 0` for every protocol.
 * Floors, not achievable heat. The theorem says `k_B T ln 2` is the tight upper
   envelope of the forced lower bounds. It says nothing about whether any
   protocol's actual heat comes near `k_B T ln 2`. The approximating swaps are
-  far from quasi-static (for the unit gap, wave 2's
-  `swap_gibbs_qubit_bound_strict` shows the heat strictly exceeds the floor);
-  their heat is not computed here. Achievability, which Reeb and Wolf tie to
+  single sudden unitaries whose heat tends to `+∞`
+  (`swap_heat_tendsto_atTop`). Achievability, which Reeb and Wolf tie to
   growing bath dimension, is not formalized.
 * Scope of the wave-2 bound: finite dimension (bath `Fin (n+1)`), product
   initial state `u ⊗ γ_β`, fixed bath Hamiltonian, heat as the bath's
@@ -245,8 +250,9 @@ theorem Sᵥₙ_gibbs_qubit_tendsto :
 
 /-- **Residual entropy of the swap tends to zero.** Fix `β > 0`. Swap the fair
 qubit with the Gibbs state of `ε • diag(0,1)`. The qubit's entropy afterwards
-is that of the Gibbs qubit at `β ε`, which tends to `0` as `ε → ∞`. The
-hypothesis `0 < β` is used: at `β < 0` the product `β ε → −∞`. -/
+is that of the Gibbs qubit at `β ε`, which tends to `0` as `ε → ∞`. At
+`β = 0` the claim is false (`swap_residual_needs_pos_beta`). The case `β < 0`
+(where the excited level takes over) is not treated here. -/
 theorem swap_residual_entropy_tendsto_zero {β : ℝ} (hβ : 0 < β) :
     Tendsto (fun ε : ℝ => Sᵥₙ (finalState (swapUnitary (Fin 2)) MState.uniform
       (gibbsState β (ε • qubitHamiltonian))).traceRight) atTop (𝓝 0) := by
@@ -472,6 +478,53 @@ theorem LandauerAccounted.dominates_all_floors {P : PhysicalSystem} {A : ThermoA
     quantumErasureFloor (A.temperature_K : ℝ) H U ≤ (A.energyPerErasure_J : ℝ) :=
   (landauer_real_iff_dominates_all_floors (by exact_mod_cast h.1) _).mp h.real_bound n H U
 
+/-! ## The approximating swaps pay unbounded heat -/
+
+/-- `⟪diag f, diag g⟫ = ∑ f i g i`: the `C = 1` case of the in-tree
+`SpectrumBroadcastQuantumCriterion.inner_diagonal_conj`. -/
+theorem inner_diagonal_diagonal {d : Type*} [Fintype d] [DecidableEq d] (f g : d → ℝ) :
+    ⟪(HermitianMat.diagonal ℂ f : HermitianMat d ℂ), HermitianMat.diagonal ℂ g⟫ =
+      ∑ i, f i * g i := by
+  rw [← HermitianMat.conj_one (HermitianMat.diagonal ℂ g),
+    PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_diagonal_conj]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.sum_eq_single i (fun j _ hj => by simp [Ne.symm hj]) (by simp)]
+  simp
+
+/-- The heat of the swap with the Gibbs qubit of gap `ε`: the bath ends maximally
+mixed, so `Q = ε (1/2 − p₁(β ε))` with `β = 1/(k_B T)`. -/
+theorem swap_heat_eq (T ε : ℝ) :
+    erasureHeat T (ε • qubitHamiltonian) (swapUnitary (Fin 2)) =
+      ε * (1 / 2 - qubitWeight (invTemp T * ε) 1) := by
+  rw [erasureHeat, bathHeat, swap_traceLeft, gibbsState_smul, MState.exp_val, MState.exp_val,
+    HermitianMat.inner_smul_right, HermitianMat.inner_smul_right, gibbs_qubit_M,
+    MState.uniform, MState.coe_ofClassical, qubitHamiltonian, inner_diagonal_diagonal,
+    inner_diagonal_diagonal, Fin.sum_univ_two, Fin.sum_univ_two]
+  simp [ProbDistribution.uniform_def, qubitWeight]
+  unfold qubitHamiltonian
+  ring
+
+/-- **The swaps that approach the supremum pay unbounded heat.** At `T > 0`,
+along the family whose floors tend to `k_B T ln 2` (`swap_floor_tendsto`), the
+actual bath heat tends to `+∞` (it is at least `ε/4` for large `ε`). So
+`landauer_floor_isLUB` is a statement about forced floors: it does not exhibit
+any protocol whose heat is close to `k_B T ln 2`. -/
+theorem swap_heat_tendsto_atTop {T : ℝ} (hT : 0 < T) :
+    Tendsto (fun ε : ℝ => erasureHeat T (ε • qubitHamiltonian) (swapUnitary (Fin 2)))
+      atTop atTop := by
+  have hβ := invTemp_pos hT
+  have hexp : Tendsto (fun ε : ℝ => Real.exp (-(invTemp T * ε))) atTop (𝓝 0) :=
+    Real.tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_id.const_mul_atTop hβ)
+  have hev : ∀ᶠ ε : ℝ in atTop, Real.exp (-(invTemp T * ε)) < 1 / 4 :=
+    hexp.eventually (eventually_lt_nhds (by norm_num))
+  have hlin : Tendsto (fun ε : ℝ => ε / 4) atTop atTop :=
+    tendsto_id.atTop_div_const (by norm_num)
+  refine tendsto_atTop_mono' atTop ?_ hlin
+  filter_upwards [hev, eventually_ge_atTop 0] with ε h1 h2
+  rw [swap_heat_eq]
+  have hw := qubitWeight_one_le (invTemp T * ε)
+  nlinarith
+
 /-! ## Controls -/
 
 /-- The identity unitary on qubit × bath, as a permutation unitary. -/
@@ -545,6 +598,19 @@ theorem entropy_pos_needs_posDef : ¬ ∀ σ : MState (Fin 2), 0 < Sᵥₙ σ :=
   have := h pureBath
   rw [Sᵥₙ_pureBath] at this
   exact lt_irrefl _ this
+
+/-- **Control: `0 < β` is load-bearing** in `swap_residual_entropy_tendsto_zero`.
+At `β = 0` the bath qubit is the same full-rank state for every gap, so the
+swap's residual entropy is a positive constant and does not tend to `0`. -/
+theorem swap_residual_needs_pos_beta :
+    ¬ Tendsto (fun ε : ℝ => Sᵥₙ (finalState (swapUnitary (Fin 2)) MState.uniform
+      (gibbsState 0 (ε • qubitHamiltonian))).traceRight) atTop (𝓝 0) := by
+  simp_rw [swap_traceRight, gibbsState_smul, zero_mul]
+  intro h
+  have hpos : 0 < Sᵥₙ (gibbsState 0 qubitHamiltonian) :=
+    Sᵥₙ_pos_of_posDef_qubit _ (posDef_of_ker_bot _ (gibbsState_ker 0 _))
+  have h0 := tendsto_nhds_unique tendsto_const_nhds h
+  linarith
 
 /-- `ln 2 < 0.6931471807`, from Mathlib's `Real.log_two_near_10`. -/
 theorem log_two_lt_6931471807 : Real.log 2 < 6931471807 / 10 ^ 10 := by
@@ -630,6 +696,7 @@ example : 0 < residualEntropy 295 qubitHamiltonian (swapUnitary (Fin 2)) :=
 #check @landauer_real_iff_dominates_all_floors
 #check @LandauerAccounted.dominates_all_floors
 #check @erasure_quality_needed
+#check @swap_heat_tendsto_atTop
 
 assert_pure_kernel gibbsState_smul
 assert_pure_kernel qubitWeight
@@ -667,6 +734,9 @@ assert_pure_kernel exists_floor_gt
 assert_pure_kernel exists_protocol_heat_gt
 assert_pure_kernel landauer_real_iff_dominates_all_floors
 assert_pure_kernel LandauerAccounted.dominates_all_floors
+assert_pure_kernel inner_diagonal_diagonal
+assert_pure_kernel swap_heat_eq
+assert_pure_kernel swap_heat_tendsto_atTop
 assert_pure_kernel idUnitary
 assert_pure_kernel finalState_idUnitary
 assert_pure_kernel identity_residualEntropy
@@ -676,6 +746,7 @@ assert_pure_kernel bare_landauer_fails
 assert_pure_kernel upper_bound_fails_negative_temperature
 assert_pure_kernel exact_erasure_impossible
 assert_pure_kernel entropy_pos_needs_posDef
+assert_pure_kernel swap_residual_needs_pos_beta
 assert_pure_kernel log_two_lt_6931471807
 assert_pure_kernel bracketGapAccounting
 assert_pure_kernel bracketGap_dominates_all_floors
