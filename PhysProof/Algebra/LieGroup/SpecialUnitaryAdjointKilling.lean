@@ -22,24 +22,41 @@ The hinge has two halves. The bracket law of `adSuLie g` is the in-house
 `SpecialUnitaryAdjoint.Ad_bracket` read on matrices; it rests on
 `(g A g†)(g B g†) = g (A B) g†`, which uses `g† g = 1`. Once `Ad g` is a Mathlib
 `LieEquiv`, invariance of the Killing form is Mathlib's `killingForm_of_equiv_apply`
-(the trace of a conjugated endomorphism is unchanged), and that proof uses no formula
-for `κ`. A second, independent proof goes through `killingForm_suLie_eq_inHouse`
-(`κ = 2n · Re tr(XY)`) and the in-house trace-cyclicity proof
-`SpecialUnitaryAdjoint.killingForm_Ad`.
+applied to `adSuLie g` (the trace of a conjugated endomorphism is unchanged), and that
+proof uses no formula for `κ`. A second proof, which does not apply
+`killingForm_of_equiv_apply` to `Ad g` and does not use the bracket law of `Ad g`, is
+stated for the bare linear map `adSuLinear g`: it rewrites `κ` with
+`killingForm_suLie_eq_inHouse` (`κ = 2n · Re tr(XY)`) and applies the in-house
+trace-cyclicity proof `SpecialUnitaryAdjoint.killingForm_Ad`. The two routes are not
+independent: `killingForm_suLie_eq_inHouse` is itself proved with
+`killingForm_of_equiv_apply`, applied to the complexification isomorphism
+`suComplexEquiv n`. And the second route consumes the factor `2n` without testing it:
+invariance holds for `c · Re tr(XY)` at every constant `c` (`scaled_traceForm_Ad`). These dependency statements
+were checked by walking the transitive constant closure of each theorem (the receipt
+records the walk).
 
 ## What is proved
 
 * Carriers: `ofLieAlg` (the inverse of `SpecialUnitaryRealKilling.toLieAlg`, same
   matrix), `lie_val` (the bracket of `suLie n` is the commutator), and
   `ad_eq_lieAlgebra_ad`: the in-house `SpecialUnitaryAdjoint.ad` is Mathlib's
-  `LieAlgebra.ad ℝ (suLie n)` read through `toLieAlg`. With it,
-  `inHouse_killingForm_eq_trace_ad` writes the in-house `2n · Re tr(XY)` as the real trace
-  of `ad X ∘ ad Y` (a restatement of `killingForm_suLie_eq_inHouse`).
+  `LieAlgebra.ad ℝ (suLie n)` read through `toLieAlg`.
+* The in-house Killing form as a trace: `inHouse_killingForm_eq_trace_ad` writes the
+  in-house `2n · Re tr(XY)` as the real trace of Mathlib's `ad X ∘ ad Y` (a restatement of
+  `killingForm_suLie_eq_inHouse`; it does not use `ad_eq_lieAlgebra_ad`).
+  `adInHouseLinear X` is the in-house `ad X` as an `ℝ`-linear endomorphism of the real
+  vector space `suLie n` (same matrices), and `inHouse_killingForm_eq_trace_adInHouse`
+  states `SpecialUnitaryGroup.killingForm n X Y = tr_ℝ(adInHouseLinear X ∘ adInHouseLinear Y)`
+  for `X Y : LieAlg n`, using `ad_eq_lieAlgebra_ad` (through `adInHouseLinear_eq`) and
+  `killingForm_suLie_eq_inHouse`. This is the identity the header of
+  `SpecialUnitaryAdjoint.lean` lists as not proved there, with the trace taken on Mathlib's
+  real vector space `suLie n` (the same matrices as the in-house `suSubmodule n`).
 * The automorphism: `adSuLie g` with `adSuLie_toLieAlg` and `adSuLie_ofLieAlg`
   (compatibility with `SpecialUnitaryAdjoint.Ad`), `adSuLie_symm` (the inverse is
   `adSuLie g⁻¹`), `adSuLie_one` (`= 1`), `adSuLie_mul` (`adSuLie (g h)` is
   `adSuLie h` followed by `adSuLie g`), and `lieAlgebra_ad_adSuLie`
-  (`ad (Ad g X) = Ad g ∘ ad X ∘ Ad g⁻¹` for Mathlib's `ad`).
+  (`ad (Ad g X) = Ad g ∘ ad X ∘ Ad g⁻¹` for Mathlib's `ad`; a specialization of Mathlib's
+  `LieAlgebra.conj_ad_apply`, and the Mathlib-side form of `SpecialUnitaryAdjoint.ad_Ad`).
 * Group packaging. The pinned Mathlib has no `Group` or `Monoid` instance on
   `L ≃ₗ⁅R⁆ L` or on `L →ₗ⁅R⁆ L` (a text search of `Mathlib/` finds none, and instance
   synthesis of `Mul` on both fails in this module's import closure). This module therefore
@@ -54,10 +71,13 @@ for `κ`. A second, independent proof goes through `killingForm_suLie_eq_inHouse
   `SpecialUnitaryAdjoint.adRep` transported along the identity-carrier linear equivalence
   `suSubmoduleEquiv`).
 * Killing form: `killingForm_adSuLie`
-  (`κ(Ad g X, Ad g Y) = κ(X, Y)`, Mathlib route), `killingForm_adSuLie_via_inHouse`
-  (the same statement, in-house route), `killingForm_lieAut` (every element of
+  (`κ(Ad g X, Ad g Y) = κ(X, Y)`, Mathlib route), `killingForm_adSuLinear_via_inHouse`
+  (the same identity for the bare linear map `adSuLinear g`, in-house route) and
+  `killingForm_adSuLie_via_inHouse` (its `adSuLie` form), `killingForm_lieAut` (every element of
   `lieAutSubgroup R L`, for a finite free `R`-module `L`, preserves `κ`; this is
   `killingForm_of_equiv_apply` applied to `toLieEquiv e`) and `killingForm_adSuAut`.
+  `scaled_traceForm_Ad` records that `c · Re tr(XY)` is `Ad`-invariant for every real `c`,
+  so neither route checks the normalization `2n`.
 
 ## Controls (SU(2), with the in-house `diagI = diag(-i, i)`, `-1` and generator `T₁`)
 
@@ -66,14 +86,18 @@ for `κ`. A second, independent proof goes through `killingForm_suLie_eq_inHouse
   `κ(Ad diagI T₁, Ad diagI T₁) = -2` at a point that `Ad diagI` moves.
 * Non-injectivity: `adSuLie_negOne` (`Ad(-1) = 1`), hence `adSuAut_not_injective` and
   `adSuRep_not_injective`.
-* The bracket law is load-bearing for Killing invariance: the real-linear automorphism
-  `scaleTwo : X ↦ 2X` of `su(2)` changes `κ(H, H)` from `-8` to `-32` at
+* The Lie-equivalence hypothesis of the general invariance lemma
+  (`killingForm_of_equiv_apply`, `killingForm_lieAut`) is load-bearing: the real-linear
+  automorphism `scaleTwo : X ↦ 2X` of `su(2)` changes `κ(H, H)` from `-8` to `-32` at
   `H = diag(i, -i)` (`scaleTwo_changes_killingForm`), so the claim "every real-linear
   automorphism preserves `κ`" is false (`not_forall_linearEquiv_preserves_killingForm`) and
-  `scaleTwo ∉ lieAutSubgroup` (`scaleTwo_not_mem_lieAutSubgroup`).
+  `scaleTwo ∉ lieAutSubgroup` (`scaleTwo_not_mem_lieAutSubgroup`). This does not say that
+  the bracket law is needed for the invariance of `κ` under `Ad g` itself: the in-house
+  route `killingForm_adSuLinear_via_inHouse` gets that from unitarity and trace cyclicity.
 * The inverse needs `g⁻¹`: for the quarter turn `q = exp((π/2) T₃)`, `q² = diagI`
   (`quarterTurn_mul_self`) and `(adSuLie q).symm ≠ adSuLie q` (`adSuLie_symm_ne_self`).
-  For `diagI` itself the two agree, because `diagI² = -1` acts trivially.
+  For `diagI` itself the two agree (`adSuLie_diagI_symm`), because `diagI² = -1`
+  (`diagI_mul_self`) acts trivially.
 * Degenerate model: on `SU(1)` every `adSuLie g` is `1` (`adSuLie_su_one`), because
   `su(1) = 0`. Every general statement above also holds for an identity action there; the
   SU(2) controls are what separate `adSuLie` from the identity.
@@ -139,13 +163,50 @@ theorem ad_eq_lieAlgebra_ad (X Y : suLie n) :
   rw [LieAlgebra.ad_apply, toLieAlg_val, lie_val, SpecialUnitaryAdjoint.ad_val, toLieAlg_val,
     toLieAlg_val]
 
-/-- With `ad_eq_lieAlgebra_ad`: the in-house `κ(X, Y) = 2n · Re tr(XY)` is the real trace of
-`ad X ∘ ad Y` on `suLie n`. This restates `killingForm_suLie_eq_inHouse` through Mathlib's
-`killingForm_apply_apply`. -/
+/-- The in-house `κ(X, Y) = 2n · Re tr(XY)` is the real trace of Mathlib's `ad X ∘ ad Y` on
+`suLie n`. This restates `killingForm_suLie_eq_inHouse` through Mathlib's
+`killingForm_apply_apply`; it does not use `ad_eq_lieAlgebra_ad`. For the same identity
+with the in-house `ad`, see `inHouse_killingForm_eq_trace_adInHouse`. -/
 theorem inHouse_killingForm_eq_trace_ad (X Y : suLie n) :
     SpecialUnitaryGroup.killingForm n (toLieAlg X) (toLieAlg Y) =
       LinearMap.trace ℝ (suLie n) (LieAlgebra.ad ℝ (suLie n) X ∘ₗ LieAlgebra.ad ℝ (suLie n) Y) := by
   rw [← killingForm_suLie_eq_inHouse, killingForm_apply_apply]
+
+/-- `ad_eq_lieAlgebra_ad` read from the in-house side: the in-house `ad X Y`, carried to
+`suLie n`, is Mathlib's `ad (ofLieAlg X) Y`. -/
+theorem ofLieAlg_ad (X : SpecialUnitaryGroup.LieAlg n) (Y : suLie n) :
+    ofLieAlg (SpecialUnitaryAdjoint.ad X (toLieAlg Y)) =
+      LieAlgebra.ad ℝ (suLie n) (ofLieAlg X) Y :=
+  (congrArg ofLieAlg (ad_eq_lieAlgebra_ad (ofLieAlg X) Y)).symm
+
+/-- The in-house `SpecialUnitaryAdjoint.ad X` (`Y ↦ XY - YX` on `LieAlg n`) as an `ℝ`-linear
+endomorphism of the real vector space `suLie n` (the same matrices). The function is the
+in-house `ad`; its linearity is read off `ofLieAlg_ad`, that is, off `ad_eq_lieAlgebra_ad`. -/
+def adInHouseLinear (X : SpecialUnitaryGroup.LieAlg n) : suLie n →ₗ[ℝ] suLie n where
+  toFun Y := ofLieAlg (SpecialUnitaryAdjoint.ad X (toLieAlg Y))
+  map_add' Y Z := by simp only [ofLieAlg_ad, map_add]
+  map_smul' r Y := by simp only [ofLieAlg_ad, map_smul, RingHom.id_apply]
+
+@[simp] theorem adInHouseLinear_apply (X : SpecialUnitaryGroup.LieAlg n) (Y : suLie n) :
+    adInHouseLinear X Y = ofLieAlg (SpecialUnitaryAdjoint.ad X (toLieAlg Y)) := rfl
+
+/-- The in-house `ad X`, as a linear map on `suLie n`, is Mathlib's `ad (ofLieAlg X)`. -/
+theorem adInHouseLinear_eq (X : SpecialUnitaryGroup.LieAlg n) :
+    adInHouseLinear X = LieAlgebra.ad ℝ (suLie n) (ofLieAlg X) :=
+  LinearMap.ext (ofLieAlg_ad X)
+
+/-- **The in-house Killing form is the trace of the in-house `ad X ∘ ad Y`.** For
+`X Y : LieAlg n`, `SpecialUnitaryGroup.killingForm n X Y`, which `MatrixLieGroup.lean`
+defines as `2n · Re tr(XY)`, equals the real trace of `adInHouseLinear X ∘ adInHouseLinear Y`
+on the real vector space `suLie n`. The proof identifies `adInHouseLinear` with Mathlib's `ad`
+(`adInHouseLinear_eq`, from `ad_eq_lieAlgebra_ad`) and then uses
+`killingForm_suLie_eq_inHouse`; the trace is taken over Mathlib's real vector space
+`suLie n`, whose elements are the matrices of `LieAlg n`. -/
+theorem inHouse_killingForm_eq_trace_adInHouse (X Y : SpecialUnitaryGroup.LieAlg n) :
+    SpecialUnitaryGroup.killingForm n X Y =
+      LinearMap.trace ℝ (suLie n) (adInHouseLinear X ∘ₗ adInHouseLinear Y) := by
+  rw [adInHouseLinear_eq, adInHouseLinear_eq, ← killingForm_apply_apply]
+  exact (killingForm_suLie_eq_inHouse (ofLieAlg X) (ofLieAlg Y)).symm
 
 /-! ## `Ad g` on `suLie n` -/
 
@@ -227,16 +288,47 @@ theorem killingForm_adSuLie (g : SpecialUnitaryGroup n) (X Y : suLie n) :
     killingForm ℝ (suLie n) (adSuLie g X) (adSuLie g Y) = killingForm ℝ (suLie n) X Y :=
   killingForm_of_equiv_apply (adSuLie g) X Y
 
-/-- **Second route to the same identity**: rewrite both sides with
+/-- **Second route, for the bare linear map `adSuLinear g`**: rewrite both sides with
 `killingForm_suLie_eq_inHouse` (`κ = 2n·Re tr(XY)`) and apply the in-house
 `SpecialUnitaryAdjoint.killingForm_Ad`, which proves invariance of that trace formula by
-trace cyclicity. This proof does not use `killingForm_of_equiv_apply` or the bracket law. -/
-theorem killingForm_adSuLie_via_inHouse (g : SpecialUnitaryGroup n) (X Y : suLie n) :
-    killingForm ℝ (suLie n) (adSuLie g X) (adSuLie g Y) = killingForm ℝ (suLie n) X Y := by
-  rw [killingForm_suLie_eq_inHouse, killingForm_suLie_eq_inHouse, adSuLie_toLieAlg,
-    adSuLie_toLieAlg, SpecialUnitaryAdjoint.killingForm_Ad]
+unitarity and trace cyclicity.
 
-/-- `Ad g` intertwines Mathlib's `ad`: `ad (Ad g X) = Ad g ∘ ad X ∘ Ad g⁻¹`. -/
+The statement is about `adSuLinear g`, whose definition carries no bracket law, and the
+proof does not apply `killingForm_of_equiv_apply` to `Ad g`. Neither `adSuLinear_lie` nor
+`SpecialUnitaryAdjoint.Ad_bracket` is among its transitive dependencies. It is not
+independent of Mathlib's lemma, though: `killingForm_suLie_eq_inHouse` is proved with
+`killingForm_of_equiv_apply` applied to the complexification isomorphism
+`SpecialUnitaryRealKilling.suComplexEquiv n`, so both routes use that lemma, for different
+equivalences. This route also takes the factor `2n` from `killingForm_suLie_eq_inHouse`
+without testing it: invariance holds for `c · Re tr(XY)` at every constant `c`. -/
+theorem killingForm_adSuLinear_via_inHouse (g : SpecialUnitaryGroup n) (X Y : suLie n) :
+    killingForm ℝ (suLie n) (adSuLinear g X) (adSuLinear g Y) = killingForm ℝ (suLie n) X Y := by
+  rw [killingForm_suLie_eq_inHouse, killingForm_suLie_eq_inHouse]
+  exact SpecialUnitaryAdjoint.killingForm_Ad g (toLieAlg X) (toLieAlg Y)
+
+/-- The second route read on `adSuLie g` (its underlying function is `adSuLinear g`). The
+statement mentions `adSuLie`, so the bracket law enters through that definition; the proof
+is `killingForm_adSuLinear_via_inHouse`. -/
+theorem killingForm_adSuLie_via_inHouse (g : SpecialUnitaryGroup n) (X Y : suLie n) :
+    killingForm ℝ (suLie n) (adSuLie g X) (adSuLie g Y) = killingForm ℝ (suLie n) X Y :=
+  killingForm_adSuLinear_via_inHouse g X Y
+
+/-- **Control: invariance does not test the normalization.** The trace form
+`c · Re tr(XY)` is `Ad`-invariant for every real constant `c`, so agreement of the two
+Killing routes cannot detect a wrong factor in place of `2n`; that factor is fixed only by
+`killingForm_suLie_eq_inHouse`, which the in-house route consumes. -/
+theorem scaled_traceForm_Ad (c : ℝ) (g : SpecialUnitaryGroup n)
+    (X Y : SpecialUnitaryGroup.LieAlg n) :
+    c * ((SpecialUnitaryAdjoint.Ad g X).val * (SpecialUnitaryAdjoint.Ad g Y).val).trace.re =
+      c * (X.val * Y.val).trace.re := by
+  rw [SpecialUnitaryAdjoint.Ad_val, SpecialUnitaryAdjoint.Ad_val,
+    SpecialUnitaryAdjoint.conj_mul_conj, SpecialUnitaryAdjoint.trace_conj]
+
+/-- `Ad g` intertwines Mathlib's `ad`: `ad (Ad g X) = Ad g ∘ ad X ∘ Ad g⁻¹`. This is a
+specialization of Mathlib's `LieAlgebra.conj_ad_apply` (stated for any Lie equivalence) to
+`adSuLie g`, and the Mathlib-side form of the in-house `SpecialUnitaryAdjoint.ad_Ad`; the
+proof here calls neither: it rewrites with `LieEquiv.map_lie`, `adSuLie_symm` and
+`LieEquiv.apply_symm_apply`. -/
 theorem lieAlgebra_ad_adSuLie (g : SpecialUnitaryGroup n) (X Y : suLie n) :
     LieAlgebra.ad ℝ (suLie n) (adSuLie g X) Y =
       adSuLie g (LieAlgebra.ad ℝ (suLie n) X (adSuLie g⁻¹ Y)) := by
@@ -419,8 +511,9 @@ theorem killingForm_scaleTwo_suH :
   simp only [map_smul, LinearMap.smul_apply, killingForm_suH, smul_eq_mul]
   norm_num
 
-/-- **Negative control (drop the bracket law)**: a real-linear automorphism of `su(2)` need
-not preserve the Killing form; `scaleTwo` changes `κ(H, H)` from `-8` to `-32`. -/
+/-- **Negative control (weaken the Lie-equivalence hypothesis of `killingForm_lieAut` to
+linear equivalence)**: a real-linear automorphism of `su(2)` need not preserve the Killing
+form; `scaleTwo` changes `κ(H, H)` from `-8` to `-32`. -/
 theorem scaleTwo_changes_killingForm :
     killingForm ℝ (suLie 2) (scaleTwo suH) (scaleTwo suH) ≠ killingForm ℝ (suLie 2) suH suH := by
   rw [killingForm_scaleTwo_suH, killingForm_suH]
@@ -431,8 +524,8 @@ excludes it from `lieAutSubgroup`. -/
 theorem scaleTwo_not_mem_lieAutSubgroup : scaleTwo ∉ lieAutSubgroup ℝ (suLie 2) := fun h =>
   scaleTwo_changes_killingForm (killingForm_lieAut ⟨scaleTwo, h⟩ suH suH)
 
-/-- **Negative control (drop the bracket law), quantified form**: the claim "every
-real-linear automorphism of `su(2)` preserves the Killing form" is false. -/
+/-- **Negative control (Lie equivalence weakened to linear equivalence), quantified form**:
+the claim "every real-linear automorphism of `su(2)` preserves the Killing form" is false. -/
 theorem not_forall_linearEquiv_preserves_killingForm :
     ¬ ∀ (e : suLie 2 ≃ₗ[ℝ] suLie 2) (X Y : suLie 2),
       killingForm ℝ (suLie 2) (e X) (e Y) = killingForm ℝ (suLie 2) X Y := fun h =>
@@ -454,8 +547,8 @@ theorem quarterTurn_mul_self : quarterTurn * quarterTurn = diagI := by
 
 /-- **Negative control (the inverse is `Ad g⁻¹`, not `Ad g`)**: `Ad g` is not an involution
 in general. For the quarter turn, `Ad q ∘ Ad q = Ad diagI` moves `T₁`, so
-`(adSuLie q).symm ≠ adSuLie q`. (For `diagI` itself the two agree, since `diagI² = -1` acts
-trivially; the control needs `q`.) -/
+`(adSuLie q).symm ≠ adSuLie q`. (For `diagI` itself the two agree, `adSuLie_diagI_symm`,
+since `diagI² = -1` acts trivially; the control needs `q`.) -/
 theorem adSuLie_symm_ne_self : (adSuLie quarterTurn).symm ≠ adSuLie quarterTurn := by
   intro h
   apply adSuLie_diagI_T₁_ne
@@ -463,6 +556,24 @@ theorem adSuLie_symm_ne_self : (adSuLie quarterTurn).symm ≠ adSuLie quarterTur
   simp only [LieEquiv.symm_apply_apply] at h1
   rw [← quarterTurn_mul_self, adSuLie_mul_apply]
   exact h1.symm
+
+/-- `diagI² = -1` in `SU(2)`: `diag(-i, i)² = diag(-1, -1)`. -/
+theorem diagI_mul_self : diagI * diagI = negOne := by
+  apply Subtype.ext
+  rw [SpecialUnitaryAdjoint.mul_val, SpecialUnitaryAdjoint.SU2Control.diagI_val,
+    SpecialUnitaryAdjoint.SU2Control.negOne_val]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- For `diagI`, unlike the quarter turn, `Ad` is an involution:
+`(adSuLie diagI).symm = adSuLie diagI`, because `Ad diagI ∘ Ad diagI = Ad (diagI²) = Ad (-1)`
+is the identity. -/
+theorem adSuLie_diagI_symm : (adSuLie diagI).symm = adSuLie diagI :=
+  LieEquiv.ext fun X => by
+    have h : adSuLie diagI (adSuLie diagI X) = X := by
+      rw [← adSuLie_mul_apply, diagI_mul_self, adSuLie_negOne, one_apply_eq_self]
+    conv_lhs => rw [← h]
+    exact LieEquiv.symm_apply_apply _ _
 
 end SU2Control
 
@@ -472,9 +583,21 @@ example (g : SpecialUnitaryGroup 3) (X Y : suLie 3) :
     killingForm ℝ (suLie 3) (adSuLie g X) (adSuLie g Y) = killingForm ℝ (suLie 3) X Y :=
   killingForm_adSuLie g X Y
 
--- The Mathlib route and the in-house route prove the same statement.
+-- The Mathlib route and the in-house route have the same statement. This `rfl` is proof
+-- irrelevance: it checks only that the two statements coincide, not that either proof is
+-- right, so it is not a cross-check.
 example (g : SpecialUnitaryGroup 3) (X Y : suLie 3) :
     killingForm_adSuLie g X Y = killingForm_adSuLie_via_inHouse g X Y := rfl
+
+-- The in-house trace identity at `n = 2`, `X = Y = T₁`: `κ(T₁, T₁) = -2` is the trace of the
+-- in-house `ad T₁ ∘ ad T₁` on the 3-dimensional real space `su(2)`.
+example :
+    LinearMap.trace ℝ (suLie 2)
+      (adInHouseLinear SpecialUnitaryGroup.SU2.T₁ ∘ₗ adInHouseLinear SpecialUnitaryGroup.SU2.T₁) =
+      -2 := by
+  rw [← inHouse_killingForm_eq_trace_adInHouse, ← toLieAlg_ofLieAlg SpecialUnitaryGroup.SU2.T₁,
+    ← killingForm_suLie_eq_inHouse, ← SU2Control.killingForm_adSuLie_diagI_T₁,
+    killingForm_adSuLie]
 
 example (g h : SpecialUnitaryGroup 4) : adSuAut 4 (g * h) = adSuAut 4 g * adSuAut 4 h :=
   map_mul _ g h
@@ -496,6 +619,8 @@ example : adSuLie SpecialUnitaryAdjoint.SU2Control.negOne = 1 := SU2Control.adSu
 #check @adSuRep
 #check @killingForm_adSuLie
 #check @killingForm_adSuLie_via_inHouse
+#check @killingForm_adSuLinear_via_inHouse
+#check @inHouse_killingForm_eq_trace_adInHouse
 #check @ad_eq_lieAlgebra_ad
 #check @SU2Control.adSuLie_diagI_ne_one
 #check @SU2Control.adSuAut_not_injective
@@ -511,6 +636,11 @@ assert_pure_kernel ofLieAlg_toLieAlg
 assert_pure_kernel lie_val
 assert_pure_kernel ad_eq_lieAlgebra_ad
 assert_pure_kernel inHouse_killingForm_eq_trace_ad
+assert_pure_kernel ofLieAlg_ad
+assert_pure_kernel adInHouseLinear
+assert_pure_kernel adInHouseLinear_apply
+assert_pure_kernel adInHouseLinear_eq
+assert_pure_kernel inHouse_killingForm_eq_trace_adInHouse
 assert_pure_kernel adSuLinear
 assert_pure_kernel adSuLinear_val
 assert_pure_kernel adSuLinear_lie
@@ -525,7 +655,9 @@ assert_pure_kernel adSuLie_one
 assert_pure_kernel adSuLie_mul
 assert_pure_kernel adSuLie_mul_apply
 assert_pure_kernel killingForm_adSuLie
+assert_pure_kernel killingForm_adSuLinear_via_inHouse
 assert_pure_kernel killingForm_adSuLie_via_inHouse
+assert_pure_kernel scaled_traceForm_Ad
 assert_pure_kernel lieAlgebra_ad_adSuLie
 assert_pure_kernel lieAutSubgroup
 assert_pure_kernel toLieEquiv
@@ -557,6 +689,8 @@ assert_pure_kernel SU2Control.not_forall_linearEquiv_preserves_killingForm
 assert_pure_kernel SU2Control.quarterTurn
 assert_pure_kernel SU2Control.quarterTurn_mul_self
 assert_pure_kernel SU2Control.adSuLie_symm_ne_self
+assert_pure_kernel SU2Control.diagI_mul_self
+assert_pure_kernel SU2Control.adSuLie_diagI_symm
 
 #print axioms adSuLie
 #print axioms adSuLie_one
@@ -566,10 +700,14 @@ assert_pure_kernel SU2Control.adSuLie_symm_ne_self
 #print axioms adSuAut
 #print axioms adSuRep
 #print axioms killingForm_adSuLie
+#print axioms killingForm_adSuLinear_via_inHouse
 #print axioms killingForm_adSuLie_via_inHouse
+#print axioms scaled_traceForm_Ad
 #print axioms killingForm_adSuAut
 #print axioms ad_eq_lieAlgebra_ad
 #print axioms inHouse_killingForm_eq_trace_ad
+#print axioms adInHouseLinear
+#print axioms inHouse_killingForm_eq_trace_adInHouse
 #print axioms lieAlgebra_ad_adSuLie
 #print axioms mem_lieAutSubgroup_iff
 #print axioms adSuRep_suSubmoduleEquiv
@@ -583,5 +721,6 @@ assert_pure_kernel SU2Control.adSuLie_symm_ne_self
 #print axioms SU2Control.scaleTwo_not_mem_lieAutSubgroup
 #print axioms SU2Control.not_forall_linearEquiv_preserves_killingForm
 #print axioms SU2Control.adSuLie_symm_ne_self
+#print axioms SU2Control.adSuLie_diagI_symm
 
 end PhysProof.SpecialUnitaryAdjointKilling
