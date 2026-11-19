@@ -156,7 +156,7 @@
   {
    "command": "python3 META/glossary-new-concepts-2026-11-16/quantum-measurement/author-entries.py",
    "exit_code": 0,
-   "output_tail": "fourier-transform dbe27d825c34 7c4aca705b79\nl2-function-space e9eef0a283e3 64f855911462\nstrong-operator-topology 12609612fb65 46c452a239b4"
+   "output_tail": "povm f2cf89a524db 88155abb831b\ntrace-distance-helstrom feaf255f767b cac51c64845f\nholevo-quantity 535aae70b067 b9e6ac9d45fa"
   },
   {
    "command": "python3 META/glossary-new-concepts-2026-11-16/quantum-measurement/validate-fragments.py --main /home/mischa/projects/PhysProof",
@@ -169,9 +169,9 @@
    "output_tail": "{\"entries\": 637, \"term_hits\": [], \"html_mentions\": [\"observable-measurement\", \"observable-selfadjoint\"]}"
   },
   {
-   "command": "premise: in-tree greps under PhysProof/ at base (other POVM structures; accessible-information definitions; TrDistance monotonicity/contraction theorems; uses of the dependency's TrDistance.le_one/symm/prob or traceNorm_triangleIneq; binarySuccess users) and lines 168-169 of the dependency's QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean",
+   "command": "premise: in-tree greps under PhysProof/ at base (other POVM structures; accessible-information definitions; TrDistance monotonicity/contraction theorems; uses of the dependency's TrDistance.le_one/symm/prob or traceNorm_triangleIneq; binarySuccess users outside FiniteQuantumRecordDiscrimination and FiniteQuantumPOVMDecoding) and lines 168-169 of the dependency's QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean",
    "exit_code": 0,
-   "output_tail": "== other POVM structures\n0\n== accessible information defs\n0\n== TrDistance monotonicity/contractivity theorems\n0\n== upstream TrDistance lemma uses\n0\n== weighted-prior Helstrom\n31\n== upstream admitted lemma\ntheorem traceNorm_eq_max_tr_U (A : Matrix n n R) : IsGreatest {x | ∃ (U : unitar\n  sorry\n(binarySuccess users outside the two defining modules are the GridThreeBoxCluster readout targets, all equal-prior; no weighted-prior Helstrom optimum exists; weightedSuccess in FiniteQuantumPerfectRecords.lean has only its =1 characterization)"
+   "output_tail": "== other POVM structures\n0\n== accessible information defs\n0\n== TrDistance monotonicity/contractivity theorems\n0\n== upstream TrDistance lemma uses\n0\n== binarySuccess users outside the defining modules\nPhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean\nPhysProof/Targets/GridThreeBoxClusterReadout.lean\nPhysProof/Targets/GridThreeBoxClusterRegionReadout.lean\nPhysProof/Targets/GridThreeBoxClusterErasure.lean\nPhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean\nPhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean\nPhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean\n== upstream admitted lemma\ntheorem traceNorm_eq_max_tr_U (A : Matrix n n R) : IsGreatest {x | ∃ (U : unitar\n  sorry\n(the binarySuccess users are GridThreeBoxCluster readout targets, all equal-prior; no weighted-prior Helstrom optimum exists in the tree; weightedSuccess in FiniteQuantumPerfectRecords.lean has only its =1 characterization)"
   },
   {
    "command": "git status --short after re-running author-entries.py (determinism of the authored files)",
@@ -282,6 +282,7 @@
   "Validation ran the repository's checkers on the base catalogue plus the fragments in a sparse worktree; build-glossary.py generation, make glossary-test and browser reader checks were not run (they write generated dashboard files outside the owned path).",
   "Popup lengths (povm 1522, trace-distance-helstrom 1692, holevo-quantity 1620 characters; an earlier live-feed code event quoted 1607 for holevo-quantity before the final wording fix) are within the catalogue maximum 1720 but above its 99th percentile 1500; shortening further would remove scope admissions (equal priors only, admitted upstream lemma, accessible information undefined, the hHolevo premise).",
   "Procedural: one read-only command, `git -C .lake/packages/quantumInfo rev-parse HEAD`, was run inside the main checkout's .lake directory while identifying the dependency revision, contrary to the never-run-git-in-.lake rule; it changed nothing and its answer (9eed7dc) is the lake-manifest.json pin used here. No other command touched .lake except plain reads and sha256sum.",
+  "Procedural: the scratchpad directory is shared by the concurrent workers of this loop; the receipt committed at faf1644e3 and 08071fbea carried, in checks[0].output_tail, another worker's author-script output that had overwritten a same-named scratch file. This receipt regenerates every check output in a private mktemp directory; the committed entries, reviews, scripts and validation.json were unaffected (they are written inside the worktree, and git status was clean after regeneration), and the three commit messages were verified to be this worker's text.",
   "The audience event for the hard part was sent with type 'struggle', which emit.sh accepts with a deprecation warning (it prefers 'stuck' with a named blocker)."
  ],
  "uncertainty": [
@@ -290,7 +291,7 @@
   "'Generalized measurement(s)' as a popup term also matches observable-measurement's sentence 'Generalized measurements use positive effects', which then links to this entry (intended); whether the integrator wants that phrase matched is a style choice.",
   "'Holevo bound' as a match term will also light up in the Validation benchmark pages (InformationTheoryBenchmarksTest, SuperDenseCodingTest), where it is used in the standard sense chi <= log d; the entry's definition covers that use."
  ],
- "events_emitted": 9,
+ "events_emitted": 10,
  "files": [
   {
    "path": "META/glossary-new-concepts-2026-11-16/quantum-measurement/author-entries.py",
