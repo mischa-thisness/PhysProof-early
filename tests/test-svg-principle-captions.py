@@ -4,12 +4,14 @@
 `svg_physics_common.principle_for` picks a strip's plain-language caption from
 the decl's name, description and domain. It never sees the proof, so it cannot
 tell a theorem from its refutation, and emit.sh asks for a celebration strip on
-every `proved` event that names a target. Before 2026-11-16 the refutation
-`free_scalar_not_hasMassGap` got "the spectrum has a strictly positive mass gap
-— no massless excitations", `naive_landauer_fails_imperfect_erasure` got the
-kT·ln2 erasure slogan, and every decl with no domain keyword (39 of the 41
-celebration strips of session 1061) got "this pushes the boundary of what has
-been rigorously proved".
+every `proved` event that names a target. Before 2026-11-16 `principle_for`
+gave the refutation `free_scalar_not_hasMassGap` "the spectrum has a strictly
+positive mass gap — no massless excitations" and
+`naive_landauer_fails_imperfect_erasure` the kT·ln2 erasure slogan. That defect
+was latent: no `proved` event had named either refutation, so no archived strip
+shows it. The fallback defect was live: every decl with no domain keyword got
+"this pushes the boundary of what has been rigorously proved", which 39 of the
+41 celebration strips of session 1061 carry.
 
 These tests pin four things:
 
@@ -72,10 +74,20 @@ def _load(name: str, path: Path | None = None, source: str | None = None):
 C = _load("svg_physics_common_under_test", MODULE_PATH)
 SMOKE = _load("smoke_session_svg_for_captions", SCRIPTS / "smoke-session-svg.py")
 
-# (statement, refutation or failing variant) pairs from the tree. The first
-# two are real declarations: PhysProof/Physics/QFT/Axioms/HaagKastler.lean
-# (`hasMassGap`), PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean,
-# PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean.
+# Named (statement, refutation or failing variant) pairs. Only the first three
+# pairs name real declarations on both sides. Pairs 1 and 2 are the same two
+# decls, bare and namespaced: `HKTheory.hasMassGap` is a `def` (a Prop) in
+# PhysProof/Physics/QFT/Axioms/HaagKastler.lean, and
+# `TubeDensity.free_scalar_not_hasMassGap` is PhysProof/Physics/QFT/FreeField/
+# TubeDensity/Refutation.lean:12. Pair 3 is `landauer_entropy_heat_bound` /
+# `naive_landauer_fails_imperfect_erasure`, PhysProof/Foundations/
+# InformationThermodynamics/LandauerErasure.lean:287 and :609 (checked against
+# d1e7780fc). The other five pairs are synthetic names that drive each keyword
+# route and the fallback: every right-hand `not_` / `_fails_` name is invented,
+# and of the left-hand names only `chsh_lhv_sharp`, `spectral_gap_undecidable`
+# and `transferL2_ne_zero` exist (`kraft_inequality` is a structure field,
+# `reflection_positivity_qft` is not in the tree). The routing reads only the
+# name string, so a synthetic name tests it as well as a real one.
 PAIRS = (
     ("hasMassGap", "free_scalar_not_hasMassGap"),
     ("HKTheory.hasMassGap", "TubeDensity.free_scalar_not_hasMassGap"),

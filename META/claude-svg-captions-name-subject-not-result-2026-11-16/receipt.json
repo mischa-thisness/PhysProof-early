@@ -9,13 +9,13 @@
   "files": [
     {
       "path": "scripts/svg_physics_common.py",
-      "sha256": "bcc6ff74790d2fec228fc8a0019561f5316856dd8a1e27f086a29df37d2b0b42",
-      "lines": 1332
+      "sha256": "0b5c3c363f0673d3b2fec98b89d459834d01297d52869980259afaa5f403a74b",
+      "lines": 1335
     },
     {
       "path": "tests/test-svg-principle-captions.py",
-      "sha256": "405e53b9654457512840d6bef7fb8b4500d6a24918f47deb6825509bbe5569c4",
-      "lines": 280
+      "sha256": "2d7f4883c48463fa5219acb241c355c07b19e6a16607ae9897ab8b6d541697dd",
+      "lines": 292
     },
     {
       "path": "docs/SVG-PROTOCOL.md",
@@ -82,6 +82,36 @@
       "command": "for lvl in intuitive undergrad grad: generate-celebration-svg.py free_scalar_not_hasMassGap --level $lvl --explain",
       "exit_code": 0,
       "output_tail": "every level: italic caption row = 'about the mass gap: whether the spectrum has a gap above the vacuum'; EXPLAIN = 'free_scalar_not_hasMassGap — Lean source||free_scalar_not_hasMassGap  (Lean declaration)'"
+    },
+    {
+      "command": "python3 tests/test-svg-principle-captions.py   # repair round, after the comment fixes",
+      "exit_code": 0,
+      "output_tail": "Ran 11 tests in 0.323s\n\nOK"
+    },
+    {
+      "command": "python3 scripts/smoke-session-svg.py --check-generators ; --strict ; --counts   # repair round",
+      "exit_code": 0,
+      "output_tail": "smoke-session-svg(generators): clean (all three exit 0)"
+    },
+    {
+      "command": "python3 -m py_compile scripts/svg_physics_common.py tests/test-svg-principle-captions.py   # repair round",
+      "exit_code": 0,
+      "output_tail": "compiled"
+    },
+    {
+      "command": "cd .scratch-work/basetree && python3 tests/test-svg-principle-captions.py   # repaired test file vs the d1e7780fc module (cmp-confirmed)",
+      "exit_code": 1,
+      "output_tail": "Ran 11 tests in 0.242s\n\nFAILED (failures=8, errors=2)   # unchanged from the first round"
+    },
+    {
+      "command": "grep -rl 'free_scalar_not_hasMassGap\\|naive_landauer_fails_imperfect_erasure' JOURNAL/events   # main checkout, 2026-11-18",
+      "exit_code": 0,
+      "output_tail": "5 events (1061 insight, 1061 discovery, 1062 strategy, 1062 connection, 1062 pattern); none carries an SVG and none is a proved or celebration event"
+    },
+    {
+      "command": "principle_for over main's .sorry-db entries for gap_detector_correct_but_not_universal and uniform_area_law_unconditional",
+      "exit_code": 0,
+      "output_tail": "gap_detector_correct_but_not_universal spectral -> energy levels sit in a discrete ladder with a gap above the ground state\nuniform_area_law_unconditional holography -> a region's information is capped by its boundary area, not its volume"
     }
   ],
   "axioms": {},
@@ -114,7 +144,7 @@
       "name": "whole test file against the base module",
       "kind": "external control: tests/test-svg-principle-captions.py run in .scratch-work/basetree with scripts/svg_physics_common.py from d1e7780fc",
       "expected": "claim-level failures on the frontier, end-to-end mass-gap and Landauer cases; structural errors where the base lacks _SUBJECT_LINES; mutant anchors absent",
-      "observed": "FAILED (failures=8, errors=2); claim-level: FRONTIER-ASSERTS list non-empty; end-to-end mass gap 'the spectrum has a strictly positive mass gap — no massless excitations'; end-to-end Landauer 'erasing one bit of information costs at least kT·ln2 of heat'; 'Landauer' not in the refutation's caption. Structural: 2 AttributeError (_SUBJECT_LINES), 4 mutant-anchor assertions."
+      "observed": "FAILED (failures=8, errors=2); claim-level: FRONTIER-ASSERTS list non-empty; end-to-end mass gap 'the spectrum has a strictly positive mass gap — no massless excitations'; end-to-end Landauer 'erasing one bit of information costs at least kT·ln2 of heat'; 'Landauer' not in the refutation's caption. Structural: 2 AttributeError (_SUBJECT_LINES), 4 mutant-anchor assertions. Rerun in the repair round with the repaired test file: same result, FAILED (failures=8, errors=2)."
     }
   ],
   "declarations": [
@@ -129,16 +159,22 @@
   "limitations": [
     "Only new strips change. Archived events in JOURNAL/events keep their old captions (append-only); 39 of the 41 session-1061 celebration strips still say 'this pushes the boundary'.",
     "The other domain lines are unchanged and still state a textbook principle that can read as a claim about the decl: spectral ('… with a gap above the ground state', left alone because docs/SVG-PROTOCOL.md quotes it) and holography (the session 1061 and 1062 briefing strips, badged NEXT GAP, put 'a region's information is capped by its boundary area, not its volume' under the open target uniform_area_law_unconditional; a 2026-11-18 rerun of generate-briefing-svg.py still does). A spectral-domain refutation that lacks the mass_gap/massgap keyword still gets the gap line.",
-    "Caption identity across a statement and its refutation is tested on 8 named pairs through principle_for and on 2 pairs through the real celebration generator, not proved for every name. It holds by construction only because the keyword and domain lists contain nothing that 'not_', 'naive_' or '_fails' can create; a description that differs between the two decls can still route them apart.",
+    "Caption identity across a statement and its refutation is tested on 8 named pairs through principle_for and on 2 pairs through the real celebration generator, not proved for every name. Only the first three pairs name real declarations on both sides (HKTheory.hasMassGap, a def, bare and namespaced, with TubeDensity.free_scalar_not_hasMassGap; landauer_entropy_heat_bound with naive_landauer_fails_imperfect_erasure). The other five are synthetic names that drive each keyword route and the fallback: every right-hand not_/fails name is invented, and kraft_inequality (a structure field) and reflection_positivity_qft (absent) are not theorems. Identity holds by construction only because the keyword and domain lists contain nothing that 'not_', 'naive_' or '_fails' can create; a description that differs between the two decls can still route them apart.",
     "pick_domain's motif choice is out of scope and unchanged; the not-found path of generate-celebration-svg.py still forces domain 'frontier' (out of scope, not an owned file).",
     "The measurement and awareness domain lines wrap to 3 rows at the mobile twin's 38-character width and lose their last row (pre-existing; not changed here). The new lines are tested to fit 2 rows.",
     "tests/test-svg-principle-captions.py is not wired into make test (the Makefile is not an owned path); the integrator may add it.",
-    "PLAIN-LANGUAGE-PROTOCOL.md:81 still calls principle_for a 'curated analogy bank' (not an owned path)."
+    "PLAIN-LANGUAGE-PROTOCOL.md:81 still calls principle_for a 'curated analogy bank' (not an owned path).",
+    "The refutation-caption defect was latent, not live. No archived strip carries a refutation with an affirmative caption: no proved event has named free_scalar_not_hasMassGap or naive_landauer_fails_imperfect_erasure, so neither got a celebration strip. Two earlier texts overstate this. The 1062 connection event 9729077e says 'The old strip captioned that refutation' and that the figures 'now stop contradicting' the refutations. Commit 77f067b2d, paragraph 1, says the refutation 'was captioned'; it should read 'principle_for gives'. The commit is not rewritten (no rebase or force-push on a submitted branch); the 1062 discovery event of 2026-11-19T02:34Z corrects the event, and the module and test comments now say 'would'. Only the fallback's 'pushes the boundary' line was live (39 of 41 session-1061 strips).",
+    "Scope: only eight captions stopped asserting results, the fallback, the info line and the six keyword lines. Domain lines are unchanged for decls found in .sorry-db and for briefing targets, and some still read as a verdict: gap_detector_correct_but_not_universal gets the spectral gap line, and uniform_area_law_unconditional, an open target, gets the holography line on the briefing strip. The 1062 explain event of 2026-11-19T01:08:10Z ('It no longer announces a verdict') overstates this; the 1062 discovery event on svg_physics_common.principle_for in the repair round corrects it. Nothing is integrated yet.",
+    "Non-owned follow-up: the _content_for docstring in scripts/generate-celebration-svg.py (lines 37-42 at d1e7780fc) still says only the intuitive level shows the principle as its caption and the other levels carry it in the [EXPLAIN] payload. This is the same stale claim corrected here in docs/SVG-PROTOCOL.md. render_strip draws the caption at every level, and the --explain payload holds only the name and locator.",
+    "The first repair-round event (discovery, free_scalar_not_hasMassGap, 2026-11-19T02:34Z) was emitted with --plg-conf 8 when 70 was meant; the feed records analogy_conf 8. The later pattern event says so."
   ],
   "uncertainty": "Low. The change is wording plus a table that keeps routing; the partition check over all 866 .sorry-db entries shows every old caption maps to one new caption except the shared kT·ln2 string, which now splits into its two routes (info domain vs landauer keyword), and no two old captions merge. Readers may find the 'about …' lines flatter than the old slogans; that is the intended trade.",
-  "events_emitted": 8,
+  "events_emitted": 11,
   "commits": [
-    "77f067b2d (code, test, doc, first receipt)"
+    "77f067b2d (code, test, doc, first receipt)",
+    "242aa79df (receipt: events, file hashes rechecked)",
+    "repair-round commit carrying this receipt (comment and docstring fixes, receipt limitations)"
   ],
   "events": [
     "strategy",
@@ -148,6 +184,32 @@
     "code",
     "explain (depth 1)",
     "connection (depth 1)",
-    "struggle (depth 1; emit.sh warns the type is deprecated)"
-  ]
+    "struggle (depth 1; emit.sh warns the type is deprecated)",
+    "discovery (repair: latent defect correction; logged --plg-conf 8, meant 70)",
+    "discovery (repair: scope correction)",
+    "pattern (repair: PAIRS provenance)"
+  ],
+  "repair_round": {
+    "date": "2026-11-18",
+    "issues": [
+      {
+        "issue": "connection event and commit 77f067b2d describe a strip that captioned the refutation; the defect was latent",
+        "fix": "limitations line; module comment and test docstring say 'would' and 'latent'; correction event emitted; commit message left as is (no history rewrite)"
+      },
+      {
+        "issue": "explain event 'It no longer announces a verdict' overstates scope",
+        "fix": "limitations scope line with the two verified examples; module comment says 'Only those eight lines changed'; correction event emitted"
+      },
+      {
+        "issue": "test comment called all eight PAIRS 'from the tree'; summary said 'theorem/refutation pairs'",
+        "fix": "comment above PAIRS rewritten with per-name provenance checked against d1e7780fc; receipt limitations line says 'named pairs' and names the three real pairs"
+      },
+      {
+        "issue": "generate-celebration-svg.py _content_for docstring has the stale [EXPLAIN] claim",
+        "fix": "listed as a non-owned follow-up in limitations"
+      }
+    ],
+    "code_behaviour_changed": false,
+    "note": "Only comments and docstrings changed in this round; the 11-test run, the smoke checks and the base-module control give the same results as in the first round."
+  }
 }

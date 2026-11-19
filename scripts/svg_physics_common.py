@@ -469,12 +469,15 @@ def pick_domain(entry: dict | None) -> str:
 # theorem's refutation: emit.sh asks for a celebration strip on every `proved`
 # event that names a target, and a target absent from .sorry-db
 # (`free_scalar_not_hasMassGap` and `naive_landauer_fails_imperfect_erasure` on
-# 2026-11-16) still gets one. A line that asserts a result ("the spectrum has a
-# strictly positive mass gap") is then false on one member of a theorem /
-# refutation pair. Since 2026-11-16 the `info` line and every keyword line in
-# `_SUBJECT_LINES` NAME THE SUBJECT ("about the mass gap: …") instead of
-# asserting a result, and the no-keyword fallback says plainly that no summary
-# exists. The other domain lines still state a textbook principle of their
+# 2026-11-16) would still get one. A line that asserts a result ("the spectrum
+# has a strictly positive mass gap") is then false on one member of a theorem /
+# refutation pair. That defect was latent: as of 2026-11-18 no `proved` event
+# had named either refutation, so no archived strip carries one (the fallback's
+# "pushes the boundary" line was live). Since 2026-11-16
+# the `info` line and every keyword line in `_SUBJECT_LINES` NAME THE SUBJECT
+# ("about the mass gap: …") instead of asserting a result, and the no-keyword
+# fallback says plainly that no summary exists. Only those eight lines changed.
+# The other domain lines still state a textbook principle of their
 # field and can still read as a claim about the decl (spectral asserts a gap;
 # holography a boundary-area cap); they are unchanged here, spectral because
 # docs/SVG-PROTOCOL.md quotes it. Pinned by tests/test-svg-principle-captions.py.
