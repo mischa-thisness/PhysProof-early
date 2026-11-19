@@ -1,0 +1,810 @@
+{
+ "task": "claude-rq1-dimension-tie-controls-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/rq1-dimension-tie-controls-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "checked_against": "main checkout build at 32349eeb49b8e6375816212c25c4d83c99e59c99 (= base plus one glossary-records commit; git diff base..32349eeb4 touches no PhysProof/, PhysProof.lean, lakefile or toolchain file)",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "informs_decision": "s919-degenerate-restatement-queue (JOURNAL/continuity/97d8d920-3dd5-4d50-acb9-94a030043a1a.json), item RQ-1 s919-restate-compact-simple-classification",
+ "kind": "META evidence (no in-tree statement, axiom, sorry or count change)",
+ "files": [
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/A2RootSystem.lean",
+   "sha256": "eb5e9cac3d6b5d83907f3040ab4c421a73f8c08c8823dbd44163ae4a1053ba78",
+   "lines": 222
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/E8ProjectRootSystem.lean",
+   "sha256": "8e82d5b3b7ad2bd01e69e84dba38c52d48d65b943db342ca50a0d23865bd1153",
+   "lines": 221
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/DynkinDimensionTie.lean",
+   "sha256": "abbf895cc033ceb2d16c2a3228f0064623c8071a67e4ff17048648434a965cbe",
+   "lines": 647
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/controls/M1A1TiedSU2Twin.lean",
+   "sha256": "de377b4d24faf5bcb08dc43fa07851258fe8f04a846f814a300b7fcab566b667",
+   "lines": 15
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/controls/M1A1TiedSU3.lean",
+   "sha256": "c3945eccc89b7050b30149eccf7de687c476accfc7bd8136eee1af9020dad0ba",
+   "lines": 15
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/controls/M2A1TiedE8.lean",
+   "sha256": "74fec5561746a19ad2014637e2f9380985a68e39faa632ef4a29ec012067fb04",
+   "lines": 14
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/controls/M2E8TiedE8Twin.lean",
+   "sha256": "294c3eac76f579a2929e486c71a88d539637ddad5466ace0ff101a49a8db55ed",
+   "lines": 14
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/controls/M3RankOnlyBBTwin.lean",
+   "sha256": "267b673082b9184290d07ac1559967795a9c86078fe4a94f9099a3608bb34a61",
+   "lines": 16
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/controls/M3RankOnlyBC.lean",
+   "sha256": "3e7d34da9d736e47d8f93b2538f07ea51782ddebd5a81c863ba3f693c79102ed",
+   "lines": 16
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/controls/M4RankDimBBTwin.lean",
+   "sha256": "fd901bea092518c926395588f45bd4bcb9895df537b4603396ddda4cfb83f547",
+   "lines": 16
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/controls/M4RankDimBC.lean",
+   "sha256": "9c6a28b86dc0d9c5517842621abcad638a6a025a28c6d0e5dfd7d8bb50bb2a1d",
+   "lines": 17
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/controls/M5RankOneTwin.lean",
+   "sha256": "4dd87e255698219e3284f673e03319ad9d3bde8902cd3d1dbfa30a2c8659fdea",
+   "lines": 26
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/controls/M5RankOnlySU3.lean",
+   "sha256": "880182564d6fe1f8e79555d3b4366d562ca65fb62280ecd20d1caff0df2c21b1",
+   "lines": 26
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/controls/M6DimEightTwin.lean",
+   "sha256": "9450608573674375fa427f3ab6ae3f08e77decabc7f5b808ef767d765dd01ba5",
+   "lines": 39
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/controls/M6DimOnly120.lean",
+   "sha256": "41356923aa68bdc7cee54f861ca0aea779ea997f1ce6067c214a13fc6f0e3758",
+   "lines": 40
+  },
+  {
+   "path": "META/s1063-rq1-dimension-tie-controls/README.md",
+   "sha256": "9542b9b6623ea331033642cb6c37db0eef7420ef20775a569bd417115c662f8f",
+   "lines": 157
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/A2RootSystem.lean --olean",
+   "exit_code": 0,
+   "output_tail": "4 '#print axioms' lines, all [propext, Classical.choice, Quot.sound]; 0 errors; 0 warnings (lint only); last lines:\n'PhysProof.S1063RQ1.A2Roots.A2_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1063RQ1.A2Roots.rootSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1063RQ1.A2Roots.hasDynkinType_A2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/E8ProjectRootSystem.lean --olean",
+   "exit_code": 0,
+   "output_tail": "4 '#print axioms' lines, all [propext, Classical.choice, Quot.sound]; 0 errors; 0 warnings (lint only); last lines:\n'PhysProof.S1063RQ1.E8Roots.E8_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1063RQ1.E8Roots.rootSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1063RQ1.E8Roots.hasDynkinType_E8' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/DynkinDimensionTie.lean --olean",
+   "exit_code": 0,
+   "output_tail": "28 '#print axioms' lines, all [propext, Classical.choice, Quot.sound] except 'does not depend on any axioms' (rank_tie_not_separate_BC); 0 errors; 1 warning (lint only: 'module does not change the goal' at line 168, inside the unchanged s919 A1 reflection_stable proof); last lines:\n'PhysProof.S1063RQ1.dim_528_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1063RQ1.tiedSU_eleven_dim_accepts_A10_D8' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1063RQ1.tiedSU_eleven_D8_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/controls/M1A1TiedSU2Twin.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.S1063RQ1.Controls.twin_A1_tied_SU2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/controls/M1A1TiedSU3.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-rq1-dimension-tie-controls/controls/M1A1TiedSU3.lean:13:4: error: unsolved goals\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/controls/M2A1TiedE8.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-rq1-dimension-tie-controls/controls/M2A1TiedE8.lean:12:28: error: unsolved goals\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/controls/M2E8TiedE8Twin.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.S1063RQ1.Controls.twin_E8_tied_E8' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/controls/M3RankOnlyBBTwin.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.S1063RQ1.Controls.twin_rank_separates_BB' depends on axioms: [propext]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/controls/M3RankOnlyBC.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-rq1-dimension-tie-controls/controls/M3RankOnlyBC.lean:13:45: error: unsolved goals\nn : ℕ\nh₁ : 2 ≤ n\nh₂ : 3 ≤ n\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/controls/M4RankDimBBTwin.lean",
+   "exit_code": 0,
+   "output_tail": "META/s1063-rq1-dimension-tie-controls/controls/M4RankDimBBTwin.lean:10:5: warning: Variable name `hd` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hd\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'PhysProof.S1063RQ1.Controls.twin_rank_dim_separates_BB' depends on axioms: [propext]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/controls/M4RankDimBC.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-rq1-dimension-tie-controls/controls/M4RankDimBC.lean:14:45: error: unsolved goals\nn : ℕ\nh₁ : 2 ≤ n\nh₂ : 3 ≤ n\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/controls/M5RankOneTwin.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.S1063RQ1.Controls.twin_rank_picks_A1' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/controls/M5RankOnlySU3.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-rq1-dimension-tie-controls/controls/M5RankOnlySU3.lean:17:11: error: unsolved goals\ncase B\nhn : 2 ≤ 2\n⊢ DynkinType.B 2 hn = DynkinType.A 2 ⋯\nMETA/s1063-rq1-dimension-tie-controls/controls/M5RankOnlySU3.lean:24:7: error: unsolved goals\ncase G₂\nh : True\n⊢ DynkinType.G₂ = DynkinType.A 2 ⋯"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/controls/M6DimEightTwin.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.S1063RQ1.Controls.twin_dim_picks_A2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 META/s1063-rq1-dimension-tie-controls/controls/M6DimOnly120.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-rq1-dimension-tie-controls/controls/M6DimOnly120.lean:29:11: error: unsolved goals\ncase D.«8»\nn : ℕ\nhn : 4 ≤ 8\nh : 8 * (2 * 8 - 1) = 120\nh2 : 8 * (8 + 3) ≤ 8 * (2 * 8 - 1)\nhb : 8 ≤ 20\n⊢ DynkinType.D 8 hn = DynkinType.A 10 ⋯"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq1-dimension-tie-controls-2026-11-19 .scratch-work/AllAxioms.lean (untracked scratch file: imports DynkinDimensionTie and runs #print axioms on each of the 88 guarded declarations)",
+   "exit_code": 0,
+   "output_tail": "88 lines; 87 read [propext, Classical.choice, Quot.sound]; 1 reads 'does not depend on any axioms' (PhysProof.S1063RQ1.rank_tie_not_separate_BC)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.S1063RQ1.A2Roots.V": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.s3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.a": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.b": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.rootSet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.s3_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.s3_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.inner_aa": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.inner_bb": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.inner_ab": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.inner_ba": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.span_ab": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.mem_rootSet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.root_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.root_inner_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.reduced_of_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.reflection_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.cartan_int": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.A2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.A2_irreducible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.ne_of_pairing": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.rootSet_card": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A2Roots.hasDynkinType_A2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.V8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.emb": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.emb_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.rootSet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.inner_emb": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.mem_rootSet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.root_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.reduced_of_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.span_rootSet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.reflection_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.cartan_int": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.E8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.dot_span_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.E8_irreducible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.rootSet_card": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.E8Roots.hasDynkinType_E8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A1Roots.e1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A1Roots.e1_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A1Roots.inner_e1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A1Roots.e1_ne_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A1Roots.eq_smul_e1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A1Roots.A1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A1Roots.A1_irreducible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.A1Roots.A1_card": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.s919_A1_hasDynkinType": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.finrank_suLie_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.finrank_suLie_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.finrank_suLie_eleven": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.finrank_suLie_twentythree": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.finrank_compactE8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.finrank_tangentE8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.TiedSU": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.TiedE8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.TiedE8Tangent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.tiedE8_iff_tangent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.tiedSU_two_instance": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.tiedSU_three_instance": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.tiedSU_dim": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.su_exp_surjective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.s919_A1_untied_SU3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.s919_A1_untied_E8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.s919_A1_fails_tie_SU3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.s919_A1_fails_tie_E8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.s919_A1_fails_tie_SU": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.s919_A1_tied_SU2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.eq_A1_of_dim_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.eq_A2_of_dim_eight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.eq_E8_of_dim_248": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.tiedSU_two_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.tiedSU_three_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.tiedE8_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.existsUnique_tiedSU_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.existsUnique_tiedSU_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.existsUnique_tiedE8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.existsUnique_tiedE8Tangent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.killing_neg_su": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.killing_neg_compactE8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.killing_neg_tangentE8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.rank_tie_not_separate_BC": [],
+  "PhysProof.S1063RQ1.rank_two_not_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.rank_two_B2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.dim_120_not_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.dim_528_not_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.tiedSU_eleven_dim_accepts_A10_D8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ1.tiedSU_eleven_D8_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "controls/M1A1TiedSU3.lean",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: the s919 A1 witness tied at SU(3); the untied conjunct is accepted, the dimension conjunct 3^2-1 = (A 1).dim reduces to 8 = 3 (False)",
+   "observed": "exit 1; META/s1063-rq1-dimension-tie-controls/controls/M1A1TiedSU3.lean:13:4: error: unsolved goals\n⊢ False"
+  },
+  {
+   "name": "controls/M1A1TiedSU2Twin.lean",
+   "kind": "twin-compiles",
+   "expected": "compile: same script at n = 2, 2^2-1 = 3 = (A 1).dim",
+   "observed": "exit 0; 'PhysProof.S1063RQ1.Controls.twin_A1_tied_SU2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "controls/M2A1TiedE8.lean",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: the s919 A1 witness tied at E8; the dimension conjunct 248 = (A 1).dim = 3 reduces to False",
+   "observed": "exit 1; META/s1063-rq1-dimension-tie-controls/controls/M2A1TiedE8.lean:12:28: error: unsolved goals\n⊢ False"
+  },
+  {
+   "name": "controls/M2E8TiedE8Twin.lean",
+   "kind": "twin-compiles",
+   "expected": "compile: same dimension script with the transported E8 witness and tau = E8",
+   "observed": "exit 0; 'PhysProof.S1063RQ1.Controls.twin_E8_tied_E8' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "controls/M3RankOnlyBC.lean",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: equal rank would force B n = C n; after the ranks agree the goal is the constructor mismatch, False",
+   "observed": "exit 1; META/s1063-rq1-dimension-tie-controls/controls/M3RankOnlyBC.lean:13:45: error: unsolved goals\nn : ℕ\nh₁ : 2 ≤ n\nh₂ : 3 ≤ n\n⊢ False"
+  },
+  {
+   "name": "controls/M3RankOnlyBBTwin.lean",
+   "kind": "twin-compiles",
+   "expected": "compile: same script, B n vs B m",
+   "observed": "exit 0; 'PhysProof.S1063RQ1.Controls.twin_rank_separates_BB' depends on axioms: [propext]"
+  },
+  {
+   "name": "controls/M4RankDimBC.lean",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: equal rank and dimension would force B n = C n; goal reduces to False",
+   "observed": "exit 1; META/s1063-rq1-dimension-tie-controls/controls/M4RankDimBC.lean:14:45: error: unsolved goals\nn : ℕ\nh₁ : 2 ≤ n\nh₂ : 3 ≤ n\n⊢ False"
+  },
+  {
+   "name": "controls/M4RankDimBBTwin.lean",
+   "kind": "twin-compiles",
+   "expected": "compile: same script, B vs B (an unused-variable lint warning for hd is expected: simp_all closes from hr alone)",
+   "observed": "exit 0; META/s1063-rq1-dimension-tie-controls/controls/M4RankDimBBTwin.lean:10:5: warning: Variable name `hd` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hd\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'PhysProof.S1063RQ1.Controls.twin_rank_dim_separates_BB' depends on axioms: [propext]"
+  },
+  {
+   "name": "controls/M5RankOnlySU3.lean",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: tau.rank = 2 -> tau = A 2; open cases B 2 and G2",
+   "observed": "exit 1; META/s1063-rq1-dimension-tie-controls/controls/M5RankOnlySU3.lean:17:11: error: unsolved goals\ncase B\nhn : 2 ≤ 2\n⊢ DynkinType.B 2 hn = DynkinType.A 2 ⋯\nMETA/s1063-rq1-dimension-tie-controls/controls/M5RankOnlySU3.lean:24:7: error: unsolved goals\ncase G₂\nh : True\n⊢ DynkinType.G₂ = DynkinType.A 2 ⋯"
+  },
+  {
+   "name": "controls/M5RankOneTwin.lean",
+   "kind": "twin-compiles",
+   "expected": "compile: same script at rank 1 (only A1)",
+   "observed": "exit 0; 'PhysProof.S1063RQ1.Controls.twin_rank_picks_A1' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "controls/M6DimOnly120.lean",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: tau.dim = 120 -> tau = A 10, with the script that proves the dim 3/8/248 uniqueness lemmas; exactly the case D 8 stays open",
+   "observed": "exit 1; META/s1063-rq1-dimension-tie-controls/controls/M6DimOnly120.lean:29:11: error: unsolved goals\ncase D.«8»\nn : ℕ\nhn : 4 ≤ 8\nh : 8 * (2 * 8 - 1) = 120\nh2 : 8 * (8 + 3) ≤ 8 * (2 * 8 - 1)\nhb : 8 ≤ 20\n⊢ DynkinType.D 8 hn = DynkinType.A 10 ⋯"
+  },
+  {
+   "name": "controls/M6DimEightTwin.lean",
+   "kind": "twin-compiles",
+   "expected": "compile: same script at dimension 8",
+   "observed": "exit 0; 'PhysProof.S1063RQ1.Controls.twin_dim_picks_A2' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "in-file: s919_A1_fails_tie_SU3, s919_A1_fails_tie_E8, s919_A1_fails_tie_SU",
+   "kind": "negative-theorem",
+   "expected": "proved: not TiedSU 3 (A 1), not TiedE8 (A 1), not TiedSU n (A 1) for n >= 3",
+   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "in-file: rank_tie_not_separate_BC, rank_two_not_unique, rank_two_B2, dim_120_not_unique, dim_528_not_unique, tiedSU_eleven_dim_accepts_A10_D8",
+   "kind": "negative-theorem",
+   "expected": "proved: B_n/C_n share rank and dim; rank 2 carries B2 and G2; dim 120 = A10 = D8 at SU(11); dim 528 = A22 = B16 = C16 at SU(23)",
+   "observed": "proved; rank_tie_not_separate_BC uses no axioms, the rest [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "declarations": [
+  "PhysProof.S1063RQ1.A2Roots.V",
+  "PhysProof.S1063RQ1.A2Roots.s3",
+  "PhysProof.S1063RQ1.A2Roots.a",
+  "PhysProof.S1063RQ1.A2Roots.b",
+  "PhysProof.S1063RQ1.A2Roots.rootSet",
+  "PhysProof.S1063RQ1.A2Roots.s3_pos",
+  "PhysProof.S1063RQ1.A2Roots.s3_mul",
+  "PhysProof.S1063RQ1.A2Roots.inner_aa",
+  "PhysProof.S1063RQ1.A2Roots.inner_bb",
+  "PhysProof.S1063RQ1.A2Roots.inner_ab",
+  "PhysProof.S1063RQ1.A2Roots.inner_ba",
+  "PhysProof.S1063RQ1.A2Roots.span_ab",
+  "PhysProof.S1063RQ1.A2Roots.mem_rootSet",
+  "PhysProof.S1063RQ1.A2Roots.root_self",
+  "PhysProof.S1063RQ1.A2Roots.root_inner_ne_zero",
+  "PhysProof.S1063RQ1.A2Roots.reduced_of_sq",
+  "PhysProof.S1063RQ1.A2Roots.reflection_mem",
+  "PhysProof.S1063RQ1.A2Roots.cartan_int",
+  "PhysProof.S1063RQ1.A2Roots.A2",
+  "PhysProof.S1063RQ1.A2Roots.A2_irreducible",
+  "PhysProof.S1063RQ1.A2Roots.ne_of_pairing",
+  "PhysProof.S1063RQ1.A2Roots.rootSet_card",
+  "PhysProof.S1063RQ1.A2Roots.hasDynkinType_A2",
+  "PhysProof.S1063RQ1.E8Roots.V8",
+  "PhysProof.S1063RQ1.E8Roots.emb",
+  "PhysProof.S1063RQ1.E8Roots.emb_apply",
+  "PhysProof.S1063RQ1.E8Roots.rootSet",
+  "PhysProof.S1063RQ1.E8Roots.inner_emb",
+  "PhysProof.S1063RQ1.E8Roots.mem_rootSet",
+  "PhysProof.S1063RQ1.E8Roots.root_self",
+  "PhysProof.S1063RQ1.E8Roots.reduced_of_sq",
+  "PhysProof.S1063RQ1.E8Roots.span_rootSet",
+  "PhysProof.S1063RQ1.E8Roots.reflection_mem",
+  "PhysProof.S1063RQ1.E8Roots.cartan_int",
+  "PhysProof.S1063RQ1.E8Roots.E8",
+  "PhysProof.S1063RQ1.E8Roots.dot_span_eq_zero",
+  "PhysProof.S1063RQ1.E8Roots.E8_irreducible",
+  "PhysProof.S1063RQ1.E8Roots.rootSet_card",
+  "PhysProof.S1063RQ1.E8Roots.hasDynkinType_E8",
+  "PhysProof.S1063RQ1.A1Roots.e1",
+  "PhysProof.S1063RQ1.A1Roots.e1_ne_zero",
+  "PhysProof.S1063RQ1.A1Roots.inner_e1",
+  "PhysProof.S1063RQ1.A1Roots.e1_ne_neg",
+  "PhysProof.S1063RQ1.A1Roots.eq_smul_e1",
+  "PhysProof.S1063RQ1.A1Roots.A1",
+  "PhysProof.S1063RQ1.A1Roots.A1_irreducible",
+  "PhysProof.S1063RQ1.A1Roots.A1_card",
+  "PhysProof.S1063RQ1.s919_A1_hasDynkinType",
+  "PhysProof.S1063RQ1.finrank_suLie_two",
+  "PhysProof.S1063RQ1.finrank_suLie_three",
+  "PhysProof.S1063RQ1.finrank_suLie_eleven",
+  "PhysProof.S1063RQ1.finrank_suLie_twentythree",
+  "PhysProof.S1063RQ1.finrank_compactE8",
+  "PhysProof.S1063RQ1.finrank_tangentE8",
+  "PhysProof.S1063RQ1.TiedSU",
+  "PhysProof.S1063RQ1.TiedE8",
+  "PhysProof.S1063RQ1.TiedE8Tangent",
+  "PhysProof.S1063RQ1.tiedE8_iff_tangent",
+  "PhysProof.S1063RQ1.tiedSU_two_instance",
+  "PhysProof.S1063RQ1.tiedSU_three_instance",
+  "PhysProof.S1063RQ1.tiedSU_dim",
+  "PhysProof.S1063RQ1.su_exp_surjective",
+  "PhysProof.S1063RQ1.s919_A1_untied_SU3",
+  "PhysProof.S1063RQ1.s919_A1_untied_E8",
+  "PhysProof.S1063RQ1.s919_A1_fails_tie_SU3",
+  "PhysProof.S1063RQ1.s919_A1_fails_tie_E8",
+  "PhysProof.S1063RQ1.s919_A1_fails_tie_SU",
+  "PhysProof.S1063RQ1.s919_A1_tied_SU2",
+  "PhysProof.S1063RQ1.eq_A1_of_dim_three",
+  "PhysProof.S1063RQ1.eq_A2_of_dim_eight",
+  "PhysProof.S1063RQ1.eq_E8_of_dim_248",
+  "PhysProof.S1063RQ1.tiedSU_two_iff",
+  "PhysProof.S1063RQ1.tiedSU_three_iff",
+  "PhysProof.S1063RQ1.tiedE8_iff",
+  "PhysProof.S1063RQ1.existsUnique_tiedSU_two",
+  "PhysProof.S1063RQ1.existsUnique_tiedSU_three",
+  "PhysProof.S1063RQ1.existsUnique_tiedE8",
+  "PhysProof.S1063RQ1.existsUnique_tiedE8Tangent",
+  "PhysProof.S1063RQ1.killing_neg_su",
+  "PhysProof.S1063RQ1.killing_neg_compactE8",
+  "PhysProof.S1063RQ1.killing_neg_tangentE8",
+  "PhysProof.S1063RQ1.rank_tie_not_separate_BC",
+  "PhysProof.S1063RQ1.rank_two_not_unique",
+  "PhysProof.S1063RQ1.rank_two_B2",
+  "PhysProof.S1063RQ1.dim_120_not_unique",
+  "PhysProof.S1063RQ1.dim_528_not_unique",
+  "PhysProof.S1063RQ1.tiedSU_eleven_dim_accepts_A10_D8",
+  "PhysProof.S1063RQ1.tiedSU_eleven_D8_iff"
+ ],
+ "root_import": null,
+ "targets": {
+  "tied_predicates": "DELIVERED. TiedSU n hn tau (general n >= 2 under instCompactSimpleLieGroupSU n hn; Iff.rfl to the SU2_is_compact_simple / SU3_is_compact_simple forms at n = 2, 3), TiedE8 tau on E8GeckCompactSimple.Carrier with E8GeckCompactDual.Compact, plus TiedE8Tangent with Mathlib's GroupLieAlgebra of the carrier and tiedE8_iff_tangent.",
+  "s919_A1_fails_tie": "DELIVERED. s919_A1_fails_tie_SU3 (8 /= 3), s919_A1_fails_tie_E8 (248 /= 3), and s919_A1_fails_tie_SU for every n >= 3; s919_A1_untied_SU3 / _E8 show the untied conjunct still accepts A1; s919_A1_tied_SU2.",
+  "uniqueness_by_dimension": "DELIVERED. eq_A1_of_dim_three, eq_A2_of_dim_eight, eq_E8_of_dim_248 (all tau : DynkinType; cases with interval_cases on bounded n rather than nlinarith alone).",
+  "satisfiability": "DELIVERED, including both optional parts. TiedSU 2 A1 (copy of s919 A1), TiedSU 3 A2 (A2RootSystem.lean, project RootSystem in EuclideanSpace R (Fin 2), irreducible because no two roots are orthogonal), TiedE8 E8 (E8ProjectRootSystem.lean, transported from E8FiniteRoots.realRoots; project irreducibility proved via the in-tree invariant_root_membership). Packaged as tiedSU_two_iff, tiedSU_three_iff, tiedE8_iff and four ExistsUnique theorems.",
+  "killing_subcontrol": "DELIVERED. killing_neg_su (every n, vacuous n <= 1), killing_neg_compactE8 (via E8GeckCompactDual.killing_negative, the Killing form of the compact algebra itself, in place of the scout's killing_negative_on_skew which is about the split algebra's skew part), killing_neg_tangentE8 on Mathlib's GroupLieAlgebra via LieAlgebra.killingForm_of_equiv_apply. The opaque KillingFormNegativeDefinite and its axiom are untouched.",
+  "mutants": "DELIVERED. Six mutants (A1 tied at SU(3); A1 tied at E8; rank-only B/C; rank+dim B/C; rank-only at SU(3); dimension-only at SU(11)) each fail on the false claim, with six twins running the same scripts at true values that compile."
+ },
+ "limitations": [
+  "No restatement of HasDynkinType or compact_simple_classification and nothing for a general CompactSimpleLieGroup: the class has no Lie-algebra datum (FOLLOWUPS RQ-1 prerequisite). This is evidence for RQ-1, not RQ-1.",
+  "suLie n is SU(n)'s Lie algebra only through toLieAlg (identity carrier into SpecialUnitaryGroup.LieAlg n), the in-tree adjoint action and the surjective matrix exponential (su_exp_surjective); no charted-space or Lie-group structure on SpecialUnitaryGroup n was found in tree, so it is not a Mathlib GroupLieAlgebra. At E8 the tie is equivalent to one on Mathlib's GroupLieAlgebra of the carrier.",
+  "The existence witnesses (A1, A2, E8 root systems) are G-independent; no root system is extracted from suLie n or Compact via a maximal torus. The tie checks one number of the Lie algebra, not its root decomposition.",
+  "Dimension does not determine the type in general: B_n/C_n share rank and dimension for every n >= 3, the rank-6 triple B6/C6/E6 shares dimension 78, dim su(11) = dim D8 = 120, dim su(23) = dim B16 = dim C16 = 528. A Cartan-matrix comparison stays necessary.",
+  "Only SU(2), SU(3) and E8 are covered by the iff/ExistsUnique theorems. For SU(n), n >= 4, only tiedSU_dim (tau.dim = n^2 - 1) and the A1 failure are proved; no A_{n-1} root system is built for general n. SO(n), G2 = Octonion.Aut and Spin(10) are not covered.",
+  "TiedSU 11 (D 8) itself is not proved; only its reduction to the untied conjunct (tiedSU_eleven_D8_iff). No D8 root system is constructed.",
+  "That A1, A2, E8 are the classical Dynkin types of SU(2), SU(3), E8 is cited (DynkinType docstring, Knapp Ch. VI), not derived here. The remark that an equal-length 120-degree pair has no rational coordinates (why A2 uses sqrt 3) is classical and not proved here.",
+  "The collision search over n = 2..59 (only n = 11 and n = 23 collide) was a Python enumeration, not kernel-checked; the two collisions found are kernel-checked."
+ ],
+ "uncertainty": "Low for the kernel-checked statements (checked one file at a time with lean-check.sh against main's oleans at 32349eeb4, whose PhysProof/ tree equals base 1b787c6a0; sound while those oleans match origin/main). The README's interpretive claims (what the tie means for RQ-1) are judgement, flagged as such; the Python collision enumeration is unchecked by the kernel.",
+ "events_emitted": 10
+}
