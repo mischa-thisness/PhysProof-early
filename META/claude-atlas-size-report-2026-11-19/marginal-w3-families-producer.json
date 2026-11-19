@@ -1,0 +1,118 @@
+{
+ "allPathsPreserved": true,
+ "full": {
+  "bytes": 1014098,
+  "identicalToStored": true,
+  "tools": [
+   {
+    "bytes": 1023529,
+    "returncode": 0,
+    "tool": "7z"
+   },
+   {
+    "bytes": 1022959,
+    "returncode": 0,
+    "tool": "7z"
+   },
+   {
+    "bytes": 1023962,
+    "returncode": 0,
+    "tool": "7z"
+   },
+   {
+    "bytes": 1014098,
+    "returncode": 0,
+    "tool": "zopfli"
+   }
+  ],
+  "winner": "zopfli"
+ },
+ "groups": [
+  {
+   "compressorSwitched": true,
+   "group": "STRB+STRO",
+   "marginal": 357105,
+   "pathPreserved": true,
+   "rawBytes": 2583847,
+   "variantGz": 656993,
+   "winner": "7z"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "EOFF+ETGT",
+   "marginal": 182554,
+   "pathPreserved": true,
+   "rawBytes": 520402,
+   "variantGz": 831544,
+   "winner": "zopfli"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "DPTH+HGHT+REGN+CLUS+MODL+KIND+STAT+TRST+FLAG+LOC+FANI+FANO+BRTH+PROV+LINE+NAME",
+   "marginal": 161245,
+   "pathPreserved": true,
+   "rawBytes": 1132731,
+   "variantGz": 852853,
+   "winner": "zopfli"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "SOFF+STGT",
+   "marginal": 140745,
+   "pathPreserved": true,
+   "rawBytes": 678604,
+   "variantGz": 873353,
+   "winner": "zopfli"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "POLR",
+   "marginal": 131216,
+   "pathPreserved": true,
+   "rawBytes": 167812,
+   "variantGz": 882882,
+   "winner": "zopfli"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "MNAM+MFIL+MREG+MCLU+MPOS+MCNT+MTIR+MPHS+MBRT+MLST+MOFF+MEOF+METG+MEWT",
+   "marginal": 19722,
+   "pathPreserved": true,
+   "rawBytes": 66860,
+   "variantGz": 994376,
+   "winner": "zopfli"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "EMPR+EMPQ+EMPP+EMPX",
+   "marginal": 5594,
+   "pathPreserved": true,
+   "rawBytes": 167812,
+   "variantGz": 1008504,
+   "winner": "zopfli"
+  },
+  {
+   "compressorSwitched": false,
+   "group": "CNAM+CREG+CANG+CCNT+COFF+RNAM+RSLG+RGLS+RANG+RCNT+ROFF+RING",
+   "marginal": 1553,
+   "pathPreserved": true,
+   "rawBytes": 2176,
+   "variantGz": 1012545,
+   "winner": "zopfli"
+  }
+ ],
+ "hash": "13ef9987ec32",
+ "method": "zero-fill one section (or a '+'-joined group) and rewrite its CRC; marginal = full - variant, both through the producer's compress_atlas_gzip",
+ "mode": "producer",
+ "remainder": null,
+ "sumOfSingleMarginals": 131216,
+ "switchedGroups": [
+  "STRB+STRO"
+ ],
+ "target": ".scratch-work/atlas-w3/atlas-13ef9987ec32.bin",
+ "tools": {
+  "7z": "/usr/bin/7z",
+  "zopfliPython": "/home/mischa/projects/PhysProof/.venv/atlas-compression/bin/python",
+  "zopfliPythonExecutable": true
+ }
+}

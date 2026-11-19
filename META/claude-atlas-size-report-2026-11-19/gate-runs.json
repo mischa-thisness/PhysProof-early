@@ -1,0 +1,90 @@
+{
+ "source": "atlas.log of each gate directory under /home/mischa/projects/PhysProof-scratch and the gates*.sh that wrote it",
+ "loopWorktreeDefaultZopfliPathExistsNow": false,
+ "note": "the producer logs nothing when Zopfli succeeds or is absent, so a run's compressor is inferred from its script's environment and the host, except where a retained bin was recompressed (see compressor-*.json)",
+ "runs": [
+  {
+   "run": "gates-1115-pre",
+   "logMtimeLocal": "2026-11-15T18:25",
+   "script": null,
+   "zopfliEnvSet": null,
+   "hash": "3161e8f688f7",
+   "nodes": 38742,
+   "binGz": 973771,
+   "budgetPass": true,
+   "zopfliLogLines": []
+  },
+  {
+   "run": "gates-1115",
+   "logMtimeLocal": "2026-11-15T19:42",
+   "script": "gates.sh",
+   "zopfliEnvSet": false,
+   "cwd": "/home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07",
+   "hash": "b57c04649ac7",
+   "nodes": 38878,
+   "binGz": 951986,
+   "budgetPass": true,
+   "zopfliLogLines": []
+  },
+  {
+   "run": "gates-1118-pre",
+   "logMtimeLocal": "2026-11-18T18:58",
+   "script": "gates2.sh",
+   "zopfliEnvSet": true,
+   "cwd": "/home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07",
+   "hash": "2346937bfffb",
+   "nodes": 40338,
+   "binGz": 1012520,
+   "budgetPass": true,
+   "zopfliLogLines": []
+  },
+  {
+   "run": "gates-1118-final",
+   "logMtimeLocal": "2026-11-18T20:35",
+   "script": "gates3.sh",
+   "zopfliEnvSet": false,
+   "cwd": "/home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07",
+   "hash": "c9605a7851af",
+   "nodes": 40551,
+   "binGz": 1016840,
+   "budgetPass": true,
+   "zopfliLogLines": []
+  },
+  {
+   "run": "gates-1119-land",
+   "logMtimeLocal": "2026-11-18T20:57",
+   "script": "gates4.sh",
+   "zopfliEnvSet": false,
+   "cwd": "/home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07",
+   "hash": "24ecc37ca063",
+   "nodes": 40708,
+   "binGz": 1009975,
+   "budgetPass": true,
+   "zopfliLogLines": []
+  },
+  {
+   "run": "gates-1119-w3pre",
+   "logMtimeLocal": "2026-11-18T22:25",
+   "script": "gates5.sh",
+   "zopfliEnvSet": false,
+   "cwd": "/home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07",
+   "hash": null,
+   "nodes": null,
+   "binGz": 1049336,
+   "budgetPass": false,
+   "zopfliLogLines": []
+  },
+  {
+   "run": "gates-1119-w3land",
+   "logMtimeLocal": "2026-11-18T23:04",
+   "script": "gates6.sh",
+   "zopfliEnvSet": true,
+   "cwd": "/home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07",
+   "hash": "13ef9987ec32",
+   "nodes": 41953,
+   "binGz": 1014098,
+   "budgetPass": true,
+   "zopfliLogLines": []
+  }
+ ]
+}

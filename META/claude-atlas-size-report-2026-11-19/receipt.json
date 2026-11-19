@@ -1,0 +1,573 @@
+{
+ "task": "claude-atlas-size-report-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/atlas-size-report-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "tooling (new standalone read-only script + test + META measurements); no Lean",
+ "measured_with": {
+  "commit": "8b4c5b8414d07f4527d18df590cf2c5b77d95f7c",
+  "script_sha256": "75ad4bd099532677c13d5ccb3a536e9f0828e6e3a1c14789df09a21cea4746b1"
+ },
+ "files": [
+  {
+   "path": "scripts/atlas-size-report.py",
+   "sha256": "75ad4bd099532677c13d5ccb3a536e9f0828e6e3a1c14789df09a21cea4746b1",
+   "lines": 964
+  },
+  {
+   "path": "tests/test-atlas-size-report.py",
+   "sha256": "70ec573eeff7a8f6a91d211437b3eb053afe9932d8e2e48904eb14f52d679084",
+   "lines": 456
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/README.md",
+   "sha256": "c65a13d14daaae2e8f5a77eb60f5034c7ea98d5fc9f5c55b95eec41516931862",
+   "lines": 208
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/compressor-main-39d4c5ba85c8.json",
+   "sha256": "249c73d0a923e9a8cc1a3524291974d80f65edf11d43de41d6728b0fca0b0433",
+   "lines": 85
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/compressor-w3-13ef9987ec32.json",
+   "sha256": "96a1fd7e9430475bd88ad2cc414abdd0e8e0baf29a1f01adf14b123b548c8ef9",
+   "lines": 85
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/delta-main-w3-wave2group.json",
+   "sha256": "84685338018feb37a5b8add5b374d25b7025b57dd7a684a89ed2dab5caae5fc9",
+   "lines": 719
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/delta-main-w3.json",
+   "sha256": "b0e8fdb441ac5b5904c148f815bb6033b0c461592074dde9cab16a3742c74d14",
+   "lines": 764
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/estimate-d1e7780fc-2bba46ffd.json",
+   "sha256": "2e08fa5dec68cebce90bbf3e7bd8fb0968750f5c238a0ad96565f6361a87d938",
+   "lines": 1244
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/gate-runs.json",
+   "sha256": "941d600d798073739c20c2b70a0b3551f5a9d620a5f528db9ad33fe5cf40af35",
+   "lines": 89
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/marginal-main-families-zlib7z.json",
+   "sha256": "2894854d9587bef4532b35e1f9fac129717ce511d8f6b66a8aa3187cdc2eae55",
+   "lines": 111
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/marginal-w3-families-producer.json",
+   "sha256": "1379a640f4ec353f1f1344385e78f04ca4ff30aa98bae046c1d5383ac4fdc81a",
+   "lines": 118
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/marginal-w3-families-zlib7z.json",
+   "sha256": "814b89a85c893c242c063eb2f23f05382c5823fa03909e450cbccbd4c2d7244f",
+   "lines": 111
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/marginal-w3-producer.json",
+   "sha256": "4393fd21529cbb700e7194e78d2d53c89f4cb22a188ae8067fcbd5742dddbd9f",
+   "lines": 523
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/marginal-w3-zlib.json",
+   "sha256": "15b9263362fc24d0f8aef99c2042c9b195b5f050cfe93afdfec664c26e47f904",
+   "lines": 513
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/marginal-w3-zlib7z.json",
+   "sha256": "657a6cf5e5bb41832ea4272aa963a95bf9edc113550ddc0049861616491672f6",
+   "lines": 516
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/summary-main-39d4c5ba85c8.json",
+   "sha256": "46823482dd9a90b60aafb2c23e32abfb64a4b5e2e2ff9e8a7688a3ee08eab239",
+   "lines": 1741
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/summary-w3-13ef9987ec32.json",
+   "sha256": "65f124a2180987d20a0bcad1484ebaa0acac01ad469f41edc8c34a49e6f7c18c",
+   "lines": 1741
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/tools/gate-runs.py",
+   "sha256": "8b95a851f54f55d0b0e478c2d1f9804ead52daabd3bbeb15636533e42b2517cd",
+   "lines": 35
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/tools/measure.sh",
+   "sha256": "542a7151a3dfb4f68785fba158ae5db1f8fcec8c72580cd8b2795539015bb18c",
+   "lines": 34
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/tools/mutation-harness.py",
+   "sha256": "49d133ec7adbda0c272f73b653fd69cce888206b60d1bd83d514530016b53164",
+   "lines": 38
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/tools/render-readme.py",
+   "sha256": "aea95f97992d94567cfcd42c67b31f8fca805eb56ebbb6ec116d88d5236318e1",
+   "lines": 286
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/wave2-modules.txt",
+   "sha256": "574b7bbb5ed421696100bf2109c61120e82a5b7cc1e210b6112539bf0d04bb17",
+   "lines": 30
+  },
+  {
+   "path": "META/claude-atlas-size-report-2026-11-19/wave3-modules.txt",
+   "sha256": "245f63717c442732b8ef20ec35a1d2e92d98ed41335d43ad2587089affd8d448",
+   "lines": 25
+  }
+ ],
+ "inputs": [
+  {
+   "original": "/home/mischa/projects/PhysProof/.proof-atlas/atlas-39d4c5ba85c8.bin",
+   "measuredCopy": ".scratch-work/atlas-main/atlas-39d4c5ba85c8.bin",
+   "sha256": "239982b3369e7db83b0f85af58c544d429fb7f9f6d5a0c3325d276abaeaa8ddb",
+   "originalSha256Now": "239982b3369e7db83b0f85af58c544d429fb7f9f6d5a0c3325d276abaeaa8ddb",
+   "identical": true,
+   "bytes": 4938572
+  },
+  {
+   "original": "/home/mischa/projects/PhysProof/.proof-atlas/atlas-39d4c5ba85c8.bin.gz",
+   "measuredCopy": ".scratch-work/atlas-main/atlas-39d4c5ba85c8.bin.gz",
+   "sha256": "f88050dc3a83dc1f39e8af2936263ef7a54e79f73548fdfc9d014d28669217a8",
+   "originalSha256Now": "f88050dc3a83dc1f39e8af2936263ef7a54e79f73548fdfc9d014d28669217a8",
+   "identical": true,
+   "bytes": 943305
+  },
+  {
+   "original": "/home/mischa/projects/PhysProof/.proof-atlas/manifest.json",
+   "measuredCopy": ".scratch-work/atlas-main/manifest.json",
+   "sha256": "40d929706a852520779cece889915d3c00785ef3f052236a1ad80165a3127054",
+   "originalSha256Now": "40d929706a852520779cece889915d3c00785ef3f052236a1ad80165a3127054",
+   "identical": true,
+   "bytes": 190135
+  },
+  {
+   "original": "/home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07/.proof-atlas/atlas-13ef9987ec32.bin",
+   "measuredCopy": ".scratch-work/atlas-w3/atlas-13ef9987ec32.bin",
+   "sha256": "7369c6e76347c3ff625f7373dbdf98193e9d318e629a07874fa925c32efa62fa",
+   "originalSha256Now": "7369c6e76347c3ff625f7373dbdf98193e9d318e629a07874fa925c32efa62fa",
+   "identical": true,
+   "bytes": 5321728
+  },
+  {
+   "original": "/home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07/.proof-atlas/atlas-13ef9987ec32.bin.gz",
+   "measuredCopy": ".scratch-work/atlas-w3/atlas-13ef9987ec32.bin.gz",
+   "sha256": "068dfaa7e7a2e10a69e0feb6b314a2b63e59d4a43ea1a9547e5aaa06a0c433fd",
+   "originalSha256Now": "068dfaa7e7a2e10a69e0feb6b314a2b63e59d4a43ea1a9547e5aaa06a0c433fd",
+   "identical": true,
+   "bytes": 1014098
+  },
+  {
+   "original": "/home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07/.proof-atlas/manifest.json",
+   "measuredCopy": ".scratch-work/atlas-w3/manifest.json",
+   "sha256": "11db903023a07f4d01a7e1daf541f8b307971d07317df43b2716e232675754ae",
+   "originalSha256Now": "11db903023a07f4d01a7e1daf541f8b307971d07317df43b2716e232675754ae",
+   "identical": true,
+   "bytes": 197292
+  }
+ ],
+ "checks": [
+  {
+   "command": "python3 tests/test-atlas-size-report.py",
+   "exit_code": 0,
+   "output_tail": "test_modules_are_matched_by_name_not_by_index (__main__.SizeReportTests.test_modules_are_matched_by_name_not_by_index) ... ok\ntest_private_and_mangled_counts (__main__.SizeReportTests.test_private_and_mangled_counts) ... ok\ntest_summary_budget_is_the_producers_and_headroom_is_exact (__main__.SizeReportTests.test_summary_budget_is_the_producers_and_headroom_is_exact) ... ok\ntest_summary_counts_equal_manifest_for_every_fixture_kind (__main__.SizeReportTests.test_summary_counts_equal_manifest_for_every_fixture_kind) ... ok\ntest_winner_is_the_tool_whose_payload_matches (__main__.SizeReportTests.test_winner_is_the_tool_whose_payload_matches) ... ok\ntest_zero_fill_keeps_the_producers_path_and_a_crc_free_fill_does_not (__main__.SizeReportTests.test_zero_fill_keeps_the_producers_path_and_a_crc_free_fill_does_not) ... ok\ntest_zlib_mode_never_starts_a_process (__main__.SizeReportTests.test_zlib_mode_never_starts_a_process) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 1.225s\n\nOK"
+  },
+  {
+   "command": "python3 META/claude-atlas-size-report-2026-11-19/tools/mutation-harness.py <worktree>",
+   "exit_code": 0,
+   "output_tail": "M1 delta matches modules by index        rc=1 killed_by=['FAIL test_k_extra_nodes_in_one_module_give_plus_k_for_exactly_that_module', 'FAIL test_module_list_group', 'FAIL test_modules_are_matched_by_name_not_by_index']\nM2 zero-fill keeps the stale CRC         rc=1 killed_by=['FAIL test_cli_is_read_only_and_json_agrees', 'FAIL test_marginal_accounting', 'FAIL test_zero_fill_keeps_the_producers_path_and_a_crc_free_fill_does_not']\nM3 estimate does not blank comments      rc=1 killed_by=['FAIL test_cli_is_read_only_and_json_agrees', 'FAIL test_estimate_counts_modifiers_and_skips_comments_and_examples', 'FAIL test_estimate_mutants_fail']\nM4 layout check always passes            rc=1 killed_by=['FAIL test_layout_check_catches_unaccounted_bytes']\nM5 winner always zlib                    rc=1 killed_by=['FAIL test_winner_is_the_tool_whose_payload_matches']\nM6 zlib mode lets tools run              rc=1 killed_by=['FAIL test_zlib_mode_never_starts_a_process']\nM7 examples counted as declarations      rc=1 killed_by=['FAIL test_cli_is_read_only_and_json_agrees', 'FAIL test_estimate_against_git_revisions', 'FAIL test_estimate_counts_modifiers_and_skips_comments_and_examples', 'FAIL test_estimate_mutants_fail']\nM8 budget copied, not the producer's     rc=1 killed_by=['FAIL test_summary_budget_is_the_producers_and_headroom_is_exact']\nM9 estimate ignores the source prefix    rc=1 killed_by=['FAIL test_estimate_against_git_revisions']\nM10 notation lines counted as declarations rc=1 killed_by=['FAIL test_estimate_against_git_revisions']"
+  },
+  {
+   "command": "python3 scripts/tests/test_atlas_compression.py",
+   "exit_code": 0,
+   "output_tail": "[atlas] Optional Zopfli failed exact single-member roundtrip; retaining existing candidate\n[atlas] Optional Zopfli unavailable (error); retaining existing candidate\n[atlas] Optional Zopfli failed exact single-member roundtrip; retaining existing candidate\n[atlas] Optional Zopfli failed exact single-member roundtrip; retaining existing candidate\n[atlas] Optional Zopfli failed exact single-member roundtrip; retaining existing candidate\n[atlas] Optional Zopfli returned no valid gzip stream; retaining existing candidate\n.[atlas] Optional Zopfli unavailable (TimeoutExpired); retaining existing candidate\n.......\n----------------------------------------------------------------------\nRan 17 tests in 0.220s\n\nOK (skipped=1)"
+  },
+  {
+   "command": "python3 -W error -m py_compile scripts/atlas-size-report.py tests/test-atlas-size-report.py",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "command": "grep -rln --exclude-dir=__pycache__ 'atlas-size-report' tests/ scripts/ Makefile",
+   "exit_code": 0,
+   "output_tail": "tests/test-atlas-size-report.py\nscripts/atlas-size-report.py"
+  },
+  {
+   "command": "git diff --stat 2bba46ffd -- scripts/build-proof-atlas.py scripts/atlas_format.py",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "command": "python3 -c \"import importlib.util,subprocess,sys; sys.path.insert(0,'scripts'); s=importlib.util.spec_from_file_location('r','scripts/atlas-size-report.py'); R=importlib.util.module_from_spec(s); s.loader.exec_module(R); P=R.producer(); m=open('META/claude-atlas-size-report-2026-11-19/wave3-modules.txt').read().split(); src=[subprocess.run(['git','show','2bba46ffd:'+x.replace('.','/')+'.lean'],capture_output=True,text=True).stdout for x in m]; print('wave3 files', len(src), 'raw keyword lines', sum(sum(1 for l in t.splitlines() if P.KEYWORD_RE.match(l)) for t in src), 'after comment blanking', sum(R.count_declarations(t)['declarations'] for t in src))\"",
+   "exit_code": 0,
+   "output_tail": "wave3 files 25 raw keyword lines 1255 after comment blanking 1244"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py summary .scratch-work/atlas-w3 --top 3",
+   "exit_code": 0,
+   "output_tail": "  ROFF    region         14           28           48\n  RCNT    region         13           26           47\n\n  top 3 modules by attributed raw bytes\n    67,492 B    545 nodes    1847 edges    3070 star  PhysProof.Algebra.LieGroup.SU2Sphere\n    42,691 B    371 nodes    1387 edges    2927 star  PhysProof.Physics.QFT.FreeField.FockSpace\n    39,500 B    306 nodes     864 edges    2128 star  PhysProof.Analysis.Measure.CylindricalExtension\n\n  directories\n  1,440,952 B  11873 nodes  433 modules  PhysProof/Physics\n   918,035 B   7517 nodes  167 modules  PhysProof/Validation\n   896,765 B   7651 nodes  278 modules  PhysProof/Foundations"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py delta .scratch-work/atlas-main .scratch-work/atlas-w3 --top 3",
+   "exit_code": 0,
+   "output_tail": "  modules: 55 added (3074 nodes), 0 removed (0 nodes), 1 changed (+1 nodes); sum = decl delta: True\n  names: +3075 -0 (3074 in new modules, 1 in existing ones)\n  common nodes with a changed row: POLR 38651, MODL 35469, NAME 35469, HGHT 677, FANI 526, LINE 36, EMPP 7, EMPQ 7\n\n  section  delta-bytes  delta-standalone-gz9\n  STRB         +175824       +23481\n  STGT          +36130        +8471\n  ETGT          +23412       +10342\n  +   145  PhysProof.Validation.ParticlePhysics.QCDTwoLoopRunning\n  +   124  PhysProof.Validation.QuantumInfo.MagicStateDistillationThreshold\n  +   111  PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius\n  ~    +1  PhysProof.Validation.Omnibus"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py summary .scratch-work/atlas-main --top 60 --json",
+   "exit_code": 0,
+   "seconds": 0,
+   "output_tail": "JSON written to META (see files)"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py summary .scratch-work/atlas-w3 --top 60 --json",
+   "exit_code": 0,
+   "seconds": 1,
+   "output_tail": "JSON written to META (see files)"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py estimate --base d1e7780fc --head 2bba46ffd --against .scratch-work/atlas-w3 --measured .scratch-work/atlas-main .scratch-work/atlas-w3 --budget-target .scratch-work/atlas-w3 --json",
+   "exit_code": 0,
+   "seconds": 0,
+   "output_tail": "JSON written to META (see files)"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py compressor .scratch-work/atlas-main --zopfli-python /home/mischa/projects/PhysProof/.venv/atlas-compression/bin/python --json",
+   "exit_code": 0,
+   "seconds": 83,
+   "output_tail": "JSON written to META (see files)"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py compressor .scratch-work/atlas-w3 --zopfli-python /home/mischa/projects/PhysProof/.venv/atlas-compression/bin/python --json",
+   "exit_code": 0,
+   "seconds": 87,
+   "output_tail": "JSON written to META (see files)"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py delta .scratch-work/atlas-main .scratch-work/atlas-w3 --module-list META/claude-atlas-size-report-2026-11-19/wave3-modules.txt --reproduce zlib,zlib+7z,producer --zopfli-python /home/mischa/projects/PhysProof/.venv/atlas-compression/bin/python --json",
+   "exit_code": 0,
+   "seconds": 168,
+   "output_tail": "JSON written to META (see files)"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py delta .scratch-work/atlas-main .scratch-work/atlas-w3 --module-list META/claude-atlas-size-report-2026-11-19/wave2-modules.txt --json",
+   "exit_code": 0,
+   "seconds": 0,
+   "output_tail": "JSON written to META (see files)"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py marginal .scratch-work/atlas-w3 --mode zlib --jobs 4 --json",
+   "exit_code": 0,
+   "seconds": 26,
+   "output_tail": "JSON written to META (see files)"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py marginal .scratch-work/atlas-w3 --mode zlib+7z --jobs 6 --json",
+   "exit_code": 0,
+   "seconds": 222,
+   "output_tail": "JSON written to META (see files)"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py marginal .scratch-work/atlas-w3 --mode zlib+7z --sections STRB+STRO,EOFF+ETGT,SOFF+STGT,POLR,DPTH+HGHT+REGN+CLUS+MODL+KIND+STAT+TRST+FLAG+LOC+FANI+FANO+BRTH+PROV+LINE+NAME,EMPR+EMPQ+EMPP+EMPX,MNAM+MFIL+MREG+MCLU+MPOS+MCNT+MTIR+MPHS+MBRT+MLST+MOFF+MEOF+METG+MEWT,CNAM+CREG+CANG+CCNT+COFF+RNAM+RSLG+RGLS+RANG+RCNT+ROFF+RING --jobs 6 --json",
+   "exit_code": 0,
+   "seconds": 64,
+   "output_tail": "JSON written to META (see files)"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py marginal .scratch-work/atlas-main --mode zlib+7z --sections STRB+STRO,EOFF+ETGT,SOFF+STGT,POLR,DPTH+HGHT+REGN+CLUS+MODL+KIND+STAT+TRST+FLAG+LOC+FANI+FANO+BRTH+PROV+LINE+NAME,EMPR+EMPQ+EMPP+EMPX,MNAM+MFIL+MREG+MCLU+MPOS+MCNT+MTIR+MPHS+MBRT+MLST+MOFF+MEOF+METG+MEWT,CNAM+CREG+CANG+CCNT+COFF+RNAM+RSLG+RGLS+RANG+RCNT+ROFF+RING --jobs 6 --json",
+   "exit_code": 0,
+   "seconds": 60,
+   "output_tail": "JSON written to META (see files)"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py marginal .scratch-work/atlas-w3 --mode producer --zopfli-python /home/mischa/projects/PhysProof/.venv/atlas-compression/bin/python --sections STRB+STRO,EOFF+ETGT,SOFF+STGT,POLR,DPTH+HGHT+REGN+CLUS+MODL+KIND+STAT+TRST+FLAG+LOC+FANI+FANO+BRTH+PROV+LINE+NAME,EMPR+EMPQ+EMPP+EMPX,MNAM+MFIL+MREG+MCLU+MPOS+MCNT+MTIR+MPHS+MBRT+MLST+MOFF+MEOF+METG+MEWT,CNAM+CREG+CANG+CCNT+COFF+RNAM+RSLG+RGLS+RANG+RCNT+ROFF+RING --jobs 6 --json",
+   "exit_code": 0,
+   "seconds": 173,
+   "output_tail": "JSON written to META (see files)"
+  },
+  {
+   "command": "python3 scripts/atlas-size-report.py marginal .scratch-work/atlas-w3 --mode producer --zopfli-python /home/mischa/projects/PhysProof/.venv/atlas-compression/bin/python --jobs 6 --json",
+   "exit_code": 0,
+   "seconds": 614,
+   "output_tail": "JSON written to META (see files)"
+  }
+ ],
+ "axioms": {},
+ "controls": [
+  {
+   "name": "M1 delta matches modules by index",
+   "kind": "planted mutant in a scratch copy of the tool; unchanged suite",
+   "expected": "test suite exits non-zero by assertion failure (FAIL, not ERROR)",
+   "observed": "rc=1; ['FAIL test_k_extra_nodes_in_one_module_give_plus_k_for_exactly_that_module', 'FAIL test_module_list_group', 'FAIL test_modules_are_matched_by_name_not_by_index']"
+  },
+  {
+   "name": "M2 zero-fill keeps the stale CRC",
+   "kind": "planted mutant in a scratch copy of the tool; unchanged suite",
+   "expected": "test suite exits non-zero by assertion failure (FAIL, not ERROR)",
+   "observed": "rc=1; ['FAIL test_cli_is_read_only_and_json_agrees', 'FAIL test_marginal_accounting', 'FAIL test_zero_fill_keeps_the_producers_path_and_a_crc_free_fill_does_not']"
+  },
+  {
+   "name": "M3 estimate does not blank comments",
+   "kind": "planted mutant in a scratch copy of the tool; unchanged suite",
+   "expected": "test suite exits non-zero by assertion failure (FAIL, not ERROR)",
+   "observed": "rc=1; ['FAIL test_cli_is_read_only_and_json_agrees', 'FAIL test_estimate_counts_modifiers_and_skips_comments_and_examples', 'FAIL test_estimate_mutants_fail']"
+  },
+  {
+   "name": "M4 layout check always passes",
+   "kind": "planted mutant in a scratch copy of the tool; unchanged suite",
+   "expected": "test suite exits non-zero by assertion failure (FAIL, not ERROR)",
+   "observed": "rc=1; ['FAIL test_layout_check_catches_unaccounted_bytes']"
+  },
+  {
+   "name": "M5 winner always zlib",
+   "kind": "planted mutant in a scratch copy of the tool; unchanged suite",
+   "expected": "test suite exits non-zero by assertion failure (FAIL, not ERROR)",
+   "observed": "rc=1; ['FAIL test_winner_is_the_tool_whose_payload_matches']"
+  },
+  {
+   "name": "M6 zlib mode lets tools run",
+   "kind": "planted mutant in a scratch copy of the tool; unchanged suite",
+   "expected": "test suite exits non-zero by assertion failure (FAIL, not ERROR)",
+   "observed": "rc=1; ['FAIL test_zlib_mode_never_starts_a_process']"
+  },
+  {
+   "name": "M7 examples counted as declarations",
+   "kind": "planted mutant in a scratch copy of the tool; unchanged suite",
+   "expected": "test suite exits non-zero by assertion failure (FAIL, not ERROR)",
+   "observed": "rc=1; ['FAIL test_cli_is_read_only_and_json_agrees', 'FAIL test_estimate_against_git_revisions', 'FAIL test_estimate_counts_modifiers_and_skips_comments_and_examples', 'FAIL test_estimate_mutants_fail']"
+  },
+  {
+   "name": "M8 budget copied, not the producer's",
+   "kind": "planted mutant in a scratch copy of the tool; unchanged suite",
+   "expected": "test suite exits non-zero by assertion failure (FAIL, not ERROR)",
+   "observed": "rc=1; ['FAIL test_summary_budget_is_the_producers_and_headroom_is_exact']"
+  },
+  {
+   "name": "M9 estimate ignores the source prefix",
+   "kind": "planted mutant in a scratch copy of the tool; unchanged suite",
+   "expected": "test suite exits non-zero by assertion failure (FAIL, not ERROR)",
+   "observed": "rc=1; ['FAIL test_estimate_against_git_revisions']"
+  },
+  {
+   "name": "M10 notation lines counted as declarations",
+   "kind": "planted mutant in a scratch copy of the tool; unchanged suite",
+   "expected": "test suite exits non-zero by assertion failure (FAIL, not ERROR)",
+   "observed": "rc=1; ['FAIL test_estimate_against_git_revisions']"
+  },
+  {
+   "name": "layout check vs 8 undeclared trailing bytes",
+   "kind": "in-test negative control (asserted in tests/test-atlas-size-report.py; suite exit 0)",
+   "expected": "layout ok False",
+   "observed": "False (test_layout_check_catches_unaccounted_bytes passes)"
+  },
+  {
+   "name": "one flipped LOC byte",
+   "kind": "in-test negative control (asserted in tests/test-atlas-size-report.py; suite exit 0)",
+   "expected": "load refuses with 'crc mismatch LOC'",
+   "observed": "ValueError crc mismatch LOC"
+  },
+  {
+   "name": "index-matched module delta after inserting A.Aardvark",
+   "kind": "in-test negative control (asserted in tests/test-atlas-size-report.py; suite exit 0)",
+   "expected": "non-zero deltas charged to unchanged modules",
+   "observed": "by_index != [0, 0]"
+  },
+  {
+   "name": "zero-fill without CRC rewrite",
+   "kind": "in-test negative control (asserted in tests/test-atlas-size-report.py; suite exit 0)",
+   "expected": "producer _patl_section_starts returns () (path switch)",
+   "observed": "()"
+  },
+  {
+   "name": "KEYWORD_RE without modifier prefixes",
+   "kind": "in-test negative control (asserted in tests/test-atlas-size-report.py; suite exit 0)",
+   "expected": "fewer than 10 declarations in the fixture",
+   "observed": "< 10"
+  },
+  {
+   "name": "no comment blanking",
+   "kind": "in-test negative control (asserted in tests/test-atlas-size-report.py; suite exit 0)",
+   "expected": "13 keyword lines instead of 10",
+   "observed": "13"
+  },
+  {
+   "name": "string delimiters removed so a quoted /- opens a comment",
+   "kind": "in-test negative control (asserted in tests/test-atlas-size-report.py; suite exit 0)",
+   "expected": "9 (theorem h swallowed)",
+   "observed": "9"
+  },
+  {
+   "name": "one flipped byte in the stored .bin.gz",
+   "kind": "in-test negative control (asserted in tests/test-atlas-size-report.py; suite exit 0)",
+   "expected": "reproducedBy None",
+   "observed": "None"
+  },
+  {
+   "name": "tool payload differing in one byte",
+   "kind": "in-test negative control (asserted in tests/test-atlas-size-report.py; suite exit 0)",
+   "expected": "winner classified zlib, not 7z",
+   "observed": "zlib"
+  },
+  {
+   "name": "estimate with prefix ''",
+   "kind": "in-test negative control (asserted in tests/test-atlas-size-report.py; suite exit 0)",
+   "expected": "META receipt counted: 4 instead of 3",
+   "observed": "4"
+  }
+ ],
+ "declarations": [],
+ "declarations_count": 0,
+ "root_import": null,
+ "measurements": {
+  "main_39d4c5ba85c8": {
+   "nodes": 38878,
+   "storedGz": 943305,
+   "reproducedBy": "producer",
+   "modes": {
+    "zlib": 1000579,
+    "zlib+7z": 951986,
+    "producer": 943305
+   }
+  },
+  "w3_13ef9987ec32": {
+   "nodes": 41953,
+   "storedGz": 1014098,
+   "reproducedBy": "producer",
+   "modes": {
+    "zlib": 1074995,
+    "zlib+7z": 1022959,
+    "producer": 1014098
+   },
+   "headroom": {
+    "zlib": -26419,
+    "zlib+7z": 25617,
+    "producer": 34478
+   },
+   "nodeIndexHeadroom": 23581
+  },
+  "sameModeBytesPerNode_main_to_w3": {
+   "zlib": 24.2,
+   "zlib+7z": 23.081,
+   "producer": 23.022
+  },
+  "storedGzPerNode_main_to_w3": 23.022,
+  "delta": {
+   "nodes": 3075,
+   "newModules": 55,
+   "newModuleNodes": 3074,
+   "changedModules": [
+    {
+     "delta": 1,
+     "module": "PhysProof.Validation.Omnibus",
+     "new": 37,
+     "old": 36
+    }
+   ],
+   "wave3Group": {
+    "edges": 4844,
+    "found": 25,
+    "missing": [],
+    "nameBytes": 69321,
+    "nodes": 1244,
+    "nodesInOld": 0,
+    "rawBytes": 152755,
+    "requested": 25,
+    "starEdges": 7639
+   },
+   "commonNodesWithChangedPOLR": 38651,
+   "commonNodes": 38661
+  },
+  "marginal_full": {
+   "zlib": 1074995,
+   "zlib+7z": 1022959,
+   "producer": 1014098,
+   "producerWinner": "zopfli"
+  },
+  "marginal_families_producer": {
+   "STRB+STRO": [
+    357105,
+    "7z"
+   ],
+   "EOFF+ETGT": [
+    182554,
+    "zopfli"
+   ],
+   "DPTH+HGHT+REGN+CLUS+MODL+KIND+STAT+TRST+FLAG+LOC+FANI+FANO+BRTH+PROV+LINE+NAME": [
+    161245,
+    "zopfli"
+   ],
+   "SOFF+STGT": [
+    140745,
+    "zopfli"
+   ],
+   "POLR": [
+    131216,
+    "zopfli"
+   ],
+   "MNAM+MFIL+MREG+MCLU+MPOS+MCNT+MTIR+MPHS+MBRT+MLST+MOFF+MEOF+METG+MEWT": [
+    19722,
+    "zopfli"
+   ],
+   "EMPR+EMPQ+EMPP+EMPX": [
+    5594,
+    "zopfli"
+   ],
+   "CNAM+CREG+CANG+CCNT+COFF+RNAM+RSLG+RGLS+RANG+RCNT+ROFF+RING": [
+    1553,
+    "zopfli"
+   ]
+  },
+  "marginal_families_zlib7z": {
+   "STRB+STRO": 365966,
+   "EOFF+ETGT": 183598,
+   "DPTH+HGHT+REGN+CLUS+MODL+KIND+STAT+TRST+FLAG+LOC+FANI+FANO+BRTH+PROV+LINE+NAME": 164487,
+   "SOFF+STGT": 141436,
+   "POLR": 131913,
+   "MNAM+MFIL+MREG+MCLU+MPOS+MCNT+MTIR+MPHS+MBRT+MLST+MOFF+MEOF+METG+MEWT": 20364,
+   "EMPR+EMPQ+EMPP+EMPX": 5688,
+   "CNAM+CREG+CANG+CCNT+COFF+RNAM+RSLG+RGLS+RANG+RCNT+ROFF+RING": 1695
+  },
+  "estimate": {
+   "pathspec": "PhysProof/*.lean",
+   "declarationDelta": 3073,
+   "atlasDeclDelta": 3075,
+   "calibration": {
+    "atlasNodes": 3111,
+    "differenceHistogram": {
+     "0": 55,
+     "2": 1
+    },
+    "keywordCount": 3109,
+    "matched": 56,
+    "maxAbsDifference": 2,
+    "target": "13ef9987ec32"
+   },
+   "wave3RawKeywordLinesWithoutBlanking": 1255
+  }
+ },
+ "premise_check": {
+  "claim": "Non-Zopfli marginal about 31.6 B/node; Zopfli main->w3 about 23 B/node",
+  "zopfli_23": "confirmed: stored and reproduced Zopfli sizes give 23.022 B/node over +3075 nodes",
+  "non_zopfli_31_6": "not supported as a compressor property: it pairs gates-1119-land (24ecc37ca063, unretained) with gates-1119-w3pre (bin never written, node count never logged); no mode reproduces 1,049,336 B from the landing bin 13ef9987ec32 (zlib 1074995, zlib+7z 1022959), and the same-mode no-Zopfli slope on retained bins is 23.081 B/node"
+ },
+ "limitations": [
+  "Bytes per node is an aggregate over one transition (+3,075 nodes) between two retained builds; it includes layout moves of existing nodes (POLR changed for 38651 of 38661 common declarations).",
+  "Gate-run compressors other than the two retained builds are inferred from their scripts and the host, not re-measured; whether a gate run's 7-Zip finished inside its 30 s timeout is not logged.",
+  "Leave-one-section-out marginals zero the section (CRC rewritten) rather than remove it; zeros still cost a little, so marginals slightly understate, and they overlap, so they do not sum to the total.",
+  "estimate counts keyword lines after blanking comments; notation-like commands may or may not add auxiliary atlas nodes (two local notation lines did, one local macro did not), and attribute lists with nested brackets are not matched.",
+  "The base commit d1e7780fc for main's atlas is the last main commit before its build time; the build's input tree is not recorded.",
+  "Per-module raw bytes are exact logical attributions; they say nothing about compression inside the shared stream."
+ ],
+ "uncertainty": "Measurements are deterministic for the installed tools (7-Zip 26.06, zopfli 0.2.3.post1, zlib 1.3.1.zlib-ng); the compressor sizes of both builds came out identical in three separate runs (exploratory, preview, final). Another host's 7-Zip or zlib could give different levels. The slope figure rests on one transition.",
+ "events_emitted": 10
+}
