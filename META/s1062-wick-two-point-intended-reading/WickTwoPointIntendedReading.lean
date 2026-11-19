@@ -27,11 +27,12 @@ no in-tree statement, axiom or count, and retires or relabels nothing.
    admissibility predicate `A`, the reading `∀ x τ, A x τ → S₂(T x τ) = W x τ` holds **iff** `W`
    vanishes on `A`. Hinge: `OSTheoryCollapse.OSTheory_schwinger_eq_zero` (`S₂ ≡ 0`, s920).
 3. **The Wightman side is never zero on a nonzero vector** (`re_spectralLaplaceB_pos`): for every
-   Borel PVM `E`, `v ≠ 0` and `τ ≥ 0`, `0 < Re ⟨v, e^{-τH} v⟩` (the in-tree `spectralLaplaceB`).
-   Hence `schwingerTwoPointB qft v τ = 0 ↔ v = 0` for `τ ≥ 0` (`schwingerTwoPointB_eq_zero_iff`).
-4. **Field-level readings** (`ConnectedWickReading`, `FieldWickReading`): reading the docstring
-   with `W(α, f, τ) = ⟨φ_α(f)Ω, e^{-τH} φ_α(f)Ω⟩` (vacuum-subtracted or not), for EVERY Wightman
-   theory, EVERY `os` and EVERY encoding `T`:
+   Borel PVM `E`, `v ≠ 0` and `τ ≥ 0`, `0 < Re ⟨v, e^{-τ max(H, 0)} v⟩` (the in-tree
+   `spectralLaplaceB`, whose heat kernel is clamped to `1` below zero energy). Hence
+   `schwingerTwoPointB qft v τ = 0 ↔ v = 0` for `τ ≥ 0` (`schwingerTwoPointB_eq_zero_iff`).
+4. **Field-level readings** (`ConnectedWickReading`, `FieldWickReading`): the docstring read with
+   `W(α, f, τ) = schwingerTwoPointB qft v τ`, where `v = φ_α(f)Ω` or its vacuum-orthogonal part
+   (informally `⟨v, e^{-τH} v⟩`). For EVERY Wightman theory, EVERY `os` and EVERY encoding `T`:
    `connectedWickReading_iff : ConnectedWickReading qft os T ↔ ¬ qft.isNontrivial` and
    `fieldWickReading_iff : FieldWickReading qft os T ↔ ∀ α f, φ_α(f)Ω = 0`.
 5. **At the free field** (`not_connectedWickReading_free`,
@@ -40,11 +41,12 @@ no in-tree statement, axiom or count, and retires or relabels nothing.
    the placeholder axiom with the docstring meaning would be false. It holds at the zero-field
    theory (`connectedWickReading_zeroField`), which is the degenerate model.
 6. **The `W` used is the honest continuation** (`freeContinuedTwoPoint_*`): for the free field,
-   `FreeScalarComplexTimeCorrelation.correlation` (in-tree) is holomorphic on the upper half-plane,
-   its real boundary is `⟨u, U(t e₀) u⟩ - |⟨Ω, u⟩|²` with `U = (freeWightman m hm).poincareRep`
-   (`correlation_real_eq`), and at `z = iτ` it equals `schwingerTwoPointB (freeWightman m hm)
-   (centered u) τ` (`correlation_imaginary_eq`). With `u = φ(f)Ω` the legacy reading against this
-   literal continuation fails at every `τ ≥ 0` for some `f` (`free_literal_reading_false`).
+   `FreeScalarComplexTimeCorrelation.correlation` (in-tree) is holomorphic on the open upper
+   half-plane; its real boundary is `⟨u, U(t e₀, 1) u⟩ - ⟨u, Ω⟩⟨Ω, u⟩` with
+   `U = (freeWightman m hm).poincareRep` (`correlation_real_eq`); at `z = iτ`, `τ ≥ 0`, it equals
+   `schwingerTwoPointB (freeWightman m hm) (centered u) τ` (`correlation_imaginary_eq`). With
+   `u = φ(f)Ω`: for every `os` and every encoding `T` there is one `f` at which the legacy reading
+   against this literal continuation fails at every `τ ≥ 0` (`free_literal_reading_false`).
 7. **The audit's proposed fix (U49__audit-006)** is not a repair on the legacy layer:
    `auditForm_holds` (the literal form, with `∃ v`, holds at every pair through `v = 0`, `K = 0`);
    `auditFormAt_holds` (even with `v` fixed, nonzero, it holds at every pair, because a kernel's
@@ -140,7 +142,7 @@ theorem not_reading_of_ne_zero {X : Type*} (os : OSTheory)
   obtain ⟨x, τ, hA, hne⟩ := hW
   exact hne (h x τ hA)
 
-/-! ## 3. The Wightman side: `⟨v, e^{-τH} v⟩` is positive for `v ≠ 0` -/
+/-! ## 3. The Wightman side: the clamped heat form is positive on nonzero vectors -/
 
 section Positivity
 
@@ -163,8 +165,9 @@ theorem integrable_clampedHeat (E : BorelPVM H) (v : H) {τ : ℝ} (hτ : 0 ≤ 
   exact mul_nonneg hτ (le_max_right t 0)
 
 /-- **Positivity of the Euclidean two-point form.** For every Borel PVM `E`, every `v ≠ 0` and
-every `τ ≥ 0`, `0 < Re ⟨v, e^{-τH} v⟩`. The integrand is strictly positive and `μ_v` has total
-mass `‖v‖² > 0`. -/
+every `τ ≥ 0`, `0 < Re ⟨v, e^{-τ max(H, 0)} v⟩` (the in-tree clamped form; it is `⟨v, e^{-τH} v⟩`
+when the spectral measure of `v` sits in `[0, ∞)`). The integrand is strictly positive and `μ_v`
+has total mass `‖v‖² > 0`. -/
 theorem re_spectralLaplaceB_pos (E : BorelPVM H) {v : H} (hv : v ≠ 0) {τ : ℝ} (hτ : 0 ≤ τ) :
     0 < (BorelPVM.spectralLaplaceB E v τ).re := by
   rw [spectralLaplaceB_eq_ofReal_integral E v hτ, Complex.ofReal_re,
@@ -282,8 +285,9 @@ theorem isNontrivial_iff (qft : WightmanTheory FI H) :
 
 /-- **The docstring reading, connected form.** For every field component `α`, test function `f`
 and Euclidean time `τ > 0`, the legacy Schwinger function of the encoded test function `T α f τ`
-equals `⟨φ_α(f)Ω_c, e^{-τH} φ_α(f)Ω_c⟩` (in-tree `schwingerTwoPointB`), with `φ_α(f)Ω_c` the
-vacuum-orthogonal part of `φ_α(f)Ω`. The encoding `T` is left free. -/
+equals `schwingerTwoPointB qft φ_α(f)Ω_c τ` (informally `⟨φ_α(f)Ω_c, e^{-τH} φ_α(f)Ω_c⟩`; the
+in-tree form clamps the heat kernel below zero energy), with `φ_α(f)Ω_c` the vacuum-orthogonal
+part of `φ_α(f)Ω`. The encoding `T` is left free. -/
 def ConnectedWickReading (qft : WightmanTheory FI H) (os : OSTheory)
     (T : FI → PhysProof.SchwartzSpace4 → ℝ → (EuclideanSpace ℝ (Fin (4 * 2)) → ℝ)) : Prop :=
   ∀ α f τ, 0 < τ →
@@ -375,9 +379,21 @@ theorem connectedWickReading_zeroField
       trivialOSTheory T :=
   (connectedWickReading_iff _ _ T).mpr (WightmanTie.zeroFieldTheory_not_isNontrivial _)
 
-/-- **`WickRotation` connects a pair at which its documented reading is false.** The structure is
-inhabited at `(freeWightman m hm, trivialOSTheory)` (through the placeholder axiom, disclosed),
-while the connected reading fails there for every encoding. -/
+/-- **Control (the `τ > 0` restriction is load-bearing).** At negative Euclidean time the in-tree
+`schwingerTwoPointB` is `0` by definition, so the reading restricted to `τ < 0` holds at the free
+field for every encoding. -/
+theorem connectedReading_negTime_free
+    (T : Unit → PhysProof.SchwartzSpace4 → ℝ → (EuclideanSpace ℝ (Fin (4 * 2)) → ℝ)) :
+    ∀ α f τ, τ < 0 → ((trivialOSTheory.schwingerFn 2 (T α f τ) : ℝ) : ℂ) =
+      schwingerTwoPointB (WightmanTie.freeWightman m hm)
+        (centeredField (WightmanTie.freeWightman m hm) α f) τ := by
+  intro α f τ hτ
+  rw [OSTheoryCollapse.OSTheory_schwinger_eq_zero _ 2 (by norm_num), Complex.ofReal_zero]
+  exact (spectralLaplaceB_neg_time _ _ hτ).symm
+
+/-- **`WickRotation` holds at a pair at which its documented reading is false.**
+`WickRotation (freeWightman m hm) trivialOSTheory` (a `Prop`) is proved by `{}` through the
+placeholder axiom (disclosed), while the connected reading fails there for every encoding. -/
 theorem freeWickRotation
     (T : Unit → PhysProof.SchwartzSpace4 → ℝ → (EuclideanSpace ℝ (Fin (4 * 2)) → ℝ)) :
     WickRotation (WightmanTie.freeWightman m hm) trivialOSTheory ∧
@@ -869,6 +885,20 @@ theorem schwartzWickReading_free :
   rw [h]
   exact re_schwingerTwoPointB_pos _ (yukawaFockVector_witness_ne_zero m hm) hτ
 
+/-- **The threshold mass is realized** (refutes the mutant `controls/M2MassAtThreshold.lean`):
+some vacuum-orthogonal `R` satisfies the Schwartz reading for `yukawaSchwartzTwoPoint (2πm)`, so
+the strict inequality `M < 2πm` in `not_schwartzWickReading_yukawa_of_lt` cannot be weakened. -/
+theorem exists_schwartzWickReading_free :
+    ∃ R : 𝓢₄ → ScalarFockSpace m hm,
+      (∀ f, PositiveTimeSupported f →
+        inner ℂ (WightmanTie.freeWightman m hm).vacuum (R f) = 0) ∧
+      SchwartzWickReading
+        (yukawaSchwartzTwoPoint (2 * Real.pi * m) (FreeScalarSchwartzTie.yukawaMass_pos m hm))
+        (WightmanTie.freeWightman m hm) R :=
+  ⟨FreeScalarSchwartzTie.yukawaFockVector m hm,
+    fun f _ => FreeScalarSchwartzTie.inner_vacuum_yukawaFockVector m hm f,
+    (schwartzWickReading_free m hm).1⟩
+
 /-- **Negative control on the Schwartz layer.** For `0 < M < 2πm`, no map `R` whose values on
 positive-time test functions are orthogonal to the vacuum satisfies the Schwartz reading for
 `yukawaSchwartzTwoPoint M` at the free field. The reading pins the mass from below, as the in-tree
@@ -1026,6 +1056,7 @@ end PhysProof.S1062WickReading
 #print axioms PhysProof.S1062WickReading.fieldWickReading_iff
 #print axioms PhysProof.S1062WickReading.not_fieldWickReading_of_isNontrivial
 #print axioms PhysProof.S1062WickReading.not_connectedWickReading_free
+#print axioms PhysProof.S1062WickReading.connectedReading_negTime_free
 #print axioms PhysProof.S1062WickReading.docstring_meaning_refutes_placeholder
 #print axioms PhysProof.S1062WickReading.connectedWickReading_zeroField
 #print axioms PhysProof.S1062WickReading.centered_eq
@@ -1067,6 +1098,7 @@ end PhysProof.S1062WickReading
 #print axioms PhysProof.S1062WickReading.yukawa_S₂_eq_schwingerTwoPointB
 #print axioms PhysProof.S1062WickReading.yukawaFockVector_witness_ne_zero
 #print axioms PhysProof.S1062WickReading.schwartzWickReading_free
+#print axioms PhysProof.S1062WickReading.exists_schwartzWickReading_free
 #print axioms PhysProof.S1062WickReading.not_schwartzWickReading_yukawa_of_lt
 #print axioms PhysProof.S1062WickReading.not_schwartzWickReading_yukawa_mass_parameter
 
@@ -1095,6 +1127,7 @@ assert_pure_kernel PhysProof.S1062WickReading.connectedWickReading_iff
 assert_pure_kernel PhysProof.S1062WickReading.fieldWickReading_iff
 assert_pure_kernel PhysProof.S1062WickReading.not_fieldWickReading_of_isNontrivial
 assert_pure_kernel PhysProof.S1062WickReading.not_connectedWickReading_free
+assert_pure_kernel PhysProof.S1062WickReading.connectedReading_negTime_free
 assert_pure_kernel PhysProof.S1062WickReading.docstring_meaning_refutes_placeholder
 assert_pure_kernel PhysProof.S1062WickReading.connectedWickReading_zeroField
 assert_pure_kernel PhysProof.S1062WickReading.centered_eq
@@ -1136,5 +1169,6 @@ assert_pure_kernel PhysProof.S1062WickReading.heat_eq_schwingerTwoPointB
 assert_pure_kernel PhysProof.S1062WickReading.yukawa_S₂_eq_schwingerTwoPointB
 assert_pure_kernel PhysProof.S1062WickReading.yukawaFockVector_witness_ne_zero
 assert_pure_kernel PhysProof.S1062WickReading.schwartzWickReading_free
+assert_pure_kernel PhysProof.S1062WickReading.exists_schwartzWickReading_free
 assert_pure_kernel PhysProof.S1062WickReading.not_schwartzWickReading_yukawa_of_lt
 assert_pure_kernel PhysProof.S1062WickReading.not_schwartzWickReading_yukawa_mass_parameter
