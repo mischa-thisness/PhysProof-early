@@ -400,14 +400,23 @@ class SizeReportTests(unittest.TestCase):
         (repo / "P/Old.lean").unlink()
         (repo / "P/Keep.lean").write_text("def x := 1\ndef y := 2\nprivate def z := 3\nexample : True := trivial\n")
         (repo / "P/New.lean").write_text("@[simp] theorem n1 : True := trivial\nlemma n2 : True := trivial\n")
+        (repo / "P/Sub").mkdir()
+        (repo / "P/Sub/Deep.lean").write_text("local notation \"ε\" => (1 : Nat)\ndef deep := ε\n")
+        (repo / "META").mkdir()
+        (repo / "META/Receipt.lean").write_text("theorem outside_the_source_tree : True := trivial\n")
         subprocess.run(git + ["add", "-A"], check=True)
         subprocess.run(git + ["commit", "-qm", "head"], check=True)
-        e = R.estimate(base=base, head="HEAD", repo=str(repo))
+        e = R.estimate(base=base, head="HEAD", repo=str(repo), prefix="P/")
         by = {r["file"]: r for r in e["files"]}
-        self.assertEqual((by["P/Old.lean"]["delta"], by["P/Keep.lean"]["delta"], by["P/New.lean"]["delta"]),
-                         (-1, 1, 2))
-        self.assertEqual((e["declarationDelta"], e["examplesSeen"]), (2, 1))
+        self.assertEqual(sorted(by), ["P/Keep.lean", "P/New.lean", "P/Old.lean", "P/Sub/Deep.lean"])
+        self.assertEqual((by["P/Old.lean"]["delta"], by["P/Keep.lean"]["delta"], by["P/New.lean"]["delta"],
+                          by["P/Sub/Deep.lean"]["delta"]), (-1, 1, 2, 1))
+        self.assertEqual((e["declarationDelta"], e["examplesSeen"], e["auxiliaryCommandsSeen"]), (3, 1, 1))
         self.assertEqual(by["P/New.lean"]["module"], "P.New")
+        # mutation: with no source prefix the META receipt would be charged as an atlas node
+        self.assertEqual(R.estimate(base=base, head="HEAD", repo=str(repo), prefix="")["declarationDelta"], 4)
+        # the default prefix is the builder's own source directory
+        self.assertEqual(R.source_prefix(), "PhysProof/")
 
     def test_estimate_calibration_against_an_atlas(self):
         out, _ = make_atlas(self.dir / "a", [("P.New", 3)])
@@ -416,7 +425,8 @@ class SizeReportTests(unittest.TestCase):
         f.write_text("theorem d0 : True := trivial\ntheorem d1 : True := trivial\n")
         e = R.estimate(files=[str(f)], repo=str(self.dir), against=str(out))
         self.assertEqual(e["calibration"]["modules"],
-                         [{"module": "P.New", "keywordCount": 2, "atlasNodes": 3, "difference": 1}])
+                         [{"module": "P.New", "keywordCount": 2, "atlasNodes": 3, "difference": 1,
+                           "auxiliaryCommands": 0}])
 
     # ---------------------------------------------------------------- CLI and read-only
     def test_cli_is_read_only_and_json_agrees(self):

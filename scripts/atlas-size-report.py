@@ -47,10 +47,13 @@ What the numbers are and are not
     between them, including layout moves and text changes to nodes that
     already existed. It also depends on the compressor of each run: compare
     runs from the same mode (`delta --reproduce`).
-  * `estimate` counts declaration keywords in source text. Atlas nodes come
-    from the compiled .ilean and decl index, so the count is calibrated, not
-    exact (`--against`). `example` blocks are not atlas nodes; they are
-    reported separately and never counted.
+  * `estimate` counts declaration keywords in source text with the builder's
+    KEYWORD_RE after blanking comments; with --base it reads only files under
+    the builder's own source directory (LEAN_DIR) unless --prefix says
+    otherwise. Atlas nodes come from the compiled .ilean and decl index, so
+    the count is calibrated, not exact (`--against`). `example` blocks are not
+    atlas nodes; notation/macro/syntax commands can add auxiliary nodes. Both
+    are reported separately and never counted.
 """
 from __future__ import annotations
 
@@ -66,7 +69,6 @@ import shutil
 import struct
 import subprocess
 import sys
-import types
 import zlib
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -84,6 +86,12 @@ _DTYPE_SIZE = {AF.DTYPE[k]: v for k, v in AF._SIZE.items()}
 _DTYPE_NAME = {v: k for k, v in AF.DTYPE.items()}
 _ENCODING_NAME = {v: k for k, v in AF.ENCODING.items()}
 EXAMPLE_RE = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*example\b")
+# Commands that elaborate to auxiliary declarations without a KEYWORD_RE keyword. In the 2026-11-19
+# calibration the only modules whose atlas node count exceeded the keyword count were explained by
+# `local notation` lines (one `_aux_..._macroRules_...` node each). Counted separately, never added.
+AUXILIARY_RE = re.compile(
+    r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:local|scoped)\s+)*"
+    r"(notation|infix|infixl|infixr|prefix|postfix|macro|macro_rules|syntax|elab|elab_rules)\b")
 
 _PRODUCER = None
 
@@ -512,7 +520,8 @@ def delta(old, new, module_list=None, reproduce=(), zopfli_python=None):
            "counts": {k: cn[k] - co[k] for k in cn},
            "bytes": {"bin": len(new.blob) - len(old.blob),
                      "binGz": None if go is None or gn is None else gn - go},
-           "storedGzPerNode": (round((gn - go) / d_nodes, 3) if d_nodes and go is not None and gn is not None else None),
+           "storedGzPerNode": (round((gn - go) / d_nodes, 3)
+                               if d_nodes and go is not None and gn is not None else None),
            "storedGzNote": "stored .bin.gz sizes come from whatever compressor each build ran; "
                            "use --reproduce for a same-mode comparison"}
     # sections
@@ -642,15 +651,17 @@ def strip_comments(text):
 def count_declarations(text):
     """Declaration keywords per the builder's KEYWORD_RE, after comments are blanked."""
     kw = producer().KEYWORD_RE
-    by_kind, examples = Counter(), 0
+    by_kind, examples, auxiliary = Counter(), 0, 0
     for line in strip_comments(text).splitlines():
         m = kw.match(line)
         if m:
             by_kind[m.group(1)] += 1
         elif EXAMPLE_RE.match(line):
             examples += 1
+        elif AUXILIARY_RE.match(line):
+            auxiliary += 1
     return {"declarations": sum(by_kind.values()), "byKeyword": dict(sorted(by_kind.items())),
-            "examples": examples}
+            "examples": examples, "auxiliaryCommands": auxiliary}
 
 
 def _git(repo, *args):
@@ -668,10 +679,18 @@ def module_of(path):
     return p[:-len(".lean")].replace("/", ".") if p.endswith(".lean") else None
 
 
-def estimate(files=(), base=None, head=None, repo=".", rates=(), measured=None, budget_target=None, against=None):
-    rows = []
+def source_prefix():
+    """The tree the builder reads Lean sources from (build-proof-atlas.LEAN_DIR), as a git pathspec."""
+    return os.path.basename(producer().LEAN_DIR.rstrip(os.sep)) + "/"
+
+
+def estimate(files=(), base=None, head=None, repo=".", rates=(), measured=None, budget_target=None, against=None,
+             prefix=None):
+    rows, pathspec = [], None
     if base:
-        args = ["diff", "--name-only", "--no-renames", base] + ([head] if head else []) + ["--", "*.lean"]
+        prefix = source_prefix() if prefix is None else prefix
+        pathspec = prefix + "*.lean"   # git's default pathspec `*` also matches `/`, so nested files count
+        args = ["diff", "--name-only", "--no-renames", base] + ([head] if head else []) + ["--", pathspec]
         rc, data = _git(repo, *args)
         if rc:
             raise SystemExit("git diff failed for base %s" % base)
@@ -687,6 +706,7 @@ def estimate(files=(), base=None, head=None, repo=".", rates=(), measured=None, 
             rows.append({"file": path, "module": module_of(path),
                          "base": a["declarations"] if a else 0, "head": b["declarations"] if b else 0,
                          "examples": b["examples"] if b else 0, "byKeyword": b["byKeyword"] if b else {},
+                         "auxiliaryCommands": b["auxiliaryCommands"] if b else 0,
                          "status": "added" if a is None else ("removed" if b is None else "changed")})
     for f in files:
         fp = Path(f)
@@ -696,17 +716,21 @@ def estimate(files=(), base=None, head=None, repo=".", rates=(), measured=None, 
         except ValueError:
             rel = str(fp)
         rows.append({"file": str(f), "module": module_of(rel), "base": 0, "head": b["declarations"],
-                     "examples": b["examples"], "byKeyword": b["byKeyword"], "status": "file"})
+                     "examples": b["examples"], "byKeyword": b["byKeyword"],
+                     "auxiliaryCommands": b["auxiliaryCommands"], "status": "file"})
     for r in rows:
         r["delta"] = r["head"] - r["base"]
     total = sum(r["delta"] for r in rows)
     out = {"files": rows, "base": base, "head": head or ("worktree" if base else None),
+           "pathspec": pathspec,
            "declarationDelta": total, "added": sum(r["head"] for r in rows),
            "removed": sum(r["base"] for r in rows),
            "examplesSeen": sum(r["examples"] for r in rows),
+           "auxiliaryCommandsSeen": sum(r["auxiliaryCommands"] for r in rows),
            "note": "declaration keywords counted with build-proof-atlas.KEYWORD_RE after blanking comments; "
-                   "`example` blocks are not atlas nodes and are not counted; atlas nodes come from the "
-                   "compiled .ilean, so this is an estimate (see --against)"}
+                   "`example` blocks are not atlas nodes and are not counted; notation/macro/syntax commands "
+                   "can add auxiliary atlas nodes and are reported separately, not counted; atlas nodes come "
+                   "from the compiled .ilean, so this is an estimate (see --against)"}
     rate_rows = [{"bytesPerNode": r, "source": "given"} for r in rates]
     if measured:
         o, n = load_target(measured[0]), load_target(measured[1])
@@ -733,7 +757,8 @@ def estimate(files=(), base=None, head=None, repo=".", rates=(), measured=None, 
         for r in rows:
             if r["module"] in by:
                 cal.append({"module": r["module"], "keywordCount": r["head"], "atlasNodes": by[r["module"]],
-                            "difference": by[r["module"]] - r["head"]})
+                            "difference": by[r["module"]] - r["head"],
+                            "auxiliaryCommands": r["auxiliaryCommands"]})
         out["calibration"] = {"target": t.hash, "modules": cal, "matched": len(cal),
                               "keywordCount": sum(c["keywordCount"] for c in cal),
                               "atlasNodes": sum(c["atlasNodes"] for c in cal),
@@ -831,8 +856,9 @@ def print_estimate(e):
     for r in e["files"]:
         print("  %+5d  (%d -> %d, %d examples not counted)  %s" % (r["delta"], r["base"], r["head"], r["examples"],
                                                                   r["file"]))
-    print("declarations %+d (added %d, removed %d); examples seen %d (not atlas nodes)" % (
-        e["declarationDelta"], e["added"], e["removed"], e["examplesSeen"]))
+    print("declarations %+d (added %d, removed %d); examples seen %d (not atlas nodes); "
+          "notation-like commands %d (may add auxiliary nodes; not counted)" % (
+              e["declarationDelta"], e["added"], e["removed"], e["examplesSeen"], e["auxiliaryCommandsSeen"]))
     for r in e["bytes"]:
         print("  estimate %s B at %s B/node (%s)" % (_fmt(r["estimate"]), r["bytesPerNode"], r["source"]))
     if "budget" in e:
@@ -854,7 +880,7 @@ def main(argv=None):
     p = sub.add_parser("summary")
     p.add_argument("target")
     p.add_argument("--top", type=int, default=25)
-    p.add_argument("--all-modules", action="store_true")
+    p.add_argument("--all-modules", action="store_true", help="list every module, not only the --top N")
     p.add_argument("--json", action="store_true")
     p = sub.add_parser("delta")
     p.add_argument("old")
@@ -881,6 +907,7 @@ def main(argv=None):
     p.add_argument("--base")
     p.add_argument("--head")
     p.add_argument("--repo", default=".")
+    p.add_argument("--prefix", help="source pathspec prefix for --base (default: the builder's LEAN_DIR; '' = all)")
     p.add_argument("--bytes-per-node", type=float, action="append", default=[])
     p.add_argument("--measured", nargs=2, metavar=("OLD", "NEW"))
     p.add_argument("--budget-target")
@@ -896,7 +923,7 @@ def main(argv=None):
 
     if a.cmd == "summary":
         atlas = load_target(a.target)
-        s = summary(atlas, top=0 if (a.all_modules or a.json) else a.top)
+        s = summary(atlas, top=0 if a.all_modules else a.top)
         emit(s, print_summary, a.top)
         return 0 if s["layout"]["ok"] and s["manifestAgrees"] is not False else 1
     if a.cmd == "delta":
@@ -926,7 +953,8 @@ def main(argv=None):
     if a.cmd == "estimate":
         if not a.files and not a.base:
             raise SystemExit("estimate needs FILE... or --base REV")
-        e = estimate(a.files, a.base, a.head, a.repo, a.bytes_per_node, a.measured, a.budget_target, a.against)
+        e = estimate(a.files, a.base, a.head, a.repo, a.bytes_per_node, a.measured, a.budget_target, a.against,
+                     a.prefix)
         emit(e, print_estimate)
         return 0
     return 2
