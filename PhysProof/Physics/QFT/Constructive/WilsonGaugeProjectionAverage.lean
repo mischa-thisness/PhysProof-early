@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import PhysProof.Physics.QFT.Constructive.WilsonTemporalGaugeCovariance
 import PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging
+import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 
@@ -13,39 +14,46 @@ import PhysProof.Util.AssertPureKernel
 `WilsonTemporalGaugeCovariance` defines `gaugeProjection N ds L` as the orthogonal projection of
 complex `L²` of the spatial `SU(N)` links of the periodic torus `(ZMod L)^ds` (normalized product
 Haar measure) onto the closed subspace `gaugeInvariantSubspace N ds L` of states fixed by every
-site-gauge operator `G_g`, `(G_g f)(U) = f(g · U)`. It says there that the relation of this
-projection to the Haar average `∫ G_g dg`, and to `WilsonGaugeAveraging.gaugeAverage`, is not
-proved. This module proves it on continuous states.
+site-gauge operator `G_g`, `(G_g f)(U) = f(g · U)`. That module, and `WilsonTemporalVacuum`, state
+that the relation of this projection to the Haar average `∫ G_g dg`, and to
+`WilsonGaugeAveraging.gaugeAverage`, is not proved there. This module proves both relations, for
+every `N`, every `ds` and every torus side `L ≠ 0`.
 
 ## The mechanism
 
-For a continuous `F` on the slice, the orbit average `(Avg F)(U) = ∫ F(g · U) dg` (normalized
-product Haar measure on the site gauges `g : Site ds L → SU(N)`) is continuous and pointwise
-gauge invariant, so its `L²` class lies in the subspace. For every state `h`, Fubini gives
-`⟪h, Avg F⟫ = ∫ ⟪h, G_g F⟫ dg`; the joint integrand `conj (h U) · F(g · U)` is integrable
-because `h` is integrable on the probability space and `F` is bounded. If `h` is gauge invariant,
-each `⟪h, G_g F⟫ = ⟪G_g h, G_g F⟫ = ⟪h, F⟫` (`G_g` is an isometry), and the average of a constant
-over a probability measure is the constant. So `F − Avg F` is orthogonal to the subspace, and the
-orthogonal projection of `F` is `Avg F`. The proof never uses `h(g · U) = h(U)` pointwise: that
-holds only almost everywhere in `U` for each fixed `g`, which is the delicate point Fubini would
-otherwise meet.
+*Operator level.* For every state `f`, the orbit `g ↦ G_g f` is continuous into `L²` (Mathlib's
+`Continuous.compMeasurePreservingLp`), so `A f = ∫ G_g f dg` is a Bochner integral in `L²` over
+the normalized product Haar measure on site gauges `g : Site ds L → SU(N)`. Moving `G_h` inside
+the integral and using `G_g` then `G_h` equals `G_{g h}` plus right Haar invariance gives
+`G_h (A f) = A f`. For an invariant `v`, `⟪v, A f⟫ = ∫ ⟪v, G_g f⟫ dg = ∫ ⟪G_g v, G_g f⟫ dg =
+⟪v, f⟫`, so `f − A f` is orthogonal to the subspace. Hence `gaugeProjection f = A f`.
+
+*Function level.* For a continuous `F`, the pointwise orbit average `(Avg F)(U) = ∫ F(g · U) dg`
+is continuous and gauge invariant. For every state `h`, Fubini gives
+`⟪h, Avg F⟫ = ∫ ⟪h, G_g F⟫ dg`; the joint integrand `conj (h U) · F(g · U)` is integrable because
+`h` is integrable on the probability space and `F` is bounded. The same isometry step then shows
+`F − Avg F` is orthogonal to the subspace. Neither argument uses `h(g · U) = h(U)` jointly in
+`(U, g)`; for an `L²` class `h` that holds only almost everywhere in `U`, for each fixed `g`.
 
 ## What is proved
 
-1. **Orbit average** `orbitAverage F` of a complex function: continuous for continuous `F`
+1. **Operator identity, every state** (`gaugeProjection_eq_integral`):
+   `gaugeProjection f = ∫ G_g f dg` for every `f ∈ L²`, with the orbit continuous
+   (`continuous_gaugeOp_apply`) and Bochner integrable (`integrable_gaugeOp_apply`).
+2. **Orbit average** `orbitAverage F` of a complex function: continuous for continuous `F`
    (`continuous_orbitAverage`), invariant under every site gauge (`orbitAverage_siteGauge`), and
    on real-valued `F` the complexification of `WilsonGaugeAveraging.gaugeAverage F`
    (`orbitAverage_ofReal`).
-2. **Weak Haar identity**, every state `h`, every continuous complex `F`:
-   `⟪h, Avg F⟫ = ∫ ⟪h, G_g F⟫ dg` (`inner_toLp_orbitAverage_eq_integral`).
-3. **Orthogonality**: for gauge-invariant `h`, `⟪h, Avg F⟫ = ⟪h, F⟫`
-   (`inner_toLp_orbitAverage`) and `⟪h, F − Avg F⟫ = 0` (`inner_fluctuation_eq_zero`).
-4. **The identification** (any `N`, `ds`, `L ≠ 0`): for continuous complex `F`,
-   `gaugeProjection (F) = Avg F` (`gaugeProjection_toLp_complex`); for continuous real `F`,
+3. **Fubini and orthogonality**, continuous complex `F`: `⟪h, Avg F⟫ = ∫ ⟪h, G_g F⟫ dg` for every
+   state `h` (`inner_toLp_orbitAverage_eq_integral`); for gauge-invariant `h`,
+   `⟪h, Avg F⟫ = ⟪h, F⟫` (`inner_toLp_orbitAverage`) and `⟪h, F − Avg F⟫ = 0`
+   (`inner_fluctuation_eq_zero`).
+4. **The projection of a continuous state is its pointwise average.** For continuous complex
+   `F`, `gaugeProjection F = Avg F` (`gaugeProjection_toLp_complex`), so the `L²` Bochner average
+   of the translates has the pointwise average as representative
+   (`toLp_orbitAverage_eq_integral`). For continuous real `F`,
    `gaugeProjection (ofReal ∘ F) = ofReal ∘ gaugeAverage F`
-   (`gaugeProjection_toLp_eq_gaugeAverage`); and, for every state `h`,
-   `⟪h, gaugeProjection F⟫ = ∫ ⟪h, G_g F⟫ dg` (`inner_gaugeProjection_toLp_eq_integral`), which
-   is the statement `gaugeProjection = ∫ G_g dg` in weak form on continuous inputs.
+   (`gaugeProjection_toLp_eq_gaugeAverage`).
 5. **Controls.**
    * Fixed states: every spatial plaquette state is fixed, computed through the real average and
      `gaugeAverage_eq_self` (`gaugeProjection_plaquetteState`); the constant state is fixed,
@@ -55,22 +63,24 @@ otherwise meet.
      configuration (`orbitAverage_linkEntryFn`), so its state projects to `0`
      (`gaugeProjection_linkEntryState`), while the state itself is nonzero
      (`linkEntryState_ne_zero`). Hence the naive variant "the projection fixes every continuous
-     state" is false for `SU(2)` and `0 < ds` (`not_forall_gaugeProjection_toLp_eq_self`). The
+     state" is false for `SU(2)` and `0 < ds` (`not_forall_gaugeProjection_toLp_eq_self`), and
+     the invariance hypothesis of `inner_fluctuation_eq_zero` cannot be dropped
+     (`inner_linkEntry_fluctuation_ne_zero`). The
      vanishing uses one private sign identity: the constant gauge `diag(i, -i)` negates the
-     `(0, 1)` entry, `diag(i, -i) · M · diag(i, -i)⁻¹` has `(0, 1)` entry `-M₀₁`. No Haar
+     `(0, 1)` entry, since `diag(i, -i) · M · diag(i, -i)⁻¹` has `(0, 1)` entry `-M₀₁`. No Haar
      mean-zero statement about matrix entries is proved or exported here. The `SU(2)` centre
      flip would not suffice at `L = 1`, where both ends of a link are the same site and the
      central `-1` conjugates trivially; the constant gauge covers every `L ≠ 0`.
 
 ## What is not proved (scope)
 
-* **Continuous inputs only.** The identification is proved for states with a continuous
-  representative. Its extension to every `f ∈ L²` (by density, or through measurability of
-  `g ↦ G_g f`), and the Bochner integral `∫ G_g f dg` as an element of `L²`, are not formed here.
 * **Not the Gauss-law reduction of the Wilson Gibbs measure.** Temporal links stay fixed at `1`;
-  nothing here integrates over temporal links, shows that `gaugeProjection ∘ T_β^n` or its trace
-  reproduces `wilsonGibbs` or a partition function, or relates the average to the Polyakov loop.
-  "Gauss's law" means the group-level form, invariance under every time-independent site gauge.
+  the Haar average here is over time-independent site gauges of one slice. Nothing here integrates
+  over temporal links, shows that `gaugeProjection ∘ T_β^n` or its trace reproduces `wilsonGibbs`
+  or a partition function, or relates the average to the Polyakov loop. "Gauss's law" means the
+  group-level form, invariance under every time-independent site gauge.
+* The pointwise representative `Avg F` is identified only for continuous `F`; for a general
+  `L²` state only the `L²` integral `∫ G_g f dg` is identified.
 * Finite volume; no transfer-matrix, ground-state, Hamiltonian, spectral-gap or continuum claim.
 -/
 
@@ -84,7 +94,58 @@ open WilsonTorusGauge WilsonTorusGaugeMeasure WilsonTemporalTransfer
 open WilsonTemporalGaugeCovariance WilsonGaugeAveraging
 open scoped ComplexConjugate InnerProductSpace
 
-/-! ## Part 1: The complex orbit average -/
+/-! ## Part 1: The operator identity `gaugeProjection = ∫ G_g dg` -/
+
+section Operator
+
+variable {N ds L : ℕ} [NeZero L]
+
+/-- **Strong continuity of the gauge representation**: for every state `f`, the orbit
+`g ↦ G_g f` is continuous into `L²` (Mathlib's `Continuous.compMeasurePreservingLp`, with the
+gauge action continuous into `C(Slice, Slice)`). -/
+theorem continuous_gaugeOp_apply (f : State N ds L) :
+    Continuous fun g : Site ds L → GaugeGroup N => gaugeOp N ds L g f := by
+  have hg : Continuous fun g : Site ds L → GaugeGroup N =>
+      (⟨siteGauge g, continuous_siteGauge g⟩ : C(Slice N ds L, Slice N ds L)) :=
+    ContinuousMap.continuous_of_continuous_uncurry _
+      (continuous_siteGauge_joint (N := N) (d := ds) (L := L))
+  exact continuous_const.compMeasurePreservingLp hg
+    (fun g => measurePreserving_siteGauge_haar g) (by norm_num)
+
+/-- The orbit of every state is Bochner integrable over the site gauges (continuous on a compact
+group, finite measure). -/
+theorem integrable_gaugeOp_apply (f : State N ds L) :
+    Integrable (fun g : Site ds L → GaugeGroup N => gaugeOp N ds L g f)
+      (configMeasure N (Site ds L)) :=
+  (continuous_gaugeOp_apply f).integrable_of_hasCompactSupport
+    (HasCompactSupport.of_compactSpace _)
+
+/-- **The Gauss-law projection is the Haar average of the gauge operators**: for every state
+`f ∈ L²`, `gaugeProjection f = ∫ G_g f dg`, a Bochner integral in `L²` over the normalized product
+Haar measure on site gauges. -/
+theorem gaugeProjection_eq_integral (f : State N ds L) :
+    gaugeProjection N ds L f =
+      ∫ g : Site ds L → GaugeGroup N, gaugeOp N ds L g f ∂configMeasure N (Site ds L) := by
+  unfold gaugeProjection
+  apply Submodule.eq_starProjection_of_mem_orthogonal
+  · rw [mem_gaugeInvariantSubspace]
+    intro h
+    have := siteHaar_right_invariant (N := N) (d := ds) (L := L)
+    rw [← LinearIsometry.integral_comp_comm]
+    simp_rw [← gaugeOp_mul_apply]
+    exact integral_mul_right_eq_self (fun g => gaugeOp N ds L g f) h
+  · refine (Submodule.mem_orthogonal _ _).mpr fun v hv => ?_
+    rw [inner_sub_right, ← integral_inner (integrable_gaugeOp_apply f)]
+    have h3 : ∀ g : Site ds L → GaugeGroup N,
+        ⟪v, gaugeOp N ds L g f⟫_ℂ = ⟪v, f⟫_ℂ := fun g => by
+      conv_lhs => rw [← (mem_gaugeInvariantSubspace.mp hv) g]
+      exact (gaugeOp N ds L g).inner_map_map _ _
+    simp_rw [h3]
+    simp
+
+end Operator
+
+/-! ## Part 2: The complex orbit average -/
 
 section OrbitAverage
 
@@ -137,7 +198,7 @@ theorem toLp_orbitAverage_mem_gaugeInvariantSubspace {F : Slice N ds L → ℂ}
 
 end OrbitAverage
 
-/-! ## Part 2: Fubini and orthogonality -/
+/-! ## Part 3: Fubini and orthogonality -/
 
 section Orthogonality
 
@@ -206,7 +267,7 @@ theorem inner_fluctuation_eq_zero {F : Slice N ds L → ℂ} (hF : Continuous F)
 
 end Orthogonality
 
-/-! ## Part 3: The projection is the average -/
+/-! ## Part 4: The projection of a continuous state is its pointwise average -/
 
 section Projection
 
@@ -222,14 +283,13 @@ theorem gaugeProjection_toLp_complex {F : Slice N ds L → ℂ} (hF : Continuous
   · exact toLp_orbitAverage_mem_gaugeInvariantSubspace hF
   · exact (Submodule.mem_orthogonal _ _).mpr fun h hh => inner_fluctuation_eq_zero hF hh
 
-/-- **`gaugeProjection = ∫ G_g dg` in weak form on continuous inputs**: for every state `h` and
-every continuous complex `F`, `⟪h, gaugeProjection F⟫ = ∫ ⟪h, G_g F⟫ dg`. -/
-theorem inner_gaugeProjection_toLp_eq_integral {F : Slice N ds L → ℂ} (hF : Continuous F)
-    (h : State N ds L) :
-    ⟪h, gaugeProjection N ds L ((memLp_of_continuous hF).toLp F)⟫_ℂ =
-      ∫ g, ⟪h, gaugeOp N ds L g ((memLp_of_continuous hF).toLp F)⟫_ℂ
+/-- **The `L²` Haar average of the translates has the pointwise average as representative**:
+for continuous complex `F`, `∫ G_g F dg = Avg F` in `L²`. -/
+theorem toLp_orbitAverage_eq_integral {F : Slice N ds L → ℂ} (hF : Continuous F) :
+    (memLp_of_continuous (continuous_orbitAverage hF)).toLp (orbitAverage F) =
+      ∫ g : Site ds L → GaugeGroup N, gaugeOp N ds L g ((memLp_of_continuous hF).toLp F)
         ∂configMeasure N (Site ds L) := by
-  rw [gaugeProjection_toLp_complex hF, inner_toLp_orbitAverage_eq_integral hF h]
+  rw [← gaugeProjection_toLp_complex hF, gaugeProjection_eq_integral]
 
 /-- **The Gauss-law projection of a continuous real state is its Haar average over site gauges**:
 `gaugeProjection (ofReal ∘ F) = ofReal ∘ WilsonGaugeAveraging.gaugeAverage F`. -/
@@ -245,7 +305,7 @@ theorem gaugeProjection_toLp_eq_gaugeAverage {F : Slice N ds L → ℝ} (hF : Co
 
 end Projection
 
-/-! ## Part 4: Controls -/
+/-! ## Part 5: Controls -/
 
 section Controls
 
@@ -306,13 +366,32 @@ theorem not_forall_gaugeProjection_toLp_eq_self (hds : 0 < ds) :
     ((H _ (continuous_linkEntryFn (originLink hds))).symm.trans
       (gaugeProjection_linkEntryState _))
 
+/-- **Negative control: the invariance hypothesis of `inner_fluctuation_eq_zero` does work.**
+Without it the statement fails: for `SU(2)` the fluctuation of the link-entry function is not
+orthogonal to the (non-invariant) link-entry state, at every link and every `L ≠ 0`. -/
+theorem inner_linkEntry_fluctuation_ne_zero (e : Edge ds L) :
+    ⟪linkEntryState e, linkEntryState e -
+      (memLp_of_continuous (continuous_orbitAverage (continuous_linkEntryFn e))).toLp
+        (orbitAverage (linkEntryFn e))⟫_ℂ ≠ 0 := by
+  rw [← gaugeProjection_toLp_complex (continuous_linkEntryFn e)]
+  change ⟪linkEntryState e, linkEntryState e - gaugeProjection 2 ds L (linkEntryState e)⟫_ℂ ≠ 0
+  rw [gaugeProjection_linkEntryState, sub_zero, inner_self_ne_zero]
+  exact linkEntryState_ne_zero e
+
 end Controls
 
 /-! ## Concrete instances, type checks and kernel guards -/
 
 #check @gaugeProjection_toLp_complex
 #check @gaugeProjection_toLp_eq_gaugeAverage
-#check @inner_gaugeProjection_toLp_eq_integral
+#check @gaugeProjection_eq_integral
+#check @toLp_orbitAverage_eq_integral
+
+-- `SU(3)` on `(ZMod 2)^2`: the projection of every `L²` state is its Haar average.
+example (f : State 3 2 2) :
+    gaugeProjection 3 2 2 f = ∫ g : Site 2 2 → GaugeGroup 3, gaugeOp 3 2 2 g f
+      ∂configMeasure 3 (Site 2 2) :=
+  gaugeProjection_eq_integral f
 
 -- `SU(2)` on `(ZMod 4)^3`: the projection of a continuous real state is its real Haar average.
 example {F : Slice 2 3 4 → ℝ} (hF : Continuous F) :
@@ -349,11 +428,16 @@ example : ¬ ∀ (F : Slice 2 3 4 → ℂ) (hF : Continuous F),
 
 assert_no_sorry gaugeProjection_toLp_complex
 assert_no_sorry gaugeProjection_toLp_eq_gaugeAverage
-assert_no_sorry inner_gaugeProjection_toLp_eq_integral
+assert_no_sorry gaugeProjection_eq_integral
+assert_no_sorry toLp_orbitAverage_eq_integral
 assert_no_sorry inner_fluctuation_eq_zero
 assert_no_sorry gaugeProjection_linkEntryState
 assert_no_sorry not_forall_gaugeProjection_toLp_eq_self
+assert_no_sorry inner_linkEntry_fluctuation_ne_zero
 
+assert_pure_kernel continuous_gaugeOp_apply
+assert_pure_kernel integrable_gaugeOp_apply
+assert_pure_kernel gaugeProjection_eq_integral
 assert_pure_kernel orbitAverage
 assert_pure_kernel continuous_orbitAverage
 assert_pure_kernel orbitAverage_siteGauge
@@ -363,14 +447,18 @@ assert_pure_kernel inner_toLp_orbitAverage_eq_integral
 assert_pure_kernel inner_toLp_orbitAverage
 assert_pure_kernel inner_fluctuation_eq_zero
 assert_pure_kernel gaugeProjection_toLp_complex
-assert_pure_kernel inner_gaugeProjection_toLp_eq_integral
+assert_pure_kernel toLp_orbitAverage_eq_integral
 assert_pure_kernel gaugeProjection_toLp_eq_gaugeAverage
 assert_pure_kernel gaugeProjection_plaquetteState
 assert_pure_kernel orbitAverage_linkEntryFn
 assert_pure_kernel gaugeProjection_linkEntryState
 assert_pure_kernel linkEntryState_ne_zero
 assert_pure_kernel not_forall_gaugeProjection_toLp_eq_self
+assert_pure_kernel inner_linkEntry_fluctuation_ne_zero
 
+#print axioms continuous_gaugeOp_apply
+#print axioms integrable_gaugeOp_apply
+#print axioms gaugeProjection_eq_integral
 #print axioms continuous_orbitAverage
 #print axioms orbitAverage_siteGauge
 #print axioms orbitAverage_ofReal
@@ -379,12 +467,13 @@ assert_pure_kernel not_forall_gaugeProjection_toLp_eq_self
 #print axioms inner_toLp_orbitAverage
 #print axioms inner_fluctuation_eq_zero
 #print axioms gaugeProjection_toLp_complex
-#print axioms inner_gaugeProjection_toLp_eq_integral
+#print axioms toLp_orbitAverage_eq_integral
 #print axioms gaugeProjection_toLp_eq_gaugeAverage
 #print axioms gaugeProjection_plaquetteState
 #print axioms orbitAverage_linkEntryFn
 #print axioms gaugeProjection_linkEntryState
 #print axioms linkEntryState_ne_zero
 #print axioms not_forall_gaugeProjection_toLp_eq_self
+#print axioms inner_linkEntry_fluctuation_ne_zero
 
 end PhysProof.WilsonGaugeProjectionAverage
