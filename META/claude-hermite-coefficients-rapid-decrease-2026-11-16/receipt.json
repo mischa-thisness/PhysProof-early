@@ -1,0 +1,611 @@
+{
+ "task": "claude-hermite-coefficients-rapid-decrease-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/hermite-coefficients-rapid-decrease-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/Quantum/HermiteRapidDecrease.lean",
+   "sha256": "ab137586648390c7a456fe2e8f9420c98975c51f567c3472ce3d5df7b08eebb7",
+   "lines": 874
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-coefficients-rapid-decrease-2026-11-16 PhysProof/Physics/Quantum/HermiteRapidDecrease.lean",
+   "exit_code": 0,
+   "output_tail": "hermiteCoeff_succ : ∀ (n : ℕ) (f : 𝓢(ℝ, ℂ)), ↑√(↑n + 1) * hermiteCoeff (n + 1) f = hermiteCoeff n (annihilationCLM f)\nhermiteCoeff_creation : ∀ (n : ℕ) (f : 𝓢(ℝ, ℂ)), hermiteCoeff n (creationCLM f) = ↑√↑n * hermiteCoeff (n - 1) f\nhermiteCoeff_numberPlusOne_pow : ∀ (k n : ℕ) (f : 𝓢(ℝ, ℂ)),\n  hermiteCoeff n ((numberPlusOneCLM ^ k) f) = (↑n + 1) ^ k * hermiteCoeff n f\nnumberPlusOneCLM_apply : ∀ (f : 𝓢(ℝ, ℂ)) (x : ℝ),\n  (numberPlusOneCLM f) x = 1 / 2 * (↑x ^ 2 * f x - deriv (deriv ⇑f) x + f x)\nbessel_hermiteCoeff : ∀ (f : 𝓢(ℝ, ℂ)) (s : Finset ℕ), ∑ n ∈ s, ‖hermiteCoeff n f‖ ^ 2 ≤ ‖f.toLp 2 volume‖ ^ 2\nsummable_weighted_hermiteCoeff : ∀ (k : ℕ) (f : 𝓢(ℝ, ℂ)), Summable fun n ↦ ((↑n + 1) ^ k * ‖hermiteCoeff n f‖) ^ 2\nhermiteCoeff_decay : ∀ (k n : ℕ) (f : 𝓢(ℝ, ℂ)),\n  (↑n + 1) ^ k * ‖hermiteCoeff n f‖ ≤ ‖((numberPlusOneCLM ^ k) f).toLp 2 volume‖\nhermiteSeq : 𝓢(ℝ, ℝ) →L[ℝ] RapidDecrease\nrapidSeminorm_hermiteSeq_le : ∀ (k : ℕ) (f : 𝓢(ℝ, ℝ)),\n  (rapidSeminorm k) (hermiteSeq f) ≤ ‖((numberPlusOneCLM ^ k) (complexifyCLM f)).toLp 2 volume‖\nhermiteSeq_ne_zero : hermiteSeq bumpSchwartz ≠ 0\nnot_hermiteCoeff_succ_creation : ¬∀ (n : ℕ) (f : 𝓢(ℝ, ℂ)),\n    ↑√(↑n + 1) * hermiteCoeff (n + 1) f = hermiteCoeff n (creationCLM f)\nnot_hermiteCoeff_number_succ : ¬∀ (n : ℕ) (f : 𝓢(ℝ, ℂ)), hermiteCoeff n (numberCLM f) = (↑n + 1) * hermiteCoeff n f",
+   "note": "Elaborates the module against main's build with lakefile options; no errors, no warnings; all 80 assert_pure_kernel guards pass (they print nothing on success). Output is the inline #check lines."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-coefficients-rapid-decrease-2026-11-16 .scratch-work/AxiomsCopy.lean  (the module plus one '#print axioms' line per guarded declaration; untracked scratch)",
+   "exit_code": 0,
+   "output_tail": " Classical.choice,\n Quot.sound]\n'PhysProof.HermiteRapidDecrease.not_hermiteCoeff_succ_creation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.HermiteRapidDecrease.not_hermiteCoeff_number_succ' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "note": "80 of 80 declarations depend on exactly [propext, Classical.choice, Quot.sound]; parsed into the axioms field."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-coefficients-rapid-decrease-2026-11-16 .scratch-work/Mutants.lean  (the module plus three mutant theorems; untracked scratch)",
+   "exit_code": 1,
+   "output_tail": "    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n.scratch-work/Mutants.lean:867:71: error: unsolved goals\nn : ℕ\nf : 𝓢(ℝ, ℂ)\n⊢ ↑n * hermiteCoeff n f = ↑n * hermiteCoeff n f + hermiteCoeff n f\n.scratch-work/Mutants.lean:873:40: error: unsolved goals\nn : ℕ\nf : 𝓢(ℝ, ℂ)\n⊢ ↑√(1 + ↑n) * hermiteCoeff (1 + n) f = ↑√↑n * hermiteCoeff (n - 1) f\n.scratch-work/Mutants.lean:879:2: error: Type mismatch: After simplification, term\n  bessel_hermiteCoeff f s\n has type\n  ∑ n ∈ s, ‖hermiteCoeff n f‖ ^ 2 ≤ ‖f.toLp 2 volume‖ ^ 2\nbut is expected to have type\n  ∑ n ∈ s, ((↑n + 1) * ‖hermiteCoeff n f‖) ^ 2 ≤ ‖f.toLp 2 volume‖ ^ 2",
+   "note": "Expected failure: each mutant statement elaborates (well-typed Prop) and only its proof fails, at the false content. See controls."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-coefficients-rapid-decrease-2026-11-16 PhysProof/Physics/Quantum/HermiteRapidDecrease.lean  (repair round 2026-11-18: re-check after the docstring-only correction; all 80 assert_pure_kernel guards pass)",
+   "exit_code": 0,
+   "output_tail": "hermiteSeq : 𝓢(ℝ, ℝ) →L[ℝ] RapidDecrease\nrapidSeminorm_hermiteSeq_le : ∀ (k : ℕ) (f : 𝓢(ℝ, ℝ)),\n  (rapidSeminorm k) (hermiteSeq f) ≤ ‖((numberPlusOneCLM ^ k) (complexifyCLM f)).toLp 2 volume‖\nhermiteSeq_ne_zero : hermiteSeq bumpSchwartz ≠ 0\nnot_hermiteCoeff_succ_creation : ¬∀ (n : ℕ) (f : 𝓢(ℝ, ℂ)),\n    ↑√(↑n + 1) * hermiteCoeff (n + 1) f = hermiteCoeff n (creationCLM f)\nnot_hermiteCoeff_number_succ : ¬∀ (n : ℕ) (f : 𝓢(ℝ, ℂ)), hermiteCoeff n (numberCLM f) = (↑n + 1) * hermiteCoeff n f\n/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh    7.57s user 3.20s system 190% cpu 5.652 total"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-coefficients-rapid-decrease-2026-11-16 .scratch-work/EnvelopeDeps.lean  (repair round: copy of the module plus a getUsedConstants walk of the dependency closure, matching names containing \"gaussian_envelope\")",
+   "exit_code": 0,
+   "output_tail": "PhysProof.HermiteRapidDecrease.memLp_hermiteFunction: 2 hits for gaussian_envelope: [_private.PhysProof.Physics.Quantum.HarmonicOscillator.0.PhysProof.hermiteFunction_gaussian_envelope,\nPhysProof.HermiteRapidDecrease.hermiteSeq: 2 hits for gaussian_envelope: [_private.PhysProof.Physics.Quantum.HarmonicOscillator.0.PhysProof.hermiteFunction_gaussian_envelope,\nPhysProof.HermiteRapidDecrease.hermiteCoeff_numberPlusOne_pow: 2 hits for gaussian_envelope: [_private.PhysProof.Physics.Quantum.HarmonicOscillator.0.PhysProof.hermiteFunction_gaussian_envelope,\nPhysProof.HermiteRapidDecrease.conj_hermiteFunction: 0 hits for gaussian_envelope: []\n(memLp_hermiteFunction, hermiteSeq and hermiteCoeff_numberPlusOne_pow each reach _private...HarmonicOscillator...hermiteFunction_gaussian_envelope; conj_hermiteFunction does not)"
+  }
+ ],
+ "axioms": {
+  "hermiteFunction_differentiable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunction_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunction_deriv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrt_succ_mul_hermiteFunction_succ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrt_mul_hermiteFunction_pred": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "conj_hermiteFunction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunction_eq_ofReal_re": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integrable_conj_hermiteFunction_mul_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "memLp_hermiteFunction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "coeFn_hermiteL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_hermiteL2_eq_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "orthonormal_hermiteL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff_eq_inner": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeffCLM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeffCLM_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integrable_conj_hermiteFunction_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mulXCLM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mulXCLM_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "annihilationCLM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "creationCLM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "annihilationCLM_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "creationCLM_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integrable_conj_deriv_hermiteFunction_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_conj_hermiteFunction_mul_deriv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff_succ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff_creation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff_zero_creation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "numberCLM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "numberCLM_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff_number": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "numberPlusOneCLM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "numberPlusOneCLM_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff_numberPlusOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff_numberPlusOne_pow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bessel_hermiteL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bessel_hermiteCoeff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "summable_hermiteCoeff_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tsum_hermiteCoeff_sq_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_hermiteCoeff_numberPlusOne_pow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bessel_weighted_hermiteCoeff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "summable_weighted_hermiteCoeff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tsum_weighted_hermiteCoeff_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff_decay": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_hermiteCoeff_le_div": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "complexifyCLM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "complexifyCLM_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeffReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff_complexify": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_hermiteCoeff_complexify": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeffReal_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeffReal_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "memℓp_weight_hermiteCoeffReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteSeqLinear": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteSeqLinear_seq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "weightOp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "weightOp_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rapidSeminorm_hermiteSeqLinear_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteSeq_seq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ofReal_hermiteSeq_seq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rapidSeminorm_hermiteSeq_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "abs_hermiteSeq_seq_le_div": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_hermiteSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunction_zero_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteFunction_zero_re_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "unitBump": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bumpSchwartz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bumpSchwartz_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeffReal_zero_bumpSchwartz_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteSeq_bumpSchwartz_seq_zero_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteSeq_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bumpC": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff_zero_bumpC_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hermiteCoeff_creation_pow_bumpC_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_hermiteCoeff_succ_creation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_hermiteCoeff_number_succ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "hermiteSeq_ne_zero / hermiteSeq_bumpSchwartz_seq_zero_pos",
+   "kind": "positive instantiation (non-vacuity)",
+   "expected": "the zeroth coefficient of a smooth compactly supported bump (ContDiffBump, 1 on [-1,1], support in [-2,2]) is > 0, so hermiteSeq is not the zero map",
+   "observed": "proved in-file, pure kernel: 0 < (hermiteSeq bumpSchwartz).seq 0 and hermiteSeq bumpSchwartz != 0"
+  },
+  {
+   "name": "hermiteCoeff_creation_pow_bumpC_ne_zero",
+   "kind": "positive instantiation at every index",
+   "expected": "for every m, the m-th coefficient of (A*)^m bump is nonzero",
+   "observed": "proved in-file by induction with hermiteCoeff_creation, pure kernel"
+  },
+  {
+   "name": "not_hermiteCoeff_succ_creation",
+   "kind": "negative control (kernel refutation of a mutant)",
+   "expected": "the ladder identity with creationCLM in place of annihilationCLM, forall n f, sqrt(n+1) c_{n+1}(f) = c_n(A* f), is false",
+   "observed": "proved in-file as a negation, pure kernel: at n=0, f=A* bump the left side is c_0(bump) != 0 and the right side is c_0(A* A* bump) = 0"
+  },
+  {
+   "name": "not_hermiteCoeff_number_succ",
+   "kind": "negative control (kernel refutation of a mutant)",
+   "expected": "the off-by-one eigenvalue forall n f, c_n(N f) = (n+1) c_n(f) is false",
+   "observed": "proved in-file as a negation, pure kernel: at n=0, f=bump the left side is 0 and c_0(bump) != 0"
+  },
+  {
+   "name": "mutant_number_succ (compile-time)",
+   "kind": "mutant must fail",
+   "expected": "c_n(N f) = (n+1) c_n(f) by rw [hermiteCoeff_number]; ring fails at the off-by-one",
+   "observed": "Mutants.lean:867:71: error: unsolved goals\nn : ℕ\nf : 𝓢(ℝ, ℂ)\n⊢ ↑n * hermiteCoeff n f = ↑n * hermiteCoeff n f + hermiteCoeff n f"
+  },
+  {
+   "name": "mutant_succ_creation (compile-time)",
+   "kind": "mutant must fail",
+   "expected": "sqrt(n+1) c_{n+1}(f) = c_n(A* f) by rw [hermiteCoeff_creation]; ring_nf leaves the index mismatch",
+   "observed": "Mutants.lean:873:40: error: unsolved goals\nn : ℕ\nf : 𝓢(ℝ, ℂ)\n⊢ ↑√(1 + ↑n) * hermiteCoeff (1 + n) f = ↑√↑n * hermiteCoeff (n - 1) f"
+  },
+  {
+   "name": "mutant_weighted_bessel_no_L (compile-time)",
+   "kind": "mutant must fail (drop the weight operator)",
+   "expected": "sum_{n in s} ((n+1) |c_n f|)^2 <= ||f||^2 with the proof of bessel_weighted_hermiteCoeff but without (N+1)^k applied to f fails: the weight is supplied only by the operator",
+   "observed": "Mutants.lean:879:2: error: Type mismatch: After simplification, term\n  bessel_hermiteCoeff f s\n has type\n  ∑ n ∈ s, ‖hermiteCoeff n f‖ ^ 2 ≤ ‖f.toLp 2 volume‖ ^ 2\nbut is expected to have type\n  ∑ n ∈ s, ((↑n + 1) * ‖hermiteCoeff n f‖) ^ 2 ≤ ‖f.toLp 2 volume‖ ^ 2"
+  }
+ ],
+ "declarations": [
+  "hermiteFunction_differentiable",
+  "hermiteFunction_continuous",
+  "hermiteFunction_deriv",
+  "sqrt_succ_mul_hermiteFunction_succ",
+  "sqrt_mul_hermiteFunction_pred",
+  "conj_hermiteFunction",
+  "hermiteFunction_eq_ofReal_re",
+  "integrable_conj_hermiteFunction_mul_self",
+  "memLp_hermiteFunction",
+  "hermiteL2",
+  "coeFn_hermiteL2",
+  "inner_hermiteL2_eq_integral",
+  "orthonormal_hermiteL2",
+  "hermiteCoeff",
+  "hermiteCoeff_eq_inner",
+  "hermiteCoeffCLM",
+  "hermiteCoeffCLM_apply",
+  "hermiteCoeff_add",
+  "hermiteCoeff_smul",
+  "integrable_conj_hermiteFunction_mul",
+  "mulXCLM",
+  "mulXCLM_apply",
+  "annihilationCLM",
+  "creationCLM",
+  "annihilationCLM_apply",
+  "creationCLM_apply",
+  "integrable_conj_deriv_hermiteFunction_mul",
+  "integral_conj_hermiteFunction_mul_deriv",
+  "hermiteCoeff_succ",
+  "hermiteCoeff_creation",
+  "hermiteCoeff_zero_creation",
+  "numberCLM",
+  "numberCLM_apply",
+  "hermiteCoeff_number",
+  "numberPlusOneCLM",
+  "numberPlusOneCLM_apply",
+  "hermiteCoeff_numberPlusOne",
+  "hermiteCoeff_numberPlusOne_pow",
+  "bessel_hermiteL2",
+  "bessel_hermiteCoeff",
+  "summable_hermiteCoeff_sq",
+  "tsum_hermiteCoeff_sq_le",
+  "norm_hermiteCoeff_numberPlusOne_pow",
+  "bessel_weighted_hermiteCoeff",
+  "summable_weighted_hermiteCoeff",
+  "tsum_weighted_hermiteCoeff_le",
+  "hermiteCoeff_decay",
+  "norm_hermiteCoeff_le_div",
+  "complexifyCLM",
+  "complexifyCLM_apply",
+  "hermiteCoeffReal",
+  "hermiteCoeff_complexify",
+  "norm_hermiteCoeff_complexify",
+  "hermiteCoeffReal_add",
+  "hermiteCoeffReal_smul",
+  "memℓp_weight_hermiteCoeffReal",
+  "hermiteSeqLinear",
+  "hermiteSeqLinear_seq",
+  "weightOp",
+  "weightOp_apply",
+  "rapidSeminorm_hermiteSeqLinear_le",
+  "hermiteSeq",
+  "hermiteSeq_seq",
+  "ofReal_hermiteSeq_seq",
+  "rapidSeminorm_hermiteSeq_le",
+  "abs_hermiteSeq_seq_le_div",
+  "continuous_hermiteSeq",
+  "hermiteFunction_zero_eq",
+  "hermiteFunction_zero_re_pos",
+  "unitBump",
+  "bumpSchwartz",
+  "bumpSchwartz_apply",
+  "hermiteCoeffReal_zero_bumpSchwartz_pos",
+  "hermiteSeq_bumpSchwartz_seq_zero_pos",
+  "hermiteSeq_ne_zero",
+  "bumpC",
+  "hermiteCoeff_zero_bumpC_ne_zero",
+  "hermiteCoeff_creation_pow_bumpC_ne_zero",
+  "not_hermiteCoeff_succ_creation",
+  "not_hermiteCoeff_number_succ"
+ ],
+ "root_import": "PhysProof.Physics.Quantum.HermiteRapidDecrease",
+ "imports": [
+  "Mathlib.Analysis.Distribution.SchwartzSpace.Deriv",
+  "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+  "Mathlib.Analysis.Calculus.Deriv.Star",
+  "Mathlib.Analysis.InnerProductSpace.Orthonormal",
+  "Mathlib.MeasureTheory.Function.L2Space",
+  "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+  "PhysProof.Physics.Quantum.HarmonicOscillator",
+  "PhysProof.Analysis.Measure.RapidDecreaseNuclear",
+  "PhysProof.Util.AssertPureKernel"
+ ],
+ "targets": {
+  "hermiteCoeff n f := int conj(phi_n x) f x for f : S(R,C)": "delivered: hermiteCoeff (and hermiteCoeffCLM, a continuous C-linear functional equal to it)",
+  "annihilationCLM f = (x f + f')/sqrt2 on Schwartz space": "delivered: annihilationCLM, annihilationCLM_apply (also creationCLM, numberCLM, numberPlusOneCLM with pointwise formulas)",
+  "hermiteCoeff_succ (sqrt(n+1) c_{n+1}(f) = c_n(a f))": "delivered: hermiteCoeff_succ, by integration by parts; adjoint hermiteCoeff_creation",
+  "bessel_hermiteCoeff; summable_weighted_hermiteCoeff (every k)": "delivered: bessel_hermiteCoeff, summable_hermiteCoeff_sq, summable_weighted_hermiteCoeff k, tsum_weighted_hermiteCoeff_le, hermiteCoeff_decay",
+  "hermiteSeq : S(R,R) ->L[R] RapidDecrease, continuity through rapidSeminorm bounds": "delivered: hermiteSeq, rapidSeminorm_hermiteSeq_le, continuous_hermiteSeq"
+ },
+ "premise_check": "Statement verified before investing: classical (Hermite expansion of Schwartz functions has rapidly decreasing coefficients; Reed-Simon I, section V.3, the N-representation theorem for S(R)). Grep of PhysProof/ on base d1e7780fc: no hermiteCoeff/hermiteSeq or Schwartz-to-s map; RapidDecreaseNuclear.lean states the Hermite isomorphism is not in the tree. Mathlib has no Hermite-function basis of L2(R). Not conditional: no hypotheses beyond f being Schwartz.",
+ "limitations": [
+  "Forward map only: injectivity, surjectivity, continuity of an inverse, the isomorphism S(R) = s and Parseval's identity are not proved; Bessel gives <=, completeness of the Hermite basis is not used.",
+  "The bounding seminorm is f -> ||(N+1)^k (complexify f)||_{L2}; it is shown continuous on S(R,R), but it is not rewritten as an explicit finite combination of Schwartz seminorms and no explicit constant is computed.",
+  "hermiteFunction n is not shown to be a Schwartz function here; all integrability in this module comes from phi_n in L2, read off from the in-tree theorem hermiteFunction_orthonormal, plus Schwartz test functions in L2. That theorem is proved in HarmonicOscillator.lean through creation_annihilation_L2_adjoint and hermiteFunction_product_integrable, which use the file's private hermiteFunction_gaussian_envelope, so the Gaussian envelope is a transitive dependency of memLp_hermiteFunction, orthonormal_hermiteL2, the Bessel bounds and hermiteSeq (verified by a dependency walk). This module neither re-derives nor directly invokes it.",
+  "No statement about S'(R), white noise on S'(R), the free field or Yang-Mills.",
+  "The L2 facts memLp_hermiteFunction, hermiteL2, orthonormal_hermiteL2 and real-valuedness conj_hermiteFunction are re-derived locally (namespace PhysProof.HermiteRapidDecrease). Sibling session-1062 branches (claude/hermite-function-completeness-2026-11-16, claude/hermite-functions-schwartz-2026-11-16), not on main when this was written, contain equivalent statements under other namespaces; the integrator may want to deduplicate later. No name collides: every declaration here is inside PhysProof.HermiteRapidDecrease."
+ ],
+ "uncertainty": "Low for the mathematics (all 80 declarations kernel-checked, pure axioms; the repair changed docstrings only and the file re-elaborates with every guard passing). The check is a single-file elaboration against main's build at d1e7780fc; a full lake build after integration has not been run by this worker. The registry claim had expired (ttl 12h from 2026-11-16) and was renewed with the task token before the first submission.",
+ "events_emitted": 11,
+ "repairs": [
+  {
+   "round": "2026-11-18 claims review",
+   "finding": "Module header and commit 053cdcc7c said no Gaussian envelope is used and that phi_n in L2 comes from the normalization alone; the kernel dependency closure of hermiteSeq and memLp_hermiteFunction contains HarmonicOscillator private hermiteFunction_gaussian_envelope.",
+   "verified": "Reproduced independently: source path hermiteFunction_orthonormal (HarmonicOscillator.lean:1268) -> creation_annihilation_L2_adjoint (:1131) -> hermiteFunction_product_integrable (:1010) -> hermiteFunction_gaussian_envelope (:805), and a getUsedConstants walk (check above).",
+   "fix": "Docstrings only: the mechanism paragraph, the docstring of integrable_conj_hermiteFunction_mul_self and the Scope bullet now say the envelope is not re-derived or invoked here but remains a transitive dependency. No statement changed. The commit message of 053cdcc7c is corrected by the repair commit message, not rewritten (no history rewrite). The already-emitted insight event with the same wording cannot be edited; a discovery event records the correction.",
+   "events": "3 events about the repair (discovery, pattern, code); total for the task 11."
+  }
+ ]
+}
