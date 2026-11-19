@@ -5,15 +5,16 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: asymptotic_freedom_test, qcd_test, quark_mass_test
-desc: Runs the measured strong coupling α_s(M_Z) = 0.1180 down to the τ mass with the two-loop renormalization-group equation da/d ln μ² = −β₀a² − β₁a³ (a = α_s/4π, MS-bar coefficients β₀ = 11 − 2n_f/3, β₁ = 102 − 38n_f/3), five flavours down to m_b and four below, with the coupling continuous at μ = m_b. The equation is integrated exactly: G(a) = 1/(β₀a) + (β₁/β₀²) ln(a/(β₀ + β₁a)) has G′ = −1/(a²(β₀ + β₁a)), every positive solution satisfies G(a(μ)) = G(a(μ₀)) + ln(μ²/μ₀²), and G is strictly decreasing, so brackets come from signs of G at rational points. The kernel shows the two-loop value lies in (0.313, 0.314), inside the PDG τ value 0.314 ± 0.014, for the central input, and inside that 1σ window for every input in α_s(M_Z)'s own 1σ interval; the one-loop truncation (β₁ = 0) gives (0.279, 0.280) and stays below 0.300 on the whole input interval. With a charm threshold and three active flavours at m_τ, the convention of τ-decay determinations, the same split holds: two loops (0.3079, 0.3085) at the central input and inside the window on the whole input interval, one loop (0.2762, 0.2772) and below 0.300.
-relevance: The tree already checks the ordering of measured couplings and a one-loop slope between M_Z and 1 TeV (AsymptoticFreedomTest). This module carries the Z-pole coupling to the τ pole with the exact solution of the two-loop equation, whose coefficients QCDTest encodes from the SU(3) Casimirs, and shows the result lands within the τ measurement's quoted error while the one-loop truncation does not.
+desc: Runs the world-average strong coupling quoted at the Z mass, α_s(M_Z) = 0.1180, down to the τ mass with the two-loop renormalization-group equation da/d ln μ² = −β₀a² − β₁a³ (a = α_s/4π, MS-bar coefficients β₀ = 11 − 2n_f/3, β₁ = 102 − 38n_f/3), five flavours down to m_b and four below, with the coupling continuous at μ = m_b. The equation is integrated exactly: G(a) = 1/(β₀a) + (β₁/β₀²) ln(a/(β₀ + β₁a)) has G′ = −1/(a²(β₀ + β₁a)), every positive solution satisfies G(a(μ)) = G(a(μ₀)) + ln(μ²/μ₀²), and G is strictly decreasing, so brackets come from signs of G at rational points. The kernel shows the two-loop value lies in (0.313, 0.314), inside the PDG τ value 0.314 ± 0.014, for the central input, and inside that 1σ window for every input in α_s(M_Z)'s own 1σ interval; the one-loop truncation (β₁ = 0) gives (0.279, 0.280) and stays below 0.300 on the whole input interval. With a charm threshold and three active flavours at m_τ, the convention of τ-decay determinations, the same split holds: two loops (0.3079, 0.3085) at the central input and inside the window on the whole input interval, one loop (0.2762, 0.2772) and below 0.300.
+relevance: The tree already checks the ordering of measured couplings and a one-loop slope between M_Z and 1 TeV (AsymptoticFreedomTest). This module carries the world-average coupling quoted at M_Z down to the τ mass with the exact solution of the two-loop equation, whose coefficients QCDTest encodes from the SU(3) Casimirs, and shows the result lands within the τ measurement's quoted error while the one-loop truncation does not.
 ref: Caswell, Phys. Rev. Lett. 33, 244 (1974); Jones, Nucl. Phys. B 75, 531 (1974); Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024), QCD review Sec. 9.4.1
 -/
 
 /- NARRATIVE
-The strong coupling is measured at the Z pole as 0.1180 ± 0.0009 and, from
-hadronic τ decays, at the τ mass as 0.314 ± 0.014. The renormalization group
-links the two. This module integrates the two-loop equation exactly instead of
+The world-average strong coupling, quoted at the Z mass, is 0.1180 ± 0.0009;
+hadronic τ decays give 0.314 ± 0.014 at the τ mass. The world average already
+contains the τ data, so linking the two by the renormalization group is a
+consistency check. This module integrates the two-loop equation exactly instead of
 expanding its solution: with a = α_s/4π the equation separates, and the
 antiderivative G(a) = 1/(β₀a) + (β₁/β₀²)·ln(a/(β₀+β₁a)) turns the flow into the
 algebraic statement G(a(μ)) − G(a(μ₀)) = ln(μ²/μ₀²). Because G decreases
@@ -27,9 +28,10 @@ below the τ window, while two loops land at 0.313, inside it.
 
 /- PLAIN
 The strength of the force that holds quarks together changes with the energy
-at which you look. It is measured precisely at one energy (the Z particle) and
-independently at a lower one (the τ lepton). The standard equation for how the
-strength changes, kept to its second term, carries the first measurement to
+at which you look. Its world average is quoted precisely at one energy (the Z
+particle), and it is also measured at a lower one (the τ lepton), whose data feed
+that average. The standard equation for how the strength changes, kept to its
+second term, carries the first value to
 0.313 at the lower energy, inside the measured 0.300 to 0.328. Keeping only the
 first term gives 0.279, outside. The computer checks every step, including the
 logarithms, with exact fractions.
@@ -96,13 +98,16 @@ the central input and inside the window on the whole input interval; the one-loo
 * `twoLoopG_hasDerivAt` — `G′(a) = −1/(a²(b0 + b1 a))` wherever `a ≠ 0`, `b0 ≠ 0`,
   `b0 + b1 a ≠ 0`.
 * `twoLoopG_strictAntiOn` — `G` is strictly decreasing on `a > 0` when `b0 > 0`, `b1 ≥ 0`.
-* `twoLoopG_comp_eq_of_hasDerivAt`, `runsTo_of_ode` — every solution of the truncated
-  equation that stays positive on `[t₀, t₁]` satisfies `G(a(t₁)) = G(a(t₀)) + (t₁ − t₀)`.
+* `twoLoopG_comp_eq_of_hasDerivAt` — every solution of the truncated equation that stays
+  positive on `[t₀, t₁]` satisfies `G(a(t₁)) = G(a(t₀)) + (t₁ − t₀)`; `runsTo_of_ode`
+  (running down, `μ ≤ μ₀`) and `runsTo_of_ode_up` (running up, `μ₀ ≤ μ`) restate it as
+  `RunsTo`.
 * `RunsTo.unique`, `step_bracket`, `step_exists`, `chain_bracket`, `chain_exists` —
   uniqueness, bracket propagation through one step or a two-step chain from sign checks
   of `G` at rationals, and existence by the intermediate value theorem.
 * `exists_flow_solution` — the differential equation has a positive differentiable
-  solution through any `a₀ > 0` on any `t`-interval the `G`-range allows (inverse of `G`).
+  solution with `a(t) = a₀` on any interval `[s, t]` below the anchor `t` that the
+  `G`-range allows (inverse of `G`); it covers running down from the anchor only.
 * `twoLoop_tau_central` — central input: `α_s(m_b) ∈ (0.2235, 0.2236)`,
   `α_s(m_τ) ∈ (0.313, 0.314)`.
 * `oneLoop_tau_central` — central input, one loop: `α_s(m_b) ∈ (0.2119, 0.2123)`,
@@ -241,8 +246,9 @@ theorem twoLoopG_comp_eq_of_hasDerivAt {b0 b1 : ℝ} (hb0 : b0 ≠ 0) {a : ℝ �
 
 /-- **One exact RG step.** `RunsTo b0 b1 μ₀ a₀ μ a`: `a > 0` and
 `G(a) = G(a₀) + ln(μ²/μ₀²)`. Every solution of `da/d ln μ² = −b0 a² − b1 a³` through `a₀`
-at `μ₀` that stays positive in between takes such a value at `μ` (`runsTo_of_ode`), and for
-`b0 > 0`, `b1 ≥ 0` the value is unique (`RunsTo.unique`). -/
+at `μ₀` that stays positive in between takes such a value at `μ` (`runsTo_of_ode` for
+`μ ≤ μ₀`, `runsTo_of_ode_up` for `μ₀ ≤ μ`), and for `b0 > 0`, `b1 ≥ 0` the value is unique
+(`RunsTo.unique`). -/
 def RunsTo (b0 b1 μ0 a0 μ a : ℝ) : Prop :=
   0 < a ∧ twoLoopG b0 b1 a = twoLoopG b0 b1 a0 + Real.log (μ ^ 2 / μ0 ^ 2)
 
@@ -267,6 +273,25 @@ theorem runsTo_of_ode {b0 b1 μ0 μ : ℝ} {a : ℝ → ℝ} (hb0 : 0 < b0) (hb1
   have key := twoLoopG_comp_eq_of_hasDerivAt hb0.ne' hle hode (fun t ht =>
     ⟨(hpos t ht).ne', (add_pos_of_pos_of_nonneg hb0 (mul_nonneg hb1 (hpos t ht).le)).ne'⟩)
   refine ⟨hpos _ ⟨le_rfl, hle⟩, ?_⟩
+  rw [Real.log_div (by positivity) (by positivity)]
+  linarith
+
+/-- **From the differential equation to `RunsTo`, running up.** A solution of
+`da/dt = −b0 a² − b1 a³` that stays positive on `t ∈ [ln μ₀², ln μ²]` (running up from
+`μ₀` to `μ ≥ μ₀`, as in the last step `m_c → m_τ` of the three-flavour chain) gives
+`RunsTo b0 b1 μ₀ a(ln μ₀²) μ a(ln μ²)`. -/
+theorem runsTo_of_ode_up {b0 b1 μ0 μ : ℝ} {a : ℝ → ℝ} (hb0 : 0 < b0) (hb1 : 0 ≤ b1)
+    (hμ0 : 0 < μ0) (hμ0μ : μ0 ≤ μ)
+    (hode : ∀ t ∈ Set.Icc (Real.log (μ0 ^ 2)) (Real.log (μ ^ 2)),
+      HasDerivAt a (-(b0 * a t ^ 2 + b1 * a t ^ 3)) t)
+    (hpos : ∀ t ∈ Set.Icc (Real.log (μ0 ^ 2)) (Real.log (μ ^ 2)), 0 < a t) :
+    RunsTo b0 b1 μ0 (a (Real.log (μ0 ^ 2))) μ (a (Real.log (μ ^ 2))) := by
+  have hμ : 0 < μ := lt_of_lt_of_le hμ0 hμ0μ
+  have hsq : μ0 ^ 2 ≤ μ ^ 2 := by nlinarith
+  have hle : Real.log (μ0 ^ 2) ≤ Real.log (μ ^ 2) := Real.log_le_log (by positivity) hsq
+  have key := twoLoopG_comp_eq_of_hasDerivAt hb0.ne' hle hode (fun t ht =>
+    ⟨(hpos t ht).ne', (add_pos_of_pos_of_nonneg hb0 (mul_nonneg hb1 (hpos t ht).le)).ne'⟩)
+  refine ⟨hpos _ ⟨hle, le_rfl⟩, ?_⟩
   rw [Real.log_div (by positivity) (by positivity)]
   linarith
 
@@ -1593,6 +1618,7 @@ theorem twoLoop_ode_solution_exists {α0 : ℝ} (hα0 : α0 ∈ alpha_s_mz.inter
 #check @twoLoopG_strictAntiOn
 #check @twoLoopG_comp_eq_of_hasDerivAt
 #check @runsTo_of_ode
+#check @runsTo_of_ode_up
 #check @chain_bracket
 #check @twoLoop_tau_central
 #check @oneLoop_tau_central
@@ -1614,6 +1640,27 @@ example : twoLoopG (23 / 3) 0 1 = 3 / 23 := by
 /-- The derivative formula instantiated at `n_f = 3` (`β₀ = 9`, `β₁ = 64`), `a = 1/10`. -/
 example : HasDerivAt (twoLoopG 9 64) (-1 / ((1 / 10) ^ 2 * (9 + 64 * (1 / 10)))) (1 / 10) :=
   twoLoopG_hasDerivAt (by norm_num) (by norm_num) (by norm_num)
+
+/-- `runsTo_of_ode_up` on a concrete upward run: `a(t) = 1/(t + 1)` solves the one-loop
+flow `da/dt = −a²` (`b0 = 1`, `b1 = 0`) and stays positive for `t ≥ 0`, so running it up
+from `μ₀ = 1` (`t = 0`) to `μ = 2` (`t = ln 4`) gives a `RunsTo` step. -/
+example : RunsTo 1 0 1 ((fun t : ℝ => 1 / (t + 1)) (Real.log (1 ^ 2))) 2
+    ((fun t : ℝ => 1 / (t + 1)) (Real.log (2 ^ 2))) := by
+  refine runsTo_of_ode_up (b0 := 1) (b1 := 0) (μ0 := 1) (μ := 2)
+    (a := fun t : ℝ => 1 / (t + 1)) (by norm_num) le_rfl (by norm_num) (by norm_num) ?_ ?_
+  · intro t ht
+    have ht0 : 0 ≤ t := by simpa using ht.1
+    have hne : t + 1 ≠ 0 := by linarith
+    have h := ((hasDerivAt_id t).add_const 1).inv hne
+    convert h using 1
+    · funext y
+      simp [one_div]
+    · simp only [id]
+      field_simp
+      ring
+  · intro t ht
+    have ht0 : 0 ≤ t := by simpa using ht.1
+    positivity
 
 /-- The `n_f = 5` two-loop `G` decreases between two concrete couplings. -/
 example : twoLoopG (23 / 3) (116 / 3) (1 / 50) < twoLoopG (23 / 3) (116 / 3) (1 / 100) :=
@@ -1661,6 +1708,7 @@ assert_pure_kernel twoLoopG_strictAntiOn
 assert_pure_kernel twoLoopG_comp_eq_of_hasDerivAt
 assert_pure_kernel RunsTo.unique
 assert_pure_kernel runsTo_of_ode
+assert_pure_kernel runsTo_of_ode_up
 assert_pure_kernel exists_twoLoopG_eq
 assert_pure_kernel chain_bracket
 assert_pure_kernel chain_exists
@@ -1695,6 +1743,12 @@ assert_pure_kernel twoLoop_ode_tau_central
 assert_pure_kernel twoLoop_ode_solution_exists
 assert_pure_kernel exists_flow_solution
 assert_pure_kernel step_bracket
+assert_pure_kernel step_exists
+assert_pure_kernel mB_pos
+assert_pure_kernel mTau_pos
+assert_pure_kernel mB_le_mZ
+assert_pure_kernel mTau_le_mB
+assert_pure_kernel alpha_s_mz_value_eq
 
 assert_pure_kernel mC_eq
 assert_pure_kernel beta0_three

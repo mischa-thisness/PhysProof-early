@@ -8,28 +8,28 @@
  "files": [
   {
    "path": "PhysProof/Validation/ParticlePhysics/QCDTwoLoopRunning.lean",
-   "sha256": "e1d2ba1362dfb912302059fc0e3f8792ebcee35cc7d5af5f40f8208edd03c5ad",
-   "lines": 1784
+   "sha256": "62dc6a40043b6ea60562a4b7c8f07b5a3fa41df0101b9ca84207399e9ca705a6",
+   "lines": 1838
   },
   {
    "path": "META/claude-qcd-two-loop-running-tau-2026-11-16/mutants.lean.txt",
-   "sha256": "403c4b38f6f4e2074883294d18f0de7e7fc599c946deec172b8a2a4b1ef6810e",
-   "lines": 63
+   "sha256": "70246ad042f7cbe592647a204ab2b73f66c446fa9f0cc71b04f3025180e06268",
+   "lines": 93
   },
   {
    "path": "META/claude-qcd-two-loop-running-tau-2026-11-16/mutants.out.txt",
-   "sha256": "997728c9fda7b35c066a00b7776f9e359892ece11a194d6eb6c6aa41ad075452",
-   "lines": 66
+   "sha256": "b9f18a7b44da9f32f541980b408f24db56b611dab08bc1b0b23eeda8bc219779",
+   "lines": 86
   },
   {
    "path": "META/claude-qcd-two-loop-running-tau-2026-11-16/axioms-print.lean.txt",
-   "sha256": "48d077e288125c3a6def201fab9c319fdac26746f3e1f31550d6ed82f82b0a14",
-   "lines": 145
+   "sha256": "c9d5dc54da495773a0f1bb61132bf5f8f591be60740c908971e29a12fb64cb48",
+   "lines": 146
   },
   {
    "path": "META/claude-qcd-two-loop-running-tau-2026-11-16/axioms.out.txt",
-   "sha256": "2a28fd5393f67d19e434c6934081ccef0e3429d88a07c63445148f58bca9baa3",
-   "lines": 148
+   "sha256": "0941688d7ad354afa6f991c75a46de17eb20b2abba7d54f54bf51c0b7025f3aa",
+   "lines": 149
   },
   {
    "path": "META/claude-qcd-two-loop-running-tau-2026-11-16/atom-mutant.lean.txt",
@@ -49,24 +49,19 @@
  ],
  "checks": [
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcd-two-loop-running-tau-2026-11-16 PhysProof/Validation/ParticlePhysics/QCDTwoLoopRunning.lean",
-   "exit_code": 0,
-   "output_tail": "0 errors, 0 warnings; tail of #check output: lo < a0 → a0 < hi → twoLoopG b0 b1 hi < twoLoopG b0 b1 a0 + (s - t) → ∃ a, a t = a0 ∧ ∀ τ ∈ Set.Icc s t, 0 < a τ ∧ HasDerivAt a (-(b0 * a τ ^ 2 + b1 * a τ ^ 3)) τ"
-  },
-  {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcd-two-loop-running-tau-2026-11-16 PhysProof/Validation/ParticlePhysics/QCDTwoLoopRunning.lean --olean",
    "exit_code": 0,
-   "output_tail": "olean written to the worker overlay (needed by the two import checks below)"
+   "output_tail": "repair round: 0 errors, 0 warnings; 133 assert_pure_kernel guards pass (one per theorem); #check output includes @runsTo_of_ode_up : ∀ {b0 b1 μ0 μ : ℝ} {a : ℝ → ℝ}, 0 < b0 → 0 ≤ b1 → 0 < μ0 → μ0 ≤ μ → ...; olean written to the worker overlay for the two import checks below"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcd-two-loop-running-tau-2026-11-16 .scratch-work/Axioms.lean   (copy: META/claude-qcd-two-loop-running-tau-2026-11-16/axioms-print.lean.txt)",
    "exit_code": 0,
-   "output_tail": "#print axioms for all 144 declarations (132 theorems, 12 defs): every one depends on [propext, Classical.choice, Quot.sound]; full output in META/claude-qcd-two-loop-running-tau-2026-11-16/axioms.out.txt"
+   "output_tail": "#print axioms for all 145 declarations (133 theorems, 12 defs): every one depends on [propext, Classical.choice, Quot.sound]; full output in META/claude-qcd-two-loop-running-tau-2026-11-16/axioms.out.txt"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcd-two-loop-running-tau-2026-11-16 .scratch-work/Mutants.lean   (copy: META/claude-qcd-two-loop-running-tau-2026-11-16/mutants.lean.txt)",
    "exit_code": 1,
-   "output_tail": ".scratch-work/Mutants.lean:11:18: error: linarith failed to find a contradiction | .scratch-work/Mutants.lean:25:2: error: linarith failed to find a contradiction | .scratch-work/Mutants.lean:41:4: error: unsolved goals | .scratch-work/Mutants.lean:54:2: error: linarith failed to find a contradiction | .scratch-work/Mutants.lean:61:2: error: linarith failed to find a contradiction"
+   "output_tail": ".scratch-work/Mutants.lean:11:18: error: linarith failed to find a contradictio | .scratch-work/Mutants.lean:19:2: error: linarith failed to find a contradictio | .scratch-work/Mutants.lean:43:2: error: linarith failed to find a contradictio | .scratch-work/Mutants.lean:54:2: error: linarith failed to find a contradictio | .scratch-work/Mutants.lean:70:4: error: unsolved goals | .scratch-work/Mutants.lean:84:2: error: linarith failed to find a contradictio | .scratch-work/Mutants.lean:91:2: error: linarith failed to find a contradictio ; mutant_twoLoop_le_0313_refuted (lines 23-28) compiles with no error"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qcd-two-loop-running-tau-2026-11-16 .scratch-work/TestC.lean   (atom mutant; copy: META/claude-qcd-two-loop-running-tau-2026-11-16/atom-mutant.lean.txt)",
@@ -799,6 +794,11 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "runsTo_of_ode_up": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "controls": [
@@ -806,31 +806,49 @@
    "name": "mutant_oneLoop_in_window (M1)",
    "kind": "false claim: one-loop central alpha_s(m_tau) in the tau 1-sigma window",
    "expected": "fails",
-   "observed": "linarith failed: hypotheses 279/1000 < 4*pi*a_tau < 280/1000 cannot reach 3/10 (Mutants.lean:11)"
+   "observed": "linarith failed: hypotheses 279/1000 < 4*pi*a_tau < 280/1000 cannot reach 3/10 (Mutants.lean:11); the negation over the whole input band is the proved oneLoop_tau_band"
   },
   {
-   "name": "mutant_twoLoop_below_03133 (M2)",
-   "kind": "false claim: two-loop central value < 0.3133 (float value 0.313318)",
+   "name": "mutant_twoLoop_le_0313 (M2, replaced in the repair round)",
+   "kind": "false claim: two-loop central alpha_s(m_tau) <= 0.313",
    "expected": "fails",
-   "observed": "linarith failed with the kernel bracket 6227/250000 < a_tau < 24987/1000000; the proved bracket (0.313, 0.314) does not exclude values >= 0.3133 (Mutants.lean:25)"
+   "observed": "linarith failed: from twoLoop_tau_central, 313/1000 < 4*pi*a_tau contradicts the goal's negation only in the wrong direction (Mutants.lean:19)"
+  },
+  {
+   "name": "mutant_twoLoop_le_0313_refuted (companion to M2)",
+   "kind": "refutation that must compile: the M2 hypothesis is satisfiable (twoLoop_tau_exists) and the M2 conclusion is false there",
+   "expected": "compiles",
+   "observed": "compiles with no error, so M2 fails because the claim is false, not because a tactic is weak"
+  },
+  {
+   "name": "probe_twoLoop_below_03133 (P1, formerly labelled M2)",
+   "kind": "precision probe, NOT a refutation: 'two-loop central value < 0.3133' (float 0.31332)",
+   "expected": "fails",
+   "observed": "nlinarith failed (Mutants.lean:43); this measures the bracket's resolution only: the proved bracket (0.313, 0.314) cannot exclude values >= 0.3133"
+  },
+  {
+   "name": "probe_twoLoop_below_03134 (P1')",
+   "kind": "precision probe on a TRUE claim: '< 0.3134' (float 0.31332)",
+   "expected": "fails",
+   "observed": "linarith failed (Mutants.lean:54): the true claim is equally unprovable from the bracket, confirming P1 is not a refutation"
   },
   {
    "name": "mutant_wrong_sign_flow (M3)",
    "kind": "flip the sign of b1 in the flow: da/dt = -(b0 a^2 - b1 a^3)",
    "expected": "constancy of G(a(t)) - t fails",
-   "observed": "unsolved goal 0 = -(a tau * b1 * 2) after field_simp; ring (Mutants.lean:41): the residual is exactly -2 b1 a, zero only when b1 a = 0"
+   "observed": "unsolved goal 0 = -(a tau * b1 * 2) after field_simp; ring (Mutants.lean:70): the residual is exactly -2 b1 a, zero only when b1 a = 0"
   },
   {
    "name": "mutant_G_increasing (M4)",
-   "kind": "claim G strictly increasing on a > 0",
+   "kind": "claim the two-loop n_f = 5 G (beta0 = 23/3, beta1 = 116/3) is strictly increasing on a > 0 (docstring corrected from 'one-loop' in the repair round)",
    "expected": "fails",
-   "observed": "linarith failed against the proved strict decrease (Mutants.lean:54)"
+   "observed": "linarith failed against the proved strict decrease (Mutants.lean:84)"
   },
   {
    "name": "mutant_oneLoop3_in_window (M5)",
    "kind": "false claim: three-flavour one-loop central value >= 0.300",
    "expected": "fails",
-   "observed": "linarith failed: 2762/10000 < 4*pi*a_tau < 2772/10000 (Mutants.lean:61)"
+   "observed": "linarith failed: 2762/10000 < 4*pi*a_tau < 2772/10000 (Mutants.lean:91)"
   },
   {
    "name": "mutant_atom",
@@ -848,7 +866,7 @@
    "name": "examples in module",
    "kind": "instantiations",
    "expected": "compile",
-   "observed": "one-loop collapse G(23/3,0,1)=3/23; derivative at n_f=3, a=1/10; strict decrease at n_f=5 between 1/100 and 1/50; central two-loop in window; central one-loop not in window; two-loop minus one-loop > 0.03; ODE non-vacuity at the central input"
+   "observed": "one-loop collapse G(23/3,0,1)=3/23; derivative at n_f=3, a=1/10; strict decrease at n_f=5 between 1/100 and 1/50; central two-loop in window; central one-loop not in window; two-loop minus one-loop > 0.03; ODE non-vacuity at the central input; upward run: runsTo_of_ode_up on a(t) = 1/(t+1) with b0 = 1, b1 = 0 from mu0 = 1 to mu = 2"
   }
  ],
  "declarations": [
@@ -860,6 +878,7 @@
   "twoLoopG_comp_eq_of_hasDerivAt",
   "RunsTo.unique",
   "runsTo_of_ode",
+  "runsTo_of_ode_up",
   "exists_twoLoopG_eq",
   "exists_flow_solution",
   "step_bracket",
@@ -999,7 +1018,7 @@
  ],
  "root_import": "PhysProof.Validation.ParticlePhysics.QCDTwoLoopRunning",
  "targets": {
-  "G and G' (exact two-loop integral)": "proved: twoLoopG, twoLoopG_hasDerivAt, twoLoopG_strictAntiOn, twoLoopG_comp_eq_of_hasDerivAt, runsTo_of_ode",
+  "G and G' (exact two-loop integral)": "proved: twoLoopG, twoLoopG_hasDerivAt, twoLoopG_strictAntiOn, twoLoopG_comp_eq_of_hasDerivAt, runsTo_of_ode, runsTo_of_ode_up",
   "bracket via monotone G at rationals with n_f 5->4 matching at m_b": "proved: step_bracket, chain_bracket, step_exists, chain_exists, 36 log brackets, 34 sign checks",
   "two-loop inside tau 1-sigma, one-loop outside": "proved: twoLoop_tau_central (0.313,0.314), oneLoop_tau_central (0.279,0.280), twoLoop_tau_band, oneLoop_tau_band, tau_two_loop_inside_one_loop_outside",
   "beyond the item": "exists_flow_solution and twoLoop_ode_solution_exists (ODE solutions exist, so the ODE-form theorems are not vacuous); three-flavour chain with charm threshold (twoLoop_tau3_central (0.3079,0.3085), oneLoop_tau3_central (0.2762,0.2772), twoLoop_tau3_band, oneLoop_tau3_band, tau3_two_loop_inside_one_loop_outside)"
@@ -1009,14 +1028,25 @@
   "Matching: coupling continuous at mu = m_b(m_b) = 4.183 GeV (and at m_c(m_c) = 1.273 GeV in the three-flavour chain); the O(alpha_s^2) decoupling constants (three-loop order) are not included. Matching-scale variation is not studied in the kernel.",
   "Circularity: the PDG alpha_s(M_Z) world average includes tau data, so agreement is a consistency check, not an independent prediction.",
   "The three-flavour chain passes through alpha_s(m_c) ~ 0.37, where a two-loop truncation is less trustworthy; its smallest band value (~0.3017, floating point) is close to the window edge 0.300.",
-  "The differential-equation form (runsTo_of_ode, twoLoop_ode_tau_in_window, twoLoop_ode_tau_central, twoLoop_ode_solution_exists) is stated for the four-flavour chain only; uniqueness of ODE solutions (Picard-Lindelof) is not used, uniqueness is of the G-form end point (RunsTo.unique).",
+  "The differential-equation chain theorems (twoLoop_ode_tau_in_window, twoLoop_ode_tau_central, twoLoop_ode_solution_exists) are stated for the four-flavour chain only. The single-step bridges cover both directions: runsTo_of_ode (running down, mu <= mu0) and runsTo_of_ode_up (running up, mu0 <= mu, the direction of the three-flavour chain's last step m_c -> m_tau), but no three-flavour ODE-form chain theorem is stated. exists_flow_solution builds solutions anchored at the upper end of [s, t] (running down) only. Uniqueness of ODE solutions (Picard-Lindelof) is not used; uniqueness is of the G-form end point (RunsTo.unique).",
   "The MS-bar two-loop coefficient 102 - 38 n_f/3 is cited physics (Caswell 1974, Jones 1974) as encoded in QCDTest.qcd_w23_twoLoopBeta1; the kernel checks arithmetic, not the Feynman-diagram computation.",
-  "Scales use t = ln(mu^2 / 1 GeV^2); m_tau is tau_lepton_mass converted from MeV."
+  "Scales use t = ln(mu^2 / 1 GeV^2); m_tau is tau_lepton_mass converted from MeV.",
+  "Live-feed wording: two events from the first round overstated the result. The explain event (e9adf5b8) called 0.1180 a Z measurement, said the lab supplies the law's coefficients and called the result a prediction; the connection event (505ebf7b) said it checks b1 against data. Correct statement: the input is the PDG world average quoted at M_Z (not a Z-pole measurement, and it contains tau data); beta0 and beta1 are cited perturbation theory (Caswell 1974, Jones 1974) as encoded in QCDTest; the result is a two-loop consistency check, not a test of b1. A correction event was emitted in the repair round; the integrator should not reuse the first-round explain or connection wording."
  ],
  "uncertainty": [
-  "That the PDG tau value 0.314 +- 0.014 is a three-flavour quantity was not re-verified against the PDG 2024 text in this session (one web search was inconclusive); both the four-flavour and the three-flavour comparisons are proved, so the conclusion does not depend on it.",
+  "The module states that tau-decay determinations quote alpha_s(m_tau) in the three-flavour theory. This is the standard convention of tau-decay analyses (tau decays produce no charm, and the hadronic width is computed in QCD with three light flavours); the reviewer confirmed it. The PDG 2024 text itself was not re-read in this session (two web searches did not surface it). No kernel statement depends on it: both the four-flavour and the three-flavour comparisons are proved.",
   "Floating-point values quoted in docstrings and this receipt (0.31332, 0.30821, 0.27944, 0.27670, band minima/maxima, 0.3017) come from META/.../float_crosscheck.py; the kernel statements are the rational brackets.",
   "The new module imports four Validation modules (AsymptoticFreedomTest, QCDTest, QuarkMassTest, ParticleZooTest) already on main; the integrator's full build was not run here (lean-check.sh elaborates against main's current build)."
  ],
- "events_emitted": 10
+ "events_emitted": 14,
+ "repair_round": {
+  "base_head": "4e73c193c50f4b0d85a4354d90aa1c4899e3ac3d",
+  "fixes": [
+   "Six theorems lacked assert_pure_kernel guards (alpha_s_mz_value_eq, mB_pos, mTau_pos, mB_le_mZ, mTau_le_mB, step_exists) although the first report said every theorem was guarded; all six are now guarded, as is the new runsTo_of_ode_up: 133 guards for 133 theorems. #print axioms was and is clean on every declaration.",
+   "Dashboard desc, relevance, NARRATIVE and PLAIN no longer call 0.1180 a Z-pole measurement (it is the world average quoted at M_Z) and PLAIN no longer calls the tau value independent (its data feed the average).",
+   "Added runsTo_of_ode_up (running up, mu0 <= mu) with a concrete instantiation; the RunsTo docstring names both directions; the header bullet for exists_flow_solution now says the anchor is the upper end of [s, t].",
+   "Mutant M2 ('< 0.3133') was a precision probe, not a refutation (the true '< 0.3134' fails the same way). It is relabelled P1, P1' records the true-claim failure, and a new M2 ('<= 0.313') with a compiled refutation (satisfiable hypothesis, false conclusion) replaces it. M4's docstring now says two-loop.",
+   "Receipt uncertainty on the n_f = 3 convention aligned with the module wording; limitations record the overstated first-round live-feed events."
+  ]
+ }
 }

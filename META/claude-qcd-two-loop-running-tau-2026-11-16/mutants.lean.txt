@@ -10,8 +10,26 @@ theorem mutant_oneLoop_in_window {ab aτ : ℝ}
   rw [alpha_s_tau_interval_eq, Set.mem_Icc]
   constructor <;> linarith
 
-/-- M2 (false claim, true value 0.31332): the two-loop central value is below 0.3133. -/
-theorem mutant_twoLoop_below_03133 {ab aτ : ℝ}
+/-- M2 (false claim): the two-loop central value is at most 0.313. The kernel bracket
+`twoLoop_tau_central` puts it strictly above 0.313, so the attempt must fail. -/
+theorem mutant_twoLoop_le_0313 {ab aτ : ℝ}
+    (h : TwoLoopTauChain ((alpha_s_mz.value : ℝ) / (4 * Real.pi)) ab aτ) :
+    4 * Real.pi * aτ ≤ 313 / 1000 := by
+  have := twoLoop_tau_central h
+  linarith [this.2.1, this.2.2]
+
+/-- M2 refuted (must compile): the hypothesis of M2 is satisfiable and its conclusion is
+false there, so M2 fails because the claim is false, not because a tactic is weak. -/
+theorem mutant_twoLoop_le_0313_refuted :
+    ∃ ab aτ : ℝ, TwoLoopTauChain ((alpha_s_mz.value : ℝ) / (4 * Real.pi)) ab aτ ∧
+      ¬ (4 * Real.pi * aτ ≤ 313 / 1000) := by
+  obtain ⟨ab, aτ, h⟩ := twoLoop_tau_exists
+  exact ⟨ab, aτ, h, not_le.mpr (twoLoop_tau_central h).2.1⟩
+
+/-- P1 (precision probe, NOT a refutation; float value 0.31332): "below 0.3133" is false,
+but the attempt fails only because the proved bracket `(0.313, 0.314)` is too coarse to
+exclude values ≥ 0.3133; P1' below shows the true claim "below 0.3134" fails the same way. -/
+theorem probe_twoLoop_below_03133 {ab aτ : ℝ}
     (h : TwoLoopTauChain ((alpha_s_mz.value : ℝ) / (4 * Real.pi)) ab aτ) :
     4 * Real.pi * aτ < 3133 / 10000 := by
   rw [twoLoopTauChain_iff] at h
@@ -23,6 +41,17 @@ theorem mutant_twoLoop_below_03133 {ab aτ : ℝ}
   have hπ1 := Real.pi_gt_d6
   have hπ2 := Real.pi_lt_d6
   nlinarith
+
+/-- P1' (TRUE claim, also unprovable from the bracket; float value 0.31332 < 0.3134):
+`twoLoop_tau_central` gives only `4π aτ < 0.314` (internally `aτ < 0.024987`, so
+`4π aτ < 0.31399`), which cannot reach 0.3134. -/
+theorem probe_twoLoop_below_03134 {ab aτ : ℝ}
+    (h : TwoLoopTauChain ((alpha_s_mz.value : ℝ) / (4 * Real.pi)) ab aτ) :
+    4 * Real.pi * aτ < 3134 / 10000 := by
+  have := twoLoop_tau_central h
+  have hπ1 := Real.pi_gt_d6
+  have hπ2 := Real.pi_lt_d6
+  linarith [this.2.1, this.2.2]
 
 /-- M3 (false claim for b1 ≠ 0): the G-relation for the flow with the sign of b1 flipped. -/
 theorem mutant_wrong_sign_flow {b0 b1 : ℝ} (hb0 : b0 ≠ 0) {a : ℝ → ℝ} {s t : ℝ}
@@ -47,7 +76,8 @@ theorem mutant_wrong_sign_flow {b0 b1 : ℝ} (hb0 : b0 ≠ 0) {a : ℝ → ℝ} 
     (fun τ hτ => (hf τ (Set.Ico_subset_Icc_self hτ)).hasDerivWithinAt) t ⟨hst, le_rfl⟩
   linarith
 
-/-- M4 (false claim): one-loop strictly increasing G. -/
+/-- M4 (false claim): the two-loop `n_f = 5` `G` (`β₀ = 23/3`, `β₁ = 116/3`) is strictly
+increasing on `a > 0`. -/
 theorem mutant_G_increasing : StrictMonoOn (twoLoopG (23 / 3) (116 / 3)) (Set.Ioi 0) := by
   intro x hx y hy hxy
   have := twoLoopG_strictAntiOn (b0 := 23 / 3) (b1 := 116 / 3) (by norm_num) (by norm_num) hx hy hxy

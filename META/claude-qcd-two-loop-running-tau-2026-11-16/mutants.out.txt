@@ -7,7 +7,16 @@ h2 : 4 * Real.pi * aτ < 280 / 1000
 a✝ : 4 * Real.pi * aτ < 3 / 10
 ⊢ False
 failed
-.scratch-work/Mutants.lean:25:2: error: linarith failed to find a contradiction
+.scratch-work/Mutants.lean:19:2: error: linarith failed to find a contradiction
+ab aτ : ℝ
+h : TwoLoopTauChain (↑alpha_s_mz.value / (4 * Real.pi)) ab aτ
+this :
+  (2235 / 10000 < 4 * Real.pi * ab ∧ 4 * Real.pi * ab < 2236 / 10000) ∧
+    313 / 1000 < 4 * Real.pi * aτ ∧ 4 * Real.pi * aτ < 314 / 1000
+a✝ : 313 / 1000 < 4 * Real.pi * aτ
+⊢ False
+failed
+.scratch-work/Mutants.lean:43:2: error: linarith failed to find a contradiction
 ab aτ : ℝ
 hab : 0 < ab
 h1 :
@@ -24,13 +33,24 @@ hπ2 : Real.pi < 3.141593
 a✝ : 3133 / 10000 ≤ 4 * Real.pi * aτ
 ⊢ False
 failed
+.scratch-work/Mutants.lean:54:2: error: linarith failed to find a contradiction
+ab aτ : ℝ
+h : TwoLoopTauChain (↑alpha_s_mz.value / (4 * Real.pi)) ab aτ
+this :
+  (2235 / 10000 < 4 * Real.pi * ab ∧ 4 * Real.pi * ab < 2236 / 10000) ∧
+    313 / 1000 < 4 * Real.pi * aτ ∧ 4 * Real.pi * aτ < 314 / 1000
+hπ1 : 3.141592 < Real.pi
+hπ2 : Real.pi < 3.141593
+a✝ : 3134 / 10000 ≤ 4 * Real.pi * aτ
+⊢ False
+failed
 Try this:
   [apply] ring_nf
   
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-.scratch-work/Mutants.lean:41:4: error: unsolved goals
+.scratch-work/Mutants.lean:70:4: error: unsolved goals
 case e'_9
 b0 b1 : ℝ
 hb0 : b0 ≠ 0
@@ -47,7 +67,7 @@ h1 : HasDerivAt (twoLoopG b0 b1 ∘ a) (-1 / (a τ ^ 2 * (b0 + b1 * a τ)) * -(b
 h2 : HasDerivAt (twoLoopG b0 b1 ∘ a - id) (-1 / (a τ ^ 2 * (b0 + b1 * a τ)) * -(b0 * a τ ^ 2 - b1 * a τ ^ 3) - 1) τ
 hd' : b0 + a τ * b1 ≠ 0
 ⊢ 0 = -(a τ * b1 * 2)
-.scratch-work/Mutants.lean:54:2: error: linarith failed to find a contradiction
+.scratch-work/Mutants.lean:84:2: error: linarith failed to find a contradiction
 x : ℝ
 hx : x ∈ Set.Ioi 0
 y : ℝ
@@ -57,7 +77,7 @@ this : twoLoopG (23 / 3) (116 / 3) y < twoLoopG (23 / 3) (116 / 3) x
 a✝ : twoLoopG (23 / 3) (116 / 3) y ≤ twoLoopG (23 / 3) (116 / 3) x
 ⊢ False
 failed
-.scratch-work/Mutants.lean:61:2: error: linarith failed to find a contradiction
+.scratch-work/Mutants.lean:91:2: error: linarith failed to find a contradiction
 ab ac aτ : ℝ
 h : OneLoopTauChain3 (↑alpha_s_mz.value / (4 * Real.pi)) ab ac aτ
 this : 2762 / 10000 < 4 * Real.pi * aτ ∧ 4 * Real.pi * aτ < 2772 / 10000
