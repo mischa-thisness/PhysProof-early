@@ -1,0 +1,38 @@
+.scratch-work/Mutants.lean:18:83: error: unsolved goals
+ρ : ℝ
+hρ : 84 ≤ ρ
+hρ0 : 0 < ρ
+h :
+  ρ ^ 2 * (planckSI ^ 6 / (8 * helium4AtomMass ^ 5 * boltzmannSI ^ 3)) /
+      ((3141593 / 10 ^ 6) ^ 3 * (26127 / 10 ^ 4) ^ 2) <
+    heliumIdealBoseTc ρ ^ 3
+hK : 0 ≤ planckSI ^ 6 / (8 * helium4AtomMass ^ 5 * boltzmannSI ^ 3)
+hsq : 84 ^ 2 ≤ ρ ^ 2
+⊢ False
+.scratch-work/Mutants.lean:29:2: error: linarith failed to find a contradiction
+this : 3150 / 1000 < heliumIdealBoseTc helium4LiquidDensity ∧ heliumIdealBoseTc helium4LiquidDensity < 3151 / 1000
+a✝ : 218 / 100 < heliumIdealBoseTc helium4LiquidDensity
+⊢ False
+failed
+.scratch-work/Mutants.lean:38:2: error: linarith failed to find a contradiction
+hs : 1 < √2
+a✝ : 2 - √2 < 1
+⊢ False
+failed
+.scratch-work/Mutants.lean:58:2: error: linarith failed to find a contradiction
+h :
+  zetaThreeHalves ≤
+    zetaTerm 0 + zetaTerm 1 + zetaTerm 2 + zetaTerm 3 + zetaTerm 4 + zetaTerm 5 + zetaTerm 6 + zetaTerm 7 +
+      2 / √(↑8 + 1 / 2)
+t : 2 / √(↑8 + 1 / 2) ≤ 20000000 / 29154759
+h0 : zetaTerm 0 ≤ 1
+h1 : zetaTerm 1 ≤ 1000000 / 2828427
+h2 : zetaTerm 2 ≤ 2500000 / 12990381
+h3 : zetaTerm 3 ≤ 1 / 8
+h4 : zetaTerm 4 ≤ 2000000 / 22360679
+h5 : zetaTerm 5 ≤ 5000000 / 73484691
+h6 : zetaTerm 6 ≤ 10000000 / 185202591
+h7 : zetaTerm 7 ≤ 1250000 / 28284271
+a✝ : 26123 / 10 ^ 4 ≤ zetaThreeHalves
+⊢ False
+failed

@@ -6,8 +6,8 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: condensed_matter_classics_test, qed_two_loop_closed_form
-desc: Evaluates London's free-gas Bose–Einstein condensation temperature T_BEC = (2πħ²/(m k_B))·(n/ζ(3/2))^(2/3) for liquid ⁴He in the kernel and shows it misses the measured λ point. The cube T_BEC³ = (2πħ²/(m k_B))³·(n/ζ(3/2))² carries no fractional power; ζ(3/2), identified with Mathlib's riemannZeta (3/2), is bracketed in (2.6118, 2.6127) by eight explicit terms plus a telescoping midpoint majorant and trapezoid minorant. With SI-exact h and k_B, the CODATA ⁴He atom mass and the tabulated liquid density 0.1461049 g/cm³ (2.20 K, saturated vapour pressure), T_BEC lies in (3.150, 3.151) K, 44.7 % above T_λ = 2.1768 K. The miss holds for every density of at least 0.085 g/cm³, and fails at 0.084 g/cm³, where the same formula lands inside the [2.17, 2.18] K band.
-relevance: The [2.17, 2.18] K band on Helium4LambdaTest has no derivation behind it. This module shows the obvious candidate, the ideal Bose gas, cannot supply one; T_λ stays OPEN.
+desc: Evaluates London's free-gas Bose–Einstein condensation temperature T_BEC = (2πħ²/(m k_B))·(n/ζ(3/2))^(2/3) for liquid ⁴He in the kernel and shows it misses the measured λ point. The cube T_BEC³ = (2πħ²/(m k_B))³·(n/ζ(3/2))² carries no fractional power; ζ(3/2), identified with Mathlib's riemannZeta (3/2), is bracketed in (2.6118, 2.6127) by eight explicit terms plus a telescoping midpoint majorant and trapezoid minorant. With SI-exact h and k_B, the CODATA ⁴He atom mass and the tabulated liquid density 0.1461049 g/cm³ (2.20 K, saturated vapour pressure), T_BEC lies in (3.150, 3.151) K, about 45 % above T_λ = 2.1768 K (ratio in (1.447, 1.448)). The miss holds for every density of at least 0.085 g/cm³, and fails at 0.084 g/cm³, where the same formula lands inside the [2.17, 2.18] K band.
+relevance: The [2.17, 2.18] K band on Helium4LambdaTest is not derived in the tree (the derive-all roadmap lists T_λ as OPEN). This module shows the obvious candidate, the ideal Bose gas, cannot supply it; T_λ stays OPEN.
 diffRationale: Exact rational arithmetic on cited inputs; π enters through Mathlib's six-digit bounds; ζ(3/2) through a convexity (Hermite–Hadamard) bracket whose two telescoping steps reduce to (b − a)(a + b) = 1 for square roots one apart.
 ref: F. London, Nature 141, 643 (1938), doi:10.1038/141643a0; Donnelly & Barenghi, J. Phys. Chem. Ref. Data 27, 1217 (1998), doi:10.1063/1.556028; D. M. Ceperley, Rev. Mod. Phys. 67, 279 (1995), doi:10.1103/RevModPhys.67.279
 -/
@@ -22,8 +22,9 @@ the right idea in the wrong material: the recipe assumes atoms that never touch,
 and helium atoms crowd each other in a liquid. This file checks the arithmetic
 of the guess exactly, including the one awkward number in the recipe (about
 2.612, the sum 1 + 1/2^1.5 + 1/3^1.5 + ...), and proves that the answer lands
-well above the measured band. The answer only drops into the band if the liquid
-were made about 40 % less dense than it is.
+well above the measured band. For a liquid about 42 % less dense than real helium
+(0.084 g/cm³) the same recipe does land in the band, so the miss is about helium's
+actual density, not a quirk of the formula.
 confidence: 85
 breaks: The recipe itself (the condensation rule n λ³ = ζ(3/2) for a gas with no forces) is quoted, not derived from statistical mechanics here. The file proves the ideal-gas estimate misses; it does not explain the measured 2.1768 K, which needs the interactions this recipe leaves out.
 -/
@@ -41,9 +42,9 @@ import Mathlib.Analysis.Real.Pi.Bounds
 # London's ideal-Bose-gas estimate for liquid ⁴He misses the λ point
 
 One-line answer: the free-gas Bose–Einstein condensation temperature of liquid ⁴He,
-evaluated on cited inputs, lies in `(3.150, 3.151) K`, which is 44.7 % above the
+evaluated on cited inputs, lies in `(3.150, 3.151) K`, about 45 % above the
 measured `T_λ = 2.1768 K` and outside the `[2.17, 2.18] K` band of
-`Helium4LambdaTest`.
+`Helium4LambdaTest`. The ratio `T_BEC / T_λ` lies in `(1.447, 1.448)`.
 
 ## The formula
 
@@ -57,8 +58,8 @@ Solving for `T` gives
 `idealBoseTc` is this formula, with `ħ = h/(2π)`. Its cube carries no fractional power:
 `T_BEC³ = (2πħ²/(m k_B))³ · (n/ζ(3/2))²` (`idealBoseTc_cube`), and every numerical
 statement below is proved on the cube. `idealBoseTc_iff_degeneracy` checks that the
-definition is the condensation criterion: for `T > 0`, `n² · (λ_T²)³ = ζ(3/2)²` holds
-exactly at `T = idealBoseTc`, with `λ_T²` the in-tree `cm_classics_w5_thermalDeBroglieSq`.
+definition is the condensation criterion: for positive `m`, `k_B`, `n` and `T`,
+`n² · (λ_T²)³ = ζ(3/2)²` holds exactly at `T = idealBoseTc`, with `λ_T²` the in-tree `cm_classics_w5_thermalDeBroglieSq`.
 
 ## Inputs
 
@@ -83,13 +84,15 @@ exactly at `T = idealBoseTc`, with `λ_T²` the in-tree `cm_classics_w5_thermalD
   lower tail the trapezoid minorant of the convex function `x^(-3/2)`.
 * `zetaThreeHalves_bracket`: `2.6118 < ζ(3/2) < 2.6127` (cutoff `M = 8`; true value
   `2.6123753…`).
-* `idealBoseTc_cube`, `idealBoseTc_iff_degeneracy`: the cube identity and the
-  condensation criterion, for all positive inputs.
+* `idealBoseTc_cube`: the cube identity, for every `n ≥ 0` and all `h`, `k_B`, `m`.
+* `idealBoseTc_iff_degeneracy`: the condensation criterion, for positive `k_B`, `m`, `n`,
+  `T` and every `h`.
 * `heliumIdealBoseTc_bracket`: `3.150 K < T_BEC < 3.151 K` at the cited density.
 * `heliumIdealBoseTc_overshoot`: `1.447 < T_BEC / T_λ < 1.448`, with `T_λ` the encoded
   `helium4_lambda_temperature.value`.
 * `heliumIdealBoseTc_gt_of_density`: `T_BEC > 2.18 K` for every density `ρ ≥ 85 kg/m³`.
-  This covers the whole tabulated saturated-vapour range of the liquid below 4.2 K.
+  The table's entries at 0 K, 2.20 K and 4.20 K (145.1397, 146.1049, 125.4075 kg/m³)
+  all exceed that threshold.
 * `heliumIdealBoseTc_misses_lambda_band`: for every `ρ ≥ 85 kg/m³`, `T_BEC` lies outside
   both the `[2.17, 2.18] K` theoretical bound of `Helium4LambdaTest` and the measurement
   interval `[2.1767, 2.1769] K`, above every point of each.
@@ -114,8 +117,9 @@ exactly at `T = idealBoseTc`, with `λ_T²` the in-tree `cm_classics_w5_thermalD
   uncertainties; `heliumIdealBoseTc_gt_of_density` makes the density dependence
   explicit instead.
 * Nothing here derives `T_λ`. Liquid ⁴He is strongly interacting; path-integral Monte
-  Carlo with a realistic He–He potential reproduces `T_λ` (Ceperley, Rev. Mod. Phys. 67,
-  279 (1995)), and none of that is formalized. The roadmap keeps `T_λ` in its OPEN tier;
+  Carlo with a realistic He–He potential places the transition close to the measured
+  `T_λ` (reviewed in Ceperley, Rev. Mod. Phys. 67, 279 (1995)), and none of that is
+  formalized. The roadmap keeps `T_λ` in its OPEN tier;
   this module does not move it. It adds no `@experiment` entry and no `TestablePrediction`
   instance, and it leaves `CondensedMatterClassicsTest` unchanged.
 
@@ -288,9 +292,14 @@ theorem zetaTerm_le (n : ℕ) (q : ℝ) (hq : 0 < q) (h : q ^ 2 ≤ (n : ℝ) + 
   unfold zetaTerm
   exact one_div_le_one_div_of_le (by positivity) (mul_le_mul_of_nonneg_left hs (by positivity))
 
-/-- A rational `q ≥ √k` bounds the term from below: `1/(k q) ≤ k^(-3/2)`. -/
-theorem le_zetaTerm (n : ℕ) (q : ℝ) (hq : 0 < q) (h : (n : ℝ) + 1 ≤ q ^ 2) :
+/-- A real `q` with `q² ≥ k` bounds the term from below: `1/(k q) ≤ k^(-3/2)`. For `q ≤ 0`
+the left side is `≤ 0` and the bound is trivial; for `q > 0` it is `√k ≤ q`. -/
+theorem le_zetaTerm (n : ℕ) (q : ℝ) (h : (n : ℝ) + 1 ≤ q ^ 2) :
     1 / (((n : ℝ) + 1) * q) ≤ zetaTerm n := by
+  rcases le_or_gt q 0 with hq | hq
+  · have : 1 / (((n : ℝ) + 1) * q) ≤ 0 :=
+      div_nonpos_of_nonneg_of_nonpos zero_le_one (mul_nonpos_of_nonneg_of_nonpos (by positivity) hq)
+    exact this.trans (zetaTerm_nonneg n)
   have hs : Real.sqrt ((n : ℝ) + 1) ≤ q := Real.sqrt_le_iff.mpr ⟨hq.le, h⟩
   have hpos : 0 < Real.sqrt ((n : ℝ) + 1) := Real.sqrt_pos.mpr (by positivity)
   unfold zetaTerm
@@ -325,19 +334,19 @@ theorem lt_zetaThreeHalves : (26118 / 10 ^ 4 : ℝ) < zetaThreeHalves := by
   have t : 2 / 3 + 1 / ((((8 : ℕ) : ℝ) + 1) * 3) / 2 ≤ lowerTail 8 := by
     have hs : Real.sqrt (((8 : ℕ) : ℝ) + 1) ≤ 3 :=
       Real.sqrt_le_iff.mpr ⟨by norm_num, by norm_num⟩
-    have hz := le_zetaTerm 8 3 (by norm_num) (by norm_num)
+    have hz := le_zetaTerm 8 3 (by norm_num)
     have hp : 0 < Real.sqrt (((8 : ℕ) : ℝ) + 1) := Real.sqrt_pos.mpr (by positivity)
     have h2 : (2 : ℝ) / 3 ≤ 2 / Real.sqrt (((8 : ℕ) : ℝ) + 1) := by gcongr
     unfold lowerTail
     linarith
-  have h0 := le_zetaTerm 0 1 one_pos (by norm_num)
-  have h1 := le_zetaTerm 1 (1767767 / 1250000) (by norm_num) (by norm_num)
-  have h2 := le_zetaTerm 2 (17320509 / 10 ^ 7) (by norm_num) (by norm_num)
-  have h3 := le_zetaTerm 3 2 (by norm_num) (by norm_num)
-  have h4 := le_zetaTerm 4 (559017 / 250000) (by norm_num) (by norm_num)
-  have h5 := le_zetaTerm 5 (12247449 / 5000000) (by norm_num) (by norm_num)
-  have h6 := le_zetaTerm 6 (13228757 / 5000000) (by norm_num) (by norm_num)
-  have h7 := le_zetaTerm 7 (1767767 / 625000) (by norm_num) (by norm_num)
+  have h0 := le_zetaTerm 0 1 (by norm_num)
+  have h1 := le_zetaTerm 1 (1767767 / 1250000) (by norm_num)
+  have h2 := le_zetaTerm 2 (17320509 / 10 ^ 7) (by norm_num)
+  have h3 := le_zetaTerm 3 2 (by norm_num)
+  have h4 := le_zetaTerm 4 (559017 / 250000) (by norm_num)
+  have h5 := le_zetaTerm 5 (12247449 / 5000000) (by norm_num)
+  have h6 := le_zetaTerm 6 (13228757 / 5000000) (by norm_num)
+  have h7 := le_zetaTerm 7 (1767767 / 625000) (by norm_num)
   norm_num at h0 h1 h2 h3 h4 h5 h6 h7 t
   linarith
 
@@ -397,18 +406,26 @@ theorem idealBoseTc_pos {h kB m n : ℝ} (hh : h ≠ 0) (hk : 0 < kB) (hm : 0 < 
     positivity
   positivity
 
-/-- **The definition is the condensation criterion.** For positive `m`, `k_B`, `n`, `T` and
-`h ≠ 0`, the ideal-gas degeneracy condition `n λ_T³ = ζ(3/2)`, squared to
+theorem idealBoseTc_nonneg {h kB m n : ℝ} (hk : 0 < kB) (hm : 0 < m) (hn : 0 ≤ n) :
+    0 ≤ idealBoseTc h kB m n := by
+  unfold idealBoseTc
+  have := Real.pi_pos
+  have : 0 ≤ (n / zetaThreeHalves) ^ ((2 : ℝ) / 3) :=
+    Real.rpow_nonneg (div_nonneg hn zetaThreeHalves_pos.le) _
+  positivity
+
+/-- **The definition is the condensation criterion.** For positive `m`, `k_B`, `n` and `T`
+(and every `h`), the ideal-gas degeneracy condition `n λ_T³ = ζ(3/2)`, squared to
 `n² (λ_T²)³ = ζ(3/2)²` with `λ_T² = h²/(2π m k_B T)` the in-tree
 `cm_classics_w5_thermalDeBroglieSq`, holds exactly at `T = idealBoseTc h kB m n`. -/
-theorem idealBoseTc_iff_degeneracy {h kB m n T : ℝ} (hh : h ≠ 0) (hk : 0 < kB) (hm : 0 < m)
+theorem idealBoseTc_iff_degeneracy {h kB m n T : ℝ} (hk : 0 < kB) (hm : 0 < m)
     (hn : 0 < n) (hT : 0 < T) :
     n ^ 2 * (cm_classics_w5_thermalDeBroglieSq h m kB T) ^ 3 = zetaThreeHalves ^ 2 ↔
       T = idealBoseTc h kB m n := by
   have hz := zetaThreeHalves_pos
   have hπ := Real.pi_pos
-  have hTc := idealBoseTc_pos hh hk hm hn
-  rw [← pow_left_inj₀ hT.le hTc.le (by norm_num : (3 : ℕ) ≠ 0), idealBoseTc_cube h kB m n hn.le,
+  have hTc := idealBoseTc_nonneg (h := h) hk hm hn.le
+  rw [← pow_left_inj₀ hT.le hTc (by norm_num : (3 : ℕ) ≠ 0), idealBoseTc_cube h kB m n hn.le,
     idealBoseTc_prefactor]
   unfold cm_classics_w5_thermalDeBroglieSq
   have hA : 0 < 2 * Real.pi * m * kB := by positivity
@@ -547,7 +564,7 @@ theorem heliumIdealBoseTc_bracket :
     exact lt_of_pow_lt_pow_left₀ 3 (by norm_num) h3
 
 /-- **The overshoot:** `1.447 < T_BEC / T_λ < 1.448`, with `T_λ = 2.1768 K` the encoded
-`helium4_lambda_temperature.value`. The ideal-gas estimate is 44.7 % too high. -/
+`helium4_lambda_temperature.value`: the ideal-gas estimate is 44.7 to 44.8 % too high. -/
 theorem heliumIdealBoseTc_overshoot :
     (1447 / 1000 : ℝ) <
         heliumIdealBoseTc helium4LiquidDensity / (helium4_lambda_temperature.value : ℝ) ∧
@@ -635,14 +652,90 @@ theorem unshifted_majorant_fails :
   have : 1 < 2 / Real.sqrt 2 := by rw [lt_div_iff₀ hp]; linarith
   linarith
 
-#print axioms riemannZeta_three_halves
-#print axioms zetaThreeHalves_bracket
-#print axioms idealBoseTc_iff_degeneracy
-#print axioms heliumIdealBoseTc_bracket
-#print axioms heliumIdealBoseTc_overshoot
-#print axioms heliumIdealBoseTc_misses_lambda_band
-#print axioms heliumIdealBoseTc_in_band_at_84
-#print axioms heliumIdealBoseTc_density_threshold_needed
-#print axioms unshifted_majorant_fails
+/-! ## Inline checks -/
+
+#check @riemannZeta_three_halves
+#check @zetaThreeHalves_le_partial_add
+#check @partial_add_le_zetaThreeHalves
+#check @zetaThreeHalves_bracket
+#check @idealBoseTc_cube
+#check @idealBoseTc_iff_degeneracy
+#check @heliumIdealBoseTc_cube
+#check @heliumIdealBoseTc_bracket
+#check @heliumIdealBoseTc_overshoot
+#check @heliumIdealBoseTc_gt_of_density
+#check @heliumIdealBoseTc_misses_lambda_band
+#check @heliumIdealBoseTc_in_band_at_84
+#check @heliumIdealBoseTc_density_threshold_needed
+#check @unshifted_majorant_fails
+
+/-- The real part of Mathlib's `riemannZeta (3/2)` lies between `2.6` and `2.62`. -/
+example : (13 / 5 : ℝ) < (riemannZeta (3 / 2)).re ∧ (riemannZeta (3 / 2)).re < 131 / 50 := by
+  obtain ⟨_, h1, h2⟩ := riemannZeta_three_halves_bracket
+  constructor <;> linarith
+
+/-- The crudest cutoff, `M = 0`: the midpoint majorant alone gives `ζ(3/2) ≤ 2/√(1/2) = 2√2`. -/
+example : zetaThreeHalves ≤ ∑ n ∈ Finset.range 0, zetaTerm n + 2 / Real.sqrt (((0 : ℕ) : ℝ) + 1 / 2) :=
+  zetaThreeHalves_le_partial_add 0
+
+/-- At the cited density, the ideal-gas temperature satisfies the degeneracy criterion
+`n² (λ_T²)³ = ζ(3/2)²`: the converse direction of `idealBoseTc_iff_degeneracy`. -/
+example :
+    (helium4LiquidDensity / helium4AtomMass) ^ 2 *
+        (cm_classics_w5_thermalDeBroglieSq planckSI helium4AtomMass boltzmannSI
+          (heliumIdealBoseTc helium4LiquidDensity)) ^ 3 = zetaThreeHalves ^ 2 := by
+  have hρ : (0 : ℝ) < helium4LiquidDensity / helium4AtomMass := by
+    unfold helium4LiquidDensity helium4AtomMass; norm_num
+  have hk : (0 : ℝ) < boltzmannSI := by unfold boltzmannSI; norm_num
+  have hT : 0 < heliumIdealBoseTc helium4LiquidDensity :=
+    lt_trans (by norm_num) heliumIdealBoseTc_bracket.1
+  exact (idealBoseTc_iff_degeneracy hk helium4AtomMass_pos hρ hT).mpr rfl
+
+/-- The density table's entries at 0 K (`145.1397 kg/m³`) and at 4.20 K (`125.4075 kg/m³`)
+also give `T_BEC > 2.18 K`. -/
+example : (218 / 100 : ℝ) < heliumIdealBoseTc (1451397 / 10 ^ 4) ∧
+    (218 / 100 : ℝ) < heliumIdealBoseTc (1254075 / 10 ^ 4) :=
+  ⟨heliumIdealBoseTc_gt_of_density _ (by norm_num),
+    heliumIdealBoseTc_gt_of_density _ (by norm_num)⟩
+
+/-- The cited density itself lies outside the `Helium4LambdaTest` band. -/
+example : heliumIdealBoseTc helium4LiquidDensity ∉
+    TestablePrediction.theoreticalBound (alpha := Helium4LambdaTest) :=
+  (heliumIdealBoseTc_misses_lambda_band _ (by unfold helium4LiquidDensity; norm_num)).2.2.1
+
+assert_pure_kernel zetaTerm_nonneg
+assert_pure_kernel zetaTerm_eq_rpow
+assert_pure_kernel zetaTerm_summable
+assert_pure_kernel riemannZeta_three_halves
+assert_pure_kernel upper_step
+assert_pure_kernel lower_step
+assert_pure_kernel lowerTail_tendsto
+assert_pure_kernel zetaThreeHalves_le_partial_add
+assert_pure_kernel partial_add_le_zetaThreeHalves
+assert_pure_kernel zetaTerm_le
+assert_pure_kernel le_zetaTerm
+assert_pure_kernel zetaThreeHalves_lt
+assert_pure_kernel lt_zetaThreeHalves
+assert_pure_kernel zetaThreeHalves_bracket
+assert_pure_kernel zetaThreeHalves_pos
+assert_pure_kernel riemannZeta_three_halves_bracket
+assert_pure_kernel idealBoseTc_prefactor
+assert_pure_kernel idealBoseTc_cube
+assert_pure_kernel idealBoseTc_pos
+assert_pure_kernel idealBoseTc_nonneg
+assert_pure_kernel idealBoseTc_iff_degeneracy
+assert_pure_kernel helium4AtomMass_pos
+assert_pure_kernel heliumIdealBoseTc_nonneg
+assert_pure_kernel heliumIdealBoseTc_cube
+assert_pure_kernel pi_lt_rat
+assert_pure_kernel rat_lt_pi
+assert_pure_kernel heliumIdealBoseTc_cube_bounds
+assert_pure_kernel heliumIdealBoseTc_gt_of_density
+assert_pure_kernel heliumIdealBoseTc_bracket
+assert_pure_kernel heliumIdealBoseTc_overshoot
+assert_pure_kernel heliumIdealBoseTc_misses_lambda_band
+assert_pure_kernel heliumIdealBoseTc_in_band_at_84
+assert_pure_kernel heliumIdealBoseTc_density_threshold_needed
+assert_pure_kernel unshifted_majorant_fails
 
 end PhysProof.HeliumIdealBoseMiss
