@@ -6,9 +6,9 @@ phase: 10
 difficulty: easy
 blocks:
 blockedBy: fundamental_constants_test, particle_zoo_test, lamb_shift_test
-desc: Computes the leading finite-size coefficient of the muonic-hydrogen 2S level, (1/12)·α⁴·m_r³/(ħc)², from the repo's CODATA-2022 α, PDG muon mass, CODATA-2022 proton mass and the SI-exact h, c, e, and proves it lies in (5.19745, 5.19746) meV/fm². Solving the cited Antognini et al. 2013 theory 206.0336 − 5.2275·r² + 0.0332 meV against the measured 202.3706(23) meV gives r_p² = 36962/52275 fm², r_p ∈ (0.84087, 0.84088) fm, inside the CODATA-2022 1σ interval. The leading coefficient alone gives r_p ∈ (0.8433, 0.84331) fm, outside that interval and more than 6 propagated standard deviations from the full-theory value. The CODATA-2010 electronic value 0.8775(51) fm is 7.1–7.2 combined standard deviations away, and every input moved by up to 10σ in the worst direction still gives r_p below its 1σ lower edge 0.8724 fm.
+desc: Computes the leading finite-size coefficient of the muonic-hydrogen 2S level, (1/12)·α⁴·m_r³/(ħc)², from the repo's CODATA-2022 α, PDG muon mass, CODATA-2022 proton mass and the SI-exact h, c, e, and proves it lies in (5.19745, 5.19746) meV/fm². The factor 1/12 = (2π/3)·(1/(8π)) is assembled from two kernel theorems: the shell moment ∫₀ˢ 4πr²(1/r − 1/s) dr = (2π/3)s², and |ψ_2S(0)|² = 1/(8πa³) for (2 − r/a)e^{−r/2a}, which is proved to solve the l = 0 Coulomb equation at E = −α²m/8 and to integrate to 32πa³; for a shell-shaped proton the first-order shift with the exact 2S density lies within 1 % below the leading term. Solving the cited Antognini et al. 2013 theory 206.0336 − 5.2275·r² + 0.0332 meV against the measured 202.3706(23) meV gives r_p² = 36962/52275 fm², r_p ∈ (0.84087, 0.84088) fm, inside the CODATA-2022 1σ interval. The leading coefficient alone gives r_p ∈ (0.8433, 0.84331) fm, outside that interval and more than 6 propagated standard deviations from the full-theory value. The CODATA-2010 electronic value 0.8775(51) fm is 7.1–7.2 combined standard deviations away, and every input moved by up to 10σ in the worst direction still gives r_p below its 1σ lower edge 0.8724 fm.
 relevance: The proton-radius node now has a kernel-checked route from a measured muonic Lamb shift to its value, with the dominant size coefficient computed rather than copied and the cited subleading corrections shown to matter at the measurement's precision.
-diffRationale: Exact rational arithmetic, Mathlib's six-digit π bounds for the single π² in ħc = hc/(2π), and squared rational brackets for the square roots.
+diffRationale: Exact rational arithmetic, Mathlib's six-digit π bounds for the single π² in ħc = hc/(2π), squared rational brackets for the square roots, polynomial interval integrals, Mathlib's Gamma integral for the 2S normalisation, and HasDerivAt for the radial equation.
 ref: Antognini et al., Science 339, 417 (2013); Antognini et al., Ann. Phys. 331, 127 (2013); Mohr, Taylor & Newell (CODATA 2010), Rev. Mod. Phys. 84, 1527 (2012)
 -/
 /- @experiment
@@ -54,7 +54,7 @@ seven standard deviations below the 2010 value from ordinary hydrogen. The compu
 coefficient alone is not enough: the small corrections to it, which are quoted from
 the 2013 theory paper, move the radius by 0.0024 fm, six times the error bar.
 confidence: 80
-breaks: The kernel checks arithmetic on cited inputs. The 206.0336 meV QED term, the 0.03 meV/fm² of corrections to the size coefficient and the 0.0332 meV two-photon term come from the 2013 theory paper. The step from a size-dependent potential to the 1/12 is textbook first-order perturbation theory and is not formalised here. Today's accepted radius already contains this measurement, so agreeing with it is a consistency check, not an independent test.
+breaks: The 206.0336 meV QED term, the 0.03 meV/fm² of corrections to the size coefficient and the 0.0332 meV two-photon term come from the 2013 theory paper. The two ingredients of the 1/12 (the shell's (2π/3) and the 2S density at the centre) are proved, but that the energy shift is the overlap of the dent with the density is first-order perturbation theory, taken as the definition, not proved from a Hilbert-space formalism, and the 1 % check uses a shell-shaped proton. Today's accepted radius already contains this measurement, so agreeing with it is a consistency check, not an independent test.
 -/
 
 import PhysProof.Validation.FundamentalConstantsTest
@@ -104,6 +104,10 @@ electron vacuum polarisation (0.0275) and smaller radiative terms (their Eq. (24
 * `MuonicHydrogen.muonicRadius` — its square root.
 * `MuonicHydrogen.leadingOrderRadius` — the radius when `5.2275` is replaced by the
   computed leading coefficient.
+* `MuonicHydrogen.psi2S a r` — the unnormalised 2S radial function `(2 − r/a)·e^{−r/(2a)}`.
+* `MuonicHydrogen.muonicBohrRadiusFm` — `a_μ = ħc/(α m_r c²)` in fm.
+* `MuonicHydrogen.shellFirstOrderShift s` — the first-order shift (meV) of a shell of
+  radius `s` with the exact normalised 2S density (a model quantity).
 * `muonic_hydrogen_lamb_shift_2013`, `proton_charge_radius_codata2010` — two new
   `Measurement` records.
 
@@ -111,6 +115,19 @@ electron vacuum polarisation (0.0275) and smaller radiative terms (their Eq. (24
 
 * `MuonicHydrogen.finiteSizeLeadingCoeff_eq` — the coefficient equals `π²·K` with `K`
   an explicit rational; `finiteSizeLeadingCoeff_bounds` — it lies in `(5.19745, 5.19746)`.
+* `MuonicHydrogen.shell_potential_moment` — `∫₀ˢ 4πr²(1/r − 1/s) dr = (2π/3)s²` for every
+  `s`; `ball_moment_eq_two_pi_third_msr` — the uniform ball gives `(2π/3)·⟨r²⟩` too.
+* `MuonicHydrogen.psi2S_radial_equation` — `psi2S (1/(αm))` solves
+  `−(1/2m)(ψ'' + 2ψ'/r) − (α/r)ψ = −(α²m/8)ψ` for `r ≠ 0`; `psi2S_node` — node at `2a`;
+  `psi2S_norm` — `∫₀^∞ 4πr²·psi2S² = 32π a³`; `psi2S_density_origin` — any normalising
+  constant gives `|ψ(0)|² = 1/(8π a³)`.
+* `MuonicHydrogen.finiteSizeLeadingCoeff_eq_structural` — the coefficient equals
+  `(2π/3)·α·ħc·(1/(8π a_μ³))·10⁹`; `muonicBohrRadiusFm_bounds` — `a_μ ∈ (284.74, 284.75)` fm;
+  `proton_over_bohr_radius_lt` — `r_p/a_μ < 0.003`; `muonic_over_electronic_coeff` — the
+  muonic coefficient is `(m_r^μ/m_r^e)³ ∈ (6.428, 6.429)×10⁶` times the electronic one.
+* `MuonicHydrogen.shell_first_order_bracket`, `shellFirstOrderShift_bracket` — for a shell
+  of radius `r_p`, the first-order shift with the exact 2S density lies in
+  `[0.99, 1]·c₀·r_p²`.
 * `MuonicHydrogen.lambShiftTheory_muonicRadius` — the extracted radius solves the
   theory equation exactly.
 * `MuonicHydrogen.muonicRadius_bounds` — `0.84087 < r_p < 0.84088`;
@@ -133,15 +150,24 @@ electron vacuum polarisation (0.0275) and smaller radiative terms (their Eq. (24
   the band the theory predicts over the CODATA-2010 radius.
 * `muonic_lamb_shift_refutes_leading_order_theory` — the measured Lamb shift lies
   outside the band of the leading-order theory over the CODATA-2022 radius.
+* `MuonicHydrogen.muonic_radius_band_1sigma` — every nonnegative root of the theory with
+  all four inputs in their 1σ boxes lies in `[0.840, 0.842]` fm;
+  `proton_radius_codata2010_outside_muonic_band` — the CODATA-2010 1σ interval does not.
 
 ## Where it breaks
 
 * Cited, not derived: the radius-independent 206.0336 meV (vacuum polarisation,
   self-energy, recoil), the 0.0300 meV/fm² of corrections to the size coefficient, and
   the 0.0332 meV two-photon exchange. The kernel computes only the leading 5.19745.
-* The formula `(2π/3)·α·ħc·|ψ(0)|²·⟨r²⟩` and `|ψ_2S(0)|² = 1/(8π a³)` are textbook
-  inputs to the definition of `finiteSizeLeadingCoeff`; this module does not derive them
-  from a Hamiltonian.
+* Not formalised: that the first-order energy shift is the overlap `∫ δV·|ψ|² d³r`
+  (first-order perturbation theory is the frame, taken as the definition of
+  `shellFirstOrderShift`); the extension of the shell results to an arbitrary spherical
+  charge distribution by superposition; and the 2P levels' finite-size shift (zero at
+  this order, cited). `psi2S` is identified as the 2S state by its radial equation, its
+  energy `−α²m/8` and its single node; completeness of the Coulomb spectrum is not used.
+* The 1 % bracket (`shellFirstOrderShift_bracket`) is for a shell-shaped proton. It shows
+  the `|ψ(r)|² → |ψ(0)|²` step costs at most 1 % in that model; it does not compute the
+  third-Zemach-moment correction of the real proton, which is part of the cited terms.
 * Circularity: CODATA 2022 includes the muonic-hydrogen data, so agreement with
   `proton_charge_radius` is a consistency check, not an independent confirmation.
   The non-circular statements are the extraction itself, the 6σ leading-order shift and
@@ -242,7 +268,9 @@ def reducedMassMeV : ℚ :=
     `(1/12)·α⁴·(m_r c²)³/(ħc)²`, with the factor `10⁹` converting MeV to meV.
     This is the textbook leading-order (non-relativistic, one-photon-exchange) shift
     `(2π/3)·α·ħc·|ψ_2S(0)|²` per unit `⟨r²⟩`, with `|ψ_2S(0)|² = 1/(8π a³)` and
-    `a = ħc/(α m_r c²)`; that formula is an input here, not derived. -/
+    `a = ħc/(α m_r c²)`. The two factors are proved below (`shell_potential_moment`,
+    `psi2S_density_origin`) and assembled in `finiteSizeLeadingCoeff_eq_structural`; the
+    first-order-perturbation step that multiplies them is not formalised. -/
 noncomputable def finiteSizeLeadingCoeff : ℝ :=
   (1 / 12 : ℝ) * (fineStructure : ℝ) ^ 4 * (reducedMassMeV : ℝ) ^ 3 / hbarcMeVfm ^ 2 * 10 ^ 9
 
@@ -354,16 +382,19 @@ that can be checked without a Hilbert-space formalism:
 3. **Assembly.** `finiteSizeLeadingCoeff_eq_structural`: the coefficient equals
    `(2π/3)·α·ħc·(1/(8π a³))·10⁹` with `a = muonicBohrRadiusFm ∈ (284.74, 284.75)` fm.
 
-Not formalised: that the first-order energy shift is `⟨ψ|δV|ψ⟩`, and the replacement of
-`|ψ(r)|²` by `|ψ(0)|²` across the proton. The latter is an expansion in `r_p/a`, and
-`proton_over_bohr_radius_lt` bounds that parameter by `0.003`.
+Not formalised: that the first-order energy shift is `⟨ψ|δV|ψ⟩`. The replacement of
+`|ψ(r)|²` by `|ψ(0)|²` across the proton is an expansion in `r_p/a`;
+`proton_over_bohr_radius_lt` bounds that parameter by `0.003`, and the shell-model bracket
+below (`shellFirstOrderShift_bracket`) shows the replacement costs at most 1 % there.
 -/
 
 /-- **The `(2π/3)` moment identity for a charged shell.** With `δV(r) = 1/r − 1/s` inside
     a shell of radius `s` (in units of `αħc`), `∫₀ˢ 4πr²·δV dr = (2π/3)·s²`, and a shell has
-    `⟨r²⟩ = s²`. Holds for every `s > 0`. -/
-theorem shell_potential_moment (s : ℝ) (hs : 0 < s) :
+    `⟨r²⟩ = s²`. Stated for every real `s` (only `s > 0` is a radius; `s = 0` is `0 = 0`). -/
+theorem shell_potential_moment (s : ℝ) :
     ∫ r in (0 : ℝ)..s, 4 * Real.pi * r ^ 2 * (1 / r - 1 / s) = 2 * Real.pi / 3 * s ^ 2 := by
+  rcases eq_or_ne s 0 with rfl | hs
+  · simp
   have h : ∀ r : ℝ, 4 * Real.pi * r ^ 2 * (1 / r - 1 / s) =
       4 * Real.pi * r - 4 * Real.pi / s * r ^ 2 := by
     intro r
@@ -380,9 +411,11 @@ theorem shell_potential_moment (s : ℝ) (hs : 0 < s) :
 
 /-- The same moment for a uniformly charged ball of radius `R`: inside it the potential
     energy is `−αħc·(3R² − r²)/(2R³)`, and `∫₀ᴿ 4πr²·δV dr = (2π/5)·R²`. -/
-theorem ball_potential_moment (R : ℝ) (hR : 0 < R) :
+theorem ball_potential_moment (R : ℝ) :
     ∫ r in (0 : ℝ)..R, 4 * Real.pi * r ^ 2 * (1 / r - (3 * R ^ 2 - r ^ 2) / (2 * R ^ 3)) =
       2 * Real.pi / 5 * R ^ 2 := by
+  rcases eq_or_ne R 0 with rfl | hR
+  · simp
   have h : ∀ r : ℝ, 4 * Real.pi * r ^ 2 * (1 / r - (3 * R ^ 2 - r ^ 2) / (2 * R ^ 3)) =
       4 * Real.pi * r - 6 * Real.pi / R * r ^ 2 + 2 * Real.pi / R ^ 3 * r ^ 4 := by
     intro r
@@ -404,8 +437,10 @@ theorem ball_potential_moment (R : ℝ) (hR : 0 < R) :
 
 /-- Mean-square radius of the uniform ball: its normalised radial density is `3r²/R³` on
     `[0, R]`, and `∫₀ᴿ r²·3r²/R³ dr = (3/5)·R²`. -/
-theorem ball_mean_square_radius (R : ℝ) (hR : 0 < R) :
+theorem ball_mean_square_radius (R : ℝ) :
     ∫ r in (0 : ℝ)..R, r ^ 2 * (3 * r ^ 2 / R ^ 3) = 3 / 5 * R ^ 2 := by
+  rcases eq_or_ne R 0 with rfl | hR
+  · simp
   have h : ∀ r : ℝ, r ^ 2 * (3 * r ^ 2 / R ^ 3) = 3 / R ^ 3 * r ^ 4 := by
     intro r; field_simp
   simp_rw [h]
@@ -415,10 +450,10 @@ theorem ball_mean_square_radius (R : ℝ) (hR : 0 < R) :
 
 /-- **Ball and shell agree on `(2π/3)·⟨r²⟩`**: for the uniform ball,
     `∫ 4πr²·δV = (2π/3)·∫ r²·ρ`. -/
-theorem ball_moment_eq_two_pi_third_msr (R : ℝ) (hR : 0 < R) :
+theorem ball_moment_eq_two_pi_third_msr (R : ℝ) :
     ∫ r in (0 : ℝ)..R, 4 * Real.pi * r ^ 2 * (1 / r - (3 * R ^ 2 - r ^ 2) / (2 * R ^ 3)) =
       2 * Real.pi / 3 * ∫ r in (0 : ℝ)..R, r ^ 2 * (3 * r ^ 2 / R ^ 3) := by
-  rw [ball_potential_moment R hR, ball_mean_square_radius R hR]
+  rw [ball_potential_moment R, ball_mean_square_radius R]
   ring
 
 /-- `∫₀^∞ rⁿ·e^{−r/a} dr = a^{n+1}·n!` for `a > 0`, from Mathlib's
@@ -446,8 +481,10 @@ theorem integrableOn_pow_mul_exp_neg_div (n : ℕ) {a : ℝ} (ha : 0 < a) :
     `(2 − r/a)·e^{−r/(2a)}`. -/
 noncomputable def psi2S (a r : ℝ) : ℝ := (2 - r / a) * Real.exp (-r / (2 * a))
 
-theorem psi2S_sq (a r : ℝ) (ha : a ≠ 0) :
+theorem psi2S_sq (a r : ℝ) :
     psi2S a r ^ 2 = (2 - r / a) ^ 2 * Real.exp (-r / a) := by
+  rcases eq_or_ne a 0 with rfl | ha
+  · simp [psi2S]
   unfold psi2S
   rw [mul_pow, ← Real.exp_nat_mul]
   congr 2
@@ -462,7 +499,7 @@ theorem psi2S_norm (a : ℝ) (ha : 0 < a) :
       4 * Real.pi * (4 * (r ^ 2 * Real.exp (-r / a)) - 4 / a * (r ^ 3 * Real.exp (-r / a)) +
         1 / a ^ 2 * (r ^ 4 * Real.exp (-r / a))) := by
     intro r
-    rw [psi2S_sq a r ha.ne']
+    rw [psi2S_sq a r]
     field_simp
     ring
   simp_rw [hf]
@@ -497,8 +534,13 @@ theorem psi2S_density_origin (a N2 : ℝ) (ha : 0 < a)
   field_simp
   ring
 
-theorem psi2S_hasDerivAt (a r : ℝ) (ha : a ≠ 0) :
+theorem psi2S_hasDerivAt (a r : ℝ) :
     HasDerivAt (psi2S a) (Real.exp (-r / (2 * a)) * (r / (2 * a ^ 2) - 2 / a)) r := by
+  rcases eq_or_ne a 0 with rfl | ha
+  · have hc : psi2S 0 = fun _ => 2 := by funext x; simp [psi2S]
+    rw [hc]
+    convert hasDerivAt_const r (2 : ℝ) using 1
+    simp
   have h1 : HasDerivAt (fun x : ℝ => 2 - x / a) (-(1 / a)) r :=
     ((hasDerivAt_id r).div_const a).const_sub 2
   have h2 : HasDerivAt (fun x : ℝ => Real.exp (-x / (2 * a)))
@@ -510,14 +552,16 @@ theorem psi2S_hasDerivAt (a r : ℝ) (ha : a ≠ 0) :
   field_simp
   ring
 
-theorem psi2S_deriv_eq (a : ℝ) (ha : a ≠ 0) :
+theorem psi2S_deriv_eq (a : ℝ) :
     deriv (psi2S a) = fun r => Real.exp (-r / (2 * a)) * (r / (2 * a ^ 2) - 2 / a) :=
-  funext fun r => (psi2S_hasDerivAt a r ha).deriv
+  funext fun r => (psi2S_hasDerivAt a r).deriv
 
-theorem psi2S_deriv2 (a r : ℝ) (ha : a ≠ 0) :
+theorem psi2S_deriv2 (a r : ℝ) :
     deriv (deriv (psi2S a)) r =
       Real.exp (-r / (2 * a)) * (3 / (2 * a ^ 2) - r / (4 * a ^ 3)) := by
-  rw [psi2S_deriv_eq a ha]
+  rw [psi2S_deriv_eq a]
+  rcases eq_or_ne a 0 with rfl | ha
+  · simp
   have h2 : HasDerivAt (fun x : ℝ => Real.exp (-x / (2 * a)))
       (Real.exp (-r / (2 * a)) * (-1 / (2 * a))) r :=
     ((hasDerivAt_id r).neg.div_const (2 * a)).exp
@@ -534,12 +578,13 @@ theorem psi2S_deriv2 (a r : ℝ) (ha : a ≠ 0) :
     `m`, coupling `α` and Bohr radius `a = 1/(α m)`, it solves the `l = 0` radial equation
     `−(1/(2m))·(ψ'' + (2/r)·ψ') − (α/r)·ψ = E·ψ` at every `r ≠ 0` with
     `E = −α²m/8 = −α²m/(2n²)`, `n = 2`. -/
-theorem psi2S_radial_equation (α m r : ℝ) (hα : α ≠ 0) (hm : m ≠ 0) (hr : r ≠ 0) :
+theorem psi2S_radial_equation (α m r : ℝ) (hm : m ≠ 0) (hr : r ≠ 0) :
     -(1 / (2 * m)) * (deriv (deriv (psi2S (1 / (α * m)))) r +
         2 / r * deriv (psi2S (1 / (α * m))) r) - α / r * psi2S (1 / (α * m)) r =
       -(α ^ 2 * m / 8) * psi2S (1 / (α * m)) r := by
-  have ha : (1 / (α * m) : ℝ) ≠ 0 := by positivity
-  rw [psi2S_deriv2 _ r ha, (psi2S_hasDerivAt _ r ha).deriv]
+  rw [psi2S_deriv2 _ r, (psi2S_hasDerivAt _ r).deriv]
+  rcases eq_or_ne α 0 with rfl | hα
+  · simp [psi2S]
   unfold psi2S
   field_simp
   ring
@@ -736,6 +781,154 @@ theorem muonicRadius_mem_codata2022 : muonicRadius ∈ proton_charge_radius.inte
   constructor
   · push_cast; linarith
   · push_cast; linarith
+
+/-! ## How good is "leading order"? A shell-model bracket
+
+For a shell of radius `s ≤ 2a`, the first-order integral `∫₀ˢ 4πr²·δV·psi2S²` lies between
+`psi2S(s)²` and `psi2S(0)²` times the moment `(2π/3)·s²`, because `psi2S²` decreases on
+`[0, 2a]` and `δV ≥ 0` inside the shell. For `s ≤ 0.003·a` the lower factor is at least
+`0.99·psi2S(0)²`. With `s = r_p` and `a = a_μ`, the first-order shift of a shell-shaped
+proton computed with the exact 2S density therefore lies within 1 % below the leading
+term `c₀·r_p²` (`shellFirstOrderShift_bracket`). This bounds the `|ψ(r)|² → |ψ(0)|²` step
+for the shell model only; a general spherical distribution supported inside `2a` would
+follow by superposition, which is not formalised. -/
+
+/-- `psi2S²` is non-increasing on `(−∞, 2a]` (only `[0, 2a]` is used). -/
+theorem psi2S_sq_antitone (a r r' : ℝ) (ha : 0 < a) (hrr : r ≤ r')
+    (hr' : r' ≤ 2 * a) : psi2S a r' ^ 2 ≤ psi2S a r ^ 2 := by
+  rw [psi2S_sq a r, psi2S_sq a r']
+  have hq : r / a ≤ r' / a := div_le_div_of_nonneg_right hrr ha.le
+  have h1 : 0 ≤ 2 - r' / a := by
+    have : r' / a ≤ 2 := by rw [div_le_iff₀ ha]; linarith
+    linarith
+  have h2 : 2 - r' / a ≤ 2 - r / a := by linarith
+  have h3 : Real.exp (-r' / a) ≤ Real.exp (-r / a) := by
+    apply Real.exp_le_exp.mpr
+    rw [neg_div, neg_div]
+    linarith
+  have h4 : (2 - r' / a) ^ 2 ≤ (2 - r / a) ^ 2 := by nlinarith
+  exact mul_le_mul h4 h3 (Real.exp_pos _).le (sq_nonneg _)
+
+/-- **Shell bracket.** For `0 < s ≤ 2a`,
+    `psi2S(s)²·(2π/3)s² ≤ ∫₀ˢ 4πr²(1/r − 1/s)·psi2S(r)² dr ≤ psi2S(0)²·(2π/3)s²`. -/
+theorem shell_first_order_bracket (a s : ℝ) (ha : 0 < a) (hs : 0 < s) (hsa : s ≤ 2 * a) :
+    psi2S a s ^ 2 * (2 * Real.pi / 3 * s ^ 2) ≤
+        ∫ r in (0 : ℝ)..s, 4 * Real.pi * r ^ 2 * (1 / r - 1 / s) * psi2S a r ^ 2 ∧
+      ∫ r in (0 : ℝ)..s, 4 * Real.pi * r ^ 2 * (1 / r - 1 / s) * psi2S a r ^ 2 ≤
+        psi2S a 0 ^ 2 * (2 * Real.pi / 3 * s ^ 2) := by
+  have hw : ∀ r : ℝ, 4 * Real.pi * r ^ 2 * (1 / r - 1 / s) =
+      4 * Real.pi * r - 4 * Real.pi / s * r ^ 2 := by
+    intro r
+    rcases eq_or_ne r 0 with rfl | hr
+    · simp
+    · field_simp
+  have hwc : Continuous (fun r : ℝ => 4 * Real.pi * r - 4 * Real.pi / s * r ^ 2) :=
+    (continuous_const.mul continuous_id).sub (continuous_const.mul (continuous_pow 2))
+  have hpc : Continuous (psi2S a) := by
+    unfold psi2S
+    exact (continuous_const.sub (continuous_id.div_const a)).mul
+      ((continuous_id.neg.div_const (2 * a)).rexp)
+  have hwnn : ∀ r ∈ Set.Icc (0 : ℝ) s, 0 ≤ 4 * Real.pi * r - 4 * Real.pi / s * r ^ 2 := by
+    intro r hr
+    have hrs : r / s ≤ 1 := by rw [div_le_iff₀ hs]; linarith [hr.2]
+    have : 4 * Real.pi * r - 4 * Real.pi / s * r ^ 2 = 4 * Real.pi * r * (1 - r / s) := by
+      field_simp
+    rw [this]
+    have := hr.1
+    have : 0 ≤ 1 - r / s := by linarith
+    positivity
+  have hM := shell_potential_moment s
+  simp_rw [hw] at hM ⊢
+  constructor
+  · rw [← hM, ← intervalIntegral.integral_const_mul]
+    apply intervalIntegral.integral_mono_on hs.le
+    · exact (continuous_const.mul hwc).intervalIntegrable _ _
+    · exact (hwc.mul (hpc.pow 2)).intervalIntegrable _ _
+    · intro r hr
+      have h1 := psi2S_sq_antitone a r s ha hr.2 hsa
+      have h2 := hwnn r hr
+      nlinarith
+  · rw [← hM, ← intervalIntegral.integral_const_mul]
+    apply intervalIntegral.integral_mono_on hs.le
+    · exact (hwc.mul (hpc.pow 2)).intervalIntegrable _ _
+    · exact (continuous_const.mul hwc).intervalIntegrable _ _
+    · intro r hr
+      have h1 := psi2S_sq_antitone a 0 r ha hr.1 (hr.2.trans hsa)
+      have h2 := hwnn r hr
+      nlinarith
+
+/-- For `s ≤ 0.003·a`, `psi2S(s)² ≥ 0.99·psi2S(0)²`
+    (`(2 − x)²·e^{−x} ≥ 1.997²·0.997 > 3.96` for `x ≤ 0.003`). -/
+theorem psi2S_sq_ge_of_small (a s : ℝ) (ha : 0 < a) (hsa : s ≤ 3 / 1000 * a) :
+    99 / 100 * psi2S a 0 ^ 2 ≤ psi2S a s ^ 2 := by
+  rw [psi2S_sq a s, psi2S_sq a 0]
+  have hx : s / a ≤ 3 / 1000 := by rw [div_le_iff₀ ha]; linarith
+  have he : 1 - s / a ≤ Real.exp (-s / a) := by
+    have := Real.add_one_le_exp (-s / a)
+    rw [neg_div] at this ⊢
+    linarith
+  have h1 : (2 - 3 / 1000 : ℝ) ^ 2 ≤ (2 - s / a) ^ 2 := by nlinarith
+  have h2 : (1 - 3 / 1000 : ℝ) ≤ Real.exp (-s / a) := by linarith
+  simp only [zero_div, sub_zero, neg_zero, Real.exp_zero, mul_one]
+  have h3 : (2 - 3 / 1000 : ℝ) ^ 2 * (1 - 3 / 1000) ≤ (2 - s / a) ^ 2 * Real.exp (-s / a) :=
+    mul_le_mul h1 h2 (by norm_num) (sq_nonneg _)
+  nlinarith
+
+/-- First-order shift (meV) of a shell-shaped proton of radius `s` in the muonic 2S state,
+    computed with the exact normalised 2S density: `α·ħc·N²·∫₀ˢ 4πr²·δV·psi2S²·10⁹`,
+    `N² = 1/(32π a_μ³)`. A model quantity: the proton is not a shell. -/
+noncomputable def shellFirstOrderShift (s : ℝ) : ℝ :=
+  (fineStructure : ℝ) * hbarcMeVfm * (1 / (32 * Real.pi * muonicBohrRadiusFm ^ 3)) *
+    (∫ r in (0 : ℝ)..s,
+      4 * Real.pi * r ^ 2 * (1 / r - 1 / s) * psi2S muonicBohrRadiusFm r ^ 2) * 10 ^ 9
+
+/-- **Leading order is good to 1 % in the shell model.** For a shell of radius `r_p`, the
+    first-order shift with the exact 2S density lies in `[0.99, 1]·c₀·r_p²`, where
+    `c₀ = finiteSizeLeadingCoeff`. -/
+theorem shellFirstOrderShift_bracket :
+    99 / 100 * (finiteSizeLeadingCoeff * muonicRadius ^ 2) ≤ shellFirstOrderShift muonicRadius ∧
+      shellFirstOrderShift muonicRadius ≤ finiteSizeLeadingCoeff * muonicRadius ^ 2 := by
+  obtain ⟨hr1, _⟩ := muonicRadius_bounds
+  obtain ⟨ha1, _⟩ := muonicBohrRadiusFm_bounds
+  have hlt := proton_over_bohr_radius_lt
+  have ha : (0 : ℝ) < muonicBohrRadiusFm := by linarith
+  have hs : (0 : ℝ) < muonicRadius := by linarith
+  have hsa3 : muonicRadius ≤ 3 / 1000 * muonicBohrRadiusFm := by
+    rw [div_lt_iff₀ ha] at hlt; linarith
+  have hsa2 : muonicRadius ≤ 2 * muonicBohrRadiusFm := by linarith
+  obtain ⟨hlo, hhi⟩ := shell_first_order_bracket muonicBohrRadiusFm muonicRadius ha hs hsa2
+  have hsmall := psi2S_sq_ge_of_small muonicBohrRadiusFm muonicRadius ha hsa3
+  have h0 : psi2S muonicBohrRadiusFm 0 ^ 2 = 4 := by unfold psi2S; simp; norm_num
+  have hK : 0 < (fineStructure : ℝ) * hbarcMeVfm *
+      (1 / (32 * Real.pi * muonicBohrRadiusFm ^ 3)) * 10 ^ 9 := by
+    have := fineStructure_pos
+    have : (0 : ℝ) < (fineStructure : ℝ) := by exact_mod_cast this
+    have : (0 : ℝ) < hbarcMeVfm := by linarith [hbarcMeVfm_bounds.1]
+    positivity
+  have hc0 : finiteSizeLeadingCoeff * muonicRadius ^ 2 =
+      ((fineStructure : ℝ) * hbarcMeVfm * (1 / (32 * Real.pi * muonicBohrRadiusFm ^ 3)) *
+        10 ^ 9) * (psi2S muonicBohrRadiusFm 0 ^ 2 * (2 * Real.pi / 3 * muonicRadius ^ 2)) := by
+    rw [finiteSizeLeadingCoeff_eq_structural, h0]
+    have : Real.pi ≠ 0 := Real.pi_ne_zero
+    field_simp
+    ring
+  have hS : shellFirstOrderShift muonicRadius =
+      ((fineStructure : ℝ) * hbarcMeVfm * (1 / (32 * Real.pi * muonicBohrRadiusFm ^ 3)) *
+        10 ^ 9) * (∫ r in (0 : ℝ)..muonicRadius,
+          4 * Real.pi * r ^ 2 * (1 / r - 1 / muonicRadius) *
+            psi2S muonicBohrRadiusFm r ^ 2) := by
+    unfold shellFirstOrderShift; ring
+  rw [hc0, hS]
+  set K := (fineStructure : ℝ) * hbarcMeVfm * (1 / (32 * Real.pi * muonicBohrRadiusFm ^ 3)) *
+    10 ^ 9
+  set I := ∫ r in (0 : ℝ)..muonicRadius,
+    4 * Real.pi * r ^ 2 * (1 / r - 1 / muonicRadius) * psi2S muonicBohrRadiusFm r ^ 2
+  have hm : (0 : ℝ) ≤ 2 * Real.pi / 3 * muonicRadius ^ 2 := by positivity
+  constructor
+  · have : 99 / 100 * (psi2S muonicBohrRadiusFm 0 ^ 2 * (2 * Real.pi / 3 * muonicRadius ^ 2)) ≤ I :=
+      le_trans (by nlinarith) hlo
+    nlinarith
+  · exact mul_le_mul_of_nonneg_left hhi hK.le
 
 /-! ## The leading coefficient alone is not enough -/
 
@@ -1103,6 +1296,9 @@ open PhysProof PhysProof.MuonicHydrogen
 #check @muonicBohrRadiusFm_bounds
 #check @muonic_over_electronic_coeff
 #check @proton_over_bohr_radius_lt
+#check @shell_first_order_bracket
+#check @psi2S_sq_ge_of_small
+#check @shellFirstOrderShift_bracket
 #check @lambShiftTheory_muonicRadius
 #check @muonicRadius_bounds
 #check @muonicRadius_mem_codata2022
@@ -1125,7 +1321,7 @@ open PhysProof PhysProof.MuonicHydrogen
 
 -- Concrete instances: a 1 fm shell, and the 2S density for a = 1.
 example : ∫ r in (0 : ℝ)..1, 4 * Real.pi * r ^ 2 * (1 / r - 1 / 1) = 2 * Real.pi / 3 := by
-  simpa using shell_potential_moment 1 one_pos
+  simpa using shell_potential_moment 1
 example : (1 / (32 * Real.pi)) * psi2S 1 0 ^ 2 = 1 / (8 * Real.pi) := by
   have h := psi2S_density_origin 1 (1 / (32 * Real.pi)) one_pos (by
     rw [psi2S_norm 1 one_pos]; have : Real.pi ≠ 0 := Real.pi_ne_zero; field_simp)
@@ -1159,6 +1355,10 @@ assert_pure_kernel PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_eq_structural
 assert_pure_kernel PhysProof.MuonicHydrogen.muonicBohrRadiusFm_bounds
 assert_pure_kernel PhysProof.MuonicHydrogen.muonic_over_electronic_coeff
 assert_pure_kernel PhysProof.MuonicHydrogen.proton_over_bohr_radius_lt
+assert_pure_kernel PhysProof.MuonicHydrogen.psi2S_sq_antitone
+assert_pure_kernel PhysProof.MuonicHydrogen.shell_first_order_bracket
+assert_pure_kernel PhysProof.MuonicHydrogen.psi2S_sq_ge_of_small
+assert_pure_kernel PhysProof.MuonicHydrogen.shellFirstOrderShift_bracket
 assert_pure_kernel PhysProof.MuonicHydrogen.muonicRadiusSq_eq
 assert_pure_kernel PhysProof.MuonicHydrogen.lambShiftTheory_muonicRadius
 assert_pure_kernel PhysProof.MuonicHydrogen.muonicRadius_bounds
@@ -1185,3 +1385,8 @@ assert_pure_kernel PhysProof.MuonicHydrogen.muonic_lamb_shift_in_yaml_band
 #print axioms PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_bounds
 #print axioms PhysProof.MuonicHydrogen.muonicRadius_mem_codata2022
 #print axioms PhysProof.muonic_lamb_shift_refutes_codata2010_radius
+#print axioms PhysProof.MuonicHydrogen.psi2S_norm
+#print axioms PhysProof.MuonicHydrogen.psi2S_radial_equation
+#print axioms PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_eq_structural
+#print axioms PhysProof.MuonicHydrogen.shellFirstOrderShift_bracket
+#print axioms PhysProof.muonicLambShiftCodata2022Test_consistent
