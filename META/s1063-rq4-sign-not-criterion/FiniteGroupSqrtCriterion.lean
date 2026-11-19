@@ -1,5 +1,7 @@
 import «META».«s1063-rq4-sign-not-criterion».TransferSignNotCriterion
 import Mathlib.Analysis.Matrix.Order
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
@@ -34,10 +36,15 @@ a temporal action `S` that is **symmetric**, `S U V = S V U`.
   backward is the previous item. So on a finite group with the uniform measure, positivity
   of the kernel's quadratic form is necessary AND sufficient, and the sign of `S` plays no
   role beyond it.
+* `exists_mul_self_eq_of_isHermitian`, **`finite_exists_linear_sqrt`**: for a symmetric
+  action a ℂ-LINEAR square root of `T` always exists, whatever the sign of the form
+  (conjugate the diagonal of complex square roots of the eigenvalues by the eigenvector
+  unitary). So among linear roots it is the pairing-symmetry clause that the form decides.
 * Instances: `zmod5_form_not_nonneg` (the `ℤ/5` action of the companion file fails the
-  criterion, consistent with its no-root theorem) and `zero_action_has_symmetric_sqrt`
-  (`S ≡ 0` on every finite group: the form is `c² |Σ ψ|² ≥ 0`, so a positive symmetric
-  root exists).
+  criterion, consistent with its no-root theorem); **`zmod5_has_linear_nonsymmetric_sqrt`**
+  (that transfer matrix has a ℂ-linear square root, necessarily not pairing-symmetric);
+  and `zero_action_has_symmetric_sqrt` (`S ≡ 0` on every finite group: the form is
+  `c² |Σ ψ|² ≥ 0`, so a positive symmetric root exists).
 
 ## What is NOT proved
 
@@ -54,7 +61,7 @@ a temporal action `S` that is **symmetric**, `S U V = S V U`.
 
 namespace PhysProof.S1063RQ4
 
-open MeasureTheory ProbabilityTheory PhysProof.Constructive Matrix
+open MeasureTheory ProbabilityTheory PhysProof.Constructive Matrix Unitary
 open scoped MatrixOrder ComplexOrder
 
 section FiniteGroup
@@ -249,6 +256,43 @@ theorem zero_action_has_symmetric_sqrt (d L : ℕ) (β : ℝ) :
   norm_cast
   positivity
 
+/-- Every Hermitian complex matrix is the square of a complex matrix, Hermitian or not:
+conjugate the diagonal of principal complex square roots of the eigenvalues by the
+eigenvector unitary. -/
+lemma exists_mul_self_eq_of_isHermitian {n : Type*} [Fintype n] [DecidableEq n]
+    {M : Matrix n n ℂ} (hM : M.IsHermitian) : ∃ B : Matrix n n ℂ, B * B = M := by
+  refine ⟨conjStarAlgAut ℂ _ hM.eigenvectorUnitary
+    (diagonal fun i => ((hM.eigenvalues i : ℝ) : ℂ) ^ (2⁻¹ : ℂ)), ?_⟩
+  rw [← map_mul, diagonal_mul_diagonal]
+  conv_rhs => rw [hM.spectral_theorem]
+  congr 2
+  funext i
+  rw [← sq, Complex.cpow_ofNat_inv_pow]
+  rfl
+
+/-- **A ℂ-linear root always exists** for a symmetric action on a finite group, whatever
+the sign of the form: multiplication by any complex matrix square root of `kmat`. So the
+pairing-symmetry clause, not linearity, is what the form decides. -/
+theorem finite_exists_linear_sqrt (d L : ℕ) (β : ℝ)
+    (S : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ)
+    (hS : ∀ U V, S U V = S V U) :
+    ∃ A : SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G,
+      (∀ (c : ℂ) (φ ψ : SpatialLatticeHilbert d L G),
+        A (fun V => c * φ V + ψ V) = fun V => c * A φ V + A ψ V) ∧
+      ∀ ψ, transferMatrix G d L β (uniformOn Set.univ) S ψ = A (A ψ) := by
+  classical
+  obtain ⟨B, hBB⟩ := exists_mul_self_eq_of_isHermitian (kmat_isHermitian d L β S hS)
+  refine ⟨fun ψ => B *ᵥ ψ, ?_, ?_⟩
+  · intro c φ ψ
+    funext U
+    show ∑ V, B U V * (c * φ V + ψ V) = c * ∑ V, B U V * φ V + ∑ V, B U V * ψ V
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl (fun V _ => ?_)
+    ring
+  · show ∀ ψ : Slice d L G, TG G d L β S ψ = B *ᵥ (B *ᵥ ψ)
+    intro ψ
+    rw [mulVec_mulVec, hBB, transferMatrix_eq_mulVec]
+
 end FiniteGroup
 
 /-- The `ℤ/5` action of the companion file fails the finite-group criterion (its form is
@@ -266,12 +310,25 @@ example : ¬ ∃ A : SpatialLatticeHilbert 2 1 G5 → SpatialLatticeHilbert 2 1 
     ∀ ψ, transferMatrix G5 2 1 1 (uniformOn Set.univ) S5 ψ = A (A ψ) :=
   fun h => zmod5_form_not_nonneg ((finite_symmetric_sqrt_iff 2 1 1 S5 S5_symm).mp h)
 
+/-- **On `ℤ/5` the symmetry clause is load-bearing.** The transfer matrix of the
+companion file has a ℂ-linear square root, and no such root is pairing-symmetric
+(`zmod5_no_symmetric_sqrt`). A restatement asking only for a linear root would hold here
+with no positivity hypothesis. -/
+theorem zmod5_has_linear_nonsymmetric_sqrt :
+    ∃ A : SpatialLatticeHilbert 2 1 G5 → SpatialLatticeHilbert 2 1 G5,
+      (∀ (c : ℂ) (φ ψ : SpatialLatticeHilbert 2 1 G5),
+        A (fun V => c * φ V + ψ V) = fun V => c * A φ V + A ψ V) ∧
+      (∀ ψ, transferMatrix G5 2 1 1 μ5 S5 ψ = A (A ψ)) ∧
+      ¬ PairingSymmetric (d := 2) (L := 1) μ5 A := by
+  obtain ⟨A, hlin, hT⟩ := finite_exists_linear_sqrt (G := G5) 2 1 1 S5 S5_symm
+  exact ⟨A, hlin, hT, fun hsym => zmod5_no_symmetric_sqrt ⟨A, hsym, hT⟩⟩
+
 #check (finite_symmetric_sqrt_iff (G := G5) 2 1 1 S5 S5_symm)
 #check (zero_action_has_symmetric_sqrt (G := G5) 2 1 1)
 
 end PhysProof.S1063RQ4
 
-/-! ## Kernel evidence (all 16 declarations of this file) -/
+/-! ## Kernel evidence (all 19 declarations of this file) -/
 
 #print axioms PhysProof.S1063RQ4.cellMass
 #print axioms PhysProof.S1063RQ4.cellMass_pos
@@ -288,7 +345,10 @@ end PhysProof.S1063RQ4
 #print axioms PhysProof.S1063RQ4.finite_exists_positive_symmetric_sqrt
 #print axioms PhysProof.S1063RQ4.finite_symmetric_sqrt_iff
 #print axioms PhysProof.S1063RQ4.zero_action_has_symmetric_sqrt
+#print axioms PhysProof.S1063RQ4.exists_mul_self_eq_of_isHermitian
+#print axioms PhysProof.S1063RQ4.finite_exists_linear_sqrt
 #print axioms PhysProof.S1063RQ4.zmod5_form_not_nonneg
+#print axioms PhysProof.S1063RQ4.zmod5_has_linear_nonsymmetric_sqrt
 
 assert_pure_kernel PhysProof.S1063RQ4.cellMass
 assert_pure_kernel PhysProof.S1063RQ4.cellMass_pos
@@ -305,4 +365,7 @@ assert_pure_kernel PhysProof.S1063RQ4.kmat_posSemidef
 assert_pure_kernel PhysProof.S1063RQ4.finite_exists_positive_symmetric_sqrt
 assert_pure_kernel PhysProof.S1063RQ4.finite_symmetric_sqrt_iff
 assert_pure_kernel PhysProof.S1063RQ4.zero_action_has_symmetric_sqrt
+assert_pure_kernel PhysProof.S1063RQ4.exists_mul_self_eq_of_isHermitian
+assert_pure_kernel PhysProof.S1063RQ4.finite_exists_linear_sqrt
 assert_pure_kernel PhysProof.S1063RQ4.zmod5_form_not_nonneg
+assert_pure_kernel PhysProof.S1063RQ4.zmod5_has_linear_nonsymmetric_sqrt
