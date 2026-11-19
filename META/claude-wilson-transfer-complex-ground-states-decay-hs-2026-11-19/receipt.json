@@ -1,0 +1,414 @@
+{
+ "task": "claude-wilson-transfer-complex-ground-states-decay-hs-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/wilson-transfer-complex-ground-states-decay-hs-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferComplexGroundStates.lean",
+   "sha256": "3adfe2c594e8f8d70fcaac9b608be787596777ddd0ed46aef40f3e570c2a383c",
+   "lines": 1096
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-transfer-complex-ground-states-decay-hs-2026-11-19 PhysProof/Physics/QFT/Constructive/WilsonTransferComplexGroundStates.lean",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings; output is only the six #check lines (last: @hasSum_norm_sq_wilsonTransfer : ... HasSum (fun i => ‖transfer ν hβ (b i)‖ ^ 2) (∫ X, ∫ Y, Real.exp (-(2 * β) * wilsonGibbsAction (torusPlaquettes 4 4) (glue ν X Y)) ∂halfMeasure N ν ∂halfMeasure N ν)). All 43 assert_pure_kernel guards pass (a failing guard is a compile error)."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-transfer-complex-ground-states-decay-hs-2026-11-19 .scratch-work/AxiomsCheck.lean  (module copy + '#print axioms' for each of the 43 public theorems; scratch, not committed)",
+   "exit_code": 0,
+   "output_tail": "43 of 43 public theorems: depends on axioms: [propext, Classical.choice, Quot.sound]; none uses sorryAx or a project axiom."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-transfer-complex-ground-states-decay-hs-2026-11-19 .scratch-work/MutantSuite.lean  (module copy + two mutants M2, M4 and the kernel refutation of M4; scratch, not committed)",
+   "exit_code": 1,
+   "output_tail": "M2 and M4 fail as expected (see controls); 'mutant_temporalTransfer_pow_decay_noOrth_false' depends on axioms: [propext, Classical.choice, Quot.sound]."
+  }
+ ],
+ "axioms": {
+  "temporalKernelOperator_isComplexificationOf": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_isComplexificationOf": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalKernelOperator_complexGroundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_complexGroundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTemporalTransfer_pow_decay": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTemporalTransfer_normalizedPow_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_pow_decay": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalKernelOperator_isHilbertSchmidt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_isHilbertSchmidt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_comp_self_isTraceClass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasSum_norm_sq_temporalKernelOperator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasSum_norm_sq_temporalTransfer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transferL2_isComplexificationOf": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transferL2_complexGroundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransferL2_pow_decay": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransferL2_normalizedPow_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transferL2_pow_decay": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transferL2_isHilbertSchmidt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transferL2_comp_self_isTraceClass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasSum_norm_sq_transferL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonKernelOperator_isComplexificationOf": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonTransfer_isComplexificationOf": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonKernelOperator_complexGroundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonGram_complexGroundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realKernelOperator_pow_decay": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realKernelOperator_normalizedPow_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonTransfer_pow_decay": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonKernelOperator_isHilbertSchmidt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonTransfer_isHilbertSchmidt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonTransfer_comp_self_isTraceClass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasSum_norm_sq_wilsonKernelOperator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasSum_norm_sq_wilsonTransfer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_zero_complexGroundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_zero_uniqueness_needs_positivity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasSum_norm_sq_temporalTransfer_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_I_smul_groundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_not_realSimplicity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_not_uniformBound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_not_powBound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_complexGap_nonvacuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_not_isComplexificationOf_zeroCoupling": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonTransfer_zero_complexGroundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasSum_norm_sq_wilsonTransfer_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "temporalTransfer_zero_complexGroundState",
+   "kind": "positive control (beta = 0, kernel-checked)",
+   "expected": "at beta = 0: ||temporalTransfer|| = 1, it fixes unitState, and every unit a.e.-positive real v with Tc(iota v) = ||Tc|| iota v has iota v = unitState",
+   "observed": "theorem compiles; axioms standard; combined with temporalTransfer_complexGroundState in an in-file example giving iota v0 = unitState at SU(2), ds = 3, L = 4"
+  },
+  {
+   "name": "wilsonTransfer_zero_complexGroundState",
+   "kind": "positive control (beta = 0, kernel-checked)",
+   "expected": "same statement for the Wilson Gram operator WilsonTransferL2.transfer at beta = 0",
+   "observed": "theorem compiles; axioms standard"
+  },
+  {
+   "name": "hasSum_norm_sq_temporalTransfer_zero / hasSum_norm_sq_wilsonTransfer_zero",
+   "kind": "positive control (beta = 0, kernel-checked)",
+   "expected": "Hilbert-Schmidt sum = 1 = ||Tc||^2 for every Hilbert basis; for the Gram operator also (mu(X) * ||K_0||)^2 = 1, matching norm_transfer_zero_eq_bound",
+   "observed": "theorems compile; axioms standard"
+  },
+  {
+   "name": "temporalTransfer_not_realSimplicity",
+   "kind": "mutant refuted in the kernel, universally quantified",
+   "expected": "the naive simplicity clause 'every complex top eigenvector is a REAL multiple of iota v0' is false for EVERY real v0 (beta >= 0)",
+   "observed": "negation proved: i * iota(u) is a top eigenvector (u the Jentzsch vector) whose imaginary part u != 0, while real multiples of iota v0 have imaginary part 0; axioms standard"
+  },
+  {
+   "name": "temporalTransfer_I_smul_groundState",
+   "kind": "mutant instance (RealComplexL2.Controls.I_smul_topEigenvector on temporalTransfer)",
+   "expected": "for some unit a.e.-positive real top eigenvector v0, i * iota v0 is a top eigenvector of temporalTransfer and not a real multiple of iota v0",
+   "observed": "theorem compiles; axioms standard"
+  },
+  {
+   "name": "temporalTransfer_not_uniformBound",
+   "kind": "mutant refuted in the kernel",
+   "expected": "no delta < ||Tc|| bounds ||Tc w|| <= delta ||w|| on the whole space (orthogonality is load-bearing)",
+   "observed": "negation proved via RealComplexL2.Controls.uniformGap_needs_orthogonality; axioms standard"
+  },
+  {
+   "name": "temporalTransfer_not_powBound",
+   "kind": "mutant refuted in the kernel",
+   "expected": "no delta < ||Tc|| bounds ||Tc^n w|| <= delta^n ||w|| for every n and every w (orthogonality is load-bearing in the n-step decay)",
+   "observed": "negation proved from its n = 1 case; axioms standard"
+  },
+  {
+   "name": "temporalTransfer_zero_uniqueness_needs_positivity",
+   "kind": "mutant refuted in the kernel by a concrete counterexample",
+   "expected": "dropping 'v > 0 a.e.' from the beta = 0 uniqueness clause is false: v = -realOne is a unit top eigenvector with iota v = -unitState != unitState",
+   "observed": "negation proved; axioms standard"
+  },
+  {
+   "name": "temporalTransfer_not_isComplexificationOf_zeroCoupling",
+   "kind": "mutant refuted in the kernel",
+   "expected": "for SU(2), ds != 0, beta > 0, temporalTransfer at beta is NOT the complexification of the real operator at beta = 0 (the bridge pairs equal couplings; the predicate is not vacuous)",
+   "observed": "negation proved via injectivity of iota and realTemporalTransfer_ne_zeroCoupling; axioms standard"
+  },
+  {
+   "name": "temporalTransfer_complexGap_nonvacuous",
+   "kind": "non-degeneracy (SU(2), ds != 0, every L != 0, beta >= 0)",
+   "expected": "a nonzero complex w orthogonal to iota v0 with ||Tc w|| < ||Tc|| ||w||, so the complex gap clause is not vacuous",
+   "observed": "theorem compiles; instantiated in an example at N = 2, ds = 3, L = 4, beta = 1; axioms standard"
+  },
+  {
+   "name": "M2: hsymm dropped from transferL2_complexGroundState",
+   "kind": "compile-failure mutant (proof-dependency; scratch only)",
+   "expected": "elaboration fails where the symmetry hypothesis is consumed. This shows the proof uses symmetry; it does not by itself show the symmetry-free statement false for transferL2 (the symmetry-free GENERIC kernel theorem is refuted in-tree by KernelTransferJentzsch.not_groundState_without_symm on Bool)",
+   "observed": "MutantSuite.lean:1104:4: error: Application type mismatch: The argument\n  realTransferL2_isSymmetric β S hS\nhas type\n  (∀ (U V : Fin n → G), S U V = S V U) →\n    ∀ (f g : ↥(RealSliceState ?m.205 n)),\n      ⟪(realTransferL2 ?m.205 β S hS) f, g⟫_ℝ = ⟪f, (realTransferL2 ?m.205 β S hS) g⟫_ℝ\nbut is expected to have type\n  ∀ (f g : ↥(Lp ℝ 2 (sliceMeasure ?m.195 n))),\n    ⟪(realTransferL2 ?m.195 β S hS) f, g⟫_ℝ = ⟪f, (realTransferL2 ?m.195 β S hS) g⟫_ℝ\nin the application\n  complexified_jentzsch_uniformGap (realTransferL2 ?m.195 β S hS) (realTransferL2_isCompactOperator β S hS)\n    (realTransferL2_isSymmetric β S hS)"
+  },
+  {
+   "name": "M4: orthogonality dropped from temporalTransfer_pow_decay",
+   "kind": "compile-failure mutant, also refuted in the kernel (scratch + in-file temporalTransfer_not_powBound)",
+   "expected": "proof attempt fails at the missing orthogonality hypothesis; the mutant's negation is provable",
+   "observed": "MutantSuite.lean:1117:27: error: Type mismatch\n  hdec n w\nhas type\n  ⟪(ofRealL2 (configMeasure N (Edge ds L))) v₀, w⟫_ℂ = 0 → ‖(temporalTransfer N ds L hβ ^ n) w‖ ≤ δ ^ n * ‖w‖\nbut is expected to have type\n  ‖(temporalTransfer N ds L hβ ^ n) w‖ ≤ δ ^ n * ‖w‖\n[negation 'mutant_temporalTransfer_pow_decay_noOrth_false' compiled with axioms [propext, Classical.choice, Quot.sound]]"
+  }
+ ],
+ "declarations": [
+  "temporalKernelOperator_isComplexificationOf",
+  "temporalTransfer_isComplexificationOf",
+  "temporalKernelOperator_complexGroundState",
+  "temporalTransfer_complexGroundState",
+  "realTemporalTransfer_pow_decay",
+  "realTemporalTransfer_normalizedPow_tendsto",
+  "temporalTransfer_pow_decay",
+  "temporalKernelOperator_isHilbertSchmidt",
+  "temporalTransfer_isHilbertSchmidt",
+  "temporalTransfer_comp_self_isTraceClass",
+  "hasSum_norm_sq_temporalKernelOperator",
+  "hasSum_norm_sq_temporalTransfer",
+  "transferL2_isComplexificationOf",
+  "transferL2_complexGroundState",
+  "realTransferL2_pow_decay",
+  "realTransferL2_normalizedPow_tendsto",
+  "transferL2_pow_decay",
+  "transferL2_isHilbertSchmidt",
+  "transferL2_comp_self_isTraceClass",
+  "hasSum_norm_sq_transferL2",
+  "wilsonKernelOperator_isComplexificationOf",
+  "wilsonTransfer_isComplexificationOf",
+  "wilsonKernelOperator_complexGroundState",
+  "wilsonGram_complexGroundState",
+  "realKernelOperator_pow_decay",
+  "realKernelOperator_normalizedPow_tendsto",
+  "wilsonTransfer_pow_decay",
+  "wilsonKernelOperator_isHilbertSchmidt",
+  "wilsonTransfer_isHilbertSchmidt",
+  "wilsonTransfer_comp_self_isTraceClass",
+  "hasSum_norm_sq_wilsonKernelOperator",
+  "hasSum_norm_sq_wilsonTransfer",
+  "temporalTransfer_zero_complexGroundState",
+  "temporalTransfer_zero_uniqueness_needs_positivity",
+  "hasSum_norm_sq_temporalTransfer_zero",
+  "temporalTransfer_I_smul_groundState",
+  "temporalTransfer_not_realSimplicity",
+  "temporalTransfer_not_uniformBound",
+  "temporalTransfer_not_powBound",
+  "temporalTransfer_complexGap_nonvacuous",
+  "temporalTransfer_not_isComplexificationOf_zeroCoupling",
+  "wilsonTransfer_zero_complexGroundState",
+  "hasSum_norm_sq_wilsonTransfer_zero"
+ ],
+ "private_declarations": [
+  "isComplexificationOf_pow",
+  "complex_pow_decay",
+  "eq_of_pos_of_simple",
+  "eq_of_complex_topEigen",
+  "ofRealL2_const_one",
+  "ofRealL2_orthogonal",
+  "norm_ofReal_exp_sq",
+  "norm_temporalKernelCMComplex_sq",
+  "norm_kernelCMComplex_sq"
+ ],
+ "root_import": "PhysProof.Physics.QFT.Constructive.WilsonTransferComplexGroundStates",
+ "imports": [
+  "PhysProof.Physics.QFT.Constructive.WilsonTemporalGroundState",
+  "PhysProof.Physics.QFT.Constructive.KernelTransferJentzsch",
+  "PhysProof.Analysis.RealComplexL2Jentzsch",
+  "PhysProof.Analysis.ContinuousKernelJentzsch",
+  "PhysProof.Analysis.ContinuousKernelHilbertSchmidt",
+  "Mathlib.Util.AssertNoSorry",
+  "PhysProof.Util.AssertPureKernel"
+ ],
+ "targets_status": {
+  "temporalTransfer_isComplexificationOf (hβ)": "proved (plus every-β temporalKernelOperator_isComplexificationOf)",
+  "temporalTransfer_complexGroundState (hβ) + every-β kernelOperator version": "proved (temporalTransfer_complexGroundState, temporalKernelOperator_complexGroundState)",
+  "transferL2_isComplexificationOf / transferL2_complexGroundState": "proved (complexification for every continuous S, symmetric or not; ground state for symmetric S, G Hausdorff, every real β)",
+  "wilsonTransfer_isComplexificationOf / wilsonGram_complexGroundState (hβ) + every-β kernelOperator version": "proved (plus wilsonKernelOperator_isComplexificationOf, wilsonKernelOperator_complexGroundState)",
+  "real n-step decay and normalized-power convergence for the three real operators, every real β": "proved (realTemporalTransfer_*, realTransferL2_* [symmetric S, G Hausdorff], realKernelOperator_*)",
+  "Hilbert–Schmidt, comp_self trace class, hasSum_norm_sq for each complex operator": "proved (squared kernel = kernel at doubled coupling, exp(-2βS(glue X Y)) for the Gram operator)",
+  "controls (β = 0 unitState and HS sum 1; I_smul mutant on temporalTransfer; SU(2), ds = 3, L = 4, β = 1 example)": "proved, plus five further kernel-refuted mutants",
+  "extra (not requested)": "complex n-step decay temporalTransfer_pow_decay, transferL2_pow_decay, wilsonTransfer_pow_decay, with the same v0 and delta as the real decay"
+ },
+ "limitations": [
+  "Finite volume only; nothing is uniform in L, ds, n, N, β or the volume.",
+  "δ (hence the ratio δ/‖T‖ and the decay rate) is existential and not estimated; log(‖T‖/δ) is not a mass and is not called one.",
+  "The Gram operator WilsonTransferL2.transfer is the link-reflection (Osterwalder–Seiler) Gram operator of the raw Wilson weight on the side-four torus, not a transfer matrix; its gap is not a mass gap.",
+  "temporalTransfer has no Gauss-law projection (temporal links fixed to 1; all of L² of the slice).",
+  "transferL2 results hold for an arbitrary symmetric jointly continuous action S; no specific spatial action is singled out.",
+  "Decay statements concern these lattice kernel operators and their powers only; nothing about osTimeTranslate, OSPreHilbert, a Hamiltonian or physical correlation functions.",
+  "IsTraceClass is the predicate 'product of two Hilbert–Schmidt operators'; no trace functional exists in the tree, so no trace or partition-function identity is claimed. The HS sum is an iterated integral, not a product-measure integral.",
+  "The ground state is identified only at β = 0 (unitState); at β ≠ 0 nothing says what v₀ is.",
+  "Non-degeneracy of the complex gap clause is proved only for the temporal operator at SU(2) with ds ≠ 0; at ds = 0, N ≤ 1, n = 0 or a one-point G the gap clauses are vacuous.",
+  "Complex n-step decay is stated for the three complex operators (temporalTransfer and the Gram transfer at β ≥ 0, transferL2 at every β); a complex normalized-power convergence statement is not stated.",
+  "The every-β kernelOperator versions are stated for complexification, ground state and HS; complex n-step decay is not stated for them separately."
+ ],
+ "uncertainty": "Low. Every public statement is kernel-checked against main's build at base 1b787c6a0 (lean-check.sh, lakefile options applied) with standard axioms only. The main residual risk is wording: docstrings were written to state hypotheses (symmetric S, Hausdorff G, G : Type for Hilbert–Schmidt, 0 ≤ β for the two complex operators defined only there). The module is ~1100 lines, above the scout's 350–450 estimate, because the full conclusions are written out explicitly instead of hidden behind a Prop-valued definition.",
+ "events_emitted": 9
+}

@@ -15,8 +15,9 @@ import PhysProof.Util.AssertPureKernel
 
 One-line answer: the positive ground state with a uniform gap that the tree proves on REAL `L²`
 for three integral operators built from Wilson weights holds verbatim for the COMPLEX operators
-the rest of the tree uses; on both sides the gap gives geometric `n`-step decay on the
-complement of the ground state; and each complex operator is Hilbert–Schmidt, with
+the rest of the tree uses (at `β ≥ 0` where two of them are defined, and for their
+continuous-kernel versions at every real `β`); on both sides the gap gives geometric `n`-step
+decay on the complement of the ground state; and each complex operator is Hilbert–Schmidt, with
 Hilbert–Schmidt sum equal to the double integral of its squared Boltzmann weight.
 
 The three operators (all on one finite volume):
@@ -24,8 +25,10 @@ The three operators (all on one finite volume):
 * the temporal-gauge slice operator `WilsonTemporalTransfer.temporalTransfer N ds L hβ` on
   complex `L²` of `SU(N)` link configurations of the spatial torus `(ZMod L)^ds`, with real
   counterpart `WilsonTemporalGroundState.realTemporalTransfer N ds L β`;
-* the slice transfer operator `TransferMatrixL2.transferL2 μ β S hS` of a compact group `G`, with
-  real counterpart `KernelTransferJentzsch.realTransferL2 μ β S hS`;
+* the slice transfer operator `TransferMatrixL2.transferL2 μ β S hS` with kernel `exp (-β S)` on
+  configurations `Fin n → G` of `n` links, for a compact, second-countable Borel space `G` with a
+  probability measure `μ` (in the tree's instances, `SU(N)` with Haar measure), with real
+  counterpart `KernelTransferJentzsch.realTransferL2 μ β S hS`;
 * the side-four link-reflection Gram operator `WilsonTransferL2.transfer ν hβ` of the glued
   Wilson kernel `exp (-β S(glue X Y))`, with real counterpart
   `WilsonTransferL2.realKernelOperator ν β`.
@@ -53,7 +56,8 @@ kernel operator of `(K : ℂ)` for the real kernel `K` of the real operator
   `‖Tc‖` a complex multiple of `ι v₀`, and some `0 ≤ δ < ‖Tc‖` with `‖Tc w‖ ≤ δ ‖w‖` for every
   `w` with `⟪ι v₀, w⟫_ℂ = 0`. Here `ι = RealComplexL2.ofRealL2`.
 * **Real `n`-step decay** (every real `β`): `realTemporalTransfer_pow_decay`,
-  `realTransferL2_pow_decay` (symmetric `S`) and `realKernelOperator_pow_decay` give, with the
+  `realTransferL2_pow_decay` (symmetric `S`, `G` Hausdorff) and `realKernelOperator_pow_decay`
+  give, with the
   Jentzsch `v₀` and `δ`, `‖Tⁿ w‖ ≤ δⁿ ‖w‖` on `v₀ᗮ` and
   `|⟪f, Tⁿ g⟫ - ‖T‖ⁿ ⟪f, v₀⟫ ⟪v₀, g⟫| ≤ δⁿ ‖f‖ ‖g‖`; the `*_normalizedPow_tendsto` versions give a
   ratio `0 ≤ r < 1` with `|⟪f, Tⁿ g⟫ / ‖T‖ⁿ - ⟪f, v₀⟫ ⟪v₀, g⟫| ≤ rⁿ ‖f‖ ‖g‖`, hence convergence
@@ -61,12 +65,14 @@ kernel operator of `(K : ℂ)` for the real kernel `K` of the real operator
   `ContinuousKernelJentzsch.kernelOperator_pow_decay_of_pos` and
   `kernelOperator_normalizedPow_tendsto` applied to the three positive symmetric kernels.
 * **Complex `n`-step decay**: `temporalTransfer_pow_decay` (`0 ≤ β`), `transferL2_pow_decay`
-  and `wilsonTransfer_pow_decay` (`0 ≤ β`): the same `v₀` and `δ` give
+  (every real `β`, symmetric `S`, `G` Hausdorff) and `wilsonTransfer_pow_decay` (`0 ≤ β`): the
+  same `v₀` and `δ` as the real decay give
   `‖Tcⁿ w‖ ≤ δⁿ ‖w‖` whenever `⟪ι v₀, w⟫_ℂ = 0`, because `Tcⁿ` is the complexification of `Trⁿ`
   (a private lemma) and `complexified_uniformGap` applies to each power.
-* **Hilbert–Schmidt.** `*_isHilbertSchmidt` and `*_comp_self_isTraceClass` for each complex
-  operator (`PhysProof.Analysis.IsHilbertSchmidt`, `IsTraceClass`), and, for every Hilbert basis
-  `b`, `hasSum_norm_sq_*`: `∑ᵢ ‖Tc bᵢ‖² = ∫∫ K(x, y)²`. The squared Boltzmann weight is the
+* **Hilbert–Schmidt.** `*_isHilbertSchmidt` for each complex operator and its every-`β`
+  continuous-kernel version, `*_comp_self_isTraceClass` for the three complex operators
+  (`PhysProof.Analysis.IsHilbertSchmidt`, `IsTraceClass`; `transferL2` needs `G : Type`), and,
+  for every Hilbert basis `b`, `hasSum_norm_sq_*`: `∑ᵢ ‖Tc bᵢ‖² = ∫∫ K(x, y)² dy dx`. The squared Boltzmann weight is the
   weight at doubled coupling: `temporalKernel (2β) U V`, `exp (-(2β) S U V)` and
   `exp (-(2β) S(glue X Y))` respectively.
 
@@ -81,10 +87,19 @@ kernel operator of `(K : ℂ)` for the real kernel `K` of the real operator
   `(μ(X) · ‖K₀‖∞)² = 1`, matching `WilsonTransferL2.norm_transfer_zero_eq_bound`.
 * **Mutant: complex top eigenvectors are real multiples of `ι v₀`.** False:
   `temporalTransfer_I_smul_groundState` exhibits `i • ι v₀` as a top eigenvector of
-  `temporalTransfer` that is not a real multiple of `ι v₀` (`RealComplexL2.Controls.I_smul_topEigenvector`
-  on this operator). So the complex multiples in the simplicity clause are needed.
+  `temporalTransfer` that is not a real multiple of `ι v₀`
+  (`RealComplexL2.Controls.I_smul_topEigenvector` on this operator), and
+  `temporalTransfer_not_realSimplicity` refutes the mutant for EVERY candidate real `v₀`. So the
+  complex multiples in the simplicity clause are needed.
+* **Mutant: the bridge at mismatched couplings.** False: `temporalTransfer` at `β > 0` is not the
+  complexification of the real operator at `β = 0` (`SU(2)`, `ds ≠ 0`;
+  `temporalTransfer_not_isComplexificationOf_zeroCoupling`).
 * **Mutant: the complex gap bound without orthogonality.** False:
-  `temporalTransfer_not_uniformBound` (no `δ < ‖Tc‖` bounds `Tc` on the whole space).
+  `temporalTransfer_not_uniformBound` (no `δ < ‖Tc‖` bounds `Tc` on the whole space), and
+  `temporalTransfer_not_powBound` (the same for the `n`-step bound).
+* **Mutant: zero-coupling uniqueness without positivity.** False:
+  `temporalTransfer_zero_uniqueness_needs_positivity` (`v = -realOne` is a unit top
+  eigenvector with `ι v ≠ unitState`).
 * **Non-degeneracy** (`SU(2)`, `ds ≠ 0`, every `L ≠ 0`, `0 ≤ β`):
   `temporalTransfer_complexGap_nonvacuous` gives a nonzero complex `w ⊥ ι v₀` with
   `‖Tc w‖ < ‖Tc‖ ‖w‖`, so the complex gap clause is not vacuous there. Examples at `N = 2`,
@@ -108,8 +123,9 @@ kernel operator of `(K : ℂ)` for the real kernel `K` of the real operator
   operators"; the tree has no trace functional, so nothing here equates a trace with a partition
   function or computes a trace. The Hilbert–Schmidt sum is an iterated integral, not an integral
   against the product measure.
-* **Degenerate models.** At `ds = 0`, `n = 0`, or `N ≤ 1` the configuration space is a point,
-  `L²` is one-dimensional and the gap clauses hold vacuously (see the scope notes of
+* **Degenerate models.** For the slice operator at `ds = 0` or `N ≤ 1`, for `transferL2` at
+  `n = 0` or a one-point `G`, and for the Gram operator at `N ≤ 1`, the configuration space is a
+  point, `L²` is one-dimensional and the gap clauses hold vacuously (see the scope notes of
   `WilsonTemporalGroundState` and `KernelTransferJentzsch`). Non-degeneracy of the complex gap is
   proved here only for the temporal operator at `SU(2)`, `ds ≠ 0`.
 * **The ground state is identified only at `β = 0`.** At `β ≠ 0` nothing here says what `v₀` is.
@@ -313,8 +329,8 @@ theorem realTemporalTransfer_pow_decay (β : ℝ) :
   ContinuousKernelJentzsch.kernelOperator_pow_decay_of_pos _ (K := temporalKernelCM β)
     (fun p => temporalKernel_pos β p.1 p.2) fun U V => temporalKernel_symm β V U
 
-/-- **Normalized powers of the slice operator converge to the ground-state projection**, at
-every real `β`: some ratio `0 ≤ r < 1` with
+/-- **Normalized powers of the slice operator converge to the ground-state projection in
+matrix elements**, at every real `β`: some ratio `0 ≤ r < 1` with
 `|⟪f, Tⁿ g⟫ / ‖T‖ⁿ - ⟪f, v₀⟫ ⟪v₀, g⟫| ≤ rⁿ ‖f‖ ‖g‖`, hence convergence for all `f`, `g`. `r` is
 `δ / ‖T‖` for an unestimated `δ`. -/
 theorem realTemporalTransfer_normalizedPow_tendsto (β : ℝ) :
@@ -462,7 +478,7 @@ theorem realTransferL2_pow_decay [T2Space G] (β : ℝ) (S : (Fin n → G) → (
     (fun _ => Real.exp_pos _) fun U V => by simp only [transferKernel_apply, hsymm V U]
 
 /-- **Normalized powers of the slice transfer operator converge to the ground-state
-projection**, every real `β`, symmetric continuous `S`, `G` Hausdorff: some `0 ≤ r < 1` with
+projection in matrix elements**, every real `β`, symmetric continuous `S`, `G` Hausdorff: some `0 ≤ r < 1` with
 `|⟪f, Tᵏ g⟫ / ‖T‖ᵏ - ⟪f, v₀⟫ ⟪v₀, g⟫| ≤ rᵏ ‖f‖ ‖g‖`. -/
 theorem realTransferL2_normalizedPow_tendsto [T2Space G] (β : ℝ)
     (S : (Fin n → G) → (Fin n → G) → ℝ) (hS : Continuous (Function.uncurry S))
@@ -638,7 +654,7 @@ theorem realKernelOperator_pow_decay (β : ℝ) :
     (fun p => kernel_pos ν β p.1 p.2) fun X Y => kernel_symm ν β Y X
 
 /-- **Normalized powers of the Wilson Gram kernel operator converge to the ground-state
-projection**, at every real `β`: some `0 ≤ r < 1` with
+projection in matrix elements**, at every real `β`: some `0 ≤ r < 1` with
 `|⟪f, Tⁿ g⟫ / ‖T‖ⁿ - ⟪f, v₀⟫ ⟪v₀, g⟫| ≤ rⁿ ‖f‖ ‖g‖`. -/
 theorem realKernelOperator_normalizedPow_tendsto (β : ℝ) :
     ∃ v₀ : Lp ℝ 2 (halfMeasure N ν), ‖v₀‖ = 1 ∧
@@ -764,6 +780,32 @@ theorem temporalTransfer_zero_complexGroundState :
     ⟨v₀, h01, h0pos, hsimple⟩ (norm_realOne N ds L) honepos
     (by rw [hone, hfix, hnorm]; simp) hv1 hvpos hv]
 
+/-- **Negative control: positivity is load-bearing in the zero-coupling uniqueness.** Without the
+hypothesis `v > 0` a.e., the uniqueness clause of `temporalTransfer_zero_complexGroundState`
+is false: `v = -realOne` is a unit real vector with `ι v = -unitState` an eigenvector of
+`temporalTransfer` for its norm, and `-unitState ≠ unitState`. -/
+theorem temporalTransfer_zero_uniqueness_needs_positivity :
+    ¬ ∀ v : RealSliceState N ds L, ‖v‖ = 1 →
+        temporalTransfer N ds L (le_refl (0 : ℝ)) (ofRealL2 _ v) =
+          (‖temporalTransfer N ds L (le_refl (0 : ℝ))‖ : ℂ) • ofRealL2 _ v →
+        ofRealL2 _ v = unitState N ds L := by
+  intro hall
+  obtain ⟨hnorm, hfix, -⟩ := temporalTransfer_zero_complexGroundState N ds L
+  have hone : ofRealL2 (configMeasure N (Edge ds L)) (realOne N ds L) = unitState N ds L :=
+    ofRealL2_const_one
+  have h := hall (-realOne N ds L) (by rw [norm_neg, norm_realOne])
+    (by rw [map_neg, hone, map_neg, hfix, hnorm]; simp)
+  rw [map_neg, hone] at h
+  have h2 : (2 : ℂ) • unitState N ds L = 0 := by
+    rw [two_smul]
+    nth_rewrite 1 [← h]
+    exact neg_add_cancel _
+  rcases smul_eq_zero.1 h2 with h2 | h2
+  · norm_num at h2
+  · have h3 := norm_unitState N ds L
+    rw [h2, norm_zero] at h3
+    exact zero_ne_one h3
+
 /-- **Zero coupling, temporal operator: Hilbert–Schmidt sum `1 = ‖Tc‖²`**, for every Hilbert
 basis (the operator is the rank-one projection onto constants). -/
 theorem hasSum_norm_sq_temporalTransfer_zero {ι : Type*} (b : HilbertBasis ι ℂ (State N ds L)) :
@@ -830,6 +872,16 @@ theorem temporalTransfer_not_uniformBound {β : ℝ} (hβ : 0 ≤ β) :
     exact zero_ne_one h1
   exact RealComplexL2.Controls.uniformGap_needs_orthogonality
     (temporalTransfer_isComplexificationOf N ds L hβ) hv hv0 hδ hall
+
+/-- **Negative control: the complex `n`-step decay needs the orthogonality restriction.** For
+every `β ≥ 0`, no `δ < ‖temporalTransfer‖` bounds `‖Tcⁿ w‖ ≤ δⁿ ‖w‖` for every `n` and EVERY `w`:
+its `n = 1` case is refuted by `temporalTransfer_not_uniformBound`. So the hypothesis
+`⟪ι v₀, w⟫_ℂ = 0` in `temporalTransfer_pow_decay` does work. -/
+theorem temporalTransfer_not_powBound {β : ℝ} (hβ : 0 ≤ β) :
+    ¬ ∃ δ : ℝ, δ < ‖temporalTransfer N ds L hβ‖ ∧
+      ∀ (n : ℕ) (w : State N ds L), ‖(temporalTransfer N ds L hβ ^ n) w‖ ≤ δ ^ n * ‖w‖ := by
+  rintro ⟨δ, hδ, hall⟩
+  exact temporalTransfer_not_uniformBound N ds L hβ ⟨δ, hδ, fun w => by simpa using hall 1 w⟩
 
 /-- **The complex gap clause has content** (`SU(2)`, `ds ≠ 0`, every `L ≠ 0`, every `β ≥ 0`).
 There is a unit, a.e. positive real `v₀` with `ι v₀` an eigenvector of `temporalTransfer` for its
@@ -930,9 +982,9 @@ example : ∃ v₀ : RealSliceState 2 3 4, ‖v₀‖ = 1 ∧ (∀ᵐ U ∂confi
   temporalTransfer_complexGap_nonvacuous 3 4 (by norm_num)
 
 open WilsonConfiguration LatticeRectangle WilsonTemporalTransfer WilsonTemporalGroundState in
-/-- The every-`β` complex slice kernel operator at negative coupling `β = -1` (where the kernel
-exceeds one and no quadratic-form positivity is proved): the ground-state clause and the
-gap. -/
+/-- The every-`β` complex slice kernel operator at negative coupling `β = -1`, where
+`WilsonTemporalTransfer.temporalTransfer` is not defined and no quadratic-form positivity is
+proved: the ground-state clause and the gap. -/
 example : ∃ v₀ : RealSliceState 2 3 4, ‖v₀‖ = 1 ∧ ∃ δ : ℝ, δ <
     ‖ContinuousKernelCompact.kernelOperator (configMeasure 2 (Edge 3 4))
       (temporalKernelCMComplex (-1))‖ ∧
@@ -1030,10 +1082,12 @@ assert_pure_kernel wilsonTransfer_comp_self_isTraceClass
 assert_pure_kernel hasSum_norm_sq_wilsonKernelOperator
 assert_pure_kernel hasSum_norm_sq_wilsonTransfer
 assert_pure_kernel temporalTransfer_zero_complexGroundState
+assert_pure_kernel temporalTransfer_zero_uniqueness_needs_positivity
 assert_pure_kernel hasSum_norm_sq_temporalTransfer_zero
 assert_pure_kernel temporalTransfer_I_smul_groundState
 assert_pure_kernel temporalTransfer_not_realSimplicity
 assert_pure_kernel temporalTransfer_not_uniformBound
+assert_pure_kernel temporalTransfer_not_powBound
 assert_pure_kernel temporalTransfer_complexGap_nonvacuous
 assert_pure_kernel temporalTransfer_not_isComplexificationOf_zeroCoupling
 assert_pure_kernel wilsonTransfer_zero_complexGroundState
