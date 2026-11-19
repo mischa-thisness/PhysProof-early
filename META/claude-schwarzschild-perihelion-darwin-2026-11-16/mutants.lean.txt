@@ -1,0 +1,167 @@
+import PhysProof.Validation.CosmologyGravity.SchwarzschildPerihelionDarwin
+
+set_option autoImplicit false
+
+noncomputable section
+namespace PhysProof
+namespace SchwarzschildDarwin
+open Real
+
+/-! Mutants. Each copies the proof script of the real theorem onto a false
+variant; each must fail on the false step, not on a type error. -/
+
+/-- MUTANT A (window dropped): the upper bound `(1 − y)^(−1/2) ≤ 1 + y/2 + y²`
+    with `y < 1` in place of `y ≤ 1/2`. Same script as
+    `inv_sqrt_le_one_add_half_add_sq`; `hy3` and `key` lose their footing. -/
+theorem mutantA {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y < 1) :
+    1 / √(1 - y) ≤ 1 + y / 2 + y ^ 2 := by
+  have hs : 0 < √(1 - y) := Real.sqrt_pos.2 (by linarith)
+  have hss : √(1 - y) ^ 2 = 1 - y := Real.sq_sqrt (by linarith)
+  rw [div_le_iff₀ hs]
+  have hx0 : 0 ≤ (1 + y / 2 + y ^ 2) * √(1 - y) := by positivity
+  have hx2 : ((1 + y / 2 + y ^ 2) * √(1 - y)) ^ 2 =
+      1 + y ^ 2 * (5 / 4 * (1 - y) - y ^ 3) := by
+    rw [mul_pow, hss]; ring
+  have key : 0 ≤ y ^ 2 * (5 / 4 * (1 - y) - y ^ 3) := by
+    apply mul_nonneg (sq_nonneg y); nlinarith
+  have hx2' : 1 ≤ ((1 + y / 2 + y ^ 2) * √(1 - y)) ^ 2 := by rw [hx2]; linarith
+  nlinarith
+
+/-- MUTANT B (Kepler rate): Darwin's identity with `φ′ ≡ 1`. Same script as
+    `darwin_identity`; the final `ring` faces a false polynomial identity. -/
+theorem mutantB (M p e χ : ℝ) (hM : M ≠ 0) (hp : p ≠ 0)
+    (hq : p - (3 + e ^ 2) * M ≠ 0) :
+    (-(e * sin χ) / p) ^ 2 =
+      orbitRHS M (darwinE2 M p e) (darwinL2 M p e) (darwinU p e χ) * 1 ^ 2 := by
+  rw [orbitRHS_darwin_factor M p e _ hM hp hq]
+  unfold darwinU
+  have hs : sin χ ^ 2 = 1 - cos χ ^ 2 := by rw [← sin_sq_add_cos_sq χ]; ring
+  field_simp
+  rw [hs]
+  ring
+
+/-- MUTANT C (force term `2Mu²` in place of `3Mu²`): Binet's algebraic hinge.
+    Same script as `binet_darwin_algebra`; the final `ring` fails. -/
+theorem mutantC {M p e χ : ℝ} (hM : M ≠ 0) (hp : p ≠ 0)
+    (hq : p - (3 + e ^ 2) * M ≠ 0) :
+    M / darwinL2 M p e + 2 * M * darwinU p e χ ^ 2 - darwinU p e χ =
+      -(e * cos χ / p) * (1 - darwinY M p e χ) - M * e ^ 2 * sin χ ^ 2 / p ^ 2 := by
+  have hs : sin χ ^ 2 = 1 - cos χ ^ 2 := by rw [← sin_sq_add_cos_sq χ]; ring
+  rw [hs]
+  unfold darwinL2 darwinU darwinY
+  generalize hQ : p - (3 + e ^ 2) * M = q at hq ⊢
+  field_simp
+  subst hQ
+  ring
+
+end SchwarzschildDarwin
+
+open Real SchwarzschildDarwin
+
+/-- MUTANT D (first order exact to `10⁻⁷`): Mercury's window with `10⁻⁷`.
+    Same script as `mercuryDarwin_mem_window` plus `quadratic_term`; the
+    `norm_num` on the quadratic term must fail (`3.6 × 10⁻⁷ > 10⁻⁷`). -/
+theorem mutantD :
+    2 * π * ((6 + 2 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m /
+        mercuryDarwinSemiLatus_m) ^ 2 * mercuryDarwinConversion ≤
+      (mercuryGRPrecession_arcsec_per_century : ℝ) * (1 / 10 ^ 7) := by
+  have hπ : π ≠ 0 := pi_ne_zero
+  have : 2 * π * ((6 + 2 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m /
+        mercuryDarwinSemiLatus_m) ^ 2 * mercuryDarwinConversion =
+      1296000 * ((6 + 2 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m /
+        mercuryDarwinSemiLatus_m) ^ 2 * ((julianCentury_days : ℝ) / (mercuryPeriod_days : ℝ)) := by
+    unfold mercuryDarwinConversion
+    field_simp
+    ring
+  rw [this]
+  unfold mercuryDarwinGravRadius_m mercuryDarwinSemiLatus_m mercuryGRPrecession_arcsec_per_century
+  unfold sunGravParam_m3_s2 speedOfLight_m_s mercurySemiMajorAxis_m mercuryEccentricity
+    julianCentury_days mercuryPeriod_days
+  push_cast
+  norm_num
+
+end PhysProof
+
+-- ===== repair round (session 1062): .scratch-work/Mut14.lean =====
+import PhysProof.Validation.CosmologyGravity.SchwarzschildPerihelionDarwin
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace PhysProof.SchwarzschildDarwin
+
+open Real
+
+-- Mutant E: kepler_ellipse_not_schwarzschild_orbit with `he : e ≠ 0` dropped
+-- (false: circle_satisfies_first_integral). Same script otherwise.
+theorem mutE {p e : ℝ} (hp : p ≠ 0) (M E2 L2 : ℝ) :
+    ¬ ∀ φ : ℝ, deriv (darwinU p e) φ ^ 2 = orbitRHS M E2 L2 (darwinU p e φ) := by
+  intro h
+  have hd : ∀ φ : ℝ, deriv (darwinU p e) φ ^ 2 = e ^ 2 * (1 - cos φ ^ 2) * p⁻¹ ^ 2 := by
+    intro φ
+    rw [(hasDerivAt_darwinU p e φ).deriv]
+    have hs : sin φ ^ 2 = 1 - cos φ ^ 2 := by rw [← sin_sq_add_cos_sq φ]; ring
+    rw [div_pow, neg_sq, mul_pow, hs]
+    ring
+  have hu : ∀ φ : ℝ, darwinU p e φ = (1 + e * cos φ) * p⁻¹ := fun φ => by
+    unfold darwinU; ring
+  by_cases hL : L2 = 0
+  · have h1 := h (π / 2)
+    rw [hd, orbitRHS, hL, div_zero, cos_pi_div_two] at h1
+    have : e ^ 2 * p⁻¹ ^ 2 ≠ 0 := by positivity
+    apply this
+    linear_combination h1
+  · have key : ∀ φ : ℝ, e ^ 2 * (1 - cos φ ^ 2) * p⁻¹ ^ 2 * L2 =
+        E2 - (1 - 2 * M * ((1 + e * cos φ) * p⁻¹)) *
+          (1 + L2 * ((1 + e * cos φ) * p⁻¹) ^ 2) := by
+      intro φ
+      have := h φ
+      rw [hd, hu, orbitRHS, eq_div_iff hL] at this
+      exact this
+    have k0 := key 0
+    have k1 := key π
+    have k2 := key (π / 2)
+    have k3 := key (π / 3)
+    rw [cos_zero] at k0
+    rw [cos_pi] at k1
+    rw [cos_pi_div_two] at k2
+    rw [cos_pi_div_three] at k3
+    have h3 : 2 * M * L2 * e ^ 3 * p⁻¹ ^ 3 = 0 := by
+      linear_combination (-1 : ℝ) * k0 + (1 / 3 : ℝ) * k1 + (-2 : ℝ) * k2 + (8 / 3 : ℝ) * k3
+    have hpi : p⁻¹ ≠ 0 := inv_ne_zero hp
+    by_cases hM : M = 0
+    · subst hM
+      have h1 : 2 * L2 * e * p⁻¹ ^ 2 = 0 := by
+        linear_combination (1 / 2 : ℝ) * k0 + (-1 / 2 : ℝ) * k1
+      have : 2 * L2 * e * p⁻¹ ^ 2 ≠ 0 := by positivity
+      exact this h1
+    · have : 2 * M * L2 * e ^ 3 * p⁻¹ ^ 3 ≠ 0 := by positivity
+      exact this h3
+
+-- Mutant F: E² < 1 at the parabolic edge e = 1 (false: darwinE2_eq_one_of_parabolic),
+-- with darwinE2_lt_one's script.
+theorem mutF {M p : ℝ} (hM : 0 < M) (hp : (6 + 2 * 1) * M < p) : darwinE2 M p 1 < 1 := by
+  have hq := darwin_q_pos hM zero_le_one le_rfl hp
+  have hp0 : 0 < p := by nlinarith
+  unfold darwinE2
+  rw [div_lt_one (mul_pos hp0 hq)]
+  have h1 : 0 < 1 - (1 : ℝ) ^ 2 := by nlinarith
+  have h2 : 0 < p - 4 * M := by nlinarith
+  nlinarith [mul_pos h1 h2]
+
+-- Mutant G: the divided-difference weights changed (8/3 -> 3): the cos^3
+-- coefficient no longer comes out, so the linear combination must fail.
+example {p e M E2 L2 : ℝ}
+    (k0 : e ^ 2 * (1 - 1 ^ 2) * p⁻¹ ^ 2 * L2 =
+        E2 - (1 - 2 * M * ((1 + e * 1) * p⁻¹)) * (1 + L2 * ((1 + e * 1) * p⁻¹) ^ 2))
+    (k1 : e ^ 2 * (1 - (-1) ^ 2) * p⁻¹ ^ 2 * L2 =
+        E2 - (1 - 2 * M * ((1 + e * -1) * p⁻¹)) * (1 + L2 * ((1 + e * -1) * p⁻¹) ^ 2))
+    (k2 : e ^ 2 * (1 - 0 ^ 2) * p⁻¹ ^ 2 * L2 =
+        E2 - (1 - 2 * M * ((1 + e * 0) * p⁻¹)) * (1 + L2 * ((1 + e * 0) * p⁻¹) ^ 2))
+    (k3 : e ^ 2 * (1 - (1 / 2) ^ 2) * p⁻¹ ^ 2 * L2 =
+        E2 - (1 - 2 * M * ((1 + e * (1 / 2)) * p⁻¹)) * (1 + L2 * ((1 + e * (1 / 2)) * p⁻¹) ^ 2)) :
+    2 * M * L2 * e ^ 3 * p⁻¹ ^ 3 = 0 := by
+  linear_combination (-1 : ℝ) * k0 + (1 / 3 : ℝ) * k1 + (-2 : ℝ) * k2 + (3 : ℝ) * k3
+
+end PhysProof.SchwarzschildDarwin
