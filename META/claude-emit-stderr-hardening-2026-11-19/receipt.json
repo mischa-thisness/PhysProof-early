@@ -1,0 +1,209 @@
+{
+ "task": "claude-emit-stderr-hardening-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/emit-stderr-hardening-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "tooling fix (level-2 infrastructure, DIRECTIVES.md s837); no Lean",
+ "summary": "scripts/emit.sh: the four advisory stderr writes made by its own shell on the activity-event path besides the wave-2 truncation warning (the .activity-log.lock WARN in log_activity, the offline block, SCHEMA_WARN, PLG_HINT) now run as ( ... >&2 ) || true, so SIGPIPE from a stderr pipe whose reader has exited kills a subshell instead of emit.sh. The per-PID marker file /tmp/physproof-emit-offline-warned.$$ is replaced by an exported _EMIT_OFFLINE_WARNED_PID compared to $$, which keeps the offline block to one print per PID across the exec \"$0\" re-entry of --context/--limits/--vitals without writing a file.",
+ "premise_checks": [
+  {
+   "claim": "flock WARN at :87 runs inside log_activity, first called at :751 before the archive at :806",
+   "verdict": "true at base 1b787c6a0 (read in source)"
+  },
+  {
+   "claim": "offline warnings at :114/:117/:119 come before the archive; SCHEMA_WARN :822 and PLG_HINT :838-841 after it but before push/queue",
+   "verdict": "true at base (read in source; reproduced: Part 2 of the differential)"
+  },
+  {
+   "claim": "OFFLINE_WARN_MARKER is keyed on emit.sh's own PID, so it never suppresses a second warning",
+   "verdict": "FALSE on one path. --context, --limits and --vitals re-enter with exec \"$0\", which keeps the PID; the marker kept the re-entered run quiet. Sandbox, base, offline: `emit.sh --context 5 10` printed one block; the same script with the marker test deleted printed two. A plain removal therefore changes what prints, so the marker was replaced by a PID carried in the environment, not just removed."
+  },
+  {
+   "claim": "it also suppresses the first warning when a stale marker for a reused PID exists",
+   "verdict": "true (not in the item): pinned by case stale_marker_ignored; HEAD no longer reads /tmp, so the block prints there"
+  },
+  {
+   "claim": "36 empty marker files in /tmp on the host",
+   "verdict": "true at 2026-11-18 21:35 local (4 from 2026-11-11, 32 from 2026-11-18 18:00-19:59). A base run of tests/test-emission-identity.py added 4 more (it starts 4 offline emit.sh processes, one per test that leaves the URL and key unset); a HEAD run added none. The 5 files created by this worker's own base runs were removed; the 36 pre-existing files were left alone."
+  },
+  {
+   "claim": "today's tests never reach the offline path",
+   "verdict": "partly false: tests/test-emit-truncation-warning.py sets DASH_URL and SYNC_KEY, but tests/test-emission-identity.py does run offline emits (that is where the marker files came from); no existing test runs any emit.sh path with a dead stderr reader except the truncation test's broken_stderr_pipe case"
+  },
+  {
+   "claim": "no consumer reads the marker or the warning text",
+   "verdict": "true: grep of scripts/, tests/, .claude/hooks/, Makefile and docs/ finds the marker name and the warning strings only in scripts/emit.sh"
+  }
+ ],
+ "files": [
+  {
+   "path": "scripts/emit.sh",
+   "sha256": "4339704bb7fd3d8c0574e7ddea7e740962e7af3442c404e04269e123a9a8a3b4",
+   "lines": 926
+  },
+  {
+   "path": "tests/test-emit-stderr-robustness.py",
+   "sha256": "56b53ae40c12a77e0566b7c697a3643621954c6d3f4fd8685b8fb784f5d5d3fb",
+   "lines": 421
+  },
+  {
+   "path": "META/claude-emit-stderr-hardening-2026-11-19/differential.py",
+   "sha256": "174e56242aa6c0f7180e3a0e533e7d0ea613e1283e44580ef397507d8e4bf24f",
+   "lines": 125
+  }
+ ],
+ "checks": [
+  {
+   "command": "bash -n scripts/emit.sh",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "command": "python3 tests/test-emit-stderr-robustness.py",
+   "exit_code": 0,
+   "output_tail": "test_mutants_are_caught (__main__.MutationControls.test_mutants_are_caught) ... ok\ntest_dead_stderr_reader (__main__.StderrRobustnessContract.test_dead_stderr_reader) ... ok\ntest_live_stderr (__main__.StderrRobustnessContract.test_live_stderr) ... ok\ntest_no_marker_path_in_code_lines (__main__.StderrRobustnessContract.test_no_marker_path_in_code_lines) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 17.259s\n\nOK"
+  },
+  {
+   "command": "python3 META/claude-emit-stderr-hardening-2026-11-19/differential.py",
+   "exit_code": 0,
+   "output_tail": "Part 2: dead stderr reader, stderr-robustness cases\n  offline_unset_both: base rc=-13 archived=0 sent=0 | head rc=0 archived=1 sent=0 | head stored = live\n  offline_unset_sync_key: base rc=-13 archived=0 sent=0 | head rc=0 archived=1 sent=0 | head stored = live\n  offline_exec_context: base rc=-13 archived=0 sent=0 | head rc=0 archived=0 sent=0 | head stored = live\n  offline_carrier_from_other_pid: base rc=-13 archived=0 sent=0 | head rc=0 archived=1 sent=0 | head stored = live\n  stale_marker_ignored: base rc=0 archived=1 sent=0 | head rc=0 archived=1 sent=0 | head stored = live\n  schema_warn: base rc=-13 archived=1 sent=0 | head rc=0 archived=1 sent=1 | head stored = live\n  plg_hint: base rc=-13 archived=1 sent=0 | head rc=0 archived=1 sent=1 | head stored = live\n  schema_and_plg_hint: base rc=-13 archived=1 sent=0 | head rc=0 archived=1 sent=1 | head stored = live\n  lock_held: base rc=-13 archived=0 sent=0 | head rc=0 archived=1 sent=1 | head stored = live\n  quiet_online: base rc=0 archived=1 sent=1 | head rc=0 archived=1 sent=1 | head stored = live\n...\nunexpected differences: 0"
+  },
+  {
+   "command": "python3 META/claude-emit-stderr-hardening-2026-11-19/differential.py --control depth",
+   "exit_code": 1,
+   "output_tail": "expected exit 1 (control). unexpected differences: 24 (part1 stored offline_unset_both, part1 stored offline_unset_sync_key, part1 stored offline_carrier_from_other_pid, part1 stored stale_marker_ignored, part1 stored schema_warn, part1 stored plg_hint, part1 stored schema_and_plg_hint, part1 stored lock_held, part1 stored quiet_online, part3 message_700, part3 message_600, part3 message_601, part3 svg_900, part3 target_130, part3 target_120, part3 both_cut, part3 broken_stderr_pipe, part3 vitals_700, part3 c_locale_bytes, part3 utf8_locale_chars, part3 utf8_locale_cut, part3 proved_enrichment, part3 env_cannot_fake_enrichment, part3 env_cannot_move_cap)"
+  },
+  {
+   "command": "python3 META/claude-emit-stderr-hardening-2026-11-19/differential.py --control stderr",
+   "exit_code": 1,
+   "output_tail": "expected exit 1 (control). unexpected differences: 4 (part1 stderr offline_unset_both, part1 stderr offline_unset_sync_key, part1 stderr offline_exec_context, part1 stderr offline_carrier_from_other_pid)"
+  },
+  {
+   "command": "python3 tests/test-emit-truncation-warning.py",
+   "exit_code": 0,
+   "output_tail": "Ran 3 tests in 2.962s\n\nOK"
+  },
+  {
+   "command": "python3 tests/test-emission-identity.py",
+   "exit_code": 0,
+   "output_tail": "Ran 6 tests in 0.411s\n\nOK"
+  },
+  {
+   "command": "bash tests/emit-flush-selftest.sh",
+   "exit_code": 0,
+   "output_tail": "  ok   sent(5) + queued(4) + archived(3) == 12\nemit-flush-selftest: all cases pass"
+  },
+  {
+   "command": "ls /tmp/physproof-emit-offline-warned.* before/after each HEAD run above (comm -13)",
+   "exit_code": 0,
+   "output_tail": "new markers: (none) after the new test, the differential (its HEAD runs create none; its base runs' markers are detected and deleted by the harness), the controls and the three existing tests. Same check around a base run of tests/test-emission-identity.py: 4 new markers."
+  },
+  {
+   "command": "sandbox premise check: offline `bash scripts/emit.sh --context 5 10`, base vs base with the marker test deleted",
+   "exit_code": 0,
+   "output_tail": "base: 1 offline block (3 lines), rc 0; marker test deleted: 2 blocks (6 lines), rc 0; activity.log: 2 x \"context |  | 5/10\""
+  }
+ ],
+ "axioms": {},
+ "controls": [
+  {
+   "name": "flock_warn_subshell_removed",
+   "kind": "mutant (bash -n passes)",
+   "case": "lock_held",
+   "dead_stderr": true,
+   "expected": "tags ['sigpipe', 'archive-missing'] reported",
+   "observed": "tags ['archive-missing', 'exit-code', 'log', 'sigpipe', 'transport-missing']; real script on the same case: []"
+  },
+  {
+   "name": "offline_subshell_removed",
+   "kind": "mutant (bash -n passes)",
+   "case": "offline_unset_both",
+   "dead_stderr": true,
+   "expected": "tags ['sigpipe', 'archive-missing'] reported",
+   "observed": "tags ['archive-missing', 'exit-code', 'log', 'sigpipe']; real script on the same case: []"
+  },
+  {
+   "name": "schema_warn_subshell_removed",
+   "kind": "mutant (bash -n passes)",
+   "case": "schema_warn",
+   "dead_stderr": true,
+   "expected": "tags ['sigpipe', 'transport-missing'] reported",
+   "observed": "tags ['exit-code', 'log', 'queue-missing', 'sigpipe', 'transport-missing']; real script on the same case: []"
+  },
+  {
+   "name": "plg_hint_subshell_removed",
+   "kind": "mutant (bash -n passes)",
+   "case": "plg_hint",
+   "dead_stderr": true,
+   "expected": "tags ['sigpipe', 'transport-missing'] reported",
+   "observed": "tags ['exit-code', 'log', 'queue-missing', 'sigpipe', 'transport-missing']; real script on the same case: []"
+  },
+  {
+   "name": "carrier_removed",
+   "kind": "mutant (bash -n passes)",
+   "case": "offline_exec_context",
+   "dead_stderr": false,
+   "expected": "tags ['stderr'] reported",
+   "observed": "tags ['stderr']; real script on the same case: []"
+  },
+  {
+   "name": "carrier_keyed_on_presence",
+   "kind": "mutant (bash -n passes)",
+   "case": "offline_carrier_from_other_pid",
+   "dead_stderr": false,
+   "expected": "tags ['stderr'] reported",
+   "observed": "tags ['stderr']; real script on the same case: []"
+  },
+  {
+   "name": "carrier_not_exported",
+   "kind": "mutant (bash -n passes)",
+   "case": "offline_exec_context",
+   "dead_stderr": false,
+   "expected": "tags ['stderr'] reported",
+   "observed": "tags ['stderr']; real script on the same case: []"
+  },
+  {
+   "name": "tmp_marker_restored",
+   "kind": "mutant (bash -n passes)",
+   "case": "offline_unset_both",
+   "dead_stderr": false,
+   "expected": "tags ['tmp-marker'] reported",
+   "observed": "tags ['tmp-marker']; real script on the same case: []"
+  },
+  {
+   "name": "base_1b787c6a0_dead_stderr",
+   "kind": "pre-repair script",
+   "expected": "dies by SIGPIPE wherever it writes advisory stderr",
+   "observed": "rc -13 in 8 of 10 cases: archived=0 at the offline block (4 cases) and the lock WARN; archived=1 but sent=0 at SCHEMA_WARN/PLG_HINT (3 cases; base dies before push_event and queue_event, and the equivalent subshell-removed mutants report queue-missing); rc 0 in stale_marker_ignored (block hidden by the marker) and quiet_online (no stderr write)"
+  },
+  {
+   "name": "differential_control_depth",
+   "kind": "stored-bytes control (default depth 2 -> 3 in HEAD)",
+   "expected": "differential exits 1 with stored differences",
+   "observed": "exit 1, 24 unexpected differences (9 of 10 Part-1 cases; the unarchived offline --context case cannot show depth; 15 of 17 truncation cases, the two --plg cases set depth 2 on their own path)"
+  },
+  {
+   "name": "differential_control_stderr",
+   "kind": "stderr-only control (offline footer reworded in HEAD)",
+   "expected": "differential exits 1 with stderr differences only",
+   "observed": "exit 1, 4 unexpected differences, all \"part1 stderr\" on the four offline cases where both sides print the footer"
+  }
+ ],
+ "declarations": [],
+ "root_import": null,
+ "limitations": [
+  "tests/test-emit-stderr-robustness.py is not listed in the Makefile test targets (Makefile is not an owned path); the integrator may add it beside test-emit-truncation-warning.py.",
+  "Left as they were: the --stats delivery note (emit.sh --stats, dashboard unreachable) and the lines followed by an exit (ERROR, FAIL, DEGRADED, Unknown option). A dead stderr reader there changes only the exit status (death by SIGPIPE instead of 0/1/2); no event is lost, because the children of --stats have already run and the others exit anyway.",
+  "Only writes by emit.sh's own shell are covered. External programs (session-record.py, python3 helpers, curl) are separate processes; bash diagnostics written by the main shell (for example a failed builtin) are not wrapped, and none fires on the normal event path as read.",
+  "Exposure needs SIGPIPE at its default action in emit.sh (Python's subprocess restores it in children). A caller that ignores SIGPIPE turns the same writes into EPIPE failures, which never killed emit.sh. So this is a robustness fix, not repair of a measured production loss.",
+  "One deliberate stderr change: a stale marker from an earlier process with the same PID used to hide the offline block; the block now prints (case stale_marker_ignored). Stored bytes are the same.",
+  "_EMIT_OFFLINE_WARNED_PID is exported to every child of emit.sh (python3, git, curl and the background \"$0\" figure/discovery children); none reads it except emit.sh, and a child emit.sh has a new PID, so it prints its own block as it did with the marker. A caller could hide the block by exec-ing emit.sh with the variable set to its own PID; that affects stderr only.",
+  "The 36 pre-existing /tmp/physproof-emit-offline-warned.* files on the host are not removed (outside owned paths; nothing reads them now).",
+  "The C-locale mid-character cut (event refused, exit 1) is untouched, as the item requires.",
+  "The lock_held case holds .activity-log.lock with flock(2) and waits out emit.sh's 5 s timeout; the whole test takes about 17 s."
+ ],
+ "uncertainty": "Low. Every claim above is a measured run in a fenced sandbox (stub curl, no live delivery). Untested paths: --limits and --vitals exec re-entry (same exec \"$0\" mechanism as --context, which is tested), and the queue_rotate/queue_flush calls of log_activity under a busy lock (same function as the tested call).",
+ "events_emitted": 9
+}
