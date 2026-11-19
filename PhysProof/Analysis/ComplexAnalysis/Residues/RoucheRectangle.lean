@@ -38,11 +38,13 @@ integrals into the two zero counts. No homotopy is used.
   to `(min, min)` and `(max, max)`, which changes neither the rectangle nor its border.
 
 Under the hypotheses, `f` and `f + g` are nonzero on the border, so no zero lies on the border.
-`analyticOrderNatAt` reads an infinite order as `0`; under the hypotheses neither `f` nor `f + g`
-is locally zero at any point of `R` (`R` is connected and both are nonzero at the corner `z`;
-`ArgumentPrinciple.meromorphicOrderAt_ne_top_of_rectangleBorder`), so the reading hides no zero.
-Degenerate rectangles (`z.re = w.re` or `z.im = w.im`) are allowed: then `R` is its own border and
-both sides are `0`.
+`analyticOrderNatAt` reads an infinite order as `0`. Under the hypotheses neither `f` nor `f + g`
+is locally zero at any point of `R`, so this reading hides no zero: `R` is connected and both
+functions are nonzero at the corner `z`. That fact is
+`ArgumentPrinciple.meromorphicOrderAt_ne_top_of_rectangleBorder`, stated there for the meromorphic
+order (finite exactly when the analytic order of an analytic function is finite); it is not
+restated as a theorem here. Degenerate rectangles (`z.re = w.re` or `z.im = w.im`) are allowed:
+then `R` lies in its own border, neither function vanishes on `R`, and both counts are `0`.
 
 ## Instance and controls
 
@@ -477,12 +479,17 @@ assert_pure_kernel not_rouche_rectangle_of_le
 assert_pure_kernel rectangleIntegral'_logDeriv_id_square
 assert_pure_kernel not_rectangleIntegral_logDeriv_eq_zero_of_ne_zero
 
+#print axioms continuousOn_logDeriv_rectangleBorder
 #print axioms rectangleIntegral_logDeriv_eq_zero_of_mem_slitPlane
 #print axioms rouche_rectangle
 #print axioms rouche_rectangle'
+#print axioms finsum_analyticOrderNatAt_sq_square
+#print axioms finsum_analyticOrderNatAt_id_square
 #print axioms finsum_analyticOrderNatAt_sq_add_half_square
 #print axioms finsum_analyticOrderNatAt_sq_add_half_square_direct
+#print axioms analyticOrderNatAt_sq_add_half_zero_ne
 #print axioms not_rouche_rectangle_of_le
+#print axioms rectangleIntegral'_logDeriv_id_square
 #print axioms not_rectangleIntegral_logDeriv_eq_zero_of_ne_zero
 
 end PhysProof.RoucheRectangle

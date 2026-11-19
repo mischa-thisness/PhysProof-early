@@ -1,0 +1,214 @@
+{
+ "task": "claude-riemann-rouche-rectangle-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/riemann-rouche-rectangle-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/ComplexAnalysis/Residues/RoucheRectangle.lean",
+   "sha256": "b271ee7edd174542ee4fcc2a3b429995455a800789544f0141ac3b37abece24d",
+   "lines": 495
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-riemann-rouche-rectangle-2026-11-19 PhysProof/Analysis/ComplexAnalysis/Residues/RoucheRectangle.lean",
+   "exit_code": 0,
+   "output_tail": " Quot.sound]\n'PhysProof.RoucheRectangle.finsum_analyticOrderNatAt_sq_add_half_square_direct' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.RoucheRectangle.analyticOrderNatAt_sq_add_half_zero_ne' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.RoucheRectangle.not_rouche_rectangle_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.RoucheRectangle.rectangleIntegral'_logDeriv_id_square' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.RoucheRectangle.not_rectangleIntegral_logDeriv_eq_zero_of_ne_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "note": "no warning or error lines (grep -c 'warning|error' = 0); 12 #print axioms lines, none with sorryAx; 12 assert_pure_kernel guards pass"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-riemann-rouche-rectangle-2026-11-19 .scratch-work/MutantStrict.lean (rouche_rectangle with <= in place of <; untracked scratch)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantStrict.lean:181:22: error: Application type mismatch: The argument\n  not_lt.mpr (norm_nonneg ?m.107)\nhas type\n  ¬‖?m.107‖ < 0\nbut is expected to have type\n  ¬‖g p‖ ≤ 0\nin the application\n  absurd this (not_lt.mpr (norm_nonneg ?m.107))\n.scratch-work/MutantStrict.lean:186:22: error: Application type mismatch: The argument\n  this\nhas type\n  ‖g p‖ ≤ ‖g p‖\nbut is expected to have type\n  ?m.167 < ?m.167\nin the application\n  lt_irrefl ?m.167 this\n.scratch-work/MutantStrict.lean:193:6: error: Type mismatch\n  hlt p hp\nhas type\n  ‖g p‖ ≤ ‖f p‖\nbut is expected to have type\n  ‖g p‖ < ‖f p‖"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-riemann-rouche-rectangle-2026-11-19 .scratch-work/MutantSlit.lean (edge lemma with h p != 0 in place of h p in slitPlane; untracked scratch)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantSlit.lean:142:35: error: Application type mismatch: The argument\n  hslit p hp\nhas type\n  h p ≠ 0\nbut is expected to have type\n  h p ∈ slitPlane\nin the application\n  slitPlane_ne_zero (hslit p hp)\n.scratch-work/MutantSlit.lean:145:19: error: Type mismatch\n  hslit ((fun x ↦ ↑x + ↑z.im * I) x) (mapsTo_rectangleBorder_left_im z w hx)\nhas type\n  h ((fun x ↦ ↑x + ↑z.im * I) x) ≠ 0\nbut is expected to have type\n  h (↑x + ↑z.im * I) ∈ slitPlane"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-riemann-rouche-rectangle-2026-11-19 .scratch-work/MutantCount.lean (module plus a claim that the instance count is 1; untracked scratch)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantCount.lean:491:96: error: unsolved goals\nh : ℂ → ℂ\n⊢ 2 = 1"
+  }
+ ],
+ "axioms": {
+  "continuousOn_logDeriv_rectangleBorder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rectangleIntegral_logDeriv_eq_zero_of_mem_slitPlane": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rouche_rectangle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rouche_rectangle'": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finsum_analyticOrderNatAt_sq_square": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finsum_analyticOrderNatAt_id_square": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finsum_analyticOrderNatAt_sq_add_half_square": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finsum_analyticOrderNatAt_sq_add_half_square_direct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "analyticOrderNatAt_sq_add_half_zero_ne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_rouche_rectangle_of_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rectangleIntegral'_logDeriv_id_square": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_rectangleIntegral_logDeriv_eq_zero_of_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "finsum_analyticOrderNatAt_sq_add_half_square",
+   "kind": "instance (via Rouche)",
+   "expected": "s^2+1/2 has 2 zeros with multiplicity in the square [-1-i, 1+i]",
+   "observed": "proved = 2, axioms propext/Classical.choice/Quot.sound"
+  },
+  {
+   "name": "finsum_analyticOrderNatAt_sq_add_half_square_direct",
+   "kind": "independent cross-check (no Rouche, no argument principle)",
+   "expected": "same count 2 from the factorisation (s-a)(s+a), a = i sqrt2/2, two simple zeros in the square",
+   "observed": "proved = 2"
+  },
+  {
+   "name": "finsum_analyticOrderNatAt_sq_square",
+   "kind": "comparison function count (multiplicity matters)",
+   "expected": "s^2 has one distinct zero but count 2",
+   "observed": "proved = 2"
+  },
+  {
+   "name": "analyticOrderNatAt_sq_add_half_zero_ne",
+   "kind": "control: zeros move, count does not",
+   "expected": "order of s^2+1/2 at 0 is 0 while order of s^2 at 0 is 2",
+   "observed": "proved (0, 2)"
+  },
+  {
+   "name": "not_rouche_rectangle_of_le",
+   "kind": "proved negation of the mutant with <= in place of <",
+   "expected": "false as a universal statement: f = s, g = -s on the square give 0 vs 1",
+   "observed": "proved; f+g = 0 has order top, read as 0 by analyticOrderNatAt; the count for f is 1. With 'infinitely many zeros' as the reading, the counts differ as well"
+  },
+  {
+   "name": "not_rectangleIntegral_logDeriv_eq_zero_of_ne_zero",
+   "kind": "proved negation of the edge-lemma mutant with h p != 0 in place of slitPlane",
+   "expected": "false: h = s on the square has normalised integral 1",
+   "observed": "proved via rectangleIntegral'_logDeriv_id_square = 1"
+  },
+  {
+   "name": "MutantStrict (proof breakage)",
+   "kind": "mutant compile",
+   "expected": "the proof breaks exactly where strictness is used",
+   "observed": "exit 1: errors at hf0 (norm_nonneg vs <=), hfg0 (lt_irrefl), and mem_slitPlane_of_norm_lt_one (needs <). This shows where the proof uses <; the statement's falsity is shown by not_rouche_rectangle_of_le, not by these type errors"
+  },
+  {
+   "name": "MutantSlit (proof breakage)",
+   "kind": "mutant compile",
+   "expected": "the proof breaks where the slit plane is used",
+   "observed": "exit 1: slitPlane_ne_zero and clog_real need h p in slitPlane. Falsity of the weakened statement is shown by not_rectangleIntegral_logDeriv_eq_zero_of_ne_zero"
+  },
+  {
+   "name": "MutantCount",
+   "kind": "false value must fail",
+   "expected": "claiming the instance count is 1 fails on the value, not on a type",
+   "observed": "exit 1: unsolved goals 2 = 1 after rewriting with the proved count"
+  },
+  {
+   "name": "example (s + 3)",
+   "kind": "non-vacuity of the edge lemma",
+   "expected": "hypotheses satisfiable on a concrete function",
+   "observed": "elaborates: RectangleIntegral (logDeriv (s+3)) over the square = 0"
+  }
+ ],
+ "declarations": [
+  "theorem continuousOn_logDeriv_rectangleBorder",
+  "private lemma hIntegral_logDeriv_eq",
+  "private lemma vIntegral_logDeriv_eq",
+  "theorem rectangleIntegral_logDeriv_eq_zero_of_mem_slitPlane",
+  "private lemma natCast_finsum_mem",
+  "theorem rouche_rectangle",
+  "private lemma uIcc_min_max",
+  "private lemma rectangleBorder_minMax",
+  "theorem rouche_rectangle'",
+  "private lemma analyticOrderNatAt_eq_zero_of_ne",
+  "private lemma finsum_mem_eq_of_eq_zero_off",
+  "private lemma mem_square_of_re_im",
+  "private lemma zero_mem_square",
+  "private lemma one_le_norm_of_mem_squareBorder",
+  "private lemma ne_zero_of_mem_squareBorder",
+  "private lemma analyticOrderNatAt_sq_zero",
+  "theorem finsum_analyticOrderNatAt_sq_square",
+  "theorem finsum_analyticOrderNatAt_id_square",
+  "theorem finsum_analyticOrderNatAt_sq_add_half_square",
+  "private lemma analyticOrderNatAt_mul_sub_sub",
+  "private def halfRoot",
+  "private lemma halfRoot_im",
+  "private lemma halfRoot_ne_neg",
+  "private lemma sq_add_half_eq",
+  "private lemma abs_halfRoot_im_le",
+  "theorem finsum_analyticOrderNatAt_sq_add_half_square_direct",
+  "theorem analyticOrderNatAt_sq_add_half_zero_ne",
+  "theorem not_rouche_rectangle_of_le",
+  "theorem rectangleIntegral'_logDeriv_id_square",
+  "theorem not_rectangleIntegral_logDeriv_eq_zero_of_ne_zero",
+  "example"
+ ],
+ "declarations_count": 31,
+ "declaration_cap": 36,
+ "root_import": "PhysProof.Analysis.ComplexAnalysis.Residues.RoucheRectangle",
+ "premise_verification": [
+  "grep -ri rouche over PhysProof/ and Mathlib: only the ArgumentPrinciple.lean docstring 'Rouche's theorem is not proved here'; no theorem",
+  "Mathlib names confirmed at the pin: HasDerivAt.clog_real (SpecialFunctions/Complex/LogDeriv.lean:87), HasDerivAt.comp_ofReal (Complex/RealDeriv.lean:98), intervalIntegral.integral_eq_sub_of_hasDerivAt (FundThmCalculus.lean:1148), logDeriv_mul (Calculus/LogDeriv.lean:83), Complex.mem_slitPlane_of_norm_lt_one (Complex/Basic.lean:678)",
+  "in-tree reuse instead of re-proof: RectangleBorderIntegrable.add and ContinuousOn.rectangleBorder_integrable (ResidueCalcOnRectangles.lean), rectangleIntegral'_logDeriv_eq_finsum_analyticOrderNatAt (ArgumentPrinciple.lean)",
+  "the work item's owned_path field names META/claude-riemann-rouche-rectangle-2026-11-20; the assignment's owned path META/claude-riemann-rouche-rectangle-2026-11-19 was used"
+ ],
+ "limitations": [
+  "Axis-parallel rectangles only; no general cycles, winding numbers or homotopy invariance",
+  "Analytic f, g only (AnalyticOnNhd on the closed rectangle); no meromorphic version, no symmetric Rouche (|f+g| < |f|+|g|)",
+  "Zero counts use analyticOrderNatAt, which reads an infinite order as 0; the module docstring explains why, under the hypotheses, no zero is hidden (via ArgumentPrinciple.meromorphicOrderAt_ne_top_of_rectangleBorder), but that fact is not restated as a theorem here",
+  "No zero counts of zeta or of any L-function; does not clear the riemann pillar blocker (changing that referent is Mischa's call)",
+  "The ported Residues files are unchanged; local check only, pending integration"
+ ],
+ "uncertainty": "Low for the mathematics: every public theorem is kernel-checked with axioms propext/Classical.choice/Quot.sound and the instance is confirmed by two independent routes. Residual risk is integration only (root import and omnibus regeneration are the integrator's), and the elaboration was checked against main's build at the base, not a fresh build. The first three live-feed events carry analogy confidence 4/100 because the score was passed on the wrong scale; a later calibration event corrects this.",
+ "events_emitted": 11,
+ "events_note": "counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation id; includes one auto-generated figure event emitted by emit.sh after the proved event"
+}
