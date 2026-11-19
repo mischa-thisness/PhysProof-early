@@ -83,4 +83,40 @@ theorem mutant_specular_integral_wrong_constant :
   field_simp
   ring
 
+/-- M7: with all-free-electron inputs the diffuse depth stays below 45 nm (false: it lies in
+[46.6, 46.8], see pippard_freeElectron_consistent). -/
+theorem mutant_freeElectron_diffuse_below_45 {ξ lam : ℝ} (hξ : 2350 ≤ ξ ∧ ξ ≤ 2370)
+    (hrel : lam ^ 3 = pippardDiffuseCoeff * ξ * londonDepthSqNm aluminumElectronDensity) :
+    lam ≤ 45 := by
+  obtain ⟨hd1, hd2⟩ := pippardDiffuseCoeff_bracket
+  obtain ⟨hL1, hL2⟩ := londonDepthSqNm_bracket
+  exact (cube_bounds_of_product (c₀ := 27566 / 10 ^ 5) (c₁ := 27567 / 10 ^ 5)
+    (ξ₀ := 2350) (ξ₁ := 2370) (L₀ := 15636 / 100) (L₁ := 15637 / 100) (lo := 466 / 10) (hi := 45)
+    (by norm_num) (by norm_num) (by norm_num)
+    ⟨hd1.le, hd2.le⟩ hξ ⟨hL1.le, hL2.le⟩
+    (by norm_num) (by norm_num) hrel).2
+
+/-- M8: with all-free-electron inputs the specular depth reaches the 1σ interval, 45 ≤ λ
+(false: it lies in [41.4, 41.6]). -/
+theorem mutant_freeElectron_specular_reaches_45 {ξ lam : ℝ} (hξ : 2350 ≤ ξ ∧ ξ ≤ 2370)
+    (hrel : lam ^ 3 = pippardSpecularCoeff * ξ * londonDepthSqNm aluminumElectronDensity) :
+    (45 : ℝ) ≤ lam := by
+  obtain ⟨hs1, hs2⟩ := pippardSpecularCoeff_bracket
+  obtain ⟨hL1, hL2⟩ := londonDepthSqNm_bracket
+  exact (cube_bounds_of_product (c₀ := (8 / 9) ^ 3 * (27566 / 10 ^ 5))
+    (c₁ := (8 / 9) ^ 3 * (27567 / 10 ^ 5))
+    (ξ₀ := 2350) (ξ₁ := 2370) (L₀ := 15636 / 100) (L₁ := 15637 / 100) (lo := 45) (hi := 416 / 10)
+    (by norm_num) (by norm_num) (by norm_num)
+    ⟨hs1.le, hs2.le⟩ hξ ⟨hL1.le, hL2.le⟩
+    (by norm_num) (by norm_num) hrel).1
+
+/-- M9: the mass-cancellation identity with the hypothesis m ≠ 0 dropped, at m = 0 and every
+other input 1 (false: the left side is 0 and the right side is 1/π). -/
+theorem mutant_mass_free_at_zero :
+    (1 : ℝ) * (1 * 1 / 0) / (Real.pi * 1) * londonDepthSq 0 1 1 1 =
+      1 ^ 2 * 1 / (Real.pi * 1 * (1 * 1 * 1 ^ 2)) := by
+  unfold londonDepthSq
+  have hpi : 0 < Real.pi := Real.pi_pos
+  norm_num
+
 end PhysProof.AluminumPippardPenetration

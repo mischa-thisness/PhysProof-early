@@ -50,7 +50,7 @@ def g(x):
     return 4 / 3 if x < 1e-6 else 4 * (math.sin(x) - x * math.cos(x)) / x**3
 def K(q, nn=400000, R=60.0):
     h = R / nn
-    acc = 0.0
+    acc = math.exp(0.0) * g(0.0)  # r = 0 endpoint of Simpson's rule (= 4/3)
     for i in range(1, nn):
         r = i * h
         acc += (4 if i % 2 else 2) * math.exp(-r) * g(q * r)
@@ -59,3 +59,23 @@ def K(q, nn=400000, R=60.0):
 for q in (1.0, 50.0, 400.0):
     closed = (3 / (2 * q**3)) * ((1 + q * q) * math.atan(q) - q)
     print(f"  q={q}: numeric {K(q):.6f}  closed {closed:.6f}  3pi/(4q) {3*math.pi/(4*q):.6f}")
+
+# Mixed vs one-model inputs (repair round). xi0 = hbar vF / (pi Delta0) with the inputs of
+# aluminum_coherence_free_electron_derivation_excluded (CondensedMatterClassicsTest).
+hbar = F(1054571817, 10**43)
+vF_tab = F(203) * 10**4                 # Ashcroft-Mermin free-electron v_F(Al), tabulated
+Delta0 = F(28839179412, 10**33)         # 0.18 meV
+xi_fe = float(hbar * vF_tab / Delta0) / math.pi * 1e9
+kF = (3 * math.pi**2 * float(n)) ** (1 / 3)
+vF_n = float(hbar) * kF / float(me)
+xi_fe_n = float(hbar) * vF_n / (math.pi * float(Delta0)) * 1e9
+print("free-electron xi0 (tabulated vF) [nm] =", xi_fe)
+print("vF = hbar (3 pi^2 n)^(1/3) / m_e at the cited n =", vF_n, " xi0 [nm] =", xi_fe_n)
+for label, xi in (("tabulated vF", xi_fe), ("vF from n", xi_fe_n)):
+    d = (cD * xi * float(L2)) ** (1 / 3)
+    print(f"  all-free-electron ({label}): diffuse {d:.3f}  specular {8/9*d:.3f}")
+mstar = xi_fe / 1600
+print("effective mass that maps xi0 = 1600 nm onto the free-electron product: m*/m_e =", mstar,
+      " back-solved vF =", float(vF_tab) / mstar, " matching lambda_L [nm] =", math.sqrt(float(L2) * mstar))
+print("products xi0*lambda_L^2 [nm^3]: mixed(1600, free lambda_L) =", 1600 * float(L2),
+      " all-free-electron =", xi_fe * float(L2), " (1600, lambda_L(m*)) =", 1600 * float(L2) * mstar)

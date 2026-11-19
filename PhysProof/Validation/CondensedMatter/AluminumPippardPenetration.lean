@@ -6,8 +6,8 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: superconductor_test, condensed_matter_classics_test
-desc: Evaluates the local London penetration depth λ_L² = m_e/(μ₀ n e²) of free-electron aluminium exactly (CODATA 2022 m_e and μ₀, SI-exact e, n = 18.06×10²⁸ m⁻³ from Ashcroft–Mermin Table 1.1) and proves λ_L lies in (12.504, 12.505) nm, below the cited [30, 70] nm band of LondonPenetrationAlTest and below the recorded 50 ± 5 nm. The miss holds for every electron density of at least 3.2×10²⁸ m⁻³ and fails at 3.1×10²⁸ m⁻³. Pippard's extreme-anomalous cube law λ³ = c·ξ₀·λ_L² is then stated for every ξ₀ in the coherence-length interval [1500, 1700] nm and every coefficient c between the specular value (8/9)³·√3/(2π) and the diffuse value √3/(2π): every real λ solving it lies in [35.6, 42] nm, inside [30, 70] and below 45 nm. Such a λ exists and is unique. The two coefficients are derived, not quoted: the improper integrals ∫₀^∞ x/(x³+1) dx = 2π/(3√3) and ∫₀^∞ ln(1+x⁻³) dx = 2π/√3 are proved, so the cited Reuter–Sondheimer specular and diffuse depth formulas, applied to the cited large-q Pippard kernel tail 3π/(4ξ₀λ_L²q), give exactly these cube laws.
-relevance: The [30, 70] nm band of LondonPenetrationAlTest is cited, and the aluminium coherence length had been combined with a penetration depth only through the literal λ_L = 16 nm of cm_classics_s989_type_i_gl_kappa_and_free_electron_exclusion_matches_derived. This module shows that the local free-electron formula cannot supply the band. Pippard's nonlocal correction, fed the in-tree coherence-length measurement, does land in it. Nonlocality is load-bearing for the band claim. The prediction stays below the recorded 1σ interval [45, 55] nm, and theorems below show that this residual depends on the coefficient and on the λ_L input.
+desc: Evaluates the local London penetration depth λ_L² = m_e/(μ₀ n e²) of free-electron aluminium exactly (CODATA 2022 m_e and μ₀, SI-exact e, n = 18.06×10²⁸ m⁻³ from Ashcroft–Mermin Table 1.1) and proves λ_L lies in (12.504, 12.505) nm, below the cited [30, 70] nm band of LondonPenetrationAlTest and below the recorded 50 ± 5 nm. The miss holds for every electron density of at least 3.2×10²⁸ m⁻³ and fails at 3.1×10²⁸ m⁻³. Pippard's extreme-anomalous cube law λ³ = c·ξ₀·λ_L² is then stated for every ξ₀ in the coherence-length interval [1500, 1700] nm and every coefficient c between the specular value (8/9)³·√3/(2π) and the diffuse value √3/(2π): every real λ solving it lies in [35.6, 42] nm, inside [30, 70] and below 45 nm. Such a λ exists and is unique. The two coefficients are derived, not quoted: the improper integrals ∫₀^∞ x/(x³+1) dx = 2π/(3√3) and ∫₀^∞ ln(1+x⁻³) dx = 2π/√3 are proved, so the cited Reuter–Sondheimer specular and diffuse depth formulas, applied to the cited large-q Pippard kernel tail 3π/(4ξ₀λ_L²q), give exactly these cube laws. The [35.6, 42] nm result pairs the free-electron λ_L with Tinkham's effective-v_F coherence length; the product ξ₀λ_L² does not depend on the carrier mass when both inputs use one mass (proved), and with the free-electron coherence length (≈ 2363 nm, the value aluminum_coherence_free_electron_derivation_excluded evaluates) the diffuse depth lies in [46.6, 46.8] nm, inside the recorded 1σ interval, and the specular depth in [41.4, 41.6] nm.
+relevance: The [30, 70] nm band of LondonPenetrationAlTest is cited, and the aluminium coherence length had been combined with a penetration depth only through the literal λ_L = 16 nm of cm_classics_s989_type_i_gl_kappa_and_free_electron_exclusion_matches_derived. This module shows that the local free-electron formula cannot supply the band. Pippard's nonlocal correction does land in it, whether its inputs are Tinkham's coherence length with the free-electron λ_L or both free-electron. Nonlocality is load-bearing for the band claim. Whether the depth also reaches the recorded 1σ interval [45, 55] nm depends on the inputs and the surface convention: the mixed pair (Tinkham's effective-v_F ξ₀ = 1600 ± 100 nm with the free-electron λ_L) gives 35.6-42 nm, below it; all-free-electron inputs give 46.6-46.8 nm (diffuse, inside it) and 41.4-41.6 nm (specular, below it). The value below 45 nm is a property of the mixed inputs, not a physical residual.
 diffRationale: Exact rational arithmetic on cited inputs; √3 and π enter through rational brackets (Mathlib's six-digit π bounds); cube roots are avoided by stating every Pippard result on the cube and using the strict monotonicity of x ↦ x³. The two integral constants come from one shared log/arctan antiderivative and Mathlib's improper-integral fundamental theorem, plus the scaling substitution q = kx.
 ref: A. B. Pippard, Proc. R. Soc. Lond. A 216, 547 (1953), doi:10.1098/rspa.1953.0040; N. W. Ashcroft & N. D. Mermin, Solid State Physics (1976), Table 1.1; G. E. H. Reuter & E. H. Sondheimer, Proc. R. Soc. Lond. A 195, 336 (1948); J. Gao, The Physics of Superconducting Microwave Resonators, PhD thesis, California Institute of Technology (2008)
 -/
@@ -18,14 +18,19 @@ distance before it dies away. The simplest theory, due to the London brothers, s
 the leak depth depends only on how many free electrons the metal has. For aluminium,
 with three free electrons per atom, that recipe gives about 12.5 nanometres. The
 recorded value is about 50 nanometres, and the comparison band runs from 30 to 70.
-The simple recipe misses by a factor of four. Aluminium's Cooper pairs are huge, about
-1600 nanometres across, far larger than the leak depth, so the electrons respond to the
-field averaged over a long stretch instead of point by point. Pippard's 1953 correction
-accounts for that averaging. Fed the measured pair size, it gives 36 to 42 nanometres,
-depending on how electrons bounce off the surface. That lands inside the band, though still a
-little below the recorded value.
+The simple recipe misses by a factor of four. Aluminium's Cooper pairs are huge, more
+than a thousand nanometres across, far larger than the leak depth, so the electrons respond
+to the field averaged over a long stretch instead of point by point. Pippard's 1953
+correction accounts for that averaging. Fed Tinkham's coherence length (1600 nanometres, a
+value fitted with an effective electron speed) together with the free-electron London
+depth, it gives 36 to 42 nanometres, depending on how electrons bounce off the surface.
+That lands inside the band but below the recorded value. Those two inputs come from
+different models, though. In Pippard's formula the electron mass cancels when both inputs
+use the same electrons, and taking both from the free-electron model gives about 46.7
+nanometres for rough (diffuse) surfaces, inside the recorded range, and about 41.5 for
+mirror-like (specular) ones.
 confidence: 80
-breaks: The London formula, Pippard's kernel and the two surface-scattering depth formulas are quoted, not derived from BCS theory here. The file proves the integrals those formulas need and where they land on cited inputs. It does not explain the remaining gap to 50 nm.
+breaks: The London formula, Pippard's kernel, the BCS coherence-length formula and the two surface-scattering depth formulas are quoted, not derived from BCS theory here. The file proves the integrals those formulas need and where they land on cited inputs. Which surface convention fits the measured samples, finite temperature and corrections to the extreme limit are not analysed.
 -/
 
 import PhysProof.Validation.CondensedMatter.SuperconductorTest
@@ -44,9 +49,13 @@ import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
 One-line answer: the local London depth of free-electron aluminium lies in
 `(12.504, 12.505) nm`, outside the cited `[30, 70] nm` band of `LondonPenetrationAlTest`.
-Pippard's extreme-anomalous limit uses the in-tree coherence length
-`ξ₀ ∈ [1500, 1700] nm`. It puts the depth in `[35.6, 42] nm`, inside the band and below
-the recorded 1σ interval `[45, 55] nm`.
+Pippard's extreme-anomalous limit with the in-tree coherence length `ξ₀ ∈ [1500, 1700] nm`
+puts the depth in `[35.6, 42] nm`, inside the band and below the recorded 1σ interval
+`[45, 55] nm`. That pair of inputs mixes two models: the in-tree record calls 1600 nm
+Tinkham's effective-`v_F` value, while `λ_L` is free-electron. With both inputs
+free-electron (`ξ₀ ≈ 2363 nm`) the diffuse depth lies in `[46.6, 46.8] nm`, inside the
+recorded interval, and the specular depth in `[41.4, 41.6] nm`
+(`pippard_freeElectron_consistent`).
 
 ## The formulas
 
@@ -75,8 +84,10 @@ the recorded 1σ interval `[45, 55] nm`.
 coefficient and said diffuse scattering multiplies the depth by `9/8`, giving about 46 nm.
 The formulas above give the reverse. `√3/(2π)` is the diffuse coefficient and specular
 reflection multiplies the depth by `8/9` (`specularDepth_eq_eight_ninths_diffuseDepth`,
-proved from the two depth formulas). The 46 nm figure applies the `9/8` twice. `ninthEighths_variant_enters_measurement` records where
-that variant would land.
+proved from the two depth formulas). The 46 nm figure applies the `9/8` twice.
+`ninthEighths_variant_enters_measurement` records where that variant would land. Its
+closeness to the all-free-electron diffuse depth (46.7 nm, `pippard_freeElectron_consistent`)
+is a numerical coincidence: that value comes from changing `ξ₀`, not the coefficient.
 
 ## Inputs (cited)
 
@@ -89,7 +100,14 @@ that variant would land.
   (`londonDepthNm_lt_30`) holds for every density of at least 3.2 × 10²⁸ m⁻³, so it does
   not rest on these digits.
 * `ξ₀`: the measurement interval of `aluminum_coherence_length` (`1600 ± 100 nm`,
-  Tinkham, cited in `CondensedMatterClassicsTest`).
+  Tinkham, cited in `CondensedMatterClassicsTest`). That record calls 1600 nm an
+  empirical, effective-`v_F` value (back-solved `v_F ≈ 1.37 × 10⁶ m/s`). It is not the
+  free-electron value: `aluminum_coherence_free_electron_derivation_excluded` shows that
+  `ħ v_F / (π Δ₀)` with the free-electron `v_F = 2.03 × 10⁶ m/s` gives about 2363 nm,
+  outside its band. Pairing this `ξ₀` with the free-electron `λ_L` therefore mixes two
+  models; the section "The inputs come from two models" below treats this.
+* `freeElectronCoherenceNm`: that free-electron value, `10⁹ ħ v_F / (π Δ₀)` with the
+  inputs of `aluminum_coherence_free_electron_derivation_excluded` (cited there).
 
 ## What is proved (sorry-free, standard axioms only)
 
@@ -109,7 +127,9 @@ that variant would land.
   `pippardSpecular_depth_mem`: specular coefficient, `35.6 ≤ λ ≤ 37.3`.
 * `pippard_in_band_below_measurement`: under the hypotheses of `pippard_depth_mem`, `λ`
   lies in the `[30, 70]` band, `λ < 45`, and `λ` lies below every point of the
-  measurement interval `[45, 55]`.
+  measurement interval `[45, 55]`. The part below `45` holds for these mixed inputs
+  (Tinkham's effective-`v_F` `ξ₀` with the free-electron `λ_L`); see
+  `pippard_freeElectron_consistent`.
 * `pippard_exists_unique`: for every such `ξ₀` and `c`, exactly one real `λ` solves the
   cube law, namely `pippardDepth c ξ₀ λ_L² = (c ξ₀ λ_L²)^{1/3}`. The universal statements
   above are therefore not vacuous.
@@ -136,8 +156,21 @@ that variant would land.
   `specularDepth_eq_eight_ninths_diffuseDepth`: specular depth `= (8/9) ·` diffuse depth.
 * `aluminumDiffuseDepth_mem`, `aluminumSpecularDepth_mem`: for every `ξ₀` in the
   coherence-length interval, the diffuse depth of the aluminium tail lies in `[40, 42] nm`
-  and the specular depth in `[35.6, 37.3] nm`, each inside the `[30, 70]` band and outside
-  the recorded 1σ interval.
+  and the specular depth in `[35.6, 37.3] nm`, each inside the `[30, 70]` band and, with
+  these mixed inputs, outside the recorded 1σ interval.
+* `coherence_london_product_mass_free`: with `ξ₀ = ħ v_F/(π Δ)`, `v_F = ħ k_F/m` and
+  `λ_L² = m/(μ₀ n e²)`, `ξ₀ λ_L² = ħ² k_F/(π Δ μ₀ n e²)` for every `m ≠ 0`.
+  `coherence_london_product_eq`: two nonzero masses give the same product.
+  `coherence_london_product_mixed`: taking `ξ₀` with mass `m₁` and `λ_L` with mass `m₂`
+  multiplies the product by `m₂ / m₁` (no hypotheses).
+* `freeElectronCoherenceNm_bracket`: the free-electron coherence length of
+  `aluminum_coherence_free_electron_derivation_excluded`, in nm, lies in `(2362, 2364)`,
+  outside `[1500, 1700]`.
+* `pippard_freeElectron_consistent`: for every `ξ₀ ∈ [2350, 2370] nm` (all-free-electron
+  inputs), every diffuse solution lies in `[46.6, 46.8] nm`, in the band and inside the
+  recorded 1σ interval, and every specular solution lies in `[41.4, 41.6] nm`, in the band
+  and outside that interval. `pippard_at_freeElectronCoherence` is the instance at
+  `freeElectronCoherenceNm`.
 
 ## Controls (proved, so the conclusions above are not automatic)
 
@@ -149,12 +182,18 @@ that variant would land.
   bound `λ ≤ 42` fails. At `ξ₀ = 2000 nm` the diffuse cube law has a solution above 42.
 * `ninthEighths_variant_enters_measurement`: with the coefficient `(9/8)³ · √3/(2π)` (the
   scouting note's double-counted variant), every solution lies in `[45, 47.1]`, inside the
-  1σ interval. The residual `λ < 45` rests on the coefficient.
+  1σ interval. The statement `λ < 45` rests on the coefficient.
 * `pippard_with_literal_16nm`: with the literal `λ_L = 16 nm` that
   `cm_classics_s989_type_i_gl_kappa_and_free_electron_exclusion_matches_derived` uses,
   the diffuse solution lies in `[47, 49.4]` (inside `[45, 55]`) and the specular one in
-  `[42, 43.9]`. The residual also rests on the `λ_L` input. This is a sensitivity
-  statement. Nothing here derives 16 nm or claims agreement with the measurement.
+  `[42, 43.9]`. The statement `λ < 45` also rests on the `λ_L` input. This is a
+  sensitivity statement. Nothing here derives 16 nm or claims agreement with the
+  measurement.
+* `pippard_freeElectron_consistent` (listed above) is the third sensitivity statement:
+  with `ξ₀` and `λ_L` from one model, the diffuse depth enters the recorded interval and
+  the specular depth does not. So `λ < 45` in `pippard_in_band_below_measurement` comes
+  from mixing Tinkham's effective-`v_F` `ξ₀` with the free-electron `λ_L`. It is not a
+  physical residual.
 
 ## What is not proved
 
@@ -174,8 +213,18 @@ that variant would land.
   partially specular surface yields such a coefficient.
 * The inputs are cited literals and are not propagated with their uncertainties. Finite
   temperature, band structure (an effective mass or a Fermi-surface average in `λ_L`)
-  and finite-`ξ₀/λ` corrections to the extreme limit are not analysed. The gap between
-  the prediction and the recorded 50 nm is not explained.
+  and finite-`ξ₀/λ` corrections to the extreme limit are not analysed.
+* What the comparison with the recorded `50 ± 5 nm` does and does not show. With Tinkham's
+  `ξ₀ = 1600 ± 100 nm` (an effective-`v_F` value, per `aluminum_coherence_length`) and the
+  free-electron `λ_L`, the depth is `35.6`–`42 nm`, below the recorded interval. These two
+  inputs come from different models. Since `ξ₀ λ_L²` does not depend on the carrier mass
+  when both use one mass (`coherence_london_product_mass_free`), the all-free-electron pair
+  gives diffuse `46.6`–`46.8 nm` (inside the interval) and specular `41.4`–`41.6 nm`
+  (below it). If Tinkham's effective `v_F ≈ 1.37 × 10⁶ m/s` is read as `ħ k_F / m*` with
+  the free-electron `k_F`, then `m* ≈ 1.48 m_e`, and the matching `λ_L ≈ 15.2 nm` gives the
+  same product as the all-free-electron pair (`numeric_checks.py`, not Lean). Which surface
+  convention fits the measured samples is not decided here, and no agreement with the
+  measurement is claimed.
 * The module adds no `@experiment` entry and no `TestablePrediction` instance. It leaves
   `SuperconductorTest` and `CondensedMatterClassicsTest` unchanged.
 
@@ -451,10 +500,14 @@ theorem pippardSpecular_depth_mem {ξ lam : ℝ} (hξ : ξ ∈ aluminum_coherenc
     ⟨hs1.le, hs2.le⟩ (coherence_interval_bounds hξ) ⟨hL1.le, hL2.le⟩
     (by norm_num) (by norm_num) hrel
 
-/-- **The Pippard depth lands in the band and stays below the recorded interval.** Under
-the hypotheses of `pippard_depth_mem`, `λ` lies in the `[30, 70] nm` band of
-`LondonPenetrationAlTest`, `λ < 45 nm`, `λ` lies below every point of the measurement
-interval `[45, 55] nm` of `london_penetration_al`, and so lies outside it. -/
+/-- **With the mixed inputs, the Pippard depth lands in the band and stays below the
+recorded interval.** Under the hypotheses of `pippard_depth_mem`, `λ` lies in the
+`[30, 70] nm` band of `LondonPenetrationAlTest`, `λ < 45 nm`, `λ` lies below every point of
+the measurement interval `[45, 55] nm` of `london_penetration_al`, and so lies outside it.
+The inputs are Tinkham's coherence-length interval, which `aluminum_coherence_length` calls
+an effective-`v_F` value, and the free-electron `λ_L`. The band landing does not depend on
+this pairing; the part below `45 nm` does. With both inputs free-electron the diffuse depth
+lies inside the recorded interval (`pippard_freeElectron_consistent`). -/
 theorem pippard_in_band_below_measurement {c ξ lam : ℝ}
     (hc : pippardSpecularCoeff ≤ c ∧ c ≤ pippardDiffuseCoeff)
     (hξ : ξ ∈ aluminum_coherence_length.interval)
@@ -916,10 +969,12 @@ theorem londonDepthSqNm_pos : 0 < londonDepthSqNm aluminumElectronDensity := by
   linarith [londonDepthSqNm_bracket.1]
 
 /-- **Aluminium, diffuse surface, from the depth formula.** For every `ξ₀` in the
-coherence-length interval `[1500, 1700] nm`, the diffuse depth of the extreme-anomalous tail
-lies in `[40, 42] nm`, inside the `[30, 70] nm` band, and outside the recorded 1σ interval
-`[45, 55] nm`. The cube coefficient is not an input here: `diffuseDepth_pippardTail_cube`
-derives it from the depth formula. -/
+coherence-length interval `[1500, 1700] nm` (Tinkham's effective-`v_F` value) with the
+free-electron `λ_L²`, the diffuse depth of the extreme-anomalous tail lies in `[40, 42] nm`,
+inside the `[30, 70] nm` band, and outside the recorded 1σ interval `[45, 55] nm`. The last
+part holds for this mixed pair of inputs only; see `pippard_freeElectron_consistent`. The
+cube coefficient is not an input here: `diffuseDepth_pippardTail_cube` derives it from the
+depth formula. -/
 theorem aluminumDiffuseDepth_mem {ξ : ℝ} (hξ : ξ ∈ aluminum_coherence_length.interval) :
     (40 : ℝ) ≤ aluminumDiffuseDepth ξ ∧ aluminumDiffuseDepth ξ ≤ 42 ∧
       aluminumDiffuseDepth ξ ∈
@@ -933,8 +988,9 @@ theorem aluminumDiffuseDepth_mem {ξ : ℝ} (hξ : ξ ∈ aluminum_coherence_len
   exact ⟨h1, h2, hb, hn⟩
 
 /-- **Aluminium, specular surface, from the depth formula.** For every `ξ₀` in the
-coherence-length interval, the specular depth of the extreme-anomalous tail lies in
-`[35.6, 37.3] nm`, inside the band, and outside the recorded 1σ interval. -/
+coherence-length interval (Tinkham's effective-`v_F` value) with the free-electron `λ_L²`,
+the specular depth of the extreme-anomalous tail lies in `[35.6, 37.3] nm`, inside the band,
+and outside the recorded 1σ interval. -/
 theorem aluminumSpecularDepth_mem {ξ : ℝ} (hξ : ξ ∈ aluminum_coherence_length.interval) :
     (356 / 10 : ℝ) ≤ aluminumSpecularDepth ξ ∧ aluminumSpecularDepth ξ ≤ 373 / 10 ∧
       aluminumSpecularDepth ξ ∈
@@ -980,7 +1036,7 @@ theorem pippard_coherence_hypothesis_needed :
   have : (42 : ℝ) ^ 3 < (27566 / 10 ^ 5 : ℝ) * 2000 * (15636 / 100) := by norm_num
   linarith
 
-/-- **Sensitivity of the residual to the coefficient.** With the coefficient
+/-- **Sensitivity of `λ < 45` to the coefficient.** With the coefficient
 `(9/8)³ · √3/(2π)`, the scouting note's variant that applies the `9/8` twice, every real
 solution lies in `[45, 47.1] nm`, inside the recorded 1σ interval. The statement
 `λ < 45` therefore rests on the coefficient. This is not a physical convention by the
@@ -1005,7 +1061,7 @@ theorem ninthEighths_variant_enters_measurement {ξ lam : ℝ}
   push_cast
   constructor <;> linarith [hb.1, hb.2]
 
-/-- **Sensitivity of the residual to the `λ_L` input.** With the literal `λ_L = 16 nm`
+/-- **Sensitivity of `λ < 45` to the `λ_L` input.** With the literal `λ_L = 16 nm`
 (`λ_L² = 256 nm²`) that `CondensedMatterClassicsTest` uses beside the coherence length,
 every diffuse solution lies in `[47, 49.4] nm`, inside the recorded 1σ interval, and every
 specular solution lies in `[42, 43.9] nm`. The 16 nm literal is cited in-tree and not
@@ -1034,6 +1090,152 @@ theorem pippard_with_literal_16nm {ξ lamD lamS : ℝ}
   simp only [london_penetration_al]
   push_cast
   constructor <;> linarith [hbD.1, hbD.2]
+
+/-! ## The inputs come from two models
+
+The theorems above pair the free-electron `λ_L` with the coherence-length interval of
+`aluminum_coherence_length`. That record says its 1600 nm is Tinkham's empirical,
+effective-`v_F` value (back-solved `v_F ≈ 1.37 × 10⁶ m/s`). It also says the free-electron
+evaluation `ħ v_F / (π Δ₀)` with `v_F = 2.03 × 10⁶ m/s` and `Δ₀ = 0.18 meV` gives about
+2363 nm, outside the band (`aluminum_coherence_free_electron_derivation_excluded`). So the
+pair mixes two models. In the extreme-anomalous cube law only the product `ξ₀ λ_L²` enters,
+and that product does not depend on the carrier mass when `v_F` and `λ_L` use the same mass
+(`coherence_london_product_mass_free`). Taking both inputs from the free-electron model
+moves the diffuse depth into the recorded interval (`pippard_freeElectron_consistent`). The
+statement `λ < 45 nm` above is therefore a property of the mixed inputs, not a physical
+residual. -/
+
+/-- **The extreme-anomalous product does not depend on the carrier mass.** With the BCS
+coherence length `ξ₀ = ħ v_F / (π Δ)`, the Fermi velocity `v_F = ħ k_F / m` of carriers of
+mass `m`, and the London depth `λ_L² = m / (μ₀ n e²)` of the same carriers,
+`ξ₀ λ_L² = ħ² k_F / (π Δ μ₀ n e²)` for every `m ≠ 0`. The hypothesis `m ≠ 0` is used; the
+other factors need no sign or nonvanishing condition (both sides are `0` when a denominator
+vanishes). The two BCS and London formulas are cited, not derived here. -/
+theorem coherence_london_product_mass_free (hbar kF Δ μ0 n e : ℝ) {m : ℝ} (hm : m ≠ 0) :
+    hbar * (hbar * kF / m) / (Real.pi * Δ) * londonDepthSq m μ0 n e =
+      hbar ^ 2 * kF / (Real.pi * Δ * (μ0 * n * e ^ 2)) := by
+  unfold londonDepthSq
+  rw [div_mul_div_comm]
+  congr 1
+  field_simp
+
+/-- **Two carrier masses, one product.** For every two nonzero masses `m₁` and `m₂`, the
+product `ξ₀ λ_L²` of `coherence_london_product_mass_free` is the same, as long as `ξ₀` and
+`λ_L` use the same mass. So a free-electron pair and an effective-mass pair with the same
+`k_F`, `Δ` and `n` give the same Pippard depth. -/
+theorem coherence_london_product_eq (hbar kF Δ μ0 n e : ℝ) {m₁ m₂ : ℝ}
+    (h₁ : m₁ ≠ 0) (h₂ : m₂ ≠ 0) :
+    hbar * (hbar * kF / m₁) / (Real.pi * Δ) * londonDepthSq m₁ μ0 n e =
+      hbar * (hbar * kF / m₂) / (Real.pi * Δ) * londonDepthSq m₂ μ0 n e := by
+  rw [coherence_london_product_mass_free _ _ _ _ _ _ h₁,
+    coherence_london_product_mass_free _ _ _ _ _ _ h₂]
+
+/-- **A mixed pair rescales the product by `m₂ / m₁`.** If `ξ₀` uses carriers of mass
+`m₁` and `λ_L` uses mass `m₂`, the product `ξ₀ λ_L²` is `m₂ / m₁` times the single-mass
+value of `coherence_london_product_mass_free`. This holds for all real inputs with no
+hypothesis (both sides are `0` when `m₁ = 0` or a denominator vanishes). In the cube law
+the depth then scales by `(m₂ / m₁)^{1/3}`. -/
+theorem coherence_london_product_mixed (hbar kF Δ μ0 n e m₁ m₂ : ℝ) :
+    hbar * (hbar * kF / m₁) / (Real.pi * Δ) * londonDepthSq m₂ μ0 n e =
+      m₂ / m₁ * (hbar ^ 2 * kF / (Real.pi * Δ * (μ0 * n * e ^ 2))) := by
+  unfold londonDepthSq
+  simp only [div_eq_mul_inv, mul_inv]
+  ring
+
+/-- **The free-electron coherence length of aluminium, in nm:** `10⁹ · ħ v_F / (π Δ₀)` with
+exactly the expression of `aluminum_coherence_free_electron_derivation_excluded`: CODATA
+`ħ = 1.054571817 × 10⁻³⁴ J s`, the Ashcroft–Mermin free-electron `v_F = 2.03 × 10⁶ m/s`
+and `Δ₀ = 0.18 meV = 2.8839179412 × 10⁻²³ J` (all cited there). About 2362.9 nm. -/
+noncomputable def freeElectronCoherenceNm : ℝ :=
+  10 ^ 9 * ((1054571817 / 10 ^ 43 : ℝ) * (203 * 10 ^ 4) / (Real.pi * (28839179412 / 10 ^ 33)))
+
+/-- **`2362 nm < ξ₀(free electron) < 2364 nm`**, outside the coherence-length interval
+`[1500, 1700] nm` of `aluminum_coherence_length`. -/
+theorem freeElectronCoherenceNm_bracket :
+    (2362 : ℝ) < freeElectronCoherenceNm ∧ freeElectronCoherenceNm < 2364 ∧
+      freeElectronCoherenceNm ∉ aluminum_coherence_length.interval := by
+  have hp1 := rat_lt_pi
+  have hp2 := pi_lt_rat
+  have hpi : 0 < Real.pi := Real.pi_pos
+  have h1 : (2362 : ℝ) < freeElectronCoherenceNm := by
+    unfold freeElectronCoherenceNm
+    rw [mul_div_assoc', lt_div_iff₀ (by positivity)]
+    nlinarith
+  have h2 : freeElectronCoherenceNm < 2364 := by
+    unfold freeElectronCoherenceNm
+    rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
+    nlinarith
+  refine ⟨h1, h2, fun h => ?_⟩
+  have := (coherence_interval_bounds h).2
+  linarith
+
+/-- **Pippard depth with all-free-electron inputs.** For every `ξ₀` in `[2350, 2370] nm`
+(this window contains `freeElectronCoherenceNm ≈ 2362.9 nm`, and also `≈ 2356.4 nm`, the
+value with `v_F = ħ (3π² n)^{1/3} / m_e` computed from the cited density instead of the
+tabulated 2.03 × 10⁶ m/s; that second number is from `numeric_checks.py`, not Lean) and the
+free-electron `λ_L²` at the cited density:
+* every real diffuse solution lies in `[46.6, 46.8] nm`, inside the `[30, 70]` band and
+  inside the recorded 1σ interval `[45, 55]` of `london_penetration_al`;
+* every real specular solution lies in `[41.4, 41.6] nm`, inside the band and outside the
+  recorded interval.
+So with inputs from one model, whether the depth reaches the recorded interval depends on
+the surface convention. Combined with `pippard_in_band_below_measurement`, this shows that
+`λ < 45 nm` there comes from mixing Tinkham's effective-`v_F` `ξ₀` with the free-electron
+`λ_L`. No agreement with the measurement is claimed; the formulas and inputs stay cited. -/
+theorem pippard_freeElectron_consistent {ξ lamD lamS : ℝ}
+    (hξ : 2350 ≤ ξ ∧ ξ ≤ 2370)
+    (hD : lamD ^ 3 = pippardDiffuseCoeff * ξ * londonDepthSqNm aluminumElectronDensity)
+    (hS : lamS ^ 3 = pippardSpecularCoeff * ξ * londonDepthSqNm aluminumElectronDensity) :
+    ((466 / 10 : ℝ) ≤ lamD ∧ lamD ≤ 468 / 10 ∧
+        lamD ∈ TestablePrediction.theoreticalBound (alpha := LondonPenetrationAlTest) ∧
+        lamD ∈ london_penetration_al.interval) ∧
+      ((414 / 10 : ℝ) ≤ lamS ∧ lamS ≤ 416 / 10 ∧
+        lamS ∈ TestablePrediction.theoreticalBound (alpha := LondonPenetrationAlTest) ∧
+        lamS ∉ london_penetration_al.interval) := by
+  obtain ⟨hd1, hd2⟩ := pippardDiffuseCoeff_bracket
+  obtain ⟨hs1, hs2⟩ := pippardSpecularCoeff_bracket
+  obtain ⟨hL1, hL2⟩ := londonDepthSqNm_bracket
+  have hbD := cube_bounds_of_product (c₀ := 27566 / 10 ^ 5) (c₁ := 27567 / 10 ^ 5)
+    (ξ₀ := 2350) (ξ₁ := 2370) (L₀ := 15636 / 100) (L₁ := 15637 / 100)
+    (lo := 466 / 10) (hi := 468 / 10)
+    (by norm_num) (by norm_num) (by norm_num)
+    ⟨hd1.le, hd2.le⟩ hξ ⟨hL1.le, hL2.le⟩ (by norm_num) (by norm_num) hD
+  have hbS := cube_bounds_of_product (c₀ := (8 / 9) ^ 3 * (27566 / 10 ^ 5))
+    (c₁ := (8 / 9) ^ 3 * (27567 / 10 ^ 5))
+    (ξ₀ := 2350) (ξ₁ := 2370) (L₀ := 15636 / 100) (L₁ := 15637 / 100)
+    (lo := 414 / 10) (hi := 416 / 10)
+    (by norm_num) (by norm_num) (by norm_num)
+    ⟨hs1.le, hs2.le⟩ hξ ⟨hL1.le, hL2.le⟩ (by norm_num) (by norm_num) hS
+  have hband : ∀ x : ℝ, 30 ≤ x → x ≤ 70 →
+      x ∈ TestablePrediction.theoreticalBound (alpha := LondonPenetrationAlTest) := by
+    intro x h1 h2
+    change x ∈ Set.Icc (30 : ℝ) 70
+    exact ⟨h1, h2⟩
+  have hint : ∀ x : ℝ, x ∈ london_penetration_al.interval ↔ 45 ≤ x ∧ x ≤ 55 := by
+    intro x
+    rw [Measurement.interval, Set.mem_Icc]
+    simp only [london_penetration_al]
+    push_cast
+    constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
+  refine ⟨⟨hbD.1, hbD.2, hband _ (by linarith [hbD.1]) (by linarith [hbD.2]),
+      (hint _).2 ⟨by linarith [hbD.1], by linarith [hbD.2]⟩⟩,
+    ⟨hbS.1, hbS.2, hband _ (by linarith [hbS.1]) (by linarith [hbS.2]),
+      fun h => by linarith [((hint _).1 h).1, hbS.2]⟩⟩
+
+/-- **The tree's free-electron coherence length itself**: the diffuse and specular cube-law
+solutions at `ξ₀ = freeElectronCoherenceNm` satisfy the conclusions of
+`pippard_freeElectron_consistent`. The diffuse one lies in the recorded 1σ interval. -/
+theorem pippard_at_freeElectronCoherence {lamD lamS : ℝ}
+    (hD : lamD ^ 3 = pippardDiffuseCoeff * freeElectronCoherenceNm *
+      londonDepthSqNm aluminumElectronDensity)
+    (hS : lamS ^ 3 = pippardSpecularCoeff * freeElectronCoherenceNm *
+      londonDepthSqNm aluminumElectronDensity) :
+    ((466 / 10 : ℝ) ≤ lamD ∧ lamD ≤ 468 / 10 ∧ lamD ∈ london_penetration_al.interval) ∧
+      ((414 / 10 : ℝ) ≤ lamS ∧ lamS ≤ 416 / 10 ∧ lamS ∉ london_penetration_al.interval) := by
+  obtain ⟨h1, h2, -⟩ := freeElectronCoherenceNm_bracket
+  obtain ⟨⟨d1, d2, -, d4⟩, ⟨s1, s2, -, s4⟩⟩ :=
+    pippard_freeElectron_consistent ⟨by linarith, by linarith⟩ hD hS
+  exact ⟨⟨d1, d2, d4⟩, ⟨s1, s2, s4⟩⟩
 
 /-! ## Inline checks -/
 
@@ -1067,13 +1269,20 @@ theorem pippard_with_literal_16nm {ξ lamD lamS : ℝ}
 #check @specularDepth_eq_eight_ninths_diffuseDepth
 #check @aluminumDiffuseDepth_mem
 #check @aluminumSpecularDepth_mem
+#check @coherence_london_product_mass_free
+#check @coherence_london_product_eq
+#check @coherence_london_product_mixed
+#check @freeElectronCoherenceNm_bracket
+#check @pippard_freeElectron_consistent
+#check @pippard_at_freeElectronCoherence
 
 /-- One conduction electron per atom (`6.02 × 10²⁸ m⁻³`) still gives a local depth below
 30 nm. -/
 example : londonDepthNm (602 * 10 ^ 26) < 30 := londonDepthNm_lt_30 _ (by norm_num)
 
-/-- The central coherence length `ξ₀ = 1600 nm`, diffuse convention: the unique cube-law
-solution `pippardDepth` lies in `[40, 42] nm`, inside the band, below the 1σ interval. -/
+/-- The central coherence length `ξ₀ = 1600 nm` with the free-electron `λ_L` (the mixed
+inputs), diffuse convention: the unique cube-law solution `pippardDepth` lies in
+`[40, 42] nm`, inside the band, below the 1σ interval. -/
 example :
     let lam := pippardDepth pippardDiffuseCoeff 1600 (londonDepthSqNm aluminumElectronDensity)
     (40 : ℝ) ≤ lam ∧ lam ≤ 42 ∧
@@ -1108,6 +1317,27 @@ example :
   obtain ⟨s1, s2, -, -⟩ := aluminumSpecularDepth_mem hξ
   exact ⟨⟨d1, d2⟩, ⟨s1, s2⟩,
     specularDepth_eq_eight_ninths_diffuseDepth (by norm_num) londonDepthSqNm_pos⟩
+
+/-- All-free-electron inputs, from the depth formulas themselves: at
+`ξ₀ = freeElectronCoherenceNm` the diffuse depth of the aluminium tail lies in the recorded
+1σ interval and the specular depth does not. So `pippard_at_freeElectronCoherence` is not
+vacuous. -/
+example :
+    diffuseDepth (pippardTail freeElectronCoherenceNm (londonDepthSqNm aluminumElectronDensity))
+        ∈ london_penetration_al.interval ∧
+      specularDepth (pippardTail freeElectronCoherenceNm
+        (londonDepthSqNm aluminumElectronDensity)) ∉ london_penetration_al.interval := by
+  have hξ0 : 0 < freeElectronCoherenceNm := by linarith [freeElectronCoherenceNm_bracket.1]
+  obtain ⟨⟨-, -, d⟩, ⟨-, -, s⟩⟩ := pippard_at_freeElectronCoherence
+    (diffuseDepth_pippardTail_cube hξ0 londonDepthSqNm_pos)
+    (specularDepth_pippardTail_cube hξ0 londonDepthSqNm_pos)
+  exact ⟨d, s⟩
+
+/-- Mass cancellation on a concrete case: carriers of mass `1` and of mass `3/2` give the same
+product `ξ₀ λ_L²` with every other input set to `1`. -/
+example : (1 : ℝ) * (1 * 1 / 1) / (Real.pi * 1) * londonDepthSq 1 1 1 1 =
+    1 * (1 * 1 / (3 / 2)) / (Real.pi * 1) * londonDepthSq (3 / 2) 1 1 1 :=
+  coherence_london_product_eq 1 1 1 1 1 1 one_ne_zero (by norm_num)
 
 assert_pure_kernel londonDepthSqNm_eq
 assert_pure_kernel londonDepthSqNm_bracket
@@ -1170,4 +1400,10 @@ assert_pure_kernel londonDepthSqNm_pos
 assert_pure_kernel aluminumDiffuseDepth_mem
 assert_pure_kernel aluminumSpecularDepth_mem
 assert_pure_kernel specularDepth_eq_eight_ninths_diffuseDepth
+assert_pure_kernel coherence_london_product_mass_free
+assert_pure_kernel coherence_london_product_eq
+assert_pure_kernel coherence_london_product_mixed
+assert_pure_kernel freeElectronCoherenceNm_bracket
+assert_pure_kernel pippard_freeElectron_consistent
+assert_pure_kernel pippard_at_freeElectronCoherence
 end PhysProof.AluminumPippardPenetration

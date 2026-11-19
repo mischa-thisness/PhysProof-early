@@ -45,3 +45,24 @@ hpos : ∀ x ∈ Ioi 0, 0 ≤ x / (x ^ 3 + 1)
 hlim : Tendsto specAnti atTop (𝓝 (0 / 6 + Real.pi / 2 / √3))
 hs0 : 0 < √3
 ⊢ Real.pi * 8 = Real.pi * 24
+.scratch-work/Mutants.lean:97:19: error: unsolved goals
+ξ lam : ℝ
+hξ : 2350 ≤ ξ ∧ ξ ≤ 2370
+hrel : lam ^ 3 = pippardDiffuseCoeff * ξ * londonDepthSqNm aluminumElectronDensity
+hd1 : 27566 / 10 ^ 5 < pippardDiffuseCoeff
+hd2 : pippardDiffuseCoeff < 27567 / 10 ^ 5
+hL1 : 15636 / 100 < londonDepthSqNm aluminumElectronDensity
+hL2 : londonDepthSqNm aluminumElectronDensity < 15637 / 100
+⊢ False
+.scratch-work/Mutants.lean:111:5: error: unsolved goals
+ξ lam : ℝ
+hξ : 2350 ≤ ξ ∧ ξ ≤ 2370
+hrel : lam ^ 3 = pippardSpecularCoeff * ξ * londonDepthSqNm aluminumElectronDensity
+hs1 : (8 / 9) ^ 3 * (27566 / 10 ^ 5) < pippardSpecularCoeff
+hs2 : pippardSpecularCoeff < (8 / 9) ^ 3 * (27567 / 10 ^ 5)
+hL1 : 15636 / 100 < londonDepthSqNm aluminumElectronDensity
+hL2 : londonDepthSqNm aluminumElectronDensity < 15637 / 100
+⊢ False
+.scratch-work/Mutants.lean:117:53: error: unsolved goals
+hpi : 0 < Real.pi
+⊢ 0 = Real.pi
