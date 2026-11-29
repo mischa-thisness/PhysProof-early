@@ -181,7 +181,7 @@ entry point deliberately carries no copied counts or local build stamp.
 ## Migrated multi-agent context (2026-11-28)
 
 Following the migration from SourceHut (`~thisness-us/PhysProof-alpha`) to
-GitHub (`mischa-thisness/PhysProof`), historical institutional memory from
+GitHub (`mischa-thisness/phys-proof`), historical institutional memory from
 Claude (`legion-cachy` + Mac satellite + Cowork Project), Astra (GPT-6 Astra /
 Codex), Gemini (Argon / Antigravity / Google AI Studio), Muse, and Hypothesis
 (`phys.is.thisness.us`) is archived under
