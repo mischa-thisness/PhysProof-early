@@ -91,9 +91,9 @@ All Level-3/Level-4 decisions belong exclusively to Mischa (`AUTONOMY.md`). As r
 
 ## 6. Post-Migration Infrastructure Notes (2026-11-28)
 
-- **New GitHub canonical remotes (private under `mischa-thisness`):**
+- **New GitHub canonical remote (private under `mischa-thisness`):**
   - Primary repo: `https://github.com/mischa-thisness/PhysProof` (replaces `legion-cachy` LAN Forgejo + SourceHut `~thisness-us/PhysProof-alpha`).
-  - Dependency fork: `https://github.com/mischa-thisness/Lean-QuantumInfo` (mirrors all 8 branches from `~thisness-us/Lean-QuantumInfo`, including `physproof-lean-4.36` at `9eed7dc0387f`).
-- **SourceHut status:** Left untouched as read-only historical archive; `lakefile.toml` still pins `https://git.sr.ht/~thisness-us/Lean-QuantumInfo` so credential-free Lake fetches continue working until Mischa chooses whether to switch `lakefile.toml` to SSH/private GitHub or make `Lean-QuantumInfo` public.
+  - Self-contained quantum-info subset (2026-11-29): the exact 53-file transitive closure of `Lean-QuantumInfo` (`9eed7dc0387f`, MIT) is vendored directly in `vendor/lean-quantuminfo/` via `[[lean_lib]] ClassicalInfo` & `QuantumInfo` in `lakefile.toml` — zero external SourceHut or fork dependency (Mathlib `v4.36.0-rc2` only).
+- **SourceHut status:** Left untouched as read-only historical archive (no longer required by `lakefile.toml`).
 - **Cloudflare deploy (`physproof.thisness.us`):** Live Worker untouched; deploy credentials live in 1Password `Bot` vault (`PhysProof Cloudflare Deploy (Mac satellite)`) and can be cached to `~/.config/physproof/deploy.env` (0600) on `m-legion-win` or `m-book` when ready to resume deploys.
 - **Windows NTFS note:** 7 historical archive files under `.proof-agents/archive/session-313\n0/` contain an embedded newline in the Linux directory name, and `META/s912-unbounded-scope/{PLAN.md,plan.md}` collide case-insensitively on Windows/macOS. On Windows, use `git sparse-checkout` (non-cone mode excluding `.proof-agents/archive/session-313*`) or WSL2/Linux/Colab for full Lean builds.

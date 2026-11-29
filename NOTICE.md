@@ -14,13 +14,13 @@ entry keeps its own license or copyright.
 | AxiomMath/Stacks `StacksCore/Topology` cover and basis lemmas (by Kenny Lau, Brian Nugent, Ashvin A. Swaminathan, Yunzhou Xie) | `PhysProof/Topology/StacksCoreCover.lean` | Apache-2.0 — [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) | Adapted to Lean v4.36.0-rc2 from https://github.com/AxiomMath/Stacks (`StacksCore/Topology/Compact/{ShrinkCover,LocallyQuasiCompact,FiniteIntersection}.lean`, `StacksCore/Topology/Bases/{RefineCover,OfCollection}.lean`, `StacksCore/Topology/Proper/TubeLemma.lean`, `StacksCore/Topology/Profinite/ClopenRefinement.lean`, and `StacksCore/Topology/Stratification/LocallyFiniteFamily.lean`, commit `f8e70c5dd04bfabcb423d5e325461f527c85a5d6`, byte-identical at `5ed82d14634e8d9576bb844c7bd4e3da66d450e7`). |
 | AxiomMath/Stacks `StacksCore/Algebra/Homology` and `Subobject/Limits` material (by Kenny Lau, Brian Nugent, Ashvin A. Swaminathan, Yunzhou Xie) | `PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean` | Apache-2.0 — [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) | Adapted to Lean v4.36.0-rc2 from https://github.com/AxiomMath/Stacks (`StacksCore/Algebra/Homology/HomologicalBicomplex.lean`, `StacksCore/Algebra/Homology/SpectralSequence/Basic.lean`, `StacksCore/Algebra/Homology/ExactCouple.lean`, and `StacksCore/CategoryTheory/Subobject/Limits.lean`, commit `f8e70c5dd04bfabcb423d5e325461f527c85a5d6` and `5ed82d14634e8d9576bb844c7bd4e3da66d450e7`). |
 | JetBrains Mono v21 (latin subset: regular) | `dashboard/src/fonts/*.woff2` | SIL OFL 1.1 — [LICENSES/OFL-1.1.txt](LICENSES/OFL-1.1.txt) | Copyright 2020 The JetBrains Mono Project Authors. Bundled into the deployed dashboard worker and served at `/fonts/`. |
+| Timeroot/Lean-QuantumInfo (53-file transitive closure, by Alex Meiburg et al.) | `vendor/lean-quantuminfo/` | MIT — [vendor/lean-quantuminfo/LICENSE](vendor/lean-quantuminfo/LICENSE) | Copyright (c) 2024 Alex Meiburg. Vendored subset (`ClassicalInfo/` and `QuantumInfo/`, 53 files / 23,256 LOC) from the Lean v4.36.0-rc2 compatibility fork (`9eed7dc0387f29f24f6f746163d4d9613de0c680`) of https://github.com/Timeroot/Lean-QuantumInfo; built via in-repo `[[lean_lib]]` entries in `lakefile.toml` with zero external Git dependency. |
 
 ## Dependencies (linked, not redistributed here)
 
 | Material | Reference | License | Notes |
 |----------|-----------|---------|-------|
 | Mathlib | `.lake/packages/mathlib` (lake dependency, not committed) | Apache-2.0 | Build dependency. |
-| Lean-QuantumInfo | `.lake/packages/quantumInfo` (Lake git dependency on the public fork https://git.sr.ht/~thisness-us/Lean-QuantumInfo at the exact rev pinned in `lakefile.toml` / `lake-manifest.json`; not committed) | MIT — Copyright (c) 2024 Alex Meiburg | Build dependency; upstream https://github.com/Timeroot/Lean-QuantumInfo; see the fork's `LICENSE`. |
 
 ## Loaded from CDN at runtime (not redistributed)
 

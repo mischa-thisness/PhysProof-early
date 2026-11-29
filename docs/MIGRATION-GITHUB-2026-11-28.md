@@ -11,8 +11,8 @@ This document records the migration of **PhysProof** (`physproof.thisness.us`) a
 | **Primary library & dashboard** | `https://github.com/mischa-thisness/PhysProof` | `https://git.sr.ht/~thisness-us/PhysProof-alpha` |
 | **QuantumInfo dependency fork** | `https://github.com/mischa-thisness/Lean-QuantumInfo` | `https://git.sr.ht/~thisness-us/Lean-QuantumInfo` |
 
-- **`mischa-thisness/Lean-QuantumInfo`** preserves all 8 branches verbatim from SourceHut with unchanged commit hashes (`main` = `38b8b753fe860adff08b7a22e5fdcd1230594c49`, `physproof-lean-4.36` = `9eed7dc0387f29f24f6f746163d4d9613de0c680`, `physproof-lean-4.30` = `c5b75059d51f59d1e4ff6107ee1e6a35f0b17773`, plus the 5 `codex/lean436-*` branches).
-- **`lakefile.toml`** intentionally retains `git = "https://git.sr.ht/~thisness-us/Lean-QuantumInfo"` at rev `9eed7dc0387f29f24f6f746163d4d9613de0c680` so credential-free Lake fetches continue working until Mischa chooses whether to point Lake at private GitHub via SSH/token or make `Lean-QuantumInfo` public.
+- **`mischa-thisness/Lean-QuantumInfo`** mirrors all 8 branches verbatim from SourceHut with unchanged commit hashes (`main` = `38b8b753fe860adff08b7a22e5fdcd1230594c49`, `physproof-lean-4.36` = `9eed7dc0387f29f24f6f746163d4d9613de0c680`, `physproof-lean-4.30` = `c5b75059d51f59d1e4ff6107ee1e6a35f0b17773`, plus the 5 `codex/lean436-*` branches).
+- **Update 2026-11-29 (External `Lean-QuantumInfo` dependency removed):** At Mischa's request, the exact **53-file transitive closure** (23,256 LOC, MIT License) of `Timeroot/Lean-QuantumInfo` at rev `9eed7dc0387f29f24f6f746163d4d9613de0c680` was vendored directly into [`vendor/lean-quantuminfo/`](../vendor/lean-quantuminfo/README.md) and wired as in-repo `[[lean_lib]] ClassicalInfo` / `[[lean_lib]] QuantumInfo` targets in `lakefile.toml`. `PhysProof` now has **zero** SourceHut or fork-repo build dependency (Mathlib `v4.36.0-rc2` only).
 - **Cloudflare Workers dashboard (`physproof.thisness.us`)** was left untouched; deploy credentials remain in 1Password `Bot` vault (`PhysProof Cloudflare Deploy (Mac satellite)`).
 
 ---

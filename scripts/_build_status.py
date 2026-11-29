@@ -56,6 +56,9 @@ _ROOT_INPUTS = ('PhysProof.lean', 'lakefile.lean', 'lakefile.toml',
 def _build_inputs(root):
     """Every file whose change invalidates build evidence."""
     inputs = list((root / 'PhysProof').rglob('*.lean'))
+    vendor = root / 'vendor'
+    if vendor.is_dir():
+        inputs += list(vendor.rglob('*.lean'))
     inputs += [root / name for name in _ROOT_INPUTS]
     return inputs
 

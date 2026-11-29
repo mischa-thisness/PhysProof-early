@@ -16,12 +16,20 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0-rc2"
 
-# Public compatibility fork; pinned alongside the Lean/Mathlib migration.
-# See docs/REPRODUCIBILITY.md for a credential-free checkout verification.
-[[require]]
-name = "quantumInfo"
-git = "https://git.sr.ht/~thisness-us/Lean-QuantumInfo"
-rev = "9eed7dc0387f29f24f6f746163d4d9613de0c680"
+# Vendored 53-file transitive closure of Timeroot/Lean-QuantumInfo (MIT License,
+# Lean v4.36.0-rc2 fork rev 9eed7dc0387f29f24f6f746163d4d9613de0c680).
+# Preserves upstream autoImplicit/linter defaults without weakening PhysProof's own.
+[[lean_lib]]
+name = "ClassicalInfo"
+srcDir = "vendor/lean-quantuminfo"
+globs = ["ClassicalInfo.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
+
+[[lean_lib]]
+name = "QuantumInfo"
+srcDir = "vendor/lean-quantuminfo"
+globs = ["QuantumInfo.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
 
 [[lean_lib]]
 name = "PhysProof"

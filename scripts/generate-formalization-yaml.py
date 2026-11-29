@@ -82,10 +82,12 @@ def inside_a_checkout(out: Path) -> bool:
             or git("rev-parse", "--git-dir", cwd=anc).returncode == 0)
 
 
-def manifest_rev(name):
+def manifest_rev(name, optional=False):
     for p in load("lake-manifest.json").get("packages", []):
         if p.get("name") == name and p.get("url") and p.get("rev"):
             return p["url"], p["rev"]
+    if optional:
+        return None, None
     raise SystemExit("lake-manifest.json has no url/rev for package %r" % name)
 
 
@@ -134,7 +136,13 @@ def build(review_status, decl_index_path=None):
     gen_dirty = " (dirty)" if git("status", "--porcelain", "--", str(me)).stdout.strip() else ""
     toolchain = (ROOT / "lean-toolchain").read_text().strip()
     ml_url, ml_rev = manifest_rev("mathlib")
-    qi_url, qi_rev = manifest_rev("quantumInfo")
+    qi_url, qi_rev = manifest_rev("quantumInfo", optional=True)
+    if qi_url and qi_rev:
+        qi_rel = {"id": qi_url, "relationship": "builds-on",
+                  "note": "pinned at %s in lake-manifest.json" % qi_rev}
+    else:
+        qi_rel = {"id": "https://github.com/Timeroot/Lean-QuantumInfo", "relationship": "builds-on",
+                  "note": "vendored 53-file closure in vendor/lean-quantuminfo/ (Lean v4.36.0-rc2 fork rev 9eed7dc0387f29f24f6f746163d4d9613de0c680, MIT)"}
 
     declared = [a["name"] for a in strat["axioms"]]
     carriers = census["carriers"]
@@ -238,8 +246,7 @@ def build(review_status, decl_index_path=None):
         "related_formalizations": [
             {"id": ml_url, "relationship": "builds-on",
              "note": "pinned at %s in lake-manifest.json" % ml_rev},
-            {"id": qi_url, "relationship": "builds-on",
-             "note": "pinned at %s in lake-manifest.json" % qi_rev},
+            qi_rel,
         ],
         "classification": {"arxiv": ["math-ph", "hep-th", "quant-ph", "math.FA", "math.OA"]},
         "status": {
