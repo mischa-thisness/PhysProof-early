@@ -1,0 +1,1580 @@
+diff --git a/META/s912-unbounded-scope/PLAN.md b/META/s912-unbounded-scope/PLAN.md
+index 6de4ac15b..ed241b205 100644
+--- a/META/s912-unbounded-scope/PLAN.md
++++ b/META/s912-unbounded-scope/PLAN.md
+@@ -1,186 +1,5 @@
+-# s912 PLAN: the unbounded calculus at Borel grade (charter Layer 1)
+-
+-Synthesis of scout-inventory, scout-consumers, scout-design and skeptic (same directory).
+-Three probe files were re-run by the synthesis step from the main tree on 2026-09-25: UnbB_selfAdjoint,
+-skeptic_clampBridge_control and UnbB_twoSpellings each gave rc=0, 0 sorry, and every `#print axioms`
+-= [propext, Classical.choice, Quot.sound]. skeptic_clampBridge_mutant gave rc=1 with 9 errors and
+-sorryAx in all 3 corollaries. Read-only so far: no tracked file edited, no `lake build`, no commit.
+-
+-## 0. Verdict in one paragraph
+-The s911 journal described the unit as a construction. It is mostly a **port plus four identifications**.
+-The truncation argument is already fully built, pure kernel, at the all-sets grade (s902,
+-SpectralMeasure.lean ~3700-4235). Its symbol helpers never mention E, so they are reused unchanged. Every
+-headline statement has been kernel-checked in probes: the operator-form spectral theorem, self-adjointness,
+-and the bijection BorelPVM ≃ self-adjoint operators. The real work in landing is making sure the new
+-spelling `unbOperatorB` **arrives already identified** with the three existing spellings of ∫λ dE. No step
+-in units 0-3 needs a gated restatement. The gated items are listed in §5 and are not part of this plan.
+-
+-## 1. What exists (identify before constructing)
+-| Object | Where | Grade | Status |
+-|---|---|---|---|
+-| symTrunc, symTrunc_* lemmas, symBddSet*, norm_symTrunc_sub_le_of_ge | SpectralMeasure 3725-3810 | grade-free | reuse as-is; do NOT add a 4th truncation |
+-| tendsto_tail_integral, cauchySeq_pvmBorelOp_symTrunc, pvmUnbDomain, pvmUnbOp, inner_pvmUnbOp_self, pvmUnbOp_symmetric, pvmUnbDomain_dense, pvmUnbOperator | SpectralMeasure 3764-4235 | all-sets | pure kernel; the template to port |
+-| clampedIntegralUnbounded (idℂ only), clampDomain (BddAbove) | ClampedIntegral 509/638 | all-sets | carried by legacy `SpectralMeasure` (Stone `_borel` twins, HasMassGap, vanishes_off_spectrum) |
+-| integrable_sq_of_bddAbove_clampIntegrals (the Fatou half of the clamp domain) | StonesTheorem 1585 | all-sets | misfiled: it sits above the landing module |
+-| diagOpMax (unbounded diagonal model) | DiagonalOperator / DiagonalRepresents | concrete | 4th spelling |
+-| offDiagOpB, offDiagOpB_sub/_mul/_inner/_isSelfAdjoint, norm_offDiagOpB_apply_sq | BorelGradeCalculus 685-1848 | Borel | bounded calculus, complete (s907-s911) |
+-| integralBoundedB (stepApprox-limit calculus, UC symbols) | BoundedBorelIntegration 1307 | Borel | 2nd bounded spelling; consumed by SpectralUniqueness, WickRotation; never identified with offDiagOpB |
+-| RepresentsB / RepresentsBW / spectral_theoremB (∃! E) | BoundedTransformLift 1462; SpectralUniqueness 319/1810 | Borel | pure kernel |
+-| tendsto_stepApprox_id_of_representsBW | SpectralUniqueness 712 | Borel | a sampled-window approximation theorem, not an operator; cite it, do not duplicate it |
+-| truncFun (PVMIntegration 4549), tfc (SpectralTheorem 1156) | | | dead duplicate spellings of symTrunc (cleanup candidate, not this unit) |
+-
+-There is no existing Borel-grade unbounded calculus. The skeptic enumerated every `: UnboundedOperator H`
+-def and found that none takes a BorelPVM. None of the 23 proposed names occurs in PhysProof/ (`grep -w`).
+-SpectralTheorem.lean declares **no axiom**. Its old domain axiom is retired and refuted
+-(domain_secondMoment_characterisation_yields_false, l.1009). The domain here is genuine
+-`Integrable ‖f‖² μ_x`, never an integer-grid second moment.
+-
+-## 2. Import shape (the s906 sibling trap)
+-- BorelGradeCalculus imports only BorelPVM and BoundedBorelIntegration. The only module that imports it is PhysProof.lean:152.
+-- SpectralUniqueness does NOT import BorelGradeCalculus. It reaches SpectralTheorem through BoundedTransformLift.
+-- Neither module's closure reaches StonesTheorem. StonesTheorem imports SpectralTheorem and is imported by
+-  AntiunitaryBorelConjugation, PVMIntegrationAxiomAudit and WightmanAxioms.
+-- So the new leaf **`PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean`**, importing
+-  BorelGradeCalculus + SpectralUniqueness, sits below StonesTheorem. It must not import StonesTheorem,
+-  or a later Borel-grade Stone port could not import it.
+-- Add the new leaf to PhysProof.lean. Put any `assert_pure_kernel` pins in the leaf AND a whole-environment
+-  check in PhysProof.lean, because a leaf-module gate passes vacuously (s906).
+-
+-## 3. Salvage units, in landing order
+-Estimates are landed lines including docstrings. Code-only counts come from the probe files. The "×1.3"
+-docstring factor is a guess.
+-
+-**Unit 0: the bounded two-spellings bridge.** Target: BorelGradeCalculus.lean (append; it already imports
+-BoundedBorelIntegration). About 40 lines. Source: probes/UnbB_twoSpellings.lean (~30 code lines).
+-- `inner_eq_offDiagIntegralB_of_diag`: any CLM whose diagonal reads match the Borel ones has the Borel
+-  off-diagonal matrix elements (general polarisation: simp, ring_nf, I_sq).
+-- `integralBoundedB_eq_offDiagOpB`: for uniformly continuous bounded f, `integralBoundedB E f C hC hf huc = offDiagOpB E f _ hf`.
+-- Payoff: mul, adjoint, sharp bound and isometry transfer to the operator that SpectralUniqueness and WickRotation consume.
+-- It uses the live `stepApprox`/`integralBoundedB` only through `inner_integralBoundedB_eq_lim`. It does not
+-  use the retired `weighted_stepFun_L2_convergence` or `integralBounded_indicatorBdd_tendsto` routes.
+-
+-**Unit 1: construction and operator-form spectral theorem.** Target: new BorelGradeUnbounded.lean.
+-About 450-550 lines. Source: probes/UnbB_proofs.lean (~410 code lines excluding controls).
+-1. `scalarPVMMeasureB_zero_state`, `scalarPVMMeasureB_add_le`, `norm_idℂ_sq`, `idℂ_real`: small helpers.
+-2. `tendsto_tail_integral_measure`: the s902 tail lemma generalised to any measure (grade-free).
+-   Consider stating the all-sets `tendsto_tail_integral` as its instance later, not in this unit.
+-3. `unbDomainB E f : Submodule ℂ H := {x | Integrable (‖f‖²) μ_x}`, plus `mem_unbDomainB`, `mem_unbDomainB_of_bounded`.
+-4. `cauchySeq_offDiagOpB_symTrunc`: a verbatim port (pvmBorelOp_sub→offDiagOpB_sub,
+-   norm_pvmBorelOp_apply_sq→norm_offDiagOpB_apply_sq). It uses only ‖symTrunc f n‖ ≤ n and ∫‖f‖² < ∞; f may be unbounded.
+-5. `unbOpB` (limUnder), `tendsto_unbOpB`, `unbOpB_add/_smul`, `unbOpB_eq_offDiagOpB` (bounded f).
+-6. `tendsto_offDiagIntegralB_symTrunc` + `inner_unbOpB`: ⟪y, T_f x⟫ = offDiagIntegralB E f y x for **x, y ∈ D_f**.
+-   Each of the four polarisation terms goes through Mathlib's `tendsto_integral_of_dominated_convergence`.
+-   This is new at both grades. No L¹-dominated offDiagIntegralB lemma is needed; the scout-inventory's
+-   100-150-line estimate was superseded.
+-7. `inner_unbOpB_self` (Born rule), `unbOpB_symmetric`.
+-8. `tendsto_proj_of_monotone_univB` (the measure route ‖x−E(A)x‖² = μ_x(Aᶜ), ~20 lines),
+-   `proj_mem_unbDomainB`, `unbDomainB_dense`. No B-grade twin of tendsto_proj_iUnion_of_monotone is needed.
+-9. `unbOperatorB E f hf : UnboundedOperator H`.
+-10. `eq_unbOperatorB_of_representsBW`: RepresentsBW T hsa E → T = unbOperatorB E idℂ. Ingredients: the
+-    domain clause via norm_idℂ_sq, the tie, (6), (7), `T.domain_dense.eq_of_inner_left ℂ` (𝕜 is explicit),
+-    and UnboundedOperator.ext.
+-11. `spectral_theoremB_operator`: ∃! E, RepresentsBW T hsa E ∧ T = unbOperatorB E idℂ.
+-12. The controls in §6 go in the same file as `example`/theorem instances.
+-
+-**Unit 2: self-adjointness, the bijection, and the grade bridge.** Target: BorelGradeUnbounded.lean.
+-About 280-320 lines. Source: probes/UnbB_selfAdjoint.lean (lines ~450-683).
+-1. `unbOpB_proj_symBddSet`: on E({‖f‖≤n})w the calculus is offDiagOpB (symTrunc f n) w.
+-2. `mem_unbDomainB_of_adjoint`: T_n y = E(A_n)z, so ∫‖f_n‖² dμ_y ≤ ‖z‖², then Fatou via Mathlib `integrable_of_tendsto`.
+-3. `unbOperatorB_isSelfAdjoint` (real measurable f, **any** BorelPVM E). This is the item s902 left open.
+-   Closedness follows because self-adjoint implies closed (Adjoint.lean).
+-4. `norm_unbOpB_sq` (unbounded isometry), `representsBW_unbOperatorB`, `representsBW_of_eq_unbOperatorB`,
+-   and `spectral_correspondenceB` [Nontrivial H]: E ↦ ⟨∫λ dE, sa⟩ is a bijection from BorelPVM H onto {T // T.IsSelfAdjoint}.
+-5. Grade bridge: `scalarPVMMeasure_eq_toBorelPVM`, `offDiagIntegral_eq_toBorelPVM`, `pvmBorelOp_eq_offDiagOpB`,
+-   `pvmUnbDomain_eq_unbDomainB`, `pvmUnbOp_eq_unbOpB`, `pvmUnbOperator_eq_unbOperatorB`, and
+-   `pvmUnbOperator_isSelfAdjoint`, which closes the s902 open item at all-sets grade by transfer.
+-   Transfer runs Borel→all-sets for results. It does not run back for PVMs.
+-
+-**Unit 3: the clamp bridge. Land it in the SAME commit as Units 1-2 so the new spelling is born identified.**
+-Target: BorelGradeUnbounded.lean. About 200 lines. Source: probes/skeptic_clampBridge_control.lean (lines ~685-905).
+-1. First, relocate the Fatou half: move `integrable_sq_of_bddAbove_clampIntegrals` (~30 lines) from StonesTheorem
+-   down into BorelGradeUnbounded, and have StonesTheorem import the leaf. There is no cycle (checked closures).
+-   Moving beats re-proving because re-proving would create another duplicate spelling. The move is
+-   name-preserving, not a statement change.
+-2. `clampIntegral_eq_pvmBorelOp`, via the tree's pvmBorelOp_eq_integralBoundedContinuous (PVMIntegration 3614).
+-   Also `norm_clampIntegral_apply_sq`, `mem_clampDomain_iff_integrable`, `norm_clampId_sub_symTrunc_le`,
+-   `tendsto_clampIntegral_pvmUnbOp` (DCT with dominator ‖idℂ‖²).
+-3. `clampedIntegralUnbounded_eq_pvmUnbOperator`, the headline of this unit.
+-4. Corollaries: `pvmRepresentsC_iff_pvmRepresentsBorel` (the two all-sets tie predicates are one predicate),
+-   `eq_of_pvmRepresentsBorel`, `SpectralMeasure.representsBW_toBorelPVM`, `SpectralMeasure.toBorelPVM_eq_lift`
+-   [Nontrivial H], `SpectralMeasure.representsBorel_of_structure`, and a SpectralMeasure-level model of
+-   E.pvmUnbOperator idℂ (rename the probe's `skeptic_selfSpectralMeasure`, e.g. `SpectralMeasure.ofBorelCalculus`).
+-5. Concrete model: `diagOpMax_eq_unbOperatorB`, Nelson-free via diagOpMax_isSelfAdjoint_direct.
+-   Import note: this needs DiagonalRepresents, which imports StonesTheorem. Put this ONE theorem in a module
+-   above StonesTheorem (DiagonalRepresents itself, or a tiny audit leaf), not in BorelGradeUnbounded.
+-
+-Totals: Unit 0 about 40 lines. Units 1-3 about 950-1,070 lines in one new leaf. Also the 30-line move and one
+-import line in StonesTheorem, and 1 root import. The probes compile in ~2.5 s each, so the landing risk is
+-elaboration drift on renaming, not proof search.
+-
+-Prose that goes stale on landing (docstring edits only, not statement edits):
+-- SpectralMeasure.lean:3908 ("closedness/self-adjointness still open").
+-- SpectralMeasure.lean:4071 ("symmetry, not self-adjointness").
+-- SpectralTheorem.lean:260-268 ("RepresentsBorel has no SpectralMeasure-level model"; "needs self-adjointness of pvmUnbOperator").
+-- BorelGradeCalculus:1262 ("no map goes back"; add that results do flow forward).
+-- The StonesTheorem axiom docstring near 2950: its "wait for Mathlib's Borel calculus" retirement path; "sorry'd DCT step" is already stale.
+-- The s336 postmortem claims group-from-generator uniqueness is "essentially Stone's theorem". It is elementary (d/dt‖U(t)x−V(t)x‖² = 0 on D(A)). Correct the prose; this claim is reasoned, not probed.
+-
+-## 4. Axioms and consumers touched
+-- **None retired by Units 0-3.** They add theorems and one relocation. No live axiom enters any probe closure.
+-- `spectralPVM_exists_axiom` (PVMBridge:565, all-sets ∃ in the CONCLUSION): out of reach at any grade. The
+-  grade rule is: an ∃-all-sets conclusion blocks; a ∀-all-sets hypothesis transfers down. prop-2026-09-20-001
+-  (delete that chain, open, L2) is independent of this unit. New code must not cite constructSpectralPVM or
+-  spectralPVM (the probes do not).
+-- `mathlib_debt_spectralMeasure_vanishes_off_spectrum` (ItFromBitBridge:467): its all-sets binder is a
+-  hypothesis, so it can be discharged AT ITS OWN STATEMENT (no gate) after Unit 3. It needs one more brick,
+-  a Borel-grade support lemma (r in the resolvent set ⇒ E_B(band)=0), from ‖(T−r)x‖² = ∫(λ−r)² dμ_x, the
+-  resolvent bound and a Lindelöf cover. Then the all-sets proj_inter gives the result for arbitrary S ⊆ Ioo a b.
+-  **Reasoned, not probed.** This is the next unit (Unit 4). Probe it before claiming it.
+-- `stones_theorem_bijection_nontrivial_axiom` (StonesTheorem:2950): grade-neutral, but NOT retirable by this
+-  unit alone. It also needs (i) a Borel-grade Stone forward port (offDiagOpB(e^{itλ}) + mul/adjoint + DCT +
+-  Unit 1 at idℂ for generator = A) and (ii) group-from-generator uniqueness, which is absent from Semigroup,
+-  HilleYosida and StonesTheorem. That is Unit 5+.
+-- `nelson_analytic_vector_ess_self_adjoint_axiom`: untouched (its premise is symmetry only).
+-  freeScalarField_*, transferMatrix_*: untouched.
+-- Retired entries in .refuted-axioms.json: none rebuilt. There is no integer-grid domain, no stepApprox-L²
+-  route and no integralBounded indicator axiom.
+-
+-## 5. Gated steps: named here and not planned further
+-- Dropping the redundant `hE : E.RepresentsBorel` binder from the Stone `_borel` twins
+-  (spectralGenerator_extends_borel, restriction_borel, forward_borel). Unit 3 proves it is a theorem of the
+-  structure, but removing a binder changes published signatures. **Gated: propose, then stop.** Units 0-3
+-  land without touching those signatures.
+-- Deleting the dead truncation spellings truncFun and tfc, and demoting the all-sets unbounded theorems to
+-  one-line corollaries of the Borel ones. These are statement/API churn on published names. Propose separately.
+-
+-## 6. Controls (non-vacuity and can-fail)
+-- Positive: `idOp_eq_unbOperatorB_dirac_one` (idOp = ∫λ dδ₁ on any H) inhabits the hypothesis of (10).
+-  `skeptic_diag_representsBW` inhabits RepresentsBW with an UNBOUNDED operator (diagOpMax).
+-  `spectral_theoremB` inhabits it for every self-adjoint T.
+-- Negative: `idOp_ne_unbOperatorB_dirac_neg` [Nontrivial H]. The calculus reads the sign that λ² erases, so
+-  (10) is not true for a degenerate reason.
+-- Mutants, all rc=1:
+-  - UnbB_mutant: symmetry step dropped → rewrite failure; Born-rule sign flipped → unsolved goals.
+-  - UnbB_twoSpellings_mutant: x/y slots swapped in the polarisation target.
+-  - skeptic_clampBridge_mutant: limit ×2, pointwise bound /2, t²→t⁴ in the domain iff. Errors at each site; sorryAx reaches all 3 corollaries.
+-  Land at least one planted-mutant fixture per unit in the landing notes, so the ~2 s compile is shown to be load-bearing.
+-- Scope control: (5) uses the genuine `UnboundedOperator.IsSelfAdjoint` (Adjoint.lean:330: D(T)=D(T*) as
+-  sets plus value agreement), not symmetry. D_f = H is claimed only for bounded f.
+-- Design control (reasoned, not kernel-checked): (6) must require **both** x, y ∈ D_f. With y ∉ D_f the
+-  statement is false: all four Bochner polarisation terms can be junk 0 while ⟪y, T_f x⟫ ≠ 0.
+-  RepresentsBW's tie quantifies over D×D for the same reason.
+-
+-## 7. Risks
+-1. **A new spelling that is not identified.** Mitigation: Units 1-3 go in ONE commit. The acceptance gate is
+-   that `unbOperatorB`, `pvmUnbOperator_eq_unbOperatorB` and `clampedIntegralUnbounded_eq_pvmUnbOperator` all land together.
+-2. **Import placement.** Importing StonesTheorem or DiagonalRepresents into the leaf would block a later
+-   Borel-grade Stone port. Mitigation: relocate the Fatou half and keep diagOpMax_eq_unbOperatorB above StonesTheorem.
+-3. **Leaf-module gate vacuity** (s906). Put the pure-kernel pins in PhysProof.lean too.
+-4. **Probe drift.** The probes ran against the current oleans (0 sources newer than their oleans, per the
+-   skeptic). Before landing, re-run a full build and then the probes. Use `lake build` in a worktree for the
+-   two-file change: the StonesTheorem move plus the new leaf (per the s904 memory: `lake env lean` reads stale upstream oleans).
+-5. **Overclaiming.** Units 0-3 retire no axiom. The vanishes_off_spectrum discharge and the Stone bijection
+-   are follow-ons with unprobed bricks. Word the commit messages and journal accordingly.
+-6. **Duplicate isometries.** There are three: norm_pvmBorelOp_apply_sq, norm_offDiagOpB_apply_sq and
+-   StonesTheorem:1527. After Unit 2 the first follows from the second by restriction. Record this, but do not rename published lemmas in this unit.
+-7. **Line estimate.** The ×1.3 docstring factor is a guess. The code-only counts come from the probe files.
++- 2026-09-25T19:07:38-06:00 synth: started; plan.md absent, reading scout/skeptic logs
++- synth: re-ran UnbB_selfAdjoint, skeptic_clampBridge_control, UnbB_twoSpellings (rc=0, 0 sorry, all pure kernel); skeptic_clampBridge_mutant rc=1 (9 errors, sorryAx in 3 corollaries)
++- synth: import closure: neither SpectralUniqueness nor BorelGradeCalculus reaches StonesTheorem; SpectralUniqueness reaches SpectralTheorem via BoundedTransformLift. So a new leaf importing both stays BELOW StonesTheorem, provided the clamp Fatou half (StonesTheorem:1585) moves down or is re-proved
++- synth: writing PLAN.md
++- synth: PLAN.md written (186 lines) .done
+diff --git a/scripts/_session-lib.sh b/scripts/_session-lib.sh
+index 34338b352..6d92d427c 100644
+--- a/scripts/_session-lib.sh
++++ b/scripts/_session-lib.sh
+@@ -6,6 +6,9 @@
+ # Provides:
+ #   sysmetrics_stop     — Kill sysmetrics + inverter daemons via PID files
+ #   git_add_tracked     — Stage all tracked + known files (no hardcoded lists)
++#   case_collision_pairs / case_collision_guard — refuse blanket staging while
++#                         HEAD tracks two paths differing only by case (s954)
++#   unstage_daemon_runtime — drop daemon runtime files from the index (local state)
+ #   emit_pipeline       — Non-blocking pipeline event emission for dashboard viewers
+ #   check_lean_changes  — Check if a build input changed since a stamp file
+ 
+@@ -45,10 +48,50 @@ sysmetrics_stop() {
+ 
+ # ── Git staging ──────────────────────────────────────────────────────
+ 
++# ── Case-collision guard (s954, audit F-008) ─────────────────────────
++# At f965fdf84 HEAD tracks META/s912-unbounded-scope/PLAN.md (16,688 B) AND
++# META/s912-unbounded-scope/plan.md (640 B). On a case-insensitive filesystem
++# (APFS, NTFS; `core.ignorecase=true`) the working tree can hold only one
++# file under that name, so `git status` is permanently dirty there and a
++# blanket `git add` of every modified path would commit the 640-byte blob
++# over the 16 KB synthesis. Refuse to stage while such a pair exists on a
++# case-folding checkout; print the pair so the rename can be done in a
++# reviewed commit. On a case-sensitive checkout both blobs are distinct files
++# and nothing can be lost, so the pair is reported but staging proceeds.
++# PHYSPROOF_ALLOW_CASE_COLLISION=1 downgrades the refusal to a warning.
++case_collision_pairs() {
++    # Lower-cased tracked paths that occur more than once at HEAD, one per line.
++    git ls-tree -r --name-only HEAD 2>/dev/null | tr 'A-Z' 'a-z' | sort | uniq -d
++}
++
++case_collision_guard() {
++    # 0 when staging may proceed; 1 (after printing the pair) when it must not.
++    local pairs folds
++    pairs=$(case_collision_pairs)
++    [ -n "$pairs" ] || return 0
++    folds=$(git config --get core.ignorecase 2>/dev/null || echo "")
++    echo "  !! CASE-COLLISION GUARD: HEAD tracks path(s) that differ only by case:"
++    printf '%s\n' "$pairs" | sed 's/^/     /'
++    if [ "$folds" = "true" ] && [ "${PHYSPROOF_ALLOW_CASE_COLLISION:-0}" != "1" ]; then
++        echo "     This checkout folds case (core.ignorecase=true): a blanket git add would"
++        echo "     commit one file's bytes under the other's name. Refusing to stage."
++        echo "     Rename one of the pair in a reviewed commit (git mv), or set"
++        echo "     PHYSPROOF_ALLOW_CASE_COLLISION=1 to proceed deliberately."
++        return 1
++    fi
++    echo "     (case-sensitive checkout, or PHYSPROOF_ALLOW_CASE_COLLISION=1: both blobs"
++    echo "      are distinct files here; staging proceeds — fix the pair soon)"
++    return 0
++}
++
+ git_add_tracked() {
+     # Stage all modified tracked files + known database files + tracked directories
+     # Replaces the hardcoded file list — auto-discovers new files in tracked dirs
+ 
++    # 0. Case-collision guard (s954): never blanket-stage over a case pair on
++    # a case-folding checkout. Returns 1 so a `set -e` caller stops here.
++    case_collision_guard || return 1
++
+     # 1. Stage already-tracked files with modifications — EXCEPT .lean files
+     # that belong to another session (prop-2026-08-05-003, approved
+     # 2026-08-06). A dirty .lean file recorded in .session-lean-snapshot
+@@ -92,11 +135,15 @@ EOF
+         echo "    (stage manually or let the owning session commit them)"
+     fi
+ 
+-    # 2. Stage known database files (may be untracked on first creation)
++    # 2. Stage known database files (may be untracked on first creation).
++    # .emit-stats-done and .daemon-registry.json are NOT in this list: they are
++    # per-host runtime state, gitignored and untracked since the s920
++    # local-state migration (scripts/repo_state.py:LOCAL), never committed
++    # state (audit F-106).
+     local db_files=(.sorry-db .audit-db .contagion-db .signature-registry
+-                    .proof-metrics-db .strategy-index.json .emit-stats-done
++                    .proof-metrics-db .strategy-index.json
+                     .emission-compliance.json .emission-analytics.json
+-                    .retrospective.json .daemon-registry.json .session-continuity.json)
++                    .retrospective.json .session-continuity.json)
+     for f in "${db_files[@]}"; do
+         [ -f "$PROJECT_DIR/$f" ] && git add "$PROJECT_DIR/$f" 2>/dev/null || true
+     done
+@@ -135,6 +182,24 @@ EOF
+ 
+     # 5. Glob patterns
+     git add "$PROJECT_DIR"/GEMINI*.md 2>/dev/null || true
++
++    unstage_daemon_runtime
++}
++
++# Metrics-daemon runtime state, local since the s920 migration (.gitignore
++# allowlist, scripts/repo_state.py:LOCAL). A cross-seat merge can leave these
++# as modify/delete conflicts, and step 1's `git add` of every
++# `git diff --name-only` path would then re-track them despite .gitignore; the
++# next pull on the other seat swaps the singleton lock's inode under its live
++# daemon again (the duplicate-daemon bug). Drop any index entry, keep the
++# working-tree file. No-op once they are untracked. -f: a daemon rewriting a
++# file between the `git add` and this call makes a plain `rm --cached` refuse
++# all four paths; with --cached it never touches disk. (Ported from the
++# 2026-09-24 stash, s954.)
++unstage_daemon_runtime() {
++    git -C "$PROJECT_DIR" rm -q -f --cached --ignore-unmatch -- \
++        .sysmetrics.lock .push-inverter.lock .daemon-registry.json .emit-stats-done \
++        >/dev/null 2>&1 || true
+ }
+ 
+ # ── Pipeline emissions ───────────────────────────────────────────────
+diff --git a/scripts/check-imports.sh b/scripts/check-imports.sh
+index 94702f33b..452230e82 100755
+--- a/scripts/check-imports.sh
++++ b/scripts/check-imports.sh
+@@ -28,7 +28,8 @@ count_nuclear() {
+     # single grep -c over the tree; `|| true` then default — the house idiom
+     # for grep's print-AND-exit-1 behaviour on zero matches (s854).
+     local n
+-    n=$(grep -rl '^import Mathlib$' --include='*.lean' PhysProof/ 2>/dev/null | wc -l || true)
++    # `tr -d ' '`: BSD wc pads its count with spaces (s954).
++    n=$(grep -rl '^import Mathlib$' --include='*.lean' PhysProof/ 2>/dev/null | wc -l | tr -d ' ' || true)
+     echo "${n:-0}"
+ }
+ 
+@@ -89,44 +90,10 @@ if [ "${1:-}" = "--self-test" ]; then
+     exit 1
+ fi
+ 
+-# Collect all PhysProof module names
+-MODULES=$(find PhysProof -name '*.lean' -not -path '*/Test/*' | \
+-    sed 's|/|.|g' | sed 's|\.lean$||' | sort)
+-
+-MODULE_COUNT=$(echo "$MODULES" | wc -l)
+-
+-# Generate a temporary Lean file that checks redundant imports for each module
+-# Portable temp file (s902): BSD mktemp does not randomise a template with a
+-# suffix — `mktemp /tmp/physproof-imports-XXXXXX.lean` created that literal name, so an
+-# interrupted run left a file that made the next run die with "File exists".
+-# A random directory with the .lean inside works on GNU and BSD alike.
+-TMPDIR_X=$(umask 077 && mktemp -d /tmp/physproof-imports-XXXXXX)
+-TMPFILE="$TMPDIR_X/probe.lean"
+-trap 'rm -rf "$TMPDIR_X"' EXIT
+-
+-cat > "$TMPFILE" << 'LEANEOF'
+-import PhysProof
+-import ImportGraph.Imports.Redundant
+-
+-open Lean in
+-#eval do
+-  let env ← getEnv
+-  let mut total := 0
+-  let mut fileCount := 0
+-  for (modName, _) in env.header.moduleData.zipWithIndex do
+-    let name := env.header.moduleNames[modName]!
+-    -- Only check PhysProof modules
+-    if name.getRoot == `PhysProof then
+-      let imports := env.header.moduleData[modName]!.imports
+-      let redundant := imports.filter fun imp =>
+-        imports.any fun other =>
+-          other != imp && env.header.moduleNames.contains other.module
+-      -- This is a simplified check; full redundancy needs transitive closure
+-      continue
+-  IO.println s!"Import check complete"
+-LEANEOF
+-
+-# Simpler approach: use grep to find imports and check for obvious issues
++# The import-hygiene scan is pure grep/awk over the source. (Until s954 this
++# script also wrote a Lean `#eval` probe to a temp file that nothing ever ran —
++# dead scaffolding from the importGraph idea in the header, removed with the
++# unused MODULES/MODULE_COUNT variables; audit F-113.)
+ 
+ TOTAL_IMPORTS=0
+ TOTAL_FILES=0
+@@ -151,9 +118,11 @@ NUCLEAR=$(grep -rn '^import Mathlib$' --include='*.lean' PhysProof/ 2>/dev/null
+ NUCLEAR_COUNT=$(echo "$NUCLEAR" | grep -c 'import Mathlib' 2>/dev/null || true)
+ NUCLEAR_COUNT=${NUCLEAR_COUNT:-0}
+ 
+-# Check for duplicate imports within files
++# Check for duplicate imports within files — including the ROOT module
++# PhysProof.lean, which `find PhysProof` never visits (audit F-113: the root
++# imported eight modules twice and this scan could not see it).
+ DUPES=""
+-for f in $LEAN_FILES; do
++for f in $LEAN_FILES PhysProof.lean; do
+     [ -f "$f" ] || continue
+     # Zero imports is valid; awk returns success without masking read errors.
+     DUP_LINES=$(awk '/^import /' "$f" | sort | uniq -d)
+@@ -173,7 +142,7 @@ if $SUMMARY_MODE; then
+         DUPE_COUNT=$(printf '%s' "$DUPES" | grep -c '\.lean' 2>/dev/null || true)
+         DUPE_COUNT=${DUPE_COUNT:-0}
+     fi
+-    echo "$TOTAL_FILES files, $TOTAL_IMPORTS imports. Nuclear ('import Mathlib'): $NUCLEAR_COUNT. Heavy (>8): $HEAVY_COUNT. Dupes: $DUPE_COUNT."
++    echo "$TOTAL_FILES files, $TOTAL_IMPORTS imports. Nuclear ('import Mathlib'): $NUCLEAR_COUNT. Heavy (>8): $HEAVY_COUNT. Dupes: $DUPE_COUNT (root PhysProof.lean included)."
+     exit 0
+ fi
+ 
+@@ -201,7 +170,8 @@ if [ -n "$HEAVY_FILES" ]; then
+ fi
+ 
+ if [ -n "$DUPES" ]; then
+-    echo "  Duplicate imports found:"
++    echo "  Duplicate imports found (each file lists its repeated lines; the root"
++    echo "  PhysProof.lean is integrator-owned — request its edit, do not stage it):"
+     echo -e "$DUPES"
+     echo ""
+ fi
+diff --git a/scripts/daemon-supervisor.py b/scripts/daemon-supervisor.py
+index 0dcebbf60..ce4c8e5b5 100755
+--- a/scripts/daemon-supervisor.py
++++ b/scripts/daemon-supervisor.py
+@@ -137,8 +137,10 @@ def pid_alive(pid: int) -> bool:
+ 
+ 
+ def pid_matches_daemon(pid: int, name: str) -> bool:
+-    """PID-reuse guard: /proc/<pid>/cmdline must be the daemon's interpreter
+-    running the daemon's script.
++    """PID-reuse guard: the process's argv must be the daemon's interpreter
++    running the daemon's script (/proc/<pid>/cmdline on Linux, `ps` where
++    there is no /proc, e.g. macOS — audit F-049, ported from the 2026-09-24
++    stash).
+ 
+     Registry + PID files persist across reboots, so a recycled PID can belong
+     to any same-user process. Requiring interpreter + script name means an
+@@ -150,14 +152,26 @@ def pid_matches_daemon(pid: int, name: str) -> bool:
+     interp = str(cfg.get("interpreter", ""))
+     if not pattern:
+         return False
+-    try:
+-        argv = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+-    except OSError:
+-        return False
++    proc_cmdline = Path(f"/proc/{pid}/cmdline")
++    if proc_cmdline.exists():
++        try:
++            argv = [a.decode("utf-8", "replace")
++                    for a in proc_cmdline.read_bytes().split(b"\0")]
++        except OSError:
++            return False
++    else:
++        try:
++            out = subprocess.run(
++                ["ps", "-ww", "-o", "command=", "-p", str(pid)],
++                capture_output=True, text=True, timeout=5).stdout.strip()
++        except (OSError, subprocess.SubprocessError):
++            return False
++        argv = out.split(" ") if out else []
+     if not argv or not argv[0]:
+         return False
+-    argv0 = os.path.basename(argv[0]).decode("utf-8", "replace")
+-    cmd = " ".join(a.decode("utf-8", "replace") for a in argv)
++    # Lowercased: macOS framework Python runs as .../MacOS/Python.
++    argv0 = os.path.basename(argv[0]).lower()
++    cmd = " ".join(argv)
+     return argv0.startswith(interp) and pattern in cmd
+ 
+ 
+diff --git a/scripts/daemon-watchdog.sh b/scripts/daemon-watchdog.sh
+index f3bde1694..83009faf5 100755
+--- a/scripts/daemon-watchdog.sh
++++ b/scripts/daemon-watchdog.sh
+@@ -18,15 +18,29 @@
+ # signal keeps the common case a no-op, so the daemon is left alone while it's
+ # doing its job. Shared by .claude/hooks/ensure-daemons.sh and the
+ # physproof-daemons.service systemd user unit.
++#
++# Seat gate (s954, audit F-007): everything below either starts the
++# public-emitting daemons or emits `stuck` alerts itself (loop dormancy,
++# driverless session), so a worker seat must do none of it. The chain
++# .claude/settings.json Stop -> ensure-daemons.sh -> this -> start-daemons.sh
++# -> emit-sysmetrics.py consults scripts/_seat_role.sh at every link; a
++# refusal here prints one line and exits 0 (quiet with PHYSPROOF_DAEMONS_QUIET=1).
+ set -u
+ cd "$(dirname "$0")/.." 2>/dev/null || exit 0
+ 
++# shellcheck source=scripts/_seat_role.sh
++. "$(dirname "$0")/_seat_role.sh"
++physproof_daemon_gate "$(pwd)" || exit 0
++
+ STALE_S="${PHYSPROOF_DAEMON_STALE_S:-300}"   # 5 min: well under shell.js's 5-min context / 30-min vitals hide thresholds
+ now=$(date +%s)
+ 
+ age=999999
+ if [ -f .emit-stats-done ]; then
+-    age=$(( now - $(stat -c %Y .emit-stats-done 2>/dev/null || echo 0) ))
++    # GNU stat first, BSD stat second (macOS has no `stat -c`, audit F-010):
++    # with the old `|| echo 0` fallback the age read as the epoch, every call
++    # judged the header stale, and start-daemons.sh ran on every Stop hook.
++    age=$(( now - $(stat -c %Y .emit-stats-done 2>/dev/null || stat -f %m .emit-stats-done 2>/dev/null || echo 0) ))
+ fi
+ 
+ # ── Loop dormancy detection (2026-06-18) ─────────────────────────────
+@@ -41,7 +55,7 @@ fi
+ # files, so this never false-fires after a normal stop.
+ DORMANT_S="${PHYSPROOF_LOOP_DORMANT_S:-3600}"   # 1h with no resume = dormant
+ if [ -f .session-loop-state.json ] && [ -f .session-loop-yield ]; then
+-    yield_mtime=$(stat -c %Y .session-loop-yield 2>/dev/null || echo "$now")
++    yield_mtime=$(stat -c %Y .session-loop-yield 2>/dev/null || stat -f %m .session-loop-yield 2>/dev/null || echo "$now")
+     yield_age=$(( now - yield_mtime ))
+     if [ "$yield_age" -ge "$DORMANT_S" ]; then
+         # Alert once per dormancy episode (keyed on the sentinel's mtime: a new
+diff --git a/scripts/emit-sysmetrics.py b/scripts/emit-sysmetrics.py
+index 728ef98e4..2010f0549 100755
+--- a/scripts/emit-sysmetrics.py
++++ b/scripts/emit-sysmetrics.py
+@@ -117,24 +117,27 @@ def pid_is_our_daemon(pid):
+     PID files survive reboots, so a recycled PID can belong to any same-user
+     process. Requiring interpreter + script name means an editor with the
+     filename in argv (e.g. `vim scripts/emit-sysmetrics.py`) does NOT match.
++
++    psutil, not /proc/<pid>/cmdline: macOS has no /proc, so the old read
++    failed there and a live predecessor was never replaced (audit F-049).
+     """
+     try:
+-        with open(f"/proc/{pid}/cmdline", "rb") as f:
+-            argv = f.read().split(b"\0")
+-    except OSError:
++        argv = psutil.Process(pid).cmdline()
++    except (psutil.Error, OSError):
+         return False
+     if not argv or not argv[0]:
+         return False
+-    interp = os.path.basename(argv[0]).decode("utf-8", "replace")
++    # Lowercased: macOS framework Python runs as .../MacOS/Python.
++    interp = os.path.basename(argv[0]).lower()
+     return interp.startswith("python") and any(
+-        a.decode("utf-8", "replace").endswith("emit-sysmetrics.py") for a in argv)
++        a.endswith("emit-sysmetrics.py") for a in argv)
+ 
+ 
+ def kill_stale_daemon():
+     """Kill any existing sysmetrics daemon via PID file.
+ 
+-    Never kills an unverified PID: identity is checked against
+-    /proc/<pid>/cmdline first (see pid_is_our_daemon).
++    Never kills an unverified PID: identity is checked against the
++    process's argv first (see pid_is_our_daemon).
+     """
+     if not os.path.exists(PID_FILE):
+         return
+@@ -450,6 +453,7 @@ def collect_metrics():
+     import platform
+     boot = psutil.boot_time()
+     uptime_secs = int(datetime.datetime.now().timestamp() - boot)
++    os_name = os_release_name()
+ 
+     return {
+         "sampled_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+@@ -484,12 +488,34 @@ def collect_metrics():
+         "pkg_watts": pkg_watts,
+         "cpu_temp": cpu_temp,
+         "uptime": uptime_secs,
+-        "os": platform.freedesktop_os_release().get("NAME", "Linux"),
++        "os": os_name,
+         "kernel": platform.release(),
+         "ts": datetime.datetime.now().isoformat(),
+     }
+ 
+ 
++def os_release_name():
++    """Distribution/OS name for the sysmetrics payload, on every platform.
++
++    platform.freedesktop_os_release() reads /etc/os-release and raises
++    FileNotFoundError on macOS, which made collect_metrics() fail on every
++    loop of a Mac seat while the daemon kept running `emit.sh --stats`
++    (audit F-049). Darwin reports the macOS product version; other systems
++    fall back to the platform name rather than raising.
++    """
++    import platform
++    system = platform.system()
++    if system == "Darwin":
++        version = platform.mac_ver()[0]
++        return f"macOS {version}" if version else "macOS"
++    if system == "Linux":
++        try:
++            return platform.freedesktop_os_release().get("NAME", "Linux")
++        except (OSError, AttributeError):
++            return "Linux"
++    return system or "unknown"
++
++
+ def emit(metrics):
+     """Push metrics to dashboard API via curl with DNS resolve workaround."""
+     # Load dashboard config from .env
+diff --git a/scripts/emit.sh b/scripts/emit.sh
+index 388acf28a..576ea0374 100755
+--- a/scripts/emit.sh
++++ b/scripts/emit.sh
+@@ -214,7 +214,11 @@ flush_queue() {
+     # (Unmatched globs stay literal; the -f test skips them.)
+     for leftover in "$QUEUE_FILE".flushing "$QUEUE_FILE".flushing.*; do
+         [ -f "$leftover" ] || continue
+-        local fl_age=$(( $(date +%s) - $(stat -c %Y "$leftover" 2>/dev/null || echo 0) ))
++        # GNU stat, then BSD stat; when neither answers the age is taken as
++        # ZERO (current time), not the epoch: an unknown age must never read
++        # as "abandoned", or a concurrent live flush's snapshot is reclaimed
++        # and its events replayed twice (audit F-010, Mac satellite memory).
++        local fl_age=$(( $(date +%s) - $(stat -c %Y "$leftover" 2>/dev/null || stat -f %m "$leftover" 2>/dev/null || date +%s) ))
+         if [ "$fl_age" -ge 600 ]; then
+             local reclaimed="$QUEUE_FILE.flushing.reclaim.$$.${#snapshots[@]}"
+             mv "$leftover" "$reclaimed" 2>/dev/null && snapshots+=("$reclaimed")
+diff --git a/scripts/end-session.sh b/scripts/end-session.sh
+index 3f455e386..81332d686 100755
+--- a/scripts/end-session.sh
++++ b/scripts/end-session.sh
+@@ -123,6 +123,45 @@ if ! python3 scripts/session_helpers.py continuity-check --session "$CURRENT_SID
+     exit 1
+ fi
+ # END continuity-closeout gate
++# BEGIN plg-hard-gate (s954)
++# docs/PLAIN-LANGUAGE-PROTOCOL.md promises a hard Plain-Language-Gloss gate;
++# until s954 `make plg-gate` was invoked by no lifecycle script, hook or
++# integrity check (audit critic). Both PLG checks run here, before any Phase A
++# work, with their exact diagnostics printed either way. A red verdict blocks
++# the close-out unless PHYSPROOF_PLG_GATE=advisory, which records the red
++# verdict and continues. (heartbeat-lint --strict is also red when its parser
++# rejects journal-style ratings on recent heartbeats — the parser fix is a
++# separate s954 package; the gate reports what the tools say today.)
++PLG_GATE_MODE="${PHYSPROOF_PLG_GATE:-block}"
++PLG_GATE_RED=0
++echo "  PLG gate — heartbeats (heartbeat-lint --strict):"
++PLG_HB_RED=0
++PLG_HB_OUT=$(python3 scripts/heartbeat-lint.py --strict 2>&1) || PLG_HB_RED=1
++# The structural block carries the strict verdict (its STRICT FAIL line is on stderr).
++printf '%s\n' "$PLG_HB_OUT" | sed -n '/STRICT FAIL/p;/^Structure:/,/^$/p' | sed '/^$/d' | sed 's/^/    /'
++if [ "$PLG_HB_RED" = 1 ]; then PLG_GATE_RED=1; else echo "    heartbeat-lint --strict: OK"; fi
++echo "  PLG gate — journal (journal-quality --plg-gate $EXPECTED_JOURNAL):"
++if [ -f "$EXPECTED_JOURNAL" ]; then
++    PLG_JQ_OUT=$(python3 scripts/journal-quality.py --plg-gate "$EXPECTED_JOURNAL" 2>&1) || PLG_GATE_RED=1
++    printf '%s\n' "$PLG_JQ_OUT" | sed 's/^/  /'
++else
++    echo "    PLG gate FAILED: $EXPECTED_JOURNAL does not exist — no journal, no gloss"
++    PLG_GATE_RED=1
++fi
++if [ "$PLG_GATE_RED" = 1 ]; then
++    if [ "$PLG_GATE_MODE" = "advisory" ]; then
++        echo "  ⚠ PLG gate RED — advisory mode (PHYSPROOF_PLG_GATE=advisory): recorded, continuing"
++        bash scripts/emit.sh pipeline_step "session_${CURRENT_SID}_plg_gate" \
++            "PLG gate red at close-out (advisory): see heartbeat-lint --strict and journal-quality --plg-gate diagnostics" 2>/dev/null || true
++    else
++        echo "  !! PLG gate RED — close-out blocked. Fix the diagnostics above (docs/PLAIN-LANGUAGE-PROTOCOL.md),"
++        echo "     or re-run with PHYSPROOF_PLG_GATE=advisory to record the red verdict and continue."
++        exit 1
++    fi
++else
++    echo "  PLG gate: green"
++fi
++# END plg-hard-gate
+ if [ ! -f "$EXPECTED_JOURNAL" ]; then
+     echo ""
+     echo "  ⚠ WARNING: No journal found at $EXPECTED_JOURNAL"
+@@ -762,7 +801,17 @@ fi
+ # Blocks `make end` if any target was touched this session without an
+ # attempt_history entry. Override with EFFORT_AUDIT_SKIP=1 for emergencies.
+ # See docs/EFFORT-PROTOCOL.md.
+-SESSION_NUM_FOR_AUDIT=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo "")
++# Select by session NUMBER (CURRENT_SID from .session-number), not by journal
++# mtime: `ls -t | head -1` audited whichever journal was touched last, so a
++# newer-modified OLDER journal changed which session the audit checked
++# (decision s917-end-session-journal-selectors, closed s954). Fallback to the
++# highest-numbered journal only when no session id is known — and say so.
++SESSION_NUM_FOR_AUDIT="${CURRENT_SID:-}"
++if [ -z "$SESSION_NUM_FOR_AUDIT" ] || [ "$SESSION_NUM_FOR_AUDIT" = "0" ]; then
++    SESSION_NUM_FOR_AUDIT=$(ls -1 JOURNAL/session-*.md 2>/dev/null \
++        | sed 's|JOURNAL/session-0*||; s|\.md$||' | grep -E '^[0-9]+$' | sort -n | tail -1 || echo "")
++    echo "  ⚠ Effort audit: no session id in .session-number — falling back to the highest-numbered journal (${SESSION_NUM_FOR_AUDIT:-none})"
++fi
+ if [ -n "$SESSION_NUM_FOR_AUDIT" ]; then
+     # Separate assignment from exit-code capture: under `set -e`, we need
+     # the `&& / ||` construct so a non-zero audit exit doesn't abort the script.
+@@ -1125,8 +1174,14 @@ fi
+ 
+ # Report Phase B
+ GUARD_OUTPUT=$(cat "$TMPDIR_END/guard-output" 2>/dev/null || echo "")
+-GUARD_COUNT=$(echo "$GUARD_OUTPUT" | grep -oP 'Inserted \K\d+' || echo "0")
+-if [ "$GUARD_COUNT" -gt 0 ] 2>/dev/null; then
++# sed -nE, not `grep -oP ... \K`: BSD grep has no -P, and the old `|| echo 0`
++# turned every parse failure into "Guards: up to date" (audit F-082). The
++# generator's summary line is "Inserted N guards across M files"; when that
++# line is absent the count is UNKNOWN, reported as such, never as 0.
++GUARD_COUNT=$(printf '%s\n' "$GUARD_OUTPUT" | sed -nE 's/^Inserted ([0-9]+) guards across.*/\1/p' | tail -1)
++if [ -z "$GUARD_COUNT" ]; then
++    echo "  Guards: count unknown — generate-guards.py printed no 'Inserted N guards' summary ($(printf '%s' "$GUARD_OUTPUT" | head -1 | head -c 100))"
++elif [ "$GUARD_COUNT" -gt 0 ] 2>/dev/null; then
+     echo "  Guards: inserted $GUARD_COUNT new assert_no_sorry"
+ else
+     echo "  Guards: up to date"
+@@ -1191,7 +1246,13 @@ try:
+ except Exception:
+     print('no-claims')
+ " 2>/dev/null)
+-    OLDEST_AGE=$(find .proof-agents -maxdepth 1 -name 'agent-*.md' -printf '%T@\n' 2>/dev/null | sort -n | head -1)
++    # Python, not `find -printf` (GNU-only; BSD find has no -printf, so the
++    # oldest age was always empty on macOS and the 48 h archive rule inert).
++    OLDEST_AGE=$(python3 -c "
++import glob, os
++ts = [os.path.getmtime(p) for p in glob.glob('.proof-agents/agent-*.md')]
++print(int(min(ts)) if ts else '')
++" 2>/dev/null || echo "")
+     NOW_EPOCH=$(date +%s)
+     AGE_HOURS=0
+     if [ -n "$OLDEST_AGE" ]; then
+@@ -1563,7 +1624,12 @@ else
+             case "$p" in
+                 PhysProof/*|JOURNAL/*|scripts/*|dashboard/*|dashboard-v2/*|docs/*|tests/*|Papers/*|META/*|reports/*|.lei-audit-shards/*|.claude/sessions/*|.devlog/*) : ;;
+                 CLAUDE.md|README.md|ROADMAP.md|OPERATIONS.md|PROTOCOLS.md|Makefile|lakefile.toml|lean-toolchain|PhysProof.lean|.gitignore|Linter.lean|AUTONOMY.md|DIRECTIVES.md|MEMORY.md|Claude.Nature.md|heartbeats.md|heartbeats.json|GEMINI*.md) : ;;
+-                .sorry-db|.audit-db|.contagion-db|.signature-registry|.proof-metrics-db|.strategy-index.json|.emit-stats-done|.emission-compliance.json|.emission-analytics.json|.retrospective.json|.daemon-registry.json) : ;;
++                .sorry-db|.audit-db|.contagion-db|.signature-registry|.proof-metrics-db|.strategy-index.json|.emission-compliance.json|.emission-analytics.json|.retrospective.json) : ;;
++                # Daemon runtime state, local since the s920 migration: a staged
++                # deletion of one of these is the untracking itself, never a
++                # foreign sweep; restoring it would re-track the file
++                # (unstage_daemon_runtime in _session-lib.sh). Audit F-106.
++                .sysmetrics.lock|.push-inverter.lock|.daemon-registry.json|.emit-stats-done) : ;;
+                 # s890: three more lifecycle state files, added after the s890
+                 # close-out dropped two of them from its own commit. They are
+                 # the same class as the line above — written by the lifecycle,
+@@ -1716,17 +1782,24 @@ PID_EMIT_STATS=$!
+ ) > "$TMPDIR_END/retrospective" &
+ PID_RETRO=$!
+ 
+-# If proofs were made, emit individual proved events for the feed
++# If proofs were made, emit individual proved events for the feed — read from
++# THIS session's journal (EXPECTED_JOURNAL, by session number). The highest-
++# numbered journal is only the fallback, with a warning: during a close-out a
++# later session's journal can already exist (s917-end-session-journal-selectors).
+ if [ "$NEW_PROOFS" -gt 0 ]; then
+-    python3 -c "
++    PHYSPROOF_EXPECTED_JOURNAL="$EXPECTED_JOURNAL" python3 -c "
+ import sys, os, glob, subprocess
+ sys.path.insert(0, os.path.join(os.getcwd(), 'scripts'))
+ from journal_utils import extract_proved_names, journal_sort_key
+ 
+-journals = sorted(glob.glob('JOURNAL/session-*.md'), key=journal_sort_key, reverse=True)
+-if not journals:
+-    exit()
+-with open(journals[0]) as f:
++journal = os.environ.get('PHYSPROOF_EXPECTED_JOURNAL', '')
++if not journal or not os.path.isfile(journal):
++    journals = sorted(glob.glob('JOURNAL/session-*.md'), key=journal_sort_key, reverse=True)
++    if not journals:
++        exit()
++    journal = journals[0]
++    print(f'  proved-events: {os.environ.get(\"PHYSPROOF_EXPECTED_JOURNAL\") or \"(no session journal)\"} missing — falling back to {journal}')
++with open(journal) as f:
+     content = f.read()
+ 
+ names = extract_proved_names(content)
+diff --git a/scripts/envcheck.sh b/scripts/envcheck.sh
+index d7a9b88f9..ae417c89d 100755
+--- a/scripts/envcheck.sh
++++ b/scripts/envcheck.sh
+@@ -345,6 +345,13 @@ fi
+ # flight and take its verdict rather than racing it.
+ WAIT_CAP="$ENVCHECK_TIMEOUT"
+ [ "$WAIT_CAP" = "0" ] && WAIT_CAP=3600
++# flock(1) is not part of macOS: without it `flock -n 9` exits 127 and the
++# missing tool reads as "another replay is in flight" for WAIT_CAP seconds
++# (audit F-084). Say so and stop before taking the lock.
++if ! command -v flock >/dev/null 2>&1; then
++    emit_verdict "Environment replay: NOT RUN — flock(1) not installed (macOS: brew install flock; Linux: util-linux)"
++    exit 69  # EX_UNAVAILABLE
++fi
+ exec 9>"$LOCK_FILE"
+ if ! flock -n 9; then
+     echo "Another replay is in flight; waiting up to ${WAIT_CAP}s for it..." >&2
+diff --git a/scripts/lake-build.sh b/scripts/lake-build.sh
+index 55a531660..f21ff72d3 100755
+--- a/scripts/lake-build.sh
++++ b/scripts/lake-build.sh
+@@ -63,6 +63,16 @@ if [ "${LAKE_NO_LOCK:-}" != "1" ]; then
+         exit 64
+     fi
+ 
++    # flock(1) is not part of macOS. Without it every `flock` below exits 127,
++    # which used to read as "another build is running", wait LAKE_LOCK_WAIT
++    # seconds and exit 75 — a missing tool reported as a held lock (audit
++    # F-084). Name the real cause and stop before taking the lock.
++    if ! command -v flock >/dev/null 2>&1; then
++        echo "lake-build.sh: flock(1) not installed — the build lock cannot be taken." >&2
++        echo "lake-build.sh: install it (macOS: brew install flock; Linux: util-linux), or set LAKE_NO_LOCK=1 to build without the concurrent-build guard." >&2
++        exit 69  # EX_UNAVAILABLE — not a build failure, not a held lock
++    fi
++
+     exec 9>"$LOCK_FILE"
+ 
+     if ! flock -n 9 2>/dev/null; then
+diff --git a/scripts/push-inverter.sh b/scripts/push-inverter.sh
+index bb64d38ca..0abb8af62 100755
+--- a/scripts/push-inverter.sh
++++ b/scripts/push-inverter.sh
+@@ -35,7 +35,13 @@ pid_is_inverter() {
+     # script. PID files survive reboots; a recycled PID can be any same-user
+     # process (and `vim scripts/push-inverter.sh` must NOT match).
+     local pid="$1" cmd argv0
+-    cmd=$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null) || return 1
++    # /proc on Linux; `ps` where there is no /proc (macOS), else every live
++    # predecessor reads as foreign and is never replaced (audit F-049).
++    if [ -r "/proc/$pid/cmdline" ]; then
++        cmd=$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null)
++    else
++        cmd=$(ps -ww -o command= -p "$pid" 2>/dev/null)
++    fi
+     [ -n "$cmd" ] || return 1
+     case "$cmd" in
+         *push-inverter.sh*) ;;
+@@ -289,7 +295,10 @@ if [ "${1:-}" = "--loop" ] && [ -n "$LOOP_INTERVAL" ]; then
+     while true; do
+         update_heartbeat
+         push_once || true
+-        sleep "$LOOP_INTERVAL"
++        # 201>&-: an inherited lock fd would let a sleep orphaned by a kill
++        # of this loop pin .push-inverter.lock for up to LOOP_INTERVAL, so
++        # the replacement's `flock -w 10` fails (same fix as ha_get above).
++        sleep "$LOOP_INTERVAL" 201>&-
+     done
+ else
+     push_once
+diff --git a/scripts/seats.py b/scripts/seats.py
+index 03a6fcdbe..f79619539 100755
+--- a/scripts/seats.py
++++ b/scripts/seats.py
+@@ -94,23 +94,72 @@ def newest_journal(path):
+ 
+ 
+ def process_table():
+-    """pid -> (ppid, cmdline, cwd) for this user's processes; {} without /proc."""
+-    if not os.path.isdir("/proc"):
++    """pid -> (ppid, cmdline, cwd) for this user's processes.
++
++    /proc on Linux; `ps` plus `lsof -d cwd` where there is no /proc (macOS,
++    audit F-049), so a Mac seat sees running agents and lifecycle scripts
++    too. {} when neither source is available.
++    """
++    if os.path.isdir("/proc"):
++        table, uid = {}, os.getuid()
++        for pid in filter(str.isdigit, os.listdir("/proc")):
++            try:
++                if os.stat(f"/proc/{pid}").st_uid != uid:
++                    continue
++                with open(f"/proc/{pid}/cmdline", "rb") as f:
++                    cmd = f.read().replace(b"\0", b" ").decode(errors="replace").strip()
++                with open(f"/proc/{pid}/status") as f:
++                    ppid = next((int(l.split()[1]) for l in f if l.startswith("PPid:")), 0)
++                cwd = os.readlink(f"/proc/{pid}/cwd")
++            except (OSError, ValueError):
++                continue
++            table[int(pid)] = (ppid, cmd, cwd)
++        return table
++    return process_table_ps()
++
++
++def process_table_ps():
++    """The no-/proc process table: `ps` for pid/ppid/argv, `lsof` for cwd.
++
++    One lsof call lists every cwd of this user's processes (`p<pid>` then
++    `n<path>` records). A process whose cwd lsof cannot read keeps an empty
++    cwd: it still takes part in ancestry walks but matches no checkout.
++    """
++    uid = os.getuid()
++    try:
++        out = subprocess.run(["ps", "-axo", "pid=,ppid=,uid=,command="],
++                             capture_output=True, text=True, timeout=30).stdout
++    except (OSError, subprocess.SubprocessError):
+         return {}
+-    table, uid = {}, os.getuid()
+-    for pid in filter(str.isdigit, os.listdir("/proc")):
++    rows = {}
++    for line in out.splitlines():
++        parts = line.split(None, 3)
++        if len(parts) < 3:
++            continue
+         try:
+-            if os.stat(f"/proc/{pid}").st_uid != uid:
+-                continue
+-            with open(f"/proc/{pid}/cmdline", "rb") as f:
+-                cmd = f.read().replace(b"\0", b" ").decode(errors="replace").strip()
+-            with open(f"/proc/{pid}/status") as f:
+-                ppid = next((int(l.split()[1]) for l in f if l.startswith("PPid:")), 0)
+-            cwd = os.readlink(f"/proc/{pid}/cwd")
+-        except (OSError, ValueError):
++            pid, ppid, puid = int(parts[0]), int(parts[1]), int(parts[2])
++        except ValueError:
++            continue
++        if puid != uid:
+             continue
+-        table[int(pid)] = (ppid, cmd, cwd)
+-    return table
++        rows[pid] = (ppid, parts[3].strip() if len(parts) > 3 else "")
++    if not rows:
++        return {}
++    cwds, pid = {}, None
++    try:
++        out = subprocess.run(["lsof", "-a", "-d", "cwd", "-u", str(uid), "-Fpn"],
++                             capture_output=True, text=True, timeout=60).stdout
++    except (OSError, subprocess.SubprocessError):
++        out = ""
++    for line in out.splitlines():
++        if line[:1] == "p":
++            try:
++                pid = int(line[1:])
++            except ValueError:
++                pid = None
++        elif line[:1] == "n" and pid is not None:
++            cwds[pid] = line[1:]
++    return {pid: (ppid, cmd, cwds.get(pid, "")) for pid, (ppid, cmd) in rows.items()}
+ 
+ 
+ def agent_of(cmd):
+@@ -270,7 +319,7 @@ def main():
+     if fetch_errors:
+         warnings.append("fetch failed: " + "; ".join(f"{k}: {v}" for k, v in fetch_errors.items()))
+     if not table:
+-        warnings.append("no /proc here, so running agents and processes are not shown")
++        warnings.append("no /proc, ps or lsof here, so running agents and processes are not shown")
+     report["warnings"] = warnings
+ 
+     if args.json:
+diff --git a/scripts/start-daemons.sh b/scripts/start-daemons.sh
+index 8fb025eb8..f7d3a6677 100755
+--- a/scripts/start-daemons.sh
++++ b/scripts/start-daemons.sh
+@@ -20,11 +20,41 @@
+ # Callers: `make session`/`make metrics`, session-loop.sh, freshness-watchdog.py
+ # --repair, daemon-supervisor.py, and the Stop-hook watchdog (daemon-watchdog.sh).
+ # Uses .daemon-registry.json for lifecycle (PID, interval, started, heartbeat).
++# The registry, .emit-stats-done and the two singleton locks are per-host
++# runtime state (gitignored since the s920 local-state migration), never
++# committed state.
++#
++# Seat gate (s954, audit F-007): the sysmetrics daemon POSTs `emit.sh --stats`
++# to the public dashboard every 60 s under whatever session the checkout
++# holds, so it may only run on the integrator seat. scripts/_seat_role.sh is
++# the single decision (PHYSPROOF_SESSION_ID matching this checkout's canonical
++# .session-number, PHYSPROOF_COORDINATION_ROLE=integrator, or the host in the
++# PHYSPROOF_DAEMON_SEATS allowlist; PHYSPROOF_FORCE_DAEMONS=1 overrides). A
++# worker seat prints one line and exits 0 — nothing is started, nothing is
++# killed. PHYSPROOF_DAEMONS_DRY_RUN=1 reports every decision without launching,
++# killing or registering anything (used by the s954 receipt and safe anywhere).
+ 
+ set -uo pipefail
+ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+ REGISTRY="$PROJECT_DIR/.daemon-registry.json"
++DRY_RUN="${PHYSPROOF_DAEMONS_DRY_RUN:-0}"
++
++# ── Seat gate: only the integrator seat runs the public-emitting daemons ──
++# shellcheck source=scripts/_seat_role.sh
++. "$SCRIPT_DIR/_seat_role.sh"
++if ! physproof_daemon_gate "$PROJECT_DIR"; then
++    exit 0
++fi
++[ "$DRY_RUN" = "1" ] && echo "   start-daemons: DRY RUN on an integrator seat ($PHYSPROOF_SEAT_ROLE_REASON) — reporting only"
++
++# flock(1) is not part of macOS; without it every `flock` below exits 127,
++# which the old code read as "another instance holds the lock" and skipped
++# silently (audit F-084). Say what is missing instead.
++if ! command -v flock >/dev/null 2>&1; then
++    echo "   start-daemons: flock(1) not installed — cannot serialize daemon start-up (macOS: brew install flock; Linux: util-linux). Nothing started." >&2
++    exit 0
++fi
+ 
+ # ── Serialize concurrent invocations ──────────────────────────────
+ # Many callers can fire at once (session start + the loop + both watchdogs).
+@@ -83,6 +113,47 @@ finally:
+ PY
+ }
+ 
++drop_registry_entry() {
++    # Remove one daemon's entry, under the same lock + atomic replace as
++    # update_registry. No-op when the registry or the entry is absent.
++    [ -f "$REGISTRY" ] || return 0
++    flock "$PROJECT_DIR/.daemon-registry.lock" \
++        python3 - "$REGISTRY" "$1" <<'PY'
++import json, os, sys, tempfile
++path, name = sys.argv[1], sys.argv[2]
++try:
++    with open(path) as f:
++        r = json.load(f)
++except Exception:
++    sys.exit(0)
++if name not in r.get("daemons", {}):
++    sys.exit(0)
++del r["daemons"][name]
++fd, tmp = tempfile.mkstemp(
++    dir=os.path.dirname(path) or ".", prefix=".daemon-registry.", suffix=".tmp")
++try:
++    with os.fdopen(fd, "w") as f:
++        json.dump(r, f, indent=2)
++    os.replace(tmp, path)
++    tmp = None
++finally:
++    if tmp is not None:
++        os.unlink(tmp)
++PY
++}
++
++proc_cmdline() {
++    # Space-joined argv of PID $1, empty when the process is gone. /proc on
++    # Linux; `ps` where there is no /proc (macOS). Reading /proc alone on the
++    # Mac seat made every live daemon look foreign, so each Stop-hook call
++    # launched another (three concurrent sysmetrics daemons, 2026-09-24).
++    if [ -r "/proc/$1/cmdline" ]; then
++        tr '\0' ' ' < "/proc/$1/cmdline" 2>/dev/null
++    else
++        ps -ww -o command= -p "$1" 2>/dev/null
++    fi
++}
++
+ pid_matches() {
+     # PID-reuse guard: before trusting (or killing) a registry/pidfile PID,
+     # argv[0] must be the daemon's interpreter AND an argv element must name
+@@ -95,14 +166,16 @@ pid_matches() {
+         *) return 1 ;;
+     esac
+     local cmd argv0
+-    cmd=$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null) || return 1
++    cmd=$(proc_cmdline "$pid")
+     [ -n "$cmd" ] || return 1
+     case "$cmd" in
+         *"$script"*) ;;
+         *) return 1 ;;
+     esac
+     argv0="${cmd%% *}"
+-    case "${argv0##*/}" in
++    # Lowercased: macOS framework Python runs as .../MacOS/Python.
++    argv0=$(printf '%s' "${argv0##*/}" | tr '[:upper:]' '[:lower:]')
++    case "$argv0" in
+         "$interp"*) return 0 ;;
+         *) return 1 ;;
+     esac
+@@ -119,6 +192,22 @@ except Exception:
+     print(0)" 2>/dev/null || echo 0
+ }
+ 
++registry_entry_missing() {
++    # 0 (true) iff the registry file, or its by-name entry, does not exist.
++    # Both daemons' heartbeat writers setdefault their own entry whenever the
++    # file exists, so a missing entry means lost bookkeeping, never a wedge.
++    python3 - "$REGISTRY" "$1" <<'PY' 2>/dev/null
++import json, sys
++try:
++    r = json.load(open(sys.argv[1]))
++except FileNotFoundError:
++    sys.exit(0)
++except Exception:
++    sys.exit(1)
++sys.exit(0 if sys.argv[2] not in r.get("daemons", {}) else 1)
++PY
++}
++
+ heartbeat_fresh() {
+     # 0 (true) iff the registry's by-name heartbeat is within 3x its interval.
+     # Each daemon rewrites this field every loop, so it is the live health
+@@ -154,7 +243,8 @@ live_pids() {
+     # of the real daemon, not a second daemon — exclude it.
+     local filtered="" ppid
+     for pid in $out; do
+-        ppid=$(awk '{print $4}' "/proc/$pid/stat" 2>/dev/null || echo 0)
++        ppid=$(ps -o ppid= -p "$pid" 2>/dev/null | tr -d ' ')
++        [ -n "$ppid" ] || ppid=0
+         if printf '%s\n' "$out" | grep -qx "$ppid"; then
+             continue
+         fi
+@@ -174,19 +264,35 @@ ensure_daemon() {
+         keep="$(printf '%s\n' "$pids" | head -1)"
+         extras="$(printf '%s\n' "$pids" | tail -n +2)"
+         if [ -n "$extras" ]; then
+-            echo "   $name: killing $(printf '%s\n' "$extras" | grep -c .) duplicate(s): $(printf '%s' "$extras" | tr '\n' ' ')"
+-            printf '%s\n' "$extras" | xargs -r kill 2>/dev/null || true
+-            sleep 0.3
+-            printf '%s\n' "$extras" | xargs -r kill -9 2>/dev/null || true
++            if [ "$DRY_RUN" = "1" ]; then
++                echo "   $name: DRY RUN — would kill $(printf '%s\n' "$extras" | grep -c .) duplicate(s): $(printf '%s' "$extras" | tr '\n' ' ')"
++            else
++                echo "   $name: killing $(printf '%s\n' "$extras" | grep -c .) duplicate(s): $(printf '%s' "$extras" | tr '\n' ' ')"
++                printf '%s\n' "$extras" | xargs -r kill 2>/dev/null || true
++                sleep 0.3
++                printf '%s\n' "$extras" | xargs -r kill -9 2>/dev/null || true
++            fi
+         fi
+ 
+-        if heartbeat_fresh "$name"; then
++        # A MISSING registry (or entry) is lost bookkeeping, not a wedge: the
++        # file is untracked runtime state (s920 local-state migration), so a
++        # fresh checkout, or a pull that untracked it on the other seat, leaves
++        # live daemons with no registry to heartbeat into. Adopt and re-sync
++        # instead of restarting them. Per entry, not per file: re-syncing the
++        # first daemon recreates the file, and a file-level test would then
++        # judge the second daemon wedged and kill it. A truly wedged daemon is
++        # still caught 3x its interval after re-sync writes its entry.
++        if registry_entry_missing "$name" || heartbeat_fresh "$name"; then
+             # Healthy. Re-sync registry/PID-file to the survivor ONLY if drifted
+             # — never kill a working daemon just because bookkeeping is stale.
+             if [ "$keep" != "$(registry_pid "$name")" ]; then
+-                echo "$keep" > "$PROJECT_DIR/.${name}.pid"
+-                update_registry "$name" "$keep" "$(interval_for "$name")"
+-                echo "   $name: already running (PID $keep) — registry re-synced"
++                if [ "$DRY_RUN" = "1" ]; then
++                    echo "   $name: DRY RUN — already running (PID $keep); would re-sync the registry"
++                else
++                    echo "$keep" > "$PROJECT_DIR/.${name}.pid"
++                    update_registry "$name" "$keep" "$(interval_for "$name")"
++                    echo "   $name: already running (PID $keep) — registry re-synced"
++                fi
+             else
+                 echo "   $name: already running (PID $keep, heartbeat fresh)"
+             fi
+@@ -194,18 +300,26 @@ ensure_daemon() {
+         fi
+ 
+         # Alive but heartbeat hasn't advanced → wedged. Kill, then restart below.
+-        echo "   $name: PID $keep alive but heartbeat stale — restarting"
+-        kill "$keep" 2>/dev/null; sleep 1; kill -9 "$keep" 2>/dev/null || true
++        if [ "$DRY_RUN" = "1" ]; then
++            echo "   $name: DRY RUN — PID $keep alive but heartbeat stale; would kill and restart"
++        else
++            echo "   $name: PID $keep alive but heartbeat stale — restarting"
++            kill "$keep" 2>/dev/null; sleep 1; kill -9 "$keep" 2>/dev/null || true
++        fi
+     fi
+ 
+     # Dead or just-killed-wedged → clean the leftover PID file and (re)start.
+-    rm -f "$PROJECT_DIR/.${name}.pid"
++    [ "$DRY_RUN" = "1" ] || rm -f "$PROJECT_DIR/.${name}.pid"
+     "$start_fn"
+ }
+ 
+ # ── Daemon launchers ──────────────────────────────────────────────
+ start_sysmetrics() {
+     if command -v python3 &>/dev/null && python3 -c "import psutil" 2>/dev/null; then
++        if [ "$DRY_RUN" = "1" ]; then
++            echo "   Sysmetrics daemon: DRY RUN — would start emit-sysmetrics.py --interval 30 (not launched)"
++            return 0
++        fi
+         # Detach stdio so the daemon does not hold a pipe open when a caller's
+         # stdout is `| tail` (session 283 bug). 9>&- drops the start-daemons
+         # lock fd so flock releases when this script exits (see header).
+@@ -230,6 +344,10 @@ start_sysmetrics() {
+ 
+ start_inverter() {
+     if [ -f "$PROJECT_DIR/.env" ] && grep -q "HA_URL" "$PROJECT_DIR/.env" 2>/dev/null; then
++        if [ "$DRY_RUN" = "1" ]; then
++            echo "   Inverter daemon: DRY RUN — would start push-inverter.sh --loop 60 (not launched)"
++            return 0
++        fi
+         nohup bash "$SCRIPT_DIR/push-inverter.sh" --loop 60 \
+             </dev/null >/dev/null 2>&1 9>&- &
+         local pid=$!
+@@ -246,6 +364,14 @@ start_inverter() {
+         echo "   Inverter daemon: PID $pid (60s interval)"
+     else
+         echo "   Inverter: skipped (no .env or HA_URL)"
++        # Not configured on this host, so any inverter entry is foreign (e.g.
++        # carried over from the other seat while the registry was tracked).
++        # Left in place it never refreshes, and daemon-watchdog.sh reads its
++        # stale heartbeat as unhealthy on every run. Only when .env is absent
++        # or readable: a transiently unreadable .env is not "unconfigured".
++        if [ "$DRY_RUN" != "1" ] && { [ ! -e "$PROJECT_DIR/.env" ] || [ -r "$PROJECT_DIR/.env" ]; }; then
++            drop_registry_entry inverter
++        fi
+     fi
+ }
+ 
+diff --git a/scripts/start-session.sh b/scripts/start-session.sh
+index da633cdbe..e1af214bb 100755
+--- a/scripts/start-session.sh
++++ b/scripts/start-session.sh
+@@ -81,7 +81,9 @@ SESSION_NUM=$((SESSION_NUM + 1))
+ PREV_NUM=$((SESSION_NUM - 1))
+ PREV_JOURNAL="JOURNAL/session-$(printf '%03d' "$PREV_NUM").md"
+ if [ -f "$PREV_JOURNAL" ] && grep -q 'Auto-generated: yes' "$PREV_JOURNAL" 2>/dev/null; then
+-    JOURNAL_AGE=$(( $(date +%s) - $(stat -c%Y "$PREV_JOURNAL" 2>/dev/null || echo 0) ))
++    # GNU stat, then BSD stat (macOS has no `stat -c`; with the old `|| echo 0`
++    # the age read as the epoch and the phantom guard never fired — audit F-010).
++    JOURNAL_AGE=$(( $(date +%s) - $(stat -c%Y "$PREV_JOURNAL" 2>/dev/null || stat -f%m "$PREV_JOURNAL" 2>/dev/null || echo 0) ))
+     # Did the previous session do real work? git is the reliable signal:
+     # a loop iteration commits its work — including sorry-free lemma
+     # additions that close no `.sorry-db` sorry — while a true phantom
+@@ -108,7 +110,7 @@ if [ -f "$PREV_JOURNAL" ] && grep -q 'Auto-generated: yes' "$PREV_JOURNAL" 2>/de
+         # reuse the number, so a real iteration never loses its slot.
+         COMMITS_SINCE_JOURNAL=$(git rev-list --count "${PREV_HEAD_SHA}..HEAD" 2>/dev/null || echo 1)
+     else
+-        PREV_JOURNAL_MTIME=$(stat -c%Y "$PREV_JOURNAL" 2>/dev/null || echo 0)
++        PREV_JOURNAL_MTIME=$(stat -c%Y "$PREV_JOURNAL" 2>/dev/null || stat -f%m "$PREV_JOURNAL" 2>/dev/null || echo 0)
+         COMMITS_SINCE_JOURNAL=$(git log --format=%ct 2>/dev/null \
+             | awk -v t="$PREV_JOURNAL_MTIME" 'BEGIN{n=0} $1>t{n++} END{print n}')
+     fi
+@@ -124,6 +126,48 @@ SESSION_ID=$(printf '%03d' $SESSION_NUM)
+ SESSION_FILE="JOURNAL/session-${SESSION_ID}.md"
+ START_TIME=$(date +%s)
+ 
++# ── Fetch-before-reserve guard (s954, decision s917-seat-session-numbering) ──
++# Nothing reserves a session number across seats: this script allocates the
++# highest local JOURNAL/session-N.md plus one, so a seat whose tree has not
++# pulled the other seat's close-out takes the same N (s917 follow-ups: the
++# Linux seat allocated 918 while the Mac seat would also have numbered itself
++# 918; s921 twice). Before writing .session-number, fetch the mirror's main
++# (sourcehut, else origin; 20 s bound) and refuse N when that tip already
++# carries JOURNAL/session-N.md — print the tip and the conflicting file.
++# Offline: one line, then continue (the local allocation is all we have).
++# PHYSPROOF_SKIP_RESERVE_CHECK=1 bypasses the fetch entirely.
++if [ "${PHYSPROOF_SKIP_RESERVE_CHECK:-0}" != "1" ]; then
++    RESERVE_REMOTE=""
++    for r in sourcehut origin; do
++        if git remote get-url "$r" >/dev/null 2>&1; then RESERVE_REMOTE="$r"; break; fi
++    done
++    if [ -z "$RESERVE_REMOTE" ]; then
++        echo "  reserve check: no sourcehut/origin remote configured — skipped"
++    else
++        RESERVE_TIMEOUT=""
++        if command -v timeout >/dev/null 2>&1; then RESERVE_TIMEOUT="timeout 20"
++        elif command -v gtimeout >/dev/null 2>&1; then RESERVE_TIMEOUT="gtimeout 20"; fi
++        # Explicit refspec: works even when the configured fetch refspec omits main
++        # (docs/COORDINATION.md, integrator catch-up).
++        if $RESERVE_TIMEOUT git fetch --quiet "$RESERVE_REMOTE" \
++                "refs/heads/main:refs/remotes/$RESERVE_REMOTE/main" >/dev/null 2>&1; then
++            RESERVE_TIP=$(git rev-parse --short "refs/remotes/$RESERVE_REMOTE/main" 2>/dev/null || echo "?")
++            if git cat-file -e "refs/remotes/$RESERVE_REMOTE/main:$SESSION_FILE" 2>/dev/null; then
++                echo ""
++                echo "  !! SESSION NUMBER ALREADY TAKEN ON THE MIRROR"
++                echo "     $RESERVE_REMOTE/main is at $RESERVE_TIP and already carries $SESSION_FILE,"
++                echo "     so session $SESSION_NUM was closed out on another seat and this tree has not"
++                echo "     pulled it. Fast-forward this checkout to $RESERVE_REMOTE/main first, then"
++                echo "     re-run; or PHYSPROOF_SKIP_RESERVE_CHECK=1 to reserve $SESSION_NUM anyway."
++                exit 1
++            fi
++            echo "  reserve check: $RESERVE_REMOTE/main at $RESERVE_TIP has no $SESSION_FILE — $SESSION_NUM is free"
++        else
++            echo "  reserve check: $RESERVE_REMOTE unreachable (offline or >20 s) — skipped; local allocation $SESSION_NUM stands"
++        fi
++    fi
++fi
++
+ # Shared Claude Fable/Codex continuity contract (s916). This reads the previous
+ # capsule and leaves missing legacy/current evidence visible; it authors nothing.
+ export PHYSPROOF_SESSION_ID="$SESSION_NUM"
+diff --git a/scripts/superend-session.sh b/scripts/superend-session.sh
+index d7ddefa1e..daf7cd66b 100755
+--- a/scripts/superend-session.sh
++++ b/scripts/superend-session.sh
+@@ -102,12 +102,39 @@ cleanup_on_exit() {
+ trap cleanup_on_exit EXIT
+ 
+ # ── Checklist tracking ──
+-declare -A CHECKLIST_STATUS
+-declare -A CHECKLIST_DETAIL
++# Parallel indexed arrays keyed by phase name, not `declare -A`: macOS
++# /bin/bash is 3.2, which rejects associative arrays ("declare: -A: invalid
++# option") and then aborts on the first use under `set -u` (audit F-081).
++# mark_phase / checklist_status / checklist_detail are each self-contained so
++# tests/sourcehut-sync-selftest.sh can extract them by name.
++CHECKLIST_KEYS=()
++CHECKLIST_STATUSES=()
++CHECKLIST_DETAILS=()
+ mark_phase() {
+-    local phase="$1" status="$2" detail="${3:-}"
+-    CHECKLIST_STATUS["$phase"]="$status"
+-    CHECKLIST_DETAIL["$phase"]="$detail"
++    local phase="$1" status="$2" detail="${3:-}" i=0 n=${#CHECKLIST_KEYS[@]}
++    while [ "$i" -lt "$n" ]; do
++        [ "${CHECKLIST_KEYS[$i]}" = "$phase" ] && break
++        i=$((i + 1))
++    done
++    CHECKLIST_KEYS[$i]="$phase"
++    CHECKLIST_STATUSES[$i]="$status"
++    CHECKLIST_DETAILS[$i]="$detail"
++}
++checklist_status() {  # prints the status recorded for phase $1, or nothing
++    local i=0 n=${#CHECKLIST_KEYS[@]}
++    while [ "$i" -lt "$n" ]; do
++        if [ "${CHECKLIST_KEYS[$i]}" = "$1" ]; then printf '%s' "${CHECKLIST_STATUSES[$i]}"; return 0; fi
++        i=$((i + 1))
++    done
++    return 0
++}
++checklist_detail() {  # prints the detail recorded for phase $1, or nothing
++    local i=0 n=${#CHECKLIST_KEYS[@]}
++    while [ "$i" -lt "$n" ]; do
++        if [ "${CHECKLIST_KEYS[$i]}" = "$1" ]; then printf '%s' "${CHECKLIST_DETAILS[$i]}"; return 0; fi
++        i=$((i + 1))
++    done
++    return 0
+ }
+ 
+ # ── Retry helper ──
+@@ -195,7 +222,9 @@ echo "-> Phase 0: Build gate..."
+ PHASE0_OK=false
+ for attempt in 1 2 3; do
+     if LAKE_BUILD_LOG="$TMPDIR_END/build-output" bash scripts/lake-build.sh; then
+-        DECL_COUNT=$(grep -oP '\d+(?= declarations)' "$TMPDIR_END/build-output" | tail -1 || echo "?")
++        # sed -nE, not `grep -oP` (BSD grep has no -P; audit F-082). "?" = unknown.
++        DECL_COUNT=$(sed -nE 's/.*[^0-9]([0-9]+) declarations.*/\1/p' "$TMPDIR_END/build-output" | tail -1)
++        DECL_COUNT=${DECL_COUNT:-?}
+         echo "  Build clean ($DECL_COUNT declarations)"
+         PHASE0_OK=true
+         mark_phase "0_build" "PASS" "0 errors, $DECL_COUNT declarations"
+@@ -474,8 +503,18 @@ echo "  Envcheck: $(echo "$ENVCHECK_OUT" | head -1)"
+ echo "  Proof metrics: $(echo "$METRICS_OUT" | head -1)"
+ 
+ # Lint
+-LINT_ERRORS=$(echo "$LINT_OUT" | grep -oP '\d+(?= error)' | head -1 || echo "0")
+-echo "  Lint: $(echo "$LINT_OUT" | head -1)"
++# sed -nE, not `grep -oP` (BSD grep has no -P; audit F-082): the old `|| echo 0`
++# reported zero lint errors whenever the extraction itself failed. An empty
++# count is UNKNOWN and is said so; it is never folded into 0.
++LINT_ERRORS=$(echo "$LINT_OUT" | sed -nE 's/.*[^0-9]?([0-9]+) error.*/\1/p' | head -1)
++if [ -z "$LINT_ERRORS" ]; then
++    echo "  Lint: $(echo "$LINT_OUT" | head -1)  [error count unknown — no 'N error' line to parse]"
++elif [ "$LINT_ERRORS" -gt 0 ] 2>/dev/null; then
++    echo "  Lint: $(echo "$LINT_OUT" | head -1)  [$LINT_ERRORS error(s)]"
++    INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
++else
++    echo "  Lint: $(echo "$LINT_OUT" | head -1)"
++fi
+ 
+ # csimp
+ echo "  @[csimp]: $(echo "$CSIMP_OUT" | head -1)"
+@@ -539,7 +578,8 @@ echo "  Difficulty: $(echo "$CALIB_OUT" | tail -1)"
+ 
+ # Deadend analysis
+ DEADEND_OUT=$(python3 scripts/attempt-log.py --deadends 2>&1 || echo "(deadend analysis failed)")
+-DEADEND_COUNT=$(echo "$DEADEND_OUT" | grep -oP '\d+(?= deadend)' | head -1 || echo "0")
++DEADEND_COUNT=$(echo "$DEADEND_OUT" | sed -nE 's/.*[^0-9]?([0-9]+) deadend.*/\1/p' | head -1)
++DEADEND_COUNT=${DEADEND_COUNT:-?}   # "?" = unknown, never a silent 0 (audit F-082)
+ echo "  Deadends: $(echo "$DEADEND_OUT" | tail -1)"
+ 
+ # Dependency graph validation + auto-fix
+@@ -646,10 +686,22 @@ PID_GUARDS=$!
+ ) > "$TMPDIR_END/claude-update" &
+ PID_CLAUDE=$!
+ 
+-# Journal completeness validation
++# Journal completeness validation — THIS session's journal by number
++# (.session-number), not the most recently modified one (decision
++# s917-end-session-journal-selectors, closed s954). Fallback: the highest-
++# numbered journal, with a warning.
++CLOSING_SID=$(grep -E '^[0-9]+$' .session-number 2>/dev/null | head -1 || true)
++if [ -n "$CLOSING_SID" ]; then
++    CLOSING_JOURNAL="JOURNAL/session-$(printf '%03d' "$CLOSING_SID").md"
++else
++    CLOSING_JOURNAL=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sed 's|JOURNAL/session-0*||; s|\.md$||' \
++        | grep -E '^[0-9]+$' | sort -n | tail -1 | sed 's|^|JOURNAL/session-|; s|$|.md|' || true)
++    [ -n "$CLOSING_JOURNAL" ] && CLOSING_JOURNAL="JOURNAL/session-$(printf '%03d' "${CLOSING_JOURNAL#JOURNAL/session-}" 2>/dev/null || echo 0).md"
++    echo "  ⚠ no session id in .session-number — journal checks fall back to the highest-numbered journal (${CLOSING_JOURNAL:-none})"
++fi
+ (
+-    LATEST=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+-    if [ -z "$LATEST" ]; then
++    LATEST="$CLOSING_JOURNAL"
++    if [ -z "$LATEST" ] || [ ! -f "$LATEST" ]; then
+         echo "NO_JOURNAL"
+     else
+         python3 -c "
+@@ -716,8 +768,16 @@ wait $PID_JOURNAL || true
+ 
+ # Report Phase C
+ GUARD_OUTPUT=$(cat "$TMPDIR_END/guard-output" 2>/dev/null || echo "")
+-GUARD_COUNT=$(echo "$GUARD_OUTPUT" | grep -oP 'Inserted \K\d+' || echo "0")
+-[ "$GUARD_COUNT" -gt 0 ] 2>/dev/null && echo "  Guards: inserted $GUARD_COUNT new assert_no_sorry" || echo "  Guards: up to date"
++# sed -nE over the generator's "Inserted N guards across M files" summary; an
++# absent summary is reported as unknown, not as "up to date" (audit F-082).
++GUARD_COUNT=$(printf '%s\n' "$GUARD_OUTPUT" | sed -nE 's/^Inserted ([0-9]+) guards across.*/\1/p' | tail -1)
++if [ -z "$GUARD_COUNT" ]; then
++    echo "  Guards: count unknown — no 'Inserted N guards' summary ($(printf '%s' "$GUARD_OUTPUT" | head -1 | head -c 100))"
++elif [ "$GUARD_COUNT" -gt 0 ] 2>/dev/null; then
++    echo "  Guards: inserted $GUARD_COUNT new assert_no_sorry"
++else
++    echo "  Guards: up to date"
++fi
+ 
+ CLAUDE_OUTPUT=$(cat "$TMPDIR_END/claude-update" 2>/dev/null || echo "")
+ echo "$CLAUDE_OUTPUT" | grep -q "updated" && echo "  CLAUDE.md + README.md: updated" || echo "  CLAUDE.md: $(echo "$CLAUDE_OUTPUT" | head -1)"
+@@ -752,21 +812,15 @@ BRANCH_COUNT=0
+ echo "  Worktrees and branches retained for explicit owner-reviewed cleanup"
+ # END coordination-preserve-worktrees
+ 
+-# Auto-generate journal stub if needed
+-LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+-if [ -n "$LATEST_JOURNAL" ]; then
+-    LATEST_SID_RAW=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "0")
+-    LATEST_SID=$((10#$LATEST_SID_RAW))
+-    EXPECTED_SID=$((LATEST_SID + 1))
+-    EXPECTED_PADDED=$(printf "%03d" "$EXPECTED_SID")
+-    EXPECTED_JOURNAL="JOURNAL/session-${EXPECTED_PADDED}.md"
+-
+-    JOURNAL_AGE=$(( $(date +%s) - $(proof_delta_mtime "$LATEST_JOURNAL") ))
+-    if [ "$JOURNAL_AGE" -gt 7200 ] && [ ! -f "$EXPECTED_JOURNAL" ]; then
+-        echo "  Auto-generating journal stub for session ${EXPECTED_SID}..."
+-        bash scripts/generate-journal-stub.sh "$EXPECTED_SID" 2>&1 | sed 's/^/    /'
+-        LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+-    fi
++# Auto-generate journal stub if needed — for the session being CLOSED
++# (.session-number), never for "newest-modified journal + 1": the old mtime
++# selector could stub a phantom N+1 while session N's own journal was missing
++# (decision s917-end-session-journal-selectors, closed s954).
++if [ -n "$CLOSING_SID" ] && [ ! -f "$CLOSING_JOURNAL" ]; then
++    echo "  Auto-generating journal stub for session ${CLOSING_SID} (no $CLOSING_JOURNAL)..."
++    bash scripts/generate-journal-stub.sh "$CLOSING_SID" 2>&1 | sed 's/^/    /'
++elif [ -z "$CLOSING_SID" ]; then
++    echo "  ⚠ journal stub check skipped: no session id in .session-number"
+ fi
+ 
+ mark_phase "D_cleanup" "PASS" "$WORKTREE_COUNT worktrees, $BRANCH_COUNT branches"
+@@ -782,8 +836,19 @@ git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db .contagion-db \
+     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md .gitignore \
+     .claude/sessions/ docs/ .devlog/ Linter.lean 2>/dev/null || true
+ 
+-# Safety net: stage any tracked modified files
+-git diff --name-only | xargs -r git add 2>/dev/null || true
++# Safety net: stage any tracked modified files — unless HEAD tracks a case-
++# colliding pair on a case-folding checkout (s954, audit F-008: that add would
++# commit one file's bytes under the other's name). The guard prints the pair.
++# shellcheck source=scripts/_session-lib.sh
++. "$(dirname "${BASH_SOURCE[0]}")/_session-lib.sh"
++if case_collision_guard; then
++    git diff --name-only | xargs -r git add 2>/dev/null || true
++else
++    echo "  !! safety-net staging skipped (case collision); staged set is the explicit list above"
++fi
++# ...and never the daemon runtime files the safety net can re-track after a
++# cross-seat modify/delete conflict (see unstage_daemon_runtime; s920 local state).
++unstage_daemon_runtime
+ 
+ COMMIT_OK=false
+ COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && {
+@@ -1151,8 +1216,8 @@ SKIP_COUNT=0
+ for entry in "${PHASES_ORDER[@]}"; do
+     key="${entry%%:*}"
+     label="${entry#*:}"
+-    status="${CHECKLIST_STATUS[$key]:-SKIP}"
+-    detail="${CHECKLIST_DETAIL[$key]:-}"
++    status=$(checklist_status "$key"); status="${status:-SKIP}"
++    detail=$(checklist_detail "$key")
+ 
+     case "$status" in
+         PASS)
+diff --git a/scripts/temporal-check.sh b/scripts/temporal-check.sh
+index 65b254a76..a133a708f 100755
+--- a/scripts/temporal-check.sh
++++ b/scripts/temporal-check.sh
+@@ -40,9 +40,17 @@ if [ -f JOURNAL/activity.log ]; then
+     if [ -n "$last_line" ]; then
+         # mtime approximation — activity.log updates on every emit,
+         # so its mtime is within seconds of the last event.
+-        last_end_epoch=$(stat -c '%Y' JOURNAL/activity.log 2>/dev/null || echo 0)
++        # GNU stat, then BSD stat (macOS has no `stat -c`, audit F-010/F-082).
++        last_end_epoch=$(stat -c '%Y' JOURNAL/activity.log 2>/dev/null || stat -f '%m' JOURNAL/activity.log 2>/dev/null || echo 0)
++        case "$last_end_epoch" in
++            ''|*[!0-9]*) last_end_epoch=0 ;;
++        esac
+         if [ "$last_end_epoch" -gt 0 ]; then
+-            last_end_ts=$(date -u -d "@$last_end_epoch" '+%Y-%m-%dT%H:%M:%SZ')
++            # Epoch -> ISO in Python: GNU `date -d @N` and BSD `date -r N`
++            # disagree on the flag, and an empty result here must stay empty
++            # (reported as unknown below), never masquerade as a timestamp.
++            last_end_ts=$(python3 -c 'import sys, datetime; print(datetime.datetime.fromtimestamp(int(sys.argv[1]), datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))' "$last_end_epoch" 2>/dev/null || echo "")
++            [ -n "$last_end_ts" ] || last_end_epoch=0
+         fi
+     fi
+ fi
+@@ -72,7 +80,9 @@ budget_used_pct="null"
+ budget_secs_left="null"
+ latest_limits=$(grep '^\[.*\] limits' JOURNAL/activity.log 2>/dev/null | tail -1 || true)
+ if [ -n "$latest_limits" ]; then
+-    five_h=$(echo "$latest_limits" | grep -oP '5h:\K[0-9]+/[0-9]+/[0-9]+' || true)
++    # sed -nE, not `grep -oP ... \K`: BSD grep has no -P, and with `|| true`
++    # the failed extraction silently reported no budget at all (audit F-082).
++    five_h=$(echo "$latest_limits" | sed -nE 's/.*5h:([0-9]+\/[0-9]+\/[0-9]+).*/\1/p' | head -1)
+     if [ -n "$five_h" ]; then
+         used=$(echo "$five_h" | cut -d/ -f1)
+         cap=$(echo  "$five_h" | cut -d/ -f2)
+diff --git a/scripts/watch-build.sh b/scripts/watch-build.sh
+index 9d531a49b..19c37736d 100755
+--- a/scripts/watch-build.sh
++++ b/scripts/watch-build.sh
+@@ -107,7 +107,8 @@ parse_errors() {
+ 
+             # Suggest fixes for common errors
+             if grep -q "unknown identifier" <<< "$emsg"; then
+-                local ident=$(echo "$emsg" | grep -oP "'[^']+'" | head -1)
++                # -E, not -P: the pattern is plain ERE, and BSD grep (macOS) has no -P.
++                local ident=$(echo "$emsg" | grep -oE "'[^']+'" | head -1)
+                 echo "  │   Suggestion: check import or spelling of $ident"
+             elif echo "$emsg" | grep -q "type mismatch"; then
+                 echo "  │   Suggestion: check expected vs actual types"
+@@ -152,9 +153,12 @@ track_build_time() {
+     BUILD_TIMES+=("$duration")
+ 
+     if [ ${#BUILD_TIMES[@]} -ge 3 ]; then
+-        # Check for exponential growth
+-        local prev=${BUILD_TIMES[-2]}
+-        local prev2=${BUILD_TIMES[-3]}
++        # Check for exponential growth. Explicit indices, not [-2]/[-3]:
++        # negative subscripts are bash 4.3+, and macOS /bin/bash 3.2 treats
++        # them as a fatal "bad array subscript" that kills the whole watcher.
++        local n=${#BUILD_TIMES[@]}
++        local prev=${BUILD_TIMES[$((n - 2))]}
++        local prev2=${BUILD_TIMES[$((n - 3))]}
+ 
+         if [ "$duration" -gt $((prev * 2)) ] && [ "$prev" -gt $((prev2 * 2)) ]; then
+             echo "  TREND WARNING: Build time growing exponentially!"
+@@ -230,9 +234,10 @@ if ! command -v inotifywait &> /dev/null; then
+     echo ""
+ 
+     # Polling fallback
+-    LAST_MTIME=$(stat -c %Y "$FILE_PATH" 2>/dev/null || echo 0)
++    # GNU stat, then BSD stat (macOS has no `stat -c`, audit F-010).
++    LAST_MTIME=$(stat -c %Y "$FILE_PATH" 2>/dev/null || stat -f %m "$FILE_PATH" 2>/dev/null || echo 0)
+     while true; do
+-        CURR_MTIME=$(stat -c %Y "$FILE_PATH" 2>/dev/null || echo 0)
++        CURR_MTIME=$(stat -c %Y "$FILE_PATH" 2>/dev/null || stat -f %m "$FILE_PATH" 2>/dev/null || echo 0)
+         if [ "$CURR_MTIME" != "$LAST_MTIME" ]; then
+             LAST_MTIME="$CURR_MTIME"
+             do_build || true
+diff --git a/tests/sourcehut-sync-selftest.sh b/tests/sourcehut-sync-selftest.sh
+index 2eee6e50d..7744965c3 100644
+--- a/tests/sourcehut-sync-selftest.sh
++++ b/tests/sourcehut-sync-selftest.sh
+@@ -40,16 +40,22 @@ FAILS=0
+ check() { if eval "$1"; then echo "  ok   $2"; else echo "  FAIL $2  ($1)"; FAILS=$((FAILS+1)); fi; }
+ 
+ # ── Extract the readers from the files under test ────────────────────────────
+-SE_MARKFN=$(sed -n '/^mark_phase() {$/,/^}$/p' "$SUPEREND")
++# The checklist is three bash-3.2-safe functions over parallel indexed arrays
++# (s954, audit F-081: `declare -A` is fatal under macOS /bin/bash 3.2), so the
++# selftest extracts the array initialisers + mark_phase and the two accessors
++# instead of declaring associative arrays itself.
++SE_MARKFN=$(sed -n '/^CHECKLIST_KEYS=()$/,/^}$/p' "$SUPEREND")
++SE_ACCESSORS=$(sed -n '/^checklist_status() {/,/^}$/p' "$SUPEREND"; sed -n '/^checklist_detail() {/,/^}$/p' "$SUPEREND")
+ SE_SYNC=$(sed -n '/^PUSH_SRHT_OK=false$/,/^fi$/p' "$SUPEREND")
+ SE_MARK=$(sed -n '/^if \[ "\$PUSH_SRHT_OK" = true \]; then$/,/^fi$/p' "$SUPEREND")
+ SE_ROW=$(grep -m1 -F '| head -c 62' "$SUPEREND")
+ SE_LABEL=$(grep -m1 -o '"E_srht:[^"]*"' "$SUPEREND" | sed 's/^"E_srht://; s/"$//')
+ ES_REPORT=$(sed -n '/^SRHT_OUTPUT=\$(cat "\$TMPDIR_END\/sourcehut-sync"/,/^fi$/p' "$ENDSESS")
+-export SE_MARKFN SE_SYNC SE_MARK SE_ROW SE_LABEL ES_REPORT
++export SE_MARKFN SE_ACCESSORS SE_SYNC SE_MARK SE_ROW SE_LABEL ES_REPORT
+ 
+ echo "instrument: extracted readers"
+-check '[[ "$SE_MARKFN" == *CHECKLIST_DETAIL* ]]' "superend mark_phase() extracted"
++check '[[ "$SE_MARKFN" == *CHECKLIST_DETAIL* && "$SE_MARKFN" == *"mark_phase() {"* ]]' "superend checklist arrays + mark_phase() extracted"
++check '[[ "$SE_ACCESSORS" == *"checklist_status() {"* && "$SE_ACCESSORS" == *"checklist_detail() {"* ]]' "superend checklist_status()/checklist_detail() extracted"
+ check '[[ "$SE_SYNC" == *"bash scripts/sync-sourcehut.sh"* && "$SE_SYNC" == *SRHT_ERR* ]]' "superend sync block extracted"
+ check '[[ "$SE_MARK" == *E_srht* ]]' "superend E_srht marking extracted"
+ check '[[ "$SE_ROW" == *printf* && -n "$SE_LABEL" ]]' "superend ledger row + E_srht label extracted"
+@@ -108,13 +114,13 @@ run_superend() {  # superend's Phase-E sr.ht block + E_srht row; sets SE_* from
+     local d="$FX/se"; mkdir -p "$d"
+     (cd "$W" && env "${XENV[@]}" TMPDIR_END="$d" bash -c '
+         set -uo pipefail
+-        declare -A CHECKLIST_STATUS CHECKLIST_DETAIL
+         eval "$SE_MARKFN"
++        eval "$SE_ACCESSORS"
+         eval "$SE_SYNC" > "$TMPDIR_END/console" 2>&1
+         eval "$SE_MARK"
+-        printf "%s" "${CHECKLIST_STATUS[E_srht]:-}" > "$TMPDIR_END/status"
+-        printf "%s" "${CHECKLIST_DETAIL[E_srht]:-}" > "$TMPDIR_END/detail"
+-        icon="[${CHECKLIST_STATUS[E_srht]:-}]"; label="$SE_LABEL"; detail="${CHECKLIST_DETAIL[E_srht]:-}"
++        printf "%s" "$(checklist_status E_srht)" > "$TMPDIR_END/status"
++        printf "%s" "$(checklist_detail E_srht)" > "$TMPDIR_END/detail"
++        icon="[$(checklist_status E_srht)]"; label="$SE_LABEL"; detail="$(checklist_detail E_srht)"
+         eval "$SE_ROW" > "$TMPDIR_END/row"
+     ')
+     SE_STATUS=$(cat "$d/status"); SE_DETAIL=$(cat "$d/detail"); SE_ROWTXT=$(cat "$d/row")
+diff --git a/tests/test-seats.py b/tests/test-seats.py
+index c3e05b828..bd0af7815 100644
+--- a/tests/test-seats.py
++++ b/tests/test-seats.py
+@@ -8,6 +8,10 @@ newest journal and its author, agents found through process ancestry (the
+ Codex app server runs in $HOME; only its children run in the checkout),
+ running scripts, missing-folder states, fetch failures, and that every
+ checkout's index is byte-identical afterwards.
++
++The process view reads /proc on Linux and falls back to `ps` + `lsof -d cwd`
++where there is none (macOS, s954); test_report is skipped only when neither
++source exists.
+ """
+ import hashlib
+ import importlib.util
+@@ -106,6 +110,8 @@ class SeatsReport(unittest.TestCase):
+         return subprocess.run([sys.executable, "scripts/seats.py", *args], cwd=cwd or self.repo,
+                               capture_output=True, text=True, timeout=120)
+ 
++    @unittest.skipUnless(os.path.isdir("/proc") or (shutil.which("ps") and shutil.which("lsof")),
++                         "process view needs /proc, or ps plus lsof (the no-/proc fallback)")
+     def test_report(self):
+         before = self.index_state()
+         result = self.run_seats("--json")

@@ -1,0 +1,19 @@
+---
+name: project_s726_represents_bridge_edition_rot
+description: s726 — diagPVM Represents bridge landed (spectral_theorem_axiom out of BK witness closure); banked refresh values rot like labels (2/2 stale); interface-vs-mathematical gap pricing; SVG smoke-gate spec
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: 9f42a23d-fae6-4107-8cbc-9e43613959dd
+---
+
+**s726** — Three durable lessons from the double landing (value-refresh pair + Berry–Keating re-founding):
+
+1. **Banked edition targets rot (2/2 stale).** The s724-banked refresh values — α_s(m_τ) 0.312(15)/PDG2022 and G_F …88/PDG2022-24 — were BOTH superseded at land time (PDG 2024 quotes 0.314(14); PDG 2025-revision/2026 moved G_F to 1.1663785(6) via the H3 third-order QED term). **Rule: at land time the verifier's mandate is re-source-the-digit against the CURRENT edition, not confirm-the-banked-digit; the banked value is a floor, never the target.** Tracked as pexp-726-01 (metric banked_refresh_stale_rate, baseline 1.0). Also recorded: CODATA 2022 prints …87 while citing PDG 2022 (which prints …88) — cross-body wrinkle, in HiggsTest docstring. The s725 flip-test sentence in ParticleZooTest was FALSE (digit flip = 2.33e-29, ~250× inside the ~5.5e-27 margins) — corrected in-file.
+
+2. **Interface gaps ≠ mathematical gaps when pricing predictions.** s725 predicted the diagPVM re-founding was "NOT one-session" (expecting a named interface gap); it landed same-session (~400 LOC DiagonalRepresents.lean + public truncFun/integralUnbounded characterizations in PVMIntegration + pointwise-tie refactor in DiagonalFunctionalCalculus) because the gap was mostly *naming* (the domain characterization is `Iff.rfl`) and the one mathematical obstruction dissolved: **truncFun idℂ N's discontinuities sit at integers ±N, and integers are dyadic gridpoints where stepScalar samples EXACTLY at every level** (`tendsto_stepScalar_intCast`). Reusable: any symbol with dyadic-rational discontinuity set rides the diagonal tie; state engines on the hypothesis they consume (`_of_pointwise` + `_of_continuousAt` corollary pattern). Axiom accounting honesty: the swap retired exactly ONE axiom (spectral_theorem_axiom) from berryKeatingOperator_exists_diagonal's closure — the 2 PVM debts (weighted_stepFun_L2_convergence, integralBounded_indicatorBdd_tendsto) ride the Represents STATEMENT itself and remain; Nelson remains via diagOpMax_isSelfAdjoint. Next bricks queued: bounded-case Represents corollary (DiagonalMassGap upgrade, ≤half session), weighted_stepFun_L2_convergence discharge (Tier-0, >150 LOC prediction).
+
+3. **SVG smoke-gate spec** (learned the 3-round way): 8pt font floor on 900×300; band gutters that must stay text-free: y 50–60 (title/art), 225–235 (art/metrics), 278–285 (metrics/attribution); a `<!-- LAYOUT -->` sketch block is REQUIRED with one `(x, y, est_width, font_size, "content")` row per text run (matched by 10-char content prefix OR ±14px position); overlap detector flags x-range gaps < ~6px at Δy < ~10; mobile twin (460×820) effective-size floor ⇒ use ≥11px (10px renders 7.8px effective at a 360px column). Validator: `python3 scripts/smoke-session-svg.py <file>` — run it BEFORE cycling, the loop gate runs it at resume.
+
+**Why:** all three cost real session time when unknown; the first two change how work orders are banked and priced, the third turns a 3-round gate dance into a 0-round one.
+**How to apply:** (1) every banked value-refresh gets a current-edition re-fetch in its verify prompt; (2) predictions about "gaps" must name the gap KIND (interface = naming cost, mathematical = proof cost); (3) compose session SVGs against the spec above and self-validate before `session-loop.sh resume`. Related: [[project_validation_physics_derivation_2026_06_19]], [[project_pass28_build_wave_2026_07_16]].
