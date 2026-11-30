@@ -1,3 +1,9 @@
+<!-- sovereign-studio:hero:start -->
+<p align="center">
+  <img src="docs/assets/hero-banner.png" alt="PhysProof Archive — PHYSICS · COMPUTATION · INFORMATION" width="100%" />
+</p>
+<!-- sovereign-studio:hero:end -->
+
 # PhysProof
 
 **Physics, computation, and information — with inspectable Lean statements and explicit open work.**
@@ -569,6 +575,16 @@ Counts as of session <!-- AUTO-STATE:session -->1062<!-- /AUTO-STATE:session -->
 | 11 | *In-Verse Elephant* metatheory (paper published April 2026, session 306) | Compiled -- 4 modules in `Foundations/Metatheory/` (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps); 5-to-4 phenomenon-to-bucket correspondence + 4 §4 gap closures over A1-A4; 3 paper-§8 admissions as permanent sorrys (DO NOT DISCHARGE per project policy) |
 | ⊥ | Empirical-grounding layer (cross-phase) | <!-- AUTO-STATE:experiments -->376<!-- /AUTO-STATE:experiments --> benchmark rows across <!-- AUTO-STATE:validation-files -->92<!-- /AUTO-STATE:validation-files --> `Validation/` files in 7 domains: <!-- AUTO-STATE:experiments-domains -->particle_physics 92 · other 88 · information_theory 47 · quantum_info 45 · cosmology_gravity 42 · quantum_gravity 34 · condensed_matter 28<!-- /AUTO-STATE:experiments-domains --> (<!-- AUTO-STATE:experiments-passfail -->368 pass / 7 fail<!-- /AUTO-STATE:experiments-passfail -->); PDG 2024 + CODATA 2022 + DOI-cited; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> of <!-- AUTO-STATE:axioms -->91 axioms<!-- /AUTO-STATE:axioms --> classified occur in the measured kernel axiom closures of registered validation witnesses; this is proof dependency, not experimental confirmation |
 
+
+---
+
+<!-- sovereign-studio:arch:start -->
+## Architecture & Signal Flow
+
+<p align="center">
+  <img src="docs/assets/architecture.png" alt="PhysProof Archive Architecture & Signal Flow" width="100%" />
+</p>
+<!-- sovereign-studio:arch:end -->
 
 ---
 
