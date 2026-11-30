@@ -6,7 +6,7 @@ PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-c
 
 The goal is a typechecked library with explicit, precisely stated open obligations. A `sorry` marks unfinished proof work; the statement itself still needs scrutiny. The current headline counts genuine, specified and axiom-discharged closures, while exclusions such as vacuous, inhabitation-only and sorry-transitive entries remain visible. These classifications support review; they do not replace inspecting a theorem or reproducing a build.
 
-**Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[Reference Docs](docs/)** | **[Strategy](docs/STRATEGY.md)** | **[Architecture](docs/ARCHITECTURE.md)**
+**Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[Reference Docs](docs/)** | **[Strategy](docs/STRATEGY.md)** | **[Architecture](docs/ARCHITECTURE.md)** | **[AI Authorship & Provenance](#ai-authorship--multi-agent-provenance)**
 
 ---
 
@@ -568,6 +568,28 @@ Counts as of session <!-- AUTO-STATE:session -->1062<!-- /AUTO-STATE:session -->
 | 10b | Triangle families across Foundations subdirectories | 3 of 3 landed -- Info-thermodynamic (s272/s275 Tet) · Holographic (s276/s279 Tet) · Pregeometric (s280/s281 Tet); each is a Triangle of `Validation/` Measurements + a 4th operational vertex |
 | 11 | *In-Verse Elephant* metatheory (paper published April 2026, session 306) | Compiled -- 4 modules in `Foundations/Metatheory/` (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps); 5-to-4 phenomenon-to-bucket correspondence + 4 §4 gap closures over A1-A4; 3 paper-§8 admissions as permanent sorrys (DO NOT DISCHARGE per project policy) |
 | ⊥ | Empirical-grounding layer (cross-phase) | <!-- AUTO-STATE:experiments -->376<!-- /AUTO-STATE:experiments --> benchmark rows across <!-- AUTO-STATE:validation-files -->92<!-- /AUTO-STATE:validation-files --> `Validation/` files in 7 domains: <!-- AUTO-STATE:experiments-domains -->particle_physics 92 · other 88 · information_theory 47 · quantum_info 45 · cosmology_gravity 42 · quantum_gravity 34 · condensed_matter 28<!-- /AUTO-STATE:experiments-domains --> (<!-- AUTO-STATE:experiments-passfail -->368 pass / 7 fail<!-- /AUTO-STATE:experiments-passfail -->); PDG 2024 + CODATA 2022 + DOI-cited; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> of <!-- AUTO-STATE:axioms -->91 axioms<!-- /AUTO-STATE:axioms --> classified occur in the measured kernel axiom closures of registered validation witnesses; this is proof dependency, not experimental confirmation |
+
+
+---
+
+## AI Authorship & Multi-Agent Provenance
+
+Unlike standalone applications in the `mischa-thisness` portfolio (built by **Gemini 4 Neon (Extra High / XHigh)** in Google Antigravity), **`PhysProof-early`** (1,062 numbered sessions, 9,773 commits, March–November 2026) was built through a **multi-agent collaboration** across four distinct AI collaborator lineages under the direction, epistemic governance, and architectural review of Mischa.
+
+Every model version, context window, commit count, date window, and reasoning effort level below is extracted directly from git `Co-Authored-By:` trailers, repository scripts/docs, and archived session records in [`META/migrated-context/`](META/migrated-context/SYNTHESIS.md):
+
+| Collaborator / Model Family | Exact Model Versions & Context Observed | Harness / Surface | Recorded Reasoning Effort | Verified Footprint in `PhysProof-early` |
+| :--- | :--- | :--- | :--- | :--- |
+| **Anthropic Claude Opus** | `Claude Opus 4.6` (`1M context`: 899; standard: 6) · `Claude Opus 4.7` (`1M context`: 799; standard: 165) · `Claude Opus 4.8` (`1M context`: 400; standard: 129) · `Claude Opus 5` (`1M context`: 507) · `Claude Opus 5.5` (623; `1M context`: 279) | Claude Code CLI & autonomous workflow fleets | `high` for finder/synthesis waves; `xhigh` for verifiers & deep audit fleets; `1M context` window *(per-commit effort not logged in git trailers)* | **3,807 co-authored commits** (2026-03-12 → 2026-11-19); primary theorem formalizer, integrator, honesty/verification infrastructure, `Claude.Nature.md`. |
+| **Anthropic Claude Fable** | `Claude Fable 5` (537) · `Claude Fable 5.1` (142) · `Claude Fable 5.2` (23) | Claude Code CLI (`claude-fable-5`, sub-agent & synthesis default from s711) | `--effort high` in synthesis & briefing pipelines (`scripts/llm-narrative-synthesis.py`, `docs/BRIEFING-SYSTEM.md`); `high` / `xhigh` in workflow fleets (`low\|medium\|high\|xhigh\|max` scale) | **702 co-authored commits** (2026-06-10 → 2026-11-12); core proof waves, multi-branch Gemini/Codex integration, narrative & paper synthesis. |
+| **Anthropic Claude Sonnet** | `Claude Sonnet 4.6` (4) + 3 unversioned `Claude` trailers | Claude Code CLI | Not logged per-commit | **7 co-authored commits** (early 2026-03-18; later superseded by Opus/Fable-only proof policy). |
+| **OpenAI Codex / GPT-6 Astra** | `GPT-6 Astra` / `OpenAI Codex` (`Codex Desktop` & `codex_work_desktop`) | Codex CLI & Codex Desktop (Mac satellite & Linux) | Not logged per-commit in git trailers *(high-reasoning formalization & verification sessions)* | **16 `Co-Authored-By: Codex` trailers** + **307 Codex/Astra-attributed commits & merges** (2026-09-19 → 2026-11-09); `GPT-6-Astra.Nature.md`, Lean 4.36 RC2 migration, Borel/spectral calculus, publication receipts (`verify-state-sync.py`), shared SQLite agent mailbox. |
+| **Google Gemini** | `Gemini 3.1 Pro` (`models/gemini-3.1-pro-preview`) · `Gemini 3 Flash` (`models/gemini-3-flash-preview`) · `Gemini 4 Argon` (`gemini-4-argon`) · `Gemini 4 Neon` (post-s1062 GitHub migration & cleanup) | Google AI Studio (Mar–Apr 2026), Gemini CLI (`0.33.0`), Google Antigravity IDE & CLI | `Gemini 3.1 Pro` / `3 Flash`: AI Studio sessions *(effort not logged per-turn)*; `Gemini 4 Argon`: Antigravity high-reasoning formalization & benchmark runs; `Gemini 4 Neon`: **Extra High (XHigh)** | **127 Gemini/Argon/Antigravity-attributed commits & merges** (2026-03-16 → 2026-11-13) + 20 archived AI Studio / Antigravity / Gemini CLI sessions; early architecture audits (s023–035), WebGL2+WASM 3D Atlas **PhysProof-Argon** (`/argon`), `TheoPhysEval` paper, AxiomMath/Stacks linters, Spin(10)/SU(2) CG retirement, `/labs` observatory, SourceHut→GitHub migration. |
+| **Muse** | `Muse` *(standalone external agent; exact underlying checkpoint not exposed in chat export)* | Muse desktop/chat workspace | Not logged in export | Independent adversarial audit of `PhysProof-alpha` and its Yang–Mills claim (2026-10-12; 30-message audit archived in `META/migrated-context/muse/`). |
+
+*Notes on provenance completeness: Total history spans 9,773 commits; commits without an explicit `Co-Authored-By:` trailer include principal human commits by Mischa, automated loop/heartbeat/state-sync commits, and cross-seat merge receipts. Where a harness did not log per-commit reasoning effort in git metadata, that absence is stated explicitly above rather than inferred.*
+
+---
 
 ## License
 
