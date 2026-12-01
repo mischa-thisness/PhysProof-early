@@ -138,7 +138,7 @@ output. Backfill-audit existing `done` entries whose files are missing.
 and the repo share one NVMe partition. Sole off-machine copy: sourcehut,
 synced via unconditional `git push --force` (a stale clone can silently
 rewind the public mirror — separate confirmed finding). The configured
-`forgejo-zima` host (192.168.8.126) is referenced by zero scripts.
+`forgejo-zima` host (<lan-ip>) is referenced by zero scripts.
 **Fix:** `git remote add zima git@forgejo-zima:mischa/PhysProof.git`,
 add it to `loop_publish` + end-session Phase D, switch sourcehut sync to
 `--force-with-lease`, and add a mirror-lag integrity dimension.

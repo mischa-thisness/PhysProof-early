@@ -36,7 +36,7 @@ Set up PhysProof dev environment on Legion (CachyOS, 64GB RAM). Fix antiFundamen
 ## Formalization insights
 - The anti-fundamental rep uses `conj(A)` (entry-wise conjugation), NOT `A†` (conjugate transpose). The double reversal (conj then transpose) is what makes `A†` an anti-homomorphism.
 - `EuclideanSpace` is `WithLp 2 (ι → ℝ)` and `EuclideanSpace.equiv` is the `WithLp` equivalence. For proofs, unfold with `simp [EuclideanSpace.equiv]` rather than searching for named simp lemmas.
-- Forgejo SSH: hostname `zima-forgejo.thisness.us` resolves to Proxmox host (192.168.8.121), not Forgejo container (192.168.8.126). Use LAN IP directly in SSH config.
+- Forgejo SSH: hostname `zima-forgejo.thisness.us` resolves to Proxmox host (<lan-ip>), not Forgejo container (<lan-ip>). Use LAN IP directly in SSH config.
 - `push-dashboard.sh` fails silently when payload contains characters outside shell variable range. Always use temp files for large JSON payloads to curl.
 
 ## In plain language
