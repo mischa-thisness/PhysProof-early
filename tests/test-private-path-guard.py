@@ -80,6 +80,28 @@ class Addresses(unittest.TestCase):
         self.assertEqual(guard.scan_added_lines(diff),
                          [("docs/a.md", 4), ("docs/a.md", 5)])
 
+    def test_scan_keeps_file_when_content_looks_like_a_header(self):
+        # Added "++ ..." and removed "-- ..." lines render as "+++ ..." and
+        # "--- ..." in a diff; a form feed sits inside one added line.
+        diff = "\n".join([
+            "diff --git a/PhysProof/A.lean b/PhysProof/A.lean",
+            "--- a/PhysProof/A.lean",
+            "+++ b/PhysProof/A.lean",
+            "@@ -7,2 +7,4 @@",
+            "--- old comment",
+            "-@@ -1 +1 @@",
+            "+++ /dev/null",
+            f"+  host {LAN}",
+            f"+page\x0cbreak {TEN}",
+            "+@@ -1 +1 @@",
+            "@@ -20 +22 @@",
+            "-x",
+            f"+y {MID}",
+        ])
+        self.assertEqual(guard.scan_added_lines(diff),
+                         [("PhysProof/A.lean", 8), ("PhysProof/A.lean", 9),
+                          ("PhysProof/A.lean", 22)])
+
 
 def git(cwd, *args, env=None):
     return subprocess.run(["git", *args], cwd=cwd, capture_output=True,

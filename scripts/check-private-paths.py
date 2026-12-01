@@ -73,24 +73,37 @@ def scan_added_lines(diff_text: str) -> list[tuple[str, int]]:
     hits: list[tuple[str, int]] = []
     path = None
     lineno = 0
-    for line in diff_text.splitlines():
+    old_left = new_left = 0  # lines still owed by the current hunk
+    # Split on "\n" only: str.splitlines() also breaks on form feeds and other
+    # separators that can sit inside one diff line.
+    for line in diff_text.split("\n"):
+        line = line.rstrip("\r")
+        if old_left > 0 or new_left > 0:
+            # Hunk body. Content such as "++ xs" or "-- note" shows up here as
+            # "+++ xs" / "--- note" and must not be read as a file header.
+            if line.startswith("+"):
+                if path is not None and find_private_addresses(line[1:]):
+                    hits.append((path, lineno))
+                lineno += 1
+                new_left -= 1
+            elif line.startswith("-"):
+                old_left -= 1
+            elif line.startswith(" "):
+                lineno += 1
+                old_left -= 1
+                new_left -= 1
+            # "\ No newline at end of file" counts for neither side.
+            continue
         if line.startswith("+++ "):
             target = line[4:].strip().strip('"')
             path = None if target == "/dev/null" else (
                 target[2:] if target.startswith("b/") else target)
             continue
-        if line.startswith("@@"):
-            m = re.match(r"@@ -\S+ \+(\d+)", line)
-            lineno = int(m.group(1)) if m else 0
-            continue
-        if path is None or line.startswith(("--- ", "diff --git ")):
-            continue
-        if line.startswith("+"):
-            if find_private_addresses(line[1:]):
-                hits.append((path, lineno))
-            lineno += 1
-        elif line.startswith(" "):
-            lineno += 1
+        m = re.match(r"@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", line)
+        if m:
+            old_left = int(m.group(1)) if m.group(1) is not None else 1
+            lineno = int(m.group(2))
+            new_left = int(m.group(3)) if m.group(3) is not None else 1
     return hits
 
 
