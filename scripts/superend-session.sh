@@ -794,7 +794,7 @@ git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db .contagion-db \
     .signature-registry .proof-metrics-db JOURNAL/ JOURNAL/session-*.md scripts/ \
     dashboard/ dashboard-v2/ \
     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md .gitignore \
-    .claude/sessions/ docs/ .devlog/ Linter.lean 2>/dev/null || true
+    docs/ .devlog/ Linter.lean 2>/dev/null || true
 
 # Safety net: stage any tracked modified files
 git diff --name-only | xargs -r git add 2>/dev/null || true

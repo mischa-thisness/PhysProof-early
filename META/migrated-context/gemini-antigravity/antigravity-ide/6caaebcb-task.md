@@ -1,4 +1,0 @@
-- [x] Determine the origin of [SETUP-INSTRUCTIONS.md](file:///Users/m/projects/PhysProof/SETUP-INSTRUCTIONS.md)
-- [x] Answer the user's question
-- [x] Remove [lessons-learned.md](file:///Users/m/projects/PhysProof/lessons-learned.md)
-- [x] Remove references to [lessons-learned.md](file:///Users/m/projects/PhysProof/lessons-learned.md) in scripts and [CLAUDE.md](file:///Users/m/projects/PhysProof/CLAUDE.md)

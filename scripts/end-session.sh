@@ -1638,7 +1638,7 @@ else
             fi
             # Non-deletion: keep iff it is one of THIS session's output paths.
             case "$p" in
-                PhysProof/*|JOURNAL/*|scripts/*|dashboard/*|dashboard-v2/*|docs/*|tests/*|Papers/*|META/*|reports/*|.lei-audit-shards/*|.claude/sessions/*|.devlog/*) : ;;
+                PhysProof/*|JOURNAL/*|scripts/*|dashboard/*|dashboard-v2/*|docs/*|tests/*|Papers/*|META/*|reports/*|.lei-audit-shards/*|.devlog/*) : ;;
                 CLAUDE.md|README.md|ROADMAP.md|OPERATIONS.md|PROTOCOLS.md|Makefile|lakefile.toml|lean-toolchain|PhysProof.lean|.gitignore|Linter.lean|AUTONOMY.md|DIRECTIVES.md|MEMORY.md|Claude.Nature.md|heartbeats.md|heartbeats.json|GEMINI*.md) : ;;
                 .sorry-db|.audit-db|.contagion-db|.signature-registry|.proof-metrics-db|.strategy-index.json|.emit-stats-done|.emission-compliance.json|.emission-analytics.json|.retrospective.json|.daemon-registry.json) : ;;
                 # s890: three more lifecycle state files, added after the s890

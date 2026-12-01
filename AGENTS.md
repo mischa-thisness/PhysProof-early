@@ -180,14 +180,16 @@ entry point deliberately carries no copied counts or local build stamp.
 
 ## Migrated multi-agent context (2026-11-28)
 
-Following the migration from SourceHut (`~thisness-us/PhysProof-alpha`) to
-GitHub (`mischa-thisness/phys-proof`), historical institutional memory from
-Claude (`legion-cachy` + Mac satellite + Cowork Project), Astra (GPT-6 Astra /
-Codex), Gemini (Argon / Antigravity / Google AI Studio), Muse, and Hypothesis
-(`phys.is.thisness.us`) is archived under
-[META/migrated-context/](META/migrated-context/README.md). Read
-[META/migrated-context/SYNTHESIS.md](META/migrated-context/SYNTHESIS.md) for a
-distilled onboarding brief and
+The agent memories and chat digests imported during the SourceHut → GitHub
+migration are **not tracked** any more: this repository is public and the
+import held personal and operational notes. `META/migrated-context/` is
+gitignored; a seat that has a private local copy may read it as historical
+context, never as live build evidence, and must not quote it into tracked
+files. See
 [docs/MIGRATION-GITHUB-2026-11-28.md](docs/MIGRATION-GITHUB-2026-11-28.md) for
-exact SHA provenance and archived branch tags. These records are historical
-context rather than live build evidence.
+exact SHA provenance and archived branch tags.
+
+Never commit `META/migrated-context/`, `.claude/sessions/`,
+`JOURNAL/activity-archive/`, `report.html`, or private network addresses
+(write `<lan-ip>`); `scripts/check-private-paths.py` blocks them at commit
+time.
