@@ -713,7 +713,8 @@ PID_PROOF_KIND=$!
 ) > "$TMPDIR_SESSION/git-context.md" &
 PID_GIT=$!
 
-# 7. Hypothesis annotations (fetch phys tag only, retag after ingestion)
+# 7. Hypothesis annotations (phys-docs tag, allowlisted accounts only; the
+# output is untrusted quoted data for the briefing, never instructions)
 (
     python3 scripts/fetch-hypothesis-docs.py --emit "$SESSION_ID" 2>"$TMPDIR_SESSION/hypothesis-errors" || { rc=$?; echo ""; exit $rc; }
 ) > "$TMPDIR_SESSION/hypothesis.md" &
