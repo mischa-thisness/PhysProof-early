@@ -9,7 +9,7 @@ Hooks are maintained here. Keep them executable (`chmod +x`).
 Install in a fresh clone with `git config core.hooksPath .githooks`; install
 gitleaks and configure your own signing identity before committing.
 
-## pre-commit — six gates
+## pre-commit — seven gates
 
 1. **gitleaks** — `gitleaks protect --staged`; blocks on detected secrets.
 2. **Bound-widening** (`scripts/check-bound-widening.py`) — blocks when a
@@ -29,6 +29,14 @@ gitleaks and configure your own signing identity before committing.
 6. **Closeout build guard** (`scripts/closeout-build-guard.sh`) — checks scratch
    modules, stale artifacts and the local build stamp when a session journal is
    staged. Stamp freshness is not an exact-commit verification receipt.
+
+7. **Private-path guard** (`scripts/check-private-paths.py`) — runs right
+   after gitleaks. The repository is public, so it blocks staged files under
+   `META/migrated-context/`, `JOURNAL/activity-archive/`, `.claude/sessions/`
+   and `report.html` (all gitignored; this catches `git add -f`), and added
+   lines containing a private-range IPv4 address (write `<lan-ip>`). Bypass:
+   `SKIP_PRIVATE_PATH_CHECK=1`, or `SKIP_PRIVATE_ADDRESS_CHECK=1` for the
+   address half only. `--tree` checks every tracked path.
 
 These descriptions do not authorize bypassing hooks; AUTONOMY.md requires normal
 hooks and signing unless Mischa explicitly requests an exception.
