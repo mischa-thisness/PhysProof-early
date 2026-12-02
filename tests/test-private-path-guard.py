@@ -23,6 +23,7 @@ spec.loader.exec_module(guard)
 LAN = ".".join(["192", "168", "7", "42"])
 TEN = ".".join(["10", "0", "0", "5"])
 MID = ".".join(["172", "20", "1", "9"])
+TAIL = ".".join(["100", "101", "3", "7"])
 
 
 class DenyList(unittest.TestCase):
@@ -50,12 +51,13 @@ class DenyList(unittest.TestCase):
 
 class Addresses(unittest.TestCase):
     def test_private_ranges(self):
-        for a in (LAN, TEN, MID):
+        for a in (LAN, TEN, MID, TAIL):
             self.assertEqual(guard.find_private_addresses(f"host ({a}), x"), [a])
             self.assertEqual(guard.find_private_addresses(f"http://{a}:8123/"), [a])
 
     def test_not_addresses(self):
         for s in ("127.0.0.1", "100.100.100.100", "8.8.8.8", "172.32.0.1",
+                  "100.63.0.1", "100.128.0.1",
                   "v" + TEN, "1." + TEN, TEN + ".7", "192.168.300.1",
                   "<lan-ip>", "Lean 4.36.0", "Windows 10.0.26200",
                   "doi:10.1103/PhysRevD.10.1234"):

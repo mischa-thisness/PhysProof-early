@@ -11,7 +11,8 @@ Two checks, both offline:
    They are also listed in .gitignore; this check catches `git add -f`.
 
 2. Private network addresses. Lines being added must not contain an RFC 1918
-   IPv4 address (10/8, 172.16/12, 192.168/16). Write `<lan-ip>` instead.
+   IPv4 address (10/8, 172.16/12, 192.168/16) or a shared-address-space one
+   (100.64/10, used for tailnet and CGNAT hosts). Write `<lan-ip>` instead.
 
 Usage:
   python3 scripts/check-private-paths.py            # staged changes (pre-commit)
@@ -40,10 +41,14 @@ DENIED_FILES = ("report.html",)
 # number or identifier (so `v10.1.2.3` and `1.10.0.0.1` do not match).
 _PRIVATE_RE = re.compile(
     r"(?<![\w.])"
-    r"(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))"
+    r"(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01])"
+    r"|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7]))"
     r"\.\d{1,3}\.\d{1,3}"
     r"(?![\w]|\.\d)"
 )
+# Shared-address-space (100.64/10) addresses that are the same on every
+# tailnet and identify nothing (the MagicDNS resolver).
+_PUBLIC_SERVICE_ADDRESSES = frozenset({".".join(["100"] * 4)})
 
 
 def is_denied_path(path: str) -> bool:
@@ -62,6 +67,8 @@ def find_private_addresses(text: str) -> list[str]:
     """Private-range IPv4 addresses in `text` (octets validated to 0-255)."""
     found = []
     for m in _PRIVATE_RE.finditer(text):
+        if m.group(0) in _PUBLIC_SERVICE_ADDRESSES:
+            continue
         if all(int(octet) <= 255 for octet in m.group(0).split(".")):
             found.append(m.group(0))
     return found
