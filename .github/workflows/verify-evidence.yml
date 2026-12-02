@@ -1,0 +1,79 @@
+# Clean-checkout verification receipt (replaces the retired SourceHut
+# .build.yml). Runs scripts/verify-checkout.py with the selected-kernel
+# manifest and proof-evidence preparation through scripts/ci-proof-evidence.sh,
+# then uploads the evidence bundle (receipt.json and exports) as an artifact.
+#
+# This is NOT a merge gate: dashboard and integrity steps still rewrite tracked
+# files on some trees, and a cold run takes hours. It runs when started by hand
+# (Actions > Verify evidence > Run workflow) or nightly when the repository
+# variable PHYSPROOF_NIGHTLY_EVIDENCE is set to "true" (off by default).
+# A green job means "evidence prepared, review pending"; it never publishes.
+name: Verify evidence
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-evidence-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  receipt:
+    name: Clean-checkout receipt
+    if: github.event_name == 'workflow_dispatch' || vars.PHYSPROOF_NIGHTLY_EVIDENCE == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      PYTHONUTF8: "1"
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+      ENVCHECK_WORKERS: "4"
+      ENVCHECK_TIMEOUT: "3600"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          # Receipts record shallow_repository; keep full history.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: "22"
+
+      - name: Install host tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bubblewrap ripgrep zstd
+          # Ubuntu 24.04 blocks unprivileged user namespaces, which bubblewrap
+          # needs for the kernel sandbox; the runner VM is disposable.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          python3 -m pip install --disable-pip-version-check pyyaml psutil jsonschema
+          echo "PUPPETEER_EXECUTABLE_PATH=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
+
+      - name: Install elan (toolchain comes from lean-toolchain)
+        run: |
+          # elan-init.sh pinned to the elan v4.4.0 release commit.
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh \
+            -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Verify checkout and prepare proof evidence
+        run: bash scripts/ci-proof-evidence.sh "$RUNNER_TEMP/evidence"
+
+      - name: Upload evidence bundle
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verification-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/verification.tar.gz
+          if-no-files-found: warn
+          retention-days: 90

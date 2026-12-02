@@ -1,0 +1,8 @@
+# Reviewed exceptions to scripts/check-repo-size.py.
+#
+# One glob per line, matched against the repository-relative path; `*`
+# matches across directories. Each entry should say why the file has to be
+# tracked rather than summarised in a receipt with its SHA-256.
+#
+# Example (not active):
+#   META/some-record-2026-12-01/kernel-replay.log   # cited byte-for-byte by a paper

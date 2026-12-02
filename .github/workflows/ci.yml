@@ -1,0 +1,158 @@
+# CI for the canonical GitHub remote.
+#
+#   checks      no Lean: line endings, repository-size guard, gate self-tests, offline proof-evidence
+#               and dashboard tests (the no-build half of `make test`).
+#   lean-build  full `lake build` of the default targets (root PhysProof.lean
+#               with its environment-wide assertions and #lint), on prebuilt
+#               Mathlib oleans and a cached .lake/build.
+#
+# The clean-checkout evidence run (verify-checkout.py) lives in
+# verify-evidence.yml; it is manual/opt-in and not a merge gate.
+#
+# Actions are pinned by commit SHA (tag in the trailing comment). The token is
+# read-only and no secrets are used. pull_request is deliberately not filtered
+# by base branch so stacked PRs (base = another branch) get checks too.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Tests (no Lean)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          # HEAD^1 is needed by the repository-size step: on a pull_request
+          # the checkout is the merge commit and its first parent is the base.
+          fetch-depth: 2
+
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: "22"
+
+      - name: Install Python and dashboard dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check pyyaml psutil jsonschema
+          npm ci --prefix dashboard
+
+      - name: Line endings
+        run: bash scripts/check-line-endings.sh
+
+      # The pre-commit hook is opt-in, so CI enforces the size guard on the
+      # files this change adds and that every path in
+      # data/removed-evidence-manifest.json still has its identical kept copy.
+      # Range: HEAD^1..HEAD is the whole PR for a pull_request merge commit.
+      # A push can carry several commits, so it is checked against the
+      # pushed-over tip (github.event.before), fetched at depth 1 with the
+      # read-only job token for this step only; if that tip cannot be fetched
+      # (force push) the step warns and falls back to the last commit.
+      - name: Repository-size guard
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          TOKEN: ${{ github.token }}
+        run: |
+          range="HEAD^1..HEAD"
+          if [ "$EVENT_NAME" = push ] && [ -n "$BEFORE" ] && [ -n "${BEFORE//0/}" ]; then
+            auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+            if git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+                fetch --no-tags --depth=1 origin "$BEFORE"; then
+              range="$BEFORE..HEAD"
+            else
+              echo "::warning::push base $BEFORE could not be fetched; checking HEAD^1..HEAD only"
+            fi
+          fi
+          python3 scripts/check-repo-size.py --range "$range"
+          python3 scripts/evidence-dedupe.py --verify
+
+      - name: Bound-widening gate self-test
+        run: make --no-print-directory test-bound-widening
+
+      - name: Honesty detector self-tests
+        run: make --no-print-directory honesty-self-test
+
+      - name: Offline proof-evidence controls
+        run: make --no-print-directory test-proof-evidence
+
+      - name: Offline dashboard tests
+        run: make --no-print-directory test-dashboard
+
+  lean-build:
+    name: Lean build
+    runs-on: ubuntu-24.04
+    # A cold build of every module is long; the .lake/build cache below is
+    # saved even when the job fails or times out, so the next run resumes.
+    timeout-minutes: 350
+    env:
+      LAKE_NO_EMIT: "1"
+      PHYSPROOF_SKIP_HEAVY_GUARD: "1"
+      LAKE_QUIET: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Install elan (toolchain comes from lean-toolchain)
+        run: |
+          # elan-init.sh pinned to the elan v4.4.0 release commit.
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/3cc76985a1becb3c03cd65c1c5007e6f186ae474/elan-init.sh \
+            -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore .lake/build
+        id: lake-cache
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: .lake/build
+          # Exact hit only when toolchain, dependencies and every Lean source
+          # are unchanged; otherwise resume from the newest build for the same
+          # toolchain and dependencies and let Lake rebuild what changed.
+          key: lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ hashFiles('PhysProof.lean', 'PhysProof/**/*.lean', 'vendor/lean-quantuminfo/**/*.lean') }}
+          restore-keys: |
+            lake-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-
+
+      - name: Fetch Mathlib and prebuilt Mathlib oleans
+        run: lake exe cache get
+
+      - name: Build
+        run: bash scripts/lake-build.sh
+
+      # The exact key is written only by a green build, so an exact hit means
+      # "this source tree already built". A failed, cancelled or timed-out run
+      # saves its progress under a run-specific key that only the prefix
+      # restore-key matches, so the next run resumes from it.
+      - name: Save .lake/build
+        if: success() && steps.lake-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: .lake/build
+          key: ${{ steps.lake-cache.outputs.cache-primary-key }}
+
+      - name: Save partial .lake/build
+        if: (failure() || cancelled()) && steps.lake-cache.outcome == 'success'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: .lake/build
+          key: ${{ steps.lake-cache.outputs.cache-primary-key }}-partial-${{ github.run_id }}

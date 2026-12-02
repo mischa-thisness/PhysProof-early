@@ -9,7 +9,7 @@ Hooks are maintained here. Keep them executable (`chmod +x`).
 Install in a fresh clone with `git config core.hooksPath .githooks`; install
 gitleaks and configure your own signing identity before committing.
 
-## pre-commit — seven gates
+## pre-commit — eight gates
 
 1. **gitleaks** — `gitleaks protect --staged`; blocks on detected secrets.
 2. **Bound-widening** (`scripts/check-bound-widening.py`) — blocks when a
@@ -37,6 +37,17 @@ gitleaks and configure your own signing identity before committing.
    lines containing a private-range IPv4 address (write `<lan-ip>`). Bypass:
    `SKIP_PRIVATE_PATH_CHECK=1`, or `SKIP_PRIVATE_ADDRESS_CHECK=1` for the
    address half only. `--tree` checks every tracked path.
+
+8. **Repository-size guard** (`scripts/check-repo-size.py`) — runs after the
+   private-path guard. Blocks newly added `*.olean`/`*.ilean` anywhere, and
+   new `*.log`, `*.console`, `*.gz` or any file over 1 MiB under `META/` or
+   `JOURNAL/`. Modified and renamed files pass. Put the command, exit code,
+   the lines that matter and the full log's SHA-256 in the receipt instead of
+   the log itself; a file that genuinely must be tracked gets a reviewed glob
+   in `scripts/repo-size-allowlist.txt`. Bypass: `SKIP_REPO_SIZE_CHECK=1`.
+   `--range A..B` checks the files added in a commit range (CI). Removed
+   duplicates and build binaries are listed in
+   `data/removed-evidence-manifest.json` (`scripts/evidence-dedupe.py --verify`).
 
 These descriptions do not authorize bypassing hooks; AUTONOMY.md requires normal
 hooks and signing unless Mischa explicitly requests an exception.
