@@ -214,7 +214,7 @@ curl -sf -H "Authorization: Bearer $HA_TOKEN" \
     "$HA_URL/api/states/$1" 2&gt;/dev/null | python3 -c "..."
 ```
 
-No `--max-time`, no `--connect-timeout`. `push_once()` makes **24 sequential `ha_get` calls** (`push-inverter.sh:148-171`) against a LAN Home Assistant at `192.168.8.176`. When HA is slow or the box is asleep, a single curl blocks forever and the whole 60s loop wedges.
+No `--max-time`, no `--connect-timeout`. `push_once()` makes **24 sequential `ha_get` calls** (`push-inverter.sh:148-171`) against a LAN Home Assistant at `<lan-ip>`. When HA is slow or the box is asleep, a single curl blocks forever and the whole 60s loop wedges.
 
 **It is wedged right now.** Registry heartbeat for `inverter` = 1786029104; wall clock = 1786029618 → **514s stale** against a 60s interval. `start-daemons.sh:130` treats &gt;3× interval (180s) as wedged. The subshell has been alive 1m36s on a 60s loop.
 

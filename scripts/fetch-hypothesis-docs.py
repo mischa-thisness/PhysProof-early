@@ -1,8 +1,19 @@
 #!/usr/bin/env python3
 """fetch-hypothesis-docs.py — Pull Hypothesis annotations tagged 'phys-docs' for research reports.
 
-Fetches annotations tagged 'phys-docs', outputs structured JSON for the report pipeline,
-then retags as 'phys-docs-ingested'.
+Fetches annotations tagged 'phys-docs' that were written by an allowlisted
+account, outputs structured JSON for the report pipeline, then retags them as
+'phys-docs-ingested'.
+
+Hypothesis search is public, so a tag alone does not say who wrote a row. The
+query is scoped with user=<account> and every returned row is re-checked
+against the allowlist (scripts/_hypothesis_trust.py). The allowlist is
+HYPOTHESIS_USER plus HYPOTHESIS_ALLOWED_USERS when either is set, otherwise the
+account that owns HYPOTHESIS_API_TOKEN. With no resolvable account nothing is
+ingested.
+
+The markdown summary quotes annotation text inside fenced blocks marked as
+untrusted data, and --emit publishes a count only.
 
 Usage:
     python3 scripts/fetch-hypothesis-docs.py                  # Print markdown summary
@@ -14,30 +25,45 @@ Usage:
 
 import json
 import os
+import re
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 import urllib.error
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _hypothesis_trust as trust  # noqa: E402
 
 API_BASE = "https://api.hypothes.is/api"
 TAG = "phys-docs"
 INGESTED_TAG = "phys-docs-ingested"
 
+# Caps for the briefing summary. The inbox JSON keeps the full text.
+QUOTE_LIMIT = 500
+COMMENT_LIMIT = 2000
+FIELD_LIMIT = 300
 
-def get_token():
-    token = os.environ.get("HYPOTHESIS_API_TOKEN", "")
-    if not token:
+
+def get_env_value(name):
+    """Read a setting from the environment, falling back to the repo .env."""
+    value = os.environ.get(name, "")
+    if not value:
         env_path = os.path.join(os.path.dirname(__file__), "..", ".env")
         try:
-            with open(env_path) as f:
+            with open(env_path, encoding="utf-8") as f:
                 for line in f:
                     line = line.strip()
-                    if line.startswith("HYPOTHESIS_API_TOKEN="):
-                        token = line.split("=", 1)[1]
+                    if line.startswith(f"{name}="):
+                        value = line.split("=", 1)[1].strip().strip('"').strip("'")
                         break
         except FileNotFoundError:
             pass
-    return token
+    return value
+
+
+def get_token():
+    return get_env_value("HYPOTHESIS_API_TOKEN")
 
 
 def api_request(method, path, token, data=None):
@@ -64,22 +90,62 @@ def api_request(method, path, token, data=None):
         return None
 
 
-def fetch_annotations(token):
-    """Fetch annotations tagged 'phys-docs', excluding already-ingested."""
-    annotations = []
-    offset = 0
-    while True:
-        result = api_request(
-            "GET",
-            f"/search?tag={TAG}&limit=200&offset={offset}&sort=created&order=asc",
-            token,
+def fetch_profile_userid(token):
+    """Return the account that owns the API token, or None."""
+    profile = api_request("GET", "/profile", token)
+    if isinstance(profile, dict):
+        return profile.get("userid")
+    return None
+
+
+def resolve_trusted_users(token):
+    """Resolve the allowlist of accounts whose annotations are ingested."""
+    users, source = trust.resolve_trusted_users(
+        None,
+        get_env_value,
+        lambda: fetch_profile_userid(token),
+        warn=lambda msg: print(f"({msg})", file=sys.stderr),
+    )
+    if not users:
+        print(
+            "(no trusted Hypothesis account resolved; set HYPOTHESIS_USER. "
+            "Nothing ingested.)",
+            file=sys.stderr,
         )
-        if not result or not result.get("rows"):
-            break
-        annotations.extend(result["rows"])
-        if len(annotations) >= result.get("total", 0):
-            break
-        offset += len(result["rows"])
+    return users
+
+
+def fetch_annotations(token, trusted_users):
+    """Fetch 'phys-docs' annotations by allowlisted accounts, excluding already-ingested."""
+    annotations = []
+    seen_ids = set()
+    for user in trusted_users:
+        offset = 0
+        while True:
+            query = urllib.parse.urlencode({
+                "tag": TAG,
+                "user": user,
+                "limit": 200,
+                "offset": offset,
+                "sort": "created",
+                "order": "asc",
+            })
+            result = api_request("GET", f"/search?{query}", token)
+            if not isinstance(result, dict) or not result.get("rows"):
+                break
+            rows = result["rows"]
+            for row in rows:
+                rid = row.get("id") if isinstance(row, dict) else None
+                if rid and rid not in seen_ids:
+                    seen_ids.add(rid)
+                    annotations.append(row)
+            offset += len(rows)
+            if offset >= result.get("total", 0):
+                break
+    # The user= parameter is a request, not a guarantee: re-check every row.
+    annotations, dropped = trust.filter_trusted(annotations, trusted_users)
+    if dropped:
+        print(f"({dropped} annotations from non-allowlisted accounts ignored)", file=sys.stderr)
     filtered = [a for a in annotations if INGESTED_TAG not in a.get("tags", [])]
     if len(filtered) < len(annotations):
         skipped = len(annotations) - len(filtered)
@@ -123,6 +189,8 @@ def structure_annotation(ann):
 
     return {
         "id": ann.get("id", ""),
+        "trust": "untrusted-quoted-data",
+        "author": trust.normalize_user(ann.get("user")),
         "uri": ann.get("uri", ""),
         "doc_title": titles[0] if titles else "",
         "created": ann.get("created", "")[:10],
@@ -137,68 +205,65 @@ def structure_annotation(ann):
 
 
 def format_markdown(annotations):
-    """Format annotations as markdown summary."""
+    """Format annotations as a markdown summary of quoted, untrusted text.
+
+    Titles, URLs, highlights, notes and tags all come from Hypothesis or from
+    the annotated page, so every one of them goes inside the fenced block.
+    """
     if not annotations:
         return "No pending Hypothesis annotations tagged `phys-docs`."
 
     structured = [structure_annotation(a) for a in annotations]
     lines = []
-    lines.append(f"{len(structured)} annotation(s) ready for research report generation:\n")
+    lines.append(
+        f"{len(structured)} annotation(s) from the allowlisted Hypothesis "
+        f"account(s), pending research report generation.\n"
+    )
+    lines.append(trust.UNTRUSTED_NOTICE)
+    lines.append("")
 
     for i, s in enumerate(structured, 1):
-        if s["doc_title"] and s["uri"]:
-            lines.append(f"**{i}. [{s['doc_title']}]({s['uri']})**")
-        elif s["uri"]:
-            lines.append(f"**{i}. {s['uri']}**")
-        else:
-            lines.append(f"**{i}. (no source)**")
+        created = s["created"] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s["created"]) else "unknown date"
+        lines.append(f"**Annotation {i}** (annotated {created}), quoted:")
+        lines.append("")
 
-        if s["created"]:
-            lines.append(f"  *Annotated: {s['created']}*")
+        body = []
+        title = trust.clean_text(s["doc_title"], FIELD_LIMIT).replace("\n", " ")
+        uri = trust.clean_text(s["uri"], FIELD_LIMIT).replace("\n", " ")
+        body.append(f"source: {title or '(untitled)'}")
+        body.append(f"url: {uri or '(none)'}")
+        quote = trust.clean_text(s["highlighted_text"], QUOTE_LIMIT)
+        if quote:
+            body.append("highlighted passage:")
+            body.extend(f"  {qline}" for qline in quote.split("\n"))
+        comment = trust.clean_text(s["user_comment"], COMMENT_LIMIT)
+        if comment:
+            body.append("annotator's note:")
+            body.extend(f"  {cline}" for cline in comment.split("\n"))
+        tags = [trust.clean_text(t, 60).replace("\n", " ") for t in s["tags"] if isinstance(t, str)]
+        if tags:
+            body.append(f"tags: {', '.join(tags[:20])}")
 
-        if s["highlighted_text"]:
-            q = s["highlighted_text"]
-            if len(q) > 500:
-                q = q[:497] + "..."
-            for qline in q.split("\n"):
-                lines.append(f"  > {qline}")
-
-        if s["user_comment"]:
-            lines.append(f"  **Research directive:** {s['user_comment']}")
-
-        if s["tags"]:
-            lines.append(f"  Tags: {', '.join(s['tags'])}")
-
+        lines.extend(trust.quote_block("\n".join(body)))
         lines.append("")
 
     return "\n".join(lines)
 
 
+def build_emit_message(annotations):
+    """Dashboard event text: a count only, never annotation or page text."""
+    return f"[docs] {len(annotations)} phys-docs annotations fetched for report generation"
+
+
 def emit_events(annotations, session_id):
-    """Emit dashboard event summarizing fetched doc annotations."""
+    """Emit a dashboard event with the number of fetched doc annotations."""
     emit_script = os.path.join(os.path.dirname(__file__), "emit.sh")
     if not os.path.exists(emit_script) or not annotations:
         return
 
-    msg = f"[docs] {len(annotations)} phys-docs annotations fetched for report generation"
-    summaries = []
-    for ann in annotations[:3]:
-        comment = ann.get("text", "").strip()
-        doc = ann.get("document", {})
-        titles = doc.get("title", [])
-        title = titles[0] if titles else ""
-        if comment:
-            summaries.append(comment[:100])
-        elif title:
-            summaries.append(title[:100])
-    if summaries:
-        msg += ": " + "; ".join(summaries)
-        if len(annotations) > 3:
-            msg += f" (+{len(annotations) - 3} more)"
-
     try:
         subprocess.run(
-            [emit_script, "insight", session_id, msg[:500]],
+            [emit_script, "insight", session_id, build_emit_message(annotations)],
             timeout=5,
             capture_output=True,
         )
@@ -229,7 +294,8 @@ def main():
         print("No pending Hypothesis annotations tagged `phys-docs`.")
         sys.exit(0)
 
-    annotations = fetch_annotations(token)
+    trusted_users = resolve_trusted_users(token)
+    annotations = fetch_annotations(token, trusted_users) if trusted_users else []
 
     if as_json:
         print(json.dumps(annotations, indent=2))
@@ -250,13 +316,13 @@ def main():
 
     # Write structured output for report pipeline
     if output_file:
-        with open(output_file, "w") as f:
+        with open(output_file, "w", encoding="utf-8") as f:
             json.dump(structured, f, indent=2)
         print(f"Wrote {len(structured)} structured annotations to {output_file}", file=sys.stderr)
     else:
         # Default: write to .hypothesis-docs-inbox.json
         out_path = os.path.join(os.path.dirname(__file__), "..", ".hypothesis-docs-inbox.json")
-        with open(out_path, "w") as f:
+        with open(out_path, "w", encoding="utf-8") as f:
             json.dump(structured, f, indent=2)
         print(f"Wrote to .hypothesis-docs-inbox.json", file=sys.stderr)
 

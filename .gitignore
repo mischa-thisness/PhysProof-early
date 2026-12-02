@@ -284,3 +284,12 @@ META/s920-header-freshness/scratch/
 .build-status.json
 .verified-build-status.json
 .build-status-*
+
+# Personal / operational records. This repository is public: these paths must
+# never be tracked (audit 2026-11-30, SEC-3). report.html and .claude/ are
+# ignored above as well; the explicit entries document the deny list that
+# scripts/check-private-paths.py enforces at commit time.
+/META/migrated-context/
+/JOURNAL/activity-archive/
+/.claude/sessions/
+/report.html

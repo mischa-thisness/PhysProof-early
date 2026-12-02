@@ -250,7 +250,7 @@ EOF
     # the end-session.sh foreign-staged-entries guard — Papers/ and META/ were
     # added so new files there auto-stage (no manual git add → no foreign-guard drop).
     local tracked_dirs=(PhysProof/ JOURNAL/ scripts/ dashboard/ dashboard-v2/
-                        docs/ tests/ Papers/ META/ .claude/sessions/ .devlog/)
+                        docs/ tests/ Papers/ META/ .devlog/)
     for d in "${tracked_dirs[@]}"; do
         [ -d "$PROJECT_DIR/$d" ] && git add "$PROJECT_DIR/$d" 2>/dev/null || true
     done

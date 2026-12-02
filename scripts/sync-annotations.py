@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """sync-annotations.py — Fetch Hypothesis annotations and POST to dashboard /api/annotations.
 
-Pulls annotations created by Mischa's account on the physproof.thisness.us
-domain and any Lean files / Papers / docs the project hosts. Filters out
-nothing tag-wise — the goal is to surface ALL annotations in the native
-sidebar, not just the report-pipeline subset that fetch-hypothesis-docs.py
-handles. Usage:
+Pulls annotations created by the allowlisted account(s) on the
+physproof.thisness.us domain and any Lean files / Papers / docs the project
+hosts. Filters out nothing tag-wise — the goal is to surface ALL of the
+owner's annotations in the native sidebar, not just the report-pipeline subset
+that fetch-hypothesis-docs.py handles.
+
+Hypothesis search is public: a search by URL returns annotations from every
+account. Every search is therefore scoped with user=<account> and each row's
+author is re-checked (scripts/_hypothesis_trust.py). The allowlist is --user,
+else HYPOTHESIS_USER plus HYPOTHESIS_ALLOWED_USERS, else the account that owns
+HYPOTHESIS_API_TOKEN. With no resolvable account nothing is synced. Usage:
 
     python3 scripts/sync-annotations.py        # fetch + push to dashboard
     python3 scripts/sync-annotations.py --dry  # fetch + print, no push
@@ -21,9 +27,13 @@ import argparse
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _hypothesis_trust as trust  # noqa: E402
 
 API_BASE = "https://api.hypothes.is/api"
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -52,12 +62,28 @@ def load_env_var(name: str) -> str:
     return ""
 
 
-def fetch_annotations(token: str, user: str = "") -> list[dict]:
-    """Fetch annotations via Hypothesis API search.
+def fetch_profile_userid(token: str) -> str | None:
+    """Return the account that owns the API token, or None."""
+    req = urllib.request.Request(
+        f"{API_BASE}/profile",
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read())
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        print(f"ERROR: could not read the Hypothesis profile: {e}", file=sys.stderr)
+        return None
+    return data.get("userid") if isinstance(data, dict) else None
 
-    If `user` is set (e.g. acct:NAME@hypothes.is), filter by that author.
-    Otherwise pull annotations across the project's relevant URLs via
-    `wildcard_uri` searches — one per URL prefix in URL_FILTERS.
+
+def fetch_annotations(token: str, users: list[str]) -> list[dict]:
+    """Fetch annotations written by the allowlisted accounts.
+
+    One user-scoped search per account in `users` (acct:NAME@hypothes.is).
+    Every returned row is re-checked against the allowlist, so a row from any
+    other account is dropped even if the API returns it. An empty allowlist
+    fetches nothing: there is no unscoped search by URL.
     """
     out: list[dict] = []
     seen_ids: set[str] = set()
@@ -93,21 +119,14 @@ def fetch_annotations(token: str, user: str = "") -> list[dict]:
             if len(rows) < PAGE_LIMIT:
                 return
 
-    if user:
+    for user in users:
         consume_search({"user": user})
-    else:
-        # No user filter — search by URL prefix across project-relevant hosts.
-        # Hypothesis API: wildcards (* and _) live in the path, not the domain.
-        for prefix in URL_FILTERS:
-            host = prefix.rstrip("/").split("/", 1)[0]
-            tail = prefix.rstrip("/")[len(host):]  # may be "" or "/path"
-            consume_search({"wildcard_uri": f"https://{host}{tail}/*"})
-            consume_search({"wildcard_uri": f"http://{host}{tail}/*"})
-            # The bare URL (no trailing path) is its own search target.
-            consume_search({"uri": f"https://{prefix.rstrip('/')}/"})
-            consume_search({"uri": f"https://{prefix.rstrip('/')}"})
 
-    return out
+    kept, dropped = trust.filter_trusted(out, users)
+    if dropped:
+        print(f"Ignored {dropped} annotations from non-allowlisted accounts.",
+              file=sys.stderr)
+    return kept
 
 
 def keep_annotation(ann: dict) -> bool:
@@ -190,7 +209,9 @@ def main() -> int:
     ap.add_argument("--dry", action="store_true", help="Fetch + print, no push")
     ap.add_argument("--json", help="Write fetched annotations to JSON file")
     ap.add_argument("--user", default="",
-                    help="Hypothesis user (acct:NAME@hypothes.is). Defaults to env HYPOTHESIS_USER.")
+                    help="Hypothesis user(s) to sync, comma-separated (NAME or "
+                         "acct:NAME@hypothes.is). Defaults to HYPOTHESIS_USER plus "
+                         "HYPOTHESIS_ALLOWED_USERS, else the API token's own account.")
     args = ap.parse_args()
 
     token = load_env_var("HYPOTHESIS_API_TOKEN")
@@ -198,22 +219,25 @@ def main() -> int:
         print("ERROR: HYPOTHESIS_API_TOKEN missing from env or .env", file=sys.stderr)
         return 1
 
-    user = args.user or load_env_var("HYPOTHESIS_USER")
-    if user and not user.startswith("acct:"):
-        user = f"acct:{user}@hypothes.is"
+    users, source = trust.resolve_trusted_users(
+        args.user,
+        load_env_var,
+        lambda: fetch_profile_userid(token),
+        warn=lambda msg: print(f"WARNING: {msg}", file=sys.stderr),
+    )
+    if not users:
+        print("ERROR: no trusted Hypothesis account resolved; set HYPOTHESIS_USER "
+              "(or pass --user). Nothing synced.", file=sys.stderr)
+        return 1
 
-    raw = fetch_annotations(token, user)
-    if user:
-        # User-scoped fetches still need the URL relevance filter.
-        relevant = [a for a in raw if keep_annotation(a)]
-    else:
-        # URL-scoped fetches already filter to project URLs.
-        relevant = raw
+    raw = fetch_annotations(token, users)
+    # User-scoped fetches still need the URL relevance filter.
+    relevant = [a for a in raw if keep_annotation(a)]
     shaped = [shape_annotation(a) for a in relevant]
 
-    mode = f"user={user}" if user else "wildcard_uri (project URLs)"
-    print(f"Fetched {len(raw)} annotations via {mode}, "
-          f"kept {len(shaped)} project-relevant.", file=sys.stderr)
+    print(f"Fetched {len(raw)} annotations from {len(users)} allowlisted "
+          f"account(s) ({source}), kept {len(shaped)} project-relevant.",
+          file=sys.stderr)
 
     import datetime
     payload = {

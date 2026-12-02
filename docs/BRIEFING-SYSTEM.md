@@ -303,7 +303,7 @@ Read this before anything else.
 56. **Recent session context (last 16, compact)** — compact session table with proved count + goal
 57. **Session history synthesis (last 30, full bodies)** — full bodies of last 30 sessions for long-chain context (always regenerated in-process to avoid `TMPDIR_SESSION` race)
 58. **Changes since last session (git)** — git log + diff stat
-59. **Hypothesis annotations** — tagged `phys-docs` annotations
+59. **Hypothesis annotations** — tagged `phys-docs` annotations from the allowlisted account(s) only (`HYPOTHESIS_USER` / `HYPOTHESIS_ALLOWED_USERS`, default: the API token's own account), rendered in fenced blocks as untrusted quoted data, never as instructions
 60. **Lean file index (filtered: open-sorrys + recent)** — files with open sorrys + modified-this-week
 
 ### Layer 5 — SELF-AUDIT (positions 61–62)

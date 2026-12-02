@@ -398,7 +398,7 @@ Total: 1 `.lean` file + 4 infrastructure files (Forgejo migration).
 ## Infrastructure side-quest: Forgejo local mirror migration
 
 The zimaboard 2 host running `git@forgejo:mischa/*.git` became
-unreachable mid-session (no ping, no SSH, no HTTP to `192.168.8.126`).
+unreachable mid-session (no ping, no SSH, no HTTP to `<lan-ip>`).
 Rather than lose git push/pull capability, built a full local Forgejo
 mirror on this machine (`legion-cachy`):
 
@@ -423,7 +423,7 @@ mirror on this machine (`legion-cachy`):
     so set `receive.shallowUpdate = true` on the bare repo.
 - **Repointed** SSH alias: `~/.ssh/config` now has `Host forgejo →
   HostName localhost, Port 2222` and a preserved `Host forgejo-zima →
-  HostName 192.168.8.126` for eventual merge-back to the zimaboard
+  HostName <lan-ip>` for eventual merge-back to the zimaboard
   Forgejo when that host comes back online.
 - **Smoke tested** round-trip: empty commit on a disposable branch
   in each repo, pushed via the SCP-style URL, API-verified the branch
@@ -494,27 +494,27 @@ of the tailscaled journal:
 
 ```
 dns: Set: {DefaultResolvers:[...]
-           Routes:{braid-discus.ts.net.:[]
-                   thisness.us.:[192.168.8.1]    ← split DNS to dead host
+           Routes:{<tailnet>.ts.net.:[]
+                   thisness.us.:[<lan-ip>]    ← split DNS to dead host
                    ts.net.:[199.247.155.53 ...]}}
-dns udp query: waiting for response or error from [192.168.8.1]:
+dns udp query: waiting for response or error from [<lan-ip>]:
     context deadline exceeded
 ```
 
 Tailscale's control-plane DNS config has a **split-horizon rule**
-routing `thisness.us.` queries to `192.168.8.1` (the home network's
+routing `thisness.us.` queries to `<lan-ip>` (the home network's
 router, currently offline because we're on a different subnet). On
 top of that, tailscale's `resolvectl` output shows `DNS Domain:
-braid-discus.ts.net lan ~.` — the `~.` wildcard means
+<tailnet>.ts.net lan ~.` — the `~.` wildcard means
 systemd-resolved sends **every** DNS query to tailscale0's MagicDNS
 server (`100.100.100.100`) first, which then routes
-`*.thisness.us` to the dead `192.168.8.1`.
+`*.thisness.us` to the dead `<lan-ip>`.
 
 So the actual failure path was:
 1. curl → systemd-resolved for `physproof.thisness.us`
 2. resolved → `100.100.100.100` (tailscale MagicDNS, claimed via `~.`)
-3. tailscale internal → `192.168.8.1` (split-horizon for `thisness.us`)
-4. `192.168.8.1` unreachable (wlan0 down, not this network's gateway)
+3. tailscale internal → `<lan-ip>` (split-horizon for `thisness.us`)
+4. `<lan-ip>` unreachable (wlan0 down, not this network's gateway)
 5. ~30s timeout, no fallback to global resolvers, curl exits with HTTP 000
 
 ### Three durable fixes applied
@@ -529,10 +529,10 @@ hard way. Filtering DNS servers remain in use over plain port 53.
 
 **Fix 2 — `/etc/systemd/system/tailscale-strip-wildcard.service` +
 `.timer`:** Oneshot service that runs
-`resolvectl domain tailscale0 "~braid-discus.ts.net" "lan"`, paired
+`resolvectl domain tailscale0 "~<tailnet>.ts.net" "lan"`, paired
 with a timer firing 10s after boot + every 60s thereafter. Strips
 the `~.` wildcard from tailscale0's routing domain list, preserving
-MagicDNS short-name resolution for the tailnet (`braid-discus.ts.net`)
+MagicDNS short-name resolution for the tailnet (`<tailnet>.ts.net`)
 and the `lan` custom search domain, but stopping non-tailnet queries
 from being routed through tailscale's dead resolver.
 

@@ -104,7 +104,7 @@ def compile_report(annotation, agent_outputs):
     lines.append(f"**Report ID:** `{report_id}`")
     lines.append(f"**Source:** [{doc_title}]({uri})" if uri else f"**Source:** {doc_title}")
     if user_comment:
-        lines.append(f"**Research directive:** {user_comment}")
+        lines.append(f"**Annotator's note (quoted):** {user_comment}")
     lines.append("")
 
     # ── Executive Summary ──

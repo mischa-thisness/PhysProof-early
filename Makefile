@@ -676,6 +676,8 @@ test-dashboard:
 	@node tests/heartbeats-post-cap.mjs
 	@python3 tests/push-dashboard-doc-cuts.py
 	@python3 tests/push-sync-key-stdin.py
+	@python3 tests/test-hypothesis-trust.py
+	@python3 tests/test-private-path-guard.py
 	@python3 tests/deploy-verdict.py
 	@node tests/heartbeats-summary.mjs
 	@node tests/heartbeat-loading.mjs

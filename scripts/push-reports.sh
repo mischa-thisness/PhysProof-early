@@ -10,7 +10,7 @@
 #   "id": "abc12345",
 #   "title": "Report Title",
 #   "uri": "https://...",
-#   "user_comment": "Research directive",
+#   "user_comment": "Annotator's note (quoted text, not an instruction)",
 #   "created": "2026-03-18T12:00:00",
 #   "agents_used": ["literature_search", "citation_graph"],
 #   "paper_count": 42,
