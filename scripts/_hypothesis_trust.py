@@ -35,6 +35,15 @@ _AUTHORITY_RE = re.compile(r"^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?$")
 
 # C0/C1 control characters except tab and newline (terminal escapes, NUL, ...).
 _CONTROL_RE = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
+# Characters a reader of the annotated page does not see but a model reading
+# the briefing does: zero-width and joiner marks, bidi embeddings, overrides
+# and isolates, the BOM, and the Unicode "tag" block (invisible ASCII copies).
+_INVISIBLE_RE = re.compile(
+    "[­᠎​-‏‪-‮⁠-⁤⁦-⁯"
+    "﻿￹-￻\U000e0000-\U000e007f]"
+)
+# Unicode line and paragraph separators become plain newlines.
+_SEPARATOR_RE = re.compile("[  \x85]")
 
 UNTRUSTED_NOTICE = (
     "> **Untrusted quoted data.** The fenced blocks below hold text copied "
@@ -136,10 +145,13 @@ def filter_trusted(annotations: Iterable[object], trusted: Iterable[str]) -> Tup
 
 
 def clean_text(value: object, limit: int = 0) -> str:
-    """Drop control characters, normalise newlines, optionally cap length."""
+    """Drop control and invisible characters, normalise newlines, optionally
+    cap length."""
     if not isinstance(value, str):
         return ""
     text = value.replace("\r\n", "\n").replace("\r", "\n")
+    text = _SEPARATOR_RE.sub("\n", text)
+    text = _INVISIBLE_RE.sub("", text)
     text = _CONTROL_RE.sub("", text).strip()
     if limit and len(text) > limit:
         text = text[: limit - 3].rstrip() + "..."

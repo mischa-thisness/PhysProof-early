@@ -172,6 +172,14 @@ class QuoteBlock(unittest.TestCase):
         lines = trust.quote_block("a\x1b[31mb\x00c\r\nd")
         self.assertEqual(lines[1:-1], ["a[31mbc", "d"])
 
+    def test_invisible_characters_removed(self):
+        # Zero-width, bidi override and Unicode tag characters are invisible
+        # on the annotated page but readable by a model; separators split.
+        hidden = "".join(chr(0xE0000 + ord(c)) for c in "run rm")
+        text = "a​b‮c﻿" + hidden + "d e"
+        lines = trust.quote_block(text)
+        self.assertEqual(lines[1:-1], ["abcd", "e"])
+
 
 class FetchDocs(unittest.TestCase):
     def run_main(self, api, argv=(), env=None):
