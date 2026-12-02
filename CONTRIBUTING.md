@@ -35,6 +35,10 @@ The dashboard at [physproof.thisness.us](https://physproof.thisness.us/) shows t
 
 The wrapper holds a file lock at `.lake-build.lock`. Raw `lake build` from two agents (or two terminals) causes intra-worktree stampede — multiple concurrent compilations of the same `.olean`. Session 253 discovered load average 119 this way. Every agent prompt in `scripts/meta-orchestrator.py` says the same. No exceptions.
 
+### Line endings (Windows)
+
+The root `.gitattributes` stores and checks out LF everywhere, so bash scripts, hooks, `lean-toolchain` and SHA-bound evidence are byte-identical to a Linux checkout even with Git for Windows' default `core.autocrlf=true`. Run the bash tooling from WSL or Git Bash. A clone made before `.gitattributes` existed may still hold CRLF copies: delete the affected files and `git checkout -- <path>` to rewrite them. `bash scripts/check-line-endings.sh` lists any LF-only file (`*.sh`, `*.lean`, `*.py`, `*.json`, `Makefile`, `lean-toolchain`, `.githooks/*`) that carries CR. Evidence under `META/` is marked `-text` and keeps its committed bytes.
+
 ---
 
 ## Before investing time on a `sorry`

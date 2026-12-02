@@ -1,0 +1,38 @@
+# Line endings: the repository stores LF and every checkout gets LF,
+# including Git for Windows with core.autocrlf=true. Bash entry points,
+# hooks and line-anchored greps break on CR, and evidence tooling hashes
+# working-tree bytes, so a CRLF checkout would record different SHA-256s
+# than a Linux checkout of the same commit.
+* text=auto eol=lf
+
+# Files that must always be LF even if Git's text detection guesses wrong.
+*.sh            text eol=lf
+*.lean          text eol=lf
+*.json          text eol=lf
+Makefile        text eol=lf
+lean-toolchain  text eol=lf
+.githooks/*     text eol=lf
+
+# Binary formats: never convert, never diff as text.
+*.png    binary
+*.jpg    binary
+*.gz     binary
+*.tgz    binary
+*.zip    binary
+*.pdf    binary
+*.woff2  binary
+*.olean  binary
+*.ilean  binary
+*.npy    binary
+*.bin    binary
+*.pyc    binary
+
+# Evidence under META is SHA-bound: keep its bytes exactly as committed.
+# Some captures (HTTP headers, push logs, whitespace logs) are stored with
+# CR on purpose. -text disables all EOL conversion; LF-stored files still
+# check out as LF. META/honesty-evidence-2026-10-31/.gitattributes adds
+# its own whitespace rules on top of this.
+META/**  -text
+# Paper figure data stored with CRLF; keep the committed bytes.
+Papers/compassionate-intelligence/figures/binary-model.csv           -text
+Papers/compassionate-intelligence/figures/physical-evidence-ledger.csv -text
