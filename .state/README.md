@@ -34,8 +34,8 @@ listed commands, **not** a claim that every cached report was freshly generated.
 A source edit during checks invalidates the exact-source result. Changes to
 research/report state are listed so reviewers can inspect generated effects.
 
-CI bundles are downloadable on successful SourceHut jobs and expire under the
-provider's retention policy. Failed runs print the receipt in their job log;
-SourceHut does not upload artifacts for failed jobs. Archive a verified release's
+CI bundles from `.github/workflows/verify-evidence.yml` are uploaded as
+workflow artifacts, for failed attempts as well as prepared ones, and expire
+after 90 days under the provider's retention policy. Archive a verified release's
 bundle and SHA-256 under a durable release/evidence destination before expiry.
 Receipt directories are create-only and not committed into the source they verify.
