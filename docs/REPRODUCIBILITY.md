@@ -13,8 +13,9 @@ is [Timeroot/Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo).
 
 On Linux, install Git, elan, make, C/C++ compilers, curl, zstd, ripgrep, Python
 (with PyYAML), Node.js/npm and Chromium. Lean itself is selected by the checked-in
-toolchain. SourceHut's Debian Trixie image supplies the CI host packages; their
-versions are not a hermetic OS lock. The receipt records actual tool versions.
+toolchain. The GitHub Actions `ubuntu-24.04` runner image supplies the CI host
+packages; their versions are not a hermetic OS lock. The receipt records actual
+tool versions.
 
 ```sh
 # No private-host alias, credentials, sibling checkout or existing .lake required.
@@ -175,26 +176,36 @@ acceptance, but is insufficient for source correspondence. Use schema version 2'
 fresh private rebuild for source-linked certification; old receipts must not be
 upgraded merely by relabeling them.
 
-`.build.yml` defines the SourceHut clean-checkout verification command. Its
-`--kernel-manifest` argument, when present, also requests this separate selected
-receipt. Hosted workers must provide bubblewrap and the required namespaces; a
-host that disallows them will fail closed. The git integration selects the pushed
-revision for the matching source repository. Inspect the receipt's commit and
-selected manifest before accepting a job. Successful bundles are downloadable for
-90 days under [SourceHut's artifact policy](https://man.sr.ht/builds.sr.ht/manifest.md).
-Failed jobs print the receipt in the log; the service does not upload their
-artifacts. The proof-evidence preparation job described below may succeed for
-artifact transport while its retained receipt still requires semantic review;
-that job's success is not release admission. Archive release evidence before provider expiry. A local receipt does
-not establish that a remote CI job ran or that the public dashboard was deployed.
+`.github/workflows/verify-evidence.yml` defines the hosted clean-checkout
+verification job; it calls `scripts/ci-proof-evidence.sh`, which runs
+`verify-checkout.py` with `--kernel-manifest` (requesting this separate selected
+receipt) and `--proof-evidence`. Hosted workers must provide bubblewrap and the
+required namespaces; a host that disallows them will fail closed. The job runs
+on the pushed revision of the GitHub repository, either started by hand
+(workflow_dispatch) or nightly when the repository variable
+`PHYSPROOF_NIGHTLY_EVIDENCE` is `true`; it is not a merge gate. Inspect the
+receipt's commit and selected manifest before accepting a job. The bundle
+(`verification.tar.gz`) is uploaded as a workflow artifact for 90 days, for
+failed attempts as well as prepared ones. The proof-evidence preparation job
+described below may succeed for artifact transport while its retained receipt
+still requires semantic review; that job's success is not release admission.
+Archive release evidence before provider expiry. A local receipt does not
+establish that a remote CI job ran or that the public dashboard was deployed.
 
-## Hosting status at introduction
+`.github/workflows/ci.yml` is the gating CI: on every push to `main` and every
+pull request (any base branch) it runs the offline test lanes without Lean and
+a full `lake build` on prebuilt Mathlib oleans with a cached `.lake/build`. It
+does not produce a receipt.
 
-On 2026-10-06 SourceHut accepted the verification branch but rejected job
-submission with “A paid account is required to use this feature.” The manifest
-is installed; no hosted CI success is claimed. The same runner can be executed
-locally from an anonymous public clone. Enabling the paid service is an owner
-account decision, separate from this repository change.
+## Hosting history
+
+The retired SourceHut manifest `.build.yml` targeted the pre-migration
+SourceHut repository. On 2026-10-06 SourceHut accepted the verification branch
+but rejected job submission with “A paid account is required to use this
+feature,” so no hosted SourceHut CI success was ever claimed. After the
+2026-11-28 move to GitHub the manifest was replaced by the GitHub Actions
+workflows above. The same runner can still be executed locally from an
+anonymous public clone.
 
 ## Prepare complete proof evidence without admitting a release
 
@@ -229,8 +240,8 @@ The checkout receipt's `passed` field describes build/tooling and generation
 only. `overall_status=review_required` and `publication_admitted=false` remain
 explicit. The runner never manufactures a review attestation.
 
-SourceHut maps only this complete, explicitly recorded exit-3 state to job
-success for artifact upload and adds `REVIEW_REQUIRED.txt`. Failures, unknown
+`scripts/ci-proof-evidence.sh` maps only this complete, explicitly recorded
+exit-3 state to job success and adds `REVIEW_REQUIRED.txt`. Failures, unknown
 states and malformed receipts stay failed jobs. The archive retains raw
 selected/declaration exports and logs needed for admission, while omitting
 private rebuild caches and compiled-control `.lake` directories. Before

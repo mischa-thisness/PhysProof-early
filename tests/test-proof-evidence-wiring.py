@@ -217,14 +217,17 @@ class WiringTests(unittest.TestCase):
     def test_actual_ci_shell_retains_review_bundle_and_rejects_failures(self):
         import yaml
         _, receipt = self.case(main=True)
-        shell = next(row["verify"] for row in yaml.safe_load((ROOT / ".build.yml").read_text())["tasks"] if "verify" in row)
-        subprocess.run(["bash", "-n"], input=shell, text=True, check=True)
+        workflow = yaml.safe_load((ROOT / ".github/workflows/verify-evidence.yml").read_text(encoding="utf-8"))
+        runs = [step.get("run", "") for job in workflow["jobs"].values() for step in job["steps"]]
+        self.assertTrue(any("bash scripts/ci-proof-evidence.sh" in run for run in runs))
+        script = ROOT / "scripts/ci-proof-evidence.sh"
+        subprocess.run(["bash", "-n", str(script)], check=True)
         shimdir = self.base / "bin"; shimdir.mkdir()
         shim = shimdir / "python3"
         shim.write_text("#!" + sys.executable + "\n" +
             "import os, pathlib, shutil, sys\n"
             "if len(sys.argv)>1 and sys.argv[1]=='scripts/verify-checkout.py':\n"
-            " out=pathlib.Path('../verification');out.mkdir(exist_ok=True)\n"
+            " out=pathlib.Path(sys.argv[sys.argv.index('--output')+1]);out.mkdir(exist_ok=True)\n"
             " shutil.copyfile(os.environ['FIXTURE_RECEIPT'],out/'receipt.json')\n"
             " raise SystemExit(int(os.environ['FIXTURE_EXIT']))\n"
             "os.execv(sys.executable,[sys.executable,*sys.argv[1:]])\n")
@@ -234,15 +237,16 @@ class WiringTests(unittest.TestCase):
             (3, {**receipt, "passed": False}, 1), (0, receipt, 1),
         ]):
             with self.subTest(raw_exit=raw_exit, passed=altered["passed"]):
-                ci = self.base / ("ci-" + str(i)); checkout = ci / "PhysProof-alpha"
+                ci = self.base / ("ci-" + str(i)); checkout = ci / "checkout"
                 (checkout / "scripts").mkdir(parents=True)
-                for name in ("verify-checkout.py", "repo_state.py"):
+                for name in ("verify-checkout.py", "repo_state.py", "ci-proof-evidence.sh"):
                     shutil.copyfile(ROOT / "scripts" / name, checkout / "scripts" / name)
                 fixture = ci / "input-receipt.json"; write(fixture, altered)
                 env = dict(os.environ, PATH=str(shimdir) + os.pathsep + os.environ["PATH"],
                            FIXTURE_RECEIPT=str(fixture), FIXTURE_EXIT=str(raw_exit))
-                result = subprocess.run(["bash", "-e"], cwd=ci, env=env, input=shell,
-                                        text=True, capture_output=True)
+                # Run from an unrelated cwd: the wrapper must locate its checkout.
+                result = subprocess.run(["bash", str(checkout / "scripts/ci-proof-evidence.sh"), str(ci)],
+                                        cwd=self.base, env=env, text=True, capture_output=True)
                 self.assertEqual(result.returncode, wanted, result.stderr)
                 self.assertTrue((ci / "verification.tar.gz").is_file())
                 self.assertEqual((ci / "verification/REVIEW_REQUIRED.txt").exists(), wanted == 0)
