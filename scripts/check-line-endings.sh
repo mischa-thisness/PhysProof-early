@@ -19,7 +19,8 @@ offenders=$(git ls-files --eol |
         {
             split($1, f, /[ \t]+/)
             path = $2
-            if (path ~ /\.(sh|lean|py|json)$/ || path ~ /(^|\/)Makefile$/ ||
+            if (f[3] ~ /^attr\/-text/) next
+            if (path ~/\.(sh|lean|py|json)$/ || path ~ /(^|\/)Makefile$/ ||
                 path == "lean-toolchain" || path ~ /^\.githooks\//) {
                 if (f[1] ~ /crlf|mixed/ || f[2] ~ /crlf|mixed/) print f[1] " " f[2] "  " path
             }
