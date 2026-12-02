@@ -60,12 +60,30 @@ jobs:
         run: bash scripts/check-line-endings.sh
 
       # The pre-commit hook is opt-in, so CI enforces the size guard on the
-      # files this change adds (HEAD^1..HEAD: the whole PR for a pull_request
-      # merge commit, the last commit for a push) and that every path in
+      # files this change adds and that every path in
       # data/removed-evidence-manifest.json still has its identical kept copy.
+      # Range: HEAD^1..HEAD is the whole PR for a pull_request merge commit.
+      # A push can carry several commits, so it is checked against the
+      # pushed-over tip (github.event.before), fetched at depth 1 with the
+      # read-only job token for this step only; if that tip cannot be fetched
+      # (force push) the step warns and falls back to the last commit.
       - name: Repository-size guard
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          TOKEN: ${{ github.token }}
         run: |
-          python3 scripts/check-repo-size.py --range HEAD^1..HEAD
+          range="HEAD^1..HEAD"
+          if [ "$EVENT_NAME" = push ] && [ -n "$BEFORE" ] && [ -n "${BEFORE//0/}" ]; then
+            auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+            if git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+                fetch --no-tags --depth=1 origin "$BEFORE"; then
+              range="$BEFORE..HEAD"
+            else
+              echo "::warning::push base $BEFORE could not be fetched; checking HEAD^1..HEAD only"
+            fi
+          fi
+          python3 scripts/check-repo-size.py --range "$range"
           python3 scripts/evidence-dedupe.py --verify
 
       - name: Bound-widening gate self-test
