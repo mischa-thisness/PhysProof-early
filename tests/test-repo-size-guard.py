@@ -80,6 +80,32 @@ class Staged(unittest.TestCase):
         self.git("mv", "META/old/full-build.log", "META/moved/full-build.log")
         self.assertEqual(self.run_guard().returncode, 0)
 
+    def test_moving_bulk_into_archive_is_an_addition(self):
+        self.write("docs/full-build.log", b"x\n" * 40)
+        self.git("add", "-A")
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                 "commit", "-q", "-m", "outside")
+        (self.repo / "META/moved").mkdir(parents=True)
+        self.git("mv", "docs/full-build.log", "META/moved/full-build.log")
+        result = self.run_guard()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("META/moved/full-build.log", result.stderr)
+
+    def test_growth_past_limit_blocked(self):
+        self.write("META/old/notes.md", b"small\n")
+        self.git("add", "-A")
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                 "commit", "-q", "-m", "small")
+        self.write("META/old/notes.md", b"0" * (MIB + 1))
+        self.git("add", "-A")
+        result = self.run_guard()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("grew past 1 MiB", result.stderr)
+
+    def test_lowercase_archive_dir_blocked(self):
+        self.assertIsNotNone(guard.violation("meta/new/full-build.log", 1))
+        self.assertIsNotNone(guard.violation("Journal/big.json", MIB + 1))
+
     def test_new_log_and_large_file_blocked(self):
         self.write("META/new/full-build.log", b"x\n")
         self.write("JOURNAL/huge.json", b"0" * (MIB + 1))
