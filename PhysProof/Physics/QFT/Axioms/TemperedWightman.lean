@@ -57,6 +57,10 @@ From `TemperedWightmanEnhancement`, we prove in pure kernel:
   `schwartzUnitBump`, `isNonGaussian`, and the honest 1D scope boundary
   `¬ meanFieldWightmanTheory.isNontrivial` (since any finite-dimensional unitary representation of
   `PoincareCover` with unique vacuum has `dim H ≤ 1`, where every vector lies in `ℂ ∙ Ω`).
+- and the weak-W4 witness `squaredMeanFieldWightmanTheory` (`fieldMap () f = (∫ f)² • id`), a
+  `WightmanTheory` whose field is not additive in `f`
+  (`squaredMeanFieldWightmanTheory_fieldMap_not_additive`) and so admits no enhancement
+  (`squaredMeanFieldWightmanTheory_not_tempered`): bare `WightmanTheory` does not encode W4.
 -/
 
 set_option autoImplicit false
@@ -657,6 +661,66 @@ theorem temperedWightman_nonzero_inhabited :
       rw [meanFieldWightmanTheory_twoPoint_unitBump]
       exact one_ne_zero⟩⟩
 
+/-! ## 3C. `WightmanTheory` Alone Does Not Make `fieldMap` Additive in the Test Function -/
+
+/-- **Weak-W4 witness:** a `WightmanTheory Unit ℂ` whose smeared field is the c-number
+`(∫ f)² • id`. Every field of `WightmanTheory` holds (covariance by
+`schwartzIntegral_poincareActTestFn`, locality because scalars commute), yet the field is
+neither additive nor homogeneous in `f`. It exists to pin in the kernel that the W4 linearity
+and temperedness clauses are not fields of `WightmanTheory`; they are supplied by
+`TemperedWightmanEnhancement`, which this model does not admit. -/
+def squaredMeanFieldWightmanTheory : WightmanTheory Unit ℂ :=
+  { vacuumWightmanTheory with
+    fieldMap := fun _ f => ((schwartzIntegral f ^ 2 : ℝ) : ℂ) • LinearMap.id
+    covariance := fun g _ f x => by
+      simp only [vacuumWightmanTheory, Finset.univ_unique, Finset.sum_singleton, one_smul,
+        schwartzIntegral_poincareActTestFn]
+      rfl
+    locality := fun _ _ f g _ ψ => by
+      ext
+      simp only [LinearMap.smul_apply, LinearMap.id_apply, Submodule.coe_smul, smul_eq_mul]
+      exact mul_left_comm ((schwartzIntegral f ^ 2 : ℝ) : ℂ) ((schwartzIntegral g ^ 2 : ℝ) : ℂ)
+        (ψ : ℂ) }
+
+@[simp]
+theorem squaredMeanFieldWightmanTheory_fieldMap_apply (α : Unit) (f : SchwartzSpace4)
+    (ψ : squaredMeanFieldWightmanTheory.commonDomain) :
+    (squaredMeanFieldWightmanTheory.fieldMap α f ψ : ℂ) =
+      ((schwartzIntegral f ^ 2 : ℝ) : ℂ) * (ψ : ℂ) := rfl
+
+/-- **`WightmanTheory.fieldMap` need not be additive in the test function.** At
+`f = g = schwartzUnitBump` the squared mean field gives `(1 + 1)² = 4` on the left and
+`1² + 1² = 2` on the right. Consequently a statement of the form "there exists a
+`WightmanTheory` with property P" does not by itself assert Streater–Wightman's W4
+(operator-valued tempered distributions); pair the theory with a
+`TemperedWightmanEnhancement` for that. -/
+theorem squaredMeanFieldWightmanTheory_fieldMap_not_additive :
+    squaredMeanFieldWightmanTheory.fieldMap () (schwartzUnitBump + schwartzUnitBump) ≠
+      squaredMeanFieldWightmanTheory.fieldMap () schwartzUnitBump +
+        squaredMeanFieldWightmanTheory.fieldMap () schwartzUnitBump := by
+  intro h
+  have h1 := congrArg
+    (fun T : squaredMeanFieldWightmanTheory.commonDomain →ₗ[ℂ]
+        squaredMeanFieldWightmanTheory.commonDomain =>
+      ((T ⟨1, Submodule.mem_top⟩ : squaredMeanFieldWightmanTheory.commonDomain) : ℂ)) h
+  simp only [LinearMap.add_apply, Submodule.coe_add,
+    squaredMeanFieldWightmanTheory_fieldMap_apply, map_add, schwartzIntegral_unitBump] at h1
+  norm_num at h1
+
+/-- Existential form of `squaredMeanFieldWightmanTheory_fieldMap_not_additive`. -/
+theorem wightmanTheory_fieldMap_not_additive_in_test :
+    ∃ (qft : WightmanTheory Unit ℂ) (f g : SchwartzSpace4),
+      qft.fieldMap () (f + g) ≠ qft.fieldMap () f + qft.fieldMap () g :=
+  ⟨squaredMeanFieldWightmanTheory, schwartzUnitBump, schwartzUnitBump,
+    squaredMeanFieldWightmanTheory_fieldMap_not_additive⟩
+
+/-- No `TemperedWightmanEnhancement` exists on `squaredMeanFieldWightmanTheory`: an enhancement
+forces additivity in the test function (`TemperedWightmanEnhancement.fieldMap_test_add`). -/
+theorem squaredMeanFieldWightmanTheory_not_tempered :
+    IsEmpty (TemperedWightmanEnhancement squaredMeanFieldWightmanTheory) :=
+  ⟨fun enh => squaredMeanFieldWightmanTheory_fieldMap_not_additive
+    (enh.fieldMap_test_add () schwartzUnitBump schwartzUnitBump)⟩
+
 /-! ## 4. Inline `#check` and Concrete `example` Instantiations -/
 
 #check @TemperedWightmanEnhancement
@@ -728,6 +792,10 @@ assert_no_sorry meanFieldWightmanTheory_isNonGaussian
 assert_no_sorry not_isNontrivial_meanFieldWightmanTheory
 assert_no_sorry temperedWightman_inhabited
 assert_no_sorry temperedWightman_nonzero_inhabited
+assert_no_sorry squaredMeanFieldWightmanTheory
+assert_no_sorry squaredMeanFieldWightmanTheory_fieldMap_not_additive
+assert_no_sorry wightmanTheory_fieldMap_not_additive_in_test
+assert_no_sorry squaredMeanFieldWightmanTheory_not_tempered
 
 assert_pure_kernel TemperedWightmanEnhancement
 assert_pure_kernel TemperedWightmanEnhancement.fieldMap_add
@@ -755,5 +823,9 @@ assert_pure_kernel meanFieldWightmanTheory_isNonGaussian
 assert_pure_kernel not_isNontrivial_meanFieldWightmanTheory
 assert_pure_kernel temperedWightman_inhabited
 assert_pure_kernel temperedWightman_nonzero_inhabited
+assert_pure_kernel squaredMeanFieldWightmanTheory
+assert_pure_kernel squaredMeanFieldWightmanTheory_fieldMap_not_additive
+assert_pure_kernel wightmanTheory_fieldMap_not_additive_in_test
+assert_pure_kernel squaredMeanFieldWightmanTheory_not_tempered
 
 end PhysProof.Physics.QFT.Axioms
