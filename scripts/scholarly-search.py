@@ -624,9 +624,18 @@ def _safe_extract_tar(
             raise ArchiveLimitError(f"archive expands to more than {max_total_bytes} bytes")
         src = tf.extractfile(member)
         if src is not None:
-            target.parent.mkdir(parents=True, exist_ok=True)
+            # A member whose path collides with an earlier file or directory
+            # ("f" then "f/g", or "d/" then "d") is skipped, not a crash.
+            try:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                dst = open(target, "wb")
+            except (FileExistsError, NotADirectoryError, IsADirectoryError):
+                src.close()
+                skipped.append(name)
+                member = tf.next()
+                continue
             written = 0
-            with src, open(target, "wb") as dst:
+            with src, dst:
                 while True:
                     chunk = src.read(_TAR_COPY_CHUNK)
                     if not chunk:
@@ -2364,6 +2373,9 @@ def _run_self_test() -> int:
         assert got == ["main.tex", "sub/a.bib"], got
         assert set(skipped) == {"../src-evil/x", "../../abs", "link"}, skipped
         assert not (base / "src-evil").exists(), "sibling-prefix member escaped out_dir"
+        with _tar([("f", b"1"), ("f/g", b"2")]) as tf:
+            got, skipped = _safe_extract_tar(tf, base / "collide")
+        assert (got, skipped) == (["f"], ["f/g"]), (got, skipped)
         for limits, entries in (
             ({"max_members": 2}, [("a", b"1"), ("b", b"2"), ("c", b"3")]),
             ({"max_member_bytes": 4}, [("a", b"12345")]),
