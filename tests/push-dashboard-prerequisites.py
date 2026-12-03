@@ -61,6 +61,7 @@ class SyncPrerequisites(unittest.TestCase):
                 Path('PhysProof').mkdir()
                 Path('scripts').mkdir()
                 shutil.copy(ROOT / 'scripts/_build_status.py', 'scripts/_build_status.py')
+                shutil.copy(ROOT / 'scripts/_lean_sources.py', 'scripts/_lean_sources.py')
                 inputs = ['PhysProof/Example.lean', 'PhysProof.lean', 'lakefile.lean',
                           'lakefile.toml', 'lean-toolchain', 'lake-manifest.json']
                 for name in inputs:

@@ -193,9 +193,17 @@ if sys.argv[3] == "bundled":
         record(["toolchain_import", str(path), metadata(path)])
 if not Path("lean-toolchain").is_file() or not sys.argv[2].strip() or sys.argv[2] == "unknown":
     raise FileNotFoundError("Cannot fingerprint missing or empty lean-toolchain")
+# Vendored sources are compiled into the package and replayed with it; their
+# roots come from the shared list scripts/_lean_sources.py.
+import importlib.util
+_spec = importlib.util.spec_from_file_location("_lean_sources", Path(sys.argv[6]) / "_lean_sources.py")
+_lean_sources = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_lean_sources)
 for path in [Path("lean-toolchain"), Path("lakefile.toml"), Path("lake-manifest.json"),
              Path(sys.argv[6]) / "envcheck.sh", Path(sys.argv[6]) / "EnvcheckCoverage.lean",
-             Path("PhysProof.lean"), *sorted(Path("PhysProof").rglob("*.lean"))]:
+             Path(sys.argv[6]) / "_lean_sources.py",
+             Path("PhysProof.lean"), *sorted(Path("PhysProof").rglob("*.lean")),
+             *(p.relative_to(Path.cwd().resolve()) for p in _lean_sources.vendored_sources(Path.cwd().resolve()))]:
     if path.is_file():
         record(["input", str(path), file_hash(path)])
 for root, content in [(Path(".lake/build/lib/lean"), True), (Path(".lake/packages"), False)]:
@@ -265,8 +273,11 @@ payload = {
             "lake-manifest.json",
             "scripts/envcheck.sh",
             "scripts/EnvcheckCoverage.lean",
+            "scripts/_lean_sources.py",
             "PhysProof.lean",
             "PhysProof/**/*.lean",
+            "vendor/lean-quantuminfo/ClassicalInfo/**/*.lean",
+            "vendor/lean-quantuminfo/QuantumInfo/**/*.lean",
         ],
         "read_only": True,
         "strict_multi_kernel_certification": False,
@@ -467,7 +478,9 @@ fi
 echo "Replaying PhysProof environment through $CHECKER_MODE kernel checker (timeout ${ENVCHECK_TIMEOUT}s)..." >&2
 
 # lean4checker checks all .olean files in the search path
-# We point it at PhysProof modules specifically
+# We point it at PhysProof modules specifically. The bundled mode below also
+# replays the vendored ClassicalInfo/QuantumInfo modules that were compiled
+# (scripts/_lean_sources.py), reported separately in the coverage receipt.
 REPLAY_EXIT=0
 # s711: the olean layout moved to .lake/build/lib/lean and the checker's
 # --search-path handling changed — the old invocation failed with 'Could not
@@ -523,6 +536,26 @@ for source in [Path("PhysProof.lean"), *Path("PhysProof").rglob("*.lean")]:
         raise SystemExit(f"error: missing compiled project module {module}; build before replay")
     if source.exists() and source.stat().st_mtime_ns > modules[module].stat().st_mtime_ns:
         raise SystemExit(f"error: source newer than compiled module {module}; build before replay")
+# Vendored modules (shared source-root list). Lake compiles only those in the
+# import closure, so a vendored source without an artifact is skipped; one that
+# IS imported but missing fails the import check below. Artifacts without a
+# source (left over from a deleted file) are not replayed.
+import importlib.util
+_spec = importlib.util.spec_from_file_location("_lean_sources", Path(helper).resolve().parent / "_lean_sources.py")
+_lean_sources = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_lean_sources)
+cwd = Path.cwd().resolve()
+vendored_modules = []
+for source in _lean_sources.vendored_sources(cwd):
+    module = _lean_sources.module_name(cwd, source)
+    artifact = root.joinpath(*module.split(".")).with_suffix(".olean")
+    if not artifact.is_file():
+        continue
+    if source.stat().st_mtime_ns > artifact.stat().st_mtime_ns:
+        raise SystemExit(f"error: source newer than compiled vendored module {module}; build before replay")
+    modules[module] = artifact
+    vendored_modules.append(module)
+vendored_modules.sort()
 module_list = Path(".lake/envcheck-modules.txt")
 module_list_text = "".join(name + "\n" for name in sorted(modules))
 module_list.write_text(module_list_text)
@@ -570,7 +603,7 @@ for row in headers:
     imports = row["imports"]
     if not isinstance(imports, list) or not all(isinstance(i, str) for i in imports):
         raise SystemExit(f"error: invalid imports for {name}")
-    missing = [i for i in imports if (i == "PhysProof" or i.startswith("PhysProof.")) and i not in modules]
+    missing = [i for i in imports if _lean_sources.classify_module(i) is not None and i not in modules]
     if missing:
         raise SystemExit(f"error: missing project import artifacts: {missing}")
     graph[name] = set(imports) & modules.keys()
@@ -582,6 +615,8 @@ receipt = {"schema_version": 1, "mode": "bundled-project-module-replay",
            "input_fingerprint": input_fingerprint, "modules": sorted(modules),
            "module_list_sha256": module_list_hash, "actions": ["headers", "replay"],
            "covered_module_count": len(modules), "compiled_imports": all_imports,
+           "vendored_modules": vendored_modules,
+           "project_module_count": len(modules) - len(vendored_modules),
            "module_parts": module_parts, "checker_libraries": checker_libraries,
            "completed_modules": [], "completed": False, "workers": workers,
            "timeout_seconds": timeout_seconds,
@@ -590,14 +625,15 @@ receipt = {"schema_version": 1, "mode": "bundled-project-module-replay",
            "checker_entrypoint": "LeanChecker.replayFromImports",
            "adapter_path": str(Path(helper).resolve()),
            "adapter_sha256": hashlib.sha256(Path(helper).read_bytes()).hexdigest(),
-           "claim": "Safe non-partial project declarations replayed against trusted imported environments; "
+           "claim": "Safe non-partial project and compiled vendored declarations replayed against trusted imported environments; "
                     "unsafe/partial constants skipped; project/native axioms permitted; "
                     "not strict multi-kernel certification"}
 receipt_path = Path(".lake/envcheck-coverage.json")
 def save():
     receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
 save()
-print(f"Coverage: {len(modules)} modules selected for project replay ({workers} worker(s))", flush=True)
+print(f"Coverage: {len(modules)} modules selected for project replay "
+      f"({len(modules) - len(vendored_modules)} project + {len(vendored_modules)} vendored; {workers} worker(s))", flush=True)
 replayed = invoke_helper("replay")
 if replayed != [{"replayed": name} for name in sorted(modules)]:
     raise SystemExit("error: replay acknowledgements did not match the exact module census")

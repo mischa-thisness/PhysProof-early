@@ -215,7 +215,7 @@ class BuildInputsNewerThan(unittest.TestCase):
 
 # ── 2. _session-lib.sh check_lean_changes (end-session derive_build_status) ─
 class SessionLibCheckLeanChanges(PerInputKind, unittest.TestCase):
-    scripts = ("_session-lib.sh", "_build_status.py")
+    scripts = ("_session-lib.sh", "_build_status.py", "_lean_sources.py")
 
     def changed(self, tree):
         return tree.bash(". scripts/_session-lib.sh; check_lean_changes .build-clean-stamp").returncode == 0
@@ -238,7 +238,7 @@ class SessionLibCheckLeanChanges(PerInputKind, unittest.TestCase):
 
 # ── 3. start-session.sh build cache ────────────────────────────────────────
 class StartSessionBuildCache(PerInputKind, unittest.TestCase):
-    scripts = ("_session-lib.sh", "_build_status.py")
+    scripts = ("_session-lib.sh", "_build_status.py", "_lean_sources.py")
 
     @classmethod
     def setUpClass(cls):
@@ -269,7 +269,7 @@ class StartSessionBuildCache(PerInputKind, unittest.TestCase):
 
 # ── 4. closeout-build-guard.sh, the whole script ───────────────────────────
 class CloseoutBuildGuard(PerInputKind, unittest.TestCase):
-    scripts = ("closeout-build-guard.sh", "_build_status.py")
+    scripts = ("closeout-build-guard.sh", "_build_status.py", "_lean_sources.py")
     repo = True
 
     def guard(self, tree, strict=False):
@@ -305,7 +305,7 @@ class CloseoutBuildGuard(PerInputKind, unittest.TestCase):
 
 # ── 4b. doc-freshness-guard.sh, the whole script with stubbed doc tools ────
 class DocFreshnessGuard(PerInputKind, unittest.TestCase):
-    scripts = ("doc-freshness-guard.sh", "_build_status.py")
+    scripts = ("doc-freshness-guard.sh", "_build_status.py", "_lean_sources.py")
     repo = True
 
     def make_tree(self, tmp):

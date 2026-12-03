@@ -41,9 +41,16 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+LEAN_SOURCES = module('_lean_sources', 'scripts/_lean_sources.py')
+
+
 def build_inputs(root):
+    # Project and vendored sources from the shared list (scripts/_lean_sources.py),
+    # so an edit to vendor/*.lean invalidates the receipt like any PhysProof edit.
     config = 'lakefile.lean' if (root / 'lakefile.lean').exists() else 'lakefile.toml'
-    return sorted(root.glob('PhysProof/**/*.lean')) + [root / p for p in
+    sources = [p for p in LEAN_SOURCES.project_sources(root) + LEAN_SOURCES.vendored_sources(root)
+               if p.parent != root]
+    return sources + [root / p for p in
         ['PhysProof.lean', config, 'lake-manifest.json', 'lean-toolchain']]
 
 
