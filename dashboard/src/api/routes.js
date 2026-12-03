@@ -341,7 +341,7 @@ var cachedHeaders = {
 // pruned on each check, and empty buckets are evicted so _rateBuckets stays bounded.
 var _rateBuckets = new Map();
 var _rateLastSweep = 0;
-function checkRateLimit(endpoint, request, respHeaders) {
+function checkRateLimit(endpoint, request, respHeaders, max = 120) {
   var now = Date.now();
   var cutoff = now - 60000;
   if (now - _rateLastSweep >= 60000 || _rateBuckets.size > 512) {
@@ -362,7 +362,7 @@ function checkRateLimit(endpoint, request, respHeaders) {
     if (_rateBuckets.size >= 2048) _rateBuckets.delete(_rateBuckets.keys().next().value);
     _rateBuckets.set(key, bucket);
   }
-  if (bucket.length >= 120) {
+  if (bucket.length >= max) {
     return Response.json({ error: "Rate limit exceeded" }, { status: 429, headers: respHeaders || apiHeaders });
   }
   bucket.push(now);
@@ -1646,7 +1646,11 @@ export async function handleApiRequest(request, env, path, url) {
 
       // === Analytics ===
 
-      if (path === "/api/analytics") return analyticsResponse(url, env, apiHeaders);
+      // Unauthenticated, so cache misses (which query Cloudflare's GraphQL API
+      // and write KV) are limited to 10 a minute per client address.
+      if (path === "/api/analytics") {
+        return analyticsResponse(url, env, apiHeaders, { limit: () => checkRateLimit("/api/analytics:miss", request, apiHeaders, 10) });
+      }
 
       // === RSS Feed ===
 

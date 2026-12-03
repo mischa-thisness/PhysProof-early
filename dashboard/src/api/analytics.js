@@ -93,23 +93,42 @@ async function optionalDataset(env, view) {
   const row=data.rows?.[0];
   return {status:row?'available':'no_samples',dataset,range,metrics:candidates.map(([name,field,unit,total])=>({name,unit,value:row?.sum?.[total]>0 && typeof row?.quantiles?.[field]==='number' && row.quantiles[field]>=0 ? row.quantiles[field]/(unit==='ms'?1000:1) : null,eligible:row?.sum?.[total]??null})),devices:normalizeVitals(data.devices||[],candidates),paths:normalizeVitals(data.paths||[],candidates),sample_count:row?.count??null,scope:'Eligible performance events. Missing browser APIs and blocked beacons are absent; per-metric eligible counts are reported separately.'};
 }
-export async function analyticsResponse(url, env, headers) {
-  const requested=parseInt(url.searchParams.get('days'),10);
-  const days=Math.max(1,Math.min(90,Number.isFinite(requested)?requested:7));
-  const bots=url.searchParams.get('bots')==='1';
-  const view=['experience','service'].includes(url.searchParams.get('view'))?url.searchParams.get('view'):'reach';
+// The only parameter values the Analytics view sends. Anything else is a 400,
+// so the cache has 3 x 2 x 3 = 18 keys, not hundreds a script could cycle.
+export const ANALYTICS_DAYS=[7,30,90];
+export const ANALYTICS_VIEWS=['reach','experience','service'];
+const FRESH_MS=300000, FAILURE_MS=60000;
+// options.limit: called only before an upstream query (a cache miss); a
+// Response it returns (429) is sent instead.
+export async function analyticsResponse(url, env, headers, options={}) {
+  const daysParam=url.searchParams.get('days'), viewParam=url.searchParams.get('view'), botsParam=url.searchParams.get('bots');
+  const days=daysParam===null?7:Number(daysParam);
+  if(!ANALYTICS_DAYS.includes(days)) return Response.json({error:'days must be one of '+ANALYTICS_DAYS.join(', ')},{status:400,headers});
+  const view=viewParam===null?'reach':viewParam;
+  if(!ANALYTICS_VIEWS.includes(view)) return Response.json({error:'view must be one of '+ANALYTICS_VIEWS.join(', ')},{status:400,headers});
+  if(botsParam!==null&&botsParam!=='0'&&botsParam!=='1') return Response.json({error:'bots must be 0 or 1'},{status:400,headers});
+  const bots=botsParam==='1';
   const cacheKey=`analytics-v2-${view}-${days}-${bots}`;
   const cached=await env.PHYSPROOF.get(cacheKey,'json');
-  if(cached&&Date.now()-Date.parse(cached.fetched_at)<300000) return Response.json(cached,{headers});
+  // A failed upstream answer is cached for a minute too, so a failing
+  // dataset is not re-queried on every request.
+  if(cached&&Date.now()-Date.parse(cached.fetched_at)<(cached.upstream_failed?FAILURE_MS:FRESH_MS)) {
+    if(cached.upstream_failed) return Response.json({status:'unavailable',error:cached.error},{status:502,headers});
+    return Response.json(cached,{headers});
+  }
   if(!env.CF_ANALYTICS_TOKEN||!env.CF_ACCOUNT_TAG||!env.CF_SITE_TAG) return Response.json({error:'Analytics not configured',status:'unavailable'},{status:503,headers});
+  if(typeof options.limit==='function') { const limited=options.limit(); if(limited) return limited; }
   try {
     let result;
     try {result=view==='reach'?await reach(env,days,bots,url.hostname):await optionalDataset(env,view);} catch(error) {
       if(view==='reach') throw error;
       result={status:'unavailable',reason:error.message};
     }
-    result.view=view; result.fetched_at=new Date().toISOString();
+    result.view=view; result.fetched_at=new Date(Date.now()).toISOString();
     await env.PHYSPROOF.put(cacheKey,JSON.stringify(result),{expirationTtl:600});
     return Response.json(result,{headers});
-  } catch(error) {return Response.json({status:'unavailable',error:error.message},{status:502,headers});}
+  } catch(error) {
+    try {await env.PHYSPROOF.put(cacheKey,JSON.stringify({upstream_failed:true,error:error.message,view,fetched_at:new Date(Date.now()).toISOString()}),{expirationTtl:60});} catch {/* the 502 still goes out */}
+    return Response.json({status:'unavailable',error:error.message},{status:502,headers});
+  }
 }

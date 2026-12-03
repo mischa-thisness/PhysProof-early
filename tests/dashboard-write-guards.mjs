@@ -171,4 +171,49 @@ try {
 assert.ok(!/["'`]\/api\/data\/|handleDataRequest/.test(ROUTES_SRC.replace(/\/\/.*$/gm, '')), 'the router no longer dispatches /api/data/');
 ok('/api/data/* answers the normal 404 and touches neither KV nor the network');
 
+// 5. /api/analytics is public, so its upstream queries are bounded: only
+// days 7/30/90, bots 0/1 and the three views are accepted (400 otherwise,
+// before KV or the network), a failed upstream answer is cached for a
+// minute, and cache misses are limited to 10 a minute per address.
+{
+  const aEnv = { ...env, CF_ANALYTICS_TOKEN: 'test', CF_ACCOUNT_TAG: 'test', CF_SITE_TAG: 'test', PHYSPROOF: kv() };
+  const realFetch = globalThis.fetch;
+  const realNow = Date.now;
+  let now = realNow() + 3600000;
+  Date.now = () => now;
+  let upstream = 0;
+  globalThis.fetch = async () => { upstream++; return Response.json({ data: { viewer: { accounts: [] } } }); };
+  try {
+    for (const q of ['days=1', 'days=89', 'days=abc', 'days=30&view=other', 'days=30&bots=2']) {
+      ops.length = 0;
+      r = await request('/api/analytics?' + q, { method: 'GET', key: null, target: aEnv });
+      assert.equal(r.status, 400, q);
+      assert.equal(ops.length, 0, q + ' touches no KV');
+    }
+    assert.equal(upstream, 0, 'refused parameters never reach Cloudflare');
+    r = await request('/api/analytics?days=30', { method: 'GET', key: null, target: aEnv });
+    assert.equal(r.status, 502);
+    const after = upstream;
+    r = await request('/api/analytics?days=30', { method: 'GET', key: null, target: aEnv });
+    assert.equal(r.status, 502, 'the cached failure is served');
+    assert.equal(upstream, after, 'a failed answer is not re-queried within a minute');
+    now += 60001;
+    await request('/api/analytics?days=30', { method: 'GET', key: null, target: aEnv });
+    assert.ok(upstream > after, 'and is retried after it');
+    now += 120000;
+    const misses = ['reach', 'experience', 'service'].flatMap(v => [7, 30, 90].flatMap(d => ['0', '1'].map(b => 'days=' + d + '&view=' + v + '&bots=' + b)));
+    assert.equal(misses.length, 18);
+    const statuses = [];
+    for (const q of misses.slice(0, 11)) statuses.push((await request('/api/analytics?' + q, { method: 'GET', key: null, target: aEnv })).status);
+    assert.ok(statuses.slice(0, 10).every(s => s !== 429), 'ten misses a minute are allowed');
+    assert.equal(statuses[10], 429, 'the eleventh miss in a minute is limited');
+    r = await request('/api/analytics?days=30', { method: 'GET', key: null, target: aEnv });
+    assert.notEqual(r.status, 429, 'a cached answer is still served to a limited address');
+  } finally {
+    globalThis.fetch = realFetch;
+    Date.now = realNow;
+  }
+}
+ok('/api/analytics accepts a fixed parameter set, caches failures and limits cache misses');
+
 console.log('PASS dashboard write guards: ' + passed + ' cases');
