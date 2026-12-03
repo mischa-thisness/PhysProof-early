@@ -32,15 +32,42 @@ fi
 DB_OUT="${SORRY_DB_OUT:-.sorry-db}"
 DB_IN="${SORRY_DB_IN:-$DB_OUT}"
 
-echo "Scanning $LEAN_DIR/ for sorry's..."
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-python3 - "$LEAN_DIR" "$DB_OUT" "$DB_IN" << 'PYEOF'
+echo "Scanning $LEAN_DIR/ (and vendored sources, counted separately) for sorry's..."
+
+python3 - "$LEAN_DIR" "$DB_OUT" "$DB_IN" "$SCRIPT_DIR" << 'PYEOF'
 import json, re, os, sys, glob
+import importlib.util
 from datetime import datetime
 
 lean_dir = sys.argv[1]
 db_file = sys.argv[2]
 db_in_file = sys.argv[3] if len(sys.argv) > 3 else db_file
+script_dir = sys.argv[4] if len(sys.argv) > 4 else 'scripts'
+
+# Vendored Lean sources (vendor/lean-quantuminfo) are compiled into the package
+# and imported by the root module, so their sorry/axiom tokens belong to the
+# trusted base. They are scanned with the same tokenizer but reported ONLY in
+# stats.vendored: they never become .sorry-db entries, never feed the project's
+# open/done/total headline, and never touch done-provenance. The root list
+# comes from scripts/_lean_sources.py, the one source-root list (COR-9).
+_ls_spec = importlib.util.spec_from_file_location(
+    '_lean_sources', os.path.join(script_dir, '_lean_sources.py'))
+_lean_sources = importlib.util.module_from_spec(_ls_spec)
+_ls_spec.loader.exec_module(_lean_sources)
+vendored_files = []
+for _vd in _lean_sources.vendored_dirs():
+    vendored_files += sorted(glob.glob(os.path.join(_vd, '**/*.lean'), recursive=True))
+vendored_set = set(vendored_files)
+vendored_bucket = {
+    'roots': list(_lean_sources.vendored_dirs()),
+    'files_scanned': len(vendored_files),
+    'files_with_sorry': 0,
+    'sorry_tokens': 0,
+    'axioms': [],
+    'by_file': {},
+}
 
 # ── @dashboard block parser ──
 DASHBOARD_RE = re.compile(r'/- @dashboard\s*\n(.*?)-/', re.DOTALL)
@@ -234,8 +261,14 @@ def _strip_string_literals(src: str) -> str:
     return _STRING_LITERAL_RE.sub('""', src)
 
 
-for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True)):
-    with open(filepath) as f:
+_VENDORED_AXIOM_NAME_RE = re.compile(
+    r'^[ \t]*(?:@\[[^\]]*\][ \t]*)*'
+    r'(?:(?:private|protected|unsafe|partial|noncomputable|scoped|local)[ \t]+)*axiom\s+(\S+)',
+    re.MULTILINE)
+
+for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True)) + vendored_files:
+    is_vendored = filepath in vendored_set
+    with open(filepath, encoding='utf-8') as f:
         lines = f.readlines()
         content = ''.join(lines)
     # Declarations must be scanned against comment-stripped content so that
@@ -243,8 +276,17 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
     # is not mistaken for a Lean declaration.
     scan_content = _strip_block_comments(content)
 
-    # Extract @dashboard metadata blocks
-    file_nodes = extract_dashboard_nodes(filepath, content)
+    if is_vendored:
+        # Blank string literals in place (newlines kept) so line numbers hold.
+        _vstripped = _STRING_LITERAL_RE.sub(
+            lambda _s: re.sub(r'[^\n]', ' ', _s.group(0)), scan_content)
+        for _m in _VENDORED_AXIOM_NAME_RE.finditer(_vstripped):
+            vendored_bucket['axioms'].append({
+                'name': _m.group(1), 'file': filepath.replace(os.sep, '/'),
+                'line': _vstripped[:_m.start()].count('\n') + 1})
+
+    # Extract @dashboard metadata blocks (project sources only)
+    file_nodes = [] if is_vendored else extract_dashboard_nodes(filepath, content)
     all_nodes.extend(file_nodes)
 
     # Count axiom declarations in this file
@@ -367,6 +409,12 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
                 sorry_lines.append(i)
 
     if not sorry_lines:
+        continue
+
+    if is_vendored:
+        vendored_bucket['files_with_sorry'] += 1
+        vendored_bucket['sorry_tokens'] += len(sorry_lines)
+        vendored_bucket['by_file'][filepath.replace(os.sep, '/')] = len(sorry_lines)
         continue
 
     # Group sorry lines by enclosing declaration
@@ -868,6 +916,8 @@ db = {
         'permanent': len(permanent_entries),
         'in_progress': len([s for s in entries if s['status'] == 'in-progress']),
         'phases': phase_stats,
+        # Vendored sources: separate bucket, NOT part of any number above.
+        'vendored': vendored_bucket,
     },
     'sorrys': entries,
     'nodes': all_nodes
@@ -930,6 +980,10 @@ except (json.JSONDecodeError, ValueError) as e:
 print(f"Sorry database updated: {len(open_entries)} open, {total_sorry_tokens} sorry tokens, {done_present_count} done (present proofs; {len(genuine_done_entries)} historical), {len(vacuous_entries)} vacuous, {len(all_nodes)} dashboard nodes")
 if orphaned_total:
     print(f"  !! {orphaned_total} entries orphaned — file deleted/renamed with open sorrys ({orphaned_now} newly this scan); NOT counted as done")
+print(f"  Vendored (not in the counts above): {vendored_bucket['sorry_tokens']} sorry tokens in "
+      f"{vendored_bucket['files_with_sorry']} of {vendored_bucket['files_scanned']} files, "
+      f"{len(vendored_bucket['axioms'])} axiom(s)"
+      + (f": {', '.join(a['name'] for a in vendored_bucket['axioms'])}" if vendored_bucket['axioms'] else ''))
 if done_missing_file:
     print(f"  !! WARNING: {done_missing_file} 'done' entries reference files that no longer exist — historical record kept as-is, audit manually")
 
