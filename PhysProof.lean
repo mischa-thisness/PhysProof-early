@@ -1957,3 +1957,8 @@ assert_live_axiom_inventory_matches_env
 -- QuantumInfo.Finite.Entanglement → Entropy → Entropy.DPI but are not PhysProof axioms, so
 -- they are kept out of the 91 above and listed in `PhysProof.Axioms.vendoredLiveAxiomItems`.
 assert_vendored_axioms_match_env
+
+-- No PhysProof declaration may rest on the vendored DPI axiom (audit SEC-13/SEC-V1 review).
+-- The README says none does; this makes it a build invariant. An empty list: any PhysProof
+-- carrier fails the build. Vendored carriers (the axiom itself) are not project names.
+assert_axiom_carriers_confined sandwichedRenyiEntropy_DPI_ax to
