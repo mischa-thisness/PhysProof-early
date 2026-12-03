@@ -28,6 +28,7 @@ import VALIDATION_JS from 'validation:client';
 import VALIDATION_HASH from 'validation:hash';
 import { ATLAS_HTML, ATLAS_JS, ATLAS_HASH, ATLAS_SCRIPT_RE, atlasHtmlWithBin } from './atlas/serve.js';
 import ARGON_JS from 'argon:client';
+import SHIKI_LEAN_JS from 'shiki:client';
 import { getArgonShellHtml } from './argon/shell.js';
 import { KV_KEYS as ATLAS_KV_KEYS } from './atlas/data/format.js';
 import { corsHeaders, corsHeadersFor, resolveAllowedOrigin } from './api/cors.js';
@@ -98,6 +99,10 @@ function withSecurityHeaders(headers) {
 
 // ETag for the Argon client bundle, computed once per isolate on first request.
 let argonJsEtag = null;
+// Self-hosted Shiki for the Lean viewer (src/lib/shiki-lean.js). The version
+// in the path is the pinned `shiki` devDependency; client-app.js imports it.
+const SHIKI_LEAN_PATH = '/vendor/shiki-lean-3.4.2.js';
+let shikiLeanEtag = null;
 
 // Same-origin variant: lets the dashboard iframe its own pages (e.g. /glossary)
 // while still blocking cross-origin clickjacking. Used by routes that the
@@ -409,6 +414,18 @@ export default {
         });
         return etagMatches(request.headers.get('If-None-Match'), argonJsEtag)
           ? new Response(null, { status: 304, headers }) : new Response(ARGON_JS, { headers });
+      }
+      if (path === SHIKI_LEAN_PATH) {
+        if (!shikiLeanEtag) {
+          shikiLeanEtag = '"' + SHIKI_LEAN_JS.length.toString(16) + '-' + fnv1aHex(SHIKI_LEAN_JS) + '"';
+        }
+        const headers = withSecurityHeaders({
+          'Content-Type': 'application/javascript; charset=utf-8',
+          'Cache-Control': 'public, max-age=3600, must-revalidate',
+          'ETag': shikiLeanEtag,
+        });
+        return etagMatches(request.headers.get('If-None-Match'), shikiLeanEtag)
+          ? new Response(null, { status: 304, headers }) : new Response(SHIKI_LEAN_JS, { headers });
       }
       const isArgonHost = url.hostname.toLowerCase().startsWith('physproof-argon.');
       if (path === '/argon' || path === '/argon/' || (isArgonHost && (path === '/' || path === '/index.html') && !url.searchParams.has('classic'))) {

@@ -82,6 +82,20 @@ const argon = await build({
   legalComments: 'none',
 });
 const ARGON_JS = argon.outputFiles[0].text;
+// Self-hosted Shiki (lean4 grammar, two themes, JS regex engine) for the Lean
+// viewer, from the pinned `shiki` devDependency; an ES module because the
+// client loads it with a dynamic import().
+const shiki = await build({
+  entryPoints: ['src/lib/shiki-lean.js'],
+  bundle: true,
+  format: 'esm',
+  write: false,
+  charset: 'ascii',
+  target: 'es2022',
+  minify: true,
+  legalComments: 'none',
+});
+const SHIKI_LEAN_JS = shiki.outputFiles[0].text;
 const ARGON_HASH = createHash('sha256').update(ARGON_JS).digest('hex').slice(0, 12);
 mkdirSync('dist/atlas', { recursive: true });
 writeFileSync('dist/atlas/atlas.js', ATLAS_JS);
@@ -102,6 +116,8 @@ const atlasVirtualModules = {
     }));
     b.onResolve({ filter: /^argon:client$/ }, (args) => ({ path: args.path, namespace: 'argon-virtual' }));
     b.onLoad({ filter: /.*/, namespace: 'argon-virtual' }, () => ({ contents: ARGON_JS, loader: 'text' }));
+    b.onResolve({ filter: /^shiki:client$/ }, (args) => ({ path: args.path, namespace: 'shiki-virtual' }));
+    b.onLoad({ filter: /.*/, namespace: 'shiki-virtual' }, () => ({ contents: SHIKI_LEAN_JS, loader: 'text' }));
     b.onResolve({ filter: /^glossary:client$/ }, (args) => ({ path: args.path, namespace: 'glossary-virtual' }));
     b.onLoad({ filter: /.*/, namespace: 'glossary-virtual' }, () => ({ contents: GLOSSARY_JS, loader: 'text' }));
     b.onResolve({ filter: /^validation:(client|hash)$/ }, (args) => ({ path: args.path, namespace: 'validation-virtual' }));
@@ -171,4 +187,5 @@ await build({
 });
 console.log('atlas client: dist/atlas/atlas.js (' + ATLAS_JS.length + ' chars, hash ' + ATLAS_HASH + ')');
 console.log('argon client: dist/argon/argon.js (' + ARGON_JS.length + ' chars, hash ' + ARGON_HASH + ')');
+console.log('shiki (lean4): ' + SHIKI_LEAN_JS.length + ' chars');
 console.log(BUNDLED_ROADMAP ? 'roadmap fallback: ROADMAP.md at ' + (BUNDLED_ROADMAP.revision || 'unknown revision').slice(0, 12) + (BUNDLED_ROADMAP.uncommitted ? ' + uncommitted edits' : '') : 'roadmap fallback: none (ROADMAP.md missing, empty or too large)');

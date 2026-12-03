@@ -690,6 +690,7 @@ test-dashboard:
 	@node tests/heartbeats-summary.mjs
 	@node tests/heartbeat-loading.mjs
 	@node tests/spa-client-regressions.mjs
+	@node tests/shiki-self-hosted.mjs
 	@node tests/lean-refs-resolution.mjs
 	@node tests/dashboard-reader-freshness.mjs
 	@node tests/paper-currentness.mjs
