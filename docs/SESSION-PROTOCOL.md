@@ -412,14 +412,26 @@ The three-act arrangement below is a useful reading structure, not a mandatory h
 
 ### Hooks (`.claude/settings.json`)
 
+The tracked project settings hold only guard hooks that read state and allow
+or block a tool call. They start no process and write no live-feed state.
+`.codex/hooks.json` carries the same guards for Codex.
+
 | Event | Hook | What it does |
 |-------|------|-------------|
-| `SessionStart` | `prune-worktrees.sh` | Inspect adopted hook behavior; preserve claimed/unfinished work and require owner-reviewed cleanup |
+| `SessionStart` | `prune-worktrees.sh` | Read-only worktree inventory; cleanup requires owner review |
 | `PreToolUse` (Task\|Agent) | `enforce-briefing-ingestion.js` | Block subagent launches until briefing ingested + stats emitted |
-| `PostToolUse` (Write\|Edit) | HTML readability check | Verify `.html` files are readable UTF-8 (no syntax validation) |
-| `PostToolUse` (Write\|Edit) | Lean env check | Verify Lean toolchain is accessible after `.lean` edits |
 | `PreToolUse` (Bash) | `sorry-db-guard.sh` | Block `update-sorry.py --status done` unless last `scripts/lake-build.sh` run succeeded recently (≤10m) |
-| `Stop` | `mid-session-checkpoint.sh` | Warn if 2+ hours elapsed with 0 commits/0 emits |
+| `PreToolUse` (Bash) | `plg-emit-guard.sh` | Block a gloss-required `emit.sh` call that carries no `--plg-conf` |
+
+Telemetry and daemon hooks are opt-in per machine. Copy
+`.claude/settings.local.example.json` to `.claude/settings.local.json`
+(gitignored) on the loop host to enable them:
+
+| Event | Hook | What it does |
+|-------|------|-------------|
+| `PostToolUse` (Write\|Edit) | `cognitive-nudge.sh` | Nudge one live-feed emit when a `.lean` file changes and the feed is quiet |
+| `Stop` | `mid-session-checkpoint.sh` | Warn when the live feed has been cognitively quiet |
+| `Stop` | `ensure-daemons.sh` | Restart the metrics daemons through `daemon-watchdog.sh` |
 
 ### Git hooks
 

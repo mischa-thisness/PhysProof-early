@@ -39,6 +39,10 @@ The wrapper holds a file lock at `.lake-build.lock`. Raw `lake build` from two a
 
 The root `.gitattributes` stores and checks out LF everywhere, so bash scripts, hooks, `lean-toolchain` and SHA-bound evidence are byte-identical to a Linux checkout even with Git for Windows' default `core.autocrlf=true`. Run the bash tooling from WSL or Git Bash. A clone made before `.gitattributes` existed may still hold CRLF copies: delete the affected files and `git checkout -- <path>` to rewrite them. `bash scripts/check-line-endings.sh` lists any LF-only file (`*.sh`, `*.lean`, `*.py`, `*.json`, `Makefile`, `lean-toolchain`, `.githooks/*`) that carries CR. Evidence under `META/` is marked `-text` and keeps its committed bytes.
 
+### Opening the repo in an agent IDE runs its hooks
+
+If you trust this folder in Claude Code or Codex, the tracked `.claude/settings.json` and `.codex/hooks.json` run repository scripts from `.claude/hooks/` on session start and before Bash and subagent calls. They are kept to read-only guards (worktree inventory, the sorry-db and live-feed gloss checks, the briefing gate) that start no process. Telemetry and daemon hooks are opt-in through `.claude/settings.local.example.json`; see the hooks table in `docs/SESSION-PROTOCOL.md`. Review changes to `.claude/`, `.codex/`, `.githooks/` and `scripts/` in a pull request before you open that branch in an agent IDE: hook code runs with your permissions. `.github/CODEOWNERS` requires owner review for those paths.
+
 ---
 
 ## Before investing time on a `sorry`

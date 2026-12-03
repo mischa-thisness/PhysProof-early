@@ -536,7 +536,8 @@ watchdog noise, with nothing prompting cognition during work. Since session 614:
 - **Richness feedback:** `emit.sh` pipes every activity event through
   `emission-schema.py`, which prints a hint to stderr when a message is thin.
   The event still sends.
-- **Live nudge:** `.claude/hooks/cognitive-nudge.sh` (PostToolUse on `*.lean`)
+- **Live nudge:** `.claude/hooks/cognitive-nudge.sh` (PostToolUse on `*.lean`,
+  opt-in through `.claude/settings.local.json`, see docs/SESSION-PROTOCOL.md)
   injects one line when a proof file changes and the feed has been quiet for
   over 12 minutes. Tune with `PHYSPROOF_NUDGE_SILENCE_MIN` /
   `PHYSPROOF_NUDGE_RATE_MIN`; disable with `PHYSPROOF_COGNITIVE_NUDGE=0`.
@@ -633,7 +634,7 @@ Example:
 - Emit as soon as an agent completes; each proved sorry gets its own `proved` event with its key insight.
 - Assigned workers use `scripts/emit.sh` with their assigned session and investigation; the emitter routes activity archives to the canonical checkout. Worker worktrees do not need publication credentials, and emitting activity does not authorize publication or global lifecycle commands.
 - **Thinking events** (`THINKING_TYPES` in `scripts/emission-compliance.py`) and **audience events** (`explain`, and `stuck` with a named blocker) make the feed show reasoning rather than status. Emit them when genuine; one real `calibration` is worth ten decorative SVGs.
-- Leave the automatic events alone: `make end` emits `session_end`, and `lake-build.sh` (with the `auto-emit-build.sh` PostToolUse hook) emits build events.
+- Leave the automatic events alone: `make end` emits `session_end`, and `lake-build.sh` emits build events.
 - **Compliance monitoring.** `emission-compliance.py` scores emission at session end: **volume** 45 pts (full credit at 15 events), **thinking** events 25 pts (up to 6), **type diversity** 10 pts, **message richness** 10 pts (events over 120 characters carrying the reasoning) and a figure/SVG 10 pts. Watchdog, auto and decoration events do not count as cognition. Check with `make compliance`; the session briefing shows last session's score and gaps.
 
 ## API Endpoints

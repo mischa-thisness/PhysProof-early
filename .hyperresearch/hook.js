@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * hyperresearch PreToolUse hook — reminds agent to check research base first.
- * Installed by: hyperresearch install
+ * hyperresearch PreToolUse hook — advisory reminder that a local research
+ * base exists. Not wired into the tracked .claude/settings.json: it is an
+ * opt-in for machines that have hyperresearch installed. It never asks the
+ * agent to avoid WebFetch or another permission-gated tool, and it names no
+ * machine-specific path (hyperresearch must be on PATH).
  */
 const fs = require('fs');
 const path = require('path');
-
-const HPR = '/home/mischa/projects/PhysProof/.venv/bin/hyperresearch';
 
 // Check if a .hyperresearch directory exists (vault is initialized)
 function findVault() {
@@ -22,18 +23,9 @@ function findVault() {
 const vault = findVault();
 if (vault) {
     const msg = [
-        'HYPERRESEARCH: A research knowledge base exists in this project.',
-        '',
-        'BEFORE searching the web, check existing research:',
-        '  ' + HPR + ' search "<your query>" -j',
-        '',
-        'DO NOT use WebFetch for source pages. Use hyperresearch fetch instead:',
-        '  ' + HPR + ' fetch "<url>" --tag <topic> -j',
-        'It runs a real headless browser, saves full content + screenshot, and indexes for future sessions.',
-        '',
-        'After fetching, READ the content and FOLLOW LINKS to primary sources. Keep fetching until you have the real sources, not just summaries.',
-        '',
-        'For multiple URLs, use subagents to fetch in parallel.',
+        'hyperresearch: this project has a local research base. If hyperresearch',
+        'is installed, `hyperresearch search "<query>" -j` may already hold the',
+        'source you are looking for. This is advisory only.',
     ].join('\n');
     process.stderr.write(msg + '\n');
 }
