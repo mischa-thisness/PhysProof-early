@@ -12686,10 +12686,15 @@ function openPaper(filePath) {
     })
     .then(function(paperHtml) {
       if (paperHtml === null) return; // 404 → honest source-material fallback already rendered
-      // CRITICAL: sanitize BEFORE KaTeX auto-render (D-07)
-      body.innerHTML = (typeof DOMPurify !== 'undefined')
-        ? DOMPurify.sanitize(paperHtml)
-        : paperHtml;
+      // CRITICAL: sanitize BEFORE KaTeX auto-render (D-07). Fail closed:
+      // without DOMPurify (CDN blocked or not loaded yet) the raw HTML is
+      // never inserted; the reader gets a link to the sandboxed page instead.
+      if (typeof DOMPurify === 'undefined') {
+        body.innerHTML = '<p class="paper-unavailable">The paper cannot be shown here because the HTML sanitizer did not load. '
+          + '<a href="/api/paper?path=' + encodeURIComponent(filePath) + '" target="_blank" rel="noopener">Open it on its own page</a>.</p>';
+        return;
+      }
+      body.innerHTML = DOMPurify.sanitize(paperHtml);
       // Load KaTeX + auto-render extension, then render math
       ensureKatexAutoRender(function() {
         window.renderMathInElement(body, {
@@ -12801,6 +12806,8 @@ function ensureKatexAutoRender(cb) {
   if (!window.katex) {
     var s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js';
+    s.integrity = 'sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh';
+    s.crossOrigin = 'anonymous';
     s.onload = function() { loadAutoRender(cb); };
     document.head.appendChild(s);
   } else {
@@ -12811,6 +12818,8 @@ function ensureKatexAutoRender(cb) {
 function loadAutoRender(cb) {
   var s = document.createElement('script');
   s.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js';
+  s.integrity = 'sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh';
+  s.crossOrigin = 'anonymous';
   s.onload = cb;
   document.head.appendChild(s);
 }
@@ -15145,17 +15154,59 @@ function ppSanitizeSvg(svg) {
   if (typeof DOMPurify !== 'undefined') {
     return ppScopeSvgStyles(DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_ATTR: ['style'] }));
   }
-  // Fail-closed fallback when DOMPurify is unavailable (CDN blocked, or the
-  // deferred script hasn't executed yet): strip active-content elements and
-  // neuter non-local hrefs, not just on*= handlers. Backslash-free regexes
-  // only — escapes like \s cook away inside the HTML_BODY template literal.
-  return ppScopeSvgStyles(svg
-    .replace(/<script[^]*?(<[/]script *>|$)/gi, '')
-    .replace(/<foreignobject[^]*?(<[/]foreignobject *>|$)/gi, '')
-    .replace(/<iframe[^]*?(<[/]iframe *>|$)/gi, '')
-    .replace(/<(embed|object)[^>]*>/gi, '')
-    .replace(/on[a-z]+ *=/gi, 'data-blocked=')
-    .replace(/(xlink:href|href)( *= *["']? *)(?!#|https?:)/gi, 'data-blocked-$1$2'));
+  return ppScopeSvgStyles(ppSanitizeSvgFallback(svg));
+}
+// Fail-closed fallback when DOMPurify is unavailable (CDN blocked, or the
+// deferred script hasn't executed yet). Parses the SVG as XML and walks the
+// real DOM, so attribute spelling (tabs or newlines before '=', entity
+// encoding) cannot slip past it: active elements, including SMIL animation
+// that can rewrite href, are removed; every on* attribute is dropped; an href
+// survives only as a fragment or http(s) URL. Anything that does not parse
+// as one SVG document renders as nothing. Backslash-free on purpose: escapes
+// cook away inside the HTML_BODY template literal.
+// The result goes through the HTML parser (innerHTML), which reads markup
+// differently from XML. So: comments and processing instructions are removed
+// and CDATA becomes plain text (XMLSerializer writes them verbatim, and the
+// HTML parser ends an empty comment or a processing instruction at the first
+// closing bracket, turning hidden markup into live
+// elements); tags that make the HTML parser leave SVG (PP_SVG_BREAKOUT) are
+// removed; title and desc keep only text (the HTML parser reads their
+// children as HTML); an attribute value containing '<' is dropped.
+var PP_SVG_BLOCKED = ['script', 'foreignobject', 'iframe', 'embed', 'object', 'animate', 'set',
+  'animatemotion', 'animatetransform', 'animatecolor', 'handler', 'listener', 'discard'];
+var PP_SVG_BREAKOUT = ['b', 'big', 'blockquote', 'body', 'br', 'center', 'code', 'dd', 'div', 'dl', 'dt', 'em',
+  'font', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'head', 'hr', 'i', 'img', 'li', 'listing', 'menu', 'meta', 'nobr',
+  'ol', 'p', 'pre', 'ruby', 's', 'small', 'span', 'strike', 'strong', 'sub', 'sup', 'table', 'tt', 'u', 'ul', 'var'];
+function ppSvgStripNodes(node) {
+  var textOnly = ['title', 'desc'].indexOf(String(node.localName).toLowerCase()) !== -1;
+  Array.from(node.childNodes).forEach(function(n) {
+    if (n.nodeType === 4) node.replaceChild(node.ownerDocument.createTextNode(n.data), n);
+    else if (n.nodeType === 1 && !textOnly) ppSvgStripNodes(n);
+    else if (n.nodeType !== 3) node.removeChild(n);
+  });
+}
+function ppSanitizeSvgFallback(svg) {
+  var doc;
+  try { doc = new DOMParser().parseFromString(String(svg), 'image/svg+xml'); } catch (_) { return ''; }
+  if (!doc || doc.getElementsByTagName('parsererror').length) return '';
+  var root = doc.documentElement;
+  if (!root || String(root.localName).toLowerCase() !== 'svg') return '';
+  ppSvgStripNodes(root);
+  [root].concat(Array.from(root.getElementsByTagName('*'))).forEach(function(el) {
+    var tag = String(el.localName).toLowerCase();
+    if (PP_SVG_BLOCKED.indexOf(tag) !== -1 || PP_SVG_BREAKOUT.indexOf(tag) !== -1) { if (el.parentNode) el.parentNode.removeChild(el); return; }
+    Array.from(el.attributes).forEach(function(a) {
+      var name = String(a.localName || a.name).toLowerCase();
+      var value = String(a.value);
+      var compact = value.replace(/[^!-~]/g, '').toLowerCase();
+      var drop = name.indexOf('on') === 0 || value.indexOf('<') !== -1
+        || ((name === 'href' || name === 'src' || name === 'action' || name === 'formaction')
+          && !(compact.charAt(0) === '#' || compact.indexOf('https:') === 0 || compact.indexOf('http:') === 0))
+        || (name === 'style' && (compact.indexOf('javascript:') !== -1 || compact.indexOf('expression(') !== -1));
+      if (drop) el.removeAttributeNode(a);
+    });
+  });
+  return new XMLSerializer().serializeToString(root);
 }
 function ppSvgResponsive(svg) {
   if (!svg) return '';
@@ -18822,7 +18873,9 @@ function openBriefingModal(triggerEl) {
   if (body) body.innerHTML = 'Loading session briefing...';
   if (header) header.innerHTML = '';
   Promise.all([
-    fetch('/api/briefing').then(function(r){return r.text();}).catch(function(){return '';}),
+    // The briefing is private (401 without a write key): show nothing from
+    // an error body.
+    fetch('/api/briefing').then(function(r){return r.ok ? r.text() : (r.status === 401 ? '(The session briefing is private.)' : '');}).catch(function(){return '';}),
     fetch('/api/briefing-meta').then(function(r){return r.json();}).catch(function(){return {};})
   ]).then(function(results) {
     var txt = results[0] || '(no briefing available)';

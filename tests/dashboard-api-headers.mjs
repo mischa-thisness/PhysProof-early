@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { handleApiRequest } from '../dashboard/src/api/routes.js';
-import { securityHeaders } from '../dashboard/src/lib/http.js';
+import { securityHeaders, paperSecurityHeaders, svgSecurityHeaders } from '../dashboard/src/lib/http.js';
 
 const stored = new Map();
 const env = { SYNC_KEY: 'test-only', PHYSPROOF: {
@@ -76,12 +76,23 @@ for (const [query, kind] of [['', 'current-inputs'], ['&archive=1', 'archived']]
   assert.equal(r.status, 200, kind);
   assert.equal(r.headers.get('X-Paper-Status'), kind);
   assert.equal(r.headers.get('Content-Type'), 'text/html; charset=utf-8');
-  for (const [name, value] of Object.entries(securityHeaders)) assert.equal(r.headers.get(name), value, kind + ' ' + name);
-  assert.match(r.headers.get('Content-Security-Policy'), /frame-ancestors 'self'/);
+  for (const [name, value] of Object.entries(paperSecurityHeaders('https://example.test'))) assert.equal(r.headers.get(name), value, kind + ' ' + name);
+  const csp = r.headers.get('Content-Security-Policy');
+  assert.match(csp, /frame-ancestors 'self'/);
+  // LLM-generated HTML runs sandboxed: an opaque origin, no API reads, and
+  // scripts only from the site and the pinned KaTeX path.
+  assert.match(csp, /(^|; )sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox$/);
+  assert.match(csp, /(^|; )default-src 'none'/);
+  assert.match(csp, /connect-src 'none'/);
+  assert.match(csp, /script-src 'self' https:[/][/]example[.]test 'unsafe-inline' https:[/][/]cdn[.]jsdelivr[.]net[/]npm[/]katex@0[.]16[.]21[/];/);
+  assert.equal(csp.includes('https://cdn.jsdelivr.net '), false, 'no blanket jsDelivr allowance');
   assert.equal(r.headers.get('Access-Control-Allow-Origin'), ORIGIN);
   const html = await r.text();
   assert.ok(html.includes(paper), kind + ' still carries the paper');
   assert.ok(html.includes('/glossary-tooltips.js'), kind + ' still loads the glossary reader');
+  if (kind === 'archived') {
+    for (const m of html.matchAll(/<(?:script|link)[^>]*cdn[.]jsdelivr[.]net[^>]*>/g)) assert.match(m[0], /integrity="sha384-[A-Za-z0-9+/=]+" crossorigin="anonymous"/, 'SRI on ' + m[0]);
+  }
 }
 stored.set('paper-currentness', report('stale'));
 const stale = await request('/api/paper?path=' + encodeURIComponent(file));
@@ -89,5 +100,25 @@ assert.equal(stale.status, 404);
 assert.equal(stale.headers.get('Content-Security-Policy'), null, 'the JSON 404 is unchanged');
 assert.equal((await stale.json()).archive_available, true);
 ok('/api/paper HTML carries the site security headers; its JSON 404 is unchanged');
+
+// 4. Stored SVG diagrams carry a CSP that lets nothing in them run.
+stored.set('diagram:flow', '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
+{
+  const r = await request('/api/diagram/flow');
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('Content-Type'), 'image/svg+xml; charset=utf-8');
+  for (const [name, value] of Object.entries(svgSecurityHeaders)) assert.equal(r.headers.get(name), value, 'diagram ' + name);
+  assert.match(r.headers.get('Content-Security-Policy'), /^default-src 'none';.*; sandbox$/);
+}
+ok('/api/diagram/* is served under default-src none and sandbox');
+
+// 5. The site CSP names exact jsDelivr package paths, never the whole CDN.
+{
+  const csp = securityHeaders['Content-Security-Policy'];
+  assert.equal(/https:[/][/]cdn[.]jsdelivr[.]net(;| )/.test(csp), false, 'no blanket jsDelivr source');
+  for (const pkg of ['katex@0.16.21', 'mathjax@3.2.2', 'dompurify@3.2.4', 'd3@7.9.0']) assert.ok(csp.includes('https://cdn.jsdelivr.net/npm/' + pkg + '/'), pkg);
+  assert.match(csp, /script-src 'self' 'unsafe-inline' /, 'index.js variants still find their anchor');
+}
+ok('the site CSP allows only the pinned jsDelivr packages');
 
 console.log('PASS dashboard API headers: ' + passed + ' cases');

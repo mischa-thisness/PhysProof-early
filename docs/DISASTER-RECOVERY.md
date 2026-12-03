@@ -157,7 +157,7 @@ managed worktrees, absent inputs, scoped plans, and remote-file preservation.
    instead of the `gdrive:` paths above.
 4. **Secrets — rotate, do not restore:**
    - Cloudflare: create a new scoped API token (Workers Scripts:Edit + Workers KV Storage:Edit); revoke the old one in the dashboard. 1Password holds the account login.
-   - Sync key (`X-Sync-Key`): generate a new value, set it as the worker secret (`wrangler secret put SYNC_KEY`) and in `.env`.
+   - Sync key (`X-Sync-Key`): generate a new value per writer, register it in the worker secret `SYNC_KEYS` (`wrangler secret put SYNC_KEYS`; format in `dashboard/README.md`) or, for the legacy single key, `wrangler secret put SYNC_KEY`, and set it in that writer's `.env`.
    - Recreate `.env` from `.env.example`; `chmod 600 .env`.
 5. **Lean toolchain:** `lake exe cache get` before the first build (hours vs minutes).
 6. **Lean-QuantumInfo:** no sibling checkout is needed. `lakefile.toml` requires the public compatibility fork `https://git.sr.ht/~thisness-us/Lean-QuantumInfo` at an exact revision (recorded in `lake-manifest.json`), and Lake fetches it into `.lake/packages/quantumInfo`.

@@ -1,10 +1,11 @@
 import { withGlossaryTooltips } from '../lib/glossary-tooltips.js';
 import { analyticsResponse } from './analytics.js';
 // All API route handlers
-import { corsHeaders, corsHeadersFor, checkAuth } from './cors.js';
+import { corsHeaders, corsHeadersFor, checkAuth, isAuthorized, extractClientIp, requestIdentity, hasScope } from './cors.js';
+import { publicTelemetryMode, coarseSysmetrics, scrubSysmetricsSample } from './telemetry.js';
 import { defaultState } from '../lib/constants.js';
 import { handleAtlasApi } from './atlas.js';
-import { securityHeaders, escapeHtml, fnv1aHex, etagMatches } from '../lib/http.js';
+import { escapeHtml, fnv1aHex, etagMatches, paperSecurityHeaders, svgSecurityHeaders } from '../lib/http.js';
 import { appendLiveEvent, readLiveEventSnapshot, eventIdentityFingerprint, liveEventsUnavailable } from './event-client.js';
 
 // A body served with a content ETag, or a 304 when the client already holds
@@ -340,15 +341,7 @@ var cachedHeaders = {
 // pruned on each check, and empty buckets are evicted so _rateBuckets stays bounded.
 var _rateBuckets = new Map();
 var _rateLastSweep = 0;
-function extractClientIp(request) {
-  if (!request || !request.headers || typeof request.headers.get !== "function") return "anon";
-  const cfIp = request.headers.get("CF-Connecting-IP");
-  if (cfIp && cfIp.trim()) return cfIp.trim().slice(0, 64);
-  const xff = request.headers.get("X-Forwarded-For");
-  if (xff && xff.trim()) return xff.split(",")[0].trim().slice(0, 64) || "anon";
-  return "anon";
-}
-function checkRateLimit(endpoint, request, respHeaders) {
+function checkRateLimit(endpoint, request, respHeaders, max = 120) {
   var now = Date.now();
   var cutoff = now - 60000;
   if (now - _rateLastSweep >= 60000 || _rateBuckets.size > 512) {
@@ -369,7 +362,7 @@ function checkRateLimit(endpoint, request, respHeaders) {
     if (_rateBuckets.size >= 2048) _rateBuckets.delete(_rateBuckets.keys().next().value);
     _rateBuckets.set(key, bucket);
   }
-  if (bucket.length >= 120) {
+  if (bucket.length >= max) {
     return Response.json({ error: "Rate limit exceeded" }, { status: 429, headers: respHeaders || apiHeaders });
   }
   bucket.push(now);
@@ -420,6 +413,13 @@ export async function handleApiRequest(request, env, path, url) {
         const wantSessions = include.includes("sessions");
         const wantEvents = include.includes("events");
         const wantSysmetrics = include.includes("sysmetrics");
+        // Host and home telemetry is private (telemetry.js): a request with a
+        // valid write key gets all of it; an anonymous one gets only what
+        // PUBLIC_TELEMETRY allows, and the private keys are not even read.
+        const privileged = isAuthorized(request, env);
+        const telemetryMode = privileged ? "full" : publicTelemetryMode(env);
+        const showPrivate = telemetryMode === "full";
+        const showSysmetrics = wantSysmetrics && telemetryMode !== "off";
         // Read one coherent snapshot before the conditional request check.
         // A KV last-activity stamp cannot version strongly consistent events.
         let eventSnapshot = null;
@@ -473,12 +473,17 @@ export async function handleApiRequest(request, env, path, url) {
         const [lastSync, kvLastActivity, ...telemetryText] = await Promise.all([
           env.PHYSPROOF.get("last-sync"),
           env.PHYSPROOF.get("last-activity"),
-          env.PHYSPROOF.get("context-usage", "text"),
-          env.PHYSPROOF.get("usage-limits", "text"),
-          wantSysmetrics ? env.PHYSPROOF.get("sysmetrics", "text") : Promise.resolve(null),
+          showPrivate ? env.PHYSPROOF.get("context-usage", "text") : Promise.resolve(null),
+          showPrivate ? env.PHYSPROOF.get("usage-limits", "text") : Promise.resolve(null),
+          showSysmetrics ? env.PHYSPROOF.get("sysmetrics", "text") : Promise.resolve(null),
           env.PHYSPROOF.get("session-vitals", "text"),
-          env.PHYSPROOF.get("inverter-state", "text"),
+          showPrivate ? env.PHYSPROOF.get("inverter-state", "text") : Promise.resolve(null),
         ]);
+        // A privileged body must never be stored by a shared cache or served
+        // to an anonymous reader, so it is private and its tag differs.
+        const stateHeaders = privileged
+          ? { ...cachedHeaders, "Cache-Control": "private, no-cache", "Vary": "Accept-Encoding, Origin, X-Sync-Key" }
+          : cachedHeaders;
         const eventActivity = eventSnapshot?.lastActivity;
         const lastActivity = eventActivity && (!Number.isFinite(Date.parse(kvLastActivity)) || Date.parse(eventActivity) > Date.parse(kvLastActivity))
           ? eventActivity : kvLastActivity;
@@ -487,14 +492,16 @@ export async function handleApiRequest(request, env, path, url) {
         const settling = Date.now() - newestStamp < 300000;
         // Length-prefixed, so no two telemetry tuples share an ETag input.
         const etagBase = String(lastSync || '') + '|' + String(lastActivity || '') + '|' + include + (lite ? '|lite' : '')
+          + '|telemetry:' + telemetryMode
           + (eventSnapshot ? '|event-revision:' + eventSnapshot.revision : '')
           + (settling ? '|settling' : '')
           + telemetryText.map(t => t === null ? '|' : '|' + t.length + ':' + t).join('');
         const etag = '"s' + (etagBase.length) + '-' + fnv1aHex(etagBase) + '"';
         if (etagMatches(request.headers.get('If-None-Match'), etag)) {
-          return new Response(null, { status: 304, headers: { ...cachedHeaders, "ETag": etag } });
+          return new Response(null, { status: 304, headers: { ...stateHeaders, "ETag": etag } });
         }
-        const [contextUsage, usageLimits, sysmetrics, sessionVitals, inverterState] = telemetryText.map(t => t === null ? null : JSON.parse(t));
+        const [contextUsage, usageLimits, rawSysmetrics, sessionVitals, inverterState] = telemetryText.map(t => t === null ? null : JSON.parse(t));
+        const sysmetrics = telemetryMode === "coarse" ? coarseSysmetrics(rawSysmetrics) : rawSysmetrics;
         // Events: trim to the newest 400. The feed renders newest-first and the
         // client caps the DOM at 500; older events rotate out anyway. (was 1000)
         const EVENTS_TAIL = 400;
@@ -564,7 +571,7 @@ export async function handleApiRequest(request, env, path, url) {
             inverter: inverterState || null,
             sessionCount,
             sessionsSig,
-          }, { headers: { ...cachedHeaders, "ETag": etag } });
+          }, { headers: { ...stateHeaders, "ETag": etag } });
         }
         const fetches = [
           env.PHYSPROOF.get("current-state", "json"),
@@ -607,16 +614,20 @@ export async function handleApiRequest(request, env, path, url) {
           mathlibImports: mathlibImports || null,
           inverter: inverterState || null,
           leanFileIndex: leanFileIndex || null,
-        }, { headers: { ...cachedHeaders, "ETag": etag } });
+        }, { headers: { ...stateHeaders, "ETag": etag } });
       }
 
       if (path === "/api/sysmetrics") {
+        // Private like the /api/state gauges: full for a valid write key,
+        // projected under PUBLIC_TELEMETRY=coarse, otherwise 401.
+        const mode = isAuthorized(request, env) ? "full" : publicTelemetryMode(env);
+        if (mode === "off") return Response.json({ error: "unauthorized" }, { status: 401, headers: apiHeaders });
         const data = await env.PHYSPROOF.get("sysmetrics", "json") || [];
-        return Response.json(data, { headers: apiHeaders });
+        return Response.json(mode === "coarse" ? coarseSysmetrics(data) : data, { headers: apiHeaders });
       }
 
       if (path === "/api/universe-metrics" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "universe-metrics");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/universe-metrics", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -638,7 +649,7 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/event" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "event");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/event", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -649,6 +660,11 @@ export async function handleApiRequest(request, env, path, url) {
         let event;
         try { event = JSON.parse(eventBody); } catch { return Response.json({ error: "Invalid event JSON" }, { status: 400, headers: apiHeaders }); }
         if (!continuityEvent(event, false)) return Response.json({ error: "Invalid event identity or attribution" }, { status: 400, headers: apiHeaders });
+        // A key scoped to "metrics" (a telemetry daemon) may post gauge events
+        // only, never feed content.
+        if (!hasScope(requestIdentity(request), "event") && !METRIC_EVENT_TYPES.has(event && event.type)) {
+          return Response.json({ error: "forbidden: this key may post metric events only" }, { status: 403, headers: apiHeaders });
+        }
         // Identity covers the original payload, before presentation truncation or
         // hypothesis promotion. A changed suffix must never become a retry.
         if (event.event_id) event._identity_sha256 = await eventIdentityFingerprint(event);
@@ -715,7 +731,9 @@ export async function handleApiRequest(request, env, path, url) {
           // folds the sysmetrics text into its ETag by content instead, so a
           // 304 never hides a newer sample (see the /api/state ETag comment).
           try {
-            const sample = typeof event.message === "string" ? JSON.parse(event.message) : event.message;
+            // Kernel, uptime and process ids are dropped on the way in,
+            // whatever the emitter sent.
+            const sample = scrubSysmetricsSample(typeof event.message === "string" ? JSON.parse(event.message) : event.message);
             sample.received_at = event.received_at;
             const ring = await env.PHYSPROOF.get("sysmetrics", "json") || [];
             ring.push(sample);
@@ -837,7 +855,7 @@ export async function handleApiRequest(request, env, path, url) {
       // UTF-16 units) and warns past 85%; tests/heartbeats-post-cap.mjs fails
       // if the two disagree.
       if (path === "/api/heartbeats" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "heartbeats");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/heartbeats", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -905,7 +923,7 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/annotations" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "annotations");
         if (authErr) return authErr;
         const limited = checkRateLimit("/api/annotations:POST", request, apiHeaders);
         if (limited) return limited;
@@ -973,7 +991,7 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/sync" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "sync");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/sync", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1009,10 +1027,13 @@ export async function handleApiRequest(request, env, path, url) {
         // the write is refused with 409 and nothing is stored. Enforced only
         // when the body carries expected_git_hash as a string, so a pusher that
         // predates the field (the other seat's older script) is unaffected;
-        // force: true bypasses. Re-pushing the stored revision always passes.
+        // force: true bypasses it only for a key that holds the "sync:force"
+        // scope (never the legacy shared SYNC_KEY); for any other key force is
+        // ignored. Re-pushing the stored revision always passes.
         // KV has no atomic CAS, so two syncs inside about a second can still
         // interleave; at this write rate that window is accepted.
-        if (typeof body.expected_git_hash === "string" && body.force !== true) {
+        const forced = body.force === true && hasScope(requestIdentity(request), "sync:force");
+        if (typeof body.expected_git_hash === "string" && !forced) {
           let storedHash = "";
           const meta = await readSyncMeta(env);
           if (meta && typeof meta.git_hash === "string") {
@@ -1029,7 +1050,7 @@ export async function handleApiRequest(request, env, path, url) {
           if (storedHash && !sameRevision(body.expected_git_hash, storedHash) && !sameRevision(incoming, storedHash)) {
             return Response.json({
               error: "Revision conflict: the live dashboard is at " + storedHash + ", not the expected " + (body.expected_git_hash || "(none)")
-                + ". Another publisher wrote after this push checked; pull and merge, then push again (or send force: true).",
+                + ". Another publisher wrote after this push checked; pull and merge, then push again (a key with the sync:force scope may send force: true).",
               code: "revision_conflict",
               live_git_hash: storedHash,
               expected_git_hash: body.expected_git_hash,
@@ -1175,7 +1196,7 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/session" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "session");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/session", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1336,7 +1357,7 @@ export async function handleApiRequest(request, env, path, url) {
       // rate-limited. Returns 404 if the session ID isn't present.
       // No-op if the session is already absent.
       if (path.startsWith("/api/session/") && request.method === "DELETE") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "session");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/session-delete", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1381,7 +1402,7 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/claude-nature" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "claude-nature");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/claude-nature", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1416,6 +1437,11 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/briefing") {
+        // The session briefing is the agent's local working notes (gitignored
+        // in the repo); only a request with a valid write key may read it.
+        if (!isAuthorized(request, env)) {
+          return Response.json({ error: "unauthorized" }, { status: 401, headers: apiHeaders });
+        }
         const briefing = await env.PHYSPROOF.get("session-briefing")
           || "No session briefing synced yet. The briefing is written by `make session` and pushed as part of the next dashboard sync.";
         return new Response(briefing, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
@@ -1551,6 +1577,8 @@ export async function handleApiRequest(request, env, path, url) {
           return new Response("Invalid path", { status: 400, headers: apiHeaders });
         }
         const wantArchive = url.searchParams.get('archive') === '1';
+        // Paper HTML comes from KV (LLM-generated): sandboxed CSP, see http.js.
+        const securityHeaders = paperSecurityHeaders(url.origin);
         const { report, synced } = await readPaperCurrentness(env);
         const row = report?.files[filePath];
         const inm = request.headers.get('If-None-Match');
@@ -1592,9 +1620,9 @@ export async function handleApiRequest(request, env, path, url) {
             + '<meta name="viewport" content="width=device-width,initial-scale=1">'
             + '<title>Archived draft — ' + escapeHtml(filePath.split('/').pop()) + '</title>'
             + '<style>body{max-width:850px;margin:2rem auto;padding:0 1rem;font:18px/1.65 Georgia,serif;color:#222;background:#fffdf8}aside{font:16px/1.5 system-ui;margin-bottom:2rem}a{color:#075985}.katex-display{overflow:auto}pre{overflow:auto}article code{overflow-wrap:anywhere}img,svg{max-width:100%;height:auto}</style>'
-            + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">'
-            + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>'
-            + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>'
+            + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">'
+            + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>'
+            + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>'
             + '</head><body>' + notice + '<article>' + content + '</article>'
             + String.raw`<script>window.addEventListener("DOMContentLoaded",function(){if(window.renderMathInElement)renderMathInElement(document.querySelector("article"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false,preProcess:function(math){return math.split("\\begin{psmallmatrix}").join("\\left(\\begin{smallmatrix}").split("\\end{psmallmatrix}").join("\\end{smallmatrix}\\right)");}});});</script></body></html>`;
           return new Response(withGlossaryTooltips(page), { headers: archHeaders });
@@ -1618,7 +1646,11 @@ export async function handleApiRequest(request, env, path, url) {
 
       // === Analytics ===
 
-      if (path === "/api/analytics") return analyticsResponse(url, env, apiHeaders);
+      // Unauthenticated, so cache misses (which query Cloudflare's GraphQL API
+      // and write KV) are limited to 10 a minute per client address.
+      if (path === "/api/analytics") {
+        return analyticsResponse(url, env, apiHeaders, { limit: () => checkRateLimit("/api/analytics:miss", request, apiHeaders, 10) });
+      }
 
       // === RSS Feed ===
 
@@ -1703,7 +1735,7 @@ ${items}
       // === Reports API ===
 
       if (path === "/api/reports" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "reports");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/reports", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1769,7 +1801,7 @@ ${items}
       // === Diagram API ===
 
       if (path === "/api/diagrams" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "diagrams");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/diagrams", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1807,13 +1839,14 @@ ${items}
         const name = path.replace("/api/diagram/", "").replace(/[^a-z0-9-]/g, "");
         const svg = await env.PHYSPROOF.get("diagram:" + name);
         if (!svg) return new Response("Not found", { status: 404, headers: apiHeaders });
-        return new Response(svg, { headers: { ...reqCors, "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff" } });
+        // Agent-authored SVG from KV: nothing in it may run when opened directly.
+        return new Response(svg, { headers: { ...reqCors, ...svgSecurityHeaders, "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       }
 
       // === Search Index ===
 
       if (path === "/api/search-index" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "search-index");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/search-index", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1863,7 +1896,7 @@ ${items}
       // builder treats as "no shard support" instead of storing one part as
       // the whole index.
       if (path === "/api/search-index-shard" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "search-index");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/search-index", request, apiHeaders);
         if (rlErr) return rlErr;
