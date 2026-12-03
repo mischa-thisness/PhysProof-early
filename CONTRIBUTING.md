@@ -109,7 +109,7 @@ When you finally do classify a target as blocked, **name the specific missing le
 ## Commits
 
 - Signed-off commits follow the existing style. See `git log --oneline -20` for examples.
-- Don't commit `.env` or any credential. The gitleaks pre-commit hook (`make install-hooks`; `make session` sets it) scans staged changes with `.gitleaks.toml`, and the `Secret scan` GitHub Actions workflow scans every pushed and pull-request commit with the same rules. A false positive goes in `.gitleaksignore` as a gitleaks fingerprint (`<commit>:<file>:<rule>:<line>`), never as a file-wide exclusion.
+- Don't commit `.env` or any credential. The gitleaks pre-commit hook (`make install-hooks`; `make session` sets it) scans staged changes with `.gitleaks.toml`, and the `Secret scan` GitHub Actions workflow scans every pushed and pull-request commit with the rules as they stand on `main` (a branch cannot loosen the rules it is scanned with). A false positive goes in `.gitleaksignore` as a gitleaks fingerprint (`<commit>:<file>:<rule>:<line>`), never as a file-wide exclusion; the CI scan honours it once it is on `main`.
 - Keep disposable local state untracked; preserve durable DBs and explicitly classified report snapshots. See `.state/README.md`.
 - Refresh `.sorry-db` through the scan/lifecycle tooling when sorry declarations change; the pre-commit guard checks consistency. The post-commit hook syncs changed heartbeat/nature files.
 
