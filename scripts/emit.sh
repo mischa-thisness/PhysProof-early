@@ -378,11 +378,12 @@ case "${1:-}" in
         PROJECT_PATH_SLUG="$(echo "$PROJECT_DIR" | sed 's|^/||; s|/|-|g')"
         SESSION_BASE="$HOME/.claude/projects/-${PROJECT_PATH_SLUG}"
         CONTEXT_MAX=1000000
+        # Paths go in as argv, never into the Python source (SEC-19).
         RESULT=$(python3 -c "
 import json, os, glob, sys, time
-base = '$SESSION_BASE'
-max_ctx = $CONTEXT_MAX
-main_files = sorted(glob.glob(f'{base}/*.jsonl'), key=os.path.getmtime, reverse=True)
+base = sys.argv[1]
+max_ctx = int(sys.argv[2])
+main_files = sorted(glob.glob(os.path.join(glob.escape(base), '*.jsonl')), key=os.path.getmtime, reverse=True)
 if not main_files:
     print('0/0'); sys.exit(0)
 current_session = main_files[0]
@@ -415,7 +416,7 @@ if os.path.isdir(sub_dir):
 colony_ctx = main_ctx + sum(active_agents)
 colony_max = max_ctx * (1 + len(active_agents))
 print(f'{colony_ctx}/{colony_max}')
-" 2>/dev/null)
+" "$SESSION_BASE" "$CONTEXT_MAX" 2>/dev/null)
         [ -z "$RESULT" ] || [ "$RESULT" = "0/0" ] && exit 0
         exec "$0" context "" "$RESULT"
     else

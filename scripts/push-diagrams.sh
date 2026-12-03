@@ -78,18 +78,20 @@ for svg_file in "$DIAGRAM_DIR"/*.svg; do
   [ -f "$svg_file" ] || continue
   name=$(basename "$svg_file" .svg)
 
-  # JSON-encode the SVG content via python
-  encoded=$(python3 -c "
-import json
-with open('$svg_file', 'r') as f:
-    print(json.dumps(f.read()))
-")
+  # JSON-encode the whole entry in Python. The path and name go in as argv,
+  # never into the Python source or a hand-built JSON string, so a crafted
+  # file name cannot break out of either (SEC-19, audit 2026-11).
+  entry=$(python3 -c "
+import json, sys
+with open(sys.argv[1], 'r') as f:
+    print(json.dumps({'name': sys.argv[2], 'content': f.read()}))
+" "$svg_file" "$name")
 
   # Append to batch
   if [ "$BATCH" = "[]" ]; then
-    BATCH="[{\"name\":\"$name\",\"content\":$encoded}"
+    BATCH="[$entry"
   else
-    BATCH="$BATCH,{\"name\":\"$name\",\"content\":$encoded}"
+    BATCH="$BATCH,$entry"
   fi
   COUNT=$((COUNT + 1))
   TOTAL=$((TOTAL + 1))

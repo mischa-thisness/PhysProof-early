@@ -600,8 +600,8 @@ wait $PID_TRUTH_VS $PID_TRUTH_MG $PID_TRUTH_GS $PID_TRUTH_DF $PID_TRUTH_GC 2>/de
 # or clones (audit 2026-06-10).
 VS_JSON=.statement-validation.json
 if [ -f "$VS_JSON" ]; then
-    VS_SUSPICIOUS=$(python3 -c "import json; d=json.load(open('$VS_JSON')); print(d.get('stats',{}).get('suspicious',0))" 2>/dev/null || echo 0)
-    VS_LIKELY_BUG=$(python3 -c "import json; d=json.load(open('$VS_JSON')); print(d.get('stats',{}).get('likely_bug',0))" 2>/dev/null || echo 0)
+    VS_SUSPICIOUS=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(d.get('stats',{}).get('suspicious',0))" "$VS_JSON" 2>/dev/null || echo 0)
+    VS_LIKELY_BUG=$(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(d.get('stats',{}).get('likely_bug',0))" "$VS_JSON" 2>/dev/null || echo 0)
 else
     VS_SUSPICIOUS=0
     VS_LIKELY_BUG=0
@@ -615,8 +615,8 @@ DF_STALE=$(grep -cE 'stale|drift' "$TMPDIR_END/doc-freshness-end.log" 2>/dev/nul
 # changelog age are advisory. Parse stable JSON keys from the expanded checker.
 GC_LOG="$TMPDIR_END/glossary-coverage-end.log"
 if [ -f "$GC_LOG" ]; then
-    GC_HARD=$(python3 -c "import json; print(json.load(open('$GC_LOG')).get('hard_findings',0))" 2>/dev/null || echo 0)
-    GC_ADV=$(python3 -c "import json; print(json.load(open('$GC_LOG')).get('advisory_findings',0))" 2>/dev/null || echo 0)
+    GC_HARD=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('hard_findings',0))" "$GC_LOG" 2>/dev/null || echo 0)
+    GC_ADV=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('advisory_findings',0))" "$GC_LOG" 2>/dev/null || echo 0)
 else
     GC_HARD=0; GC_ADV=0
 fi
