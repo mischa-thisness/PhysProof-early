@@ -1952,3 +1952,8 @@ assert_axiom_retired "PhysProof.inclPS_Spin10"
 -- listed in `PhysProof.Axioms.allLiveAxiomItems`, and every listed name must be a live
 -- axiom. The comparison has to run here: only the root file has every module in scope.
 assert_live_axiom_inventory_matches_env
+
+-- Vendored Lean-QuantumInfo axioms (2026-12-02). They are in this environment through
+-- QuantumInfo.Finite.Entanglement → Entropy → Entropy.DPI but are not PhysProof axioms, so
+-- they are kept out of the 91 above and listed in `PhysProof.Axioms.vendoredLiveAxiomItems`.
+assert_vendored_axioms_match_env

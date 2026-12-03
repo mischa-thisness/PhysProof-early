@@ -515,4 +515,78 @@ elab "assert_live_axiom_inventory_synced" : command =>
 
 assert_imported_axioms_in_live_inventory
 
+/-! ## 6. Vendored-Library Axioms (outside the 91)
+
+The vendored Lean-QuantumInfo libraries (`vendor/lean-quantuminfo`, built as the `ClassicalInfo`
+and `QuantumInfo` libraries of this package) are imported by the root module through
+`QuantumInfo.Finite.Entanglement` → `QuantumInfo.Finite.Entropy` → `QuantumInfo.Finite.Entropy.DPI`.
+Their axioms are therefore in the root environment, but `collectEnvPhysProofAxioms` counts only
+axioms declared in `PhysProof` modules. This section keeps a separate ledger for them, so the
+91-axiom count keeps its meaning and the vendored trusted base is still checked in both
+directions by `assert_vendored_axioms_match_env` in `PhysProof.lean`. -/
+
+/-- Root module names of the vendored libraries. Must name the same libraries as `VENDORED`
+in `scripts/_lean_sources.py` (checked by `tests/test-lean-sources.py`). -/
+def vendoredModuleRoots : List Lean.Name := [`ClassicalInfo, `QuantumInfo]
+
+/-- Every live `axiom` declared in a vendored module, by canonical short name. Not part of
+`allLiveAxiomItems`. `sandwichedRenyiEntropy_DPI_ax` restates the `sorry`'d theorem
+`sandwichedRenyiEntropy_DPI` (sandwiched Rényi data-processing inequality, upstream TODO). -/
+def vendoredLiveAxiomItems : List String := ["sandwichedRenyiEntropy_DPI_ax"]
+
+theorem vendoredLiveAxiomItems_length : vendoredLiveAxiomItems.length = 1 := by
+  decide
+
+theorem vendoredLiveAxiomItems_nodup : vendoredLiveAxiomItems.Nodup := by
+  decide
+
+theorem disjoint_vendored_allLive :
+    List.Disjoint vendoredLiveAxiomItems allLiveAxiomItems := by
+  rw [List.Disjoint]; decide
+
+assert_no_sorry vendoredLiveAxiomItems_length
+assert_no_sorry vendoredLiveAxiomItems_nodup
+assert_no_sorry disjoint_vendored_allLive
+assert_pure_kernel vendoredLiveAxiomItems_length
+assert_pure_kernel vendoredLiveAxiomItems_nodup
+assert_pure_kernel disjoint_vendored_allLive
+
+/-- Collect the non-`native_decide` axioms in `env` whose DECLARING MODULE belongs to a
+vendored library (root in `vendoredModuleRoots`), as `(unwrappedFullName, canonicalShortName)`.
+Declarations of the file being elaborated are never vendored. -/
+def collectEnvVendoredAxioms (env : Lean.Environment) : Array (Lean.Name × String) := Id.run do
+  let mut acc : Array (Lean.Name × String) := #[]
+  for (name, cinfo) in env.constants do
+    if let .axiomInfo _ := cinfo then
+      if !PhysProof.NativeCount.isGeneratedNativeAxiom env name then
+        if let some idx := env.getModuleIdxFor? name then
+          if vendoredModuleRoots.contains (env.header.moduleNames[idx.toNat]!).getRoot then
+            let u := (Lean.privateToUserName? name).getD name
+            acc := acc.push (u, canonShortAxiomName name)
+  return acc
+
+/-- Two-sided check (invoke after `import PhysProof`): the vendored axioms in the environment
+are exactly `vendoredLiveAxiomItems`. A new vendored axiom, or a listed one that disappears,
+fails the build. -/
+elab "assert_vendored_axioms_match_env" : command => do
+  let env ← Lean.getEnv
+  let envAxioms := collectEnvVendoredAxioms env
+  let envShorts := envAxioms.map Prod.snd
+  let unlisted := (envAxioms.filter fun (_, s) => !vendoredLiveAxiomItems.contains s).map
+    fun (n, s) => s!"{s} ({n})"
+  let found := envAxioms.map fun (n, s) => s!"{s} ({n})"
+  let stale := vendoredLiveAxiomItems.filter fun s => !envShorts.contains s
+  unless unlisted.isEmpty do
+    Lean.throwError
+      m!"assert_vendored_axioms_match_env failed: vendored axiom(s) in environment missing \
+       from `vendoredLiveAxiomItems`: {unlisted.toList}"
+  unless stale.isEmpty do
+    Lean.throwError
+      m!"assert_vendored_axioms_match_env failed: `vendoredLiveAxiomItems` entries not found \
+       as vendored `axiom`s in environment: {stale}"
+  unless envAxioms.size == vendoredLiveAxiomItems.length do
+    Lean.throwError
+      m!"assert_vendored_axioms_match_env failed: expected {vendoredLiveAxiomItems.length} \
+       vendored axioms, found {envAxioms.size}: {found.toList}"
+
 end PhysProof.Axioms
