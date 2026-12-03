@@ -17,7 +17,12 @@
 # Reads stdin JSON with tool_input.command; prints a block decision or nothing.
 
 input=$(cat)
-cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty' 2>/dev/null)
+if command -v jq >/dev/null 2>&1; then
+    cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty' 2>/dev/null)
+else
+    # No jq: match against the raw JSON rather than let the guard fail open.
+    cmd=$input
+fi
 [ -n "$cmd" ] || exit 0
 
 # A path component that is exactly .env / .env.local / deploy.env /

@@ -171,7 +171,8 @@ echo "-> Building dashboard..."
 # code: strip this project's secret variables from their environment even when
 # the calling shell exported them.
 SECRET_ENV_SCRUB=(-u CF_API_TOKEN -u CF_API_KEY -u CF_ANALYTICS_TOKEN -u PHYSPROOF_SYNC_KEY
-                  -u HA_TOKEN -u HYPOTHESIS_API_TOKEN -u AXLE_API_KEY)
+                  -u HA_TOKEN -u HYPOTHESIS_API_TOKEN -u AXLE_API_KEY
+                  -u CLOUDFLARE_API_TOKEN -u CLOUDFLARE_API_KEY)
 (cd "$PROJECT_DIR/dashboard" && env "${SECRET_ENV_SCRUB[@]}" npm run build)
 
 if [ ! -f "$WORKER_FILE" ]; then
