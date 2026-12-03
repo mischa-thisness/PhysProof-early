@@ -51,6 +51,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import List, Optional, Tuple
 
@@ -92,8 +93,12 @@ USED_MODEL = MODEL  # set by call_claude to whichever model actually answered
 EFFORT = os.environ.get("PHYSPROOF_NARRATIVE_EFFORT", "high")
 # v3: the call is a PURE SYNTHESIS — it needs no tools, no MCP, no skills,
 # no agentic system prompt. A short custom system prompt replaces the ~52K
-# token Claude Code harness prompt (cheaper, faster, and the model cannot
-# wander into tool use).
+# token Claude Code harness prompt (cheaper, faster). The digest carries text
+# other agents and merged commits wrote, so tool use is closed off by the
+# CLI, not by this prompt: `--tools ""` disables every built-in tool, there
+# is no permission bypass, the call runs in an empty temporary directory, and
+# the child environment drops project, deploy and harness variables (see
+# _claude_argv and _synthesis_env).
 SYSTEM_PROMPT = (
     "You are the narrative synthesis engine for PhysProof, a Lean 4 "
     "formalization project whose highest discipline is honesty (a claim the "
@@ -105,7 +110,7 @@ SYSTEM_PROMPT = (
 
 # Session 576: the old nested-skip (CLAUDECODE/CLAUDE_CODE_ENTRYPOINT →
 # short-circuit to stale cache) was REMOVED. Its premise — that the parent
-# harness blocks recursive `claude -p --dangerously-skip-permissions` — is no
+# harness blocks a recursive `claude -p` call — is no
 # longer true (verified: the nested call returns rc=0 fresh). The skip made the
 # narrative a permanent deferral banner for every reader inside Claude Code,
 # violating the directive that the briefing be fresh every session including
@@ -693,6 +698,58 @@ def _strip_to_first_section(text: str) -> str:
     return text[h:].strip() if h > 0 else text.strip()
 
 
+def _claude_argv(claude_bin: str, model: str) -> List[str]:
+    """argv for the one-shot synthesis call.
+
+    s711 v3 slim invocation: the default agentic harness prompt costs ~52K
+    tokens (~$0.75) per call (system prompt + tools + MCP schemas + skills,
+    measured by probe) — replaced by a ~120-word SYSTEM_PROMPT; MCP and skills
+    disabled. --effort engages Fable 5's reasoning; --fallback-model is the
+    native belt under the wrapper-level Opus retry; true served-model
+    provenance comes from the result JSON's modelUsage keys.
+
+    Trust boundary: `--tools ""` disables every built-in tool (Bash, Edit,
+    Write, WebFetch, ...) and --max-turns bounds the run (2, as in
+    generate-papers.py), so instructions smuggled into the digest cannot act. The call deliberately
+    does NOT pass --dangerously-skip-permissions: with no tools there is
+    nothing to approve, and any tool a future CLI added would stay gated."""
+    return [claude_bin, "-p",
+            "--model", model,
+            "--fallback-model", FALLBACK_MODEL,
+            "--effort", EFFORT,
+            "--system-prompt", SYSTEM_PROMPT,
+            "--tools", "",
+            "--max-turns", "2",
+            "--strict-mcp-config",
+            "--disable-slash-commands",
+            "--max-budget-usd", MAX_BUDGET_USD,
+            "--no-session-persistence",
+            "--output-format", "json"]
+
+
+# Variables the synthesis child must not inherit: project configuration and
+# sync keys, Cloudflare deploy credentials, and the parent harness's session
+# markers. Authentication for the CLI itself is kept (see _SYNTH_ENV_KEEP).
+_SYNTH_ENV_DROP_PREFIXES = ("PHYSPROOF_", "CF_", "CLOUDFLARE_", "CLAUDE_",
+                            "OP_", "GH_", "GITHUB_", "HYPOTHESIS_")
+_SYNTH_ENV_DROP_EXACT = {"CLAUDECODE", "PROJECT_DIR", "SYNC_KEY",
+                         "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"}
+_SYNTH_ENV_KEEP = {"CLAUDE_CONFIG_DIR", "CLAUDE_CODE_OAUTH_TOKEN",
+                   "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX"}
+
+
+def _synthesis_env(base: Optional[dict] = None) -> dict:
+    """Copy of the environment with project, deploy and harness variables
+    removed, so the child holds no credential it does not need to run."""
+    env = dict(os.environ if base is None else base)
+    for key in list(env):
+        if key in _SYNTH_ENV_KEEP:
+            continue
+        if key in _SYNTH_ENV_DROP_EXACT or key.startswith(_SYNTH_ENV_DROP_PREFIXES):
+            del env[key]
+    return env
+
+
 def call_claude(digest: str) -> Tuple[bool, str, Optional[float]]:
     """Call the preferred model (MODEL, s711: Fable 5); on failure fall back
     once to FALLBACK_MODEL (Opus). Sets the module-global USED_MODEL to the
@@ -728,30 +785,17 @@ def _call_claude_model(digest: str, model: str) -> Tuple[bool, str, Optional[flo
 
     prompt = PROMPT_TEMPLATE.format(digest=digest)
     try:
-        # s711 v3 slim invocation: this is a PURE one-shot synthesis. The
-        # default agentic harness prompt costs ~52K tokens (~$0.75) per call
-        # (system prompt + tools + MCP schemas + skills, measured by probe) —
-        # replaced by a ~120-word SYSTEM_PROMPT; MCP and skills disabled.
-        # --effort engages Fable 5's reasoning; --fallback-model is the native
-        # belt under the wrapper-level Opus retry; true served-model
-        # provenance comes from the result JSON's modelUsage keys.
-        r = subprocess.run(
-            [claude_bin, "-p",
-             "--model", model,
-             "--fallback-model", FALLBACK_MODEL,
-             "--effort", EFFORT,
-             "--system-prompt", SYSTEM_PROMPT,
-             "--strict-mcp-config",
-             "--disable-slash-commands",
-             "--max-budget-usd", MAX_BUDGET_USD,
-             "--no-session-persistence",
-             "--dangerously-skip-permissions",
-             "--output-format", "json"],
-            cwd=str(PROJECT_DIR),
-            input=prompt,            # prompt on stdin — no single-argv 131KB ceiling
-            capture_output=True, text=True,
-            timeout=TIMEOUT_SECS, check=False,
-        )
+        # Empty scratch cwd: no project files, .env or git tooling within
+        # reach even if a future CLI change re-enabled a tool.
+        with tempfile.TemporaryDirectory(prefix="physproof-narrative-") as scratch:
+            r = subprocess.run(
+                _claude_argv(claude_bin, model),
+                cwd=scratch,
+                env=_synthesis_env(),
+                input=prompt,        # prompt on stdin — no single-argv 131KB ceiling
+                capture_output=True, text=True,
+                timeout=TIMEOUT_SECS, check=False,
+            )
     except subprocess.TimeoutExpired:
         _log_error(f"timeout after {TIMEOUT_SECS}s")
         return False, f"timeout after {TIMEOUT_SECS}s", None
