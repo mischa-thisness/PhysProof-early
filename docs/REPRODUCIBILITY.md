@@ -12,7 +12,10 @@ pin, `physproof-lean-4.30` for the previous one). The upstream project
 is [Timeroot/Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo).
 
 On Linux, install Git, elan, make, C/C++ compilers, curl, zstd, ripgrep, Python
-(with PyYAML), Node.js/npm and Chromium. Lean itself is selected by the checked-in
+3.11 or later, Node.js 22 or later (`.nvmrc`) with npm, and Chromium. The Python
+packages the scripts import are declared in `pyproject.toml` (core: psutil,
+PyYAML, jsonschema; extras `numeric`, `atlas` and `lint`); install them with
+`uv pip install -r pyproject.toml` or pip. Lean itself is selected by the checked-in
 toolchain. The GitHub Actions `ubuntu-24.04` runner image supplies the CI host
 packages; their versions are not a hermetic OS lock. The receipt records actual
 tool versions.
@@ -195,7 +198,11 @@ establish that a remote CI job ran or that the public dashboard was deployed.
 `.github/workflows/ci.yml` is the gating CI: on every push to `main` and every
 pull request (any base branch) it runs the offline test lanes without Lean and
 a full `lake build` on prebuilt Mathlib oleans with a cached `.lake/build`. It
-does not produce a receipt.
+does not produce a receipt. Its lint step (`scripts/lint-ratchet.py`) runs ruff
+(rules in `pyproject.toml`) and shellcheck (`.shellcheckrc`) on the Python and
+shell files a change touches and fails only when a rule's finding count in a
+file rises above the base revision's; run it locally on staged changes with
+`python3 scripts/lint-ratchet.py`.
 
 ## Hosting history
 
