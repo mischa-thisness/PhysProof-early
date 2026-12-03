@@ -162,20 +162,37 @@ function sanitizeSvg(svg) {
 // ppSanitizeSvgFallback (client-app.js): parse as XML, remove active and
 // animation elements, drop on* attributes and any href that is not a
 // fragment or http(s) URL; unparseable input renders as nothing.
+// The output is parsed again as HTML, so comments and processing
+// instructions are removed, CDATA becomes text, tags that leave SVG parsing
+// are removed, title/desc keep only text and attribute values with '<' are
+// dropped (see the SPA's comment for why each one matters).
 const SVG_BLOCKED = new Set(['script', 'foreignobject', 'iframe', 'embed', 'object', 'animate', 'set',
   'animatemotion', 'animatetransform', 'animatecolor', 'handler', 'listener', 'discard']);
+const SVG_BREAKOUT = new Set(['b', 'big', 'blockquote', 'body', 'br', 'center', 'code', 'dd', 'div', 'dl', 'dt', 'em',
+  'font', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'head', 'hr', 'i', 'img', 'li', 'listing', 'menu', 'meta', 'nobr',
+  'ol', 'p', 'pre', 'ruby', 's', 'small', 'span', 'strike', 'strong', 'sub', 'sup', 'table', 'tt', 'u', 'ul', 'var']);
+function svgStripNodes(node) {
+  const textOnly = ['title', 'desc'].includes(String(node.localName).toLowerCase());
+  for (const n of Array.from(node.childNodes)) {
+    if (n.nodeType === 4) node.replaceChild(node.ownerDocument.createTextNode(n.data), n);
+    else if (n.nodeType === 1 && !textOnly) svgStripNodes(n);
+    else if (n.nodeType !== 3) node.removeChild(n);
+  }
+}
 function sanitizeSvgFallback(svg) {
   let doc;
   try { doc = new DOMParser().parseFromString(String(svg), 'image/svg+xml'); } catch (_) { return ''; }
   if (!doc || doc.getElementsByTagName('parsererror').length) return '';
   const root = doc.documentElement;
   if (!root || String(root.localName).toLowerCase() !== 'svg') return '';
+  svgStripNodes(root);
   for (const el of [root, ...root.getElementsByTagName('*')]) {
-    if (SVG_BLOCKED.has(String(el.localName).toLowerCase())) { el.parentNode?.removeChild(el); continue; }
+    const tag = String(el.localName).toLowerCase();
+    if (SVG_BLOCKED.has(tag) || SVG_BREAKOUT.has(tag)) { el.parentNode?.removeChild(el); continue; }
     for (const a of Array.from(el.attributes)) {
       const name = String(a.localName || a.name).toLowerCase();
       const compact = String(a.value).replace(/[^!-~]/g, '').toLowerCase();
-      const drop = name.startsWith('on')
+      const drop = name.startsWith('on') || String(a.value).includes('<')
         || (['href', 'src', 'action', 'formaction'].includes(name)
           && !(compact.startsWith('#') || compact.startsWith('https:') || compact.startsWith('http:')))
         || (name === 'style' && (compact.includes('javascript:') || compact.includes('expression(')));

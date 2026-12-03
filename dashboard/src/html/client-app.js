@@ -15164,21 +15164,42 @@ function ppSanitizeSvg(svg) {
 // survives only as a fragment or http(s) URL. Anything that does not parse
 // as one SVG document renders as nothing. Backslash-free on purpose: escapes
 // cook away inside the HTML_BODY template literal.
+// The result goes through the HTML parser (innerHTML), which reads markup
+// differently from XML. So: comments and processing instructions are removed
+// and CDATA becomes plain text (XMLSerializer writes them verbatim, and the
+// HTML parser ends an empty comment or a processing instruction at the first
+// closing bracket, turning hidden markup into live
+// elements); tags that make the HTML parser leave SVG (PP_SVG_BREAKOUT) are
+// removed; title and desc keep only text (the HTML parser reads their
+// children as HTML); an attribute value containing '<' is dropped.
 var PP_SVG_BLOCKED = ['script', 'foreignobject', 'iframe', 'embed', 'object', 'animate', 'set',
   'animatemotion', 'animatetransform', 'animatecolor', 'handler', 'listener', 'discard'];
+var PP_SVG_BREAKOUT = ['b', 'big', 'blockquote', 'body', 'br', 'center', 'code', 'dd', 'div', 'dl', 'dt', 'em',
+  'font', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'head', 'hr', 'i', 'img', 'li', 'listing', 'menu', 'meta', 'nobr',
+  'ol', 'p', 'pre', 'ruby', 's', 'small', 'span', 'strike', 'strong', 'sub', 'sup', 'table', 'tt', 'u', 'ul', 'var'];
+function ppSvgStripNodes(node) {
+  var textOnly = ['title', 'desc'].indexOf(String(node.localName).toLowerCase()) !== -1;
+  Array.from(node.childNodes).forEach(function(n) {
+    if (n.nodeType === 4) node.replaceChild(node.ownerDocument.createTextNode(n.data), n);
+    else if (n.nodeType === 1 && !textOnly) ppSvgStripNodes(n);
+    else if (n.nodeType !== 3) node.removeChild(n);
+  });
+}
 function ppSanitizeSvgFallback(svg) {
   var doc;
   try { doc = new DOMParser().parseFromString(String(svg), 'image/svg+xml'); } catch (_) { return ''; }
   if (!doc || doc.getElementsByTagName('parsererror').length) return '';
   var root = doc.documentElement;
   if (!root || String(root.localName).toLowerCase() !== 'svg') return '';
+  ppSvgStripNodes(root);
   [root].concat(Array.from(root.getElementsByTagName('*'))).forEach(function(el) {
-    if (PP_SVG_BLOCKED.indexOf(String(el.localName).toLowerCase()) !== -1) { if (el.parentNode) el.parentNode.removeChild(el); return; }
+    var tag = String(el.localName).toLowerCase();
+    if (PP_SVG_BLOCKED.indexOf(tag) !== -1 || PP_SVG_BREAKOUT.indexOf(tag) !== -1) { if (el.parentNode) el.parentNode.removeChild(el); return; }
     Array.from(el.attributes).forEach(function(a) {
       var name = String(a.localName || a.name).toLowerCase();
       var value = String(a.value);
       var compact = value.replace(/[^!-~]/g, '').toLowerCase();
-      var drop = name.indexOf('on') === 0
+      var drop = name.indexOf('on') === 0 || value.indexOf('<') !== -1
         || ((name === 'href' || name === 'src' || name === 'action' || name === 'formaction')
           && !(compact.charAt(0) === '#' || compact.indexOf('https:') === 0 || compact.indexOf('http:') === 0))
         || (name === 'style' && (compact.indexOf('javascript:') !== -1 || compact.indexOf('expression(') !== -1));
