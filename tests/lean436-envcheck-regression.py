@@ -28,7 +28,7 @@ class BundledReplayTests(unittest.TestCase):
         for directory in ["bin", "toolchain/bin", "toolchain/lib/lean/Lean", "scripts", "PhysProof", ".lake/packages",
                           ".lake/build/lib/lean/PhysProof"]:
             (self.root / directory).mkdir(parents=True, exist_ok=True)
-        for name in ["envcheck.sh", "EnvcheckCoverage.lean"]:
+        for name in ["envcheck.sh", "EnvcheckCoverage.lean", "_lean_sources.py"]:
             shutil.copy(REPO / "scripts" / name, self.root / "scripts" / name)
         (self.root / "lean-toolchain").write_text("leanprover/lean4:v4.36.0-rc1\n")
         self.modules = ["PhysProof", "PhysProof.A", "PhysProof.B", "PhysProof.C"]

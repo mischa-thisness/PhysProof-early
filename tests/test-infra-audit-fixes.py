@@ -456,7 +456,7 @@ class HonestyScannerClassifierAndDetectorsTests(unittest.TestCase):
             proj = Path(td)
             init_git_repo(proj)
             (proj / "scripts").mkdir()
-            for name in ("sorry-scan.sh", "_sorry_stats.py", "_atomic_json.py", "_lean_comments.py"):
+            for name in ("sorry-scan.sh", "_sorry_stats.py", "_atomic_json.py", "_lean_comments.py", "_lean_sources.py"):
                 if (SCRIPTS / name).is_file():
                     shutil.copy2(SCRIPTS / name, proj / "scripts" / name)
             (proj / "PhysProof").mkdir()
