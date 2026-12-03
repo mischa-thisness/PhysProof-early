@@ -357,8 +357,8 @@ def collect_metrics():
                     if arg.startswith("PhysProof"):
                         module = arg
                         break
+                # No pid: samples go to the public dashboard Worker.
                 lake_procs.append({
-                    "pid": info["pid"],
                     "module": module,
                     "elapsed_s": round(time.time() - info["create_time"], 1) if info.get("create_time") else None,
                 })
@@ -398,7 +398,6 @@ def collect_metrics():
                 except Exception:
                     pass
                 lean_procs.append({
-                    "pid": info["pid"],
                     "rss_mb": round(rss / 1048576, 1),
                     "cpu": info.get("cpu_percent", 0),
                     "module": module,
@@ -435,10 +434,8 @@ def collect_metrics():
     worktree_agent_count = len(active_worktree_agents)
     claude_agent_count += worktree_agent_count
 
-    # Uptime and static system info
-    import platform
-    boot = psutil.boot_time()
-    uptime_secs = int(datetime.datetime.now().timestamp() - boot)
+    # No uptime, OS or kernel release: the sample is published, and those
+    # would expose the host's reboot cadence and patch level.
 
     return {
         "sampled_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -476,21 +473,12 @@ def collect_metrics():
         "claude_rss_gb": round(total_claude_rss / 1073741824, 2),
         "pkg_watts": pkg_watts,
         "cpu_temp": cpu_temp,
-        "uptime": uptime_secs,
-        "os": _OS_NAME,
-        "kernel": _KERNEL_REL,
         "ts": datetime.datetime.now().isoformat(),
     }
 
 
 _MAIN_PROJECT = None
 _DASH_CREDS = None
-import platform as _platform
-try:
-    _OS_NAME = _platform.freedesktop_os_release().get("NAME", "Linux")
-except Exception:
-    _OS_NAME = "Linux"
-_KERNEL_REL = _platform.release()
 
 
 def _get_main_project():

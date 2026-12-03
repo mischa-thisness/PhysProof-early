@@ -52,6 +52,14 @@ function timingSafeEqualStr(a, b) {
   return diff === 0;
 }
 
+// True when the request carries a valid write key. Read routes use it to
+// decide whether to serve private telemetry; it never answers on its own.
+export function isAuthorized(request, env) {
+  if (!env || !env.SYNC_KEY || !request || !request.headers) return false;
+  const key = request.headers.get("X-Sync-Key") || "";
+  return key !== "" && timingSafeEqualStr(key, env.SYNC_KEY);
+}
+
 export function checkAuth(request, env) {
   const hdrs = { ...corsHeadersFor(request, env), "X-Content-Type-Options": "nosniff" };
   if (!env.SYNC_KEY) {

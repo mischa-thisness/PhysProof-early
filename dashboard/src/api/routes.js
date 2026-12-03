@@ -1,7 +1,8 @@
 import { withGlossaryTooltips } from '../lib/glossary-tooltips.js';
 import { analyticsResponse } from './analytics.js';
 // All API route handlers
-import { corsHeaders, corsHeadersFor, checkAuth } from './cors.js';
+import { corsHeaders, corsHeadersFor, checkAuth, isAuthorized } from './cors.js';
+import { publicTelemetryMode, coarseSysmetrics, scrubSysmetricsSample } from './telemetry.js';
 import { defaultState } from '../lib/constants.js';
 import { handleAtlasApi } from './atlas.js';
 import { securityHeaders, escapeHtml, fnv1aHex, etagMatches } from '../lib/http.js';
@@ -420,6 +421,13 @@ export async function handleApiRequest(request, env, path, url) {
         const wantSessions = include.includes("sessions");
         const wantEvents = include.includes("events");
         const wantSysmetrics = include.includes("sysmetrics");
+        // Host and home telemetry is private (telemetry.js): a request with a
+        // valid write key gets all of it; an anonymous one gets only what
+        // PUBLIC_TELEMETRY allows, and the private keys are not even read.
+        const privileged = isAuthorized(request, env);
+        const telemetryMode = privileged ? "full" : publicTelemetryMode(env);
+        const showPrivate = telemetryMode === "full";
+        const showSysmetrics = wantSysmetrics && telemetryMode !== "off";
         // Read one coherent snapshot before the conditional request check.
         // A KV last-activity stamp cannot version strongly consistent events.
         let eventSnapshot = null;
@@ -473,12 +481,17 @@ export async function handleApiRequest(request, env, path, url) {
         const [lastSync, kvLastActivity, ...telemetryText] = await Promise.all([
           env.PHYSPROOF.get("last-sync"),
           env.PHYSPROOF.get("last-activity"),
-          env.PHYSPROOF.get("context-usage", "text"),
-          env.PHYSPROOF.get("usage-limits", "text"),
-          wantSysmetrics ? env.PHYSPROOF.get("sysmetrics", "text") : Promise.resolve(null),
+          showPrivate ? env.PHYSPROOF.get("context-usage", "text") : Promise.resolve(null),
+          showPrivate ? env.PHYSPROOF.get("usage-limits", "text") : Promise.resolve(null),
+          showSysmetrics ? env.PHYSPROOF.get("sysmetrics", "text") : Promise.resolve(null),
           env.PHYSPROOF.get("session-vitals", "text"),
-          env.PHYSPROOF.get("inverter-state", "text"),
+          showPrivate ? env.PHYSPROOF.get("inverter-state", "text") : Promise.resolve(null),
         ]);
+        // A privileged body must never be stored by a shared cache or served
+        // to an anonymous reader, so it is private and its tag differs.
+        const stateHeaders = privileged
+          ? { ...cachedHeaders, "Cache-Control": "private, no-cache", "Vary": "Accept-Encoding, Origin, X-Sync-Key" }
+          : cachedHeaders;
         const eventActivity = eventSnapshot?.lastActivity;
         const lastActivity = eventActivity && (!Number.isFinite(Date.parse(kvLastActivity)) || Date.parse(eventActivity) > Date.parse(kvLastActivity))
           ? eventActivity : kvLastActivity;
@@ -487,14 +500,16 @@ export async function handleApiRequest(request, env, path, url) {
         const settling = Date.now() - newestStamp < 300000;
         // Length-prefixed, so no two telemetry tuples share an ETag input.
         const etagBase = String(lastSync || '') + '|' + String(lastActivity || '') + '|' + include + (lite ? '|lite' : '')
+          + '|telemetry:' + telemetryMode
           + (eventSnapshot ? '|event-revision:' + eventSnapshot.revision : '')
           + (settling ? '|settling' : '')
           + telemetryText.map(t => t === null ? '|' : '|' + t.length + ':' + t).join('');
         const etag = '"s' + (etagBase.length) + '-' + fnv1aHex(etagBase) + '"';
         if (etagMatches(request.headers.get('If-None-Match'), etag)) {
-          return new Response(null, { status: 304, headers: { ...cachedHeaders, "ETag": etag } });
+          return new Response(null, { status: 304, headers: { ...stateHeaders, "ETag": etag } });
         }
-        const [contextUsage, usageLimits, sysmetrics, sessionVitals, inverterState] = telemetryText.map(t => t === null ? null : JSON.parse(t));
+        const [contextUsage, usageLimits, rawSysmetrics, sessionVitals, inverterState] = telemetryText.map(t => t === null ? null : JSON.parse(t));
+        const sysmetrics = telemetryMode === "coarse" ? coarseSysmetrics(rawSysmetrics) : rawSysmetrics;
         // Events: trim to the newest 400. The feed renders newest-first and the
         // client caps the DOM at 500; older events rotate out anyway. (was 1000)
         const EVENTS_TAIL = 400;
@@ -564,7 +579,7 @@ export async function handleApiRequest(request, env, path, url) {
             inverter: inverterState || null,
             sessionCount,
             sessionsSig,
-          }, { headers: { ...cachedHeaders, "ETag": etag } });
+          }, { headers: { ...stateHeaders, "ETag": etag } });
         }
         const fetches = [
           env.PHYSPROOF.get("current-state", "json"),
@@ -607,12 +622,16 @@ export async function handleApiRequest(request, env, path, url) {
           mathlibImports: mathlibImports || null,
           inverter: inverterState || null,
           leanFileIndex: leanFileIndex || null,
-        }, { headers: { ...cachedHeaders, "ETag": etag } });
+        }, { headers: { ...stateHeaders, "ETag": etag } });
       }
 
       if (path === "/api/sysmetrics") {
+        // Private like the /api/state gauges: full for a valid write key,
+        // projected under PUBLIC_TELEMETRY=coarse, otherwise 401.
+        const mode = isAuthorized(request, env) ? "full" : publicTelemetryMode(env);
+        if (mode === "off") return Response.json({ error: "unauthorized" }, { status: 401, headers: apiHeaders });
         const data = await env.PHYSPROOF.get("sysmetrics", "json") || [];
-        return Response.json(data, { headers: apiHeaders });
+        return Response.json(mode === "coarse" ? coarseSysmetrics(data) : data, { headers: apiHeaders });
       }
 
       if (path === "/api/universe-metrics" && request.method === "POST") {
@@ -715,7 +734,9 @@ export async function handleApiRequest(request, env, path, url) {
           // folds the sysmetrics text into its ETag by content instead, so a
           // 304 never hides a newer sample (see the /api/state ETag comment).
           try {
-            const sample = typeof event.message === "string" ? JSON.parse(event.message) : event.message;
+            // Kernel, uptime and process ids are dropped on the way in,
+            // whatever the emitter sent.
+            const sample = scrubSysmetricsSample(typeof event.message === "string" ? JSON.parse(event.message) : event.message);
             sample.received_at = event.received_at;
             const ring = await env.PHYSPROOF.get("sysmetrics", "json") || [];
             ring.push(sample);
@@ -1416,6 +1437,11 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/briefing") {
+        // The session briefing is the agent's local working notes (gitignored
+        // in the repo); only a request with a valid write key may read it.
+        if (!isAuthorized(request, env)) {
+          return Response.json({ error: "unauthorized" }, { status: 401, headers: apiHeaders });
+        }
         const briefing = await env.PHYSPROOF.get("session-briefing")
           || "No session briefing synced yet. The briefing is written by `make session` and pushed as part of the next dashboard sync.";
         return new Response(briefing, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });

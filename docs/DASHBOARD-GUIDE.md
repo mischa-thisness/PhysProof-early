@@ -643,7 +643,9 @@ Key endpoints. Most live in `handleApiRequest` in `dashboard/src/api/routes.js`;
 
 | Endpoint | Method | Purpose |
 |----------|--------|---------|
-| `/api/state` | GET | Project state (sorry-db, audit, metrics); `?include=` adds sessions, events and sysmetrics, and `?lite=1` omits the sync-cadence blobs for polls |
+| `/api/state` | GET | Project state (sorry-db, audit, metrics); `?include=` adds sessions, events and sysmetrics, and `?lite=1` omits the sync-cadence blobs for polls. Host and home telemetry is private, see **Private telemetry** below |
+| `/api/sysmetrics` | GET | The sysmetrics ring: full with a valid `X-Sync-Key`, coarse under `PUBLIC_TELEMETRY=coarse`, otherwise 401 |
+| `/api/briefing` | GET | The synced session briefing; 401 without a valid `X-Sync-Key` (`/api/briefing-meta` stays public) |
 | `/api/sync` | POST | Push state from `push-dashboard.sh` (request body capped at 24 MiB) |
 | `/api/event` | POST | Live feed event from `emit.sh` |
 | `/api/events` | GET | Recent live feed events |
@@ -674,6 +676,8 @@ Key endpoints. Most live in `handleApiRequest` in `dashboard/src/api/routes.js`;
 | `/feed.xml` | GET | RSS feed of recent events |
 
 All write endpoints require the `X-Sync-Key` header (500 when the Worker has no `SYNC_KEY`). All but `POST /api/universe-metrics` count against `checkRateLimit`: 120 requests a minute per endpoint and isolate, a brake rather than a global quota (429). A body over its route's cap gets 413 `{"error":"Request too large"}` (the search-index routes give a text reason).
+
+**Private telemetry.** The build host's gauges (`sysmetrics`), the agent's usage gauges (`contextUsage`, `usageLimits`) and the Home Assistant readings (`inverter`) are served in full only to a request with a valid `X-Sync-Key`; such a response is `Cache-Control: private, no-cache` and has its own ETag. Anonymous readers get `null` for all four unless the Worker variable `PUBLIC_TELEMETRY` is `coarse`, which publishes build-progress sysmetrics only (CPU and memory percentages, Lean and lake modules, build counters; no temperature, power, process ids or host identity; `COARSE_SYSMETRICS_FIELDS` in `dashboard/src/api/telemetry.js`). Usage gauges and home sensors are never public. The Worker drops `kernel`, `uptime`, `os` and process ids from every stored sysmetrics sample, and `emit-sysmetrics.py` no longer sends them.
 
 **Revalidation.** `/api/state` (lite and full), `/api/heartbeats`, `/api/lessons`, `/api/references`, `/api/narratives`, `/api/decl-index` and the Atlas manifest answer 304 to a matching `If-None-Match`: weak (Cloudflare adds `W/` when it compresses), listed or `*` (`etagMatches`). The `/api/state` tag covers `last-sync`, `last-activity` (each written after the data it versions) and the telemetry text, so a 304 never hides newer telemetry; for 5 minutes after the newer stamp it carries a settling mark, so a body read mid-propagation cannot outlive that window. The SPA fetches heartbeats with `cache: 'no-cache'`.
 

@@ -35,11 +35,15 @@ const env = { SYNC_KEY: 'test-only', PHYSPROOF: {
   async get(k, type) { reads.push(k); const v = stored.has(k) ? stored.get(k) : null; return type === 'json' && v !== null ? JSON.parse(v) : v; },
   async delete(k) { puts.push('delete:' + k); stored.delete(k); },
 } };
-async function request(path, { inm, body, method } = {}) {
+// /api/state serves host and home telemetry only to a request with a write
+// key, so its reads here are keyed unless auth is false (section 3g covers
+// the anonymous view).
+async function request(path, { inm, body, method, auth } = {}) {
   const url = new URL(path, 'https://example.test');
   const headers = {};
   if (inm !== undefined) headers['If-None-Match'] = inm;
-  if (body !== undefined) headers['X-Sync-Key'] = 'test-only';
+  if (auth === undefined) auth = body !== undefined || url.pathname === '/api/state';
+  if (auth) headers['X-Sync-Key'] = 'test-only';
   const init = { headers, method: method || (body !== undefined ? 'POST' : 'GET') };
   if (body !== undefined) init.body = typeof body === 'string' ? body : JSON.stringify(body);
   return handleApiRequest(new Request(url, init), env, url.pathname, url);
@@ -149,7 +153,7 @@ for (const path of [LIVE, LITE]) {
   reads.length = 0;
   const r = await expect304(path, 'W/' + etag);
   assert.equal(r.headers.get('ETag'), etag);
-  assert.equal(r.headers.get('Cache-Control'), 'public, max-age=10, stale-while-revalidate=60');
+  assert.equal(r.headers.get('Cache-Control'), 'private, no-cache', 'a keyed body is never shared-cacheable');
   assert.deepEqual([...reads].sort(), ['context-usage', 'inverter-state', 'last-activity', 'last-sync', 'session-vitals', 'sysmetrics', 'usage-limits']);
 }
 assert.notEqual((await stateTag(LIVE)).etag, (await stateTag(LITE)).etag, 'lite and full never share a tag');
@@ -339,6 +343,58 @@ try {
   Date.now = realNow;
 }
 ok('/api/state: tags minted while the stamps settle expire 5 minutes after the write; settled tags do not');
+
+// 3g. Anonymous readers: the private telemetry keys are neither read nor
+// served, the body is publicly cacheable under its own tag, and
+// PUBLIC_TELEMETRY=coarse publishes only build-progress sysmetrics.
+for (const [k, v] of Object.entries(seed)) stored.set(k, v);
+stored.set('sysmetrics', JSON.stringify([{ sampled_at: T0, cpu_avg: 12, mem_pct: 40, cpu_temp: 61, pkg_watts: 30,
+  lean_procs: [{ module: 'PhysProof.A', rss_mb: 900, elapsed_s: 3, cmd: 'x' }], received_at: T0 }]));
+for (const path of [LIVE, LITE]) {
+  reads.length = 0;
+  const anon = await request(path, { auth: false });
+  assert.equal(anon.status, 200);
+  assert.equal(anon.headers.get('Cache-Control'), 'public, max-age=10, stale-while-revalidate=60');
+  assert.deepEqual(reads.filter(k => ['context-usage', 'usage-limits', 'sysmetrics', 'inverter-state'].includes(k)), [], 'no private key is read');
+  const body = await anon.json();
+  for (const f of ['contextUsage', 'usageLimits', 'sysmetrics', 'inverter']) assert.equal(body[f], null, path + ': anonymous ' + f + ' is null');
+  assert.deepEqual(body.sessionVitals, JSON.parse(seed['session-vitals']));
+  const keyed = await stateTag(path);
+  assert.notEqual(anon.headers.get('ETag'), keyed.etag, 'anonymous and keyed bodies never share a tag');
+  assert.equal((await request(path, { auth: false, inm: keyed.etag })).status, 200, 'a keyed tag is no 304 for an anonymous reader');
+  assert.equal((await request(path, { auth: false, method: 'GET', inm: anon.headers.get('ETag') })).status, 304);
+  const wrongKey = await handleApiRequest(new Request(new URL(path, 'https://example.test'), { headers: { 'X-Sync-Key': 'wrong' } }), env, '/api/state', new URL(path, 'https://example.test'));
+  assert.equal((await wrongKey.json()).inverter, null, 'a wrong key is anonymous');
+}
+env.PUBLIC_TELEMETRY = 'coarse';
+try {
+  const coarse = await (await request(LITE, { auth: false })).json();
+  assert.deepEqual(coarse.sysmetrics, [{ sampled_at: T0, cpu_avg: 12, mem_pct: 40, received_at: T0,
+    lean_procs: [{ module: 'PhysProof.A', rss_mb: 900, elapsed_s: 3 }], lake_procs: [] }]);
+  for (const f of ['contextUsage', 'usageLimits', 'inverter']) assert.equal(coarse[f], null, 'coarse keeps ' + f + ' private');
+  const sm = await request('/api/sysmetrics', { auth: false });
+  assert.equal(sm.status, 200);
+  assert.equal((await sm.json())[0].cpu_temp, undefined);
+} finally { delete env.PUBLIC_TELEMETRY; }
+assert.equal((await request('/api/sysmetrics', { auth: false })).status, 401);
+assert.equal((await (await request('/api/sysmetrics', { auth: true })).json())[0].cpu_temp, 61);
+ok('/api/state and /api/sysmetrics keep host and home telemetry private from anonymous readers');
+
+// 3h. Stored sysmetrics samples lose the host-identifying fields, whoever sent them.
+assert.equal((await request('/api/event', { body: ev('sysmetrics', JSON.stringify({ sampled_at: T0, cpu_avg: 5, kernel: 'k', uptime: 9, os: 'o',
+  lean_procs: [{ pid: 4, module: 'M' }], lake_procs: [{ pid: 5, module: 'L' }] })) })).status, 200);
+const last = JSON.parse(stored.get('sysmetrics')).at(-1);
+for (const f of ['kernel', 'uptime', 'os']) assert.equal(f in last, false, f + ' is not stored');
+assert.deepEqual(last.lean_procs, [{ module: 'M' }]);
+assert.deepEqual(last.lake_procs, [{ module: 'L' }]);
+ok('/api/event drops kernel, uptime, os and process ids from sysmetrics samples');
+
+// 3i. The session briefing is private; its metadata is not.
+stored.set('session-briefing', 'local notes');
+assert.equal((await request('/api/briefing', { auth: false })).status, 401);
+assert.equal(await (await request('/api/briefing', { auth: true })).text(), 'local notes');
+assert.equal((await request('/api/briefing-meta', { auth: false })).status, 200);
+ok('/api/briefing answers 401 without a write key');
 
 console.log('PASS dashboard ETag revalidation: ' + passed + ' cases');
 } finally { await liveEvents.dispose(); }

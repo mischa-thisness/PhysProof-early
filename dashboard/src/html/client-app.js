@@ -18822,7 +18822,9 @@ function openBriefingModal(triggerEl) {
   if (body) body.innerHTML = 'Loading session briefing...';
   if (header) header.innerHTML = '';
   Promise.all([
-    fetch('/api/briefing').then(function(r){return r.text();}).catch(function(){return '';}),
+    // The briefing is private (401 without a write key): show nothing from
+    // an error body.
+    fetch('/api/briefing').then(function(r){return r.ok ? r.text() : (r.status === 401 ? '(The session briefing is private.)' : '');}).catch(function(){return '';}),
     fetch('/api/briefing-meta').then(function(r){return r.json();}).catch(function(){return {};})
   ]).then(function(results) {
     var txt = results[0] || '(no briefing available)';
