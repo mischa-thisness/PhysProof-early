@@ -9,8 +9,15 @@
 #   bash scripts/push-inverter.sh --loop 30    # push every 30 seconds
 #
 # Required env vars (in .env):
-#   HA_URL            — Home Assistant base URL (e.g., http://homeassistant.local:8123)
-#   HA_TOKEN          — Long-lived access token from Home Assistant
+#   HA_URL            — Home Assistant base URL, https (e.g., https://homeassistant.example:8123)
+#   HA_TOKEN          — Long-lived access token from Home Assistant. Mint it
+#                       for a dedicated non-admin user: this script only reads
+#                       sensor states, and the token controls the whole house.
+#
+# The token goes to curl on stdin (`-H @-`), never on its command line, which
+# other local users can read in /proc/*/cmdline (SEC-16, audit 2026-11). A
+# plain http:// HA_URL still works but sends the token in clear over the LAN,
+# so the script warns once at startup unless the host is loopback.
 #
 # Optional env vars:
 #   HA_BATTERY_V      — Entity ID for battery voltage    (default: sensor.2000w_battery_voltage)
@@ -95,6 +102,11 @@ if [ -z "$HA_URL" ] || [ -z "$HA_TOKEN" ]; then
     exit 1
 fi
 
+case "$HA_URL" in
+    https://*|http://localhost|http://localhost[:/]*|http://127.0.0.1|http://127.0.0.1[:/]*|http://\[::1\]*) ;;
+    *) echo "push-inverter: warning: HA_URL is not https, so the Home Assistant token crosses the network in clear; use an https URL" >&2 ;;
+esac
+
 # Entity IDs (override via env)
 E_BATTERY="${HA_BATTERY_V:-sensor.2000w_battery_voltage}"
 E_LOAD="${HA_LOAD_W:-sensor.2000w_load_active_watts}"
@@ -133,8 +145,10 @@ ha_get() (
     # --max-time/--connect-timeout: a sleeping/slow HA box must never wedge
     # the 60s loop — the audit found this exact curl blocking forever
     # (heartbeat 514s stale on a 60s interval).
-    curl -sf --connect-timeout 3 --max-time 8 \
-        -H "Authorization: Bearer $HA_TOKEN" \
+    # The token goes on stdin (`-H @-`; printf is a builtin, so it never
+    # appears in any argv): a -H argument is readable in /proc/*/cmdline.
+    printf 'Authorization: Bearer %s\n' "$HA_TOKEN" | curl -sf --connect-timeout 3 --max-time 8 \
+        -H @- \
         -H "Content-Type: application/json" \
         "$HA_URL/api/states/$1" 2>/dev/null | python3 -c "import sys,json; print(json.load(sys.stdin).get('state',''))" 2>/dev/null
 )
