@@ -1,7 +1,7 @@
 import { withGlossaryTooltips } from '../lib/glossary-tooltips.js';
 import { analyticsResponse } from './analytics.js';
 // All API route handlers
-import { corsHeaders, corsHeadersFor, checkAuth, isAuthorized } from './cors.js';
+import { corsHeaders, corsHeadersFor, checkAuth, isAuthorized, extractClientIp, requestIdentity, hasScope } from './cors.js';
 import { publicTelemetryMode, coarseSysmetrics, scrubSysmetricsSample } from './telemetry.js';
 import { defaultState } from '../lib/constants.js';
 import { handleAtlasApi } from './atlas.js';
@@ -341,14 +341,6 @@ var cachedHeaders = {
 // pruned on each check, and empty buckets are evicted so _rateBuckets stays bounded.
 var _rateBuckets = new Map();
 var _rateLastSweep = 0;
-function extractClientIp(request) {
-  if (!request || !request.headers || typeof request.headers.get !== "function") return "anon";
-  const cfIp = request.headers.get("CF-Connecting-IP");
-  if (cfIp && cfIp.trim()) return cfIp.trim().slice(0, 64);
-  const xff = request.headers.get("X-Forwarded-For");
-  if (xff && xff.trim()) return xff.split(",")[0].trim().slice(0, 64) || "anon";
-  return "anon";
-}
 function checkRateLimit(endpoint, request, respHeaders) {
   var now = Date.now();
   var cutoff = now - 60000;
@@ -635,7 +627,7 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/universe-metrics" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "universe-metrics");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/universe-metrics", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -657,7 +649,7 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/event" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "event");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/event", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -668,6 +660,11 @@ export async function handleApiRequest(request, env, path, url) {
         let event;
         try { event = JSON.parse(eventBody); } catch { return Response.json({ error: "Invalid event JSON" }, { status: 400, headers: apiHeaders }); }
         if (!continuityEvent(event, false)) return Response.json({ error: "Invalid event identity or attribution" }, { status: 400, headers: apiHeaders });
+        // A key scoped to "metrics" (a telemetry daemon) may post gauge events
+        // only, never feed content.
+        if (!hasScope(requestIdentity(request), "event") && !METRIC_EVENT_TYPES.has(event && event.type)) {
+          return Response.json({ error: "forbidden: this key may post metric events only" }, { status: 403, headers: apiHeaders });
+        }
         // Identity covers the original payload, before presentation truncation or
         // hypothesis promotion. A changed suffix must never become a retry.
         if (event.event_id) event._identity_sha256 = await eventIdentityFingerprint(event);
@@ -858,7 +855,7 @@ export async function handleApiRequest(request, env, path, url) {
       // UTF-16 units) and warns past 85%; tests/heartbeats-post-cap.mjs fails
       // if the two disagree.
       if (path === "/api/heartbeats" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "heartbeats");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/heartbeats", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -926,7 +923,7 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/annotations" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "annotations");
         if (authErr) return authErr;
         const limited = checkRateLimit("/api/annotations:POST", request, apiHeaders);
         if (limited) return limited;
@@ -994,7 +991,7 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/sync" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "sync");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/sync", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1030,10 +1027,13 @@ export async function handleApiRequest(request, env, path, url) {
         // the write is refused with 409 and nothing is stored. Enforced only
         // when the body carries expected_git_hash as a string, so a pusher that
         // predates the field (the other seat's older script) is unaffected;
-        // force: true bypasses. Re-pushing the stored revision always passes.
+        // force: true bypasses it only for a key that holds the "sync:force"
+        // scope (never the legacy shared SYNC_KEY); for any other key force is
+        // ignored. Re-pushing the stored revision always passes.
         // KV has no atomic CAS, so two syncs inside about a second can still
         // interleave; at this write rate that window is accepted.
-        if (typeof body.expected_git_hash === "string" && body.force !== true) {
+        const forced = body.force === true && hasScope(requestIdentity(request), "sync:force");
+        if (typeof body.expected_git_hash === "string" && !forced) {
           let storedHash = "";
           const meta = await readSyncMeta(env);
           if (meta && typeof meta.git_hash === "string") {
@@ -1050,7 +1050,7 @@ export async function handleApiRequest(request, env, path, url) {
           if (storedHash && !sameRevision(body.expected_git_hash, storedHash) && !sameRevision(incoming, storedHash)) {
             return Response.json({
               error: "Revision conflict: the live dashboard is at " + storedHash + ", not the expected " + (body.expected_git_hash || "(none)")
-                + ". Another publisher wrote after this push checked; pull and merge, then push again (or send force: true).",
+                + ". Another publisher wrote after this push checked; pull and merge, then push again (a key with the sync:force scope may send force: true).",
               code: "revision_conflict",
               live_git_hash: storedHash,
               expected_git_hash: body.expected_git_hash,
@@ -1196,7 +1196,7 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/session" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "session");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/session", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1357,7 +1357,7 @@ export async function handleApiRequest(request, env, path, url) {
       // rate-limited. Returns 404 if the session ID isn't present.
       // No-op if the session is already absent.
       if (path.startsWith("/api/session/") && request.method === "DELETE") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "session");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/session-delete", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1402,7 +1402,7 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/claude-nature" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "claude-nature");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/claude-nature", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1729,7 +1729,7 @@ ${items}
       // === Reports API ===
 
       if (path === "/api/reports" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "reports");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/reports", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1795,7 +1795,7 @@ ${items}
       // === Diagram API ===
 
       if (path === "/api/diagrams" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "diagrams");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/diagrams", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1839,7 +1839,7 @@ ${items}
       // === Search Index ===
 
       if (path === "/api/search-index" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "search-index");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/search-index", request, apiHeaders);
         if (rlErr) return rlErr;
@@ -1889,7 +1889,7 @@ ${items}
       // builder treats as "no shard support" instead of storing one part as
       // the whole index.
       if (path === "/api/search-index-shard" && request.method === "POST") {
-        const authErr = checkAuth(request, env);
+        const authErr = checkAuth(request, env, "search-index");
         if (authErr) return authErr;
         const rlErr = checkRateLimit("/api/search-index", request, apiHeaders);
         if (rlErr) return rlErr;

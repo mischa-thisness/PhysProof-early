@@ -17,9 +17,9 @@ console.log('PASS /api/sync stores the universe snapshot with state, including z
 // the published revision, enforced only when the body carries
 // expected_git_hash; force: true bypasses; a pusher that predates the field is
 // unaffected. Same in-memory KV, fresh keys.
-async function sync(body) {
+async function sync(body, key = 'test-only') {
   const u = new URL('https://example.test/api/sync');
-  return handleApiRequest(new Request(u, { method: 'POST', headers: { 'X-Sync-Key': 'test-only' }, body: JSON.stringify({ sorry_db: { stats: { done: 1 } }, ...body }) }), env, u.pathname, u);
+  return handleApiRequest(new Request(u, { method: 'POST', headers: { 'X-Sync-Key': key }, body: JSON.stringify({ sorry_db: { stats: { done: 1 } }, ...body }) }), env, u.pathname, u);
 }
 const kvJson = k => (stored.get(k) ? JSON.parse(stored.get(k)) : null);
 for (const k of [...stored.keys()]) stored.delete(k);
@@ -52,13 +52,21 @@ assert.equal(conflict.live_git_hash, B);
 assert.deepEqual([...stored.entries()], [...snapshot.entries()], 'a refused sync changes no key');
 console.log('PASS W1: a stale expected_git_hash is refused with 409 and no write');
 
-// force: true bypasses; re-pushing the stored revision always passes.
+// force: true bypasses only for a key holding the "sync:force" scope; the
+// legacy shared SYNC_KEY and "*" keys cannot force. Re-pushing the stored
+// revision always passes.
 r = await sync({ git_hash: B, expected_git_hash: A });
 assert.equal(r.status, 200, 're-pushing the stored revision passes');
 r = await sync({ git_hash: C, expected_git_hash: A, force: true });
-assert.equal(r.status, 200, 'force bypasses');
+assert.equal(r.status, 409, 'the legacy shared key cannot force');
+env.SYNC_KEYS = JSON.stringify({ seat: { key: 'seat-key-0123456789', scopes: ['*'] }, release: { key: 'release-key-0123456789', scopes: ['sync', 'sync:force'] } });
+r = await sync({ git_hash: C, expected_git_hash: A, force: true }, 'seat-key-0123456789');
+assert.equal(r.status, 409, 'a "*" key cannot force');
+r = await sync({ git_hash: C, expected_git_hash: A, force: true }, 'release-key-0123456789');
+assert.equal(r.status, 200, 'a sync:force key bypasses');
 assert.equal(kvJson('sync-meta').git_hash, C);
-console.log('PASS W1: force: true bypasses; re-pushing the stored revision passes');
+delete env.SYNC_KEYS;
+console.log('PASS W1: force: true bypasses only with the sync:force scope; re-pushing the stored revision passes');
 
 // Old pushers (no expected_git_hash) are unaffected, even when divergent.
 r = await sync({ git_hash: A });

@@ -56,8 +56,28 @@ OAuth token targets a different Cloudflare account than the one hosting the
 | KV namespace | `PHYSPROOF` (`[[kv_namespaces]] id` in `wrangler.toml`; `CF_KV_NAMESPACE_ID` overrides it) |
 | Domain | `physproof.thisness.us` (route on the zone) |
 
-Worker secrets: `SYNC_KEY` authorizes the write endpoints (the client side is
-`PHYSPROOF_SYNC_KEY` in `.env`). `CF_ANALYTICS_TOKEN` is bound by the deploy
+Worker secrets: `SYNC_KEYS` holds the per-writer write keys (the client side
+is `PHYSPROOF_SYNC_KEY` in each writer's `.env`). It is JSON mapping a key id
+to its secret and scopes:
+
+```json
+{"seat-a": {"key": "<openssl rand -hex 32>", "scopes": ["*"]},
+ "sysmetrics-daemon": {"key": "<...>", "scopes": ["metrics"]},
+ "reports-bot": {"key": "<...>", "scopes": ["reports", "diagrams"]}}
+```
+
+Scopes are the write routes (`sync`, `event`, `session`, `heartbeats`,
+`reports`, `diagrams`, `search-index`, `annotations`, `claude-nature`,
+`universe-metrics`), `metrics` (gauge events on `/api/event` only),
+`telemetry:read` (private telemetry and `/api/briefing`), `*` (all of those)
+and `sync:force`, which `*` does not include and which alone lets `/api/sync`
+honour `force: true`. Keys under 16 characters are ignored. Every accepted
+write logs `{"write": <scope>, "key_id": <id>}` (`wrangler tail`); revoke a
+writer by removing its entry. The older single `SYNC_KEY` secret still works
+as key id `legacy` with scope `*`; once every writer has its own key, delete
+it (`wrangler secret delete SYNC_KEY`) and rotate any key that was shared.
+`PUBLIC_TELEMETRY` (optional, `coarse`) controls what anonymous readers see
+of the host gauges (docs/DASHBOARD-GUIDE.md, **Private telemetry**). `CF_ANALYTICS_TOKEN` is bound by the deploy
 when it resolves one; `CF_ACCOUNT_TAG` and `CF_SITE_TAG` are set separately
 with `wrangler secret put`. `/api/analytics` needs all three. The optional
 `CF_WORKER_NAME` (default `physproof-dash`) names the Worker for the
