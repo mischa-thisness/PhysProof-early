@@ -53,6 +53,7 @@ class OrderCheckOnly(unittest.TestCase):
         git(self.repo, "config", "commit.gpgsign", "false")
         (self.repo / "scripts").mkdir()
         shutil.copy(PUSH, self.repo / "scripts/push-dashboard.sh")
+        shutil.copy(ROOT / "scripts/_dotenv.sh", self.repo / "scripts/_dotenv.sh")
         # .env names the dashboard but carries no sync key: the check needs none.
         (self.repo / ".env").write_text("PHYSPROOF_DASH_URL=https://dashboard.invalid\n")
         self.sha = {}

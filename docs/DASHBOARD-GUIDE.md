@@ -326,12 +326,12 @@ Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and
 - **Security:** All HTML template variables escaped via `escapeHtml()`; HTML routes, `/api/paper` included, carry `securityHeaders` (CSP, `frame-ancestors 'self'`). Write endpoints are rate limited (see **API Endpoints**). Blueprint/paper path params validated with regex + `..` traversal check. DOMPurify fallback shows error text instead of raw HTML.
 - **Deploy (named integrator only)**: `make deploy` runs `scripts/deploy-dashboard.sh`, which uploads `dashboard/dist/index.js` through the Cloudflare API directly (NOT `wrangler deploy`; see **Deploy Pipeline** below for its stages). Credentials are passed via temp file, never CLI args, so they never appear in `ps aux`.
   - **Credential resolution is four layers, and the first three are non-interactive** (s820), so an unattended deploy never blocks on a human:
-    1. env var (`CF_API_TOKEN`, or the deprecated `CF_API_KEY`) from the shell or `.env`
+    1. env var (`CF_API_TOKEN`) from the shell or `.env`
     2. **credentials file** — `$PHYSPROOF_CRED_FILE`, default `~/.config/physproof/deploy.env`, mode 0600
     3. system keyring via `secret-tool`
     4. 1Password `op` CLI — **interactive**, last resort only
   - Layer 2 makes unattended deploys reliable: the keyring needs a keyring daemon on `DBUS_SESSION_BUS_ADDRESS` and an unlocked wallet, which cron, systemd units, detached loops and post-reboot deploys lack; a 0600 file needs neither. Having the file is not publication authorization: under [AGENTS.md](../AGENTS.md), only the named integrator publishes landed code from the canonical checkout.
-  - The file holds a **scoped** token only — Workers Scripts:Edit + Workers KV Storage:Edit on this account, nothing else. The Global API Key is deliberately never written to disk: it cannot be scoped and controls DNS, tunnels and billing. It stays in the keyring / 1Password as a manual fallback.
+  - The file holds a **scoped** token only — Workers Scripts:Edit + Workers KV Storage:Edit on this account, nothing else. The Global API Key is not accepted at any layer (audit 2026-11, SEC-7): it cannot be scoped and controls DNS, tunnels and billing. A `CF_API_KEY` left in the environment is ignored with a warning; a deploy with no scoped token stops with the options message.
   - A successful layer-4 `op` fetch auto-caches into *both* the keyring and the file, so the interactive path heals itself into a permanent one. Every `op` call is `timeout`-bounded — on a locked vault `op` blocks indefinitely rather than failing.
   - Rotating or revoking: mint a replacement at <https://dash.cloudflare.com/profile/api-tokens>, write it to `~/.config/physproof/deploy.env` as `CF_API_TOKEN=…`, and `chmod 600`. Wipe caches with `rm -f ~/.config/physproof/deploy.env` and `secret-tool clear service physproof-deploy key cf_api_token`.
   - Worker bindings: the upload binds the `PHYSPROOF` KV namespace and, when the credential layers resolve one, the `CF_ANALYTICS_TOKEN` secret. `/api/analytics` also needs the `CF_ACCOUNT_TAG` and `CF_SITE_TAG` Worker secrets, set separately with `wrangler secret put` (see `.env.example`); without all three it answers 503 unless a result cached in the last 5 minutes exists. The `SYNC_KEY` secret authorizes the write endpoints.
@@ -536,7 +536,8 @@ watchdog noise, with nothing prompting cognition during work. Since session 614:
 - **Richness feedback:** `emit.sh` pipes every activity event through
   `emission-schema.py`, which prints a hint to stderr when a message is thin.
   The event still sends.
-- **Live nudge:** `.claude/hooks/cognitive-nudge.sh` (PostToolUse on `*.lean`)
+- **Live nudge:** `.claude/hooks/cognitive-nudge.sh` (PostToolUse on `*.lean`,
+  opt-in through `.claude/settings.local.json`, see docs/SESSION-PROTOCOL.md)
   injects one line when a proof file changes and the feed has been quiet for
   over 12 minutes. Tune with `PHYSPROOF_NUDGE_SILENCE_MIN` /
   `PHYSPROOF_NUDGE_RATE_MIN`; disable with `PHYSPROOF_COGNITIVE_NUDGE=0`.
@@ -633,7 +634,7 @@ Example:
 - Emit as soon as an agent completes; each proved sorry gets its own `proved` event with its key insight.
 - Assigned workers use `scripts/emit.sh` with their assigned session and investigation; the emitter routes activity archives to the canonical checkout. Worker worktrees do not need publication credentials, and emitting activity does not authorize publication or global lifecycle commands.
 - **Thinking events** (`THINKING_TYPES` in `scripts/emission-compliance.py`) and **audience events** (`explain`, and `stuck` with a named blocker) make the feed show reasoning rather than status. Emit them when genuine; one real `calibration` is worth ten decorative SVGs.
-- Leave the automatic events alone: `make end` emits `session_end`, and `lake-build.sh` (with the `auto-emit-build.sh` PostToolUse hook) emits build events.
+- Leave the automatic events alone: `make end` emits `session_end`, and `lake-build.sh` emits build events.
 - **Compliance monitoring.** `emission-compliance.py` scores emission at session end: **volume** 45 pts (full credit at 15 events), **thinking** events 25 pts (up to 6), **type diversity** 10 pts, **message richness** 10 pts (events over 120 characters carrying the reasoning) and a figure/SVG 10 pts. Watchdog, auto and decoration events do not count as cognition. Check with `make compliance`; the session briefing shows last session's score and gaps.
 
 ## API Endpoints
@@ -781,7 +782,7 @@ make end
 | `push-inverter.sh` | Inverter telemetry polling | Background (60s interval from `start-daemons.sh`) |
 | `start-daemons.sh` | Reuse healthy daemons; verify identity, startup and termination | `make session`, metrics and recovery callers |
 | `session-vitals.py` | Session metrics: proofs, agents, sorry trajectory, build status, token efficiency | Called by `emit.sh --stats` |
-| `usage-stats.sh` | Claude API usage query (cookie primary, OAuth fallback) | Called by `emit.sh --stats` |
+| `usage-stats.sh` | Claude API usage query (Claude Code OAuth login; no browser cookie) | Called by `emit.sh --stats` |
 
 The vitals build status reads the canonical build wrapper's exit sidecar and
 verified full-build stamp. A newer failed attempt reports `broken`; incomplete
@@ -842,7 +843,8 @@ The startup script's ready banner precedes daemon startup. A complete
 ### Security
 
 - `emit.sh`, `push-dashboard.sh`, `push-reports.sh`, `push-annotations.sh` and `push-diagrams.sh` pass the sync key on stdin (`-H @-`), out of `ps aux`; `tests/push-sync-key-stdin.py` fails on a new argv key under `scripts/` (two known holdouts are listed in it)
-- `usage-stats.sh` passes cookie and Bearer token via stdin (`-H @-`)
+- `usage-stats.sh` passes the OAuth Bearer token via stdin (`-H @-`); the claude.ai session-cookie source was removed (SEC-4)
+- Scripts read only the `.env` keys they use through `scripts/_dotenv.sh`, which parses the file without executing or exporting it; `deploy-dashboard.sh` also strips the project's secret variables from `npm run build` and `wrangler dev`
 - All scripts reject non-HTTPS dashboard URLs
 - `.env` credentials are git-ignored
 - API responses parsed via stdin pipe (no shell interpolation)

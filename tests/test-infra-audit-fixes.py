@@ -256,7 +256,7 @@ class CoordinationAndWorktreeToolsTests(unittest.TestCase):
             self.assertEqual(len(post_single["tasks"]), 1)
             self.assertIn("history", post_single["tasks"][0])
 
-    def test_pre_push_pland_gate_blocks_workers_and_allows_integrator_or_loop(self):
+    def test_pre_push_pland_gate_blocks_workers_and_loop_allows_integrator(self):
         hook = ROOT / ".githooks/pre-push"
         with tempfile.TemporaryDirectory(prefix="physproof-pland-") as td:
             base = Path(td)
@@ -308,17 +308,26 @@ class CoordinationAndWorktreeToolsTests(unittest.TestCase):
             )
             self.assertEqual(allowed_integrator.returncode, 0, allowed_integrator.stderr)
 
-            # Active loop pushing refs/heads/main (when not marked worker) must succeed.
+            # SEC-7: an active loop marker alone no longer authorizes main;
+            # the loop publishes its loop/* review branch instead.
             (repo / "a.txt").write_text("v2\n")
             git(repo, "add", "a.txt")
             git(repo, "commit", "-qm", "v2")
-            allowed_loop = subprocess.run(
+            blocked_loop = subprocess.run(
                 ["git", "-C", str(repo), "push", "origin", "HEAD:refs/heads/main"],
                 env={**clean_env, "PHYSPROOF_LOOP_ACTIVE": "1"},
                 capture_output=True,
                 text=True,
             )
-            self.assertEqual(allowed_loop.returncode, 0, allowed_loop.stderr)
+            self.assertNotEqual(blocked_loop.returncode, 0)
+            self.assertIn("P-land", blocked_loop.stderr)
+            loop_branch = subprocess.run(
+                ["git", "-C", str(repo), "push", "origin", "HEAD:refs/heads/loop/main"],
+                env={**clean_env, "PHYSPROOF_LOOP_ACTIVE": "1"},
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(loop_branch.returncode, 0, loop_branch.stderr)
 
     def test_setup_worktree_no_lake_and_hooks_path(self):
         setup_sh = ROOT / "scripts/setup-worktree.sh"

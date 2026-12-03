@@ -46,6 +46,31 @@ class JournalProse(unittest.TestCase):
         self.assertLessEqual(len(excerpt), 300)
 
 
+class SynthesisTrustBoundary(unittest.TestCase):
+    """The synthesis call reads agent-written text; it must have no tools."""
+
+    def test_argv_disables_tools_without_permission_bypass(self):
+        argv = NARRATIVE._claude_argv("claude", "opus")
+        self.assertNotIn("--dangerously-skip-permissions", argv)
+        i = argv.index("--tools")
+        self.assertEqual(argv[i + 1], "")
+        self.assertIn("--max-turns", argv)
+
+    def test_env_drops_project_and_deploy_variables(self):
+        base = {"PATH": "/usr/bin", "HOME": "/home/user",
+                "PHYSPROOF_SYNC_KEY": "placeholder", "CF_API_TOKEN": "placeholder",
+                "CLOUDFLARE_API_KEY": "placeholder", "CLAUDECODE": "1",
+                "CLAUDE_CODE_ENTRYPOINT": "cli", "PROJECT_DIR": "/repo",
+                "CLAUDE_CONFIG_DIR": "/home/user/.claude",
+                "ANTHROPIC_API_KEY": "placeholder"}
+        env = NARRATIVE._synthesis_env(base)
+        for gone in ("PHYSPROOF_SYNC_KEY", "CF_API_TOKEN", "CLOUDFLARE_API_KEY",
+                     "CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "PROJECT_DIR"):
+            self.assertNotIn(gone, env)
+        for kept in ("PATH", "HOME", "CLAUDE_CONFIG_DIR", "ANTHROPIC_API_KEY"):
+            self.assertIn(kept, env)
+
+
 
 if __name__ == "__main__":
     unittest.main()

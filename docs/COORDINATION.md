@@ -32,6 +32,22 @@ only fixed SHAs submitted through the registry, runs the integration checks
 below, pushes `main`, publishes, and closes each submission with
 `integrate`. Restarting the loop returns the role to the loop.
 
+The role is never implied by a script default or a running loop (audit
+2026-11, SEC-7). Pushing `main` needs `PHYSPROOF_COORDINATION_ROLE=integrator`
+exported explicitly; `end-session.sh`, `superend-session.sh`, `make quick` and
+the `.githooks/pre-push` gate treat an unset role as `worker`. By default the
+autonomous loop does not push `main` or deploy: after each iteration it pushes
+HEAD to its review branch (`PHYSPROOF_LOOP_BRANCH`, default `loop/main`) and
+opens a pull request into `main` when none is open (needs an authenticated
+`gh`; otherwise open it by hand). The integrator reviews, merges with a merge
+commit (so the loop's local `main` stays fast-forwardable onto it) and runs
+`make deploy`. `PHYSPROOF_LOOP_PUBLISH=main` restores the earlier
+push-main-and-deploy loop and still requires the explicit integrator role.
+Deploys accept only a scoped Cloudflare token (`CF_API_TOKEN`); the Global API
+Key is no longer read. These are local, cooperative gates: branch protection
+on the remote (required pull requests, status checks, signed commits) is what
+enforces them.
+
 The role belongs to one conversation, never to a seat as a whole: the
 conversation that runs the loop in the main checkout, or the one Mischa names.
 A seat can run several conversations at once (Antigravity does), so Mischa

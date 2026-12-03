@@ -39,6 +39,10 @@ The wrapper holds a file lock at `.lake-build.lock`. Raw `lake build` from two a
 
 The root `.gitattributes` stores and checks out LF everywhere, so bash scripts, hooks, `lean-toolchain` and SHA-bound evidence are byte-identical to a Linux checkout even with Git for Windows' default `core.autocrlf=true`. Run the bash tooling from WSL or Git Bash. A clone made before `.gitattributes` existed may still hold CRLF copies: delete the affected files and `git checkout -- <path>` to rewrite them. `bash scripts/check-line-endings.sh` lists any LF-only file (`*.sh`, `*.lean`, `*.py`, `*.json`, `Makefile`, `lean-toolchain`, `.githooks/*`) that carries CR. Evidence under `META/` is marked `-text` and keeps its committed bytes.
 
+### Opening the repo in an agent IDE runs its hooks
+
+If you trust this folder in Claude Code or Codex, the tracked `.claude/settings.json` and `.codex/hooks.json` run repository scripts from `.claude/hooks/` on session start and before Bash and subagent calls. They are kept to read-only guards (worktree inventory, the credential-file guard that keeps agents out of `.env`, the sorry-db check, the briefing gate, and in Claude Code the live-feed gloss check) that start no process. Telemetry and daemon hooks are opt-in through `.claude/settings.local.example.json`; see the hooks table in `docs/SESSION-PROTOCOL.md`. Review changes to `.claude/`, `.codex/`, `.githooks/` and `scripts/` in a pull request before you open that branch in an agent IDE: hook code runs with your permissions. `.github/CODEOWNERS` requires owner review for those paths.
+
 ---
 
 ## Before investing time on a `sorry`
@@ -105,7 +109,7 @@ When you finally do classify a target as blocked, **name the specific missing le
 ## Commits
 
 - Signed-off commits follow the existing style. See `git log --oneline -20` for examples.
-- Don't commit `.env` or anything in the global `.gitleaksignore`.
+- Don't commit `.env` or any credential. The gitleaks pre-commit hook (`make install-hooks`; `make session` sets it) scans staged changes with `.gitleaks.toml`, and the `Secret scan` GitHub Actions workflow scans every pushed and pull-request commit with the rules as they stand on `main` (a branch cannot loosen the rules it is scanned with). A false positive goes in `.gitleaksignore` as a gitleaks fingerprint (`<commit>:<file>:<rule>:<line>`), never as a file-wide exclusion; the CI scan honours it once it is on `main`.
 - Keep disposable local state untracked; preserve durable DBs and explicitly classified report snapshots. See `.state/README.md`.
 - Refresh `.sorry-db` through the scan/lifecycle tooling when sorry declarations change; the pre-commit guard checks consistency. The post-commit hook syncs changed heartbeat/nature files.
 

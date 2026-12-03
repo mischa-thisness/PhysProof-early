@@ -125,6 +125,7 @@ class SyncPrerequisites(unittest.TestCase):
             (directory / 'scripts').mkdir()
             script = directory / 'scripts/sync-heartbeats.sh'
             script.write_text((ROOT / 'scripts/sync-heartbeats.sh').read_text())
+            (directory / 'scripts/_dotenv.sh').write_text((ROOT / 'scripts/_dotenv.sh').read_text())
             (directory / 'heartbeats.json').write_text('{}')
             bin_dir = directory / 'bin'
             bin_dir.mkdir()

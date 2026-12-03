@@ -15,12 +15,10 @@
 
 set -euo pipefail
 
-# Load .env
-if [ -f .env ]; then
-    set -a
-    source .env
-    set +a
-fi
+# Read only the two dashboard keys from .env, without executing it or
+# exporting them (SEC-4, audit 2026-11).
+. "$(dirname "$0")/_dotenv.sh"
+dotenv_load .env PHYSPROOF_DASH_URL PHYSPROOF_SYNC_KEY
 
 DASH_URL="${PHYSPROOF_DASH_URL:-}"
 SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"

@@ -10,10 +10,10 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 DIAGRAM_DIR="$PROJECT_DIR/docs/diagrams"
 
-# Load env
-if [ -f "$PROJECT_DIR/.env" ]; then
-  source "$PROJECT_DIR/.env"
-fi
+# Read only the keys this script uses from .env, without executing it or
+# exporting them (SEC-4, audit 2026-11).
+. "$SCRIPT_DIR/_dotenv.sh"
+dotenv_load "$PROJECT_DIR/.env" PHYSPROOF_DASH_URL PHYSPROOF_SYNC_KEY PHYSPROOF_CRED_FILE
 
 # SYNC_KEY resolution, in order: env / .env, then the unattended credentials
 # file, then 1Password. The credentials-file layer (s820) matters because this

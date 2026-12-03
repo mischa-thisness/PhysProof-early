@@ -226,6 +226,11 @@ def call_claude_cli(user_prompt):
         "--model", MODEL,
         "--output-format", "json",
         "--system-prompt", SYSTEM_PROMPT,
+        # The prompt carries module docstrings from the repository. With no
+        # built-in tools, text in a docstring cannot make the call read
+        # files (Read/Grep/Glob need no approval in -p mode) and leak them
+        # into the published narrative (SEC-2, audit 2026-11).
+        "--tools", "",
         "--no-session-persistence",
     ]
 

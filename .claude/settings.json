@@ -1,4 +1,17 @@
 {
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(~/.config/physproof/deploy.env)",
+      "Read(~/.claude/.credentials.json)",
+      "Bash(cat .env)",
+      "Bash(cat ./.env)",
+      "Bash(cat .env.local)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -7,31 +20,7 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/prune-worktrees.sh\"",
             "timeout": 5,
-            "statusMessage": "Pruning stale worktrees (async)..."
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "h=\"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/auto-emit-build.sh\"; if [ -f \"$h\" ]; then bash \"$h\"; else cat >/dev/null; fi",
-            "timeout": 8,
-            "statusMessage": "Auto-emitting build status..."
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/cognitive-nudge.sh\"",
-            "timeout": 10,
-            "statusMessage": "Live-feed cognition check..."
+            "statusMessage": "Listing worktrees (read-only)..."
           }
         ]
       }
@@ -40,6 +29,12 @@
       {
         "matcher": "Bash",
         "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/secret-file-guard.sh\"",
+            "timeout": 5,
+            "statusMessage": "Checking credential-file guard..."
+          },
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/sorry-db-guard.sh\"",
@@ -62,33 +57,6 @@
             "command": "node \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/enforce-briefing-ingestion.js\"",
             "timeout": 5,
             "statusMessage": "Checking briefing status..."
-          }
-        ]
-      },
-      {
-        "matcher": "Glob|Grep|WebSearch|WebFetch",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.hyperresearch/hook.js\""
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/mid-session-checkpoint.sh\"",
-            "timeout": 10,
-            "statusMessage": "Session checkpoint..."
-          },
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/ensure-daemons.sh\"",
-            "timeout": 10,
-            "statusMessage": "Ensuring metrics daemons..."
           }
         ]
       }

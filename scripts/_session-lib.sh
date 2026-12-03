@@ -8,6 +8,9 @@
 #   git_add_tracked     — Stage all tracked + known files (no hardcoded lists)
 #   emit_pipeline       — Non-blocking pipeline event emission for dashboard viewers
 #   check_lean_changes  — Check if a build input changed since a stamp file
+#   loop_publish_mode   — branch (default) or main: where the loop publishes
+#   loop_review_branch  — the loop/* branch the loop pushes in branch mode
+#   is_integrator       — true only for an explicit integrator role
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
@@ -35,6 +38,50 @@ require_canonical_lifecycle() {
         echo "       Current checkout: $root ($branch). Submit worker evidence through coordination.py." >&2
         return 1
     fi
+}
+
+# ── Publication target and role (SEC-7, audit 2026-11) ─────────────
+# Pushing refs/heads/main belongs to the integrator, and that role is never
+# assumed: an unset PHYSPROOF_COORDINATION_ROLE counts as worker for
+# publication. The autonomous loop publishes to a review branch by default:
+#   PHYSPROOF_LOOP_PUBLISH=branch (default) — push HEAD to
+#       refs/heads/$PHYSPROOF_LOOP_BRANCH (default loop/main), open a pull
+#       request into main, and skip the live deploy; the integrator deploys
+#       after the pull request merges.
+#   PHYSPROOF_LOOP_PUBLISH=main — the legacy s615 behaviour (push main, then
+#       deploy). Still needs PHYSPROOF_COORDINATION_ROLE=integrator exported.
+loop_publish_mode() {
+    case "${PHYSPROOF_LOOP_PUBLISH:-branch}" in
+        main) echo main ;;
+        branch) echo branch ;;
+        *)
+            echo "WARNING: unknown PHYSPROOF_LOOP_PUBLISH='${PHYSPROOF_LOOP_PUBLISH}'; using 'branch'" >&2
+            echo branch
+            ;;
+    esac
+}
+
+loop_review_branch() {
+    local b="${PHYSPROOF_LOOP_BRANCH:-loop/main}"
+    case "$b" in
+        loop/*)
+            if git check-ref-format "refs/heads/$b" 2>/dev/null; then
+                echo "$b"
+                return 0
+            fi
+            ;;
+    esac
+    echo "WARNING: PHYSPROOF_LOOP_BRANCH='$b' is not a valid loop/* branch; using loop/main" >&2
+    echo loop/main
+}
+
+is_integrator() {
+    [ "${PHYSPROOF_COORDINATION_ROLE:-}" = "integrator" ]
+}
+
+# True when this run is the autonomous loop publishing to a review branch.
+loop_publishes_branch() {
+    [ "${PHYSPROOF_LOOP_ACTIVE:-}" = "1" ] && [ "$(loop_publish_mode)" = "branch" ]
 }
 
 # ── Daemon management ────────────────────────────────────────────────

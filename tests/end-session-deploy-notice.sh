@@ -16,9 +16,13 @@
 #   C  nothing to commit (HEAD unchanged) while HEAD itself touched
 #      dashboard/src                            -> silent (the s903 defect:
 #                                                 the s891 form re-warned here)
-#   D  as A but inside the autonomous loop
-#      (.session-loop-state.json present)      -> one-line note, no box, no
+#   D  as A but inside the autonomous loop in legacy main mode
+#      (.session-loop-state.json present,
+#      PHYSPROOF_LOOP_PUBLISH=main)             -> one-line note, no box, no
 #                                                 emission (loop_publish deploys)
+#   E  as D but in the default branch mode      -> one-line note that the deploy
+#                                                 follows the PR merge, no box,
+#                                                 no emission
 #
 # Usage: bash tests/end-session-deploy-notice.sh
 # Exit 0 when every assertion holds; 1 otherwise. No network, no repo writes.
@@ -122,15 +126,29 @@ HEAD_TOUCHES=$(git diff-tree --no-commit-id --name-only -r HEAD -- dashboard/src
 ok "planted: HEAD does touch dashboard/src, so an unconditional HEAD read would re-warn" [ "$HEAD_TOUCHES" -eq 1 ]
 
 # ── Case D: inside the autonomous loop ────────────────────────────────────
-echo "Case D: dashboard/src commit inside the autonomous loop"
+echo "Case D: dashboard/src commit inside the autonomous loop (legacy main mode)"
 PRE=$(git rev-parse HEAD)
 echo "// v3" > dashboard/src/html/glossary.js
 git commit -q -am "refresh glossary in loop"
 touch .session-loop-state.json
-run_block "$PRE"
+PHYSPROOF_LOOP_PUBLISH=main run_block "$PRE"
 rm -f .session-loop-state.json
 ok "block exits 0" [ "$RC" -eq 0 ]
 ok "one-line loop note" contains "$OUT" 'loop_publish will deploy'
+not_ok "no box inside the loop" contains "$OUT" 'NOT DEPLOYED'
+ok "no emission inside the loop (still 1)" [ "$(emit_count)" -eq 1 ]
+
+# ── Case E: inside the autonomous loop, default branch mode ──────────────
+echo "Case E: dashboard/src commit inside the autonomous loop (branch mode)"
+PRE=$(git rev-parse HEAD)
+echo "// v4" > dashboard/src/html/glossary.js
+git commit -q -am "refresh glossary in loop, branch mode"
+touch .session-loop-state.json
+PHYSPROOF_LOOP_PUBLISH= run_block "$PRE"
+rm -f .session-loop-state.json
+ok "block exits 0" [ "$RC" -eq 0 ]
+ok "one-line note: deploy follows the PR merge" contains "$OUT" 'deploy after the loop pull request merges'
+not_ok "branch mode does not claim loop_publish deploys" contains "$OUT" 'loop_publish will deploy'
 not_ok "no box inside the loop" contains "$OUT" 'NOT DEPLOYED'
 ok "no emission inside the loop (still 1)" [ "$(emit_count)" -eq 1 ]
 

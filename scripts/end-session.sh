@@ -1715,14 +1715,37 @@ fi
 # have. Capture whether the push actually reached the remote so the recap can
 # say so — the loud success event should not imply off-machine durability that
 # a failed push didn't deliver.
+#
+# Push target (SEC-7, audit 2026-11): the role is never defaulted to
+# integrator. Inside the autonomous loop in branch mode (the default, see
+# loop_publish_mode in _session-lib.sh) the commit goes to the loop's review
+# branch and session-loop.sh opens the pull request. Pushing main needs an
+# explicit PHYSPROOF_COORDINATION_ROLE=integrator.
 PUSH_OK=0
+PUSH_MAIN=0
 if [ "$COMMIT_OK" -eq 1 ]; then
-    if PHYSPROOF_COORDINATION_ROLE="${PHYSPROOF_COORDINATION_ROLE:-integrator}" git push origin main 2>&1; then
-        echo "  Forgejo: pushed ($(git rev-parse --short HEAD))"
-        emit_pipeline "phase_d" "end: pushed $(git rev-parse --short HEAD) to Forgejo"
-        PUSH_OK=1
+    if loop_publishes_branch; then
+        LOOP_REVIEW_BRANCH=$(loop_review_branch)
+        if git push origin "HEAD:refs/heads/$LOOP_REVIEW_BRANCH" 2>&1; then
+            echo "  origin: pushed $(git rev-parse --short HEAD) to $LOOP_REVIEW_BRANCH (review branch)"
+            emit_pipeline "phase_d" "end: pushed $(git rev-parse --short HEAD) to $LOOP_REVIEW_BRANCH"
+            PUSH_OK=1
+        else
+            echo "  origin: push to $LOOP_REVIEW_BRANCH failed"
+        fi
+    elif is_integrator; then
+        if git push origin main 2>&1; then
+            echo "  origin: pushed ($(git rev-parse --short HEAD))"
+            emit_pipeline "phase_d" "end: pushed $(git rev-parse --short HEAD) to origin"
+            PUSH_OK=1
+            PUSH_MAIN=1
+        else
+            echo "  origin: push failed"
+        fi
     else
-        echo "  Forgejo: push failed"
+        echo "  Not pushed: pushing main needs PHYSPROOF_COORDINATION_ROLE=integrator."
+        echo "  Push a branch and open a pull request, or export the role if you are the"
+        echo "  designated integrator (docs/COORDINATION.md)."
     fi
 else
     echo "  !! Skipping push — commit failed"
@@ -1768,10 +1791,14 @@ rm -f "$TMPDIR_END/dashboard-sync.nonce"
 PID_DASH=$!
 
 (
-    # Same role as the origin push above: the P-land pre-push hook refuses a
-    # push to refs/heads/main on ANY remote without it, so the mirror would
-    # silently stop following main.
-    PHYSPROOF_COORDINATION_ROLE="${PHYSPROOF_COORDINATION_ROLE:-integrator}" bash scripts/sync-sourcehut.sh 2>&1
+    # The mirror follows main, so it moves only when this run pushed main as
+    # the explicit integrator (the P-land pre-push hook refuses a push to
+    # refs/heads/main on ANY remote without that role).
+    if [ "$PUSH_MAIN" -eq 1 ]; then
+        bash scripts/sync-sourcehut.sh 2>&1
+    else
+        echo "skipped (main was not pushed by an explicit integrator)"
+    fi
 ) > "$TMPDIR_END/sourcehut-sync" &
 PID_SRHT=$!
 
@@ -1977,11 +2004,15 @@ if [ "${PRE_COMMIT_HEAD:-}" != "$(git rev-parse HEAD 2>/dev/null || true)" ]; th
 fi
 if [ -n "$DASH_SRC_FILES" ]; then
     DASH_SRC_CHANGED=$(printf '%s\n' "$DASH_SRC_FILES" | { grep -c . || true; })
-    if [ -f .session-loop-state.json ]; then
-        # The autonomous loop masks this by design: the s615 directive has
-        # loop_publish run `make deploy` immediately after end-session.sh
-        # returns. Note it, do not alarm.
+    if [ -f .session-loop-state.json ] && [ "${PHYSPROOF_LOOP_PUBLISH:-branch}" = "main" ]; then
+        # Legacy loop main mode (s615 directive): loop_publish runs
+        # `make deploy` immediately after end-session.sh returns. Note it,
+        # do not alarm.
         echo "  Deploy:    $DASH_SRC_CHANGED dashboard/src file(s) in this commit — loop_publish will deploy"
+    elif [ -f .session-loop-state.json ]; then
+        # Loop branch mode (SEC-7 default): the commit goes to a review
+        # branch and pull request; the integrator deploys after merge.
+        echo "  Deploy:    $DASH_SRC_CHANGED dashboard/src file(s) in this commit — deploy after the loop pull request merges"
     else
         echo ""
         echo "  ════════════════════════════════════════════════════════════"
