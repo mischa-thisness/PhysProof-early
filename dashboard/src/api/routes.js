@@ -5,7 +5,7 @@ import { corsHeaders, corsHeadersFor, checkAuth, isAuthorized, extractClientIp, 
 import { publicTelemetryMode, coarseSysmetrics, scrubSysmetricsSample } from './telemetry.js';
 import { defaultState } from '../lib/constants.js';
 import { handleAtlasApi } from './atlas.js';
-import { securityHeaders, escapeHtml, fnv1aHex, etagMatches } from '../lib/http.js';
+import { escapeHtml, fnv1aHex, etagMatches, paperSecurityHeaders, svgSecurityHeaders } from '../lib/http.js';
 import { appendLiveEvent, readLiveEventSnapshot, eventIdentityFingerprint, liveEventsUnavailable } from './event-client.js';
 
 // A body served with a content ETag, or a 304 when the client already holds
@@ -1577,6 +1577,8 @@ export async function handleApiRequest(request, env, path, url) {
           return new Response("Invalid path", { status: 400, headers: apiHeaders });
         }
         const wantArchive = url.searchParams.get('archive') === '1';
+        // Paper HTML comes from KV (LLM-generated): sandboxed CSP, see http.js.
+        const securityHeaders = paperSecurityHeaders(url.origin);
         const { report, synced } = await readPaperCurrentness(env);
         const row = report?.files[filePath];
         const inm = request.headers.get('If-None-Match');
@@ -1618,9 +1620,9 @@ export async function handleApiRequest(request, env, path, url) {
             + '<meta name="viewport" content="width=device-width,initial-scale=1">'
             + '<title>Archived draft — ' + escapeHtml(filePath.split('/').pop()) + '</title>'
             + '<style>body{max-width:850px;margin:2rem auto;padding:0 1rem;font:18px/1.65 Georgia,serif;color:#222;background:#fffdf8}aside{font:16px/1.5 system-ui;margin-bottom:2rem}a{color:#075985}.katex-display{overflow:auto}pre{overflow:auto}article code{overflow-wrap:anywhere}img,svg{max-width:100%;height:auto}</style>'
-            + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">'
-            + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>'
-            + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>'
+            + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">'
+            + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>'
+            + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>'
             + '</head><body>' + notice + '<article>' + content + '</article>'
             + String.raw`<script>window.addEventListener("DOMContentLoaded",function(){if(window.renderMathInElement)renderMathInElement(document.querySelector("article"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false,preProcess:function(math){return math.split("\\begin{psmallmatrix}").join("\\left(\\begin{smallmatrix}").split("\\end{psmallmatrix}").join("\\end{smallmatrix}\\right)");}});});</script></body></html>`;
           return new Response(withGlossaryTooltips(page), { headers: archHeaders });
@@ -1833,7 +1835,8 @@ ${items}
         const name = path.replace("/api/diagram/", "").replace(/[^a-z0-9-]/g, "");
         const svg = await env.PHYSPROOF.get("diagram:" + name);
         if (!svg) return new Response("Not found", { status: 404, headers: apiHeaders });
-        return new Response(svg, { headers: { ...reqCors, "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff" } });
+        // Agent-authored SVG from KV: nothing in it may run when opened directly.
+        return new Response(svg, { headers: { ...reqCors, ...svgSecurityHeaders, "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       }
 
       // === Search Index ===

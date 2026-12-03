@@ -54,6 +54,26 @@ assert.ok(helpers.includes('function ppSanitizeSvg('));
         neighbor:getComputedStyle(document.getElementById('neighbor')).fill};
     });
     assert.deepEqual(fallback,{styles:0,text:'Inside',neighbor:'rgb(0, 0, 0)'});
-    console.log('PASS: diagram selector isolation, styles in defs, CSS animation, reduced motion, repeated rendering, malformed CSS/XML and unsupported-browser fallback.');
+    // Without DOMPurify the fallback walks the parsed DOM: handler spellings
+    // a regex missed (tab before '='), SMIL that rewrites href, entity-encoded
+    // javascript: URLs and script all go; fragments and http(s) links stay.
+    const hostile = await page.evaluate(() => {
+      const out = ppSanitizeSvg('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">'
+        + '<rect id="r" onclick\t="alert(1)" onload="alert(2)"/>'
+        + '<a id="a1" href="java&#x09;script:alert(3)"><animate attributeName="href" to="javascript:alert(4)"/><text>x</text></a>'
+        + '<a id="a2" xlink:href="javascript:alert(5)"><set attributeName="href" to="javascript:alert(6)"/></a>'
+        + '<a id="a3" href="https://example.org/">ok</a><use id="u" href="#r"/>'
+        + '<script>alert(7)</script><foreignObject><div>x</div></foreignObject></svg>');
+      const box = document.createElement('div');
+      box.innerHTML = out;
+      return {out, handlers: Array.from(box.querySelectorAll('*')).some(el => Array.from(el.attributes).some(a => /^on/i.test(a.name))),
+        a1: box.querySelector('#a1').getAttribute('href'), a2: box.querySelector('#a2').getAttribute('xlink:href'),
+        a3: box.querySelector('#a3').getAttribute('href'), use: box.querySelector('#u').getAttribute('href'),
+        active: box.querySelectorAll('script,foreignObject,animate,set').length};
+    });
+    assert.equal(hostile.handlers, false, 'no on* attribute survives: ' + hostile.out);
+    assert.deepEqual([hostile.a1, hostile.a2, hostile.a3, hostile.use, hostile.active], [null, null, 'https://example.org/', '#r', 0]);
+    assert.equal(await page.evaluate(() => ppSanitizeSvg('<div onclick="x">not svg</div>')), '', 'a non-SVG root renders as nothing');
+    console.log('PASS: diagram selector isolation, styles in defs, CSS animation, reduced motion, repeated rendering, malformed CSS/XML, unsupported-browser fallback and the DOMPurify-less sanitizer.');
   } finally { await browser.close(); }
 })().catch(e => {console.error(e);process.exitCode=1;});

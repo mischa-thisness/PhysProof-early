@@ -2,6 +2,14 @@
 // api/atlas.js). No imports, so each module still loads in node tests
 // without the whole Worker.
 
+// jsDelivr is allowed only for the exact package versions the site loads
+// (each load also carries SRI where the page sets it). Allowing all of
+// cdn.jsdelivr.net would let an injected <script src> pull any npm package.
+const JSD = "https://cdn.jsdelivr.net/npm/";
+export const CDN_KATEX = JSD + "katex@0.16.21/";
+const CDN_SCRIPTS = [CDN_KATEX, JSD + "mathjax@3.2.2/", JSD + "dompurify@3.2.4/", JSD + "d3@7.9.0/"].join(" ");
+const CDN_FONTS = [CDN_KATEX, JSD + "mathjax@3.2.2/"].join(" ");
+
 // The site's security headers. Every HTML document the Worker serves carries
 // them; index.js derives its framable and Argon variants from this CSP.
 export const securityHeaders = {
@@ -9,7 +17,31 @@ export const securityHeaders = {
   "X-Frame-Options": "SAMEORIGIN",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://hypothes.is; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.cdnfonts.com; font-src 'self' https://fonts.cdnfonts.com https://cdn.jsdelivr.net; img-src 'self' data: https:; frame-src 'self' https://www.youtube.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; connect-src 'self' https://hypothes.is https://cloudflareinsights.com https://static.cloudflareinsights.com",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' " + CDN_SCRIPTS + " https://static.cloudflareinsights.com https://hypothes.is; style-src 'self' 'unsafe-inline' " + CDN_KATEX + " https://fonts.cdnfonts.com; font-src 'self' https://fonts.cdnfonts.com " + CDN_FONTS + "; img-src 'self' data: https:; frame-src 'self' https://www.youtube.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; connect-src 'self' https://hypothes.is https://cloudflareinsights.com https://static.cloudflareinsights.com",
+};
+
+// Generated paper HTML (/api/paper) is LLM-written content from KV. It is
+// served as a sandboxed document: its scripts (KaTeX, the paper's own render
+// script, the glossary reader) run in an opaque origin with no access to the
+// site's storage, other frames or same-origin API reads, and it may load
+// nothing but KaTeX, the site's own scripts and fonts. origin is the site
+// origin the page was requested on, listed explicitly because 'self' is
+// ambiguous inside a sandbox.
+export function paperSecurityHeaders(origin) {
+  const self = origin && /^https?:[/][/][^/]+$/.test(origin) ? " " + origin : "";
+  return {
+    ...securityHeaders,
+    "Content-Security-Policy": "default-src 'none'; script-src 'self'" + self + " 'unsafe-inline' " + CDN_KATEX
+      + "; style-src 'self'" + self + " 'unsafe-inline' " + CDN_KATEX + " https://fonts.cdnfonts.com; font-src " + CDN_KATEX
+      + " https://fonts.cdnfonts.com data:; img-src 'self'" + self + " data: https:; connect-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox",
+  };
+}
+
+// Stored SVG diagrams (/api/diagram/*): opened directly, nothing in them may
+// run or load.
+export const svgSecurityHeaders = {
+  "X-Content-Type-Options": "nosniff",
+  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; sandbox",
 };
 
 export function escapeHtml(s) {

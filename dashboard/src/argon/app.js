@@ -155,13 +155,34 @@ function sanitizeSvg(svg) {
   if (typeof DOMPurify !== 'undefined') {
     return scopeSvgStyles(DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_ATTR: ['style'] }));
   }
-  return scopeSvgStyles(String(svg)
-    .replace(/<script[^]*?(<[/]script *>|$)/gi, '')
-    .replace(/<foreignobject[^]*?(<[/]foreignobject *>|$)/gi, '')
-    .replace(/<iframe[^]*?(<[/]iframe *>|$)/gi, '')
-    .replace(/<(embed|object)[^>]*>/gi, '')
-    .replace(/on[a-z]+ *=/gi, 'data-blocked=')
-    .replace(/(xlink:href|href)( *= *["']? *)(?!#|https?:)/gi, 'data-blocked-$1$2'));
+  return scopeSvgStyles(sanitizeSvgFallback(svg));
+}
+
+// Fail-closed fallback without DOMPurify, the same walk as the SPA's
+// ppSanitizeSvgFallback (client-app.js): parse as XML, remove active and
+// animation elements, drop on* attributes and any href that is not a
+// fragment or http(s) URL; unparseable input renders as nothing.
+const SVG_BLOCKED = new Set(['script', 'foreignobject', 'iframe', 'embed', 'object', 'animate', 'set',
+  'animatemotion', 'animatetransform', 'animatecolor', 'handler', 'listener', 'discard']);
+function sanitizeSvgFallback(svg) {
+  let doc;
+  try { doc = new DOMParser().parseFromString(String(svg), 'image/svg+xml'); } catch (_) { return ''; }
+  if (!doc || doc.getElementsByTagName('parsererror').length) return '';
+  const root = doc.documentElement;
+  if (!root || String(root.localName).toLowerCase() !== 'svg') return '';
+  for (const el of [root, ...root.getElementsByTagName('*')]) {
+    if (SVG_BLOCKED.has(String(el.localName).toLowerCase())) { el.parentNode?.removeChild(el); continue; }
+    for (const a of Array.from(el.attributes)) {
+      const name = String(a.localName || a.name).toLowerCase();
+      const compact = String(a.value).replace(/[^!-~]/g, '').toLowerCase();
+      const drop = name.startsWith('on')
+        || (['href', 'src', 'action', 'formaction'].includes(name)
+          && !(compact.startsWith('#') || compact.startsWith('https:') || compact.startsWith('http:')))
+        || (name === 'style' && (compact.includes('javascript:') || compact.includes('expression(')));
+      if (drop) el.removeAttributeNode(a);
+    }
+  }
+  return new XMLSerializer().serializeToString(root);
 }
 
 function highlightLeanCode(code, declMapForFile, activeLine) {
