@@ -686,6 +686,13 @@ assert_no_sorry yang_mills_existence_and_mass_gap_of_constructive_existence
 assert_not_axiom yang_mills_existence_and_mass_gap_of_constructive_existence uses
   constructive_yang_mills_existence_axiom
 
+-- `ConstructiveYangMillsExistence G` must stay the axiom's statement verbatim: this
+-- `example` fails to elaborate if the two drift apart. It adds no declaration, so it
+-- creates no new carrier for the confinement gate in `PhysProof.lean`.
+example (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    ConstructiveYangMillsExistence G :=
+  constructive_yang_mills_existence_axiom G
+
 /-- **The Clay axiom's quantification is wrong, and this is the proof** (s801).
 
 The hypothesis is exactly what `constructive_yang_mills_existence_axiom` asserts,
