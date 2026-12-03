@@ -3,8 +3,8 @@
 #
 # Auth (audit 2026-06-10): prefers a SCOPED API token (CF_API_TOKEN →
 # Authorization: Bearer; needs only Workers Scripts:Edit + Workers KV
-# Storage:Edit on this account). Falls back to the legacy Global API Key
-# (X-Auth-Email/X-Auth-Key) with a deprecation warning.
+# Storage:Edit on this account). The account-wide Global API Key is NOT
+# accepted (SEC-7, audit 2026-11): a CF_API_KEY in the environment is ignored.
 # Credentials are passed via temp file (not CLI args) to avoid `ps aux` exposure.
 #
 # Exit codes: 0 = deployed + verified; 1 = pre-deploy gate / deploy failure;
@@ -46,7 +46,6 @@ fi
 ACCOUNT_ID="${CF_ACCOUNT_ID:-0e9177e2217d7e43ef702b28ef906314}"
 KV_NAMESPACE_ID="${CF_KV_NAMESPACE_ID:-3997ceb3dec04d4b87bfbaaa20262a23}"
 WORKER_NAME="physproof-dash"
-CF_EMAIL="${CF_DEPLOY_EMAIL:-cloudflare+mischa@thisness.us}"
 DOMAIN="physproof.thisness.us"
 
 # ── Pre-build guard: esbuild config ──
@@ -372,9 +371,11 @@ fi
 #
 # Preferred credential: a SCOPED API token (CF_API_TOKEN) — Workers
 # Scripts:Edit + Workers KV Storage:Edit limited to this account — used as
-# `Authorization: Bearer`. Legacy fallback: the Global API Key (CF_API_KEY)
-# via X-Auth-Email/X-Auth-Key, DEPRECATED per the 2026-06-10 audit (full
-# account control, non-scopable, cached in an auto-unlocked keyring).
+# `Authorization: Bearer`. It is the ONLY credential accepted. The legacy
+# Global API Key (X-Auth-Email/X-Auth-Key) was deprecated by the 2026-06-10
+# audit and removed by the 2026-11 audit (SEC-7): it grants full account
+# control (DNS, tunnels, billing), cannot be scoped, and an unattended loop
+# deploy must not hold it.
 #
 # Four-layer lookup per credential. Layers 1-3 are ALL non-interactive, so an
 # unattended deploy never blocks on a human; layer 4 is the last resort.
@@ -394,11 +395,9 @@ fi
 # bus, no desktop session, no vault. It also works inside agent worktrees,
 # which do not carry the repo's .env.
 #
-# The file holds the SCOPED token only. The Global API Key is deliberately
-# never written to disk — it cannot be scoped and controls DNS, tunnels and
-# billing, so it stays in the keyring / 1Password as a manual fallback.
+# The file holds the SCOPED token only.
 #
-# Each layer checks the scoped token first, then the legacy key. On a
+# Each layer checks the scoped token only. On a
 # successful `op` fetch we cache into BOTH the keyring and the file, so the
 # next deploy resolves at layer 2. If a credential is ever rotated, the cached
 # copies go stale, the API call fails, and the script falls back to `op`.
@@ -406,10 +405,13 @@ fi
 # To wipe the caches manually:
 #   rm -f ~/.config/physproof/deploy.env
 #   secret-tool clear service physproof-deploy key cf_api_token
-#   secret-tool clear service physproof-deploy key cf_api_key
+#   secret-tool clear service physproof-deploy key cf_api_key   # legacy cache
 #   secret-tool clear service physproof-deploy key cf_analytics_token
 CF_API_TOKEN="${CF_API_TOKEN:-}"
-CF_API_KEY="${CF_API_KEY:-}"
+if [ -n "${CF_API_KEY:-}" ]; then
+    echo "  ⚠ CF_API_KEY (Global API Key) is set but no longer accepted — ignoring it. Provide a scoped CF_API_TOKEN."
+fi
+unset CF_API_KEY
 CF_ANALYTICS_TOKEN="${CF_ANALYTICS_TOKEN:-}"
 CRED_SOURCE=""
 CRED_FILE="${PHYSPROOF_CRED_FILE:-$HOME/.config/physproof/deploy.env}"
@@ -417,8 +419,6 @@ CRED_FILE="${PHYSPROOF_CRED_FILE:-$HOME/.config/physproof/deploy.env}"
 # Layer 1: env var (set in .env or shell)
 if [ -n "$CF_API_TOKEN" ]; then
     CRED_SOURCE="env (scoped token)"
-elif [ -n "$CF_API_KEY" ]; then
-    CRED_SOURCE="env (global key)"
 fi
 
 # Layer 2: credentials file. Values are extracted key-by-key rather than the
@@ -436,13 +436,10 @@ if [ -f "$CRED_FILE" ]; then
         *) echo "  ⚠ $CRED_FILE is mode ${CRED_FILE_PERMS:-unknown} — expected 600. Fix: chmod 600 $CRED_FILE" ;;
     esac
     if [ -z "$CF_API_TOKEN" ];       then CF_API_TOKEN=$(cred_file_get CF_API_TOKEN); fi
-    if [ -z "$CF_API_KEY" ];         then CF_API_KEY=$(cred_file_get CF_API_KEY); fi
     if [ -z "$CF_ANALYTICS_TOKEN" ]; then CF_ANALYTICS_TOKEN=$(cred_file_get CF_ANALYTICS_TOKEN); fi
     if [ -z "$CRED_SOURCE" ]; then
         if [ -n "$CF_API_TOKEN" ]; then
             CRED_SOURCE="cred file (scoped token)"
-        elif [ -n "$CF_API_KEY" ]; then
-            CRED_SOURCE="cred file (global key)"
         fi
     fi
 fi
@@ -457,12 +454,6 @@ if [ -z "$CRED_SOURCE" ] && command -v secret-tool >/dev/null 2>&1; then
     CF_API_TOKEN=$(timeout -s KILL 5 secret-tool lookup service physproof-deploy key cf_api_token 2>/dev/null || true)
     if [ -n "$CF_API_TOKEN" ]; then
         CRED_SOURCE="keyring (scoped token)"
-    else
-        KEYRING_API_KEY=$(timeout -s KILL 5 secret-tool lookup service physproof-deploy key cf_api_key 2>/dev/null || true)
-        if [ -n "$KEYRING_API_KEY" ]; then
-            CF_API_KEY="$KEYRING_API_KEY"
-            CRED_SOURCE="keyring (global key)"
-        fi
     fi
 fi
 
@@ -488,16 +479,11 @@ if [ -z "$CRED_SOURCE" ]; then
     # deploy that built its bundle and never advanced `.last-lean-sync`.
     # 20 s is generous for an unlocked vault and still fails fast enough that
     # the operator gets the credential-options message instead of a silent
-    # stall. Scoped token first ("Deploy API Token" field on the Cloudflare
-    # item); an absent field falls through to the legacy Global API Key.
+    # stall. Scoped token only ("Deploy API Token" field on the Cloudflare
+    # item); the Global API Key field is never read.
     CF_API_TOKEN=$(timeout -s KILL 20 op item get "$OP_CF_ITEM" --fields label="Deploy API Token" --reveal 2>/dev/null || echo "")
     if [ -n "$CF_API_TOKEN" ]; then
         CRED_SOURCE="1password (scoped token)"
-    else
-        CF_API_KEY=$(timeout -s KILL 20 op item get "$OP_CF_ITEM" --fields label="Global API Key" --reveal 2>/dev/null || echo "")
-        if [ -n "$CF_API_KEY" ]; then
-            CRED_SOURCE="1password (global key)"
-        fi
     fi
     if [ -z "$CRED_SOURCE" ]; then
         echo "  ❌ Could not read a Cloudflare credential."
@@ -510,7 +496,7 @@ if [ -z "$CRED_SOURCE" ]; then
         echo "    2. Sign in to 1Password:         op signin  (then re-run: make deploy)"
         echo "    3. Cache into system keyring:    echo 'TOKEN' | secret-tool store --label='PhysProof CF Deploy Token' service physproof-deploy key cf_api_token"
         echo "    4. Set in .env:                  CF_API_TOKEN=<scoped token>  CF_ANALYTICS_TOKEN=<token>"
-        echo "       (legacy: CF_API_KEY=<global key>, deprecated)"
+        echo "       (the Global API Key / CF_API_KEY is no longer accepted)"
         echo ""
         echo "  Mint a fresh scoped token (Workers Scripts:Edit + Workers KV"
         echo "  Storage:Edit on this account only) at:"
@@ -529,15 +515,9 @@ if [ -z "$CRED_SOURCE" ]; then
     # Cache failure is loud but non-fatal (set -e would otherwise abort the
     # deploy over a keyring hiccup — the credential itself is already in hand).
     if command -v secret-tool >/dev/null 2>&1; then
-        if [ -n "$CF_API_TOKEN" ]; then
-            printf '%s' "$CF_API_TOKEN" | secret-tool store --label='PhysProof CF Deploy Token' service physproof-deploy key cf_api_token 2>/dev/null \
-                && echo "  cached scoped token to system keyring (future deploys will skip op)" \
-                || echo "  ⚠ keyring cache failed — next deploy will refetch from op"
-        else
-            printf '%s' "$CF_API_KEY" | secret-tool store --label='PhysProof CF API Key' service physproof-deploy key cf_api_key 2>/dev/null \
-                && echo "  cached API key to system keyring (future deploys will skip op)" \
-                || echo "  ⚠ keyring cache failed — next deploy will refetch from op"
-        fi
+        printf '%s' "$CF_API_TOKEN" | secret-tool store --label='PhysProof CF Deploy Token' service physproof-deploy key cf_api_token 2>/dev/null \
+            && echo "  cached scoped token to system keyring (future deploys will skip op)" \
+            || echo "  ⚠ keyring cache failed — next deploy will refetch from op"
         if [ -n "$CF_ANALYTICS_TOKEN" ]; then
             printf '%s' "$CF_ANALYTICS_TOKEN" | secret-tool store --label='PhysProof CF Analytics Token' service physproof-deploy key cf_analytics_token 2>/dev/null || true
         fi
@@ -547,7 +527,7 @@ if [ -z "$CRED_SOURCE" ]; then
     # resolves with no keyring daemon, no D-Bus and no 1Password at all. The
     # keyring cache above only helps inside a live, unlocked desktop session;
     # this is the copy that survives cron, a headless boot and a detached loop.
-    # Scoped token only — the Global API Key is never written to disk.
+    # Scoped token only.
     if [ -n "$CF_API_TOKEN" ]; then
         if mkdir -p "$(dirname "$CRED_FILE")" 2>/dev/null; then
             chmod 700 "$(dirname "$CRED_FILE")" 2>/dev/null || true
@@ -555,7 +535,7 @@ if [ -z "$CRED_SOURCE" ]; then
                 umask 077
                 {
                     echo "# PhysProof unattended deploy credentials (auto-cached from 1Password)."
-                    echo "# Scoped token only; the Global API Key is never written to disk."
+                    echo "# Scoped token only."
                     echo "CF_API_TOKEN=$CF_API_TOKEN"
                     if [ -n "$CF_ANALYTICS_TOKEN" ]; then
                         echo "CF_ANALYTICS_TOKEN=$CF_ANALYTICS_TOKEN"
@@ -580,12 +560,7 @@ fi
 # Create with restrictive permissions from the start (no race window); the
 # EXIT trap (deploy_cleanup) removes it.
 CF_HEADERS_FILE=$(umask 077 && mktemp /tmp/cf-headers-XXXXXX)
-if [ -n "$CF_API_TOKEN" ]; then
-    printf 'Authorization: Bearer %s\n' "$CF_API_TOKEN" > "$CF_HEADERS_FILE"
-else
-    echo "  ⚠ DEPRECATED: authenticating with the legacy Global API Key — create a scoped token (Workers Scripts:Edit + Workers KV Storage:Edit) and provide it as CF_API_TOKEN"
-    printf 'X-Auth-Email: %s\nX-Auth-Key: %s\n' "$CF_EMAIL" "$CF_API_KEY" > "$CF_HEADERS_FILE"
-fi
+printf 'Authorization: Bearer %s\n' "$CF_API_TOKEN" > "$CF_HEADERS_FILE"
 
 # Preflight (s902): a 7 MB multipart PUT with a token the account refuses does
 # not come back as a 403 — Cloudflare closes the stream early and `curl -sf`
