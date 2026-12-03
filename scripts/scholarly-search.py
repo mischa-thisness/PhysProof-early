@@ -565,6 +565,82 @@ def arxiv_download_paper(arxiv_id: str, output_path: str, fmt: str = "pdf") -> d
     return {"ok": True, "arxiv_id": clean_id, "format": "pdf", "path": str(out), "bytes": len(body), "status": status}
 
 
+# Bounds for unpacking an e-print tarball. Real arXiv sources are far below
+# these; the caps stop a crafted archive from exhausting memory or disk.
+ARXIV_SOURCE_MAX_MEMBERS = 5000
+ARXIV_SOURCE_MAX_MEMBER_BYTES = 200 * 1024 * 1024
+ARXIV_SOURCE_MAX_TOTAL_BYTES = 500 * 1024 * 1024
+_TAR_COPY_CHUNK = 1024 * 1024
+
+
+class ArchiveLimitError(Exception):
+    """An archive exceeded the member-count or byte bounds."""
+
+
+def _safe_extract_tar(
+    tf: tarfile.TarFile,
+    out_dir: Path,
+    max_members: int = ARXIV_SOURCE_MAX_MEMBERS,
+    max_member_bytes: int = ARXIV_SOURCE_MAX_MEMBER_BYTES,
+    max_total_bytes: int = ARXIV_SOURCE_MAX_TOTAL_BYTES,
+) -> tuple[list[str], list[str]]:
+    """Write the regular-file members of `tf` under `out_dir`.
+
+    Returns (extracted, skipped) as POSIX paths relative to `out_dir`. Members
+    whose resolved path is not inside `out_dir` (absolute names, `..`, or a
+    sibling directory that merely shares the prefix), and all links, devices and
+    other non-regular members are skipped. Where Python provides
+    `tarfile.data_filter` (3.12+, and security backports), each member must also
+    pass it. Raises ArchiveLimitError when the member count, a member's size or
+    the cumulative size exceeds its bound; files already written are kept.
+    """
+    root = out_dir.resolve()
+    data_filter = getattr(tarfile, "data_filter", None)
+    extracted: list[str] = []
+    skipped: list[str] = []
+    total = 0
+    count = 0
+    member = tf.next()
+    while member is not None:
+        count += 1
+        if count > max_members:
+            raise ArchiveLimitError(f"archive has more than {max_members} members")
+        name = member.name
+        target = (root / name).resolve()
+        if not member.isfile() or not target.is_relative_to(root) or target == root:
+            skipped.append(name)
+            member = tf.next()
+            continue
+        if data_filter is not None:
+            try:
+                data_filter(member, str(root))
+            except tarfile.FilterError:
+                skipped.append(name)
+                member = tf.next()
+                continue
+        if member.size > max_member_bytes:
+            raise ArchiveLimitError(f"member {name!r} is larger than {max_member_bytes} bytes")
+        if total + member.size > max_total_bytes:
+            raise ArchiveLimitError(f"archive expands to more than {max_total_bytes} bytes")
+        src = tf.extractfile(member)
+        if src is not None:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            written = 0
+            with src, open(target, "wb") as dst:
+                while True:
+                    chunk = src.read(_TAR_COPY_CHUNK)
+                    if not chunk:
+                        break
+                    written += len(chunk)
+                    if written > max_member_bytes or total + written > max_total_bytes:
+                        raise ArchiveLimitError(f"member {name!r} exceeds the extraction bounds")
+                    dst.write(chunk)
+            total += written
+            extracted.append(target.relative_to(root).as_posix())
+        member = tf.next()
+    return extracted, skipped
+
+
 def arxiv_download_source(arxiv_id: str, output_dir: str) -> dict[str, Any]:
     """Download and safely unpack the TeX e-print source bundle from export.arxiv.org/e-print/<id>."""
     clean_id = _clean_arxiv_id(arxiv_id)
@@ -576,21 +652,14 @@ def arxiv_download_source(arxiv_id: str, output_dir: str) -> dict[str, Any]:
         return {"ok": False, "arxiv_id": clean_id, "error": "Failed to fetch e-print source"}
     body, headers, _ = res
 
-    extracted_files: list[str] = []
     # Case 1: tar archive (gzipped or plain)
     try:
         with tarfile.open(fileobj=io.BytesIO(body), mode="r:*") as tf:
-            for member in tf.getmembers():
-                # Guard against path traversal
-                member_path = (out_dir / member.name).resolve()
-                if not str(member_path).startswith(str(out_dir.resolve())):
-                    continue
-                if member.isfile():
-                    member_path.parent.mkdir(parents=True, exist_ok=True)
-                    extracted = tf.extractfile(member)
-                    if extracted is not None:
-                        member_path.write_bytes(extracted.read())
-                        extracted_files.append(str(member_path.relative_to(out_dir)))
+            try:
+                extracted_files, skipped = _safe_extract_tar(tf, out_dir)
+            except ArchiveLimitError as exc:
+                return {"ok": False, "arxiv_id": clean_id, "archive_type": "tar",
+                        "output_dir": str(out_dir), "error": f"Refused e-print archive: {exc}"}
             tex_files = [f for f in extracted_files if f.endswith((".tex", ".bbl", ".bib"))]
             return {
                 "ok": True,
@@ -599,6 +668,7 @@ def arxiv_download_source(arxiv_id: str, output_dir: str) -> dict[str, Any]:
                 "output_dir": str(out_dir),
                 "files": extracted_files,
                 "tex_files": tex_files,
+                "skipped": skipped,
             }
     except tarfile.ReadError:
         pass
@@ -606,7 +676,12 @@ def arxiv_download_source(arxiv_id: str, output_dir: str) -> dict[str, Any]:
     # Case 2: single gzipped TeX file
     if body[:2] == b"\x1f\x8b":
         try:
-            decompressed = gzip.decompress(body)
+            with gzip.GzipFile(fileobj=io.BytesIO(body)) as gz:
+                decompressed = gz.read(ARXIV_SOURCE_MAX_MEMBER_BYTES + 1)
+            if len(decompressed) > ARXIV_SOURCE_MAX_MEMBER_BYTES:
+                return {"ok": False, "arxiv_id": clean_id, "archive_type": "gzip-single",
+                        "output_dir": str(out_dir),
+                        "error": f"Refused e-print: decompresses to more than {ARXIV_SOURCE_MAX_MEMBER_BYTES} bytes"}
             target = out_dir / f"{clean_id.replace('/', '_')}.tex"
             target.write_bytes(decompressed)
             return {
@@ -2261,7 +2336,48 @@ def _run_self_test() -> int:
     assert merged["arxiv_id"] == "1201.0198"
     assert set(merged["sources"]) == {"arxiv", "pubmed"}
 
-    print("scholarly-search.py --self-test: ALL 6 TEST SUITES PASSED")
+    # 7. e-print tar extraction: containment, non-regular members and size caps
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        out = base / "src"
+        out.mkdir()
+
+        def _tar(entries: list[tuple[str, bytes | None]]) -> tarfile.TarFile:
+            buf = io.BytesIO()
+            with tarfile.open(fileobj=buf, mode="w") as w:
+                for name, data in entries:
+                    info = tarfile.TarInfo(name)
+                    if data is None:
+                        info.type = tarfile.SYMTYPE
+                        info.linkname = "../outside"
+                        w.addfile(info)
+                    else:
+                        info.size = len(data)
+                        w.addfile(info, io.BytesIO(data))
+            buf.seek(0)
+            return tarfile.open(fileobj=buf, mode="r:*")
+
+        with _tar([("main.tex", b"x"), ("sub/a.bib", b"y"), ("../src-evil/x", b"z"),
+                   ("../../abs", b"z"), ("link", None)]) as tf:
+            got, skipped = _safe_extract_tar(tf, out)
+        assert got == ["main.tex", "sub/a.bib"], got
+        assert set(skipped) == {"../src-evil/x", "../../abs", "link"}, skipped
+        assert not (base / "src-evil").exists(), "sibling-prefix member escaped out_dir"
+        for limits, entries in (
+            ({"max_members": 2}, [("a", b"1"), ("b", b"2"), ("c", b"3")]),
+            ({"max_member_bytes": 4}, [("a", b"12345")]),
+            ({"max_total_bytes": 6}, [("a", b"1234"), ("b", b"1234")]),
+        ):
+            with _tar(entries) as tf:
+                try:
+                    _safe_extract_tar(tf, base / "capped", **limits)
+                except ArchiveLimitError:
+                    pass
+                else:
+                    raise AssertionError(f"limit {limits} not enforced")
+
+    print("scholarly-search.py --self-test: ALL 7 TEST SUITES PASSED")
     return 0
 
 
