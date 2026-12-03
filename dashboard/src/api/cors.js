@@ -130,12 +130,6 @@ export function authenticate(request, env) {
   return found ? { id: found.id, scopes: found.scopes } : null;
 }
 
-// True when the request carries a valid key that may read private telemetry
-// and the briefing. Read routes use it; it never answers on its own.
-export function isAuthorized(request, env) {
-  return hasScope(authenticate(request, env), "telemetry:read");
-}
-
 // Failed write-key attempts per client address and minute, counted before
 // any key is compared. Past the limit every write from that address gets 429
 // until the oldest failure is a minute old, valid key or not.
@@ -153,6 +147,22 @@ function noteFailure(ip, now) {
   const arr = recentFailures(ip, now) || [];
   arr.push(now);
   _authFailures.set(ip, arr);
+}
+
+// True when the request carries a valid key that may read private telemetry
+// and the briefing. Read routes use it; it never answers on its own. A wrong
+// key counts against the same per-address failure limit as writes, and a
+// limited address is treated as anonymous, so read routes are no unlimited
+// key oracle. A request without a key is never counted.
+export function isAuthorized(request, env) {
+  if (!request || !request.headers || !request.headers.get("X-Sync-Key")) return false;
+  const ip = extractClientIp(request);
+  const now = Date.now();
+  const failures = recentFailures(ip, now);
+  if (failures && failures.length >= AUTH_FAILURE_LIMIT) return false;
+  const identity = authenticate(request, env);
+  if (!identity) { noteFailure(ip, now); return false; }
+  return hasScope(identity, "telemetry:read");
 }
 
 const _identities = new WeakMap();

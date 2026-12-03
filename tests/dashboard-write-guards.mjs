@@ -151,6 +151,31 @@ ok('the rate limiter allows 120 per endpoint per minute, then 429s without writi
 }
 ok('SYNC_KEYS: per-writer keys are scoped per route, metrics keys post gauges only, and writes log the key id');
 
+// 3c. Read routes that check a key (/api/briefing here) share the failure
+// limit: wrong keys count, and a limited address reads as anonymous even
+// with a right key, so a read route is no unlimited key oracle. Requests
+// without a key are never counted.
+{
+  const realNow = Date.now;
+  let now = realNow() + 7200000;
+  Date.now = () => now;
+  const brief = key => {
+    const u = new URL('https://example.test/api/briefing');
+    const headers = { 'CF-Connecting-IP': '198.51.100.9' };
+    if (key) headers['X-Sync-Key'] = key;
+    return handleApiRequest(new Request(u, { headers }), env, u.pathname, u);
+  };
+  try {
+    for (let i = 0; i < 40; i++) assert.equal((await brief(null)).status, 401, 'no key is anonymous');
+    assert.equal((await brief('test-only')).status, 200, 'keyless reads did not count as failures');
+    for (let i = 0; i < 30; i++) assert.equal((await brief('wrong')).status, 401);
+    assert.equal((await brief('test-only')).status, 401, 'a limited address reads as anonymous with a right key');
+    now += 60001;
+    assert.equal((await brief('test-only')).status, 200, 'and is served again once the failures are a minute old');
+  } finally { Date.now = realNow; }
+}
+ok('read routes count wrong keys against the per-address failure limit');
+
 // 4. /api/data/* is retired: the normal API 404, no KV access, no upstream fetch.
 const realFetch = globalThis.fetch;
 let fetched = 0;
