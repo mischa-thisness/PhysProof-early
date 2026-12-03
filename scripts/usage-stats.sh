@@ -42,7 +42,16 @@ detect_active_account() {
 detect_active_account
 
 # Per-account cache file (so switching accounts doesn't serve stale data)
-CACHE_FILE="/tmp/.physproof-usage-cache-${ACTIVE_ORG:-default}.json"
+# The cache lives in a directory only this user can write (SEC-19, audit
+# 2026-11): a fixed name in /tmp could be planted by another local user, and
+# its contents flow into the public `limits` gauge.
+CACHE_DIR="${XDG_RUNTIME_DIR:-$HOME/.cache}/physproof"
+mkdir -p "$CACHE_DIR" 2>/dev/null && chmod 700 "$CACHE_DIR" 2>/dev/null
+CACHE_ORG=$(printf '%s' "${ACTIVE_ORG:-default}" | tr -c 'A-Za-z0-9_-' '_')
+CACHE_FILE="$CACHE_DIR/usage-cache-${CACHE_ORG}.json"
+if [ -L "$CACHE_FILE" ] || { [ -e "$CACHE_FILE" ] && [ ! -O "$CACHE_FILE" ]; }; then
+    rm -f "$CACHE_FILE" 2>/dev/null
+fi
 
 # --- OAuth API query ---
 query_oauth_api() {
@@ -55,11 +64,12 @@ query_oauth_api() {
         fi
     fi
 
+    # The path goes in as argv, never into the Python source.
     TOKEN=$(python3 -c "
-import json
-with open('$CREDS_FILE') as f:
+import json, sys
+with open(sys.argv[1]) as f:
     print(json.load(f).get('claudeAiOauth',{}).get('accessToken',''))
-" 2>/dev/null)
+" "$CREDS_FILE" 2>/dev/null)
 
     if [ -z "$TOKEN" ]; then
         echo '{"error":"no_token"}'
@@ -77,7 +87,7 @@ with open('$CREDS_FILE') as f:
         "https://api.anthropic.com/api/oauth/usage" 2>/dev/null)
 
     if echo "$RESULT" | python3 -c "import sys,json; d=json.load(sys.stdin); assert 'five_hour' in d" 2>/dev/null; then
-        echo "$RESULT" > "$CACHE_FILE"
+        (umask 077 && echo "$RESULT" > "$CACHE_FILE") 2>/dev/null
         echo "$RESULT"
         return 0
     else

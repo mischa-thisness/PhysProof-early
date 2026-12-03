@@ -1,0 +1,6 @@
+# shellcheck settings for scripts/*.sh, .githooks/* and .claude/hooks/*.sh.
+# CI runs shellcheck through scripts/lint-ratchet.py at --severity=warning:
+# a change may not add findings to the shell files it touches.
+# Follow `# shellcheck source=` hints and resolve them from the script's folder.
+external-sources=true
+source-path=SCRIPTDIR

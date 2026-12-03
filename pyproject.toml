@@ -1,0 +1,47 @@
+# Python tooling manifest. PhysProof is a Lean project; this file only
+# declares what the scripts under scripts/, tests/ and .claude/hooks/ import
+# and configures the linters. It is not an installable package.
+#
+#   uv pip install -r pyproject.toml                      # core
+#   uv pip install -r pyproject.toml --extra lint         # + ruff
+#   uv pip install -r pyproject.toml --all-extras         # everything
+#
+# pip cannot read this file directly. CI installs requirements/ci.txt, its
+# hash-locked resolution (core + lint); after changing a dependency here,
+# regenerate it with the command at the top of that file and commit both.
+# With plain pip:  python3 -m pip install --require-hashes -r requirements/ci.txt
+[project]
+name = "physproof-tooling"
+version = "0"
+description = "Python tooling for the PhysProof Lean development (not a package)"
+requires-python = ">=3.11"   # tomllib (lean-check-file.sh, scripts/*.py)
+dependencies = [
+    "psutil>=5.9",           # scripts/emit-sysmetrics.py, scripts/build-status.py (optional there)
+    "pyyaml>=6.0",           # axiom-dependency-matrix, extract-experiment-benchmark,
+                             # generate-formalization-yaml, tests/test-proof-evidence-wiring
+    "jsonschema>=4.0",       # generate-formalization-yaml --validate
+]
+
+[project.optional-dependencies]
+numeric = ["numpy>=1.26"]    # build-proof-atlas (optional path), compute-universe-metrics, archive sims
+atlas = ["zopfli==0.2.3.post1"]   # mirrors scripts/requirements-atlas-compression.txt
+lint = ["ruff==0.17.6"]      # shellcheck comes from the OS (apt install shellcheck)
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = [
+    "META",
+    "JOURNAL",
+    "scripts/archive",
+    ".lake",
+    "dashboard/node_modules",
+    "tests/node_modules",
+]
+
+[tool.ruff.lint]
+# Bug classes only: syntax errors, undefined names, unused imports/variables,
+# invalid comparisons. Style is not enforced. CI applies these as a ratchet
+# (scripts/lint-ratchet.py): a change may not add findings to the files it
+# touches, so existing findings are the baseline.
+select = ["E4", "E7", "E9", "F"]

@@ -202,6 +202,38 @@ class BackupOffsiteTest(unittest.TestCase):
                                env=self.env, check=True, capture_output=True).stdout
         self.assertEqual(after, before)
 
+    def test_plain_private_remote_warns(self):
+        result = self.run_backup()
+        self.assert_success(result)
+        self.assertIn("UNENCRYPTED", result.stderr)
+
+    def test_require_crypt_refuses_a_plain_remote_before_any_transfer(self):
+        before = self.snapshot()
+        result = self.run_backup(PHYSPROOF_BACKUP_REQUIRE_CRYPT="1")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("not an rclone crypt remote", result.stderr)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_crypt_private_remote_stores_ciphertext_and_plain_docs(self):
+        cipher_root = self.base / "cipher"
+        cipher_root.mkdir()
+        obscured = subprocess.run(["rclone", "obscure", "placeholder-test-passphrase"],
+                                  env=self.env, check=True, capture_output=True, text=True).stdout.strip()
+        with open(self.base / "rclone.conf", "a") as conf:
+            conf.write("[testcrypt]\ntype = crypt\nremote = %s\npassword = %s\n" % (cipher_root, obscured))
+        result = self.run_backup(PHYSPROOF_BACKUP_PRIVATE_REMOTE="testcrypt:",
+                                 PHYSPROOF_BACKUP_REQUIRE_CRYPT="1")
+        self.assert_success(result)
+        self.assertNotIn("UNENCRYPTED", result.stderr)
+        stored = [p for p in cipher_root.rglob("*") if p.is_file()]
+        self.assertTrue(stored, "nothing reached the crypt remote")
+        for path in stored:
+            self.assertNotIn(b"project memory", path.read_bytes())
+            self.assertNotIn("MEMORY", str(path))
+        # Docs stay readable on the main remote for the claude.ai Project.
+        self.assertEqual((self.remote / "project-docs/docs/recovery.md").read_text(), "recovery instructions\n")
+        self.assertFalse((self.remote / "memory" / self.key / "MEMORY.md").exists())
+
     def test_docs_only_does_not_require_memory_or_plans(self):
         shutil.rmtree(self.project_config)
         self.assert_success(self.run_backup("--docs"))

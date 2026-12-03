@@ -685,10 +685,12 @@ test-dashboard:
 	@python3 tests/test-private-path-guard.py
 	@python3 tests/test-evidence-dedupe.py
 	@python3 tests/test-repo-size-guard.py
+	@python3 tests/test-lint-ratchet.py
 	@python3 tests/deploy-verdict.py
 	@node tests/heartbeats-summary.mjs
 	@node tests/heartbeat-loading.mjs
 	@node tests/spa-client-regressions.mjs
+	@node tests/shiki-self-hosted.mjs
 	@node tests/lean-refs-resolution.mjs
 	@node tests/dashboard-reader-freshness.mjs
 	@node tests/paper-currentness.mjs

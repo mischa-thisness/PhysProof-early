@@ -47,8 +47,20 @@ dotenv_load "$PROJECT_DIR/.env" \
     CF_UPLOAD_CURL_EXTRA OP_CF_ITEM PHYSPROOF_CRED_FILE PHYSPROOF_DASH_URL \
     PHYSPROOF_EXTRA_WORKERS PHYSPROOF_SMOKE_PORT
 
-ACCOUNT_ID="${CF_ACCOUNT_ID:-0e9177e2217d7e43ef702b28ef906314}"
-KV_NAMESPACE_ID="${CF_KV_NAMESPACE_ID:-3997ceb3dec04d4b87bfbaaa20262a23}"
+# Account and KV namespace ids: CF_ACCOUNT_ID / CF_KV_NAMESPACE_ID override;
+# otherwise dashboard/wrangler.toml, which local `wrangler dev` needs anyway,
+# is the single place they are written (SEC-21, audit 2026-11).
+wrangler_toml_value() {
+    sed -n -E "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*\"([^\"]*)\".*/\\1/p" \
+        "$PROJECT_DIR/dashboard/wrangler.toml" 2>/dev/null | head -n 1 || true
+}
+ACCOUNT_ID="${CF_ACCOUNT_ID:-$(wrangler_toml_value account_id)}"
+KV_NAMESPACE_ID="${CF_KV_NAMESPACE_ID:-$(wrangler_toml_value id)}"
+if ! [[ "$ACCOUNT_ID" =~ ^[0-9a-f]{32}$ && "$KV_NAMESPACE_ID" =~ ^[0-9a-f]{32}$ ]]; then
+    echo "  ❌ ABORT: no valid Cloudflare account or KV namespace id (set CF_ACCOUNT_ID /"
+    echo "     CF_KV_NAMESPACE_ID, or check account_id and [[kv_namespaces]] id in dashboard/wrangler.toml)"
+    exit 1
+fi
 WORKER_NAME="physproof-dash"
 DOMAIN="physproof.thisness.us"
 
@@ -159,7 +171,8 @@ echo "-> Building dashboard..."
 # code: strip this project's secret variables from their environment even when
 # the calling shell exported them.
 SECRET_ENV_SCRUB=(-u CF_API_TOKEN -u CF_API_KEY -u CF_ANALYTICS_TOKEN -u PHYSPROOF_SYNC_KEY
-                  -u HA_TOKEN -u HYPOTHESIS_API_TOKEN -u AXLE_API_KEY)
+                  -u HA_TOKEN -u HYPOTHESIS_API_TOKEN -u AXLE_API_KEY
+                  -u CLOUDFLARE_API_TOKEN -u CLOUDFLARE_API_KEY)
 (cd "$PROJECT_DIR/dashboard" && env "${SECRET_ENV_SCRUB[@]}" npm run build)
 
 if [ ! -f "$WORKER_FILE" ]; then
@@ -472,12 +485,17 @@ if [ -z "$CF_ANALYTICS_TOKEN" ] && command -v secret-tool >/dev/null 2>&1; then
 fi
 
 # Layer 4: 1Password (INTERACTIVE — requires prior `op signin`)
-# OP_CF_ITEM defaults to legion's item ID; satellite clones whose 1Password
-# account holds the credential under a different item set OP_CF_ITEM in .env
-# (the Mac item is poebkecmsdn4ynw7mdrzfyp5tq — same field labels).
-OP_CF_ITEM="${OP_CF_ITEM:-buzlgp6tlch7m26crxckb6kjcq}"
+# OP_CF_ITEM names the 1Password item (id or title) that holds the "Deploy API
+# Token" and "Analytics API Token" fields. Each machine sets it in its own .env
+# or shell; the repository carries no item id (SEC-21, audit 2026-11). Unset,
+# this layer is skipped.
+OP_CF_ITEM="${OP_CF_ITEM:-}"
 if [ -z "$CRED_SOURCE" ]; then
-    echo "-> Fetching Cloudflare credentials from 1Password..."
+    if [ -n "$OP_CF_ITEM" ]; then
+        echo "-> Fetching Cloudflare credentials from 1Password..."
+    else
+        echo "-> 1Password layer skipped: OP_CF_ITEM is not set (.env or shell)."
+    fi
     # `timeout -s KILL 20` is load-bearing, for the same reason layer 2 above
     # carries one (2026-06-15: a locked keyring hung a deploy 32 min). When the
     # 1Password desktop app wants an unlock/biometric authorization and there
@@ -490,7 +508,10 @@ if [ -z "$CRED_SOURCE" ]; then
     # the operator gets the credential-options message instead of a silent
     # stall. Scoped token only ("Deploy API Token" field on the Cloudflare
     # item); the Global API Key field is never read.
-    CF_API_TOKEN=$(timeout -s KILL 20 op item get "$OP_CF_ITEM" --fields label="Deploy API Token" --reveal 2>/dev/null || echo "")
+    CF_API_TOKEN=""
+    if [ -n "$OP_CF_ITEM" ]; then
+        CF_API_TOKEN=$(timeout -s KILL 20 op item get "$OP_CF_ITEM" --fields label="Deploy API Token" --reveal 2>/dev/null || echo "")
+    fi
     if [ -n "$CF_API_TOKEN" ]; then
         CRED_SOURCE="1password (scoped token)"
     fi
@@ -503,6 +524,7 @@ if [ -z "$CRED_SOURCE" ]; then
         echo "         install -m 600 /dev/null $CRED_FILE"
         echo "         printf 'CF_API_TOKEN=%s\\n' '<scoped token>' >> $CRED_FILE"
         echo "    2. Sign in to 1Password:         op signin  (then re-run: make deploy)"
+        echo "       with OP_CF_ITEM=<item id or title> set in .env or the shell"
         echo "    3. Cache into system keyring:    echo 'TOKEN' | secret-tool store --label='PhysProof CF Deploy Token' service physproof-deploy key cf_api_token"
         echo "    4. Set in .env:                  CF_API_TOKEN=<scoped token>  CF_ANALYTICS_TOKEN=<token>"
         echo "       (the Global API Key / CF_API_KEY is no longer accepted)"

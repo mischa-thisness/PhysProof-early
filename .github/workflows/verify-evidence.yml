@@ -55,7 +55,7 @@ jobs:
           # Ubuntu 24.04 blocks unprivileged user namespaces, which bubblewrap
           # needs for the kernel sandbox; the runner VM is disposable.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          python3 -m pip install --disable-pip-version-check pyyaml psutil jsonschema
+          python3 -m pip install --disable-pip-version-check --require-hashes -r requirements/ci.txt
           echo "PUPPETEER_EXECUTABLE_PATH=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
 
       - name: Install elan (toolchain comes from lean-toolchain)

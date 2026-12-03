@@ -13565,13 +13565,14 @@ function renderLeanFile(code, filePath) {
     finishRender(shikiHighlighter.codeToHtml(code, { lang: 'lean4', theme: shikiTheme() }));
     return;
   }
-  // Once the CDN import has failed, stop paying for it on every subsequent
+  // Once the highlighter import has failed, stop paying for it on every subsequent
   // open — go straight to the monochrome render instead of a fresh timeout.
   if (shikiFailed) { finishRender(plainFallback()); return; }
   body.innerHTML = '<span style="color:var(--text3)">Loading syntax highlighter...</span>';
-  // Use cdn.jsdelivr.net (already in CSP script-src); esm.sh is CSP-blocked, which would silently drop us to the monochrome fallback.
-  import('https://cdn.jsdelivr.net/npm/shiki@3.4.2/+esm').then(function(mod) {
-    return mod.createHighlighter({ themes: ['github-dark', 'github-light'], langs: ['lean4'] });
+  // Self-hosted by the Worker (src/lib/shiki-lean.js, pinned shiki): same
+  // origin, so no CDN bundle and no CSP exception. Path must match SHIKI_LEAN_PATH in index.js.
+  import('/vendor/shiki-lean-3.4.2.js').then(function(mod) {
+    return mod.createHighlighter();
   }).then(function(hl) {
     shikiHighlighter = hl;
     finishRender(hl.codeToHtml(code, { lang: 'lean4', theme: shikiTheme() }));

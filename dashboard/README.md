@@ -51,9 +51,9 @@ OAuth token targets a different Cloudflare account than the one hosting the
 
 | Setting | Value |
 |---------|-------|
-| Account | `0e9177e2217d7e43ef702b28ef906314` (thisness.us zone account) |
+| Account | `account_id` in `wrangler.toml` (thisness.us zone account); `CF_ACCOUNT_ID` overrides it for `make deploy` |
 | Worker | `physproof-dash` |
-| KV namespace | `PHYSPROOF` (`3997ceb3dec04d4b87bfbaaa20262a23`) |
+| KV namespace | `PHYSPROOF` (`[[kv_namespaces]] id` in `wrangler.toml`; `CF_KV_NAMESPACE_ID` overrides it) |
 | Domain | `physproof.thisness.us` (route on the zone) |
 
 Worker secrets: `SYNC_KEY` authorizes the write endpoints (the client side is

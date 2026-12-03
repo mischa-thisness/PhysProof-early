@@ -51,9 +51,13 @@ jobs:
         with:
           node-version: "22"
 
+      # Python requirements: requirements/ci.txt, the hash-locked resolution
+      # of pyproject.toml (core plus the lint extra). shellcheck ships with
+      # the runner image; install it if not.
       - name: Install Python and dashboard dependencies
         run: |
-          python3 -m pip install --disable-pip-version-check pyyaml psutil jsonschema
+          python3 -m pip install --disable-pip-version-check --require-hashes -r requirements/ci.txt
+          command -v shellcheck >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q shellcheck; }
           npm ci --prefix dashboard
 
       - name: Line endings
@@ -83,8 +87,15 @@ jobs:
               echo "::warning::push base $BEFORE could not be fetched; checking HEAD^1..HEAD only"
             fi
           fi
+          echo "CHECK_RANGE=$range" >> "$GITHUB_ENV"
           python3 scripts/check-repo-size.py --range "$range"
           python3 scripts/evidence-dedupe.py --verify
+
+      # ruff (pyproject.toml [tool.ruff]) and shellcheck (.shellcheckrc) as a
+      # ratchet over the same range: a change may not add findings to the
+      # Python or shell files it touches. Existing findings are the baseline.
+      - name: Lint ratchet
+        run: python3 scripts/lint-ratchet.py --range "$CHECK_RANGE"
 
       - name: Bound-widening gate self-test
         run: make --no-print-directory test-bound-widening

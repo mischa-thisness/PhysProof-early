@@ -223,7 +223,10 @@ def build_status():
         if report.get("state") != "running" or not psutil.pid_exists(report["pid"]):
             return status
         start = datetime.datetime.fromisoformat(report["started_at"]).timestamp()
-        # Reused PIDs cannot revive an old report.
+        # Reused PIDs cannot revive an old report; a report written without a
+        # known start time (build-status.py found no psutil or /proc) is not trusted.
+        if report.get("process_started_at") is None:
+            return status
         if abs(psutil.Process(report["pid"]).create_time() - report["process_started_at"]) > 0.1:
             return status
         with open(report["log"], "rb") as stream:
