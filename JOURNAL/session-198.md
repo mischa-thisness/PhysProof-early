@@ -494,7 +494,7 @@ of the tailscaled journal:
 
 ```
 dns: Set: {DefaultResolvers:[...]
-           Routes:{braid-discus.ts.net.:[]
+           Routes:{<tailnet>.ts.net.:[]
                    thisness.us.:[192.168.8.1]    ← split DNS to dead host
                    ts.net.:[199.247.155.53 ...]}}
 dns udp query: waiting for response or error from [192.168.8.1]:
@@ -505,7 +505,7 @@ Tailscale's control-plane DNS config has a **split-horizon rule**
 routing `thisness.us.` queries to `192.168.8.1` (the home network's
 router, currently offline because we're on a different subnet). On
 top of that, tailscale's `resolvectl` output shows `DNS Domain:
-braid-discus.ts.net lan ~.` — the `~.` wildcard means
+<tailnet>.ts.net lan ~.` — the `~.` wildcard means
 systemd-resolved sends **every** DNS query to tailscale0's MagicDNS
 server (`100.100.100.100`) first, which then routes
 `*.thisness.us` to the dead `192.168.8.1`.
@@ -529,10 +529,10 @@ hard way. Filtering DNS servers remain in use over plain port 53.
 
 **Fix 2 — `/etc/systemd/system/tailscale-strip-wildcard.service` +
 `.timer`:** Oneshot service that runs
-`resolvectl domain tailscale0 "~braid-discus.ts.net" "lan"`, paired
+`resolvectl domain tailscale0 "~<tailnet>.ts.net" "lan"`, paired
 with a timer firing 10s after boot + every 60s thereafter. Strips
 the `~.` wildcard from tailscale0's routing domain list, preserving
-MagicDNS short-name resolution for the tailnet (`braid-discus.ts.net`)
+MagicDNS short-name resolution for the tailnet (`<tailnet>.ts.net`)
 and the `lan` custom search domain, but stopping non-tailnet queries
 from being routed through tailscale's dead resolver.
 
