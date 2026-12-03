@@ -2,12 +2,16 @@
 # pre-push — Universal landing gate (P-land, docs/COORDINATION.md)
 #
 # Refuses pushes targeting refs/heads/main unless the caller is the explicitly
-# designated integrator (PHYSPROOF_COORDINATION_ROLE=integrator) or an active
-# autonomous lifecycle/loop invocation in the canonical primary checkout
-# (PHYSPROOF_LOOP_ACTIVE=1 or holding .session-loop.lock from the primary checkout).
+# designated integrator (PHYSPROOF_COORDINATION_ROLE=integrator). The role is
+# never implied (SEC-7, audit 2026-11): an active loop (PHYSPROOF_LOOP_ACTIVE=1
+# or a held .session-loop.lock) no longer authorizes a push to main. The loop
+# publishes to its loop/* review branch and opens a pull request instead.
 #
 # Worker seats push their own branch (claude/*, codex/*, gemini/*) and submit
 # fixed commit SHAs via `python3 scripts/coordination.py submit`.
+#
+# This is a local, cooperative gate: anyone can set the variable. The real
+# control is branch protection on the remote.
 
 set -euo pipefail
 
@@ -26,36 +30,16 @@ if ! $pushing_main; then
     exit 0
 fi
 
-# 1. Explicit integrator role authorization
+# Explicit integrator role authorization is the only way through.
 if [ "${PHYSPROOF_COORDINATION_ROLE:-}" = "integrator" ]; then
     exit 0
-fi
-
-# 2. Explicit active loop environment marker (only outside worker role)
-if [ "${PHYSPROOF_COORDINATION_ROLE:-}" != "worker" ] && [ "${PHYSPROOF_LOOP_ACTIVE:-}" = "1" ]; then
-    exit 0
-fi
-
-# 3. Active .session-loop.lock held by a lifecycle script in the canonical checkout
-if [ "${PHYSPROOF_COORDINATION_ROLE:-}" != "worker" ]; then
-    TOPLEVEL=$(git rev-parse --show-toplevel 2>/dev/null || echo "")
-    COMMON_DIR=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo "")
-    if [ -n "$TOPLEVEL" ] && [ -n "$COMMON_DIR" ]; then
-        MAIN_ROOT=$(cd "$COMMON_DIR/.." 2>/dev/null && pwd || echo "")
-        LOOP_LOCK="$MAIN_ROOT/.session-loop.lock"
-        if [ -n "$MAIN_ROOT" ] && [ "$(realpath "$TOPLEVEL")" = "$(realpath "$MAIN_ROOT")" ] && [ -e "$LOOP_LOCK" ]; then
-            if command -v flock >/dev/null 2>&1 && ! flock -n "$LOOP_LOCK" -c true 2>/dev/null; then
-                exit 0
-            fi
-        fi
-    fi
 fi
 
 echo "" >&2
 echo "❌ PUSH TO 'main' BLOCKED (P-land universal landing gate, docs/COORDINATION.md)" >&2
 echo "" >&2
 echo "Direct pushes to refs/heads/main on '$REMOTE_NAME' belong exclusively to the" >&2
-echo "designated integrator or the active autonomous loop." >&2
+echo "designated integrator. The autonomous loop pushes its loop/* review branch." >&2
 echo "" >&2
 echo "If you are a worker seat:" >&2
 echo "  1. Push your seat branch instead:" >&2

@@ -217,28 +217,88 @@ check_regime() {
 # push never go live (the directive-drift audit logged "0 deploys"). This
 # helper closes both gaps: it pushes the CURRENT branch and deploys.
 #
+# Review gate (SEC-7, audit 2026-11): by default the loop no longer writes
+# the public main or redeploys the live site on its own say-so. In branch
+# mode (PHYSPROOF_LOOP_PUBLISH unset or "branch", see loop_publish_mode in
+# _session-lib.sh) it pushes HEAD to the loop/* review branch
+# ($PHYSPROOF_LOOP_BRANCH, default loop/main), opens a pull request into main
+# when none is open, and skips the deploy: the integrator merges and deploys.
+# PHYSPROOF_LOOP_PUBLISH=main restores the s615 push-main-and-deploy flow and
+# needs PHYSPROOF_COORDINATION_ROLE=integrator exported explicitly.
+#
 # Resilient by design: a push or deploy failure logs loudly and emits a
 # pipeline event, but NEVER halts the loop (the next iteration retries).
 # Loop-stop signals remain budget/regime/SVG/user only (s397 charter).
 # Skip with LOOP_SKIP_PUBLISH=1 (e.g. offline / no creds).
+
+# Open a pull request from the loop's review branch into main unless one is
+# already open (a later push updates it). Fail-soft: without gh, or without
+# gh auth, it says what to do by hand and the loop continues.
+loop_open_pr() {
+    local branch="$1" open=""
+    if [ "${LOOP_SKIP_PR:-0}" = "1" ]; then
+        echo "   ⓘ pull request step skipped (LOOP_SKIP_PR=1)"
+        return 0
+    fi
+    if ! command -v gh >/dev/null 2>&1; then
+        echo "   ⓘ gh not installed — open a pull request from $branch into main by hand"
+        return 0
+    fi
+    open=$(timeout 30 gh pr list --head "$branch" --base main --state open \
+        --json number --jq 'length' 8>&- 2>/dev/null || echo "")
+    if [ "$open" = "0" ]; then
+        if timeout 60 gh pr create --base main --head "$branch" \
+            --title "loop: autonomous session work $(date -u +%Y-%m-%d)" \
+            --body "Commits from the autonomous session loop (scripts/session-loop.sh, branch mode). Review, merge with a merge commit so the loop's local main stays fast-forwardable, then deploy with \`make deploy\`." \
+            8>&- 2>&1 | sed 's/^/   /'; then
+            echo "   ✓ opened a pull request from $branch into main"
+        else
+            echo "   !! could not open a pull request from $branch — open it by hand"
+            bash scripts/emit.sh pipeline_step "loop_pr_fail" \
+                "gh pr create for $branch failed" 8>&- 2>/dev/null || true
+        fi
+    elif [ -n "$open" ]; then
+        echo "   ✓ pull request from $branch is open; this push updated it"
+    else
+        echo "   !! could not query pull requests (gh auth?) — check $branch by hand"
+    fi
+}
+
 loop_publish() {
     if [ "${LOOP_SKIP_PUBLISH:-0}" = "1" ]; then
         echo "-> Loop publish SKIPPED (LOOP_SKIP_PUBLISH=1)"
         return 0
     fi
-    local cur_branch
+    local cur_branch mode target push_ref compare_ref
     cur_branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)
-    echo "-> Loop publish: push '$cur_branch' + deploy (s615 directive)..."
+    mode=$(loop_publish_mode)
+    if [ "$mode" = "branch" ]; then
+        target=$(loop_review_branch)
+        push_ref="HEAD:refs/heads/$target"
+        compare_ref="refs/remotes/origin/$target"
+        echo "-> Loop publish: push '$cur_branch' to review branch '$target' + pull request (no deploy)..."
+    else
+        if ! is_integrator; then
+            echo "-> Loop publish REFUSED: PHYSPROOF_LOOP_PUBLISH=main needs PHYSPROOF_COORDINATION_ROLE=integrator"
+            bash scripts/emit.sh pipeline_step "loop_push_refused" \
+                "main-mode loop publish without an explicit integrator role; nothing pushed or deployed" 8>&- 2>/dev/null || true
+            return 0
+        fi
+        target="$cur_branch"
+        push_ref="HEAD"
+        compare_ref='@{u}'
+        echo "-> Loop publish: push '$cur_branch' + deploy (main mode, s615 directive)..."
+    fi
     # pipefail is set (top of file), so `git push | sed` reports the PUSH's
     # exit status, not sed's — push_ok is honest.
     local push_ok=0
-    if git push origin HEAD 8>&- 2>&1 | sed 's/^/   /'; then
-        echo "   ✓ pushed $cur_branch to origin"
+    if git push origin "$push_ref" 8>&- 2>&1 | sed 's/^/   /'; then
+        echo "   ✓ pushed $cur_branch to origin/$target"
         push_ok=1
     else
         echo "   !! push failed for $cur_branch — will retry next iteration"
         bash scripts/emit.sh pipeline_step "loop_push_fail" \
-            "git push of $cur_branch failed after the iteration" 8>&- 2>/dev/null || true
+            "git push of $cur_branch to $target failed after the iteration" 8>&- 2>/dev/null || true
     fi
 
     # ── Durability escalation (2026-06-18) ────────────────────────────
@@ -249,7 +309,7 @@ loop_publish() {
     # sticky `stuck` at >=2, and force a FULL off-site repo bundle now (the
     # 7-day --auto timer is exactly wrong when the remote is what is down).
     local ahead=0
-    ahead=$(git rev-list --count '@{u}..HEAD' 2>/dev/null || echo 0)
+    ahead=$(git rev-list --count "$compare_ref..HEAD" 2>/dev/null || echo 0)
     if [ "${ahead:-0}" -gt 0 ] 2>/dev/null; then
         local div_count=0
         div_count=$(cat "$PROJECT_DIR/.push-divergence-count" 2>/dev/null | grep -E '^[0-9]+$' || echo 0)
@@ -274,7 +334,12 @@ loop_publish() {
     # unpushed, the live dashboard would advance to a state no git remote
     # backs (the public "done" counts would lead every off-machine copy).
     # Skip the deploy in that window; the next successful push re-enables it.
-    if [ "$push_ok" -eq 0 ]; then
+    if [ "$mode" = "branch" ]; then
+        if [ "$push_ok" -eq 1 ]; then
+            loop_open_pr "$target"
+        fi
+        echo "   ⏭ deploy SKIPPED — branch mode; the integrator deploys after the pull request merges"
+    elif [ "$push_ok" -eq 0 ]; then
         echo "   ⏭ deploy SKIPPED — push failed; remote source verification is unavailable"
         bash scripts/emit.sh pipeline_step "loop_deploy_skip" \
             "deploy skipped: $ahead commit(s) unpushed (provenance-lag guard)" 8>&- 2>/dev/null || true
@@ -744,9 +809,10 @@ print(max(fs, key=lambda p: (os.path.getmtime(p), p)) if fs else "")' 2>/dev/nul
             exit 1
         fi
 
-        # s615 directive: always commit + push + deploy after a session
-        # iteration. end-session.sh committed; loop_publish pushes the
-        # CURRENT branch and deploys code+journals to the live dashboard.
+        # s615 directive: always commit + publish after a session
+        # iteration. end-session.sh committed; loop_publish pushes to the
+        # review branch and opens a pull request (branch mode, default), or
+        # pushes main and deploys (main mode, explicit integrator only).
         loop_publish
 
         # ── Zero-commit streak (2026-06-18) ──────────────────────────
@@ -924,8 +990,8 @@ print(max(fs, key=lambda p: (os.path.getmtime(p), p)) if fs else "")' 2>/dev/nul
             exit 1
         fi
 
-        # s615 directive: always commit + push + deploy after an iteration —
-        # applies to the final end too (push current branch + deploy live).
+        # s615 directive: always commit + publish after an iteration —
+        # applies to the final end too (see loop_publish for the modes).
         loop_publish
 
         # Clean up loop state

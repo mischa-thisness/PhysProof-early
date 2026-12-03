@@ -819,10 +819,16 @@ if [ "$COMMIT_OK" != true ]; then
 fi
 
 PUSH_ORIGIN_OK=false
-# The canonical close-out is an authorised pusher under the P-land pre-push
-# hook, as in end-session.sh. A worker role set by the caller is kept, and
-# stays blocked.
-if retry_cmd "push-origin" "$MAX_RETRIES" env PHYSPROOF_COORDINATION_ROLE="${PHYSPROOF_COORDINATION_ROLE:-integrator}" git push origin main; then
+# Pushing main needs an explicit integrator role (SEC-7, audit 2026-11): the
+# role is no longer defaulted here, so an unset role counts as worker. The
+# commit above stays local; push it once the role is set, or push a branch.
+if ! is_integrator; then
+    echo "  Not pushed: pushing main needs PHYSPROOF_COORDINATION_ROLE=integrator." >&2
+    echo "  The close-out commit is local. Export the role if you are the designated" >&2
+    echo "  integrator and run: git push origin main (docs/COORDINATION.md)." >&2
+    exit 1
+fi
+if retry_cmd "push-origin" "$MAX_RETRIES" git push origin main; then
     echo "  Forgejo: pushed ($(git rev-parse --short HEAD))"
     PUSH_ORIGIN_OK=true
 else
@@ -832,7 +838,7 @@ fi
 
 # sr.ht mirror — non-blocking, no retry
 PUSH_SRHT_OK=false
-if PHYSPROOF_COORDINATION_ROLE="${PHYSPROOF_COORDINATION_ROLE:-integrator}" bash scripts/sync-sourcehut.sh 2>&1 | tee "$TMPDIR_END/sourcehut-sync" | grep -qi "synced\|up to date"; then
+if bash scripts/sync-sourcehut.sh 2>&1 | tee "$TMPDIR_END/sourcehut-sync" | grep -qi "synced\|up to date"; then
     echo "  SourceHut: synced"
     PUSH_SRHT_OK=true
 else

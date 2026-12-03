@@ -350,8 +350,13 @@ quick:
 	  1) git commit -m "$(or $(MSG),quick session update)" || exit $$? ;; \
 	  *) echo "ERROR: staged changes could not be inspected; refusing commit/push" >&2; exit $$rc ;; \
 	esac
-	@git push origin main
-	@git push sourcehut main 2>/dev/null && echo "  Pushed (sourcehut)" || echo "  (sourcehut push failed)"
+	@if [ "$${PHYSPROOF_COORDINATION_ROLE:-}" = "integrator" ]; then \
+	  git push origin main || exit $$?; \
+	  git push sourcehut main 2>/dev/null && echo "  Pushed (sourcehut)" || echo "  (sourcehut push failed)"; \
+	else \
+	  echo "  Not pushed: pushing main needs PHYSPROOF_COORDINATION_ROLE=integrator (SEC-7)."; \
+	  echo "  Push a branch and open a pull request instead (docs/COORDINATION.md)."; \
+	fi
 
 status:
 	@bash scripts/status.sh
