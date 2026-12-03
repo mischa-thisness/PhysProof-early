@@ -414,7 +414,8 @@ The three-act arrangement below is a useful reading structure, not a mandatory h
 
 The tracked project settings hold only guard hooks that read state and allow
 or block a tool call. They start no process and write no live-feed state.
-`.codex/hooks.json` carries the same guards for Codex.
+`.codex/hooks.json` carries the same guards for Codex except
+`plg-emit-guard.sh`.
 
 | Event | Hook | What it does |
 |-------|------|-------------|
