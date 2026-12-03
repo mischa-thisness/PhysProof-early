@@ -15,7 +15,9 @@ On Linux, install Git, elan, make, C/C++ compilers, curl, zstd, ripgrep, Python
 3.11 or later, Node.js 22 or later (`.nvmrc`) with npm, and Chromium. The Python
 packages the scripts import are declared in `pyproject.toml` (core: psutil,
 PyYAML, jsonschema; extras `numeric`, `atlas` and `lint`); install them with
-`uv pip install -r pyproject.toml` or pip. Lean itself is selected by the checked-in
+`uv pip install -r pyproject.toml`, or with pip from the hash-locked
+`requirements/ci.txt` (`pip install --require-hashes -r requirements/ci.txt`,
+the set CI installs). Lean itself is selected by the checked-in
 toolchain. The GitHub Actions `ubuntu-24.04` runner image supplies the CI host
 packages; their versions are not a hermetic OS lock. The receipt records actual
 tool versions.

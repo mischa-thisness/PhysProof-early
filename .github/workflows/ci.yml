@@ -51,13 +51,12 @@ jobs:
         with:
           node-version: "22"
 
-      # Python requirements come from pyproject.toml (core plus the lint
-      # extra). shellcheck ships with the runner image; install it if not.
+      # Python requirements: requirements/ci.txt, the hash-locked resolution
+      # of pyproject.toml (core plus the lint extra). shellcheck ships with
+      # the runner image; install it if not.
       - name: Install Python and dashboard dependencies
         run: |
-          python3 -c 'import tomllib; p = tomllib.load(open("pyproject.toml", "rb"))["project"]; print(*p["dependencies"], *p["optional-dependencies"]["lint"], sep=chr(10))' \
-            > "$RUNNER_TEMP/requirements.txt"
-          python3 -m pip install --disable-pip-version-check -r "$RUNNER_TEMP/requirements.txt"
+          python3 -m pip install --disable-pip-version-check --require-hashes -r requirements/ci.txt
           command -v shellcheck >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q shellcheck; }
           npm ci --prefix dashboard
 

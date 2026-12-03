@@ -6,7 +6,10 @@
 #   uv pip install -r pyproject.toml --extra lint         # + ruff
 #   uv pip install -r pyproject.toml --all-extras         # everything
 #
-# pip cannot read this file directly; CI extracts the names with tomllib.
+# pip cannot read this file directly. CI installs requirements/ci.txt, its
+# hash-locked resolution (core + lint); after changing a dependency here,
+# regenerate it with the command at the top of that file and commit both.
+# With plain pip:  python3 -m pip install --require-hashes -r requirements/ci.txt
 [project]
 name = "physproof-tooling"
 version = "0"
