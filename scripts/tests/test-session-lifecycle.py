@@ -54,7 +54,7 @@ if name == 'regime-detect.py': print('{"regime":"PROOF"}')
 '''
         for name in names:
             (self.repo / 'scripts' / name).write_text(py_stub if name.endswith('.py') else shell_stub)
-        for name in (*ENTRYPOINTS, '_session-lib.sh', 'proof-delta.sh', '_build_status.py'):
+        for name in (*ENTRYPOINTS, '_session-lib.sh', 'proof-delta.sh', '_build_status.py', '_lean_sources.py'):
             shutil.copy2(ROOT / 'scripts' / name, self.repo / 'scripts' / name)
         (self.repo / '.session-number').write_text('916\n')
         (self.repo / '.sorry-db').write_text('{"sorrys":[],"stats":{"total":0,"done":0,"ready":0}}')

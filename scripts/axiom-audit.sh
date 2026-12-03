@@ -6,6 +6,13 @@
 #   - Cross-references with sorry-db to detect FALSE DONE entries
 #     (marked done in DB but still contain sorry in their proof term)
 #
+# Declarations from the vendored libraries (modules under QuantumInfo.* and
+# ClassicalInfo.*, see scripts/_lean_sources.py) are in the root environment
+# too. They are selected by DECLARING MODULE, not by name (vendored names are
+# not under a common namespace), and reported on a separate "Vendored" line:
+# declarations checked, those with sorry in the value, and axioms. They are not
+# part of the PhysProof totals above.
+#
 # This is more reliable than grep-based sorry scanning because it
 # checks the actual elaborated proof terms, not source text.
 
@@ -32,8 +39,23 @@ open Lean in
   let sorryRef ← IO.mkRef (0 : Nat)
   let sorryDeclsRef ← IO.mkRef (Array.empty : Array Name)
   let noncompRef ← IO.mkRef (0 : Nat)
+  let vendTotalRef ← IO.mkRef (0 : Nat)
+  let vendSorryRef ← IO.mkRef (Array.empty : Array Name)
+  let vendAxiomRef ← IO.mkRef (Array.empty : Array Name)
+  let vendoredRoots : Array Name := #[`QuantumInfo, `ClassicalInfo]
 
   env.constants.map₁.forM fun name info => do
+    let vendored : Bool := match env.getModuleIdxFor? name with
+      | some idx => vendoredRoots.contains (env.header.moduleNames[idx.toNat]!).getRoot
+      | none => false
+    if vendored then
+      vendTotalRef.modify (· + 1)
+      match info with
+      | ConstantInfo.axiomInfo _ => vendAxiomRef.modify (·.push name)
+      | ConstantInfo.thmInfo v => if v.value.hasSorry then vendSorryRef.modify (·.push name)
+      | ConstantInfo.defnInfo v => if v.value.hasSorry then vendSorryRef.modify (·.push name)
+      | _ => pure ()
+      return
     unless name.getRoot == `PhysProof do return
     totalRef.modify (· + 1)
 
@@ -65,6 +87,13 @@ open Lean in
   for d in sorryDecls do
     IO.println s!"{d}"
   IO.println "SORRY_DECLS_END"
+  let vendTotal ← vendTotalRef.get
+  let vendSorry ← vendSorryRef.get
+  let vendAxioms ← vendAxiomRef.get
+  IO.println s!"VENDORED_TOTAL:{vendTotal}"
+  IO.println s!"VENDORED_HAS_SORRY:{vendSorry.size}"
+  IO.println s!"VENDORED_AXIOMS:{vendAxioms.size}"
+  IO.println s!"VENDORED_AXIOM_NAMES:{vendAxioms.toList}"
 LEANEOF
 
 AUDIT_OUT=$(lake env lean "$TMPFILE" 2>&1 || true)
@@ -85,6 +114,11 @@ fi
 TOTAL=$(echo "$AUDIT_OUT" | grep '^TOTAL:' | cut -d: -f2 || echo "?")
 HAS_SORRY=$(echo "$AUDIT_OUT" | grep '^HAS_SORRY:' | cut -d: -f2 || echo "?")
 NONCOMP=$(echo "$AUDIT_OUT" | grep '^NONCOMPUTABLE:' | cut -d: -f2 || echo "?")
+V_TOTAL=$(echo "$AUDIT_OUT" | grep '^VENDORED_TOTAL:' | cut -d: -f2 || echo "?")
+V_SORRY=$(echo "$AUDIT_OUT" | grep '^VENDORED_HAS_SORRY:' | cut -d: -f2 || echo "?")
+V_AXIOMS=$(echo "$AUDIT_OUT" | grep '^VENDORED_AXIOMS:' | cut -d: -f2 || echo "?")
+V_AXIOM_NAMES=$(echo "$AUDIT_OUT" | grep '^VENDORED_AXIOM_NAMES:' | cut -d: -f2- || echo "?")
+VENDORED_LINE="Vendored (QuantumInfo/ClassicalInfo, not in the totals): ${V_TOTAL:-?} declarations, ${V_SORRY:-?} with sorry, ${V_AXIOMS:-?} axiom(s) ${V_AXIOM_NAMES}"
 
 # Extract sorry decl names for cross-reference
 SORRY_DECLS=$(echo "$AUDIT_OUT" | sed -n '/^SORRY_DECLS_START$/,/^SORRY_DECLS_END$/p' | grep -v '_START\|_END' || true)
@@ -166,7 +200,7 @@ else:
 fi
 
 if $SUMMARY_MODE; then
-    echo "$TOTAL declarations checked. sorry in proof term: $HAS_SORRY. noncomputable defs: $NONCOMP. $(echo "$FALSE_DONE" | head -1)"
+    echo "$TOTAL declarations checked. sorry in proof term: $HAS_SORRY. noncomputable defs: $NONCOMP. $(echo "$FALSE_DONE" | head -1) $VENDORED_LINE"
     exit 0
 fi
 
@@ -178,4 +212,6 @@ echo "  Declarations with sorry in proof term:  $HAS_SORRY"
 echo "  Noncomputable definitions:              $NONCOMP"
 echo ""
 echo "  $FALSE_DONE"
+echo ""
+echo "  $VENDORED_LINE"
 echo ""

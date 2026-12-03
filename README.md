@@ -84,7 +84,7 @@ theorem yang_mills_existence_and_mass_gap_unconditional
   exact ⟨H, hnag, hips, hcs, qft, hnt, hmass, hcl⟩
 ```
 
-Neither theorem proves the mass gap, and neither contains a `sorry`. The first assumes what the Clay problem asks for and hands it back. The second has no such assumption and rests on two project axioms: `constructive_yang_mills_existence_axiom`, which assumes the result, and `compact_simple_classification`. The open work is carried by that axiom.
+Neither theorem proves the mass gap, and neither contains a `sorry`. The first assumes what the Clay problem asks for and hands it back. The second has no such assumption and rests on two project axioms: `constructive_yang_mills_existence_axiom`, which assumes the result, and `compact_simple_classification`. The open work is carried by that axiom. Despite its name, the `_unconditional` theorem is conditional on that axiom. The same result with the assumption written into the signature is `yang_mills_existence_and_mass_gap_of_constructive_existence`, which takes `hYM : ConstructiveYangMillsExistence G` (the axiom's statement as a `Prop`) and does not use the axiom. Both conclusions are about a `WightmanTheory`, whose field operators are not required to be linear, tempered or Hermitian in the test function. That is weaker than the Wightman axioms in the Clay statement, which are recorded separately as `TemperedWightmanEnhancement`.
 
 ### II. The Framework: It from Bit
 
@@ -150,7 +150,7 @@ Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof build
 **How does quantum information flow?** (via [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) integration)
 - [CPTP maps](PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean) formalize quantum channels -- the most general physical operations on quantum states. Full hierarchy: Hermitian-preserving → positive → completely positive → trace-preserving, with Choi matrix, Kraus representation, composition, and tensor products
 - [Strong subadditivity](PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean) S(ABC) + S(B) ≤ S(AB) + S(BC) is **proved** (zero sorrys! `qcmi_nonneg`) -- the deepest inequality in quantum information theory, previously estimated at "3-6 weeks" of proof effort
-- [Quantum relative entropy](PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean) D(ρ‖σ) = Tr(ρ(log ρ - log σ)) with joint convexity, sandwiched Renyi generalization, and operator monotonicity of matrix logarithm (proved: `log_mono`, `log_concave`)
+- [Quantum relative entropy](PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean) D(ρ‖σ) = Tr(ρ(log ρ - log σ)) with joint convexity, sandwiched Renyi generalization, and operator monotonicity of matrix logarithm (proved: `log_mono`, `log_concave`). Caveat: in the vendored library, joint convexity (`qRelativeEnt_joint_convexity`) is stated but closed by `sorry`, and the sandwiched Rényi data-processing inequality is the axiom `sandwichedRenyiEntropy_DPI_ax` over a `sorry`'d theorem; no PhysProof theorem uses either (see [Vendored code](#vendored-code-and-the-counts))
 
 ---
 
@@ -524,6 +524,10 @@ PhysProof uses an automated integrity system: `make integrity` runs <!-- AUTO-ST
 | **Citation lint** | Sorry'd theorems without `-- REFERENCE:` documentation pointing to the mathematical source |
 | **Dashboard YAML lint** | Validates `@dashboard` headers for required fields, valid values, and consistent formatting |
 | **Proof chain lint** | Cross-references the `ConstructiveProofChain` DAG against `.sorry-db` reality; flags stale status entries |
+
+### Vendored code and the counts
+
+`vendor/lean-quantuminfo` holds 53 files of [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (MIT), built as the `ClassicalInfo` and `QuantumInfo` libraries of this package. The root `PhysProof` module imports them, so they are part of every full build's trusted base. The headline axiom and sorry counts in this README cover `PhysProof/` only and **do not include vendored code**. At the time of writing the vendored code carries 20 `sorry` tokens in 10 files and one axiom, `sandwichedRenyiEntropy_DPI_ax` (the sandwiched Rényi data-processing inequality, over a `sorry`'d theorem); `qRelativeEnt_joint_convexity` is one of the `sorry`'d results. No PhysProof declaration rests on the DPI axiom; the root build enforces this with `assert_axiom_carriers_confined sandwichedRenyiEntropy_DPI_ax to` (an empty list). No PhysProof declaration names a `sorry`'d vendored result directly, but transitive dependence on a vendored `sorry` is checked only for the vendored results asserted in `QuantumInfoBridge.lean` and for theorems guarded by `assert_pure_kernel`. The scanners report vendored code in a separate bucket: `scripts/sorry-scan.sh` writes `stats.vendored` in `.sorry-db`, and `scripts/axiom-audit.sh` prints a `Vendored` line. The root build checks the vendored axioms against their own ledger, `PhysProof.Axioms.vendoredLiveAxiomItems`, with `assert_vendored_axioms_match_env`, so a new vendored axiom fails the build without changing the 91. `scripts/compiler-trust-scan.py` scans vendored code too (a separate count, under the same gate), the bundled environment replay in `scripts/envcheck.sh` also replays the compiled vendored modules and lists them as `vendored_modules` in its coverage receipt, and every build-input fingerprint (`_build_status.py`, `build-unified-validation.py`, `envcheck.sh`) includes `vendor/**/*.lean`. The list of source roots the tools scan is kept in one place, `scripts/_lean_sources.py`.
 
 ## Reproducing the audit verdicts
 

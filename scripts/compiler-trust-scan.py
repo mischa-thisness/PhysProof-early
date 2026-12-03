@@ -54,6 +54,11 @@ both attribute syntaxes are recognised. `--gate` fires on any escape site not
 carried by a reason-required entry in `.compiler-trust-registry.json`, so the
 known-and-disclosed ones stay green and a NEW one turns the suite red.
 
+The vendored Lean-QuantumInfo libraries (source roots from
+scripts/_lean_sources.py) are compiled into the same package, so they are
+scanned too and reported in a separate "vendored" bucket. The gate covers
+them: a vendored escape site needs a registry entry like any other.
+
 Usage:
     python3 scripts/compiler-trust-scan.py            # full report
     python3 scripts/compiler-trust-scan.py --summary  # one line
@@ -72,6 +77,19 @@ import sys
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
+
+
+def _load_lean_sources():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "_lean_sources", os.path.join(os.path.dirname(os.path.abspath(__file__)), "_lean_sources.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+VENDORED_DIRS = [os.path.join(PROJECT_DIR, *d.split("/"))
+                 for d in _load_lean_sources().vendored_dirs()]
 REGISTRY = os.path.join(PROJECT_DIR, ".compiler-trust-registry.json")
 
 # Both syntaxes. `@[attr ...]` on a declaration, and the standalone
@@ -312,19 +330,33 @@ def main() -> int:
         return self_test()
 
     sites, native = scan(args.root or LEAN_DIR)
+    # Vendored libraries: only in the default (whole-package) run, never mixed
+    # into the project's own numbers.
+    vsites, vnative = [], []
+    if args.root is None:
+        for d in VENDORED_DIRS:
+            if os.path.isdir(d):
+                s_, n_ = scan(d)
+                vsites += s_
+                vnative += n_
     reg = load_registry()
     new = unregistered(sites, reg)
+    vnew = unregistered(vsites, reg)
 
     if args.json:
         json.dump({"sites": sites, "native_decide_uses": len(native),
-                   "registered": len(reg), "unregistered": new},
+                   "registered": len(reg), "unregistered": new,
+                   "vendored": {"sites": vsites, "native_decide_uses": len(vnative),
+                                "unregistered": vnew}},
                   sys.stdout, indent=2)
         return 0
 
+    new = new + vnew
     if args.gate:
         if not new:
             print(f"compiler-trust-gate: clean ({len(sites)} escape site(s), all "
-                  f"registered with a reason; {len(native)} native_decide uses)")
+                  f"registered with a reason; {len(native)} native_decide uses; "
+                  f"vendored: {len(vsites)} site(s), {len(vnative)} native_decide uses)")
             return 0
         print("compiler-trust-gate: FAILED")
         for s in new:
@@ -342,7 +374,9 @@ def main() -> int:
             by_attr[s["attr"]] = by_attr.get(s["attr"], 0) + 1
         parts = ", ".join(f"{v} @[{k}]" for k, v in sorted(by_attr.items())) or "none"
         print(f"Compiler trust: {len(sites)} escape site(s) ({parts}); "
-              f"{len(new)} unregistered. native_decide uses: {len(native)}.")
+              f"{len(new)} unregistered. native_decide uses: {len(native)}. "
+              f"Vendored (separate): {len(vsites)} escape site(s), "
+              f"{len(vnative)} native_decide uses.")
         return 0
 
     print("=" * 62)
@@ -352,12 +386,14 @@ def main() -> int:
     print()
     if not sites:
         print("  No @[csimp] / @[implemented_by] / @[extern] escape sites. ✓")
-    for s in sites:
+    for s in sites + vsites:
         mark = " " if any(k[0] == s["file"] and k[1] == s["attr"] and k[2] in s["text"]
                           for k in reg) else "!"
         print(f"  {mark} @[{s['attr']}]  {s['file']}:{s['line']}")
         print(f"      {s['text']}")
     print()
+    print(f"  vendored (counted apart) : {len(vsites)} escape site(s), "
+          f"{len(vnative)} native_decide uses")
     print(f"  registered with a reason : {len(reg)}")
     print(f"  UNREGISTERED             : {len(new)}")
     print(f"  native_decide uses       : {len(native)}")

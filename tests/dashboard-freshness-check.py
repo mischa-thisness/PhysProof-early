@@ -1254,7 +1254,8 @@ class InstrumentMutants(unittest.TestCase):
         (scripts / CHECKER.name).write_text(src.replace(old, new, 1))
         shutil.copytree(ROOT / "scripts" / "dashboard-freshness", scripts / "dashboard-freshness",
                         ignore=shutil.ignore_patterns("__pycache__"))
-        for helper in ("_input_fingerprint.py", "build-unified-validation.py", "_build_status.py"):
+        for helper in ("_input_fingerprint.py", "build-unified-validation.py", "_build_status.py",
+                       "_lean_sources.py"):
             shutil.copy2(ROOT / "scripts" / helper, scripts / helper)
         return scripts / CHECKER.name
 

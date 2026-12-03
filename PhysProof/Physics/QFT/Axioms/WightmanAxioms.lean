@@ -269,7 +269,7 @@ PAPER: Streater & Wightman, PCT, Ch. 3; Glimm & Jaffe Ch. 6
 -/
 
 /- NARRATIVE
-This file formalizes the Wightman axioms, the mathematical definition of what it means for a relativistic quantum field theory to be rigorous on Minkowski spacetime, whose satisfaction with a mass gap by quantum Yang-Mills theory on R^4, for every compact simple gauge group (SU(3) included), is what the Clay Millennium Prize demands. Following Streater and Wightman's "PCT, Spin and Statistics, and All That," the central structure WightmanTheory packages all seven axioms W0-W7 as fields: a separable Hilbert space, a unique Poincare-invariant normalized vacuum, a strongly continuous unitary representation of the cover PoincareCover = R^4 semidirect SL(2,C), the spectral condition placing the joint energy-momentum spectrum in forwardLightCone, fields as operator-valued tempered distributions on SchwartzSpace4 over a dense invariant commonDomain, spin-representation covariance built on poincareActTestFn, and bosonic microcausality. It defines hasMassGap (delegating to HasMassGap), isNontrivial, isNonGaussian, schwingerDysonCondition, hasClassicalLimit, applyFieldOps, and smearedWightmanFunction. The empirical motivation traces to the Lamb shift (Lamb-Retherford 1947); the mass-gap target is the ~1.5 GeV lightest glueball from lattice QCD, with fourthHaarMoment_SUN recording the non-abelian C_4(N)=2 Weingarten literature value as a hard-coded constant (no Haar measure is formalized; the kurtosis theorem haarKurtosis_ne_gaussian is arithmetic over that constant). As to status: the file is entirely sorry-free and declares no axioms. The proved theorems include smearedWightmanFunction_nil, applyFieldOps_nil/cons, fourthHaarMoment_pos/ne_zero, haarKurtosis_ne_gaussian (value-level), and the corrected isNonGaussian_implies_field_nonzero, which replaced the originally false isNonGaussian_implies_isNontrivial (counterexample: scalar field on one-dimensional H). The earlier covariance default sorry and the dead wightmanFunction kernel were removed; assert_no_sorry and assert_pure_kernel guards at the end of the file lock in the result.
+This file formalizes the Wightman axioms, the mathematical definition of what it means for a relativistic quantum field theory to be rigorous on Minkowski spacetime, whose satisfaction with a mass gap by quantum Yang-Mills theory on R^4, for every compact simple gauge group (SU(3) included), is what the Clay Millennium Prize demands. Following Streater and Wightman's "PCT, Spin and Statistics, and All That," the central structure WightmanTheory packages all seven axioms W0-W7 as fields: a separable Hilbert space, a unique Poincare-invariant normalized vacuum, a strongly continuous unitary representation of the cover PoincareCover = R^4 semidirect SL(2,C), the spectral condition placing the joint energy-momentum spectrum in forwardLightCone, field operators fieldMap α f on a dense invariant commonDomain (linear in the state, but as typed an arbitrary function of the test function f in SchwartzSpace4: additivity, temperedness and Hermiticity in f are not fields of WightmanTheory and live in TemperedWightmanEnhancement, TemperedWightman.lean), spin-representation covariance built on poincareActTestFn, and bosonic microcausality. It defines hasMassGap (delegating to HasMassGap), isNontrivial, isNonGaussian, schwingerDysonCondition, hasClassicalLimit, applyFieldOps, and smearedWightmanFunction. The empirical motivation traces to the Lamb shift (Lamb-Retherford 1947); the mass-gap target is the ~1.5 GeV lightest glueball from lattice QCD, with fourthHaarMoment_SUN recording the non-abelian C_4(N)=2 Weingarten literature value as a hard-coded constant (no Haar measure is formalized; the kurtosis theorem haarKurtosis_ne_gaussian is arithmetic over that constant). As to status: the file is entirely sorry-free and declares no axioms. The proved theorems include smearedWightmanFunction_nil, applyFieldOps_nil/cons, fourthHaarMoment_pos/ne_zero, haarKurtosis_ne_gaussian (value-level), and the corrected isNonGaussian_implies_field_nonzero, which replaced the originally false isNonGaussian_implies_isNontrivial (counterexample: scalar field on one-dimensional H). The earlier covariance default sorry and the dead wightmanFunction kernel were removed; assert_no_sorry and assert_pure_kernel guards at the end of the file lock in the result.
 -/
 
 import Mathlib.Analysis.CStarAlgebra.Module.Constructions
@@ -455,7 +455,8 @@ noncomputable def poincareActTestFn (g : PoincareCover) (f : SchwartzSpace4) :
     - A unique Poincare-invariant vacuum state (W1)
     - A strongly continuous unitary representation of the Poincare group (W2)
     - The spectral condition: energy-momentum in the forward light cone (W3)
-    - Fields as operator-valued tempered distributions (W4)
+    - Field operators φ_α(f) on the common domain (W4, weak form: see
+      the `fieldMap` docstring for what is and is not asserted)
     - A common dense invariant domain for all field operators (W5)
     - Covariance of fields under Poincare transformations (W6)
     - Locality / microcausality (W7)
@@ -655,12 +656,29 @@ structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq 
   spectralCondition :
     ∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S), S ⊆ forwardLightConeᶜ →
       jointSpectralMeasure.pvm.proj S hS = OrthogonalProjection.zero
-  /-- **W4 (Field operators):** The quantum fields as operator-valued tempered
-      distributions. For each field component alpha and test function f in S(R^4),
-      phi_alpha(f) is a linear operator on the common domain D.
+  /-- **W4 (Field operators), weak form.** For each field component alpha and
+      test function f in S(R^4), phi_alpha(f) is a linear operator on the common
+      domain D.
 
-      The map f |-> phi_alpha(f) is linear in f and continuous in the Schwartz
-      topology (the latter is captured by the distributional nature). -/
+      **What this field does NOT assert.** The type is linear in the STATE only;
+      as a function of the test function f it is arbitrary. `WightmanTheory`
+      has no field for additivity or real homogeneity in f, for continuity in
+      the Schwartz topology (temperedness), or for Hermiticity
+      ⟪phi_alpha(f) x, y⟫ = ⟪x, phi_alpha*(f) y⟫. Streater–Wightman's W4
+      ("operator-valued tempered distributions") is therefore NOT encoded here,
+      and any statement over a bare `WightmanTheory` (including the conclusion
+      of `constructive_yang_mills_existence_axiom`) asserts the weaker
+      structure. `squaredMeanFieldWightmanTheory_fieldMap_not_additive`
+      (TemperedWightman.lean) is the kernel-checked witness: a
+      `WightmanTheory` whose field is not additive in f.
+
+      Those clauses live in `TemperedWightmanEnhancement qft`
+      (TemperedWightman.lean): a continuous matrix-element distribution,
+      Schwartz-seminorm vector bounds, an adjoint index with Hermiticity, and
+      the spin-representation laws; additivity and homogeneity in f are then
+      theorems (`TemperedWightmanEnhancement.fieldMap_test_add`,
+      `fieldMap_test_smul`). Use `qft` together with an enhancement wherever
+      the full W4 content is meant. -/
   fieldMap : FieldIndex → SchwartzSpace4 → (commonDomain →ₗ[ℂ] commonDomain)
   /-- **W6 (Spin representation):** The finite-dimensional representation
       S : SL(2,C) -> GL(FieldIndex) that specifies how field components

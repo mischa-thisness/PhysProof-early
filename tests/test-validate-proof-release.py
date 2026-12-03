@@ -75,7 +75,7 @@ class Fixture:
         self.bin = self.base / 'fake-path'; self.bin.mkdir()
         self.bwrap = write(self.base / 'bwrap', 'synthetic bwrap; never executed\n')
         for filename in ('validate-proof-release.py', 'axiom-closure-census.py', '_honesty_binding.py',
-                         'proof-declaration-audit.py', '_lean_comments.py', 'ExportProofDeclarations.lean', 'verify-kernels.py'):
+                         'proof-declaration-audit.py', '_lean_comments.py', '_lean_sources.py', 'ExportProofDeclarations.lean', 'verify-kernels.py'):
             target = self.root / 'scripts' / filename; target.parent.mkdir(exist_ok=True)
             shutil.copyfile(ROOT / 'scripts' / filename, target)
         for filename in ('lake-build.sh', 'build-status.py', 'EnvcheckCoverage.lean'):
@@ -101,7 +101,9 @@ class Fixture:
                               'dependency_artifacts': {'root': '.lake/packages', 'hash_mode': 'metadata_size_mtime_ctime',
                                                       'parts': ['.olean', '.olean.server', '.olean.private']},
                               'source_and_config_inputs': ['lean-toolchain', 'lakefile.toml', 'lake-manifest.json',
-                                  'scripts/envcheck.sh', 'scripts/EnvcheckCoverage.lean', 'PhysProof.lean', 'PhysProof/**/*.lean'],
+                                  'scripts/envcheck.sh', 'scripts/EnvcheckCoverage.lean', 'scripts/_lean_sources.py', 'PhysProof.lean',
+                                  'PhysProof/**/*.lean', 'vendor/lean-quantuminfo/ClassicalInfo/**/*.lean',
+                                  'vendor/lean-quantuminfo/QuantumInfo/**/*.lean'],
                               'read_only': True, 'strict_multi_kernel_certification': False}}
         write(self.root / 'scripts/envcheck.sh', '#!/bin/sh\n[ "$1" = --fingerprint-json ] || exit 90\n'
               + 'printf %s ' + shlex.quote(json.dumps(self.api)) + '\n')

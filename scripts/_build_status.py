@@ -17,7 +17,8 @@ It answers only {'clean', 'broken', 'unknown'}, the set the client documents
   than the exit sidecar, or no sidecar), when the sidecar is junk, when no
   clean stamp exists, when a build input is missing, or when any build input
   (.lean under PhysProof/, PhysProof.lean, lakefile.*, lake-manifest.json,
-  lean-toolchain) is newer than the evidence being reported. The last rule is
+  lean-toolchain, and the vendored .lean sources) is newer than the evidence
+  being reported. The source roots come from scripts/_lean_sources.py. The last rule is
   applied to a failing sidecar too (new in R12): an edit after a failed build
   may have fixed it, so the failure is no longer evidence about this tree.
 * 'broken' when the latest completed attempt failed, is at least as new as the
@@ -40,27 +41,26 @@ Usage:
       FILE cannot be read: callers treat that as "changed".
 """
 import argparse
+import importlib.util
 import json
 import re
 import sys
 import time
 from pathlib import Path
 
+_spec = importlib.util.spec_from_file_location(
+    '_lean_sources', Path(__file__).resolve().with_name('_lean_sources.py'))
+_lean_sources = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_lean_sources)
+
 STATUSES = ('clean', 'broken', 'unknown')
 _REQUIRED = ('PhysProof.lean', 'lake-manifest.json', 'lean-toolchain')
 _LAKEFILES = ('lakefile.lean', 'lakefile.toml')
-_ROOT_INPUTS = ('PhysProof.lean', 'lakefile.lean', 'lakefile.toml',
-                'lake-manifest.json', 'lean-toolchain')
 
 
 def _build_inputs(root):
-    """Every file whose change invalidates build evidence."""
-    inputs = list((root / 'PhysProof').rglob('*.lean'))
-    vendor = root / 'vendor'
-    if vendor.is_dir():
-        inputs += list(vendor.rglob('*.lean'))
-    inputs += [root / name for name in _ROOT_INPUTS]
-    return inputs
+    """Every file whose change invalidates build evidence (the shared list)."""
+    return _lean_sources.build_inputs(root)
 
 
 def _newest_input_mtime(root):

@@ -345,7 +345,8 @@ check_lean_changes() {
     # Returns 1 (false) if no changes detected.
     #
     # The input set is _build_status.py's (PhysProof/**/*.lean, PhysProof.lean,
-    # lakefile.*, lake-manifest.json, lean-toolchain), the one the dashboard
+    # vendored vendor/**/*.lean, lakefile.*, lake-manifest.json, lean-toolchain;
+    # source roots from scripts/_lean_sources.py), the one the dashboard
     # build pill judges the same stamp against. This used to be its own find
     # over PhysProof/, lakefile.* and lean-toolchain, which missed the root
     # module: an import added to PhysProof.lean, never built, still read as

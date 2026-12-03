@@ -9,6 +9,7 @@ mkdir -p "$CASE_DIR/bin" "$CASE_DIR/scripts" \
     "$CASE_DIR/.lake/lean4checker/.lake/build/bin" \
     "$CASE_DIR/.lake/build/lib/lean" "$CASE_DIR/.lake/packages"
 cp "$REPO/scripts/envcheck.sh" "$CASE_DIR/scripts/envcheck.sh"
+cp "$REPO/scripts/_lean_sources.py" "$CASE_DIR/scripts/_lean_sources.py"
 cp "$REPO/scripts/lean4checker-revision" "$CASE_DIR/scripts/lean4checker-revision"
 # Force the legacy fallback without letting a real elan probe the fake
 # toolchain (which can attempt network access). Bundled mode has its own suite.

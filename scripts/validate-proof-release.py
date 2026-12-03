@@ -552,7 +552,7 @@ def local_module(filename):
 def instruments_check(root, reads):
     """Do not execute a companion that differs from the reviewed release source."""
     for filename in ("validate-proof-release.py", "verify-kernels.py", "axiom-closure-census.py", "_honesty_binding.py",
-                     "proof-declaration-audit.py", "_lean_comments.py"):
+                     "proof-declaration-audit.py", "_lean_comments.py", "_lean_sources.py"):
         installed = Path(__file__).resolve().parent / filename
         reads.hash(installed, reads.hash(relative(root, "scripts/" + filename)))
 
@@ -831,7 +831,8 @@ source "$@"
     require(data.get("toolchain") == (root / "lean-toolchain").read_text().strip(), "Replay API toolchain mismatch")
     require(data.get("checker_revision") == "bundled:" + data["toolchain"], "Replay API checker revision mismatch")
     require(scope.get("source_and_config_inputs") == ["lean-toolchain", "lakefile.toml", "lake-manifest.json",
-        "scripts/envcheck.sh", "scripts/EnvcheckCoverage.lean", "PhysProof.lean", "PhysProof/**/*.lean"],
+        "scripts/envcheck.sh", "scripts/EnvcheckCoverage.lean", "scripts/_lean_sources.py", "PhysProof.lean",
+        "PhysProof/**/*.lean", *(d + "/**/*.lean" for d in local_module("_lean_sources.py").vendored_dirs())],
         "Unknown replay source/config fingerprint scope")
     return data
 
@@ -876,13 +877,32 @@ def release_check(args, root, bundle, current, kernel, prefix, bwrap, reads, res
             "Incomplete ordinary envcheck receipt")
     require(env.get("fingerprint_algorithm") == "envcheck-fingerprint-v5-bundled-complete-parts", "Unknown replay receipt fingerprint algorithm")
     require(env.get("actions") == ["headers", "replay"], "Replay receipt omits required phases")
-    modules = sorted(p[:-5].replace("/", ".") for p in current["files"]
-                     if p == "PhysProof.lean" or p.startswith("PhysProof/") and p.endswith(".lean"))
-    require(modules and env.get("modules") == modules and env.get("completed_modules") == modules
+    project_modules = sorted(p[:-5].replace("/", ".") for p in current["files"]
+                             if p == "PhysProof.lean" or p.startswith("PhysProof/") and p.endswith(".lean"))
+    # The bundled replay also covers the vendored modules Lake compiled (the
+    # import closure; scripts/_lean_sources.py). Each must be a tracked vendored
+    # source, and the closure is checked against compiled_imports below.
+    lean_sources = local_module("_lean_sources.py")
+    vendored_known = {m for m in (lean_sources.module_name(root, root / p) for p in current["files"]
+                                  if p.endswith(".lean") and any(p.startswith(d + "/") for d in lean_sources.vendored_dirs()))
+                      if m}
+    vendored = env.get("vendored_modules", [])
+    require(isinstance(vendored, list) and all(isinstance(m, str) for m in vendored)
+            and vendored == sorted(set(vendored)) and set(vendored) <= vendored_known,
+            "Vendored replay census names unknown or untracked modules")
+    require(env.get("project_module_count", len(project_modules)) == len(project_modules),
+            "Replay receipt project module count mismatch")
+    modules = sorted(project_modules + vendored)
+    require(project_modules and env.get("modules") == modules and env.get("completed_modules") == modules
             and type(env.get("covered_module_count")) is int and env["covered_module_count"] == len(modules),
             "Ordinary replay census incomplete or has orphan artifacts")
     require(env.get("module_list_sha256") == hashlib.sha256(("\n".join(modules) + "\n").encode()).hexdigest(), "Ordinary module-list hash mismatch")
     require(set(env.get("module_parts", {})) == set(modules) and set(env.get("compiled_imports", {})) == set(modules), "Replay header/part census missing")
+    for name in modules:
+        imports = env["compiled_imports"][name]
+        require(isinstance(imports, list) and all(isinstance(i, str) for i in imports)
+                and all(i in modules for i in imports if lean_sources.classify_module(i) is not None),
+                f"Replay census omits a project or vendored import of {name}")
     for name in modules:
         part = env["module_parts"][name]
         require(type(part.get("is_module")) is bool, "Unknown module-system flag")

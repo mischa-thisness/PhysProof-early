@@ -130,7 +130,8 @@ class SessionIdentity(unittest.TestCase):
 
     def test_cli_ignores_day_old_peer_harness_and_preserves_project_counts(self):
         # Exercise the real command with an isolated HOME and project tree.
-        for name in ['session-vitals.py', '_session_clock.py', '_session_continuity.py', '_build_status.py']:
+        for name in ['session-vitals.py', '_session_clock.py', '_session_continuity.py', '_build_status.py',
+                     '_lean_sources.py']:
             dest = self.root / 'scripts' / name
             dest.parent.mkdir(exist_ok=True)
             shutil.copyfile(ROOT / 'scripts' / name, dest)

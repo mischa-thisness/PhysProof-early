@@ -124,6 +124,7 @@ import QuantumInfo.Finite.CPTPMap.Bundled
 import QuantumInfo.Finite.CPTPMap.CPTP
 import QuantumInfo.Finite.Entropy.VonNeumann
 import QuantumInfo.Finite.Entropy.SSA
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 
@@ -322,5 +323,20 @@ With Lean-QuantumInfo integrated, these PhysProof modules gain new tools:
   carries that reason. Whether the oracle-level Araki–Lieb premise can
   now be discharged from actual density operators is unchecked.
 -/
+
+/-! ### Vendored results the README credits as proved
+
+These Lean-QuantumInfo theorems (vendored under `vendor/lean-quantuminfo`, outside the
+PhysProof sorry/axiom counts) are named as proved in the README. Vendored code does carry
+`sorry` elsewhere (for example `qRelativeEnt_joint_convexity`), so each headline result is
+checked here: the build fails if any of them comes to depend on `sorryAx`. -/
+assert_no_sorry qcmi_nonneg
+assert_no_sorry Sᵥₙ_nonneg
+assert_no_sorry Sᵥₙ_le_log_d
+assert_no_sorry Sᵥₙ_weak_monotonicity
+assert_no_sorry Sᵥₙ_continuous
+assert_no_sorry HermitianMat.log_mono
+assert_no_sorry HermitianMat.log_concave
+assert_no_sorry MatrixMap.choi_PSD_iff_CP_map
 
 end PhysProof.QuantumInfoBridge
