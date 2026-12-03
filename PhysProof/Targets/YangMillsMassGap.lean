@@ -553,7 +553,17 @@ axiom constructive_yang_mills_existence_axiom
     (`prop-2026-09-09-001`, option (D)): the classical-limit conjunct was
     false again (contact term on the Wightman function); the operator is
     back in the binders, tied to the action by the hypothesis `hEL`, and the
-    conjunct is the homogeneous field equation — the signature moved again. -/
+    conjunct is the homogeneous field equation — the signature moved again.
+
+    **Read the name as "of `constructive_yang_mills_existence_axiom`"**
+    (audit SEC-5, 2026-12). "Unconditional" means only that no mass-gap
+    hypothesis appears in the signature; the Clay content is assumed, through
+    the axiom. The hypothesis form, with the assumption visible and the axiom
+    out of the closure, is
+    `yang_mills_existence_and_mass_gap_of_constructive_existence`
+    (`hYM : ConstructiveYangMillsExistence G`). The name is kept because the
+    carrier-confinement gate in `PhysProof.lean`, the headline-scope ledger
+    and the published reports pin it. -/
 theorem yang_mills_existence_and_mass_gap_unconditional
     (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G]
@@ -606,6 +616,75 @@ theorem yang_mills_existence_and_mass_gap_unconditional
   --   is not a classification (Core Principle 5). Detected mechanically by
   --   detect-conclusion-defeq-axiom.py (mode obtain_rebuild) and folded
   --   into the axiom_discharged bucket by classify-proof-kind.py.
+
+/-- **The Clay existence statement as a named hypothesis** (audit SEC-5, 2026-12).
+
+    `ConstructiveYangMillsExistence G` is, verbatim, the statement that
+    `constructive_yang_mills_existence_axiom` asserts at the gauge group `G`:
+    for every admissible classical action with an Euler-Lagrange operator
+    there is a nontrivial Wightman theory on the Yang-Mills field content with
+    a positive mass gap whose classical limit is that action. Naming it as a
+    `Prop` lets a theorem take the Clay content as a visible hypothesis
+    instead of inheriting it silently from the axiom.
+
+    **Scope of the conclusion.** The theory is a bare `WightmanTheory`, whose
+    `fieldMap` is not required to be additive, tempered or Hermitian in the
+    test function (see the `fieldMap` docstring in WightmanAxioms.lean and
+    `wightmanTheory_fieldMap_not_additive_in_test` in TemperedWightman.lean).
+    The statement is therefore weaker than Streater-Wightman's W4 as written
+    in the Clay problem description. -/
+def ConstructiveYangMillsExistence (G : Type*) [TopologicalSpace G] [Group G]
+    [CompactSimpleLieGroup G] : Prop :=
+  ∀ (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ),
+    IsEulerLagrangeOpOf classicalAction eulerLagrangeOp →
+    (∃ C : ℝ, ∀ φ : MinkowskiSpace → ℝ, classicalAction φ ≥ C) →
+    (∃ φ₀ : MinkowskiSpace → ℝ,
+      ∀ φ : MinkowskiSpace → ℝ, classicalAction φ₀ ≤ classicalAction φ) →
+    (∃ φ : MinkowskiSpace → ℝ, classicalAction φ ≠ 0) →
+    ∃ (H_space : Type)
+      (_ : NormedAddCommGroup H_space)
+      (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space)
+      (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧
+      (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
+      qft.hasClassicalLimit classicalAction eulerLagrangeOp
+
+/-- **Yang-Mills existence and mass gap, conditional on the Clay statement.**
+
+    Same conclusion as `yang_mills_existence_and_mass_gap_unconditional`, with
+    the Clay content taken as the explicit hypothesis
+    `hYM : ConstructiveYangMillsExistence G` instead of from
+    `constructive_yang_mills_existence_axiom`. Its axiom closure does NOT
+    contain that axiom (pinned by `assert_not_axiom` below), so it stays sound
+    whatever happens to the axiom, and a reader sees the assumption in the
+    signature. The `_unconditional` name is kept for existing consumers; it is
+    exactly this theorem applied to the axiom. -/
+theorem yang_mills_existence_and_mass_gap_of_constructive_existence
+    (G : Type*) [TopologicalSpace G] [Group G]
+    [CompactSimpleLieGroup G]
+    (hYM : ConstructiveYangMillsExistence G)
+    (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ)
+    (hEL : IsEulerLagrangeOpOf classicalAction eulerLagrangeOp)
+    (hBoundedBelow : ∃ C : ℝ, ∀ φ : MinkowskiSpace → ℝ, classicalAction φ ≥ C)
+    (hMinimizer : ∃ φ₀ : MinkowskiSpace → ℝ,
+      ∀ φ : MinkowskiSpace → ℝ, classicalAction φ₀ ≤ classicalAction φ)
+    (hNontrivial : ∃ φ : MinkowskiSpace → ℝ, classicalAction φ ≠ 0) :
+    ∃ (H_space : Type)
+      (_ : NormedAddCommGroup H_space)
+      (_ : InnerProductSpace ℂ H_space)
+      (_ : CompleteSpace H_space)
+      (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧
+      (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
+      qft.hasClassicalLimit classicalAction eulerLagrangeOp :=
+  hYM classicalAction eulerLagrangeOp hEL hBoundedBelow hMinimizer hNontrivial
+
+assert_no_sorry yang_mills_existence_and_mass_gap_of_constructive_existence
+assert_not_axiom yang_mills_existence_and_mass_gap_of_constructive_existence uses
+  constructive_yang_mills_existence_axiom
 
 /-- **The Clay axiom's quantification is wrong, and this is the proof** (s801).
 

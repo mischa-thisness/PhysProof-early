@@ -84,7 +84,7 @@ theorem yang_mills_existence_and_mass_gap_unconditional
   exact ⟨H, hnag, hips, hcs, qft, hnt, hmass, hcl⟩
 ```
 
-Neither theorem proves the mass gap, and neither contains a `sorry`. The first assumes what the Clay problem asks for and hands it back. The second has no such assumption and rests on two project axioms: `constructive_yang_mills_existence_axiom`, which assumes the result, and `compact_simple_classification`. The open work is carried by that axiom.
+Neither theorem proves the mass gap, and neither contains a `sorry`. The first assumes what the Clay problem asks for and hands it back. The second has no such assumption and rests on two project axioms: `constructive_yang_mills_existence_axiom`, which assumes the result, and `compact_simple_classification`. The open work is carried by that axiom. Despite its name, the `_unconditional` theorem is conditional on that axiom. The same result with the assumption written into the signature is `yang_mills_existence_and_mass_gap_of_constructive_existence`, which takes `hYM : ConstructiveYangMillsExistence G` (the axiom's statement as a `Prop`) and does not use the axiom. Both conclusions are about a `WightmanTheory`, whose field operators are not required to be linear, tempered or Hermitian in the test function. That is weaker than the Wightman axioms in the Clay statement, which are recorded separately as `TemperedWightmanEnhancement`.
 
 ### II. The Framework: It from Bit
 

@@ -192,12 +192,18 @@ include:
 
 Reference: arXiv:2403.14064, Figure 1 (VEnv.IsDefEq)
 
-This axiom captures the definitional equality judgment of Lean4's kernel.
-Its soundness is established by Carneiro (arXiv:2403.14064) via lean4checker.
-We axiomatize rather than reproduce to avoid duplicating the 3000+ line proof.
-Verification: `make envcheck` runs lean4checker against PhysProof's .olean files,
-confirming that the environment was produced by a kernel consistent with this
-axiomatization. -/
+**What this axiom is, and is not (audit SEC-5, 2026-12).** It declares an
+UNINTERPRETED relation: nothing in this file defines `IsDefEq` by the 15 rules
+above, so the kernel knows only that some `Prop`-valued relation of this type
+exists. Every metatheorem stated over it (`IsDefEq.closedN'`, `IsDefEq.weakN`,
+`IsDefEq.isType`, `IsDefEq.uniq`, `typeCheck_sound`) is an axiom about an
+arbitrary relation, and therefore says nothing about Lean's actual kernel.
+Carneiro's soundness results (arXiv:2403.14064) are about Lean4Lean's
+`VEnv.IsDefEq`, an inductive definition; they are cited here as motivation,
+not imported. `make envcheck` (lean4checker) independently re-checks the
+compiled environment; it does not connect that check to this relation.
+Kept as an axiom by owner decision (s919) pending a restatement against the
+real inductive judgment. -/
 axiom IsDefEq (env : VEnv) (n : Nat) (ctx : VCtx)
     (e e' α : VExpr) : Prop
 
