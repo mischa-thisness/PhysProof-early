@@ -6,6 +6,12 @@
         "hooks": [
           {
             "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/secret-file-guard.sh\"",
+            "timeout": 5,
+            "statusMessage": "Checking credential-file guard..."
+          },
+          {
+            "type": "command",
             "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --path-format=absolute --git-common-dir | xargs dirname)}/.claude/hooks/sorry-db-guard.sh\"",
             "timeout": 5,
             "statusMessage": "Checking sorry-db guard..."

@@ -34,14 +34,18 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 WORKER_FILE="$PROJECT_DIR/dashboard/dist/index.js"
 
-# The credential-resolution help below has always offered ".env" as option 3,
-# but nothing loaded it — the variables only worked when exported in the
-# calling shell. Load it here so option 3 is real on every machine.
-if [ -f "$PROJECT_DIR/.env" ]; then
-    set -a
-    . "$PROJECT_DIR/.env"
-    set +a
-fi
+# The credential-resolution help below offers ".env" as an option, so read it
+# here — but only the keys this script uses, parsed without executing the file
+# and without exporting them (SEC-4, audit 2026-11). `set -a; . .env` used to
+# hand every secret in .env (session cookies, HA_TOKEN, the sync key, API
+# tokens) to npm, esbuild, wrangler and the Python generators below. Children
+# that need a value read it themselves (push-dashboard.sh,
+# build-search-index.py) or get it passed explicitly.
+. "$SCRIPT_DIR/_dotenv.sh"
+dotenv_load "$PROJECT_DIR/.env" \
+    CF_ACCOUNT_ID CF_KV_NAMESPACE_ID CF_API_TOKEN CF_ANALYTICS_TOKEN \
+    CF_UPLOAD_CURL_EXTRA OP_CF_ITEM PHYSPROOF_CRED_FILE PHYSPROOF_DASH_URL \
+    PHYSPROOF_EXTRA_WORKERS PHYSPROOF_SMOKE_PORT
 
 ACCOUNT_ID="${CF_ACCOUNT_ID:-0e9177e2217d7e43ef702b28ef906314}"
 KV_NAMESPACE_ID="${CF_KV_NAMESPACE_ID:-3997ceb3dec04d4b87bfbaaa20262a23}"
@@ -151,7 +155,12 @@ echo "   $BUNDLE_COUNT paper bundles regenerated"
 
 # ── Build ──
 echo "-> Building dashboard..."
-(cd "$PROJECT_DIR/dashboard" && npm run build)
+# The build and the local `wrangler dev` below run third-party npm and Python
+# code: strip this project's secret variables from their environment even when
+# the calling shell exported them.
+SECRET_ENV_SCRUB=(-u CF_API_TOKEN -u CF_API_KEY -u CF_ANALYTICS_TOKEN -u PHYSPROOF_SYNC_KEY
+                  -u HA_TOKEN -u HYPOTHESIS_API_TOKEN -u AXLE_API_KEY)
+(cd "$PROJECT_DIR/dashboard" && env "${SECRET_ENV_SCRUB[@]}" npm run build)
 
 if [ ! -f "$WORKER_FILE" ]; then
     echo "  Build failed: $WORKER_FILE not found"
@@ -257,7 +266,7 @@ else
     # pick up /home/mischa/projects/PhysProof/wrangler.papers.jsonc (the Papers/
     # Pages artifact config) instead of dashboard/wrangler.toml, resulting in a
     # 215-file asset-only worker with no KV binding that 404s all routes.
-    npx wrangler dev --config ./wrangler.toml --port "$SMOKE_PORT" 2>/dev/null &
+    env ${SECRET_ENV_SCRUB[@]+"${SECRET_ENV_SCRUB[@]}"} npx wrangler dev --config ./wrangler.toml --port "$SMOKE_PORT" 2>/dev/null &
     SMOKE_WRANGLER_PID=$!
     cd "$PROJECT_DIR"
 

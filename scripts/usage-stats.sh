@@ -2,45 +2,33 @@
 # usage-stats.sh — Query and report Claude usage for live emissions
 #
 # Sources (in priority order):
-#   1. Claude.ai cookie API: claude.ai/api/organizations/{orgId}/usage
-#      → Most accurate, same data as the web UI (requires sessionKey + orgId)
-#   2. Anthropic OAuth API: api.anthropic.com/api/oauth/usage
-#      → Fallback, can lag behind reality (requires OAuth token)
-#   3. Estimation from session elapsed time (last resort)
+#   1. Anthropic OAuth API: api.anthropic.com/api/oauth/usage
+#      (the Claude Code login's own token in ~/.claude/.credentials.json)
+#   2. Estimation from session elapsed time (last resort)
+#
+# The claude.ai browser-cookie source (CLAUDE_SESSION_KEY_* / CLAUDE_ORG_ID_*
+# in .env) was removed by the 2026-11 audit (SEC-4): a sessionKey cookie is a
+# full logged-in browser session for the account, and .env was exported into
+# every build and deploy process. Delete those keys from .env and log those
+# browser sessions out at claude.ai so the copied cookies stop working.
 #
 # Usage:
 #   ./scripts/usage-stats.sh              # Print stats
 #   ./scripts/usage-stats.sh --json       # JSON output
 #   ./scripts/usage-stats.sh --oneline    # One-line for embedding in emit.sh messages
 #
-# Configuration (in .env — multiple accounts supported):
-#   CLAUDE_SESSION_KEY_GMAIL=sk-ant-...   # From browser cookie
-#   CLAUDE_ORG_ID_GMAIL=...               # From claude.ai/api/organizations
-#   CLAUDE_SESSION_KEY_THISNESS=sk-ant-...
-#   CLAUDE_ORG_ID_THISNESS=...
-#
-# Active account is auto-detected via `claude auth status`.
-# Cookie API credentials are matched by org ID; OAuth always uses current login.
+# Active account is auto-detected via `claude auth status`; OAuth always uses
+# the current login. Nothing is read from .env.
 #
 # Rate limit: Cache results for at least 60s. Do NOT poll more than 1x/min.
 
 set -uo pipefail
 
-# Load env
-if [ -f "$(dirname "$0")/../.env" ]; then
-    set -a
-    source "$(dirname "$0")/../.env" 2>/dev/null
-    set +a
-fi
-
 CREDS_FILE="$HOME/.claude/.credentials.json"
 export STATS_FILE="$HOME/.claude/stats-cache.json"
 CACHE_TTL=60  # seconds
 
-SESSION_KEY="${CLAUDE_SESSION_KEY:-}"
-ORG_ID="${CLAUDE_ORG_ID:-}"
-
-# --- Auto-detect active account and match cookie credentials ---
+# --- Auto-detect active account ---
 ACTIVE_ORG=""
 ACTIVE_EMAIL=""
 
@@ -51,80 +39,12 @@ detect_active_account() {
     ACTIVE_EMAIL=$(echo "$auth_json" | python3 -c "import json,sys; print(json.load(sys.stdin).get('email',''))" 2>/dev/null) || true
 }
 
-# Find cookie credentials matching the active org ID.
-# Checks CLAUDE_ORG_ID (bare) and _GMAIL, _THISNESS, _1, _2 suffixes.
-find_cookie_creds_for_org() {
-    local target="$1"
-    for suffix in "" "_GMAIL" "_THISNESS" "_1" "_2"; do
-        local org_var="CLAUDE_ORG_ID${suffix}"
-        local key_var="CLAUDE_SESSION_KEY${suffix}"
-        local org_val="${!org_var:-}"
-        local key_val="${!key_var:-}"
-        if [ "$org_val" = "$target" ] && [ -n "$key_val" ]; then
-            SESSION_KEY="$key_val"
-            ORG_ID="$org_val"
-            return 0
-        fi
-    done
-    return 1
-}
-
-# Detect active account and select matching cookie credentials
 detect_active_account
-if [ -n "$ACTIVE_ORG" ]; then
-    if ! find_cookie_creds_for_org "$ACTIVE_ORG"; then
-        # No cookie creds for this account — clear them so we skip to OAuth
-        SESSION_KEY=""
-        ORG_ID=""
-    fi
-fi
 
 # Per-account cache file (so switching accounts doesn't serve stale data)
 CACHE_FILE="/tmp/.physproof-usage-cache-${ACTIVE_ORG:-default}.json"
 
-# --- Cookie-based API query (claude.ai, most accurate) ---
-query_cookie_api() {
-    if [ -z "$SESSION_KEY" ] || [ -z "$ORG_ID" ]; then
-        echo '{"error":"no_cookie_credentials"}'
-        return 1
-    fi
-
-    # Check cache first
-    if [ -f "$CACHE_FILE" ]; then
-        CACHE_AGE=$(( $(date +%s) - $(stat -c %Y "$CACHE_FILE" 2>/dev/null || echo 0) ))
-        if [ "$CACHE_AGE" -lt "$CACHE_TTL" ]; then
-            cat "$CACHE_FILE"
-            return
-        fi
-    fi
-
-    # Pass cookie via stdin (@-) to avoid leaking sessionKey in ps aux
-    RESULT=$(printf 'Cookie: sessionKey=%s\n' "$SESSION_KEY" | \
-        curl -s --max-time 5 \
-        -H "Accept: */*" \
-        -H "Content-Type: application/json" \
-        -H "anthropic-client-platform: web_claude_ai" \
-        -H "anthropic-client-version: 1.0.0" \
-        -H "origin: https://claude.ai" \
-        -H "referer: https://claude.ai/settings/usage" \
-        -H "sec-fetch-dest: empty" \
-        -H "sec-fetch-mode: cors" \
-        -H "sec-fetch-site: same-origin" \
-        -H @- \
-        -H "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
-        "https://claude.ai/api/organizations/${ORG_ID}/usage" 2>/dev/null)
-
-    # Validate response has expected structure
-    if echo "$RESULT" | python3 -c "import sys,json; d=json.load(sys.stdin); assert 'five_hour' in d" 2>/dev/null; then
-        echo "$RESULT" > "$CACHE_FILE"
-        echo "$RESULT"
-        return 0
-    else
-        return 1
-    fi
-}
-
-# --- OAuth API query (fallback) ---
+# --- OAuth API query ---
 query_oauth_api() {
     # Check cache first
     if [ -f "$CACHE_FILE" ]; then
@@ -266,27 +186,12 @@ else:
 }
 
 # --- Main ---
-# Try cookie API first (most accurate), fall back to OAuth
-API_RESULT=""
-SOURCE="estimate"
-
-if [ -n "$SESSION_KEY" ] && [ -n "$ORG_ID" ]; then
-    API_RESULT=$(query_cookie_api)
-    if [ $? -eq 0 ] && ! echo "$API_RESULT" | grep -q '"error"'; then
-        SOURCE="cookie"
-    else
-        API_RESULT=""
-    fi
-fi
-
-if [ -z "$API_RESULT" ] || grep -q '"error"' <<< "$API_RESULT"; then
-    API_RESULT=$(query_oauth_api)
-    if [ $? -eq 0 ] && ! echo "$API_RESULT" | grep -q '"error"'; then
-        SOURCE="oauth"
-    else
-        API_RESULT='{}'
-        SOURCE="estimate"
-    fi
+API_RESULT=$(query_oauth_api)
+if [ $? -eq 0 ] && ! echo "$API_RESULT" | grep -q '"error"'; then
+    SOURCE="oauth"
+else
+    API_RESULT='{}'
+    SOURCE="estimate"
 fi
 
 case "${1:-}" in

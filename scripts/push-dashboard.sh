@@ -62,12 +62,11 @@ for _push_arg in "$@"; do
     esac
 done
 
-# Load .env if present
-if [ -f .env ]; then
-    set -a
-    source .env
-    set +a
-fi
+# Read only the two dashboard keys from .env, without executing it or
+# exporting them (SEC-4, audit 2026-11): this script runs npm-free but spawns
+# many Python helpers that have no use for the rest of .env.
+. "$(dirname "$0")/_dotenv.sh"
+dotenv_load .env PHYSPROOF_DASH_URL PHYSPROOF_SYNC_KEY
 
 DASH_URL="${PHYSPROOF_DASH_URL:-}"
 SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"
@@ -2306,7 +2305,7 @@ else:
     print(f'  ❌ Pushed {total_pushed}/{total_pushed+total_failed} journals ({total_failed} failed{skip_note})')
     sys.exit(1)
 PUSH_PY
-python3 "$PUSH_SCRIPT" 9>&- || { echo "  ❌ Session journal push failed (exit $?)"; PUSH_RC=1; record_failure_cause journal-upload; }
+PHYSPROOF_DASH_URL="$DASH_URL" PHYSPROOF_SYNC_KEY="$SYNC_KEY" python3 "$PUSH_SCRIPT" 9>&- || { echo "  ❌ Session journal push failed (exit $?)"; PUSH_RC=1; record_failure_cause journal-upload; }
 
 # Verify: check that the latest session journal made it to the dashboard
 # `grep -oP` is GNU-only: BSD grep rejects -P, so on macOS this returned

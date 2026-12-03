@@ -32,10 +32,10 @@ log_result() {
 }
 
 # Narrow env load: only the two keys we need, not everything in .env (avoids
-# leaking unrelated secrets into the subprocess / bash -x output).
-if [ -f "$PROJECT_DIR/.env" ]; then
-    eval "$(grep -E '^PHYSPROOF_(DASH_URL|SYNC_KEY)=' "$PROJECT_DIR/.env" | sed 's/^/export /')" 2>/dev/null || true
-fi
+# leaking unrelated secrets into the subprocess / bash -x output). Parsed, not
+# eval'd, so a value is never run as shell code (SEC-19).
+. "$DIR/_dotenv.sh"
+dotenv_load "$PROJECT_DIR/.env" PHYSPROOF_DASH_URL PHYSPROOF_SYNC_KEY
 
 DASH_URL="${PHYSPROOF_DASH_URL:-}"
 SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"

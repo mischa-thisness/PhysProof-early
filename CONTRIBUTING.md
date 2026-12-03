@@ -41,7 +41,7 @@ The root `.gitattributes` stores and checks out LF everywhere, so bash scripts, 
 
 ### Opening the repo in an agent IDE runs its hooks
 
-If you trust this folder in Claude Code or Codex, the tracked `.claude/settings.json` and `.codex/hooks.json` run repository scripts from `.claude/hooks/` on session start and before Bash and subagent calls. They are kept to read-only guards (worktree inventory, the sorry-db check, the briefing gate, and in Claude Code the live-feed gloss check) that start no process. Telemetry and daemon hooks are opt-in through `.claude/settings.local.example.json`; see the hooks table in `docs/SESSION-PROTOCOL.md`. Review changes to `.claude/`, `.codex/`, `.githooks/` and `scripts/` in a pull request before you open that branch in an agent IDE: hook code runs with your permissions. `.github/CODEOWNERS` requires owner review for those paths.
+If you trust this folder in Claude Code or Codex, the tracked `.claude/settings.json` and `.codex/hooks.json` run repository scripts from `.claude/hooks/` on session start and before Bash and subagent calls. They are kept to read-only guards (worktree inventory, the credential-file guard that keeps agents out of `.env`, the sorry-db check, the briefing gate, and in Claude Code the live-feed gloss check) that start no process. Telemetry and daemon hooks are opt-in through `.claude/settings.local.example.json`; see the hooks table in `docs/SESSION-PROTOCOL.md`. Review changes to `.claude/`, `.codex/`, `.githooks/` and `scripts/` in a pull request before you open that branch in an agent IDE: hook code runs with your permissions. `.github/CODEOWNERS` requires owner review for those paths.
 
 ---
 

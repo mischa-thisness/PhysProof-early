@@ -421,6 +421,7 @@ or block a tool call. They start no process and write no live-feed state.
 |-------|------|-------------|
 | `SessionStart` | `prune-worktrees.sh` | Read-only worktree inventory; cleanup requires owner review |
 | `PreToolUse` (Task\|Agent) | `enforce-briefing-ingestion.js` | Block subagent launches until briefing ingested + stats emitted |
+| `PreToolUse` (Bash) | `secret-file-guard.sh` | Block a command that names `.env`, `deploy.env` or `.credentials.json` (Claude Code and Codex; Claude Code's Read tool is covered by `permissions.deny` in `.claude/settings.json`) |
 | `PreToolUse` (Bash) | `sorry-db-guard.sh` | Block `update-sorry.py --status done` unless last `scripts/lake-build.sh` run succeeded recently (≤10m) |
 | `PreToolUse` (Bash) | `plg-emit-guard.sh` | Block a gloss-required `emit.sh` call that carries no `--plg-conf` |
 

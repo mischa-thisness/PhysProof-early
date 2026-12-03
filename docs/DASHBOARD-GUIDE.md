@@ -782,7 +782,7 @@ make end
 | `push-inverter.sh` | Inverter telemetry polling | Background (60s interval from `start-daemons.sh`) |
 | `start-daemons.sh` | Reuse healthy daemons; verify identity, startup and termination | `make session`, metrics and recovery callers |
 | `session-vitals.py` | Session metrics: proofs, agents, sorry trajectory, build status, token efficiency | Called by `emit.sh --stats` |
-| `usage-stats.sh` | Claude API usage query (cookie primary, OAuth fallback) | Called by `emit.sh --stats` |
+| `usage-stats.sh` | Claude API usage query (Claude Code OAuth login; no browser cookie) | Called by `emit.sh --stats` |
 
 The vitals build status reads the canonical build wrapper's exit sidecar and
 verified full-build stamp. A newer failed attempt reports `broken`; incomplete
@@ -843,7 +843,8 @@ The startup script's ready banner precedes daemon startup. A complete
 ### Security
 
 - `emit.sh`, `push-dashboard.sh`, `push-reports.sh`, `push-annotations.sh` and `push-diagrams.sh` pass the sync key on stdin (`-H @-`), out of `ps aux`; `tests/push-sync-key-stdin.py` fails on a new argv key under `scripts/` (two known holdouts are listed in it)
-- `usage-stats.sh` passes cookie and Bearer token via stdin (`-H @-`)
+- `usage-stats.sh` passes the OAuth Bearer token via stdin (`-H @-`); the claude.ai session-cookie source was removed (SEC-4)
+- Scripts read only the `.env` keys they use through `scripts/_dotenv.sh`, which parses the file without executing or exporting it; `deploy-dashboard.sh` also strips the project's secret variables from `npm run build` and `wrangler dev`
 - All scripts reject non-HTTPS dashboard URLs
 - `.env` credentials are git-ignored
 - API responses parsed via stdin pipe (no shell interpolation)
