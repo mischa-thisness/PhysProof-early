@@ -95,6 +95,20 @@ project directory. For `/Users/m/projects/PhysProof-alpha`, it is
   to a manifest. That variable also overrides the default global-plan list.
 - `PHYSPROOF_BACKUP_REMOTE` overrides `gdrive:PhysProof-Backup` (a local
   directory is useful for an offline recovery test).
+- `PHYSPROOF_BACKUP_PRIVATE_REMOTE` is where memory, plans and repo bundles
+  go (default: `PHYSPROOF_BACKUP_REMOTE`). Point it at an rclone `crypt`
+  remote that wraps a Drive folder, so Google holds only ciphertext (SEC-20,
+  audit 2026-11):
+  `rclone config create physproof-crypt crypt remote=gdrive:PhysProof-Crypt password=<obscured> password2=<obscured>`
+  then `PHYSPROOF_BACKUP_PRIVATE_REMOTE=physproof-crypt:`. Keep the crypt
+  passwords outside Drive (1Password); without them the backup cannot be
+  read. Until the private remote is a crypt remote every run prints an
+  `UNENCRYPTED` warning; `PHYSPROOF_BACKUP_REQUIRE_CRYPT=1` turns that into a
+  failure before any transfer. Project docs always stay plaintext on
+  `PHYSPROOF_BACKUP_REMOTE/project-docs`, where the claude.ai Project reads them.
+  Copies made before the switch remain plaintext under
+  `gdrive:PhysProof-Backup/{memory,plans,repo}`: delete them once a crypt
+  backup has been verified.
 
 All selected source directories and manifest entries are checked before any
 transfer. Missing inputs fail visibly; `--docs` remains independent of memory
@@ -136,7 +150,11 @@ managed worktrees, absent inputs, scoped plans, and remote-file preservation.
    filenames in a new `backup-plans.list`. The historical Linux backup layout
    used the roots `gdrive:PhysProof-Backup/memory` and `.../plans`; do not combine
    those legacy roots recursively with a namespaced restore. Existing `.git`
-   history, when present, can be checked with `git log`.
+   history, when present, can be checked with `git log`. When
+   `PHYSPROOF_BACKUP_PRIVATE_REMOTE` is a crypt remote, recreate it first
+   with the same passwords and read memory, plans and bundles through it
+   (`physproof-crypt:memory/KEY`, `physproof-crypt:repo/<newest>.bundle`)
+   instead of the `gdrive:` paths above.
 4. **Secrets — rotate, do not restore:**
    - Cloudflare: create a new scoped API token (Workers Scripts:Edit + Workers KV Storage:Edit); revoke the old one in the dashboard. 1Password holds the account login.
    - Sync key (`X-Sync-Key`): generate a new value, set it as the worker secret (`wrangler secret put SYNC_KEY`) and in `.env`.

@@ -20,6 +20,17 @@
 # What is deliberately NOT backed up: .env (secrets are recoverable by
 # rotation; copying them to cloud storage widens the blast radius).
 #
+# Encryption (SEC-20, audit 2026-11): memory, plans and git bundles go to
+# PHYSPROOF_BACKUP_PRIVATE_REMOTE (default: the main remote). Point it at an
+# rclone `crypt` remote that wraps the Drive folder, e.g.
+#   rclone config create physproof-crypt crypt remote=gdrive:PhysProof-Crypt \
+#       password=<obscured> password2=<obscured>
+#   PHYSPROOF_BACKUP_PRIVATE_REMOTE=physproof-crypt:
+# so the cloud copy is ciphertext. While it is not a crypt remote the script
+# warns on every run; PHYSPROOF_BACKUP_REQUIRE_CRYPT=1 makes that a failure
+# before any transfer. The project docs stay plaintext on the main remote:
+# they are public repo files that the claude.ai Project reads directly.
+#
 # 2026-09-18 (Cowork session, at Mischa's request): `docs_sync` added to the
 # light path. It copies the session-contract docs (CLAUDE.md, AUTONOMY.md,
 # DIRECTIVES.md, PROTOCOLS.md, OPERATIONS.md, ROADMAP.md, README.md,
@@ -51,8 +62,10 @@ else
   # do not infer ownership from names, keywords, or the current agent's home.
   PLANS_FILES="${PHYSPROOF_BACKUP_PLANS_FILES:-$PROJECT_CONFIG/backup-plans.list}"
 fi
-MEM_REMOTE="$REMOTE/memory/$PROJECT_KEY"
-PLANS_REMOTE="$REMOTE/plans/$PROJECT_KEY"
+PRIVATE_REMOTE="${PHYSPROOF_BACKUP_PRIVATE_REMOTE:-$REMOTE}"
+PRIVATE_REMOTE="${PRIVATE_REMOTE%/}"
+MEM_REMOTE="$PRIVATE_REMOTE/memory/$PROJECT_KEY"
+PLANS_REMOTE="$PRIVATE_REMOTE/plans/$PROJECT_KEY"
 STAMP="$HOME/.cache/physproof-backup-full.stamp"
 KEEP_BUNDLES=4
 MISSING_PLANS=0   # listed plan files that no longer exist (warned, skipped, counted)
@@ -64,6 +77,37 @@ RCLONE_ARGS=(--contimeout 10s --timeout 30s --retries 2 --low-level-retries 2)
 DOCS_TOPLEVEL=(CLAUDE.md AUTONOMY.md DIRECTIVES.md PROTOCOLS.md OPERATIONS.md ROADMAP.md README.md CONTRIBUTING.md)
 
 command -v rclone >/dev/null || { echo "backup-offsite: rclone not installed" >&2; exit 1; }
+
+# Is the private destination an rclone crypt remote? A plain path (no
+# "name:" prefix) is local storage, not a cloud copy, and counts as not
+# encrypted. `rclone listremotes --long` prints "name: type" per remote.
+private_remote_is_crypt() {
+  local name type
+  case "$PRIVATE_REMOTE" in
+    /*|./*|../*|[A-Za-z]:[\\/]*) return 1 ;;
+    *:*) name="${PRIVATE_REMOTE%%:*}" ;;
+    *) return 1 ;;
+  esac
+  type=$(rclone listremotes --long 2>/dev/null | awk -v n="$name:" '$1 == n { print $2; exit }')
+  [ "$type" = crypt ]
+}
+
+# Called before any memory, plans or bundle transfer.
+CRYPT_CHECKED=0
+check_private_encryption() {
+  [ "$CRYPT_CHECKED" = 0 ] || return 0
+  if private_remote_is_crypt; then
+    CRYPT_CHECKED=1
+    return 0
+  fi
+  if [ "${PHYSPROOF_BACKUP_REQUIRE_CRYPT:-0}" = 1 ]; then
+    echo "backup-offsite: PHYSPROOF_BACKUP_REQUIRE_CRYPT=1 but $PRIVATE_REMOTE is not an rclone crypt remote; nothing copied" >&2
+    echo "Set PHYSPROOF_BACKUP_PRIVATE_REMOTE to a crypt remote (see the header of this script)." >&2
+    return 1
+  fi
+  echo "backup-offsite: WARNING memory, plans and repo bundles go UNENCRYPTED to $PRIVATE_REMOTE; set PHYSPROOF_BACKUP_PRIVATE_REMOTE to an rclone crypt remote (docs/DISASTER-RECOVERY.md)" >&2
+  CRYPT_CHECKED=1
+}
 
 preflight_light() {
   local d plan parent count=0
@@ -125,6 +169,7 @@ light_backup() {
   # Validate every source before copying anything. Backup reads source files;
   # it never initializes, stages, or commits the user's memory/plans repos.
   preflight_light
+  check_private_encryption
   if [ -n "$PLANS_FILES" ]; then plan_args=(--files-from-raw "$PLANS_FILES"); fi
   echo "backup-offsite: memory $MEM_DIR → $MEM_REMOTE"
   echo "backup-offsite: plans $PLANS_DIR → $PLANS_REMOTE${PLANS_FILES:+ (manifest: $PLANS_FILES)}"
@@ -134,9 +179,9 @@ light_backup() {
   rclone copy "$PLANS_DIR" "$PLANS_REMOTE" "${RCLONE_ARGS[@]}" "${plan_args[@]}" -q
   docs_sync
   if [ "$MISSING_PLANS" -gt 0 ]; then
-    echo "backup-offsite: light backup done with $MISSING_PLANS stale manifest entr$([ "$MISSING_PLANS" -eq 1 ] && echo y || echo ies) skipped (memory + plans + project docs → $REMOTE)"
+    echo "backup-offsite: light backup done with $MISSING_PLANS stale manifest entr$([ "$MISSING_PLANS" -eq 1 ] && echo y || echo ies) skipped (memory + plans → $PRIVATE_REMOTE, project docs → $REMOTE)"
   else
-    echo "backup-offsite: light backup done (memory + plans + project docs → $REMOTE)"
+    echo "backup-offsite: light backup done (memory + plans → $PRIVATE_REMOTE, project docs → $REMOTE)"
   fi
 }
 
@@ -163,18 +208,19 @@ docs_sync() {
 
 full_backup() {
   local ts bundle
+  check_private_encryption
   ts=$(date +%Y%m%d-%H%M%S)
   bundle=$(mktemp -d)/physproof-${ts}.bundle
   # --all: every branch and tag, not just main (audit: only main was mirrored).
   git -C "$PROJECT_DIR" bundle create "$bundle" --all --quiet
   git -C "$PROJECT_DIR" bundle verify "$bundle" >/dev/null
-  rclone copy "$bundle" "$REMOTE/repo" -q
+  rclone copy "$bundle" "$PRIVATE_REMOTE/repo" -q
   rm -f "$bundle"; rmdir "$(dirname "$bundle")" 2>/dev/null || true
   # Retention: keep the newest $KEEP_BUNDLES bundles.
-  rclone lsf "$REMOTE/repo" --include 'physproof-*.bundle' | sort | head -n -$KEEP_BUNDLES | \
-    while read -r old; do rclone deletefile "$REMOTE/repo/$old" -q; done
+  rclone lsf "$PRIVATE_REMOTE/repo" --include 'physproof-*.bundle' | sort | head -n -$KEEP_BUNDLES | \
+    while read -r old; do rclone deletefile "$PRIVATE_REMOTE/repo/$old" -q; done
   mkdir -p "$(dirname "$STAMP")"; date +%s > "$STAMP"
-  echo "backup-offsite: full bundle physproof-${ts}.bundle → $REMOTE/repo (keeping last $KEEP_BUNDLES)"
+  echo "backup-offsite: full bundle physproof-${ts}.bundle → $PRIVATE_REMOTE/repo (keeping last $KEEP_BUNDLES)"
 }
 
 case "$MODE" in
